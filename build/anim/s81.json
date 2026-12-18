@@ -1,0 +1,5 @@
+{"tab":"0d252833-240e","prose":"4a15f1d8-6cd1","prefix":"mdz39zzg74d","items":[
+["u8l4_collapse",".2559","**Watch it move: sort the ordered lists into teams.** A smaller case: teams of 3 from A, B, C and D. The 24 ordered lists fall into 4 colours, 6 lists each.","24 ordered lists of 3 from 4 people sort into 4 teams of 3! = 6 lists each, so there are 24 ÷ 6 = 4 teams"],
+["u8l4_symmetry",".3766","**Watch it move: choosing who sits is choosing who stands.** Every group of 4 chosen leaves exactly one pair behind.","6 choose 4 = 360/24 = 15 and 6 choose 2 = 30/2 = 15: each group of 4 in matches one pair of 2 out"],
+["u8l4_handshake",".4726","**Watch it move: every handshake is counted twice.** Each person reaches half-way to everyone else, and two halves make one handshake.","5 people: 5 × 4 = 20 half-lines, two per handshake, so 20 ÷ 2 = 10 handshakes = 5 choose 2"]
+]}

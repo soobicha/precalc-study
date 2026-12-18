@@ -1,0 +1,2 @@
+# bash prep.sh id...  : build, playtest, code2, lint, copy
+for s in "$@"; do node build2.js scenes2/$s.js >/dev/null || { echo BUILDFAIL $s; continue; }; r=$(timeout 200 node playtest.js $s 2>&1 | tail -1); node mkcode.js $s >/dev/null; python3 -c "t=open('out2/$s.code.tsx').read().replace('void 0','undefined');open('out2/$s.code2.tsx','w').write(t.replace('\u00a0','\\\\u00a0'))"; l=$(grep -o '<[-.][0-9]\|?\.[0-9]' out2/$s.code2.tsx | head -3 | tr '\n' ' '); echo "$s $r lint[$l]"; cp scenes2/$s.js /mnt/project-files/animations/src/scenes2/; done

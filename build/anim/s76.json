@@ -1,0 +1,5 @@
+{"tab":"bf3683fb-7392","prose":"0d3d84c7-91b2","prefix":"mjarercr103","items":[
+["u7l14_recipe",".3072","**Watch it move: the three moves on M.** Find the determinant, swap the diagonal, negate the other two in place, then divide.","M with rows 7, 3 and 4, 2: det 2, adjugate rows 2, −3 and −4, 7, so M⁻¹ has rows 1, −3/2 and −2, 7/2"],
+["u7l14_why",".3531","**Watch it move: A times its adjugate.** The product fills in one entry at a time, using the matrix from Step 6.","A times its adjugate is 4I; dividing by the determinant 4 leaves I"],
+["u7l14_neg",".7993","**Watch it move: the worked example, sign by sign.** Every entry here is negative before the division.","det = (−4)(−2) − (6)(2) = −4; dividing the all-negative adjugate by −4 makes every entry positive"]
+]}

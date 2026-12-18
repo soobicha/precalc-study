@@ -1,0 +1,5 @@
+{"tab":"08d0b1a8-4d65","prose":"18f1d681-c491","prefix":"mvj9s2knhzd","items":[
+["u10l13_blow",".12553","**Watch it move: walk toward 4 from each side.** The top stays near −2 while the bottom shrinks to 0, so the values explode, and the sign of the bottom picks the direction.","(x − 6)/(x − 4): left of 4 heads to ∞, right of 4 heads to −∞."],
+["u10l13_sides",".3139","**Watch it move: trace graphs A, B and C toward x = 2.** Each side gets its own answer, and the two-sided limit exists as ∞ only when both sides agree.","A: ∞ and −∞, does not exist. B: ∞ on both sides, so ∞. C: −∞ and ∞, does not exist."],
+["u10l13_signs",".6238","**Watch it move: the sign table for Example 3.** One sign per piece on each side of 2, then the same check at −1.","(x − 3)/((x − 2)(x + 1)): four ends, two vertical asymptotes at x = −1 and x = 2."],
+["u10l13_tan",".6995","**Watch it move: tan x as the ray turns past 90°.** The red height stays near 1 while the blue width shrinks to 0 and then turns negative.","tan x = sin x / cos x: ∞ just below π/2 (90°), −∞ just above it."]]}

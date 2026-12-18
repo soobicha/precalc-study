@@ -1,0 +1,3540 @@
+[
+{
+"title": "Composite and inverse functions",
+"slug": "composite",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite",
+"lessons": [
+{
+"title": "Composing functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing",
+"items": [
+{
+"kind": "video",
+"title": "Intro to composing functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/v/function-composition",
+"yt": "wUNWjd4bMmw",
+"dur": 375
+},
+{
+"kind": "article",
+"title": "Intro to composing functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/a/introduction-to-function-composition"
+},
+{
+"kind": "article",
+"title": "Composing functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/a/finding-and-evaluating-composite-functions"
+},
+{
+"kind": "video",
+"title": "Evaluating composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/v/evaluating-composite-functions",
+"yt": "lxtlwnCV-HM",
+"dur": 250
+},
+{
+"kind": "exercise",
+"title": "Evaluate composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/e/evaluate-composite-functions-from-formulas"
+},
+{
+"kind": "video",
+"title": "Evaluating composite functions: using tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/v/evaluating-composite-functions-using-tables",
+"yt": "FR8JH6IldsE",
+"dur": 250
+},
+{
+"kind": "video",
+"title": "Evaluating composite functions: using graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/v/evaluating-composite-functions-using-graphs",
+"yt": "oORnGaJp1pk",
+"dur": 182
+},
+{
+"kind": "exercise",
+"title": "Evaluate composite functions: graphs & tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/e/evaluate-composite-functions-from-graphs-and-tables"
+},
+{
+"kind": "video",
+"title": "Finding composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/v/new-function-from-composition",
+"yt": "_b-2rZpX5z4",
+"dur": 177
+},
+{
+"kind": "exercise",
+"title": "Find composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/e/compose-functions"
+},
+{
+"kind": "video",
+"title": "Evaluating composite functions (advanced)",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/v/evaluating-composite-functions-example-1",
+"yt": "jlID_mIJXi4",
+"dur": 251
+}
+]
+},
+{
+"title": "Modeling with composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composite-modeling",
+"items": [
+{
+"kind": "video",
+"title": "Modeling with composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composite-modeling/v/modeling-with-composite-functions-examples",
+"yt": "pIMfRbznxKA",
+"dur": 403
+},
+{
+"kind": "video",
+"title": "Modeling with composite functions: skydiving",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composite-modeling/v/modeling-with-composite-functions",
+"yt": "UMTeKCLvv9E",
+"dur": 208
+},
+{
+"kind": "video",
+"title": "Meaningfully composing functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composite-modeling/v/meaningfully-composing-functions",
+"yt": "q9JGGVXdl9I",
+"dur": 221
+},
+{
+"kind": "exercise",
+"title": "Model with composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composite-modeling/e/modeling-with-composite-functions"
+}
+]
+},
+{
+"title": "Invertible functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:invertible",
+"items": [
+{
+"kind": "video",
+"title": "Determining if a function is invertible",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:invertible/v/determining-if-a-function-is-invertible",
+"yt": "dqCTAHHza10",
+"dur": 244
+},
+{
+"kind": "article",
+"title": "Intro to invertible functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:invertible/a/intro-to-invertible-functions"
+},
+{
+"kind": "exercise",
+"title": "Determine if a function is invertible",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:invertible/e/inverse-domain-range"
+},
+{
+"kind": "video",
+"title": "Restricting domains of functions to make them invertible",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:invertible/v/restricting-trig-function-domain",
+"yt": "tCV9VyIIaw0",
+"dur": 360
+},
+{
+"kind": "exercise",
+"title": "Restrict domains of functions to make them invertible",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:invertible/e/restrict-the-domains-of-functions"
+}
+]
+},
+{
+"title": "Inverse functions in graphs and tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:inverse-functions-in-graphs-and-tables",
+"items": [
+{
+"kind": "video",
+"title": "Reading inverse values from a graph",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:inverse-functions-in-graphs-and-tables/v/reading-inverse-values-from-a-graph",
+"yt": "nEWYKpTCX-U",
+"dur": 254
+},
+{
+"kind": "video",
+"title": "Reading inverse values from a table",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:inverse-functions-in-graphs-and-tables/v/reading-inverse-values-from-a-table",
+"yt": "ygVpyyASavk",
+"dur": 128
+},
+{
+"kind": "exercise",
+"title": "Inverse functions: graphs and tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:inverse-functions-in-graphs-and-tables/e/inverse-functions-graphs-and-tables"
+}
+]
+},
+{
+"title": "Verifying inverse functions by composition",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse",
+"items": [
+{
+"kind": "video",
+"title": "Verifying inverse functions from tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/v/verify-inverse-functions-from-tables",
+"yt": "UTUuyCXFAs4",
+"dur": 272
+},
+{
+"kind": "video",
+"title": "Using specific values to test for inverses",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/v/using-specific-values-to-test-for-inverses",
+"yt": "EYv2EoEFRbo",
+"dur": 213
+},
+{
+"kind": "video",
+"title": "Verifying inverse functions by composition",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/v/verifying-function-inverses-by-composition",
+"yt": "8GEGnSEJA2s",
+"dur": 401
+},
+{
+"kind": "video",
+"title": "Verifying inverse functions by composition: not inverse",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/v/composing-non-inverse-functions",
+"yt": "PJIL0kRHND0",
+"dur": 252
+},
+{
+"kind": "article",
+"title": "Verifying inverse functions by composition",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/a/verifying-inverse-functions-by-composition"
+},
+{
+"kind": "exercise",
+"title": "Verify inverse functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/e/inverses_of_functions"
+},
+{
+"kind": "article",
+"title": "Composite and inverse functions: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:verifying-inverse/a/composite-inverse-functions-faq"
+}
+]
+}
+]
+},
+{
+"title": "Trigonometry",
+"slug": "trig",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig",
+"lessons": [
+{
+"title": "Special trigonometric values in the first quadrant",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:special-trigonometric-values-in-the-first-quadrant",
+"items": [
+{
+"kind": "video",
+"title": "Cosine, sine and tangent of π/6 and π/3",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:special-trigonometric-values-in-the-first-quadrant/v/cosine-sine-and-tangent-of-6-and-3",
+"yt": "Tt_ATh5mCGw",
+"dur": 528
+},
+{
+"kind": "video",
+"title": "Trig values of π/4",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:special-trigonometric-values-in-the-first-quadrant/v/solving-triangle-unit-circle",
+"yt": "KoYZErFpZ5Q",
+"dur": 474
+},
+{
+"kind": "exercise",
+"title": "Trig values of π/6, π/4, and π/3",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:special-trigonometric-values-in-the-first-quadrant/e/trig-values-of-6-4-and-3"
+}
+]
+},
+{
+"title": "Trigonometric identities on the unit circle",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id",
+"items": [
+{
+"kind": "video",
+"title": "Sine & cosine identities: symmetry",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id/v/trigonometry-unit-circle-symmetry",
+"yt": "tzQ7arA917E",
+"dur": 478
+},
+{
+"kind": "video",
+"title": "Tangent identities: symmetry",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id/v/tan-symmetries-unit-circle",
+"yt": "k_wJsio68D4",
+"dur": 435
+},
+{
+"kind": "video",
+"title": "Sine & cosine identities: periodicity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id/v/trig-angle-rotations",
+"yt": "h-TPSylHrvE",
+"dur": 373
+},
+{
+"kind": "video",
+"title": "Tangent identities: periodicity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id/v/tan-periodicity",
+"yt": "C3HFAyigqoY",
+"dur": 242
+},
+{
+"kind": "exercise",
+"title": "Trig identities from reflections and rotations",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id/e/trig-identities-from-reflections-and-rotations"
+},
+{
+"kind": "exercise",
+"title": "Trig values of special angles",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:trig-id/e/trigonometric-functions-of-special-angles"
+}
+]
+},
+{
+"title": "Inverse trigonometric functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig",
+"items": [
+{
+"kind": "video",
+"title": "Intro to arcsine",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/v/inverse-trig-functions-arcsin",
+"yt": "JGU74wbZMLg",
+"dur": 636
+},
+{
+"kind": "video",
+"title": "Intro to arctangent",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/v/inverse-trig-functions-arctan",
+"yt": "Idxeo49szW0",
+"dur": 606
+},
+{
+"kind": "video",
+"title": "Intro to arccosine",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/v/inverse-trig-functions-arccos",
+"yt": "eTDaJ4ebK28",
+"dur": 818
+},
+{
+"kind": "exercise",
+"title": "Evaluate inverse trig functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/e/inverse_trig_functions"
+},
+{
+"kind": "video",
+"title": "Restricting domains of functions to make them invertible",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/v/restricting-trig-function-domain",
+"yt": "tCV9VyIIaw0",
+"dur": 360
+},
+{
+"kind": "video",
+"title": "Domain & range of inverse tangent function",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/v/inverse-tan-domain",
+"yt": "QGfdhqbilY8",
+"dur": 584
+},
+{
+"kind": "video",
+"title": "Using inverse trig functions with a calculator",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/v/inverse-tan-scenario",
+"yt": "MABWdzmZFIQ",
+"dur": 215
+},
+{
+"kind": "article",
+"title": "Inverse trigonometric functions review",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:inverse-trig/a/inverse-trigonometric-functions-review"
+}
+]
+},
+{
+"title": "Law of sines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-sines",
+"items": [
+{
+"kind": "video",
+"title": "Solving for a side with the law of sines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-sines/v/law-of-sines",
+"yt": "VjmFKle7xIw",
+"dur": 358
+},
+{
+"kind": "video",
+"title": "Solving for an angle with the law of sines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-sines/v/law-of-sines-example",
+"yt": "IJySBMtFlnQ",
+"dur": 334
+},
+{
+"kind": "exercise",
+"title": "Solve triangles using the law of sines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-sines/e/law_of_sines"
+},
+{
+"kind": "video",
+"title": "Proof of the law of sines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-sines/v/proof-law-of-sines",
+"yt": "APNkWrD-U1k",
+"dur": 394
+}
+]
+},
+{
+"title": "Law of cosines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-cosines",
+"items": [
+{
+"kind": "video",
+"title": "Solving for a side with the law of cosines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-cosines/v/law-of-cosines-example",
+"yt": "ZElOxG7_m3c",
+"dur": 278
+},
+{
+"kind": "video",
+"title": "Solving for an angle with the law of cosines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-cosines/v/law-of-cosines-missing-angle",
+"yt": "Ei54NnQ0FKs",
+"dur": 401
+},
+{
+"kind": "exercise",
+"title": "Solve triangles using the law of cosines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-cosines/e/law_of_cosines"
+},
+{
+"kind": "video",
+"title": "Proof of the law of cosines",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:law-of-cosines/v/law-of-cosines",
+"yt": "pGaDcOMdw48",
+"dur": 566
+}
+]
+},
+{
+"title": "Solving general triangles",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:solving-general-triangles",
+"items": [
+{
+"kind": "video",
+"title": "Trig word problem: stars",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:solving-general-triangles/v/law-of-cosines-word-problem",
+"yt": "6kGi1dvGZNY",
+"dur": 360
+},
+{
+"kind": "exercise",
+"title": "General triangle word problems",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:solving-general-triangles/e/law-of-sines-and-cosines-word-problems"
+},
+{
+"kind": "article",
+"title": "Laws of sines and cosines review",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:solving-general-triangles/a/laws-of-sines-and-cosines-review"
+}
+]
+},
+{
+"title": "Sinusoidal equations",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq",
+"items": [
+{
+"kind": "video",
+"title": "Solving sinusoidal equations of the form sin(x)=d",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/v/sine-solutions",
+"yt": "NC7iWEQ9Kug",
+"dur": 370
+},
+{
+"kind": "video",
+"title": "Cosine equation algebraic solution set",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/v/cosine-equation-algebraic-solution-set",
+"yt": "JoOfBpdaAiw",
+"dur": 373
+},
+{
+"kind": "video",
+"title": "Cosine equation solution set in an interval",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/v/cosine-equation-solution-set-in-an-interval",
+"yt": "0_4uTKBI99o",
+"dur": 382
+},
+{
+"kind": "video",
+"title": "Sine equation algebraic solution set",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/v/sine-equation-algebraic-solution-set",
+"yt": "ES15mSuqHM8",
+"dur": 336
+},
+{
+"kind": "video",
+"title": "Solving cos(θ)=1 and cos(θ)=-1",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/v/we-graph-of-cosine-function",
+"yt": "SdHwokUU8xI",
+"dur": 318
+},
+{
+"kind": "exercise",
+"title": "Solve sinusoidal equations (basic)",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/e/solve-basic-sinusoidal-equations"
+},
+{
+"kind": "exercise",
+"title": "Solve sinusoidal equations",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-eq/e/solve-advanced-sinusoidal-equations"
+}
+]
+},
+{
+"title": "Sinusoidal models",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-models",
+"items": [
+{
+"kind": "video",
+"title": "Interpreting solutions of trigonometric equations",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-models/v/interpreting-solutions-of-trigonometric-equations",
+"yt": "c-VkOXIGTqU",
+"dur": 249
+},
+{
+"kind": "exercise",
+"title": "Interpret solutions of trigonometric equations in context",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-models/e/interpret-solutions-of-trigonometric-equations-in-context"
+},
+{
+"kind": "video",
+"title": "Trig word problem: solving for temperature",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-models/v/inverse-trig-with-model",
+"yt": "2pwnr_soZEU",
+"dur": 503
+},
+{
+"kind": "exercise",
+"title": "Sinusoidal models word problems",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-models/e/inverse-trig-word-problems"
+},
+{
+"kind": "article",
+"title": "Trigonometric equations review",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:sinus-models/a/trigonometric-equations-review"
+}
+]
+},
+{
+"title": "Angle addition identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition",
+"items": [
+{
+"kind": "video",
+"title": "Trig angle addition identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/v/trigonometry-identity-review-fun",
+"yt": "a70-dYvDJZY",
+"dur": 667
+},
+{
+"kind": "video",
+"title": "Using the cosine angle addition identity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/v/cosine-addition-identity-example",
+"yt": "h0SNEO25vIw",
+"dur": 314
+},
+{
+"kind": "video",
+"title": "Using the cosine double-angle identity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/v/double-angle-formula-for-cosine-example-c",
+"yt": "D_smr0GBPvA",
+"dur": 208
+},
+{
+"kind": "exercise",
+"title": "Use the trig angle addition identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/e/trig_addition_identities"
+},
+{
+"kind": "video",
+"title": "Proof of the sine angle addition identity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/v/proof-angle-addition-sine",
+"yt": "R0EQg9vgbQw",
+"dur": 506
+},
+{
+"kind": "video",
+"title": "Proof of the cosine angle addition identity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/v/proof-angle-addition-cosine",
+"yt": "0VBQnR2h8XM",
+"dur": 362
+},
+{
+"kind": "video",
+"title": "Proof of the tangent angle sum and difference identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:angle-addition/v/proof-of-the-tangent-angle-sum-and-difference-identities",
+"yt": "nUlElr4LXz8",
+"dur": 415
+}
+]
+},
+{
+"title": "Using trigonometric identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id",
+"items": [
+{
+"kind": "video",
+"title": "Finding trig values using angle addition identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/v/sine-angle-addition-2",
+"yt": "2RbKfRfzD-M",
+"dur": 515
+},
+{
+"kind": "video",
+"title": "Using the tangent angle addition identity",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/v/using-the-tangent-angle-addition-identity",
+"yt": "4nPMCRuts9o",
+"dur": 389
+},
+{
+"kind": "exercise",
+"title": "Find trig values using angle addition identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/e/applying-angle-addition-formulas"
+},
+{
+"kind": "video",
+"title": "Using trig angle addition identities: finding side lengths",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/v/sin-angle-addition",
+"yt": "sI789G6FBb4",
+"dur": 320
+},
+{
+"kind": "video",
+"title": "Using trig angle addition identities: manipulating expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/v/cosine-angle-addition",
+"yt": "yV4Xa8Xtmrc",
+"dur": 372
+},
+{
+"kind": "video",
+"title": "Using trigonometric identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/v/examples-using-pythagorean-identities-to-simplify-trigonometric-expressions",
+"yt": "4OEeVLo5V1o",
+"dur": 187
+},
+{
+"kind": "article",
+"title": "Trig identity reference",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/a/trig-identity-reference"
+},
+{
+"kind": "article",
+"title": "Trigonometry: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:trig/x9e81a4f98389efdf:using-trig-id/a/trig-faq"
+}
+]
+}
+]
+},
+{
+"title": "Complex numbers",
+"slug": "complex",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex",
+"lessons": [
+{
+"title": "The complex plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-plane",
+"items": [
+{
+"kind": "video",
+"title": "Plotting numbers on the complex plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-plane/v/plotting-complex-numbers-on-the-complex-plane",
+"yt": "kGzXIbauGQk",
+"dur": 74
+},
+{
+"kind": "article",
+"title": "The complex plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-plane/a/the-complex-plane"
+},
+{
+"kind": "exercise",
+"title": "Plot numbers on the complex plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-plane/e/the_complex_plane"
+},
+{
+"kind": "exercise",
+"title": "Graphically add & subtract complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-plane/e/complex_plane_operations"
+}
+]
+},
+{
+"title": "Distance and midpoint of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-distance-midpoint",
+"items": [
+{
+"kind": "video",
+"title": "Distance & midpoint of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-distance-midpoint/v/complex-plane-distance-midpoint",
+"yt": "Efoeqb6tC88",
+"dur": 371
+},
+{
+"kind": "exercise",
+"title": "Distance of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-distance-midpoint/e/distance-and-midpoint-on-the-complex-plane"
+},
+{
+"kind": "exercise",
+"title": "Midpoint of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-distance-midpoint/e/find-the-midpoint-of-two-complex-numbers"
+}
+]
+},
+{
+"title": "Complex conjugates and dividing complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div",
+"items": [
+{
+"kind": "video",
+"title": "Intro to complex number conjugates",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div/v/complex-conjugates",
+"yt": "BZxZ_eEuJBM",
+"dur": 483
+},
+{
+"kind": "video",
+"title": "Complex number conjugates",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div/v/complex-conjugates-example",
+"yt": "dbxJ6LD0344",
+"dur": 241
+},
+{
+"kind": "exercise",
+"title": "Complex number conjugates",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div/e/find-conjugates-of-complex-numbers"
+},
+{
+"kind": "video",
+"title": "Dividing complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div/v/dividing-complex-numbers",
+"yt": "Z8j5RDOibV4",
+"dur": 298
+},
+{
+"kind": "exercise",
+"title": "Divide complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div/e/dividing_complex_numbers"
+},
+{
+"kind": "article",
+"title": "Dividing complex numbers review",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-div/a/dividing-complex-numbers-review"
+}
+]
+},
+{
+"title": "Identities with complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-id",
+"items": [
+{
+"kind": "video",
+"title": "Complex numbers & sum of squares factorization",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-id/v/factoring-sums-of-squares",
+"yt": "8TPofjGXDR4",
+"dur": 291
+},
+{
+"kind": "video",
+"title": "Factoring sum of squares",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-id/v/factoring-sum-of-squares",
+"yt": "C3QPTCwpIZo",
+"dur": 152
+},
+{
+"kind": "video",
+"title": "Factoring polynomials using complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-id/v/factoring-polynomials-using-complex-numbers",
+"yt": "9NhTVXhfqzU",
+"dur": 190
+},
+{
+"kind": "exercise",
+"title": "Factor polynomials: complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-id/e/equivalent-forms-of-expressions-with-complex-numbers"
+}
+]
+},
+{
+"title": "Modulus (absolute value) and argument (angle) of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle",
+"items": [
+{
+"kind": "video",
+"title": "Absolute value of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/v/absolute-value-of-a-complex-number",
+"yt": "yvzyC4VBpUU",
+"dur": 213
+},
+{
+"kind": "video",
+"title": "Complex numbers with the same modulus (absolute value)",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/v/complex-numbers-same-modulus",
+"yt": "uB5QDraFefs",
+"dur": 172
+},
+{
+"kind": "exercise",
+"title": "Modulus (absolute value) of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/e/absolute_value_of_complex_numbers"
+},
+{
+"kind": "video",
+"title": "Absolute value & angle of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/v/basic-complex-analysis",
+"yt": "FwuPXchH2rA",
+"dur": 784
+},
+{
+"kind": "exercise",
+"title": "Angle of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/e/find-the-angle-of-complex-numbers"
+},
+{
+"kind": "exercise",
+"title": "Complex numbers from absolute value & angle",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/e/find-complex-numbers-according-to-absolute-value-and-angle"
+},
+{
+"kind": "article",
+"title": "Complex number absolute value & angle review",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-abs-angle/a/complex-number-absolute-value-and-angle-review"
+}
+]
+},
+{
+"title": "Polar form of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-polar",
+"items": [
+{
+"kind": "video",
+"title": "Polar & rectangular forms of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-polar/v/polar-form-complex-number",
+"yt": "8RasCV_Lggg",
+"dur": 736
+},
+{
+"kind": "video",
+"title": "Converting a complex number from polar to rectangular form",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-polar/v/convert-complex-polar-to-rectangular",
+"yt": "auywa7dydAk",
+"dur": 159
+},
+{
+"kind": "exercise",
+"title": "Complex plane and polar form",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-polar/e/complex-plane-polar-form"
+},
+{
+"kind": "exercise",
+"title": "Polar & rectangular forms of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-polar/e/rectangular-and-polar-forms-of-complex-numbers"
+},
+{
+"kind": "article",
+"title": "Complex number forms review",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-polar/a/complex-number-forms-review"
+}
+]
+},
+{
+"title": "Graphically multiplying complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul",
+"items": [
+{
+"kind": "video",
+"title": "Multiplying complex numbers graphically example: -3i",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul/v/multiply-complex-graphically-3i",
+"yt": "fqwR6RNPJgc",
+"dur": 122
+},
+{
+"kind": "video",
+"title": "Multiplying complex numbers graphically example: -1-i",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul/v/multiply-complex-graphically-1-i",
+"yt": "ebEwF4kb6pI",
+"dur": 217
+},
+{
+"kind": "exercise",
+"title": "Graphically multiply complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul/e/graphically-multiply-complex-numbers"
+},
+{
+"kind": "article",
+"title": "Visualizing complex number multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul/a/visualizing-complex-multiplication"
+}
+]
+},
+{
+"title": "Multiplying and dividing complex numbers in polar form",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar",
+"items": [
+{
+"kind": "video",
+"title": "Multiplying complex numbers in polar form",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/v/multiply-complex-numbers-polar",
+"yt": "VkdXztTFsvM",
+"dur": 147
+},
+{
+"kind": "video",
+"title": "Dividing complex numbers in polar form",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/v/divide-complex-polar",
+"yt": "lyWaNZ1ERMw",
+"dur": 190
+},
+{
+"kind": "exercise",
+"title": "Multiply & divide complex numbers in polar form",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/e/multiplying_and_dividing_complex_number_polar_forms"
+},
+{
+"kind": "video",
+"title": "Taking and visualizing powers of a complex number",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/v/visualizing-powers-complex-number",
+"yt": "VZmnLQ3CMbE",
+"dur": 381
+},
+{
+"kind": "video",
+"title": "Complex number equations: x³=1",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/v/exponential-form-to-find-complex-roots",
+"yt": "N0Y8ia57C24",
+"dur": 713
+},
+{
+"kind": "article",
+"title": "Visualizing complex number powers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/a/visualizing-complex-powers"
+},
+{
+"kind": "exercise",
+"title": "Powers of complex numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/e/powers_of_complex_numbers_1"
+},
+{
+"kind": "article",
+"title": "Complex number polar form review",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:complex-mul-div-polar/a/complex-number-polar-form-review"
+}
+]
+},
+{
+"title": "The fundamental theorem of algebra",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:fta",
+"items": [
+{
+"kind": "video",
+"title": "The Fundamental theorem of Algebra",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:fta/v/fundamental-theorem-of-algebra-intro",
+"yt": "d8-LO6FCna0",
+"dur": 334
+},
+{
+"kind": "video",
+"title": "Quadratics & the Fundamental Theorem of Algebra",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:fta/v/fundamental-theorem-algebra-quadratic",
+"yt": "zNxEVaRbdus",
+"dur": 395
+},
+{
+"kind": "video",
+"title": "Number of possible real roots of a polynomial",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:fta/v/possible-real-roots",
+"yt": "_HFTRQRpzFM",
+"dur": 226
+},
+{
+"kind": "article",
+"title": "Complex numbers: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:complex/x9e81a4f98389efdf:fta/a/complex-numbers-faqs"
+}
+]
+}
+]
+},
+{
+"title": "Rational functions",
+"slug": "rational-functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions",
+"lessons": [
+{
+"title": "Reducing rational expressions to lowest terms",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:reducing-rational-expressions-to-lowest-terms",
+"items": [
+{
+"kind": "article",
+"title": "Intro to rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:reducing-rational-expressions-to-lowest-terms/a/intro-to-rational-expressions"
+},
+{
+"kind": "video",
+"title": "Reducing rational expressions to lowest terms",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:reducing-rational-expressions-to-lowest-terms/v/simplifying-rational-expressions-introduction",
+"yt": "7Uos1ED3KHI",
+"dur": 922
+},
+{
+"kind": "article",
+"title": "Reducing rational expressions to lowest terms",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:reducing-rational-expressions-to-lowest-terms/a/reducing-rational-expressions-to-lowest-terms"
+},
+{
+"kind": "exercise",
+"title": "Reduce rational expressions to lowest terms: Error analysis",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:reducing-rational-expressions-to-lowest-terms/e/simplifying_rational_expressions_1"
+},
+{
+"kind": "exercise",
+"title": "Reduce rational expressions to lowest terms",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:reducing-rational-expressions-to-lowest-terms/e/simplifying_rational_expressions_2"
+}
+]
+},
+{
+"title": "End behavior of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:end-behavior-of-rational-functions",
+"items": [
+{
+"kind": "video",
+"title": "End behavior of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:end-behavior-of-rational-functions/v/end-behavior-of-rational-functions",
+"yt": "Vtcmyr5IGYY",
+"dur": 607
+},
+{
+"kind": "exercise",
+"title": "End behavior of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:end-behavior-of-rational-functions/e/end-behavior-of-rational-functions"
+}
+]
+},
+{
+"title": "Discontinuities of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:discontinuities-of-rational-functions",
+"items": [
+{
+"kind": "video",
+"title": "Discontinuities of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:discontinuities-of-rational-functions/v/discontinuities-of-rational-functions",
+"yt": "qoMimDT7D8w",
+"dur": 406
+},
+{
+"kind": "exercise",
+"title": "Rational functions: zeros, asymptotes, and undefined points",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:discontinuities-of-rational-functions/e/points-of-discontinuity-of-rational-functions"
+}
+]
+},
+{
+"title": "Graphs of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions",
+"items": [
+{
+"kind": "video",
+"title": "Graphing rational functions according to asymptotes",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions/v/finding-asymptotes-example",
+"yt": "P0ZgqB44Do4",
+"dur": 682
+},
+{
+"kind": "video",
+"title": "Graphs of rational functions: y-intercept",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions/v/graphs-of-rational-functions-y-intercept",
+"yt": "YElHmwdbkzQ",
+"dur": 188
+},
+{
+"kind": "video",
+"title": "Graphs of rational functions: horizontal asymptote",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions/v/graphs-of-rational-functions-horizontal-asymptote",
+"yt": "qAfETdORmcw",
+"dur": 196
+},
+{
+"kind": "video",
+"title": "Graphs of rational functions: vertical asymptotes",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions/v/graphs-of-rational-functions-vertical-asymptotes",
+"yt": "-jXk1gl_sEo",
+"dur": 333
+},
+{
+"kind": "video",
+"title": "Graphs of rational functions: zeros",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions/v/graphs-of-rational-functions-zeros",
+"yt": "TX_mx3qULpw",
+"dur": 467
+},
+{
+"kind": "exercise",
+"title": "Graphs of rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:graphs-of-rational-functions/e/graphs-of-rational-functions"
+}
+]
+},
+{
+"title": "Modeling with rational functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions",
+"items": [
+{
+"kind": "video",
+"title": "Analyzing structure word problem: pet store (1 of 2)",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/dogs-cats-and-bears-in-a-pet-store-visual-argument",
+"yt": "glEP04Pzap8",
+"dur": 354
+},
+{
+"kind": "video",
+"title": "Analyzing structure word problem: pet store (2 of 2)",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/dogs-cats-and-bears-in-a-pet-store-analytic-argument",
+"yt": "mpHMuaVW0DI",
+"dur": 164
+},
+{
+"kind": "video",
+"title": "Combining mixtures example",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/combining-mixtures-example",
+"yt": "xMADEddxSEo",
+"dur": 348
+},
+{
+"kind": "video",
+"title": "Rational equations word problem: combined rates",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/applying-rational-equations-1",
+"yt": "gD7A1LA4jO8",
+"dur": 326
+},
+{
+"kind": "video",
+"title": "Rational equations word problem: combined rates (example 2)",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/applying-rational-equations-2",
+"yt": "E1j8W64NQ0Y",
+"dur": 360
+},
+{
+"kind": "exercise",
+"title": "Mixtures and combined rates word problems",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/e/mixtures-and-combined-rates-word-problems"
+},
+{
+"kind": "video",
+"title": "Rational equations word problem: eliminating solutions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/applying-rational-equations-3",
+"yt": "B0Z4s38YIgQ",
+"dur": 479
+},
+{
+"kind": "video",
+"title": "Reasoning about unknown variables",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/reasoning-through-inequality-expressions",
+"yt": "0_VaUYoNV7Y",
+"dur": 367
+},
+{
+"kind": "video",
+"title": "Reasoning about unknown variables: divisibility",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/using-expressions-to-understand-relationships",
+"yt": "zTLxxezKUT8",
+"dur": 218
+},
+{
+"kind": "video",
+"title": "Structure in rational expression",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:modeling-with-rational-functions/v/structure-in-rational-expression",
+"yt": "mNgW6SAQLhk",
+"dur": 281
+}
+]
+},
+{
+"title": "Multiplying and dividing rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:multiplying-and-dividing-rational-expressions",
+"items": [
+{
+"kind": "video",
+"title": "Multiplying & dividing rational expressions: monomials",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:multiplying-and-dividing-rational-expressions/v/multiplying-and-dividing-rational-expressions-monomial-numerator-denominator",
+"yt": "6nALFmvvgds",
+"dur": 356
+},
+{
+"kind": "video",
+"title": "Multiplying rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:multiplying-and-dividing-rational-expressions/v/multiplying-rational-expressions",
+"yt": "fjJ0C7-N-xU",
+"dur": 334
+},
+{
+"kind": "video",
+"title": "Dividing rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:multiplying-and-dividing-rational-expressions/v/dividing-rational-expressions",
+"yt": "0cmhBgQNGDI",
+"dur": 384
+},
+{
+"kind": "exercise",
+"title": "Multiply & divide rational expressions: Error analysis",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:multiplying-and-dividing-rational-expressions/e/multiplying_and_dividing_rational_expressions_1"
+},
+{
+"kind": "exercise",
+"title": "Multiply & divide rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:multiplying-and-dividing-rational-expressions/e/multiplying_and_dividing_rational_expressions_2"
+}
+]
+},
+{
+"title": "Adding and subtracting rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions",
+"items": [
+{
+"kind": "article",
+"title": "Intro to adding & subtracting rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/a/intro-to-adding-subtracting-rational-expressions"
+},
+{
+"kind": "video",
+"title": "Adding & subtracting rational expressions: like denominators",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/adding-and-subtracting-rational-expressions-with-like-denominators",
+"yt": "rmYlCuiC5uY",
+"dur": 225
+},
+{
+"kind": "video",
+"title": "Intro to adding rational expressions with unlike denominators",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/algebraic-expression-adding-fractions",
+"yt": "w7NhLkQynS8",
+"dur": 164
+},
+{
+"kind": "video",
+"title": "Adding rational expression: unlike denominators",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/adding-rational-expression-w-unlike-denominators",
+"yt": "DrE_iiw1Mvk",
+"dur": 311
+},
+{
+"kind": "video",
+"title": "Subtracting rational expressions: unlike denominators",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/subtracting-rational-expressions-w-unlike-denominators",
+"yt": "evmDZkDvlNw",
+"dur": 287
+},
+{
+"kind": "exercise",
+"title": "Add & subtract rational expressions (basic)",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/e/adding_and_subtracting_rational_expressions_2"
+},
+{
+"kind": "article",
+"title": "Adding & subtracting rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/a/adding-subtracting-rational-expressions-advanced"
+},
+{
+"kind": "video",
+"title": "Least common multiple of polynomials",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/least-common-multiples-of-polynomials",
+"yt": "Ws03IbNrjfM",
+"dur": 412
+},
+{
+"kind": "video",
+"title": "Subtracting rational expressions: factored denominators",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/subtracting-rational-expressions-w-factored-denominators",
+"yt": "j8cKFzj5V6g",
+"dur": 288
+},
+{
+"kind": "video",
+"title": "Subtracting rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/v/adding-and-subtracting-rational-expressions-3",
+"yt": "IKsi-DQU2zo",
+"dur": 276
+},
+{
+"kind": "exercise",
+"title": "Add & subtract rational expressions",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/e/adding_and_subtracting_rational_expressions_5"
+},
+{
+"kind": "article",
+"title": "Rational functions: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:rational-functions/x9e81a4f98389efdf:adding-and-subtracting-rational-expressions/a/rational-functions-faq"
+}
+]
+}
+]
+},
+{
+"title": "Conic sections",
+"slug": "conics",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics",
+"lessons": [
+{
+"title": "Introduction to conic sections",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:conics-intro",
+"items": [
+{
+"kind": "video",
+"title": "Intro to conic sections",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:conics-intro/v/introduction-to-conic-sections",
+"yt": "0A7RR0oy2ho",
+"dur": 658
+}
+]
+},
+{
+"title": "Center and radii of an ellipse",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii",
+"items": [
+{
+"kind": "video",
+"title": "Intro to ellipses",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/v/conic-sections-intro-to-ellipses",
+"yt": "lvAYFUIEpFI",
+"dur": 854
+},
+{
+"kind": "exercise",
+"title": "Graph & features of ellipses",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/e/center-and-radii-of-an-ellipse-and-its-graph"
+},
+{
+"kind": "exercise",
+"title": "Center & radii of ellipses from equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/e/equation_of_an_ellipse"
+},
+{
+"kind": "video",
+"title": "Ellipse standard equation from graph",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/v/ellipse-standard-equation-from-graph",
+"yt": "_JrQF8Rkaio",
+"dur": 215
+},
+{
+"kind": "video",
+"title": "Ellipse graph from standard equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/v/ellipse-graph-from-standard-equation",
+"yt": "h5dIVNjVjXg",
+"dur": 100
+},
+{
+"kind": "exercise",
+"title": "Ellipse standard equation & graph",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/e/equation-of-an-ellipse-from-its-graph"
+},
+{
+"kind": "article",
+"title": "Ellipse features review",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/a/ellipse-features-review"
+},
+{
+"kind": "article",
+"title": "Ellipse equation review",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-center-radii/a/ellipse-equation-review"
+}
+]
+},
+{
+"title": "Foci of an ellipse",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-foci",
+"items": [
+{
+"kind": "video",
+"title": "Foci of an ellipse from equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-foci/v/foci-of-an-ellipse",
+"yt": "QR2vxfwiHAU",
+"dur": 829
+},
+{
+"kind": "exercise",
+"title": "Foci of an ellipse from radii",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-foci/e/find-foci-of-ellipse-from-radii"
+},
+{
+"kind": "exercise",
+"title": "Foci of an ellipse from equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-foci/e/foci-of-ellipse-from-equation"
+},
+{
+"kind": "exercise",
+"title": "Equation of an ellipse from features",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-foci/e/equation-of-ellipse-from-foci"
+},
+{
+"kind": "article",
+"title": "Ellipse foci review",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:ellipse-foci/a/ellipse-foci-review"
+}
+]
+},
+{
+"title": "Introduction to hyperbolas",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-intro",
+"items": [
+{
+"kind": "video",
+"title": "Intro to hyperbolas",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-intro/v/conic-sections-intro-to-hyperbolas",
+"yt": "pzSyOTkAsY4",
+"dur": 814
+},
+{
+"kind": "video",
+"title": "Vertices & direction of a hyperbola",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-intro/v/vertices-and-direction-of-a-hyperbola",
+"yt": "oO3nWnJppqg",
+"dur": 315
+},
+{
+"kind": "video",
+"title": "Vertices & direction of a hyperbola (example 2)",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-intro/v/vertices-and-direction-of-a-hyperbola-2",
+"yt": "hnVFThmLW5Q",
+"dur": 141
+},
+{
+"kind": "exercise",
+"title": "Vertices & direction of a hyperbola",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-intro/e/vertices-and-direction-of-hyperbola"
+},
+{
+"kind": "video",
+"title": "Graphing hyperbolas (old example)",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-intro/v/conic-sections-hyperbolas-2",
+"yt": "hl58vTCqVIY",
+"dur": 450
+}
+]
+},
+{
+"title": "Foci of a hyperbola",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-foci",
+"items": [
+{
+"kind": "video",
+"title": "Foci of a hyperbola from equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-foci/v/foci-of-a-hyperbola",
+"yt": "S0Fd2Tg2v7M",
+"dur": 924
+},
+{
+"kind": "exercise",
+"title": "Foci of a hyperbola from equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-foci/e/foci-of-hyperbola-from-equation"
+},
+{
+"kind": "exercise",
+"title": "Equation of a hyperbola from features",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-foci/e/equation_of_a_hyperbola"
+},
+{
+"kind": "video",
+"title": "Proof of the hyperbola foci formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:hyperb-foci/v/proof-hyperbola-foci",
+"yt": "HPRFmu7JsKU",
+"dur": 890
+}
+]
+},
+{
+"title": "Hyperbolas not centered at the origin",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:non-origin-hyperb",
+"items": [
+{
+"kind": "video",
+"title": "Equation of a hyperbola not centered at the origin",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:non-origin-hyperb/v/conic-sections-hyperbolas-3",
+"yt": "lGQw-W1PxBE",
+"dur": 629
+},
+{
+"kind": "article",
+"title": "Conic sections: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:conics/x9e81a4f98389efdf:non-origin-hyperb/a/conic-sections-faq"
+}
+]
+}
+]
+},
+{
+"title": "Vectors",
+"slug": "vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors",
+"lessons": [
+{
+"title": "Vectors introduction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vectors-intro",
+"items": [
+{
+"kind": "video",
+"title": "Intro to vectors and scalars",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vectors-intro/v/introduction-to-vectors-and-scalars",
+"yt": "ihNZlp7iUHE",
+"dur": 519
+},
+{
+"kind": "video",
+"title": "Representing quantities with vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vectors-intro/v/representing-quantities-with-vectors",
+"yt": "TCOQzIONaz8",
+"dur": 166
+},
+{
+"kind": "video",
+"title": "Interpreting statements about vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vectors-intro/v/interpreting-statements-about-vectors",
+"yt": "eA2AW5F4N_M",
+"dur": 158
+},
+{
+"kind": "exercise",
+"title": "Vectors intro",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vectors-intro/e/equivalent-vectors"
+}
+]
+},
+{
+"title": "Vector components",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-components",
+"items": [
+{
+"kind": "video",
+"title": "Introduction to vector components",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-components/v/introduction-to-vector-components",
+"yt": "hJkKADcQWj0",
+"dur": 316
+},
+{
+"kind": "video",
+"title": "Finding the components of a vector",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-components/v/example-finding-components-of-a-vector",
+"yt": "BmDph4uNfPI",
+"dur": 198
+},
+{
+"kind": "video",
+"title": "Comparing the components of vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-components/v/example-comparing-x-components-of-vectors",
+"yt": "v7ZZ1ctT1k0",
+"dur": 175
+},
+{
+"kind": "exercise",
+"title": "Components of vectors from endpoints",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-components/e/components_of_vectors"
+}
+]
+},
+{
+"title": "Magnitude of vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-mag",
+"items": [
+{
+"kind": "video",
+"title": "Vector magnitude from graph",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-mag/v/example-calcuating-magnitude-of-vector-from-graph",
+"yt": "-U53eHKCLcg",
+"dur": 218
+},
+{
+"kind": "video",
+"title": "Vector magnitude from components",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-mag/v/finding-vector-magnitude-from-components",
+"yt": "qMZnsj4ZO9g",
+"dur": 186
+},
+{
+"kind": "video",
+"title": "Vector magnitude from initial & terminal points",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-mag/v/vector-magnitude-from-initial-and-terminal-points",
+"yt": "jfaSZhNFEOE",
+"dur": 323
+},
+{
+"kind": "exercise",
+"title": "Magnitude of vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-mag/e/magnitude-of-vectors"
+}
+]
+},
+{
+"title": "Scalar multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:scalar-mul",
+"items": [
+{
+"kind": "video",
+"title": "Scalar multiplication: component form",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:scalar-mul/v/understanding-multiplying-vectors-by-scalars",
+"yt": "JuTvjQgpUMQ",
+"dur": 342
+},
+{
+"kind": "video",
+"title": "Scalar multiplication: magnitude and direction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:scalar-mul/v/examples-from-understanding-scalar-multiplication-exercise",
+"yt": "kLLsJXc1E1E",
+"dur": 293
+},
+{
+"kind": "exercise",
+"title": "Scalar multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:scalar-mul/e/scaling_vectors"
+}
+]
+},
+{
+"title": "Vector addition and subtraction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub",
+"items": [
+{
+"kind": "video",
+"title": "Adding & subtracting vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/v/adding-and-subtracting-vectors",
+"yt": "VgqsM-XdBD0",
+"dur": 462
+},
+{
+"kind": "video",
+"title": "Adding & subtracting vectors end-to-end",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/v/visually-adding-and-subtracting-vectors",
+"yt": "BsBH8nAv5l4",
+"dur": 382
+},
+{
+"kind": "video",
+"title": "Parallelogram rule for vector addition",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/v/parallelogram-rule-for-vector-addition",
+"yt": "Mep0foZMOCg",
+"dur": 140
+},
+{
+"kind": "exercise",
+"title": "Add vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/e/adding_vectors"
+},
+{
+"kind": "video",
+"title": "Subtracting vectors end-to-end",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/v/subtracting-vectors-exercise-example",
+"yt": "coDfeoi2zcQ",
+"dur": 104
+},
+{
+"kind": "video",
+"title": "Subtracting vectors with parallelogram rule",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/v/subtracting-vectors-with-parallelogram-rule",
+"yt": "4mRDJf6tShs",
+"dur": 166
+},
+{
+"kind": "exercise",
+"title": "Subtract vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/e/graphically-adding-and-subtracting-vectors"
+},
+{
+"kind": "video",
+"title": "Vector addition & magnitude",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vector-add-sub/v/mag-vec-sums",
+"yt": "0t8W4JFpP2M",
+"dur": 330
+}
+]
+},
+{
+"title": "Direction of vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:magnitude-direction",
+"items": [
+{
+"kind": "video",
+"title": "Direction of vectors from components: 1st & 2nd quadrants",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:magnitude-direction/v/angles-of-vectors-from-components",
+"yt": "A3OuFLHum6w",
+"dur": 541
+},
+{
+"kind": "video",
+"title": "Direction of vectors from components: 3rd & 4th quadrants",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:magnitude-direction/v/more-examples-finding-vector-angles",
+"yt": "EX0Ha42WQ24",
+"dur": 402
+},
+{
+"kind": "exercise",
+"title": "Direction of vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:magnitude-direction/e/direction-angles"
+}
+]
+},
+{
+"title": "Vector components from magnitude and direction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:component-form",
+"items": [
+{
+"kind": "video",
+"title": "Vector components from magnitude & direction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:component-form/v/vector-components-from-magnitude-and-direction",
+"yt": "MkFbisCyjFc",
+"dur": 616
+},
+{
+"kind": "exercise",
+"title": "Vector components from magnitude & direction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:component-form/e/converting-from-magnitude-and-direction-form-to-component-form"
+},
+{
+"kind": "video",
+"title": "Vector components from magnitude & direction: word problem",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:component-form/v/vector-component-in-direction",
+"yt": "9A8wM1UMLyo",
+"dur": 536
+},
+{
+"kind": "article",
+"title": "Vector components from magnitude & direction (advanced)",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:component-form/a/vector-component-form-no-direction-angle"
+},
+{
+"kind": "article",
+"title": "Converting between vector components and magnitude & direction review",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:component-form/a/vector-magnitude-and-direction-review"
+}
+]
+},
+{
+"title": "Adding vectors in magnitude and direction form",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-add-mag-dir",
+"items": [
+{
+"kind": "video",
+"title": "Adding vectors in magnitude and direction form",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-add-mag-dir/v/adding-vectors-in-magnitude-and-direction-form",
+"yt": "yFPfO_eHJdY",
+"dur": 501
+},
+{
+"kind": "exercise",
+"title": "Add vectors: magnitude & direction",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-add-mag-dir/e/adding-vectors-in-magnitude-and-direction-form-2"
+}
+]
+},
+{
+"title": "Vectors word problems",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-models",
+"items": [
+{
+"kind": "video",
+"title": "Vector word problem: resultant velocity",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-models/v/vector-word-problem-resultant-velocity",
+"yt": "Neon4dpvmUk",
+"dur": 617
+},
+{
+"kind": "video",
+"title": "Vector word problem: hiking",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-models/v/adding-displacement-vectors",
+"yt": "cf1-CwrDwrA",
+"dur": 416
+},
+{
+"kind": "video",
+"title": "Vector word problem: resultant force",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-models/v/vector-word-problem-resultant-force",
+"yt": "Ga1Di84GcgM",
+"dur": 432
+},
+{
+"kind": "exercise",
+"title": "Vector word problems",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-models/e/vector-word-problems"
+},
+{
+"kind": "article",
+"title": "Vectors: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:vectors/x9e81a4f98389efdf:vec-models/a/vectors-faq"
+}
+]
+}
+]
+},
+{
+"title": "Matrices",
+"slug": "matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices",
+"lessons": [
+{
+"title": "Introduction to matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:mat-intro",
+"items": [
+{
+"kind": "video",
+"title": "Intro to matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:mat-intro/v/introduction-to-the-matrix",
+"yt": "0oGJTQCy4cQ",
+"dur": 269
+},
+{
+"kind": "article",
+"title": "Intro to matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:mat-intro/a/intro-to-matrices"
+}
+]
+},
+{
+"title": "Using matrices to represent data",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:model-situations-with-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Using matrices to represent data: Networks",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:model-situations-with-matrices/v/using-matrices-to-represent-data-networks",
+"yt": "IxmFLAPSx5I",
+"dur": 340
+},
+{
+"kind": "video",
+"title": "Using matrices to represent data: Payoffs",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:model-situations-with-matrices/v/using-matrices-to-represent-data-payoffs",
+"yt": "2ObBIZoZnJ0",
+"dur": 403
+},
+{
+"kind": "exercise",
+"title": "Use matrices to represent data",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:model-situations-with-matrices/e/use-matrices-to-represent-data"
+}
+]
+},
+{
+"title": "Multiplying matrices by scalars",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-scalars",
+"items": [
+{
+"kind": "video",
+"title": "Multiplying matrices by scalars",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-scalars/v/scalar-multiplication",
+"yt": "TbaltFbJ3wE",
+"dur": 138
+},
+{
+"kind": "article",
+"title": "Multiplying matrices by scalars",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-scalars/a/multiplying-matrices-by-scalars"
+},
+{
+"kind": "exercise",
+"title": "Multiply matrices by scalars",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-scalars/e/scalar_matrix_multiplication"
+}
+]
+},
+{
+"title": "Adding and subtracting matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:adding-and-subtracting-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Adding matrices (with -1 scalar also)",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:adding-and-subtracting-matrices/v/matrix-addition-and-subtraction-1",
+"yt": "WR9qCSXJlyY",
+"dur": 335
+},
+{
+"kind": "article",
+"title": "Adding & subtracting matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:adding-and-subtracting-matrices/a/adding-and-subtracting-matrices"
+},
+{
+"kind": "exercise",
+"title": "Add & subtract matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:adding-and-subtracting-matrices/e/matrix_addition_and_subtraction"
+}
+]
+},
+{
+"title": "Properties of matrix addition & scalar multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-addition-and-scalar-multiplication",
+"items": [
+{
+"kind": "article",
+"title": "Intro to zero matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-addition-and-scalar-multiplication/a/intro-to-zero-matrices"
+},
+{
+"kind": "article",
+"title": "Properties of matrix addition",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-addition-and-scalar-multiplication/a/properties-of-matrix-addition"
+},
+{
+"kind": "article",
+"title": "Properties of matrix scalar multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-addition-and-scalar-multiplication/a/properties-of-matrix-scalar-multiplication"
+}
+]
+},
+{
+"title": "Using matrices to manipulate data",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-manipulate-data",
+"items": [
+{
+"kind": "video",
+"title": "Using matrices to manipulate data: Pet store",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-manipulate-data/v/using-matrices-to-manipulate-data-pet-store",
+"yt": "g-ljbR62EAQ",
+"dur": 246
+},
+{
+"kind": "video",
+"title": "Using matrices to manipulate data: Game show",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-manipulate-data/v/using-matrices-to-manipulate-data-game-show",
+"yt": "NKG6DifB3OA",
+"dur": 216
+},
+{
+"kind": "exercise",
+"title": "Use matrices to manipulate data",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-manipulate-data/e/use-matrices-to-manipulate-data"
+}
+]
+},
+{
+"title": "Matrices as transformations of the plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations",
+"items": [
+{
+"kind": "video",
+"title": "Matrices as transformations of the plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/v/matrices-as-transformations-of-the-plane",
+"yt": "PtjdhADnJi4",
+"dur": 492
+},
+{
+"kind": "video",
+"title": "Working with matrices as transformations of the plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/v/working-with-matrices-as-transformations-of-the-plane",
+"yt": "vCkvVAvmJwY",
+"dur": 255
+},
+{
+"kind": "video",
+"title": "Intro to determinant notation and computation",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/v/intro-to-determinants",
+"yt": "ZAkmBOCiNqU",
+"dur": 206
+},
+{
+"kind": "video",
+"title": "Interpreting determinants in terms of area",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/v/interpreting-determinants-in-terms-of-area",
+"yt": "ER_96Mx-KEE",
+"dur": 259
+},
+{
+"kind": "video",
+"title": "Finding area of figure after transformation using determinant",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/v/finding-area-of-figure-after-transformation-using-determinant",
+"yt": "aVuCoUxt3vc",
+"dur": 127
+},
+{
+"kind": "exercise",
+"title": "Understand matrices as transformations of the plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/e/transformation-matrices-1"
+},
+{
+"kind": "video",
+"title": "Proof: Matrix determinant gives area of image of unit square under mapping",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/v/proof-matrix-determinant-gives-area-of-image-of-unit-square-under-mapping",
+"yt": "_OiMiQGKvvc",
+"dur": 259
+},
+{
+"kind": "article",
+"title": "Matrices as transformations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/a/matrices-as-transformations"
+},
+{
+"kind": "article",
+"title": "Matrix from visual representation of transformation",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:matrices-as-transformations/a/practice-associating-matrices-with-transformations"
+}
+]
+},
+{
+"title": "Using matrices to transform the plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-transform-the-plane",
+"items": [
+{
+"kind": "video",
+"title": "Using matrices to transform the plane: Mapping a vector",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-transform-the-plane/v/using-matrices-to-transform-the-plane-mapping-a-vector",
+"yt": "TuDYc-8L2Bw",
+"dur": 255
+},
+{
+"kind": "video",
+"title": "Using matrices to transform the plane: Composing matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-transform-the-plane/v/using-matrices-to-transform-the-plane-composing-matrices",
+"yt": "OzoEqs1f1S8",
+"dur": 317
+},
+{
+"kind": "exercise",
+"title": "Use matrices to transform the plane",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:using-matrices-to-transform-the-plane/e/use-matrices-to-transform-the-plane"
+}
+]
+},
+{
+"title": "Transforming 3D and 4D vectors with matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:transforming-3d-and-4d-vectors-with-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Using matrices to transform a 4D vector",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:transforming-3d-and-4d-vectors-with-matrices/v/using-matrices-to-transform-a-4d-vector",
+"yt": "Foy8cAMqnAo",
+"dur": 379
+},
+{
+"kind": "video",
+"title": "Composing 3x3 matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:transforming-3d-and-4d-vectors-with-matrices/v/composing-3x3-matrices",
+"yt": "2O18RbWmrYA",
+"dur": 218
+},
+{
+"kind": "exercise",
+"title": "Use matrices to transform 3D and 4D vectors",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:transforming-3d-and-4d-vectors-with-matrices/e/multiplying_a_matrix_by_a_vector"
+}
+]
+},
+{
+"title": "Multiplying matrices by matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Intro to matrix multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-matrices/v/matrix-multiplication-intro",
+"yt": "kT4Mp9EdVqs",
+"dur": 386
+},
+{
+"kind": "article",
+"title": "Multiplying matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-matrices/a/multiplying-matrices"
+},
+{
+"kind": "video",
+"title": "Multiplying matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-matrices/v/multiplying-a-matrix-by-a-matrix",
+"yt": "OMA2Mwo0aZg",
+"dur": 330
+},
+{
+"kind": "exercise",
+"title": "Multiply matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:multiplying-matrices-by-matrices/e/multiplying_a_matrix_by_a_matrix"
+}
+]
+},
+{
+"title": "Properties of matrix multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication",
+"items": [
+{
+"kind": "video",
+"title": "Defined matrix operations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/defined-and-undefined-matrix-operations",
+"yt": "O1-9f1g0OsI",
+"dur": 212
+},
+{
+"kind": "article",
+"title": "Matrix multiplication dimensions",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/a/matrix-multiplication-dimensions"
+},
+{
+"kind": "video",
+"title": "Intro to identity matrix",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/identity-matrix",
+"yt": "3cnIa0fYJkY",
+"dur": 479
+},
+{
+"kind": "article",
+"title": "Intro to identity matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/a/intro-to-identity-matrices"
+},
+{
+"kind": "video",
+"title": "Dimensions of identity matrix",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/identity-matrix-dimensions",
+"yt": "l7p1X5pdDoc",
+"dur": 224
+},
+{
+"kind": "video",
+"title": "Is matrix multiplication commutative?",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/commutative-property-matrix-multiplication",
+"yt": "z-SU7P-gIoQ",
+"dur": 452
+},
+{
+"kind": "video",
+"title": "Associative property of matrix multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/associative-property-matrix-multiplication",
+"yt": "8Ryfe82DTcM",
+"dur": 517
+},
+{
+"kind": "video",
+"title": "Zero matrix & matrix multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/zero-matrix",
+"yt": "LOf8bfjiLow",
+"dur": 282
+},
+{
+"kind": "article",
+"title": "Properties of matrix multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/a/properties-of-matrix-multiplication"
+},
+{
+"kind": "video",
+"title": "Using properties of matrix operations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/matrix-expressions",
+"yt": "OjF765iVuF8",
+"dur": 210
+},
+{
+"kind": "video",
+"title": "Using identity & zero matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:properties-of-matrix-multiplication/v/identity-zero-matrix-equation",
+"yt": "ikadoCpDNT8",
+"dur": 238
+}
+]
+},
+{
+"title": "Representing systems of equations with matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:representing-systems-with-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Representing systems of equations with matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:representing-systems-with-matrices/v/representing-systems-of-equations-with-matrices",
+"yt": "V8lIpRHjthk",
+"dur": 410
+},
+{
+"kind": "video",
+"title": "Representing systems of any number of equations with matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:representing-systems-with-matrices/v/representing-systems-of-any-number-of-equations-with-matrices",
+"yt": "lVle8hJTZAk",
+"dur": 289
+},
+{
+"kind": "exercise",
+"title": "Use matrices to represent systems of equations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:representing-systems-with-matrices/e/writing-systems-of-equations-as-matrix-equations"
+}
+]
+},
+{
+"title": "Introduction to matrix inverses",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses",
+"items": [
+{
+"kind": "video",
+"title": "Inverse matrix introduction",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses/v/inverse-matrix-introduction",
+"yt": "sT9IgHjjhiY",
+"dur": 410
+},
+{
+"kind": "video",
+"title": "Invertible matrices and determinants",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses/v/invertible-matrices-and-determinants",
+"yt": "GuFvSwriy1Q",
+"dur": 282
+},
+{
+"kind": "video",
+"title": "Invertible matrices and transformations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses/v/invertible-matrices-and-transformations",
+"yt": "S278zOWSsZM",
+"dur": 368
+},
+{
+"kind": "video",
+"title": "Inverse matrices and matrix equations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses/v/inverse-matrices-and-matrix-equations",
+"yt": "a2S0kuXO3gE",
+"dur": 450
+},
+{
+"kind": "exercise",
+"title": "Determine invertible matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses/e/determine-invertibile-2x2-matrices"
+}
+]
+},
+{
+"title": "Finding inverses of 2x2 matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:practice-finding-inverses-of-2x2-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Finding inverses of 2x2 matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:practice-finding-inverses-of-2x2-matrices/v/inverse-of-a-2x2-matrix",
+"yt": "01c12NaUQDw",
+"dur": 168
+},
+{
+"kind": "exercise",
+"title": "Find the inverse of a 2x2 matrix",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:practice-finding-inverses-of-2x2-matrices/e/matrix_inverse_2x2"
+}
+]
+},
+{
+"title": "Solving linear systems with matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:solving-equations-with-inverse-matrices",
+"items": [
+{
+"kind": "video",
+"title": "Solving linear systems with matrices",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:solving-equations-with-inverse-matrices/v/solving-matrix-equation",
+"yt": "0_DYEFtlCiM",
+"dur": 400
+},
+{
+"kind": "exercise",
+"title": "Use matrices to solve systems of equations",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:solving-equations-with-inverse-matrices/e/use-matrices-to-solve-systems-of-equations"
+},
+{
+"kind": "article",
+"title": "Matrices: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:solving-equations-with-inverse-matrices/a/matrices-faq"
+}
+]
+}
+]
+},
+{
+"title": "Probability and combinatorics",
+"slug": "prob-comb",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb",
+"lessons": [
+{
+"title": "Venn diagrams and the addition rule",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:addition-rule-prob-precalc",
+"items": [
+{
+"kind": "video",
+"title": "Probability with Venn diagrams",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:addition-rule-prob-precalc/v/probability-with-playing-cards-and-venn-diagrams",
+"yt": "obZzOq_wSCg",
+"dur": 602
+},
+{
+"kind": "video",
+"title": "Addition rule for probability",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:addition-rule-prob-precalc/v/addition-rule-for-probability",
+"yt": "QE2uR6Z-NcU",
+"dur": 643
+},
+{
+"kind": "article",
+"title": "Addition rule for probability (basic)",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:addition-rule-prob-precalc/a/addition-rule-for-probability-basic"
+},
+{
+"kind": "exercise",
+"title": "Two-way tables, Venn diagrams, and probability",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:addition-rule-prob-precalc/e/two-way-tables-venn-diagrams-probability"
+}
+]
+},
+{
+"title": "Multiplication rule for probabilities",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule",
+"items": [
+{
+"kind": "video",
+"title": "Compound probability of independent events",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/v/compound-probability-of-independent-events",
+"yt": "xSc4oLA9e8o",
+"dur": 360
+},
+{
+"kind": "video",
+"title": "Independent events example: test taking",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/v/independent-events-2",
+"yt": "VWAfEbgf1Po",
+"dur": 284
+},
+{
+"kind": "video",
+"title": "General multiplication rule example: independent events",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/v/general-multiplication-example-independent",
+"yt": "OqbkCYy37hI",
+"dur": 149
+},
+{
+"kind": "video",
+"title": "Dependent probability introduction",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/v/introduction-to-dependent-probability",
+"yt": "VjLEoo3hIoM",
+"dur": 398
+},
+{
+"kind": "video",
+"title": "General multiplication rule example: dependent events",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/v/general-multiplication-rule-example-dependent",
+"yt": "iyQNk090FGM",
+"dur": 159
+},
+{
+"kind": "exercise",
+"title": "Probability with general multiplication rule",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/e/probability-general-multiplication"
+},
+{
+"kind": "video",
+"title": "Interpreting general multiplication rule",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/v/interpreting-general-multiplication-rule",
+"yt": "yTJawPRzCzI",
+"dur": 291
+},
+{
+"kind": "exercise",
+"title": "Interpret probabilities of compound events",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:compound-probability-of-ind-events-using-mult-rule/e/interpret-probabilities-compound-events"
+}
+]
+},
+{
+"title": "Permutations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc",
+"items": [
+{
+"kind": "video",
+"title": "Factorial and counting seat arrangements",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/v/factorial-and-counting-seat-arrangements",
+"yt": "eoxbgUIYhHo",
+"dur": 333
+},
+{
+"kind": "video",
+"title": "Permutation formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/v/permutation-formula",
+"yt": "DROZVHObeko",
+"dur": 455
+},
+{
+"kind": "video",
+"title": "Possible three letter words",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/v/possible-three-letter-words",
+"yt": "VYbqG2NuOo8",
+"dur": 339
+},
+{
+"kind": "video",
+"title": "Zero factorial or 0!",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/v/zero-factorial-or-0",
+"yt": "HGoZfzz6dU0",
+"dur": 290
+},
+{
+"kind": "video",
+"title": "Ways to arrange colors",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/v/permutations-and-combinations-1",
+"yt": "oQpKtm5TtxU",
+"dur": 225
+},
+{
+"kind": "video",
+"title": "Ways to pick officers",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/v/permutations-and-combinations-2",
+"yt": "v9NLtiVt3XY",
+"dur": 139
+},
+{
+"kind": "exercise",
+"title": "Permutations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinatorics-precalc/e/permutations_1"
+}
+]
+},
+{
+"title": "Combinations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinations",
+"items": [
+{
+"kind": "video",
+"title": "Intro to combinations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinations/v/introduction-to-combinations",
+"yt": "iKy-d5_erhI",
+"dur": 378
+},
+{
+"kind": "video",
+"title": "Combination formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinations/v/combination-formula",
+"yt": "p8vIcmr_Pqo",
+"dur": 677
+},
+{
+"kind": "video",
+"title": "Handshaking combinations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinations/v/handshaking-combinations",
+"yt": "boH4l1SgJbM",
+"dur": 449
+},
+{
+"kind": "video",
+"title": "Combination example: 9 card hands",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinations/v/permutations-and-combinations-3",
+"yt": "SbpoyXTpC84",
+"dur": 462
+},
+{
+"kind": "exercise",
+"title": "Combinations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:combinations/e/combinations_1"
+}
+]
+},
+{
+"title": "Probability using combinatorics",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc",
+"items": [
+{
+"kind": "video",
+"title": "Probability using combinations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/probability-using-combinations",
+"yt": "Xqfcy1rqMbI",
+"dur": 550
+},
+{
+"kind": "video",
+"title": "Example: Lottery probability",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/permutations-and-combinations-4",
+"yt": "DIjlllgq3dc",
+"dur": 310
+},
+{
+"kind": "video",
+"title": "Example: Different ways to pick officers",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/probability-of-dependent-events",
+"yt": "l9ft9jpriNA",
+"dur": 143
+},
+{
+"kind": "video",
+"title": "Probability with permutations & combinations example: taste testing",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/probability-permutations-combinations-taste-testing",
+"yt": "C6gQZ7qKtdM",
+"dur": 226
+},
+{
+"kind": "video",
+"title": "Probability with combinations example: choosing groups",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/probability-combinations-choosing-groups",
+"yt": "gy8E0-wf4a0",
+"dur": 219
+},
+{
+"kind": "video",
+"title": "Probability with combinations example: choosing cards",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/probability-combinations-example-choosing-cards",
+"yt": "Tp-SjgG11G8",
+"dur": 149
+},
+{
+"kind": "exercise",
+"title": "Probability with permutations and combinations",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/e/probability_with_perm_comb"
+},
+{
+"kind": "video",
+"title": "Mega millions jackpot probability",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:prob-combinatorics-precalc/v/mega-millions-jackpot-probability",
+"yt": "gyqodNhM3EU",
+"dur": 330
+}
+]
+},
+{
+"title": "Probability distributions introduction",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:probability-distributions-introduction",
+"items": [
+{
+"kind": "video",
+"title": "Constructing a probability distribution for random variable",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:probability-distributions-introduction/v/discrete-probability-distribution",
+"yt": "cqK3uRoPtk0",
+"dur": 408
+},
+{
+"kind": "video",
+"title": "Valid discrete probability distribution examples",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:probability-distributions-introduction/v/valid-discrete-probability-distribution-examples",
+"yt": "uXtxKxYl1Iw",
+"dur": 240
+},
+{
+"kind": "exercise",
+"title": "Graph probability distributions",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:probability-distributions-introduction/e/graph-probability-distributions"
+},
+{
+"kind": "video",
+"title": "Probability with discrete random variable example",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:probability-distributions-introduction/v/example-analyzing-discrete-probability-distribution",
+"yt": "d2STHFVHGAg",
+"dur": 230
+},
+{
+"kind": "exercise",
+"title": "Probability with discrete random variables",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:probability-distributions-introduction/e/probability-discrete-random-variables"
+}
+]
+},
+{
+"title": "Theoretical & empirical probability distributions",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:theoretical-empirical-probability-distributions",
+"items": [
+{
+"kind": "video",
+"title": "Theoretical probability distribution example: tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:theoretical-empirical-probability-distributions/v/theoretical-probability-distribution-example-tables",
+"yt": "hA8VmhkKEJo",
+"dur": 195
+},
+{
+"kind": "video",
+"title": "Theoretical probability distribution example: multiplication",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:theoretical-empirical-probability-distributions/v/theoretical-probability-distribution-example-multiplication",
+"yt": "2jExPaoTrQE",
+"dur": 205
+},
+{
+"kind": "exercise",
+"title": "Develop probability distributions: Theoretical probabilities",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:theoretical-empirical-probability-distributions/e/probability-distributions-theoretical"
+},
+{
+"kind": "video",
+"title": "Probability distributions from empirical data",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:theoretical-empirical-probability-distributions/v/probability-distributions-empirical-data",
+"yt": "wztjEa7893c",
+"dur": 172
+},
+{
+"kind": "exercise",
+"title": "Develop probability distributions: Empirical probabilities",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:theoretical-empirical-probability-distributions/e/probability-distributions-empirical"
+}
+]
+},
+{
+"title": "Decisions with probability",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:decisions-with-probability",
+"items": [
+{
+"kind": "video",
+"title": "Using probabilities to make fair decisions example",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:decisions-with-probability/v/probabilities-fair-decisions-example",
+"yt": "Z_5f3kys52o",
+"dur": 214
+},
+{
+"kind": "exercise",
+"title": "Use probabilities to make fair decisions",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:decisions-with-probability/e/use-probabilities-fair-decisions"
+}
+]
+},
+{
+"title": "Expected value",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value",
+"items": [
+{
+"kind": "video",
+"title": "Mean (expected value) of a discrete random variable",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/v/expected-value-of-a-discrete-random-variable",
+"yt": "qafPcWNUiM8",
+"dur": 272
+},
+{
+"kind": "exercise",
+"title": "Mean (expected value) of a discrete random variable",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/e/mean-expected-value-discrete-random-variable"
+},
+{
+"kind": "video",
+"title": "Interpreting expected value",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/v/interpreting-expected-value",
+"yt": "SNIW7MmCdhA",
+"dur": 174
+},
+{
+"kind": "exercise",
+"title": "Interpret expected value",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/e/interpret-expected-value"
+},
+{
+"kind": "video",
+"title": "Expected payoff example: lottery ticket",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/v/expected-payoff-example-lottery",
+"yt": "Ay1bVzqTKzg",
+"dur": 244
+},
+{
+"kind": "video",
+"title": "Expected payoff example: protection plan",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/v/expected-payoff-example-protection-plan",
+"yt": "mKPeuVjPDo0",
+"dur": 158
+},
+{
+"kind": "exercise",
+"title": "Find expected payoffs",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/e/find-expected-payoffs"
+},
+{
+"kind": "article",
+"title": "Probability and combinatorics: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:prob-comb/x9e81a4f98389efdf:expected-value/a/probability-combinatorics-faq"
+}
+]
+}
+]
+},
+{
+"title": "Series",
+"slug": "series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series",
+"lessons": [
+{
+"title": "Geometric series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series",
+"items": [
+{
+"kind": "video",
+"title": "Geometric series introduction",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/v/geo-series-intro",
+"yt": "BdsURIUQ04k",
+"dur": 377
+},
+{
+"kind": "video",
+"title": "Geometric series intro",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/v/series-as-sum-of-sequence",
+"yt": "rcRg_gO7-7E",
+"dur": 173
+},
+{
+"kind": "video",
+"title": "Finite geometric series formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/v/deriving-formula-for-sum-of-finite-geometric-series",
+"yt": "Cf0-6ngH2gs",
+"dur": 435
+},
+{
+"kind": "video",
+"title": "Worked examples: finite geometric series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/v/three-examples-of-evaluating-finite-geometric-series",
+"yt": "DY9Q3qNmZnw",
+"dur": 415
+},
+{
+"kind": "exercise",
+"title": "Geometric series formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/e/geometric-series-formula"
+},
+{
+"kind": "video",
+"title": "Geometric series word problems: swing",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/v/geo-series-word-problem-swing",
+"yt": "NlzK79p3QDQ",
+"dur": 352
+},
+{
+"kind": "video",
+"title": "Geometric series word problems: hike",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/v/geo-series-word-problem-hike",
+"yt": "9jxd1EUfQnc",
+"dur": 390
+},
+{
+"kind": "exercise",
+"title": "Finite geometric series word problems",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series/e/geometric-series"
+}
+]
+},
+{
+"title": "Geometric series (with summation notation)",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation",
+"items": [
+{
+"kind": "video",
+"title": "Understanding summation notation",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/v/sigma-notation-sum",
+"yt": "5jwXThH6fg4",
+"dur": 267
+},
+{
+"kind": "exercise",
+"title": "Summation notation intro",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/e/evaluating-basic-sigma-notation"
+},
+{
+"kind": "video",
+"title": "Geometric series with sigma notation",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/v/geometric-series-introduction",
+"yt": "CecgFWTg9pQ",
+"dur": 268
+},
+{
+"kind": "video",
+"title": "Worked example: finite geometric series (sigma notation)",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/v/example-finding-sum-of-finite-geometric-series",
+"yt": "AXP5PGSaaYk",
+"dur": 168
+},
+{
+"kind": "exercise",
+"title": "Finite geometric series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/e/geometric-series--1"
+},
+{
+"kind": "video",
+"title": "Finite geometric series word problem: social media",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/v/geometric-series-word-problem",
+"yt": "aIjzkiijGnA",
+"dur": 483
+},
+{
+"kind": "video",
+"title": "Finite geometric series word problem: mortgage",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:geo-series-notation/v/geometric-series-sum-to-figure-out-mortgage-payments",
+"yt": "i05-okb1EJg",
+"dur": 1056
+}
+]
+},
+{
+"title": "The binomial theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial",
+"items": [
+{
+"kind": "video",
+"title": "Intro to the Binomial Theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/v/binomial-theorem",
+"yt": "iPwrDWQ7hPc",
+"dur": 795
+},
+{
+"kind": "video",
+"title": "Pascal's triangle and binomial expansion",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/v/pascals-triangle-binomial-theorem",
+"yt": "v9Evg2tBdRk",
+"dur": 500
+},
+{
+"kind": "video",
+"title": "Expanding binomials",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/v/coefficient-in-binomial-expansion",
+"yt": "ojFuf9RYmzI",
+"dur": 521
+},
+{
+"kind": "exercise",
+"title": "Expand binomials",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/e/binomial-theorem"
+},
+{
+"kind": "video",
+"title": "Expanding binomials w/o Pascal's triangle",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/v/binomial-expansion-algorithm",
+"yt": "2IFItASxDVo",
+"dur": 299
+},
+{
+"kind": "video",
+"title": "Binomial expansion & combinatorics",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/v/binomial-theorem-and-combinatorics-intuition",
+"yt": "_hrN4rVCOfI",
+"dur": 255
+},
+{
+"kind": "video",
+"title": "Pascal's triangle & combinatorics",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:binomial/v/binomial-theorem-intuition",
+"yt": "x-N76NrMDNE",
+"dur": 246
+}
+]
+},
+{
+"title": "Arithmetic series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series",
+"items": [
+{
+"kind": "video",
+"title": "Arithmetic series intro",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/v/sum-of-arithmetic-sequence-arithmetic-series",
+"yt": "cYw4MFWsB6c",
+"dur": 236
+},
+{
+"kind": "video",
+"title": "Arithmetic series formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/v/formula-for-arithmetic-series",
+"yt": "Uy_L8tnihDM",
+"dur": 467
+},
+{
+"kind": "article",
+"title": "Arithmetic series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/a/evaluating-arithmetic-series-guided-practice"
+},
+{
+"kind": "video",
+"title": "Worked example: arithmetic series (sigma notation)",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/v/evaluating-finite-arithmetic-series",
+"yt": "RM644gFKo_g",
+"dur": 422
+},
+{
+"kind": "video",
+"title": "Worked example: arithmetic series (sum expression)",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/v/evaluating-arithmetic-sum-example",
+"yt": "0-wa7voc0uM",
+"dur": 407
+},
+{
+"kind": "video",
+"title": "Worked example: arithmetic series (recursive formula)",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/v/finding-sum-from-recursive-definition-of-sequence",
+"yt": "pIO34mrW_Ro",
+"dur": 321
+},
+{
+"kind": "article",
+"title": "Arithmetic series worksheet",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/a/evaluating-arithmetic-series-worksheet"
+},
+{
+"kind": "exercise",
+"title": "Arithmetic series",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/e/arithmetic_series"
+},
+{
+"kind": "video",
+"title": "Proof of finite arithmetic series formula",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/v/alternate-proof-to-induction-for-integer-sum",
+"yt": "1wnIsgUivEQ",
+"dur": 212
+},
+{
+"kind": "article",
+"title": "Series: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:series/x9e81a4f98389efdf:arith-series/a/series-faq"
+}
+]
+}
+]
+},
+{
+"title": "Limits and continuity",
+"slug": "limits-and-continuity",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity",
+"lessons": [
+{
+"title": "Defining limits and using limit notation",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-limits-and-using-limit-notation",
+"items": [
+{
+"kind": "video",
+"title": "Introducing limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-limits-and-using-limit-notation/v/introduction-to-limits-hd",
+"yt": "riXcZT2ICjA",
+"dur": 692
+},
+{
+"kind": "article",
+"title": "Limits intro",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-limits-and-using-limit-notation/a/limits-intro"
+},
+{
+"kind": "exercise",
+"title": "Limits intro",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-limits-and-using-limit-notation/e/limits-intro"
+}
+]
+},
+{
+"title": "Estimating limit values from graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs",
+"items": [
+{
+"kind": "video",
+"title": "Estimating limit values from graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/v/limits-from-graphs",
+"yt": "mols6pMKrto",
+"dur": 361
+},
+{
+"kind": "video",
+"title": "Examining unbounded limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/v/unbounded-limits",
+"yt": "56qtGRCd8bE",
+"dur": 152
+},
+{
+"kind": "article",
+"title": "Estimating limit values from graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/a/approximating-limit-values-from-a-graph"
+},
+{
+"kind": "exercise",
+"title": "Estimating limit values from graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/e/two-sided-limits-from-graphs"
+},
+{
+"kind": "video",
+"title": "Estimating one-sided limits from graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/v/one-sided-limits-from-graphs",
+"yt": "nOnd3SiYZqM",
+"dur": 551
+},
+{
+"kind": "video",
+"title": "Estimating one-sided limits from graphs: asymptote",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/v/one-sided-limits-from-graphs-asymptote",
+"yt": "5f1-Rg3MmKs",
+"dur": 147
+},
+{
+"kind": "exercise",
+"title": "One-sided limits from graphs",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/e/one-sided-limits-from-graphs"
+},
+{
+"kind": "video",
+"title": "Connecting limits and graphical behavior",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/v/connecting-limits-and-graphical-behavior",
+"yt": "l6FX_r_Tkls",
+"dur": 303
+},
+{
+"kind": "exercise",
+"title": "Connecting limits and graphical behavior",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-graphs/e/connecting-limits-and-graphical-behavior"
+}
+]
+},
+{
+"title": "Estimating limit values from tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables",
+"items": [
+{
+"kind": "video",
+"title": "Approximating limits using tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/v/approximating-limit-from-table",
+"yt": "1tn0vd2835k",
+"dur": 267
+},
+{
+"kind": "video",
+"title": "Estimating limits from tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/v/estimating-limit-from-table",
+"yt": "zX49LocrXbg",
+"dur": 204
+},
+{
+"kind": "article",
+"title": "Using tables to approximate limit values",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/a/review-approximating-limits-from-tables"
+},
+{
+"kind": "exercise",
+"title": "Creating tables for approximating limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/e/creating-tables-to-approximate-limits"
+},
+{
+"kind": "exercise",
+"title": "Estimating limits from tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/e/finding-limits-numerically"
+},
+{
+"kind": "video",
+"title": "Estimating one-sided limits from tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/v/one-sided-limits-from-tables",
+"yt": "9geXUOXTJJQ",
+"dur": 380
+},
+{
+"kind": "exercise",
+"title": "One-sided limits from tables",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:estimating-limit-values-from-tables/e/one-sided-limits-from-tables"
+}
+]
+},
+{
+"title": "Determining limits using algebraic properties of limits: limit properties",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties",
+"items": [
+{
+"kind": "video",
+"title": "Introducing properties of limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/limit-properties",
+"yt": "lSwsAFgWqR8",
+"dur": 308
+},
+{
+"kind": "video",
+"title": "Determining limits of combined functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/limits-of-combined-functions",
+"yt": "AhnJtTI_DMM",
+"dur": 249
+},
+{
+"kind": "video",
+"title": "Determining limits of combined functions: piecewise functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/limits-of-combined-functions-piecewise",
+"yt": "Xo49w4DDEfQ",
+"dur": 253
+},
+{
+"kind": "exercise",
+"title": "Limits of combined functions: sums and differences",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/e/limits-of-combined-functions-sums"
+},
+{
+"kind": "exercise",
+"title": "Limits of combined functions: products and quotients",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/e/limits-of-combined-functions-graphs"
+},
+{
+"kind": "video",
+"title": "Examining the theorem for limits of composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/limits-of-composite-functions",
+"yt": "9Z3ngNi-12k",
+"dur": 193
+},
+{
+"kind": "video",
+"title": "Examining the theorem for limits of composite functions: when conditions aren't met",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/theorem-for-limits-of-composite-functions-when-conditions-aren-t-met",
+"yt": "eK8T3CcSvwE",
+"dur": 202
+},
+{
+"kind": "video",
+"title": "Determining limits of composite functions: internal limit doesn't exist",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/limits-of-composite-functions-internal-limit-doesn-t-exist",
+"yt": "XYaZgRQdV3g",
+"dur": 257
+},
+{
+"kind": "video",
+"title": "Determining limits of composite functions: external limit doesn't exist",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/v/limits-of-composite-functions-external-limit-doesn-t-exist",
+"yt": "VAk50-zIes8",
+"dur": 205
+},
+{
+"kind": "exercise",
+"title": "Limits of composite functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-limit-properties/e/limits-of-composite-functions--graphs"
+}
+]
+},
+{
+"title": "Determining limits using algebraic properties of limits: direct substitution",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution",
+"items": [
+{
+"kind": "video",
+"title": "Finding limits by direct substitution",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/v/limit-by-substitution",
+"yt": "cfOcOgr0E7U",
+"dur": 127
+},
+{
+"kind": "exercise",
+"title": "Limits by direct substitution",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/e/find-limits-by-direct-substitution"
+},
+{
+"kind": "video",
+"title": "Examining undefined limits by direct substitution",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/v/undefined-limit-by-substitution",
+"yt": "JlOyb_RTejo",
+"dur": 134
+},
+{
+"kind": "exercise",
+"title": "Direct substitution with limits that don't exist",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/e/identify-undefined-limits-by-direct-substitution"
+},
+{
+"kind": "video",
+"title": "Determining limits of trigonometric functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/v/limits-of-trigonometric-functions",
+"yt": "5_zxtSyTfOY",
+"dur": 366
+},
+{
+"kind": "exercise",
+"title": "Limits of trigonometric functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/e/determining-trigonometric-limits"
+},
+{
+"kind": "video",
+"title": "Determining limits of piecewise functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/v/limits-of-piecewise-functions",
+"yt": "2xdh0yKopB8",
+"dur": 229
+},
+{
+"kind": "exercise",
+"title": "Limits of piecewise functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/e/limits-of-piecewise-functions"
+},
+{
+"kind": "video",
+"title": "Determining limits of piecewise functions: absolute value",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-properties-of-limits-direct-substitution/v/limit-at-a-point-of-discontinuity",
+"yt": "Y7sqB1e4RBI",
+"dur": 380
+}
+]
+},
+{
+"title": "Determining limits using algebraic manipulation",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation",
+"items": [
+{
+"kind": "video",
+"title": "Determining limits by factoring",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/v/limit-example-1",
+"yt": "EAa3J_nDkoI",
+"dur": 344
+},
+{
+"kind": "exercise",
+"title": "Limits by factoring",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/e/two-sided-limits-using-algebra"
+},
+{
+"kind": "video",
+"title": "Determining limits by rationalizing",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/v/limits-by-rationalizing",
+"yt": "yVWxxQ7SMOw",
+"dur": 572
+},
+{
+"kind": "exercise",
+"title": "Limits using conjugates",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/e/limits_2"
+},
+{
+"kind": "video",
+"title": "Using the Pythagorean identity to determine trig limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/v/trig-limit-using-pythagorean-identity",
+"yt": "d8qtbGMB2gI",
+"dur": 422
+},
+{
+"kind": "video",
+"title": "Using double angle identities to determine trig limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/v/trig-limit-using-double-angle-identity",
+"yt": "lXShNH1G6Pk",
+"dur": 631
+},
+{
+"kind": "exercise",
+"title": "Limits using trig identities",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-algebraic-manipulation/e/find-limits-using-trig-identities"
+}
+]
+},
+{
+"title": "Selecting procedures for determining limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:selecting-procedures-for-determining-limits",
+"items": [
+{
+"kind": "video",
+"title": "Exploring strategies to find limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:selecting-procedures-for-determining-limits/v/flow-chart-of-limit-strategies",
+"yt": "ZaLw1cunN3s",
+"dur": 751
+},
+{
+"kind": "article",
+"title": "Strategy in finding limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:selecting-procedures-for-determining-limits/a/limit-strategies-flow-chart"
+},
+{
+"kind": "exercise",
+"title": "Conclusions from direct substitution (finding limits)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:selecting-procedures-for-determining-limits/e/conditions-for-using-direct-substitution"
+},
+{
+"kind": "exercise",
+"title": "Next steps after indeterminate form (finding limits)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:selecting-procedures-for-determining-limits/e/selecting-procedures-for-calculating-limits-2"
+},
+{
+"kind": "exercise",
+"title": "Strategy in finding limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:selecting-procedures-for-determining-limits/e/selecting-procedures-for-calculating-limits-3"
+}
+]
+},
+{
+"title": "Determining limits using the squeeze theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-the-squeeze-theorem",
+"items": [
+{
+"kind": "video",
+"title": "Introducing the squeeze theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-the-squeeze-theorem/v/squeeze-sandwich-theorem",
+"yt": "WvxKwRcHGHg",
+"dur": 431
+},
+{
+"kind": "exercise",
+"title": "Squeeze theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-the-squeeze-theorem/e/squeeze-theorem"
+},
+{
+"kind": "video",
+"title": "Determining the limit of sin(x)/x as x approaches 0",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-the-squeeze-theorem/v/sinx-over-x-as-x-approaches-0",
+"yt": "5xitzTutKqM",
+"dur": 556
+},
+{
+"kind": "video",
+"title": "Determining the limit of (1-cos(x))/x as x approaches 0",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:determining-limits-using-the-squeeze-theorem/v/1-cosx-over-x-as-x-approaches-0",
+"yt": "Ojtwh8XDF8M",
+"dur": 245
+}
+]
+},
+{
+"title": "Exploring types of discontinuities",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:exploring-types-of-discontinuities",
+"items": [
+{
+"kind": "video",
+"title": "Exploring types of discontinuities",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:exploring-types-of-discontinuities/v/types-of-discontinuities",
+"yt": "NVGBq_V-F6U",
+"dur": 436
+},
+{
+"kind": "exercise",
+"title": "Classify discontinuities",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:exploring-types-of-discontinuities/e/analyzing-discontinuities-graphical"
+}
+]
+},
+{
+"title": "Defining continuity at a point",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point",
+"items": [
+{
+"kind": "video",
+"title": "Exploring continuity at a point",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point/v/continuity-at-a-point",
+"yt": "3KMqU5j7irw",
+"dur": 496
+},
+{
+"kind": "video",
+"title": "Working an example: Continuity at a point (graphical)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point/v/continuity-at-a-point-graphically",
+"yt": "jzn4rTPajT0",
+"dur": 439
+},
+{
+"kind": "exercise",
+"title": "Continuity at a point (graphical)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point/e/analyze-continuity-at-a-point-graphically"
+},
+{
+"kind": "video",
+"title": "Working an example: point where a function is continuous",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point/v/limit-of-piecewise-function-that-is-defined",
+"yt": "TdVDqWOR3dU",
+"dur": 239
+},
+{
+"kind": "video",
+"title": "Working an example: point where a function isn't continuous",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point/v/limit-of-piecewise-function-that-is-undefined",
+"yt": "LVqv8PBR1is",
+"dur": 243
+},
+{
+"kind": "exercise",
+"title": "Continuity at a point (algebraic)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:defining-continuity-at-a-point/e/continuity-at-a-point-algebraic"
+}
+]
+},
+{
+"title": "Confirming continuity over an interval",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:confirming-continuity-over-an-interval",
+"items": [
+{
+"kind": "video",
+"title": "Exploring continuity over an interval",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:confirming-continuity-over-an-interval/v/continuity-over-an-interval",
+"yt": "ENIQiqxFpBc",
+"dur": 540
+},
+{
+"kind": "exercise",
+"title": "Continuity over an interval",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:confirming-continuity-over-an-interval/e/continuous-functions--graphs"
+},
+{
+"kind": "video",
+"title": "Determining if functions are continuous on all real numbers",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:confirming-continuity-over-an-interval/v/functions-continuous-on-all-numbers",
+"yt": "DCWeH62w-NA",
+"dur": 197
+},
+{
+"kind": "video",
+"title": "Determining if functions are continuous at specific x-values",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:confirming-continuity-over-an-interval/v/functions-continuous-on-specific-numbers",
+"yt": "X51CaI4tfQg",
+"dur": 262
+},
+{
+"kind": "exercise",
+"title": "Continuity and common functions",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:confirming-continuity-over-an-interval/e/continuous-functions"
+}
+]
+},
+{
+"title": "Removing discontinuities",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:removing-discontinuities",
+"items": [
+{
+"kind": "video",
+"title": "Removing discontinuities (factoring)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:removing-discontinuities/v/defining-a-function-at-a-point-to-make-it-continuous",
+"yt": "oUgDaEwMbiU",
+"dur": 297
+},
+{
+"kind": "video",
+"title": "Removing discontinuities (rationalization)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:removing-discontinuities/v/fancy-algebra-to-find-a-limit-and-make-a-function-continuous",
+"yt": "P1DJxuG7U9A",
+"dur": 320
+},
+{
+"kind": "exercise",
+"title": "Removable discontinuities",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:removing-discontinuities/e/continuity"
+}
+]
+},
+{
+"title": "Connecting infinite limits and vertical asymptotes",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes",
+"items": [
+{
+"kind": "video",
+"title": "Introducing infinite limits",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes/v/introduction-to-infinite-limits",
+"yt": "WS-76fFFICY",
+"dur": 263
+},
+{
+"kind": "video",
+"title": "Exploring infinite limits and asymptotes",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes/v/infinite-limits-and-asymptotes",
+"yt": "6BwDYdfw9NQ",
+"dur": 254
+},
+{
+"kind": "exercise",
+"title": "Infinite limits: graphical",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes/e/unbounded-limits-graphical"
+},
+{
+"kind": "video",
+"title": "Analyzing unbounded limits: rational function",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes/v/unbounded-limits-algebraic-1",
+"yt": "_ZGHGDKWpp8",
+"dur": 303
+},
+{
+"kind": "video",
+"title": "Analyzing unbounded limits: mixed function",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes/v/unbounded-limits-algebraic-2",
+"yt": "AI3aOkafYFw",
+"dur": 377
+},
+{
+"kind": "exercise",
+"title": "Infinite limits: algebraic",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-infinite-limits-and-vertical-asymptotes/e/limits-at-infinity-where-f-x--is-unbounded"
+}
+]
+},
+{
+"title": "Connecting limits at infinity and horizontal asymptotes",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes",
+"items": [
+{
+"kind": "video",
+"title": "Introducing limits at infinity",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/v/introduction-to-limits-at-infinity",
+"yt": "eh_ATp0hbB0",
+"dur": 166
+},
+{
+"kind": "video",
+"title": "Exploring functions with same limit at infinity",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/v/functions-with-same-limit-at-inifinity",
+"yt": "H_Nm3qGE65s",
+"dur": 226
+},
+{
+"kind": "exercise",
+"title": "Limits at infinity: graphical",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/e/limits-at-infinity-graphical"
+},
+{
+"kind": "video",
+"title": "Determining limits at infinity of quotients (Part 1)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/v/limits-at-positive-and-negative-infinity",
+"yt": "gv9ogppphso",
+"dur": 247
+},
+{
+"kind": "video",
+"title": "Determining limits at infinity of quotients (Part 2)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/v/more-limits-at-infinity",
+"yt": "KcqO1fX9b_I",
+"dur": 273
+},
+{
+"kind": "exercise",
+"title": "Limits at infinity of quotients",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/e/limits-at-infinity-where-x-is-unbounded"
+},
+{
+"kind": "video",
+"title": "Determining limits at infinity of quotients with square roots (odd power)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/v/limits-with-two-horizontal-asymptotes",
+"yt": "xks4cETlN58",
+"dur": 314
+},
+{
+"kind": "video",
+"title": "Determining limits at infinity of quotients with square roots (even power)",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/v/limit-at-infinity-of-rational-expression-with-radical-even",
+"yt": "uPksX_O9ARo",
+"dur": 217
+},
+{
+"kind": "exercise",
+"title": "Limits at infinity of quotients with square roots",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:connecting-limits-at-infinity-and-horizontal-asymptotes/e/limits-at-infinity-of-rational-functions-radicals"
+}
+]
+},
+{
+"title": "Working with the intermediate value theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem",
+"items": [
+{
+"kind": "video",
+"title": "Discovering the intermediate value theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/v/intermediate-value-theorem",
+"yt": "9xgO-EJ3sr0",
+"dur": 485
+},
+{
+"kind": "video",
+"title": "Working an example: using the intermediate value theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/v/intermediate-value-theorem-example",
+"yt": "TrQTK-B4bzM",
+"dur": 403
+},
+{
+"kind": "exercise",
+"title": "Using the intermediate value theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/e/intermediate-value-theorem"
+},
+{
+"kind": "video",
+"title": "Applying the intermediate value theorem: table",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/v/justification-with-the-intermediate-value-theorem-table",
+"yt": "B0A2lDzn3yw",
+"dur": 329
+},
+{
+"kind": "video",
+"title": "Applying the intermediate value theorem: equation",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/v/justification-with-the-intermediate-value-theorem-equation",
+"yt": "cSw5R-jdMiI",
+"dur": 226
+},
+{
+"kind": "exercise",
+"title": "Justification with the intermediate value theorem",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/e/conditions-for-ivt-and-evt-table"
+},
+{
+"kind": "article",
+"title": "Intermediate value theorem review",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/a/intermediate-value-theorem-review"
+},
+{
+"kind": "article",
+"title": "Limits and continuity: FAQ",
+"url": "/math/precalculus/x9e81a4f98389efdf:limits-and-continuity/x9e81a4f98389efdf:working-with-the-intermediate-value-theorem/a/limits-continuity-faq"
+}
+]
+}
+]
+}
+]

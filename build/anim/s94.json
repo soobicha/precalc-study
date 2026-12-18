@@ -1,0 +1,6 @@
+{"tab":"0cb3dd1d-a396","prose":"b6fedf71-459a","prefix":"mqfs5wwfdpe","items":[
+["u9l4_stairs",".4456","**Watch it move: two staircases make a rectangle.** A flipped copy of 1 + 2 + 3 + 4 + 5 slides on top and fills a 5 by 6 rectangle.","Two copies of the 1-to-5 staircase fill a 5 by 6 rectangle: 2S = 30, S = 15; in general n(n + 1)/2, so 1 to 100 gives 5050"],
+["u9l4_balance",".16328","**Watch it move: level the bars.** The parts above the average fill the gaps below it, so every term becomes the average.","Bars 1, 3, 5, 7, 9: the 9 gives 4 to the 1 and the 7 gives 2 to the 3, leaving five 5s; sum 5 × 5 = 25"],
+["u9l4_count",".6767","**Watch it move: steps versus terms.** 3 to 401 in steps of 2 is 199 steps but 200 terms.","3 + 5 + … + 401: gap 398, 199 steps, 200 terms, average 202, sum 40,400"],
+["u9l4_gapavg",".8561","**Watch it move: the gap subtracts, the average adds.** From −50 to 2044 on a number line.","−50 to 2044: gap 2044 − (−50) = 2094 gives 350 terms; average (−50 + 2044)/2 = 997; sum 350 × 997 = 348,950"]
+]}

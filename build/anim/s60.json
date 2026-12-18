@@ -1,0 +1,4 @@
+{"tab":"d9b9bc5a-6c62","prose":"78f5386a-6d48","prefix":"m5m12dm7cse","items":[
+["u6l7_drop",".5285","**Watch it move: drop the line, read the legs.** The arrow becomes a hypotenuse; cosine gives the across leg (CAH) and sine gives the up leg (SOH).","Magnitude 4 at 50° gives (4 cos 50°, 4 sin 50°) ≈ (2.57, 3.06)"],
+["u6l7_turn",".6874","**Watch it move: turn the unit arrow, then stretch it.** The cosine bar flips to the left by itself past 90°, and stretching by 10 multiplies both bars.","Unit vector at 135°, stretched to length 10: (−7.07, 7.07)"],
+["u6l7_below",".9971","**Watch it move: 25° below the negative x-axis.** Turn 180°, then 25° more, and compare with the wrong-way trap.","θ = 180° + 25° = 205°; using 25° points the opposite way"]]}

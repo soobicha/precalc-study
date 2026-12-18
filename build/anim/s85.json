@@ -1,0 +1,6 @@
+{"tab":"9957215e-4083","prose":"a86fbf46-eeec","prefix":"mwkx8hk17yf","items":[
+["u8l8_chore",".3888","**Watch it move: count cells, not sums.** The sum 7 diagonal lights up for one roommate, sums 10 and 11 for the other.","Sum 7 fills 6 cells; sums 10 and 11 fill 3 + 2 = 5 cells; 6/36 against 5/36, so the rule is not fair"],
+["u8l8_doover",".4807","**Watch it move: drop the do-overs.** The 25 roll-again cells fall away and the 11 deciding cells line up.","Keep only the 11 deciding cells: 6 for the first roommate and 5 for the second, so 6/11 ≈ 0.55 against 5/11 ≈ 0.45"],
+["u8l8_fix",".5666","**Watch it move: two ways to even it out.** Add one cell to the short side, or split the grid along its mirror line.","Fix 1 adds the single sum 12 cell for 6 against 6; Fix 2 splits sums 2 to 6 from 8 to 12, 15 cells against 15"],
+["u8l8_coin",".6916","**Watch it move: a biased coin made fair.** Heads has chance 0.6, so the square is split unevenly, yet HT and TH come out the same.","With heads 0.6, HT is a 0.6 by 0.4 rectangle and TH a 0.4 by 0.6 one: both 0.24, so HT against TH is fair"]
+]}

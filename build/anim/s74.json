@@ -1,0 +1,5 @@
+{"tab":"623f0043-a9d0","prose":"9ce2b3d9-a162","prefix":"mx7xdhd6nvn","items":[
+["u7l12_pack",".4384","**Watch it move: pack a system into A, x and b.** Each coefficient drops into its seat, including the hidden 1 and the −1.","x + 2y = 7 and 3x − y = 7 become A times (x, y) = (7, 7); row 1 of A times (x, y) gives back x + 2y"],
+["u7l12_std",".9790","**Watch it move: line up the rows before you fill the matrix.** Every equation goes into standard form, and a missing variable becomes a 0.","−3x + y = −4, 2x + y − 2z = 6, −x + z = 1: the zeros mark missing variables, and row 2 checks out"],
+["u7l12_tx",".14430","**Watch it move: solving Ax = b means finding the input that lands on b.** A sends (3, 2) to 3 copies of its first column plus 2 copies of its second.","3(1, 3) + 2(2, −1) = (7, 7) = b, so x = 3, y = 2"]
+]}

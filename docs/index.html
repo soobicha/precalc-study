@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precalc Study</title>
+<meta name="claude:search" content="A study app for Khan Academy Precalculus: all ten units and 89 lessons in course order, each with a from-scratch reading guide, step-by-step animations, its Khan Academy videos and practice links. It has a scientific and graphing calculator, a draw-anywhere pen layer for Apple Pencil, and an Ask Claude tutor panel. Looks like a clean textbook reader with a lesson sidebar.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Precalc">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top" data-noink>
+  <button class="btn" id="b-menu" aria-label="Lessons">☰<span class="tb-label"> Lessons</span></button>
+  <div class="title" id="title">Precalculus</div>
+  <button id="netchip" title="Offline status">…</button>
+  <button class="btn" id="b-calc" aria-label="Calculator">🧮<span class="tb-label"> Calculator</span></button>
+  <button class="btn" id="b-pen" aria-label="Draw">✏️<span class="tb-label"> Draw</span></button>
+  <button class="btn" id="b-ask" aria-label="Ask Claude">💬<span class="tb-label"> Ask Claude</span></button>
+</header>
+<nav id="side" data-noink></nav>
+<main id="main"><div id="page"></div></main>
+<canvas id="ink"></canvas>
+<div id="inkbar" class="hidden" data-noink></div>
+<section id="calc" class="panel hidden" data-noink></section>
+<section id="ask" class="panel hidden" data-noink></section>
+<div id="toast" class="hidden"></div>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="js/mathparse.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/ask.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{"tab":"7486375f-0ef4","prose":"3017e6dc-cba5","prefix":"mgkxdd0gb5c","items":[
+["u7l10_fill",".4685","**Watch it move: filling AB one address at a time.** Each spot in AB lights up a row of A and a column of B.","AB = [5, 15; −6, 10], one row-by-column pairing per entry"],
+["u7l10_size",".6378","**Watch it move: the size test.** Inside numbers must match; outside numbers give the size.","(2 × 3)(3 × 2) gives 2 × 2; (2 × 3)(2 × 3) is undefined; (3 × 2)(2 × 3) gives 3 × 3"],
+["u7l10_order",".7801","**Watch it move: BA next to AB.** The same two matrices in the other order give a different answer.","BA = [13, 19; −6, 2] while AB = [5, 15; −6, 10]: only −6 agrees"]
+]}

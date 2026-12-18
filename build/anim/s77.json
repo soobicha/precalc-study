@@ -1,0 +1,5 @@
+{"tab":"7d6443c3-b97c","prose":"365520ff-e12a","prefix":"m4bfrwf3eac","items":[
+["u7l15_there",".18766","**Watch it move: run A backwards to find x.** Only b is known, so A⁻¹ carries it back to the unknown point, and A carries it forward again as a check.","A⁻¹ sends b = (5, 3) back to x = (2, 1); A sends (2, 1) forward to (5, 3), so x = 2, y = 1"],
+["u7l15_frac",".5018","**Watch it move: keep the fraction outside.** Multiply the whole-number matrix by b first, then let the −1/2 reach every entry.","−1/2 times (2, −4) is (−1, 2): the negative flips both signs, so x = −1, y = 2"],
+["u7l15_many",".6339","**Watch it move: one inverse, many right-hand sides.** The inverse is found once; each new b costs one multiplication.","A⁻¹ times the columns (−1, 0), (1, 1) and (4, 2) gives the answers (−2, 1), (−3, 2) and (−2, 2)"]
+]}

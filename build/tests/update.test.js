@@ -1,0 +1,53 @@
+// Offline copy: saving everything, working with no network, and picking up a new version.
+// Serves a scratch copy of app/ so a file can be changed between visits. node tests/update.test.js
+const { chromium } = require(__dirname + '/../tools/node_modules/playwright-core');
+const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
+const SRC = process.env.SRC || require('path').join(__dirname, '..', 'app'), DIR = '/tmp/upd-site', PORT = 8766, BASE = `http://localhost:${PORT}/`;
+let pass = 0, fail = 0;
+const ok = (c, msg, extra) => { if (c) pass++; else fail++; console.log((c ? 'PASS ' : 'FAIL ') + msg + (extra !== undefined ? '  ' + JSON.stringify(extra) : '')); };
+(async () => {
+  fs.rmSync(DIR, { recursive: true, force: true }); cp.execSync(`cp -r ${SRC} ${DIR}`);
+  const srv = cp.spawn('python3', ['-m', 'http.server', String(PORT)], { cwd: DIR, stdio: 'ignore' });
+  await new Promise(r => setTimeout(r, 800));
+  const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push('pageerror ' + e.message));
+  const waitSaved = async (ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const s = await p.evaluate(() => [App.offline.done, App.offline.total, App.offline.running, App.offline.error]); if (s[1] && s[0] === s[1] && !s[2]) return s; await p.waitForTimeout(500); } return await p.evaluate(() => [App.offline.done, App.offline.total, App.offline.running, App.offline.error]); };
+  try {
+    await p.goto(BASE); await p.waitForTimeout(500);
+    let s = await waitSaved(120000);
+    const total = JSON.parse(fs.readFileSync(DIR + '/files.json')).files.length;
+    ok(s[0] === total, 'first visit saves every file for offline', s);
+    ok(await p.evaluate(() => !!navigator.serviceWorker.controller) || (await p.reload(), await p.waitForTimeout(800), await p.evaluate(() => !!navigator.serviceWorker.controller)), 'service worker controls the page');
+
+    // publish an "update": change guide 2-1 and its entry in files.json
+    const gp = DIR + '/guidepack/u2.json', g = JSON.parse(fs.readFileSync(gp));
+    g['2-1'] = '<p id="upd-marker">UPDATED GUIDE TEXT</p>' + g['2-1'];
+    fs.writeFileSync(gp, JSON.stringify(g));
+    const fj = JSON.parse(fs.readFileSync(DIR + '/files.json'));
+    const h = crypto.createHash('sha1').update(fs.readFileSync(gp)).digest('hex').slice(0, 12);
+    fj.files = fj.files.map(([pth, hh]) => [pth, pth === 'guidepack/u2.json' ? h : hh]); fj.version = 'test-update';
+    fs.writeFileSync(DIR + '/files.json', JSON.stringify(fj));
+
+    // next launch (online): the app notices and downloads the changed file
+    await p.reload(); await p.waitForTimeout(500);
+    s = await waitSaved(60000);
+    ok(s[0] === total && !s[3], 'second launch re-checks the saved copy', s);
+    // the launch after that shows the new guide, also with the network off
+    await p.goto(BASE + '#/lesson/2-1'); await p.reload(); await p.waitForTimeout(1500);
+    ok(await p.locator('#upd-marker').count() === 1, 'updated guide is shown after the update');
+    await ctx.setOffline(true);
+    await p.reload(); await p.waitForTimeout(1500);
+    ok(await p.locator('#upd-marker').count() === 1, 'updated guide is shown offline too');
+    ok(await p.evaluate(() => document.querySelectorAll('.anim svg').length) > 0, 'animations work offline');
+    await p.evaluate(() => document.querySelectorAll('.guide img').forEach(i => { i.loading = 'eager'; })); await p.waitForTimeout(2000);
+    const imgs = await p.evaluate(() => [...document.querySelectorAll('.guide img')].map(i => i.complete && i.naturalWidth > 0));
+    ok(imgs.length > 0 && imgs.every(Boolean), 'figures load offline', imgs);
+    ok((await p.textContent('#netchip')).includes('Offline'), 'status chip says Offline', await p.textContent('#netchip'));
+    await ctx.setOffline(false);
+  } catch (e) { fail++; console.log('FAIL exception', e.message); }
+  ok(errs.length === 0, 'no page errors', errs.slice(0, 5));
+  console.log(`update tests: ${pass} passed, ${fail} failed`);
+  await b.close(); srv.kill(); process.exit(fail ? 1 : 0);
+})();

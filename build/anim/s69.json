@@ -1,0 +1,4 @@
+{"tab":"2d333546-27b0","prose":"9134eb99-eb7d","prefix":"mqfamnn0d96","items":[
+["u7l7_grid",".6462","**Watch it move: the grid follows the two arrows.** The matrix A from Step 6, applied a little at a time.","(1, 0) lands on (2, 1) and (0, 1) lands on (−1, 1); P = (3, 1) follows to (5, 4), and (−1, 2) goes to (−4, 1)"],
+["u7l7_cols",".8814","**Watch it move: landing points go down the columns.** The example above, and the row slip.","(1, 0) lands on (0, 2) and (0, 1) lands on (1, 1), so the columns are (0, 2) and (1, 1), not the rows"],
+["u7l7_det",".17448","**Watch it move: the unit square becomes a parallelogram.** Then a matrix whose determinant is 0.","det A = 2 · 1 − (−1) · 1 = 3, so areas triple; with columns (2, 1) and (4, 2) the determinant is 0 and the square goes flat"]]}

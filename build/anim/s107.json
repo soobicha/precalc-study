@@ -1,0 +1,5 @@
+{"tab":"e3efe9a9-8850","prose":"852a9b24-9a07","prefix":"mg0gabyzmmq","items":[
+["u10l7_three",".16074","**Watch it move: one function, three inputs.** Substitute first, and let the result pick the case: a number, a nonzero number over 0, or 0 over 0.","Substitute first: a number, 3/0, and 0/0 for the same function."],
+["u10l7_tiny",".1407","**Watch it move: tiny over 7, 7 over tiny, tiny over tiny.** Shrink the tiny number and see which fractions settle and which do not.","As tiny shrinks: t/7 heads for 0, 7/t blows up, tiny/tiny could be anything."],
+["u10l7_piece",".3431","**Watch it move: a break point checked from each side.** Substituting gives a number, but each side has its own rule.","h(1) = 3, yet the left side heads for 2 and the right for 3: no limit."],
+["u10l7_one3",".6499","**Watch it move: one expression, three points.** Keep the parentheses around −3, and see each input land in a different case.","(x² − x − 6)/(x² − 9) at 0, −3 and 3: a number, 6/0, and 0/0."]]}

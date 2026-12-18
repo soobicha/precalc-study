@@ -1,0 +1,5 @@
+{"tab":"dc26ce78-c571","prose":"3e5ca95b-dbf3","prefix":"mgjdxy7mxze","items":[
+["u10l11_ends",".13035","**Watch it move: one jump, two intervals.** The interval decides which side of 4 is checked.","f is continuous on [2, 4] (left side heads for 5 = f(4)) but not on [4, 6] (right side heads for 1)."],
+["u10l11_open",".3167","**Watch it move: sliding an open interval along the graph.** Only what lies strictly inside the shaded band counts.","(−6, −2) and (−2, 0) and (1, 4) pass; (0, 3) holds the hole and (3, 5) holds the asymptote."],
+["u10l11_closed",".5394","**Watch it move: the pencil test on closed intervals.** The pencil must start on the dot at a and end on the dot at b.","[−6, −2] and [2, 3] pass; [−2, 0] needs a lift and [1, 3] has no starting value."],
+["u10l11_domain",".7986","**Watch it move: four functions tested at one point.** First ask whether the input has a value at all.","ln(x − 3), e to the power (x − 3), and √(x − 3) at 3; tan x at π/2 (90°) and π (180°)."]]}

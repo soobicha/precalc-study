@@ -1,0 +1,4 @@
+{"tab":"b4807e0b-06b9","prose":"8085c568-fd9b","prefix":"m15trnb4th6","items":[
+["u7l1_dims",".3994","**Watch it move: count rows, then columns.** Matrix B is counted down, then across, and written rows first.","Matrix B: 3 rows, 2 columns, so 3 × 2; the same six numbers in 2 rows and 3 columns make a 2 × 3 matrix"],
+["u7l1_shapes",".4277","**Watch it move: six entries, four shapes.** The same six entries are rearranged into every possible rectangle.","1 × 6, 2 × 3, 3 × 2 and 6 × 1 all hold 6 entries, but they are four different shapes"],
+["u7l1_addr",".5682","**Watch it move: following an address.** The first number picks the row, the second picks the column.","In G, g₂,₁ = 18 and g₁,₂ = 14; there is no g₄,₁ because G has only 3 rows"]]}

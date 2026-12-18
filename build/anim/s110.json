@@ -1,0 +1,5 @@
+{"tab":"c6197571-0eef","prose":"e25553c7-ddea","prefix":"mvjhvn0k3ce","items":[
+["u10l10_checks",".12131","**Watch it move: the three checks at x = −1.** A value from the line that includes −1, a limit from each side, then a match.","f(x) = x + 4 for x < −1 and 2x² + 1 for x ≥ −1: value 3, both sides 3, continuous."],
+["u10l10_four",".3790","**Watch it move: one curve, four ways to pass or fail.** The scorecard shows which of the three checks breaks in each picture.","Pictures (a) to (d): continuous, no value, a jump, a value off the curve."],
+["u10l10_graph",".5040","**Watch it move: the statements at −2, 1 and 4.** Dots walk in from each side and the four statements are marked yes or no.","The graph of g: a corner at −2 (continuous), a moved dot at 1, a jump at 4."],
+["u10l10_logs",".11845","**Watch it move: Examples A and B.** Each side uses its own line; the value uses the line whose condition includes the boundary.","g at 2: ln 4 from both sides and as the value. k at 3: ln 3 against ln 9, so no limit."]]}

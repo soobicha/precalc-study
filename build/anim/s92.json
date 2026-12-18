@@ -1,0 +1,6 @@
+{"tab":"89b9a3fe-9105","prose":"b260e5d1-d4bb","prefix":"mnfjnvmn0mb","items":[
+["u9l2_recipe",".24454","**Watch it move: run the recipe.** The counter steps from 2 to 6, each value goes into the rule, and the three key numbers fall out.","k = 2 to 6 in 5·2ᵏ gives 20, 40, 80, 160, 320, total 620; first term 20, ratio 2, 6 − 2 + 1 = 5 terms"],
+["u9l2_fence",".2299","**Watch it move: posts and gaps.** Subtracting counts the gaps; the numbers are the posts, one more.","From 4 to 20: 16 gaps but 17 posts, so n − m + 1 whole numbers"],
+["u9l2_readoff",".10772","**Watch it move: read a, r and N off the sigma.** Examples C and D, with the first-term trap and the odd-power sign.","Example C: first term 3/4, ratio ½, 7 terms, sum ≈ 1.488. Example D: first term −8, ratio −2, (−2)⁵ = −32, sum −88"],
+["u9l2_loan",".23767","**Watch it move: what each payment is worth today.** 360 equal payments shrink by 0.995 a month into a geometric series that adds to the loan.","Payments of 1,199.10 are worth 1,199.10/1.005ʲ today; those add to 200,000. All payments total 431,676, so about 231,676 is interest"]
+]}

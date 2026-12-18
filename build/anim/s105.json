@@ -1,0 +1,6 @@
+{"tab":"1dd0d85a-3a3f","prose":"116a0f10-facb","prefix":"m53p69km8b2","items":[
+["u10l5_plug",".4267","**Watch it move: plug in, with parentheses.** The graph and the arithmetic land on the same height, 18; the slip −2² does not.","Blue and red points on y = 2x² − 3x + 4 close in on height 18 at x = −2; substituting with parentheses gives 8 + 6 + 4 = 18, while the slip −2² = −4 gives 2, off the curve"],
+["u10l5_blow",".12740","**Watch it move: a nonzero number over 0.** Trace x/ln x toward 1 from each side, then sort the result.","From the left the outputs of x/ln x dive past −998, from the right they climb past 1001; then the three kinds of substitution result, with 1/0 meaning no limit"],
+["u10l5_trig",".12742","**Watch it move: tangent as height over width.** Turn the ray from 0 to π/3, toward π/2, and on to π.","On the unit circle the blue cosine bar and red sine bar change as the ray turns; at π/3 (60°) cos is ½ and sec is 2, near π/2 (90°) tan blows up, and at π (180°) tan is 0"],
+["u10l5_piece",".7524","**Watch it move: one piece per side.** Approach −1 on each piece of g, then a point away from the boundary.","The top piece 2 to the power x + 1 heads for 1 from the left, the bottom piece (x + 3)/(x − 1) heads for −1 from the right, so there is no limit at −1; near −2 only the top piece matters, giving ½"]
+]}

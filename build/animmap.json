@@ -1,0 +1,447 @@
+{
+"10-1": [
+"u10l1_approach",
+"u10l1_moved",
+"u10l1_band",
+"u10l1_jump"
+],
+"10-10": [
+"u10l10_checks",
+"u10l10_four",
+"u10l10_graph",
+"u10l10_logs"
+],
+"10-11": [
+"u10l11_ends",
+"u10l11_open",
+"u10l11_closed",
+"u10l11_domain"
+],
+"10-12": [
+"u10l12_fill",
+"u10l12_which",
+"u10l12_factor",
+"u10l12_conj"
+],
+"10-13": [
+"u10l13_blow",
+"u10l13_sides",
+"u10l13_signs",
+"u10l13_tan"
+],
+"10-14": [
+"u10l14_race",
+"u10l14_cross",
+"u10l14_degrees",
+"u10l14_root"
+],
+"10-15": [
+"u10l15_band",
+"u10l15_gap",
+"u10l15_table",
+"u10l15_halve"
+],
+"10-2": [
+"u10l2_sides",
+"u10l2_cover",
+"u10l2_shoot",
+"u10l2_mode"
+],
+"10-3": [
+"u10l3_steps",
+"u10l3_fill",
+"u10l3_trap",
+"u10l3_neg"
+],
+"10-4": [
+"u10l4_sum",
+"u10l4_sign",
+"u10l4_cancel",
+"u10l4_comp"
+],
+"10-5": [
+"u10l5_plug",
+"u10l5_blow",
+"u10l5_trig",
+"u10l5_piece",
+"u10l5_abs"
+],
+"10-6": [
+"u10l6_cancel",
+"u10l6_conj",
+"u10l6_pyth",
+"u10l6_opp"
+],
+"10-7": [
+"u10l7_three",
+"u10l7_tiny",
+"u10l7_piece",
+"u10l7_one3"
+],
+"10-8": [
+"u10l8_chain",
+"u10l8_sand",
+"u10l8_wiggle",
+"u10l8_areas"
+],
+"10-9": [
+"u10l9_remov",
+"u10l9_jump",
+"u10l9_asym",
+"u10l9_formula"
+],
+"2-1": [
+"u2l1_radian",
+"u2l1_def",
+"u2l1_306090",
+"u2l1_swap",
+"u2l1_pi4"
+],
+"2-10": [
+"u2l10_split",
+"u2l10_tan",
+"u2l10_sign",
+"u2l10_sec"
+],
+"2-2": [
+"u2l2_landmarks",
+"u2l2_pi_minus",
+"u2l2_plus_minus",
+"u2l2_quarter",
+"u2l2_tan",
+"u2l2_7pi4"
+],
+"2-3": [
+"u2l3_idea",
+"u2l3_neg",
+"u2l3_tan",
+"u2l3_acos",
+"u2l3_undo"
+],
+"2-4": [
+"u2l4_side",
+"u2l4_kite",
+"u2l4_proof"
+],
+"2-5": [
+"u2l5_hinge",
+"u2l5_side",
+"u2l5_angle"
+],
+"2-6": [
+"u2l6_solve",
+"u2l6_orion",
+"u2l6_ambig"
+],
+"2-7": [
+"u2l7_sin",
+"u2l7_cos",
+"u2l7_speed",
+"u2l7_interval"
+],
+"2-8": [
+"u2l8_build",
+"u2l8_bar",
+"u2l8_spring"
+],
+"2-9": [
+"u2l9_stack",
+"u2l9_even",
+"u2l9_proof",
+"u2l9_double"
+],
+"3-1": [
+"u3l1_plot",
+"u3l1_add",
+"u3l1_sub"
+],
+"3-2": [
+"u3l2_dist",
+"u3l2_mid",
+"u3l2_back"
+],
+"3-3": [
+"u3l3_mirror",
+"u3l3_grid",
+"u3l3_div"
+],
+"3-4": [
+"u3l4_trick",
+"u3l4_zeros"
+],
+"3-5": [
+"u3l5_mod",
+"u3l5_arg",
+"u3l5_back"
+],
+"3-6": [
+"u3l6_stretch",
+"u3l6_est"
+],
+"3-7": [
+"u3l7_quarter",
+"u3l7_stages",
+"u3l7_rule"
+],
+"3-8": [
+"u3l8_spiral",
+"u3l8_cube",
+"u3l8_hex"
+],
+"3-9": [
+"u3l9_lift",
+"u3l9_pair",
+"u3l9_count"
+],
+"4-1": [
+"u4l1_reduce",
+"u4l1_hole",
+"u4l1_sign"
+],
+"4-2": [
+"u4l2_level",
+"u4l2_race",
+"u4l2_cases"
+],
+"4-3": [
+"u4l3_sort",
+"u4l3_blow",
+"u4l3_copies"
+],
+"4-4": [
+"u4l4_build",
+"u4l4_elim"
+],
+"4-5": [
+"u4l5_tank",
+"u4l5_rates"
+],
+"4-6": [
+"u4l6_hole",
+"u4l6_divide"
+],
+"4-7": [
+"u4l7_minus",
+"u4l7_lcd"
+],
+"5-1": [
+"u5l1_tilt",
+"u5l1_hug"
+],
+"5-2": [
+"u5l2_slide",
+"u5l2_read",
+"u5l2_foci"
+],
+"5-3": [
+"u5l3_string",
+"u5l3_tri",
+"u5l3_vert"
+],
+"5-4": [
+"u5l4_negate",
+"u5l4_open",
+"u5l4_box"
+],
+"5-5": [
+"u5l5_diff",
+"u5l5_walk",
+"u5l5_circle"
+],
+"5-6": [
+"u5l6_two",
+"u5l6_slide",
+"u5l6_line"
+],
+"6-1": [
+"u6l1_compass",
+"u6l1_equal"
+],
+"6-2": [
+"u6l2_split",
+"u6l2_endminus"
+],
+"6-3": [
+"u6l3_squares",
+"u6l3_points",
+"u6l3_signs"
+],
+"6-4": [
+"u6l4_reach",
+"u6l4_dial",
+"u6l4_length"
+],
+"6-5": [
+"u6l5_htt",
+"u6l5_sub",
+"u6l5_range"
+],
+"6-6": [
+"u6l6_tan",
+"u6l6_blind",
+"u6l6_quads"
+],
+"6-7": [
+"u6l7_drop",
+"u6l7_turn",
+"u6l7_below"
+],
+"6-8": [
+"u6l8_nope",
+"u6l8_three",
+"u6l8_equal"
+],
+"6-9": [
+"u6l9_hike",
+"u6l9_magnet",
+"u6l9_wind"
+],
+"7-1": [
+"u7l1_dims",
+"u7l1_shapes",
+"u7l1_addr"
+],
+"7-10": [
+"u7l10_fill",
+"u7l10_size",
+"u7l10_order"
+],
+"7-11": [
+"u7l11_rs",
+"u7l11_sq",
+"u7l11_id"
+],
+"7-12": [
+"u7l12_pack",
+"u7l12_tx",
+"u7l12_std"
+],
+"7-13": [
+"u7l13_turn",
+"u7l13_area",
+"u7l13_flat"
+],
+"7-14": [
+"u7l14_recipe",
+"u7l14_why",
+"u7l14_neg"
+],
+"7-15": [
+"u7l15_there",
+"u7l15_frac",
+"u7l15_many"
+],
+"7-2": [
+"u7l2_routes",
+"u7l2_sums",
+"u7l2_payoff"
+],
+"7-3": [
+"u7l3_neg",
+"u7l3_vec",
+"u7l3_backk"
+],
+"7-4": [
+"u7l4_undef",
+"u7l4_sub",
+"u7l4_flip"
+],
+"7-5": [
+"u7l5_pos",
+"u7l5_inv",
+"u7l5_simp"
+],
+"7-6": [
+"u7l6_order",
+"u7l6_pct",
+"u7l6_align"
+],
+"7-7": [
+"u7l7_grid",
+"u7l7_cols",
+"u7l7_det"
+],
+"7-8": [
+"u7l8_neg",
+"u7l8_order",
+"u7l8_comp"
+],
+"7-9": [
+"u7l9_rot",
+"u7l9_img",
+"u7l9_4d"
+],
+"8-1": [
+"u8l1_fill",
+"u8l1_twice",
+"u8l1_neither"
+],
+"8-2": [
+"u8l2_tree",
+"u8l2_grid",
+"u8l2_bag"
+],
+"8-3": [
+"u8l3_chairs",
+"u8l3_zero",
+"u8l3_repeat"
+],
+"8-4": [
+"u8l4_collapse",
+"u8l4_symmetry",
+"u8l4_handshake"
+],
+"8-5": [
+"u8l5_flips",
+"u8l5_kfirst",
+"u8l5_kinds"
+],
+"8-6": [
+"u8l6_bins",
+"u8l6_valid",
+"u8l6_packs"
+],
+"8-7": [
+"u8l7_diffgrid",
+"u8l7_tree",
+"u8l7_orders",
+"u8l7_settle"
+],
+"8-8": [
+"u8l8_chore",
+"u8l8_doover",
+"u8l8_fix",
+"u8l8_coin"
+],
+"8-9": [
+"u8l9_balance",
+"u8l9_ticket",
+"u8l9_lottery",
+"u8l9_plan"
+],
+"9-1": [
+"u9l1_deposits",
+"u9l1_cancel",
+"u9l1_count",
+"u9l1_swing"
+],
+"9-2": [
+"u9l2_recipe",
+"u9l2_fence",
+"u9l2_readoff",
+"u9l2_loan"
+],
+"9-3": [
+"u9l3_square",
+"u9l3_picks",
+"u9l3_pascal",
+"u9l3_signs",
+"u9l3_oneterm"
+],
+"9-4": [
+"u9l4_stairs",
+"u9l4_balance",
+"u9l4_count",
+"u9l4_gapavg"
+]
+}

@@ -1,0 +1,5 @@
+{"tab":"9b9fa271-cf5b","prose":"83dd9a05-092c","prefix":"mg13efdtp79","items":[
+["u7l8_neg",".3807","**Watch it move: −2 of a column.** Follow (−2, 1) as −2 blue steps and then 1 red step, and see why the bottom entry is +2.","(−2, 1) lands at (−3, 5)"],
+["u7l8_order",".4703","**Watch it move: order matters.** The same two moves, rotate and reflect, done in the two orders, end in different places.","X∘R versus R∘X"],
+["u7l8_comp",".5898","**Watch it move: building B∘A.** Apply B to each column of A, then check the answer with one point.","B∘A one column at a time"]
+]}

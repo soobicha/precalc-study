@@ -1,0 +1,5 @@
+{"tab":"240b0f49-a0c0","prose":"c76887bf-32d4","prefix":"m2k56hxdv4c","items":[
+["u7l9_rot",".4574","**Watch it move: a quarter turn about the z-axis.** The three unit arrows turn and become the columns of T, then (2, 3, 4) follows with the same weights.","Blue lands on (0, 1, 0), red on (−1, 0, 0), green stays; (2, 3, 4) goes to (−3, 2, 4) and keeps its height 4"],
+["u7l9_img",".4947","**Watch it move: the entries of v weight the columns of A.** One column at a time, with the −1 flipping every sign of its column.","2(1, −1, 2) − 1(0, 3, 1) + 3(2, 1, 0) = (8, −2, 3)"],
+["u7l9_4d",".6446","**Watch it move: four columns, four weights.** The 0 weight wipes out a column, and a size mismatch has nowhere to put a weight.","The 4 × 4 example gives (−1, −3, −2, 7); a 3 × 3 matrix cannot take a vector with 4 entries"]
+]}

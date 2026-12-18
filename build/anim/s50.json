@@ -1,0 +1,4 @@
+{"tab":"d7875e01-5ba3","prose":"671baf10-331d","prefix":"myeda7229zp","items":[
+["u5l3_string",".3855","**Watch it move: draw an ellipse with two pins and a string.** The two pieces of string trade length, but together they always make 10.","Pins at the foci (−4, 0) and (4, 0), a string of length 10, and the ellipse x²/25 + y²/9 = 1"],
+["u5l3_tri",".5850","**Watch it move: the triangle that gives f.** Stand at the top of the ellipse and the focal length falls out of Pythagoras.","f² = 25 − 9 = 16 for x²/25 + y²/9 = 1"],
+["u5l3_vert",".14243","**Watch it move: Example B, foci up and down.** Decide which way the ellipse is long before you move from the center.","Foci of (x + 3)²/16 + (y − 2)²/25 = 1"]]}

@@ -1,0 +1,6 @@
+{"tab":"b3f094a8-c121","prose":"3d4848c0-ad23","prefix":"m4pcfrvb0f1","items":[
+["u10l6_cancel",".7782","**Watch it move: factor, cancel, substitute again.** The factor (x − 4) cancels, the hole stays, and the heights close in on 6.","Factor boxes for (x² − 2x − 8)/(x − 4): the (x − 4) on top and bottom are crossed out, leaving x + 2; points on the line close in on 6 from both sides; then (x + 5)/x at x = 1 is 6, not 5"],
+["u10l6_conj",".20614","**Watch it move: the conjugate trick.** Multiply all four pairs, watch the middle pair cancel, then substitute.","A two-by-two grid multiplies √(x + 7) − 3 by √(x + 7) + 3; the middle products cancel, leaving x − 2, which cancels with the bottom; the heights near 2 close in on 1/6"],
+["u10l6_pyth",".11973","**Watch it move: why the ratio heads for 2.** The height squared equals the two pieces of the diameter multiplied together.","On the unit circle the red height sin θ and the two diameter pieces 1 + cos θ (blue) and 1 − cos θ (green); sin²θ equals blue times green, so the ratio is the green piece, which grows to 2 as θ approaches π"],
+["u10l6_opp",".14172","**Watch it move: opposite factors leave −1.** Same distance, opposite direction.","Arrows 5 − 3 and 3 − 5 point in opposite directions; near π/4 the factors √2 cos θ − 1 and 1 − √2 cos θ shrink together with ratio −1, and what is left heads for −2"]
+]}

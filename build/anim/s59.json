@@ -1,0 +1,4 @@
+{"tab":"d9c243dd-92ad","prose":"5b6ce5f3-081c","prefix":"mvtkgfp1eej","items":[
+["u6l6_tan",".4100","**Watch it move: why tan θ = y/x.** Shrink the (3, 4) triangle to length 1 and zoom back in: the up-over ratio never changes.","The (3, 4) triangle shrunk onto the unit circle keeps the ratio 4/3"],
+["u6l6_blind",".5423","**Watch it move: why you sketch first.** (2, 3) and (−2, −3) give the calculator the same ratio, so it gives the same answer for both.","tan⁻¹ can't tell (2, 3) from (−2, −3); add 180° for quadrant III"],
+["u6l6_quads",".8892","**Watch it move: fixing the calculator's angle by quadrant.** One vector in each quadrant: see where the calculator's ray points and how much to add.","Quadrant II and III: add 180°. Quadrant IV: add 360°"]]}

@@ -1,0 +1,5 @@
+{"tab":"c24f19ea-89ae","prose":"ec658047-f592","prefix":"m2ja7jj7q4x","items":[
+["u7l11_rs",".18632","**Watch it move: stretch and turn in both orders.** The same two moves, done in the two orders, give a tall rectangle and a wide one.","RS (stretch first) ends tall; SR (turn first) ends wide, so RS ≠ SR"],
+["u7l11_sq",".8992","**Watch it move: squaring a sum of matrices.** A grid keeps each product in order, so AB and BA stay separate.","(A + B)² = A² + AB + BA + B²; with the Step 6 matrices AB ≠ BA, so the 2AB shortcut fails"],
+["u7l11_id",".9974","**Watch it move: the identity copies every entry.** Each row of I has a single 1 that picks out one entry of a column.","IT = T: row 2 of I with column 3 of T gives 5, and so on for every entry"]
+]}

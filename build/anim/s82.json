@@ -1,0 +1,5 @@
+{"tab":"bed5bb8e-d65d","prose":"76f05a8f-ee27","prefix":"mexn2t8f1jj","items":[
+["u8l5_flips",".6856","**Watch it move: choose which flips are heads.** Picking the 3 head slots in order counts each sequence 3! = 6 times, so divide, then compare with all 256 sequences.","Ordered picks 8 · 7 · 6 = 336, divided by 3! = 6 gives 56 sequences with exactly 3 heads; 56/256 = 7/32"],
+["u8l5_kfirst",".11452","**Watch it move: put K in first.** K takes one seat, and only the other two seats are left to choose.","13 choose 3 = 286 teams; with K seated first, 12 choose 2 = 66 of them contain K; 66/286 = 3/13"],
+["u8l5_kinds",".12633","**Watch it move: choose from each kind.** The deck splits into aces, kings and everything else, and the choices multiply.","6 ace pairs × 6 king pairs × 1 way to take no other card = 36 good hands out of 52 choose 4 = 270,725"]
+]}

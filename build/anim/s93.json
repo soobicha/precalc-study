@@ -1,0 +1,7 @@
+{"tab":"d47d2dd4-9e39","prose":"fae522dc-5fbd","prefix":"m7zv78mzwaj","items":[
+["u9l3_square",".1461","**Watch it move: why (a + b)² has a middle term.** The two squares fill only two corners; the two ab rectangles are what a² + b² leaves out.","A square of side a + b splits into a², b² and two ab rectangles; (3 + 4)² = 49 but 3² + 4² = 25"],
+["u9l3_picks",".5068","**Watch it move: one pick from each bracket.** All 8 picks from (x + y)³, sorted by how many y’s they use.","The 8 picks from (x + y)³ sort into piles of 1, 3, 3, 1, giving x³ + 3x²y + 3xy² + y³; 3 choose 2 = 3"],
+["u9l3_pascal",".7234","**Watch it move: build the triangle by adding.** Rows 0 to 5, each inside number the sum of the two above.","Pascal’s triangle rows 0 to 5; 4 + 6 = 10 in row 5; row 4 gives the coefficients of (a + b)⁴"],
+["u9l3_signs",".10587","**Watch it move: (2x − 3)⁴ row by row.** The coefficient, the power of 2x, then the power of −3 with its alternating sign.","(2x − 3)⁴ = 16x⁴ − 96x³ + 216x² − 216x + 81; odd powers of −3 are negative; x = 1 check gives 1"],
+["u9l3_oneterm",".11801","**Watch it move: hunt for one term.** Tabulate the powers for each k and keep the one that matches.","In (3y² + 6x³)⁵ only k = 2 gives x⁶y⁶; coefficient 10 · 27 · 36 = 9720, the third term"]
+]}

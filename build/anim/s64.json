@@ -1,0 +1,4 @@
+{"tab":"5710577d-7e54","prose":"2c59dc7b-d23c","prefix":"m88yky3vqv7","items":[
+["u7l2_routes",".4597","**Watch it move: filling the route matrix one row at a time.** The arrows that leave each city light up as its row is filled.","Rows are starting cities, columns are ending cities: rows 0, 2, 2 and 1, 1, 1 and 1, 1, 0, which add to 9 routes"],
+["u7l2_sums",".5669","**Watch it move: row sums and column sums.** Add across for routes leaving, down for routes arriving.","Row sums 4, 3, 2 count routes leaving; column sums 2, 4, 3 count routes arriving"],
+["u7l2_payoff",".7673","**Watch it move: building the payoff matrix.** Watch the signs: the matrix records Ana’s points only.","Ana’s points: ties on the diagonal, +3 for each Ana win, −4, −2, −1 for Ben’s wins; row averages −1/3, 1/3, 2/3"]]}

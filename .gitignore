@@ -1,0 +1,6 @@
+build/pre/
+build/p/
+build/private/
+build/tools/node_modules/
+node_modules/
+__pycache__/

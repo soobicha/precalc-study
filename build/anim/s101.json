@@ -1,0 +1,6 @@
+{"tab":"90b640db-e8f3","prose":"f1cbe961-d8a6","prefix":"my02w3vwc80","items":[
+["u10l1_approach",".14201","**Watch it move: close in from both sides.** Two dots slide along 5 − x² toward x = 1 while the point itself stays covered.","Dots slide toward x = 1 on 5 − x² from the left (heights fall to 4) and the right (heights rise to 4); the limit is 4"],
+["u10l1_moved",".6075","**Watch it move: the limit ignores the moved point.** Trace x² toward 2 from both sides while g(2) sits at 1.","Tracing x² toward 2 from both sides gives heights near 4, so the limit is 4, while the value g(2) = 1"],
+["u10l1_band",".7464","**Watch it move: challenge and response.** Shrink the target band around 4 and zoom in; a strip of inputs around 2 always fits.","Close-up of y = x² near 2: targets within 0.1, 0.01, 0.001 of 4 are met by inputs within about 0.025, 0.0025, 0.00025 of 2"],
+["u10l1_jump",".8109","**Watch it move: two sides that disagree.** From the left h heads for 4, from the right for 6.","h(x) = x + 1 left of 3 and x + 3 from 3: left heights near 4, right heights near 6, so the limit does not exist although h(3) = 6"]
+]}

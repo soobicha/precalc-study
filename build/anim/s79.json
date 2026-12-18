@@ -1,0 +1,5 @@
+{"tab":"2ec45c5b-a9e0","prose":"4b948d96-6b80","prefix":"m2jwv7j94rq","items":[
+["u8l2_tree",".4002","**Watch it move: grow the coin tree.** Each flip doubles the number of paths, and one path is found by multiplying along its branches.","Three flips give 2 × 2 × 2 = 8 paths; P(T, H, T) = 1/2 · 1/2 · 1/2 = (1/2)³ = 1/8, not 1/6"],
+["u8l2_grid",".4961","**Watch it move: multiplying is the area of a rectangle.** Shade the right column, then the right row, and see where they cross.","1/4 of the width times 1/3 of the height is the one cell out of 12 where both guesses are right"],
+["u8l2_bag",".7091","**Watch it move: the first draw changes the bag.** Take one green marble out and look at what is left before the second draw.","Without replacement 3/5 · 2/4 = 3/10; with replacement 3/5 · 3/5 = 9/25"]
+]}

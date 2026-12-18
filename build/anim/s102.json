@@ -1,0 +1,6 @@
+{"tab":"25764973-6b66","prose":"66311595-97aa","prefix":"mbm14ym60e4","items":[
+["u10l2_sides",".3205","**Watch it move: which side is which.** Dots creep toward 2 and toward −2 from each side; left always means smaller, so more negative near −2.","Number lines: 1.9, 1.99, 1.999 approach 2 from the left and 2.1, 2.01, 2.001 from the right; near −2 the left side is −2.1, −2.01, −2.001"],
+["u10l2_cover",".4472","**Watch it move: cover the point, then trace each side.** The cover slides to x = 6, 4 and 2 in turn.","A graph with a smooth low point at 6, a hole at 4 and a jump at 2: limits 1 and 3, and no limit at 2 even though f(2) = 2"],
+["u10l2_shoot",".8732","**Watch it move: shooting off.** Trace 1/x² and 1/x in toward 0 and watch the heights.","1/x² climbs on both sides of 0 (unbounded, no limit); 1/x dives on the left and climbs on the right (no limit)"],
+["u10l2_mode",".11811","**Watch it move: why the mode matters.** The same 0.1 is a real turn in radians and a tiny one in degrees.","Quarter circle: arc x and red bar sin x nearly match at 0.1 radians, so x/sin x is near 1; in degree mode 0.1 is 0.1°, giving 57.2958 = 180/π"]
+]}

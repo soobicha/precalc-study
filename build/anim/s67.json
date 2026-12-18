@@ -1,0 +1,4 @@
+{"tab":"ff73d85d-b9e8","prose":"a3abcbb3-fcca","prefix":"me8w9prj42g","items":[
+["u7l5_pos",".4953","**Watch it move: one matrix rule, four number facts.** A + B and B + A, checked one position at a time.","Every position gives the same number in either order, so A + B = B + A"],
+["u7l5_inv",".6612","**Watch it move: a matrix meets its opposite.** Flip every sign, then add.","The opposite of −2 is +2, and each entry plus its opposite is 0, so A + (−A) = O"],
+["u7l5_simp",".9832","**Watch it move: the 2 reaches both terms.** Example 2, one move at a time.","2(A − B) + 3B = 2A − 2B + 3B = 2A + B"]]}

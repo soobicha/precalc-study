@@ -1,0 +1,5 @@
+{"tab":"135f7047-4cfa","prose":"0919a88f-0584","prefix":"md1jn5kph6k","items":[
+["u8l1_fill",".3584","**Watch it move: fill the Venn diagram from the overlap outward.** Overlap first, then the rest of each circle, then the outside, then check that the four regions add to 52.","Jacks and hearts: 1 card in the overlap, 3 Jacks only, 12 hearts only, 36 neither; 3 + 1 + 12 + 36 = 52"],
+["u8l1_twice",".4364","**Watch it move: why the overlap is subtracted once.** Shade the Jacks, then the hearts, and watch the Jack of hearts get shaded twice.","4 + 13 = 17 counts the Jack of hearts twice; 4 + 13 − 1 = 16, so P(Jack or heart) = 16/52 = 4/13"],
+["u8l1_neither",".8702","**Watch it move: the minus reaches every term.** Open the bracket one sign at a time and check the answer against the cards outside both circles.","1 − [4/52 + 13/52 − 1/52] = 1 − 4/52 − 13/52 + 1/52 = 36/52 = 9/13; forgetting the last flip gives 34/52"]
+]}

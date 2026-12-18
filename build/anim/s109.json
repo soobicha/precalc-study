@@ -1,0 +1,5 @@
+{"tab":"2917d61b-2dbd","prose":"544c5dc7-301a","prefix":"m9820ap2evj","items":[
+["u10l9_remov",".3449","**Watch it move: a hole, then a floating dot, then the repair.** Both sides head for 2; moving one value fixes the graph.","(x² − 1)/(x − 1) has a hole at (1, 2); g(1) = 5 floats above; moving it to 2 repairs the graph."],
+["u10l9_jump",".4181","**Watch it move: a jump that no dot can fix.** The sides head for 2 and −2, wherever f(1) sits.","Left limit 2, right limit −2, and the value f(1) moved around: still a jump."],
+["u10l9_asym",".5389","**Watch it move: three asymptotic breaks.** Both sides climbing, sides going opposite ways, and one good side with one unbounded side.","1/(x − 2)², 1/(x − 2), and x + 2 joined to 1/x at 0."],
+["u10l9_formula",".6983","**Watch it move: classifying from the formula.** The cancelled factor leaves a hole; the surviving zero of the bottom leaves an asymptote.","(x² − x − 2)/(x² − 4): removable at 2, asymptotic at −2."]]}

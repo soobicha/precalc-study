@@ -1,0 +1,5 @@
+{"tab":"f237c461-f313","prose":"28610433-6a79","prefix":"mh65sspgbj4","items":[
+["u10l14_race",".11642","**Watch it move: fill in the term sizes.** At 10, 100 and 1000 the squared terms pull ahead, and the value of the fraction closes in on 0.75.","(3x² − 20x)/(4x² + 25): 0.235, then 0.6996, then 0.7450, heading for 3/4 = 0.75."],
+["u10l14_cross",".11230","**Watch it move: cross the line, then run to both ends.** The curve in graph (a) crosses y = 2 at x = 0, yet still heads for 2 at both far ends.","2 + 4x/(x² + 1): crosses y = 2 at 0; 1000 gives 2.004 and −1000 gives 1.996."],
+["u10l14_degrees",".5543","**Watch it move: the three degree cases.** Compare the leading terms, top over bottom, and read off what is left.","Top lower: 0. Equal: ratio of leading coefficients. Top higher: no horizontal asymptote."],
+["u10l14_root",".11224","**Watch it move: the √(x²) = |x| trap.** The right end gives 3, and the left end gives −3 because |x| = −x there.","3x/√(x² + 4): 100 gives 2.9994, −100 gives −2.9994."]]}

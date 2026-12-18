@@ -1,0 +1,6 @@
+{"tab":"568e91e8-1842","prose":"2c596203-6259","prefix":"mxf14kg0x0y","items":[
+["u10l4_sum",".3535","**Watch it move: limits respect arithmetic.** Bars for f(x) and g(x) close in on 2 and 5; stacked they head for 7, as a rectangle for 10.","As x approaches 1, f heads for 2 and g for 5; the stacked bar f + g heads for 7, the rectangle f · g for 10, and f/(g − 5) blows up"],
+["u10l4_sign",".4955","**Watch it move: the sign slip in 2f − 3g.** Walk the number line: 8, then 6 more, to 14.","Number line: 2 · 4 = 8, then −3 · (−2) = +6 moves on to 14; the slip 8 − 6 = 2 is crossed out"],
+["u10l4_cancel",".7068","**Watch it move: two jumps that cancel.** Trace f, g and f + g toward −2 from each side.","f jumps up by 2 and g jumps down by 2 at −2; from both sides f + g heads for 4, the product heads for 3, the difference has no limit"],
+["u10l4_comp",".8612","**Watch it move: inner first, then outer.** Follow x through g and then f.","As x approaches −1, g heads for 3 and f near 3 gives −1 (the value f(g(−1)) = −16 is different); as x approaches 0, g heads for 2 and f heads for its hole at 0"]
+]}

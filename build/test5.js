@@ -1,0 +1,23 @@
+const { chromium } = require(__dirname + '/tools/node_modules/playwright-core');
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } });
+  await ctx.addInitScript(() => { window.claude = { use: async n => n === 'sample' ? Object.assign(async (msgs, o) => { const t = 'Think of the point for $\\theta$ on the unit circle. Its **x** is $\\cos\\theta$. (got ' + msgs.length + ' msgs, first starts: ' + msgs[0].content.slice(0, 40) + ')'; o.onText && o.onText({ text: t.slice(0, 20) }); return { text: t, truncated: false }; }, {}) : null }; });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()); });
+  await p.goto('http://localhost:8765/#/lesson/2-2'); await p.waitForTimeout(1200);
+  console.log('chip', await p.textContent('#netchip'), 'sw', await p.evaluate(() => navigator.serviceWorker.getRegistrations().then(r => r.length)));
+  await p.click('#b-ask'); await p.fill('#ask textarea', 'why is cos(pi-theta) negative?');
+  console.log('href', (await p.getAttribute('#ask a.btn', 'href')).slice(0, 60));
+  await p.click('#ask button:text-is("Ask here")'); await p.waitForTimeout(1500);
+  console.log('chat', await p.evaluate(() => [...document.querySelectorAll('#ask .msg')].map(m => { const R = m.querySelector('.md') ? m.querySelector('.md').shadowRoot : m; return m.className + ': ' + R.querySelectorAll('.katex').length + ' formulas: ' + R.textContent.replace(/^:host[^]*?\}\s*(?=[A-Z])/, '').slice(0, 120); })));
+  await p.screenshot({ path: '/tmp/shots/claude-ask.png' });
+  await p.click('#b-ask');
+  await p.evaluate(() => { location.hash = '#/lesson/2-2/videos'; }); await p.waitForTimeout(500);
+  console.log('play buttons', await p.locator('.vid button').count(), 'KA links', await p.locator('.vid a').count());
+  await p.click('#b-pen'); await p.mouse.move(500, 400); await p.mouse.down(); await p.mouse.move(700, 450, { steps: 10 }); await p.mouse.up();
+  await p.click('#inkbar button:text-is("Save ink as image")'); await p.waitForTimeout(400);
+  console.log('overlay img', await p.locator('img[src^="blob:"]').count());
+  console.log(errs.join('\n') || 'no errors');
+  await b.close();
+})();

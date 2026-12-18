@@ -1,0 +1,5 @@
+{"tab":"ad77fa17-a2c9","prose":"5db57b09-90e1","prefix":"mtywwsfa205","items":[
+["u10l15_band",".14948","**Watch it move: raise the height across the band.** For each height L from 2 to 10, go across to the curve and down to its input c.","x² + 1 on [1, 3]: L = 4, 6, 8 give c = √3, √5, √7, all inside [1, 3]."],
+["u10l15_gap",".3003","**Watch it move: draw without lifting, then with a jump.** The unbroken graph must cross y = 3; the broken one skips over it.","Continuous from 1 to 5: crosses 3 at x = 2. With a jump from 2.2 to 3.8: never equals 3."],
+["u10l15_table",".4401","**Watch it move: check neighboring columns.** Each bar runs between two table values; a bar that crosses 0 guarantees a solution there.","[0, 1] yes, [1, 3] yes, [3, 5] no, and the whole [0, 5] misses because 4 to 6 skips 0."],
+["u10l15_halve",".14567","**Watch it move: halve the interval.** Test the midpoint, keep the half where the sign changes, repeat.","x³ − 4x + 1: [0, 1], then [0, 0.5], [0.25, 0.5], [0.25, 0.375]; the root is about 0.254."]]}

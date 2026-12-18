@@ -1,0 +1,4 @@
+{"tab":"5ea7e5f8-fafc","prose":"b9be0ea3-589b","prefix":"m2kc3fqv7ap","items":[
+["u7l3_neg",".3780","**Watch it move: −2 into every entry.** One entry at a time, sign first, then size.","−2 times the matrix with rows 4, −1 and 0, 3 gives rows −8, 2 and 0, −6"],
+["u7l3_vec",".10111","**Watch it move: one scalar, five sizes.** The vector v = (2, 1) as a column matrix, multiplied by 2, ½, −1 and 0.","2v doubles both entries, ½v halves them, −v flips both signs, 0v is the zero vector"],
+["u7l3_backk",".5594","**Watch it move: finding the scalar.** One nonzero pair gives k; the other pairs check it.","k · 2 = −6 gives k = −3; the other nonzero pairs agree, and the 0 entries say nothing about k"]]}

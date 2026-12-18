@@ -1,0 +1,5 @@
+{"tab":"6434d92a-59ae","prose":"3fd5d2d1-f2c8","prefix":"mgt6hzzg5rd","items":[
+["u8l6_bins",".5699","**Watch it move: from outcomes to bars.** The 8 outcomes drop into bins by number of heads, and the stacks become the bar graph.","The 8 outcomes of three flips sorted by number of heads: stacks of 1, 3, 3, 1 become bars 1/8, 3/8, 3/8, 1/8 that add to 1"],
+["u8l6_valid",".6487","**Watch it move: does the model fill the strip?** Lay each model’s probabilities end to end on a strip of length 1.","A valid model fills the strip from 0 to 1 exactly: a gap (total 0.8), an overflow (total 1.1) or a negative piece each make it invalid"],
+["u8l6_packs",".16171","**Watch it move: follow the packs.** Only the misses move on, so the chance of reaching each pack shrinks by 0.8 each time.","Packs distribution 0.2, 0.16, 0.128, 0.512; at least 2 packs is 1 − P(X = 1) = 1 − 0.2 = 0.8"]
+]}

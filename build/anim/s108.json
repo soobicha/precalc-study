@@ -1,0 +1,5 @@
+{"tab":"a3aaf1f1-67c9","prose":"ced8bd5e-07cf","prefix":"makfz2dm9v7","items":[
+["u10l8_chain",".1347","**Watch it move: what each move does to the order.** Dividing by a positive keeps it; multiplying by a negative or taking reciprocals flips it.","2 < 6 divided by 2, times −1, and 2 < 4 flipped by reciprocals."],
+["u10l8_sand",".5295","**Watch it move: Examples A and C.** The bounds pinch g to 4 at x = 2, but at x = 3 they are 3 and 5 apart.","Bounds −x² + 4x and x² − 4x + 8 meet at (2, 4) and differ at 3."],
+["u10l8_wiggle",".6470","**Watch it move: zooming in on the wiggle.** Each zoom shows faster swings, always inside the parabolas; then the V-shaped bounds for x sin(1/x).","x² sin(1/x) trapped between ±x², and why −x and x fail for negative x."],
+["u10l8_areas",".7528","**Watch it move: three regions, then the squeeze.** See the three areas side by side, then shrink the angle and watch both bounds reach 1.","Areas ½ sin θ ≤ θ/2 ≤ ½ tan θ, then cos θ ≤ (sin θ)/θ ≤ 1 as θ shrinks."]]}

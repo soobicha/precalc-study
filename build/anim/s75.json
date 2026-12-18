@@ -1,0 +1,5 @@
+{"tab":"71473bd0-0c1a","prose":"24ba7717-9b55","prefix":"mvcjvb8z4yz","items":[
+["u7l13_turn",".15448","**Watch it move: one quarter turn undoes the other.** C turns the square clockwise, R turns it back, and nothing has moved.","C then R leaves every point where it started, so RC = I and R is the inverse of C"],
+["u7l13_area",".6032","**Watch it move: the inverse shrinks areas back.** A makes the square 4 times as large, and its inverse must scale by 1/4.","det A = 4, det A⁻¹ = 3/8 − 1/8 = 1/4; the two negatives give +1/8, which is then subtracted"],
+["u7l13_flat",".7332","**Watch it move: a zero determinant flattens the plane.** B folds everything onto one line, so different points land in the same place.","det B = 0: (2, −1) and (0, 0) both land on (0, 0), and (3, 0) and (1, 1) both land on (6, 3), so nothing can undo B"]
+]}

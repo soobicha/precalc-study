@@ -1,0 +1,6 @@
+{"tab":"b63d65e6-58ee","prose":"f4b30186-6801","prefix":"m7h4310vqy7","items":[
+["u8l7_diffgrid",".5096","**Watch it move: fill the grid, then count.** Write the difference in each of the 9 cells, colour by value, and turn the counts into bars.","Two 3-sided dice: 9 equally likely cells give D = 0 in 3 cells, D = 1 in 4, D = 2 in 2, so 3/9, 4/9, 2/9"],
+["u8l7_tree",".6742","**Watch it move: multiply along, add across.** Each path gets a product; the two orange paths both give X = 1, so they are added.","Two visits: 16/25 for no dessert, 4/25 + 4/25 = 8/25 for exactly one, 1/25 for two; total 25/25 = 1"],
+["u8l7_orders",".9315","**Watch it move: from counts to shares.** Dividing every count by 500 keeps the bars’ shape and turns them into probabilities.","500 orders: shares 0.08 to 0.02 add to 1; P(X ≥ 4) ≈ (50 + 30 + 10)/500 = 90/500 = 0.18"],
+["u8l7_settle",".16039","**Watch it move: the observed bars settle.** The same dice, first after 90 simulated rolls, then after 9,000.","Observed shares of the dice difference move from 0.322, 0.400, 0.278 (90 rolls) to 0.333, 0.440, 0.227 (9,000 rolls), close to 1/3, 4/9, 2/9"]
+]}

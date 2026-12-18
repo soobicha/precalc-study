@@ -1,0 +1,5 @@
+{"tab":"e8a18f5e-0e86","prose":"d42fbe88-e293","prefix":"m68xd1r5mp7","items":[
+["u8l3_chairs",".4083","**Watch it move: fill the chairs one at a time.** Each time someone sits down, one fewer person is left to choose from, until the chairs run out.","5 people, 3 chairs: 5 × 4 × 3 = 60, which is 5! with the 2 × 1 for the people left standing divided out"],
+["u8l3_zero",".5287","**Watch it move: walk the factorials down to 0!.** Dividing by the top number each time lands on 0! = 1.","3! = 6, 2! = 3!/3 = 2, 1! = 2!/2 = 1, 0! = 1!/1 = 1; then P(n, n) = n!/0! = n!"],
+["u8l3_repeat",".6114","**Watch it move: repeats allowed or not.** The same three slots give a power when letters may repeat and a falling product when they may not.","26³ = 17,576 strings with repeats (not 26 · 3); 26 · 25 · 24 = 15,600 with all letters different"]
+]}

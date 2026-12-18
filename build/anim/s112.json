@@ -1,0 +1,5 @@
+{"tab":"1c541945-085c","prose":"97dc523c-0b2e","prefix":"mkbv7yvkd0p","items":[
+["u10l12_fill",".10450","**Watch it move: find the height, then fill the hole.** Both sides close in on 5; factoring confirms it; the new value f(3) = 5 closes the gap.","(x² − x − 6)/(x − 3): a table from both sides, factor and cancel, then f(3) = 5."],
+["u10l12_which",".2600","**Watch it move: try to patch each kind of break.** One value fixes a hole, but not a jump or an asymptote.","Removable: slide the dot to 2. Jump: 2 or −2 each match one side. Asymptotic: the curve passes any height."],
+["u10l12_factor",".3950","**Watch it move: the factoring example.** Find 0/0, factor with the common 4 pulled out, cancel, and check what is left at −1.","(4x² + 4x − 8)/(x² − 1): f(1) = 6 fills the hole; x = −1 stays an asymptote."],
+["u10l12_conj",".5321","**Watch it move: the conjugate example.** Watch the −16 come from subtracting 4², then the cancel and the graph.","(√(x + 12) − 4)/(x − 4): the top becomes x − 4, the limit is 1/8, so c = 1/8."]]}

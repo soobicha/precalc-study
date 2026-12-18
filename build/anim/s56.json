@@ -1,0 +1,4 @@
+{"tab":"f0933d97-0d14","prose":"603347b0-7aca","prefix":"mgetmzan74b","items":[
+["u6l3_squares",".5429","**Watch it move: square each leg, then add.** The two legs of (5, −3) become a 25 square and a 9 square; the root of their total is the length.","Magnitude of (5, −3) as squares on the legs"],
+["u6l3_points",".7959","**Watch it move: from two points to a length.** Bracket the negative start value, then square, add and take the root.","The vector from (−7, 3) to (2, −1)"],
+["u6l3_signs",".10233","**Watch it move: flip the signs, keep the length.** The arrow visits (3, 4), (−3, 4), (−3, −4) and (3, −4); every head lands on the same circle.","Four sign patterns, one length"]]}
