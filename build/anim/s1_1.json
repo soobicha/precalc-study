@@ -1,0 +1,6 @@
+{"tab":"916cbbf1-a935","prose":"fac240ad-97cc","prefix":"mknvc1vng5d","items":[
+["u1l1_machines",".7351","**Watch it move: two machines, both orders.** Press Play to send −5 through g then h, and then through h then g.","Order matters: h(g(−5)) = 25 but g(h(−5)) = 723."],
+["u1l1_table",".8787","**Watch it move: the answer goes back to the x row.** Press Play to follow f(g(1)) through the table, then see why f(g(3)) gets stuck.","f(g(1)) = f(−2) = 5; f(g(3)) cannot be found."],
+["u1l1_graph",".9820","**Watch it move: carry a height to the horizontal axis.** Press Play to read f(−4), turn that height into an input, and read g(−1).","g(f(−4)) = g(−1) = 2."],
+["u1l1_minus",".11209","**Watch it move: expand both pieces.** Press Play to expand the square with a grid and send the −3 to both terms.","(x − 2)² − 3(x − 2) = x² − 7x + 10."]
+]}

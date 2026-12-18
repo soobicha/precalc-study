@@ -1,0 +1,6 @@
+{"tab":"99f0e0bc-bb79","prose":"0db6baa2-68c2","prefix":"mxyxn0d8xce","items":[
+["u1l5_exp",".2340","**Watch it move: three look-alikes.** Press Play to write x²·x², (x²)² and x² + x² as plain x’s, then check them with x = 2.","x²·x² and (x²)² are both x⁴; x² + x² is 2x²."],
+["u1l5_roundtrip",".4655","**Watch it move: the round trip.** Press Play to send 3 through f and g in both orders, then see the algebra for every x.","Both orders bring 3 back, and both compositions simplify to x."],
+["u1l5_tables",".6136","**Watch it move: checking tables.** Press Play to send inputs of T through U until the first mismatch.","T(15) = 1, but U(1) = 22: not inverses."],
+["u1l5_tests",".7502","**Watch it move: test values on the graph.** Press Play to test 1, 3 and −3, then restrict f to x ≥ 0.","3 and −3 both go to 14, and g can only send 14 back to 3."]
+]}

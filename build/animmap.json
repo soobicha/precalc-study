@@ -1,4 +1,35 @@
 {
+"1-1": [
+"u1l1_machines",
+"u1l1_table",
+"u1l1_graph",
+"u1l1_minus"
+],
+"1-2": [
+"u1l2_chain",
+"u1l2_match",
+"u1l2_spill",
+"u1l2_spinner"
+],
+"1-3": [
+"u1l3_reverse",
+"u1l3_hline",
+"u1l3_restrict",
+"u1l3_wave"
+],
+"1-4": [
+"u1l4_swap",
+"u1l4_table",
+"u1l4_read",
+"u1l4_reflect"
+],
+"1-5": [
+"u1l5_exp",
+"u1l5_roundtrip",
+"u1l5_tables",
+"u1l5_tests",
+"u1l5_shoes"
+],
 "10-1": [
 "u10l1_approach",
 "u10l1_moved",

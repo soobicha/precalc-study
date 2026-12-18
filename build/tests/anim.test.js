@@ -10,7 +10,7 @@ const ok = (c, msg, extra) => { if (c) pass++; else fail++; console.log((c ? 'PA
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push('pageerror ' + e.message));
   const frames = async ms => { const a = await p.evaluate(() => window.__raf); await p.waitForTimeout(ms); return (await p.evaluate(() => window.__raf)) - a; };
-  for (const [L, want] of [['2-2', 6], ['10-15', 4], ['7-9', 3]]) {
+  for (const [L, want] of [['2-2', 6], ['10-15', 4], ['7-9', 3], ['1-1', 4], ['1-5', 5]]) {
   await p.goto(BASE + '#/lesson/' + L); await p.reload(); await p.waitForSelector('.anim svg'); await p.waitForTimeout(1500);
   const n = await p.locator('.anim svg').count();
   ok(n === want, `all ${want} animations of lesson ${L} are open at once`, n);

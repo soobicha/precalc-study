@@ -1,0 +1,6 @@
+{"tab":"915bace5-b3f9","prose":"ac80bee1-ecd3","prefix":"m9ncxsjmsm9","items":[
+["u1l3_reverse",".4755","**Watch it move: reverse the arrows.** Press Play to flip every arrow of f and of g, and see which reverse is still a function.","f is not invertible; g is."],
+["u1l3_hline",".6529","**Watch it move: the horizontal line test.** Press Play to slide a horizontal line up each graph and count the crossings.","Two crossings on the parabola, one on the cubic."],
+["u1l3_restrict",".8356","**Watch it move: choose a piece.** Press Play to keep different intervals of f(x) = (x − 1)² + 2 and test each with the line y = 3.","[1, ∞) and (−∞, 1] work; [0, 2] does not."],
+["u1l3_wave",".9636","**Watch it move: pieces of a wave.** Press Play to try three intervals on y = sin(x + π/4).","Peak to valley or valley to peak works; (0, π) does not."]
+]}

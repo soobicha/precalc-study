@@ -18,7 +18,7 @@ function tab(p){const u1=seg(p,1),u2=seg(p,2);return(<g>
 {p>2?<g opacity={fade(p,3)}>{ln([60,NY],[740,NY],AX,1.5)}{[1.6,1.7,1.8,1.9,2.0].map((v,i)=><g key={"n"+i}>{ln([nx(v),NY-5],[nx(v),NY+5],AX,1.4)}{mt(nx(v),NY+22,v.toFixed(1),{size:13,color:T2})}</g>)}
 {[0,1,2,4,5,6].map(i=><g key={"d"+i}>{dot([nx(VS.at(i)),lerp(TY+68,NY,u3)],3>i?BLUE:RED,6)}</g>)}
 {mt(30,Y0+112,"gaps to 1.8 on the left:  0.118,  0.012,  0.0012",{size:16,anchor:"start",color:BLUE})}{mt(30,Y0+138,"gaps to 1.8 on the right:  0.122,  0.012,  0.0012",{size:16,anchor:"start",color:RED})}{mt(nx(1.8),NY-40,"each gap about ten times smaller",{size:15,color:T2})}</g>:null}
-{p>3?<g opacity={fade(p,4)}>{ln([nx(1.8),NY-26],[nx(1.8),NY+30],GREEN,2.5,1,"5 4")}{mt(30,Y0+284,"limit is about 1.8.  Exact check: the expression equals *x*^2^/5 for *x* ≠ 3, and 3^2^/5 = 9/5 = 1.8",{size:16,anchor:"start",color:GREEN})}</g>:null}
+{p>3?<g opacity={fade(p,4)}>{ln([nx(1.8),NY-26],[nx(1.8),NY+8],GREEN,2.5,1,"5 4")}{mt(30,Y0+284,"limit is about 1.8.  Exact check: the expression equals *x*^2^/5 for *x* ≠ 3, and 3^2^/5 = 9/5 = 1.8",{size:16,anchor:"start",color:GREEN})}</g>:null}
 </g>)}`,
   caps: [
     'Estimate the limit of $(x^3^~−~3x^2^)/(5x~−~15)$ as $x$ approaches $3$. Plugging in $3$ gives $0/0$, so skip that column.',

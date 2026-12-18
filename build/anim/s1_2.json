@@ -1,0 +1,6 @@
+{"tab":"25d6e770-0591","prose":"a468d608-914b","prefix":"m2bted0b8tt","items":[
+["u1l2_chain",".4954","**Watch it move: follow 40 percent through the chain.** Press Play to carry one number through S, T and I, then see where each composite starts and ends.","S(40) = 8, T(8) = 24, I(24) = 120."],
+["u1l2_match",".8147","**Watch it move: the match test.** Press Play to compare what the inside puts out with what the outside takes in, for four compositions.","Only a matching quantity makes sense."],
+["u1l2_spill",".9576","**Watch it move: radius and area as time passes.** Press Play to grow the spill hour by hour and compare the two bars.","Radius 7 times larger, area 49 times larger."],
+["u1l2_spinner",".10764","**Watch it move: simplify, then check.** Press Play to turn √(18/(0.5w²)) into 6/w and check it at w = 3.","V(A(w)) = 6/w; V(A(3)) = 2 m/s both ways."]
+]}

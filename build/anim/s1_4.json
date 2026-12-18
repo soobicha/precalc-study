@@ -1,0 +1,6 @@
+{"tab":"3ac6c049-875f","prose":"4a014147-ae87","prefix":"mwpa8byj42e","items":[
+["u1l4_swap",".2092","**Watch it move: swapping is a mirror.** Press Play to swap three points across y = x, then see the sign trap.","(a, b) swaps to (b, a); the signs stay with their numbers."],
+["u1l4_table",".3404","**Watch it move: which row to search.** Press Play to find g⁻¹(31), fall into the x-row trap, and try g⁻¹(23) and a round trip.","g⁻¹(31) = 8, but g(31) = 40."],
+["u1l4_read",".4918","**Watch it move: forward and backward on a graph.** Press Play to read f(2) from the horizontal axis and f⁻¹(2) from the vertical axis.","f(2) ≈ 1.4, but f⁻¹(2) = 5."],
+["u1l4_reflect",".6572","**Watch it move: reflect a whole graph.** Press Play to swap five points of f, join them into f⁻¹, and then reflect y = x² − 2.","Each point (a, b) of f lands at (b, a) on f⁻¹."]
+]}

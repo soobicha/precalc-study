@@ -7,7 +7,7 @@ Open it at **https://soobicha.github.io/precalc-study/**. On an iPad, open that 
 ## What's in it
 
 - All 10 units and 89 lessons of Khan Academy Precalculus, in Khan Academy's order.
-- A from-scratch study guide for each lesson, with typeset math, numbered figures, answer toggles and 277 step-by-step animations (Play, Back, Next).
+- A from-scratch study guide for each lesson, with typeset math, numbered figures, answer toggles and 298 step-by-step animations (Play, Back, Next).
 - The lesson's Khan Academy videos, played in the page when online, and links to its exercises and articles. Videos and exercises stay on Khan Academy and need a connection.
 - A calculator with a graphing mode (radians or degrees, `sin^2 x`, `sin⁻¹ x`, `nCr`, `n!`, tracing).
 - Draw anywhere: write over any page with Apple Pencil while fingers keep scrolling. Drawings stay attached to the paragraph, figure or animation they were drawn on.
