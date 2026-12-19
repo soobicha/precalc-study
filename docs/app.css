@@ -72,6 +72,9 @@ h1 { font-size: 27px; line-height: 1.25; margin: 4px 0 4px; }
 .guide details.ans { border: 1px solid var(--line); border-radius: 10px; padding: 4px 12px; margin: 6px 0 16px; background: var(--bg2); }
 .guide details.ans summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
 .guide code { background: var(--bg2); padding: 1px 4px; border-radius: 4px; }
+.guide blockquote { margin: 14px 0; padding: 8px 14px; border-left: 4px solid #c0392b; background: #fdf3f2; border-radius: 0 10px 10px 0; }
+.guide blockquote p { margin: 6px 0; }
+.guide blockquote ol, .guide blockquote ul { margin: 6px 0; padding-left: 22px; }
 .anim { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 12px; padding: 8px; min-height: 120px; background: #fff; overflow-x: auto; }
 .anim .anim-wait { color: var(--muted); font-size: 14px; padding: 30px; text-align: center; }
 .anim svg { max-width: 100%; height: auto; }
