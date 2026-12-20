@@ -88,7 +88,7 @@ try:
       return {katex: document.querySelectorAll('#page .katex').length, imgs: imgs.length, anims: document.querySelectorAll('.anim svg').length}""")
     time.sleep(2)
     g['loaded'] = js("return [...document.querySelectorAll('#page img')].filter(i => i.complete && i.naturalWidth > 0).length")
-    ok(g['katex'] == 33 and g['imgs'] == 10 and g['loaded'] == 10 and g['anims'] == 6, 'lesson 2-2: same as in Chrome (33 typeset formulas, all 10 figures load, all 6 animations open)', g)
+    ok(g['katex'] == 34 and g['imgs'] == 10 and g['loaded'] == 10 and g['anims'] == 6, 'lesson 2-2: same as in Chrome (34 typeset formulas, all 10 figures load, all 6 animations open)', g)
 
     # 3. animation buttons with a real click
     js("document.querySelectorAll('.anim')[0].scrollIntoView({block: 'center'})"); time.sleep(0.6)
