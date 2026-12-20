@@ -85,6 +85,37 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     await p.evaluate(() => document.querySelector('.vid video').pause()); await p.waitForTimeout(300);
     const pos = await p.evaluate(yt => JSON.parse(localStorage.getItem('vpos:' + yt)), v0.yt);
     ok(pos >= 7, 'the place you stopped is saved', pos);
+    // double-tap the left or right side to go back 10 s (finger taps through CDP touch, then a mouse double-click)
+    await p.evaluate(() => { document.querySelector('.vid video').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(300);
+    const box = await p.locator('.vid video').boundingBox();
+    const at = fx => ({ x: box.x + box.width * fx, y: box.y + box.height / 2 });
+    const setT = s => p.evaluate(s => { const v = document.querySelector('.vid video'); v.pause(); v.currentTime = s; }, s).then(() => p.waitForTimeout(250));
+    const vt = () => p.evaluate(() => document.querySelector('.vid video').currentTime);
+    // a second CDP session for touch; it must also say "offline", or Chrome treats the page as online again after a reload
+    const net = offline => cdp.send('Network.emulateNetworkConditions', { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable'); await net(true); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+    const tap = async pt => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
+    await p.evaluate(() => { window._pt = []; document.querySelector('.vid video').addEventListener('pointerup', e => window._pt.push(e.pointerType)); });
+    await setT(11.5); await tap(at(0.2)); await p.waitForTimeout(120); await tap(at(0.2)); await p.waitForTimeout(150);
+    let t2 = await vt(); const fxShown = await p.locator('.vid .skipfx.left').count();
+    ok(t2 > 1.3 && t2 < 1.7 && fxShown === 1, 'a finger double-tap on the left side goes back 10 s and shows "⟲ 10 s"', { t: t2, fxShown, types: await p.evaluate(() => window._pt) });
+    await setT(11.5); await tap(at(0.8)); await p.waitForTimeout(120); await tap(at(0.8)); await p.waitForTimeout(150);
+    t2 = await vt(); ok(t2 > 1.3 && t2 < 1.7 && await p.locator('.vid .skipfx.right').count() === 1, 'a finger double-tap on the right side also goes back 10 s (Chrome\'s own +10 s double-tap is blocked)', t2);
+    await setT(4); await tap(at(0.2)); await p.waitForTimeout(120); await tap(at(0.2)); await p.waitForTimeout(150);
+    t2 = await vt(); ok(t2 < 0.1, 'it stops at the start instead of going below 0', t2);
+    await setT(11.5); await tap(at(0.2)); await p.waitForTimeout(600); await tap(at(0.2)); await p.waitForTimeout(150);
+    t2 = await vt(); ok(Math.abs(t2 - 11.5) < 0.05, 'two slow taps do not skip', t2);
+    const fxNone = () => p.waitForTimeout(900).then(() => p.locator('.vid .skipfx').count());
+    await fxNone(); await setT(11.5); await tap(at(0.5)); await p.waitForTimeout(120); await tap(at(0.5)); await p.waitForTimeout(150);
+    t2 = await vt(); ok(t2 >= 11.4 && await p.locator('.vid .skipfx').count() === 0, 'a double-tap in the middle (the play button) does not skip back', t2);
+    await fxNone(); await setT(11.5); const bar = { x: box.x + box.width * 0.2, y: box.y + box.height - 20 };
+    await tap(bar); await p.waitForTimeout(120); await tap(bar); await p.waitForTimeout(150);
+    ok(await p.locator('.vid .skipfx').count() === 0, 'a double-tap on the control bar is left to the controls');
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    await fxNone(); await setT(11.5); await p.mouse.dblclick(at(0.8).x, at(0.8).y); await p.waitForTimeout(300);
+    t2 = await vt(); ok(t2 >= 11.4 && await p.locator('.vid .skipfx').count() === 0, 'a mouse double-click keeps its usual meaning (no skip)', t2);
+    if (await p.evaluate(() => !!document.fullscreenElement)) { await p.evaluate(() => document.exitFullscreen()); await p.waitForTimeout(300); }
+    await p.evaluate(() => document.querySelector('.vid video').pause());
     await p.evaluate(() => { const v = document.querySelector('.vid video'); v.currentTime = v.duration - 0.3; return v.play(); }).catch(() => {});
     ok(await until(yt => localStorage.getItem('vdone:' + yt) === 'true', 8000, v0.yt), 'watching to the end marks the video watched');
 
@@ -130,7 +161,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     ok(await p.locator('.guide h2').count() > 3, 'the guide still opens offline');
 
     // removing
-    await ctx.setOffline(false);
+    await net(false); await ctx.setOffline(false);
     await p.goto(BASE); await p.waitForTimeout(800);
     const rm = p.locator('#packcard .packrow button', { hasText: 'Remove' });
     await rm.click(); ok(/Tap again/.test(await p.locator('#packcard .packrow button').textContent()), 'remove asks for a second tap');

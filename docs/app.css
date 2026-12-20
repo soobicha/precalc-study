@@ -224,3 +224,10 @@ figure.tri svg { width: 100%; max-width: 520px; height: auto; display: block; }
 .tri-v { font: 600 15px -apple-system, system-ui, sans-serif; fill: #1d1d1b; }
 .tri-k { font: 15px -apple-system, system-ui, sans-serif; fill: var(--accent); }
 .tri-q { font: 600 15px -apple-system, system-ui, sans-serif; fill: var(--red); }
+
+/* double-tap a side of the video to go back 10 s */
+.vid .stage { touch-action: manipulation; } /* no double-tap zoom on iPad */
+.vid .skipfx { position: absolute; top: 50%; transform: translateY(-50%); padding: 10px 18px; border-radius: 999px; background: rgba(0, 0, 0, .6); color: #fff; font-weight: 600; font-size: 1.05rem; pointer-events: none; animation: skipfx .8s ease-out forwards; }
+.vid .skipfx.left { left: 7%; }
+.vid .skipfx.right { right: 7%; }
+@keyframes skipfx { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }

@@ -239,6 +239,32 @@
     return out;
   }
   const RATES = [1, 1.25, 1.5, 1.75, 2];
+  // Double-tap (finger or Pencil) the left or right side of a video to go back 10 seconds.
+  // Taps on the top and bottom control bars and in the middle (play button) are left to the video's own controls.
+  // A mouse double-click keeps its usual meaning (full screen).
+  const SKIP = 10, TAP_GAP = 350;
+  function doubleTapBack(stage, video) {
+    let last = -1e9, lastSide = '', swallow = false;
+    const side = e => {
+      const r = video.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = e.clientY - r.top;
+      if (y < 44 || y > r.height - 56) return '';
+      return x < 0.38 ? 'left' : x > 0.62 ? 'right' : '';
+    };
+    video.addEventListener('pointerup', e => {
+      const s = e.pointerType === 'mouse' ? '' : side(e);
+      if (!s) { last = -1e9; return; }
+      if (e.timeStamp - last < TAP_GAP && s === lastSide) { last = -1e9; swallow = true; back(s); }
+      else { last = e.timeStamp; lastSide = s; }
+    });
+    // keep the browser's own double-tap handling (Chrome seeks ±10 s itself, Safari may zoom) out of it
+    video.addEventListener('touchend', e => { if (swallow) { swallow = false; e.preventDefault(); } }, { passive: false });
+    function back(s) {
+      video.currentTime = Math.max(0, video.currentTime - SKIP);
+      stage.querySelectorAll('.skipfx').forEach(x => x.remove());
+      const fx = el('div', { class: 'skipfx ' + s, 'aria-live': 'polite' }, '⟲ 10 s');
+      stage.append(fx); setTimeout(() => fx.remove(), 800);
+    }
+  }
   let playing = null;
   function videoCard(u, l, v, i, open) {
     const meta = Media.video(u, v.yt);
@@ -266,6 +292,7 @@
       const track = el('track', { kind: 'subtitles', srclang: 'en', label: 'English', src: vtt });
       video.append(track);
       stage.innerHTML = ''; stage.append(video);
+      doubleTapBack(stage, video);
       const rate = store.get('vrate', 1);
       video.addEventListener('loadedmetadata', () => {
         video.playbackRate = rate;
