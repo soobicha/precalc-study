@@ -8,7 +8,8 @@ Open it at **https://soobicha.github.io/precalc-study/**. On an iPad, open that 
 
 - All 10 units and 89 lessons of Khan Academy Precalculus, in Khan Academy's order.
 - A from-scratch study guide for each lesson, with typeset math, numbered figures, answer toggles and 298 step-by-step animations (Play, Back, Next).
-- The lesson's Khan Academy videos, played in the page when online, and links to its exercises and articles. Videos and exercises stay on Khan Academy and need a connection.
+- The lesson's Khan Academy videos, played in the page when online, and links to its exercises and articles.
+- Unit packs, for studying with no connection: a unit's videos (with captions, a tappable transcript, speed control and resume), its review articles and practice quizzes (typeset math, tap-to-check choices, scores) and a search across every video transcript. A pack is a private file you make from your own downloads and import on the device (see below); it is not part of this repository or website.
 - A calculator with a graphing mode (radians or degrees, `sin^2 x`, `sin⁻¹ x`, `nCr`, `n!`, tracing).
 - Draw anywhere: write over any page with Apple Pencil while fingers keep scrolling. Drawings stay attached to the paragraph, figure or animation they were drawn on.
 - Ask Claude: opens claude.ai with the lesson and the guide section already in the question. "Ask here" answers inside the app if you add your own Anthropic API key in its Settings. The key is kept on the device only.
@@ -19,6 +20,19 @@ This is a personal study project and is not affiliated with Khan Academy.
 
 - `docs/` is the site that GitHub Pages serves (Settings → Pages → branch `main`, folder `/docs`).
 - `build/` holds the scripts that make `docs/` from the guide text (`build/md/`) and the animation sources (`build/anim/`). `build/app` is a link to `docs/`.
+
+## Unit packs
+
+A pack is one `.zip` file, stored without compression, that holds `media/u<N>/index.json` (titles, lessons, SHA-256 of every file), the videos (`v/<YouTube id>.mp4`, `.vtt` captions, `.jpg` poster) and the resources (`res/<id>.html`). The app reads each file straight out of the zip, checks its checksum, and keeps it in the `precalc-media` cache; the service worker answers byte ranges from there.
+
+```sh
+node media/mkres.js <resource sources (*.md)> <out dir>       # typeset quizzes and articles (format: top of mkres.js)
+python3 media/mkpack.py --unit 2 --src "<downloaded unit folder>" --res <out dir> \
+        --course app/data/course.json --out unit2-pack.zip      # needs ffmpeg + ffprobe for the posters
+```
+
+On the iPad: copy the zip into Files (iCloud Drive, OneDrive, or On My iPad), open the app from its Home Screen icon, Home → “Import a pack file…”.
+`--dir docs` would also write the pack unpacked for a website copy (the app then offers “Download unit N”); only do that for material you may publish.
 
 ## Rebuilding
 
@@ -50,6 +64,8 @@ node tests/ink.test.js        # drawing: anchoring, rotation, saving, toggles
 node tests/anim.test.js       # animations run only while moving
 node tests/ask.test.js        # Ask Claude: request settings and safe rendering of answers
 node tests/update.test.js     # offline copy, and picking up a new version
+node tests/media.test.js      # unit packs: make one from generated videos, import, play offline, quizzes, search
+xvfb-run -a python3 tests/webkit_media.py   # the same in WebKit (after media.test.js; apt: gstreamer1.0-libav)
 node test2.js                 # every lesson, figure and animation loads
 xvfb-run -a python3 tests/webkit_test.py   # the main flows in WebKit (apt: webkit2gtk-driver xvfb)
 ```

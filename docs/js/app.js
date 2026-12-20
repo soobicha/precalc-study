@@ -63,16 +63,18 @@
     App.course.units.forEach(u => {
       const d = el('details', { 'data-unit': u.n },
         el('summary', {}, `Unit ${u.n}: ${u.title}`, el('small', {}, `${u.lessons.length} lessons`)),
-        ...u.lessons.map(l => el('a', { href: `#/lesson/${l.key}`, 'data-key': l.key }, el('span', { class: 'n' }, `${l.n}.`), l.title)));
+        ...u.lessons.map(l => el('a', { href: `#/lesson/${l.key}`, 'data-key': l.key }, el('span', { class: 'n' }, `${l.n}.`), l.title)),
+        window.Media && Media.has(u.n) ? el('a', { href: `#/unit/${u.n}`, 'data-key': 'unit-' + u.n, class: 'unitlink' }, `📦 Unit ${u.n} quizzes, reviews and video search`) : null);
       side.append(d);
     });
+    if (side.dataset.wired) return; side.dataset.wired = 1;
     side.addEventListener('click', e => { if (e.target.closest('a') && window.innerWidth <= 1000) document.body.classList.remove('side-open'); });
   }
   function markSide(key) {
     document.querySelectorAll('#side a.cur').forEach(a => a.classList.remove('cur'));
     if (!key) return;
     const a = document.querySelector(`#side a[data-key="${key}"]`);
-    if (a) { a.classList.add('cur'); a.closest('details').open = true; }
+    if (a) { a.classList.add('cur'); const d = a.closest('details'); if (d) d.open = true; }
   }
 
   // ---------- pages ----------
@@ -82,27 +84,31 @@
     const p = $('#page'); p.innerHTML = '';
     const last = store.get('lastLesson', null);
     p.append(el('h1', {}, 'Khan Academy Precalculus'),
-      el('p', { class: 'subtitle' }, 'Every unit and lesson in Khan Academy order. Each lesson has your from-scratch guide (works offline), its Khan Academy videos (need internet), and links to the practice on Khan Academy.'));
+      el('p', { class: 'subtitle' }, 'Every unit and lesson in Khan Academy order. Each lesson has your from-scratch guide and animations (they work offline), its Khan Academy videos and the practice on Khan Academy. A unit pack saves that unit’s videos, quizzes and reviews on this device too.'));
     if (last) {
       const l = App.lessons.find(x => x.key === last);
       if (l) p.append(el('p', {}, el('a', { class: 'btn primary', href: `#/lesson/${l.key}` }, `Continue: Unit ${l.unit.n}, lesson ${l.n}, ${l.title}`)));
     }
     p.append(inClaude ? el('div', { class: 'notice' }, el('b', {}, 'claude.ai version. '), 'Ask Claude answers right here in the page. This copy needs internet, and videos open on Khan Academy. For offline use on the iPad, use the website version from your Home Screen.') : offlineCard());
+    const pc = window.Media && Media.card(); if (pc) p.append(pc);
     App.course.units.forEach(u => {
       const vids = u.lessons.reduce((a, l) => a + l.items.filter(i => i.kind === 'video').length, 0);
-      p.append(el('div', { class: 'unitcard' },
+      const pack = window.Media && Media.has(u.n);
+      p.append(el('div', { class: 'unitcard' + (pack ? ' haspack' : '') },
         el('h2', {}, `Unit ${u.n}: ${u.title}`),
-        el('div', { class: 'crumb' }, `${u.lessons.length} lessons · ${vids} videos`),
+        el('div', { class: 'crumb' }, `${u.lessons.length} lessons · ${vids} videos`,
+          pack ? el('span', {}, ' · ', el('a', { href: `#/unit/${u.n}` }, '📦 Saved offline: videos, quizzes and reviews')) : null),
         el('div', { class: 'lessonlist' }, ...u.lessons.map(l => {
           const v = l.items.filter(i => i.kind === 'video');
           return el('a', { href: `#/lesson/${l.key}` }, `${l.n}. ${l.title}`,
-            el('small', {}, `${v.length} videos (${mins(v.reduce((a, i) => a + (i.dur || 0), 0))}) · ${l.anims.length} animations`));
+            el('small', {}, `${v.length} video${v.length === 1 ? '' : 's'} (${mins(v.reduce((a, i) => a + (i.dur || 0), 0))})`,
+              pack ? ` · ${v.filter(i => store.get('vdone:' + i.yt, false)).length} watched` : '', ` · ${l.anims.length} animations`));
         }))));
     });
     window.scrollTo(0, 0);
   }
 
-  function lessonPage(key, tab) {
+  function lessonPage(key, tab, yt, t) {
     const l = App.lessons.find(x => x.key === key);
     if (!l) return home();
     App.lesson = l; markSide(key); store.set('lastLesson', key);
@@ -116,12 +122,14 @@
       el('p', { class: 'subtitle' }, l.guideTitle));
     const tabs = el('div', { class: 'tabs', 'data-noink': '' });
     const body = el('div', { id: 'tabbody' });
-    const T = [['guide', 'Guide'], ['videos', `Videos (${vids.length})`], ['practice', `Practice & articles (${prac.length})`]];
+    const pack = window.Media && Media.has(l.unit.n);
+    const nres = pack ? Media.resourcesFor(l).length : 0;
+    const T = [['guide', 'Guide'], ['videos', `Videos (${vids.length})${pack ? ' ✓' : ''}`], ['practice', `Practice & articles (${prac.length + nres})`]];
     tab = T.some(t => t[0] === tab) ? tab : 'guide';
     T.forEach(([id, label]) => tabs.append(el('button', { class: id === tab ? 'cur' : '', onclick: () => { location.hash = `#/lesson/${key}/${id}`; } }, label)));
     p.append(tabs, body);
     if (tab === 'guide') renderGuide(l, body);
-    else if (tab === 'videos') renderVideos(l, vids, body);
+    else if (tab === 'videos') renderVideos(l, vids, body, yt ? { yt, t: t ? +t : null } : null);
     else renderPractice(l, prac, body);
     const i = App.lessons.indexOf(l), prev = App.lessons[i - 1], next = App.lessons[i + 1];
     p.append(el('div', { class: 'pn', 'data-noink': '' },
@@ -153,6 +161,9 @@
     body.innerHTML = '';
     const g = el('article', { class: 'guide' }); g.innerHTML = html; body.append(g);
     if (l.guideDoc) body.append(el('p', { class: 'crumb' }, 'Online copy of this guide: ', el('a', { href: l.guideDoc, target: '_blank', rel: 'noopener' }, 'open in Claude Docs')));
+    if (window.Media && Media.has(l.unit.n)) body.append(el('div', { class: 'notice next', 'data-noink': '' }, 'Finished reading? ',
+      el('a', { class: 'btn small primary', href: `#/lesson/${l.key}/videos` }, `Watch the ${l.items.filter(i => i.kind === 'video').length} videos (saved offline)`), ' ',
+      el('a', { class: 'btn small', href: `#/lesson/${l.key}/practice` }, 'Practice and quizzes')));
     document.dispatchEvent(new CustomEvent('pagechange'));
     // Open every animation now (not as you scroll) so the page keeps one layout: ink stays put
     // and the saved reading position lands in the right place.
@@ -187,9 +198,16 @@
     }).catch(e => { b.firstChild.textContent = 'Animation unavailable: ' + e.message; })));
   }
 
-  function renderVideos(l, vids, body) {
-    body.append(el('p', { class: 'crumb' }, inClaude ? 'In the claude.ai version, videos open on Khan Academy. The website version plays them inside the app.' : 'Videos play from Khan Academy’s YouTube channel, so they need internet. Your guide and animations work offline.'));
-    vids.forEach((v, i) => {
+  function renderVideos(l, vids, body, deep) {
+    if (window.Media && Media.has(l.unit.n)) Media.renderVideos(l, vids, body, deep);
+    else {
+      body.append(el('p', { class: 'crumb' }, inClaude ? 'In the claude.ai version, videos open on Khan Academy. The website version plays them inside the app.' : 'Videos play from Khan Academy’s YouTube channel, so they need internet. Your guide and animations work offline. To watch offline, import this unit’s pack on the home page (if you have one).'));
+      vids.forEach((v, i) => body.append(youtubeCard(v, i)));
+    }
+    if (!deep) window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent('pagechange'));
+  }
+  function youtubeCard(v, i) {
       const card = el('div', { class: 'vid' });
       const frame = el('div', { class: 'frame hidden' });
       const play = el('button', { class: 'btn primary', onclick: () => {
@@ -204,19 +222,25 @@
       card.append(el('div', { class: 'row' },
         el('div', { class: 'vt' }, `${i + 1}. ${v.title}`, el('small', {}, mins(v.dur))),
         inClaude ? null : play, el('a', { class: 'btn', href: KA + v.url, target: '_blank', rel: 'noopener' }, 'On Khan Academy ↗')), frame);
-      body.append(card);
-    });
-    window.scrollTo(0, 0);
-    document.dispatchEvent(new CustomEvent('pagechange'));
+      return card;
   }
+  App.youtubeCard = youtubeCard;
 
   function renderPractice(l, items, body) {
-    body.append(el('p', { class: 'crumb' }, 'Practice sets and articles open on Khan Academy (internet needed). Practice there so your mastery points count.'));
+    const pack = window.Media && Media.has(l.unit.n);
+    body.append(el('p', { class: 'crumb' }, pack
+      ? 'Khan Academy practice sets need internet (practice there so your mastery points count). Articles marked “Read offline” and the quizzes below are saved on this device.'
+      : 'Practice sets and articles open on Khan Academy (internet needed). Practice there so your mastery points count.'));
     if (!items.length) body.append(el('p', {}, 'This lesson has no practice set or article.'));
-    items.forEach(it => body.append(el('div', { class: 'item' },
-      el('span', { class: 'tag' }, it.kind === 'exercise' ? 'Practice' : 'Article'),
-      el('span', { style: 'flex:1' }, it.title),
-      el('a', { class: 'btn small', href: KA + it.url, target: '_blank', rel: 'noopener' }, 'Open ↗'))));
+    items.forEach(it => {
+      const off = pack && it.kind !== 'exercise' && Media.articleFor(l, it.title);
+      body.append(el('div', { class: 'item' },
+        el('span', { class: 'tag' }, it.kind === 'exercise' ? 'Practice' : 'Article'),
+        el('span', { style: 'flex:1' }, it.title, it.kind === 'exercise' ? el('small', { class: 'sub' }, 'on Khan Academy, needs internet') : null),
+        off ? el('a', { class: 'btn small primary', href: `#/res/${l.unit.n}/${off.id}` }, 'Read offline') : null,
+        el('a', { class: 'btn small', href: KA + it.url, target: '_blank', rel: 'noopener' }, off ? 'Khan Academy ↗' : 'Open ↗')));
+    });
+    if (pack) Media.practiceExtras(l, body);
     window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent('pagechange'));
   }
@@ -225,14 +249,17 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
     App.route = location.hash || '#/';
-    if (h[0] === 'lesson') lessonPage(h[1], h[2]); else home();
+    if (h[0] === 'lesson') lessonPage(h[1], h[2], h[3], h[4]);
+    else if (h[0] === 'unit' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.unitPage(+h[1]); }
+    else if (h[0] === 'res' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.resourcePage(+h[1], h[2]); }
+    else home();
     document.dispatchEvent(new CustomEvent('routechange'));
-    if (h[0] !== 'lesson' || (h[2] && h[2] !== 'guide')) document.dispatchEvent(new CustomEvent('pagechange'));
+    if ((h[0] !== 'lesson' && h[0] !== 'res') || (h[2] && h[2] !== 'guide')) document.dispatchEvent(new CustomEvent('pagechange'));
   }
   let scrollT;
   window.addEventListener('scroll', () => {
     clearTimeout(scrollT);
-    scrollT = setTimeout(() => { if (App.lesson && !/\/(videos|practice)$/.test(location.hash)) store.set('scroll:' + App.lesson.key, Math.round(window.scrollY)); }, 400);
+    scrollT = setTimeout(() => { if (App.lesson && !/\/(videos|practice)(\/|$)/.test(location.hash)) store.set('scroll:' + App.lesson.key, Math.round(window.scrollY)); }, 400);
   }, { passive: true });
 
   // ---------- offline ----------
@@ -312,7 +339,9 @@
     window.addEventListener('online', () => { chip(); if (!inClaude) saveAll(); });
     window.addEventListener('offline', chip);
     try { await loadCourse(); } catch (e) { $('#page').textContent = 'Could not load the course list. Connect to the internet once to save the app.'; return; }
+    if (window.Media) await Media.init();
     buildSide();
+    App.refresh = () => { const y = window.scrollY; buildSide(); route(); if (!App.lesson) window.scrollTo(0, y); };
     window.addEventListener('hashchange', route);
     route();
     if (!inClaude && 'serviceWorker' in navigator) {

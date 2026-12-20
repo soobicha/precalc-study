@@ -73,7 +73,7 @@
     const l = App.lesson;
     if (!l) return { label: 'Khan Academy Precalculus', short: 'I am studying Khan Academy Precalculus.', sec: null };
     const sec = currentSection();
-    const tab = /\/videos$/.test(location.hash) ? 'videos' : /\/practice$/.test(location.hash) ? 'practice' : 'guide';
+    const tab = /\/videos(\/|$)/.test(location.hash) ? 'videos' : /\/practice(\/|$)/.test(location.hash) ? 'practice' : 'guide';
     const where = `Khan Academy Precalculus, unit ${l.unit.n} (${l.unit.title}), lesson ${l.n} (${l.title})`;
     return {
       label: `Unit ${l.unit.n} · Lesson ${l.n}: ${l.title}` + (sec && tab === 'guide' ? ` · ${sec.title}` : ''),
