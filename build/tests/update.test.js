@@ -6,7 +6,7 @@ const SRC = process.env.SRC || require('path').join(__dirname, '..', 'app'), DIR
 let pass = 0, fail = 0;
 const ok = (c, msg, extra) => { if (c) pass++; else fail++; console.log((c ? 'PASS ' : 'FAIL ') + msg + (extra !== undefined ? '  ' + JSON.stringify(extra) : '')); };
 (async () => {
-  fs.rmSync(DIR, { recursive: true, force: true }); cp.execSync(`cp -r ${SRC} ${DIR}`);
+  fs.rmSync(DIR, { recursive: true, force: true }); cp.execSync(`cp -rL ${SRC} ${DIR}`);
   const srv = cp.spawn('python3', ['-m', 'http.server', String(PORT)], { cwd: DIR, stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 800));
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
