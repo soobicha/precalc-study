@@ -90,6 +90,30 @@ try:
     tap(*center('.tx p .ts', 1)); time.sleep(1)
     t = js("return document.querySelector('.vid video').currentTime")
     ok(7.9 <= t < 10.5, 'tapping a transcript time jumps there', t)
+    # double-tap a side of the video to go back 10 s (WebDriver touch taps; pen if this WebKit has no touch)
+    def dtap(x, y, kind, gap):
+        act([{'type': 'pointer', 'id': 'd1', 'parameters': {'pointerType': kind}, 'actions': [
+            {'type': 'pointerMove', 'x': int(x), 'y': int(y), 'duration': 0}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0},
+            {'type': 'pause', 'duration': gap}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0}]}])
+    js("document.querySelector('.vid video').scrollIntoView({block: 'center'})"); time.sleep(0.3)
+    vb = js("const b = document.querySelector('.vid video').getBoundingClientRect(); return [b.x, b.y, b.width, b.height]")
+    def seek(s):
+        js(f"const v = document.querySelector('.vid video'); v.pause(); v.currentTime = {s}"); time.sleep(0.4)
+    js("window._pt = []; document.querySelector('.vid video').addEventListener('pointerup', e => _pt.push(e.pointerType))")
+    kind = 'touch'
+    seek(11.5)
+    try: dtap(vb[0] + vb[2] * 0.2, vb[1] + vb[3] / 2, 'touch', 100)
+    except Exception as e: kind = 'pen'; print('  (no touch pointer in this WebKit driver: ' + str(e)[:120] + '; using pen)')
+    if kind == 'pen' or 'touch' not in js("return _pt"):
+        kind = 'pen'; seek(11.5); dtap(vb[0] + vb[2] * 0.2, vb[1] + vb[3] / 2, 'pen', 100)
+    time.sleep(0.3); t = js("return document.querySelector('.vid video').currentTime")
+    ok(1.2 < t < 1.8 and js("return document.querySelectorAll('.vid .skipfx').length") == 1, f'a {kind} double-tap on the left side goes back 10 s', {'t': t, 'types': js("return _pt")})
+    seek(11.5); dtap(vb[0] + vb[2] * 0.8, vb[1] + vb[3] / 2, kind, 100); time.sleep(0.3)
+    t = js("return document.querySelector('.vid video').currentTime")
+    ok(1.2 < t < 1.8, f'a {kind} double-tap on the right side goes back 10 s', t)
+    time.sleep(1); seek(5); dtap(vb[0] + vb[2] * 0.2, vb[1] + vb[3] / 2, kind, 600); time.sleep(0.3)
+    t = js("return document.querySelector('.vid video').currentTime")  # a single tap may start playback, so only check it did not jump back
+    ok(t >= 4.9 and js("return document.querySelectorAll('.vid .skipfx').length") == 0, 'two slow taps do not skip', t)
     yt = js("return document.querySelector('.vid').id.slice(2)")
     r = ajs("const d = arguments[arguments.length-1]; fetch('media/u2/v/' + arguments[0] + '.mp4', {headers: {Range: 'bytes=0-1023'}}).then(async x => d([x.status, (await x.arrayBuffer()).byteLength, x.headers.get('content-range')]))", yt)
     ok(r[0] == 206 and r[1] == 1024, 'service worker answers a byte range', r)
