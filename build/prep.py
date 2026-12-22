@@ -6,6 +6,9 @@ amap=json.load(open(f'{B}/animmap.json'))
 amap['2-2']=['u2l2_landmarks','u2l2_pi_minus','u2l2_plus_minus','u2l2_quarter','u2l2_tan','u2l2_7pi4']
 IMG=re.compile(r'^&#91;image: (.*)\\\]\s*$')
 WID=re.compile(r'^\*Diagram: Step-by-step animation \((.*)\)\*\s*$')
+# A figure added in the middle of a guide moves the numbers after it. The app's file names stay with the picture, not the
+# number, because ink drawn on a figure is stored under its file name: (lesson, figure number) -> file number.
+FILENO={('2-2',8):'7b',('2-2',9):'8',('2-2',10):'9',('2-2',11):'10'}
 report=[];nfig=0
 unesc=lambda t: re.sub(r'\\([\\`*_{}\[\]()#+\-.!|<>~])', r'\1', t)  # markdown escapes left in alt text
 for f in sorted(glob.glob(f'{B}/md/*.md')):
@@ -21,7 +24,7 @@ for f in sorted(glob.glob(f'{B}/md/*.md')):
         if m:
             alt=unesc(m.group(1)); seq+=1
             fm=re.match(r'Figure (\d+)\.',alt); n=int(fm.group(1)) if fm else seq
-            dst=f'figs/u{U}l{L}-f{n}.webp'
+            dst=f'figs/u{U}l{L}-f{FILENO.get((key,n),n)}.webp'
             if not os.path.exists(f'{B}/app/{dst}'):  # new figure: convert its PNG from FIG
                 c=glob.glob(f'{FIG}/unit{U}/lesson{L}/fig{n}-*.png')
                 if len(c)!=1: report.append(f'{key} fig {n}: {len(c)} files'); i+=1; continue
@@ -35,7 +38,7 @@ for f in sorted(glob.glob(f'{B}/md/*.md')):
             if wi<len(anims): out.append(f'<div class="anim" data-id="{anims[wi]}" data-title="{html.escape(unesc(m.group(1)),quote=True)}"></div>')
             else: report.append(f'{key} widget {wi+1} unmapped: {m.group(1)}')
             wi+=1; i+=1; continue
-        if ln.strip()=='- Answer':
+        if ln.strip() in ('- Answer','* Answer'):  # * when a list comes right before the answer
             i+=1; body=[]
             while i<len(lines) and (lines[i].strip()=='' or lines[i].startswith('  ')):
                 body.append(lines[i][2:] if lines[i].startswith('  ') else ''); i+=1

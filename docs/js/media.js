@@ -406,6 +406,7 @@
     let html;
     try { html = await text(u, `res/${id}.html`); } catch (e) { g.append(el('div', { class: 'notice' }, 'Could not open: ' + e.message)); return; }
     g.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html, { ADD_ATTR: ['data-ok', 'data-multi', 'data-q', 'data-m', 'data-noink'] }) : html;
+    if (window.Plane) Plane.mount(g, (q, ok) => { res[q.dataset.q] = ok ? 1 : 0; save(); mark(q, res[q.dataset.q]); });
     p.append(el('div', { class: 'notice small' }, r.origin, r.source ? el('span', {}, ' ', el('a', { href: r.source, target: '_blank', rel: 'noopener' }, 'Original on Khan Academy ↗')) : ''));
     p.append(el('div', { class: 'pn', 'data-noink': '' },
       lesson ? el('a', { class: 'btn', href: `#/lesson/${lesson.key}/practice` }, `← Lesson ${lesson.n}: ${lesson.title}`) : el('span'),
@@ -469,10 +470,10 @@
     const watched = vids.filter(v => store.get('vdone:' + v.yt, false)).length;
     p.append(el('p', { class: 'subtitle' }, `Saved on this device: ${Object.keys(ix.videos).length} videos with captions and transcripts, ${ix.resources.length} quizzes and reviews. You have watched ${watched} of ${vids.length} videos.`));
     const body = el('div', { id: 'tabbody' }); p.append(body);
-    body.append(el('h2', {}, 'Practice quizzes'));
-    ix.resources.filter(r => r.kind === 'quiz').forEach(r => body.append(resRow(u, r)));
-    body.append(el('h2', {}, 'Review articles'));
-    ix.resources.filter(r => r.kind !== 'quiz').forEach(r => body.append(resRow(u, r)));
+    const quizzes = ix.resources.filter(r => r.kind === 'quiz'), at = r => +r.attach.split('-')[1];
+    const articles = ix.resources.filter(r => r.kind !== 'quiz').sort((a, b) => at(a) - at(b));
+    if (quizzes.length) body.append(el('h2', {}, 'Practice quizzes'), ...quizzes.map(r => resRow(u, r)));
+    if (articles.length) body.append(el('h2', {}, 'Review articles'), ...articles.map(r => resRow(u, r)));
     body.append(el('h2', {}, 'Search the video transcripts'));
     const q = el('input', { type: 'search', class: 'search', placeholder: 'A word or phrase, e.g. “reference angle”', 'data-noink': '' });
     const out = el('div', { class: 'hits' });

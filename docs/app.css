@@ -238,3 +238,35 @@ figure.tri svg { width: 100%; max-width: 520px; height: auto; display: block; }
 .vid .skipfx.left { left: 7%; }
 .vid .skipfx.right { right: 7%; }
 @keyframes skipfx { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+/* the complex plane in unit pack pages: moving grid and tap-the-point questions (js/plane.js) */
+.plane { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; }
+.plane > svg, .plot > svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; background: #fff; }
+.plot > svg { cursor: crosshair; touch-action: manipulation; }
+.pl-base line { stroke: #e3e3de; stroke-width: 1; }
+.pl-base line.ax { stroke: #55554f; stroke-width: 1.3; }
+.pl-base text { font: 12px -apple-system, system-ui, sans-serif; fill: #6b6b64; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.pl-base text.nm { font-style: italic; }
+.pl-move line { stroke: #1f5fbf; stroke-opacity: .38; stroke-width: 1.2; }
+.pl-move line.re { stroke: #1f5fbf; stroke-opacity: 1; stroke-width: 2.4; }
+.pl-move line.im { stroke: #2e7d32; stroke-opacity: 1; stroke-width: 2.4; }
+.pl-dot { fill: #1f5fbf; stroke: #fff; stroke-width: 2; }
+.pl-dot.good { fill: var(--green); } .pl-dot.bad { fill: var(--red); }
+.pl-arm { stroke: #7b1fa2; stroke-width: 2.5; }
+.pl-trail circle { fill: #7b1fa2; stroke: #fff; stroke-width: 1; }
+.plane .ring { fill: none; stroke: #c62828; stroke-width: 2.2; }
+.plane .rl { font: 600 15px -apple-system, system-ui, sans-serif; fill: #c62828; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.pl-caps { min-height: 3.2em; padding: 6px 4px; font-size: 16px; }
+.pl-cap { display: none; } .pl-cap.on { display: block; }
+.pl-ctl { display: flex; align-items: center; gap: 8px; }
+.pl-ctl input { flex: 1; min-width: 60px; }
+.pl-ctl .pl-n { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.plot .chrow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.plot .fb { font-size: 15px; }
+/* Khan Academy graphs: a drawing with typeset labels on top */
+.graphie .gbox { position: relative; margin: 0 auto; }
+.graphie .gbox > svg { display: block; width: 100%; height: auto; }
+.graphie .gl { position: absolute; white-space: nowrap; line-height: 1; transform: translate(-50%, -50%); }
+.graphie .gl.small { font-size: .8em; }
+.graphie .gl.above { transform: translate(-50%, -115%); } .graphie .gl.below { transform: translate(-50%, 30%); }
+.graphie .gl.left { transform: translate(calc(-100% - 9px), -50%); } .graphie .gl.right { transform: translate(8px, -50%); }
+.guide figure.pic img { max-width: 720px; margin: 0 auto; }

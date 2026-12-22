@@ -5,8 +5,13 @@
 // Source format: front matter (key: value lines between ---), then Markdown with
 //   $...$ and $$...$$     math, typeset with KaTeX
 //   ::fig tri {json}      a triangle drawn to scale (see triSVG below)
+//   ::plane {json}        the grid of the complex plane turning and stretching (js/plane.js draws it)
+//   ::graphie <hash> alt  a Khan Academy graph: assets/<hash>.svg with its labels, assets/<hash>-data.json
+//   ::img <file> alt      a picture from assets/, stored inside the page
+//   ::more Title … ::endmore   a part that opens on tap
 //   :::q Title            a question, closed by a line ":::", with optional parts
 //     ::choices single|multi   then "- [x] right option" / "- [ ] wrong option" lines
+//     ::plot {json}            tap the point on the complex plane: {"range":10,"pt":[-4,7]}
 //     ::hint  ::answer  ::solution
 const fs = require('fs'), path = require('path');
 const T = path.join(__dirname, '..', 'tools', 'node_modules') + '/';
@@ -19,6 +24,11 @@ fs.mkdirSync(out, { recursive: true });
 const errs = [];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Khan Academy's colour names in formulas, in shades that read well on white
+const COL = { blueD: '0b7a9e', greenD: '1a7f3c', goldD: 'b35c00', purpleC: '6b3fb5', purple: '6b3fb5' }; // no #: KaTeX would read it as a macro argument
+const macros = Object.fromEntries(Object.entries(COL).map(([k, v]) => ['\\' + k, `{\\textcolor{${v}}{#1}}`]));
+const tex = (m, displayMode, throwOnError) => katex.renderToString(m, { displayMode, throwOnError, strict: false, macros: { ...macros } });
+
 // ---------- math: pull it out before Markdown runs, put it back after ----------
 function md(text, inline) {
   const math = [];
@@ -27,9 +37,11 @@ function md(text, inline) {
   let html = inline ? marked.parseInline(t) : marked.parse(t);
   html = html.replace(/MATHTOKEN(\d+)X/g, (_, i) => {
     const [m, disp] = math[+i];
-    try { return katex.renderToString(m, { displayMode: disp, throwOnError: true, strict: false }); }
-    catch (e) { errs.push(e.message.slice(0, 140)); return katex.renderToString(m, { displayMode: disp, throwOnError: false, strict: false }); }
+    try { return tex(m, disp, true); }
+    catch (e) { errs.push(e.message.slice(0, 140)); return tex(m, disp, false); }
   });
+  // a table without column titles
+  html = html.replace(/<thead>\s*<tr>(\s*<th[^>]*><\/th>)+\s*<\/tr>\s*<\/thead>/g, '');
   // a display formula alone in a paragraph: keep it as a block that scrolls sideways on a narrow screen
   return html.replace(/<p>(<span class="katex-display">[\s\S]*?<\/span>)<\/p>/g, '<div class="math">$1</div>');
 }
@@ -108,11 +120,42 @@ function triSVG(sp) {
   return `<figure class="fig tri"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc('Triangle ' + sp.names.filter(Boolean).join(', ') + (sp.la || []).filter(Boolean).map(s => ', angle ' + s).join('') + (sp.ls || []).filter(Boolean).map(s => ', side ' + s).join(''))}">${parts.join('')}</svg></figure>`;
 }
 
+// ---------- Khan Academy graphs: lines from the svg, labels from the data file ----------
+let gn = 0;
+function graphie(hash, alt) {
+  const read = f => fs.readFileSync(path.join(src, 'assets', hash + f), 'utf8');
+  const n = ++gn, w = +read('.svg').match(/width="([\d.]+)"/)[1], h = +read('.svg').match(/height="([\d.]+)"/)[1];
+  const svg = read('.svg').replace(/^[\s\S]*?<svg/, '<svg').replace(/clip-(\d+)/g, `g${n}-clip-$1`)
+    .replace(/<svg[^>]*>/, `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">`);
+  const data = JSON.parse(read('-data.json').trim().replace(/^\w+\(/, '').replace(/\);?$/, ''));
+  const [[x0, x1], [y0, y1]] = data.range, pc = v => (100 * v).toFixed(2) + '%';
+  const labels = data.labels.map(l => {
+    const [x, y] = l.coordinates, t = l.content.replace(/\\small\s*(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\text\{[^{}]*\})/g, '$1').replace(/\\large/g, '');
+    let html; try { html = tex(t, false, true); } catch (e) { errs.push(hash + ': ' + e.message.slice(0, 120)); html = esc(t); }
+    return `<span class="gl ${l.alignment || 'center'}${/small/.test(l.content) ? ' small' : ''}" style="left:${pc((x - x0) / (x1 - x0))};top:${pc((y1 - y) / (y1 - y0))}">${html}</span>`;
+  }).join('');
+  return `<figure class="fig graphie" role="img" aria-label="${esc(alt)}"><div class="gbox" style="max-width:${Math.max(420, Math.round(w * 1.25))}px">${svg}${labels}</div></figure>`;
+}
+function image(file, alt) {
+  const b = fs.readFileSync(path.join(src, 'assets', file)), type = file.endsWith('.png') ? 'png' : file.endsWith('.webp') ? 'webp' : 'jpeg';
+  return `<figure class="fig pic" data-ink="pic${++gn}"><img alt="${esc(alt)}" src="data:image/${type};base64,${b.toString('base64')}"></figure>`;
+}
+// The app draws the moving grid; the words for each step are typeset here.
+let pn = 0;
+function plane(sp) {
+  const { caps, ...spec } = sp;
+  if (caps.length !== spec.steps.length + 1) throw new Error('plane: one caption for the start and one per step');
+  return `<div class="plane" data-ink="plane${++pn}" data-plane="${esc(JSON.stringify(spec))}"><div class="pl-caps">${caps.map((c, i) =>
+    `<div class="pl-cap" data-k="${i}">${md(c, true)}</div>`).join('')}</div></div>`;
+}
+
 // ---------- a question ----------
 let qn = 0;
 function question(title, lines) {
-  const parts = { body: [] }; let cur = 'body', choiceKind = null;
+  const parts = { body: [] }; let cur = 'body', choiceKind = null, plot = null;
   for (const ln of lines) {
+    const pl = ln.match(/^::plot (\{.*\})\s*$/);
+    if (pl) { plot = JSON.parse(pl[1]); continue; }
     const m = ln.match(/^::(choices|hint|answer|solution)\b\s*(\w*)/);
     if (m) { cur = m[1]; parts[cur] = []; if (cur === 'choices') choiceKind = m[2] || 'single'; continue; }
     parts[cur].push(ln);
@@ -127,6 +170,7 @@ function question(title, lines) {
       `<button type="button" class="ch" data-ok="${l.startsWith('- [x]') ? 1 : 0}">${md(l.slice(6), true)}</button>`).join('') +
       `<div class="chrow"><button type="button" class="btn small check">Check</button><span class="fb" aria-live="polite"></span></div></div>`;
   }
+  if (plot) h += `<div class="plot" data-noink data-plot="${esc(JSON.stringify(plot))}"></div>`;
   if (parts.hint) h += `<details class="hint"><summary>Hint</summary>${blocks(parts.hint)}</details>`;
   if (parts.answer || parts.solution) {
     h += `<details class="ans"><summary>${parts.solution ? 'Answer and worked solution' : 'Answer'}</summary>`;
@@ -134,18 +178,28 @@ function question(title, lines) {
     if (parts.solution) h += blocks(parts.solution);
     h += '</details>';
   }
-  if (!parts.choices) h += `<div class="mark" data-noink><span>How did it go?</span><button type="button" class="btn small" data-m="1">✓ Got it</button><button type="button" class="btn small" data-m="0">✗ Missed it</button></div>`;
+  if (!parts.choices && !plot) h += `<div class="mark" data-noink><span>How did it go?</span><button type="button" class="btn small" data-m="1">✓ Got it</button><button type="button" class="btn small" data-m="0">✗ Missed it</button></div>`;
   return h + '</section>';
 }
-// Markdown with ::fig lines
+// Markdown with ::fig, ::plane, ::graphie, ::img and ::more lines
 function blocks(lines) {
-  let h = '', buf = [];
+  let h = '', buf = [], more = 0;
   const flush = () => { if (buf.join('').trim()) h += md(buf.join('\n')); buf = []; };
   for (const ln of lines) {
-    const m = ln.match(/^::fig tri (\{.*\})\s*$/);
-    if (m) { flush(); h += triSVG(JSON.parse(m[1])); } else buf.push(ln);
+    const m = ln.match(/^::(fig tri|plane|graphie|img|more|endmore)\b ?(.*?)\s*$/);
+    if (!m) { buf.push(ln); continue; }
+    flush();
+    const [, what, arg] = m, [first, ...rest] = arg.split(' ');
+    if (what === 'fig tri') h += triSVG(JSON.parse(arg));
+    else if (what === 'plane') h += plane(JSON.parse(arg));
+    else if (what === 'graphie') h += graphie(first, rest.join(' '));
+    else if (what === 'img') h += image(first, rest.join(' '));
+    else if (what === 'more') { h += `<details class="hint"><summary>${md(arg, true)}</summary>`; more++; }
+    else { h += '</details>'; more--; }
   }
-  flush(); return h;
+  flush();
+  if (more) throw new Error('::more without ::endmore');
+  return h;
 }
 
 const meta = [];
@@ -155,7 +209,7 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md')).sort()) {
   if (!fm) throw new Error(f + ': no front matter');
   const m = {}; fm[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) m[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
   const lines = text.slice(fm[0].length).split('\n');
-  let html = '', buf = []; qn = 0;
+  let html = '', buf = []; qn = gn = pn = 0;
   for (let i = 0; i < lines.length; i++) {
     const q = lines[i].match(/^:::q (.*)$/);
     if (!q) { buf.push(lines[i]); continue; }
