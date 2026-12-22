@@ -191,10 +191,11 @@
   function mountAnims(root) {
     const boxes = [...root.querySelectorAll('.anim')];
     boxes.forEach(b => { b.innerHTML = ''; b.append(el('div', { class: 'anim-wait' }, '▶ Animation: ' + (b.dataset.title || ''))); });
-    return Promise.all(boxes.map(b => loadAnim(b.dataset.id).then(C => {
+    return Promise.all(boxes.map(b => loadAnim(b.dataset.id).then(async C => {
+      const s = window.App.ink ? await App.ink.stepFor(b.dataset.id) : 0; // reopen where it was drawn on
       b.innerHTML = ''; const host = el('div'); b.append(host);
       // flushSync: the animation is drawn before we measure the page
-      ReactDOM.flushSync(() => ReactDOM.createRoot(host).render(React.createElement(C)));
+      ReactDOM.flushSync(() => ReactDOM.createRoot(host).render(React.createElement(C, { s })));
     }).catch(e => { b.firstChild.textContent = 'Animation unavailable: ' + e.message; })));
   }
 
@@ -208,7 +209,7 @@
     document.dispatchEvent(new CustomEvent('pagechange'));
   }
   function youtubeCard(v, i) {
-      const card = el('div', { class: 'vid' });
+      const card = el('div', { class: 'vid', 'data-ink': 'v-' + v.yt });
       const frame = el('div', { class: 'frame hidden' });
       const play = el('button', { class: 'btn primary', onclick: () => {
         if (!navigator.onLine) { toast('Videos need internet.'); return; }
@@ -221,7 +222,11 @@
       } }, '▶ Play here');
       card.append(el('div', { class: 'row' },
         el('div', { class: 'vt' }, `${i + 1}. ${v.title}`, el('small', {}, mins(v.dur))),
-        inClaude ? null : play, el('a', { class: 'btn', href: KA + v.url, target: '_blank', rel: 'noopener' }, 'On Khan Academy ↗')), frame);
+        inClaude ? null : play, el('a', { class: 'btn', href: KA + v.url, target: '_blank', rel: 'noopener' }, 'On Khan Academy ↗')), frame,
+        el('div', { class: 'inkvid', 'data-noink': '' }, el('button', { class: 'btn small', onclick: e => {
+          const on = card.classList.toggle('inkable'); e.currentTarget.classList.toggle('on', on);
+          e.currentTarget.textContent = on ? '▶ Use the video again' : '✏️ Draw on this video';
+        } }, '✏️ Draw on this video')));
       return card;
   }
   App.youtubeCard = youtubeCard;
@@ -333,8 +338,9 @@
   async function init() {
     $('#b-menu').addEventListener('click', () => {
       if (window.innerWidth <= 1000) document.body.classList.toggle('side-open');
-      else document.body.classList.toggle('side-closed');
+      else store.set('side-closed', document.body.classList.toggle('side-closed'));
     });
+    document.body.classList.toggle('side-closed', !!store.get('side-closed', false)); // the menu stays the way you left it
     $('#netchip').addEventListener('click', () => { location.hash = '#/'; });
     window.addEventListener('online', () => { chip(); if (!inClaude) saveAll(); });
     window.addEventListener('offline', chip);

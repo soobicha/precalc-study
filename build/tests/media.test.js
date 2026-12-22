@@ -41,7 +41,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
   const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error' && !/favicon|youtube/i.test(m.text())) errs.push('console ' + m.text()); });
+  p.on('console', m => { if (m.type() === 'error' && !/favicon|youtube/i.test(m.text())) errs.push('console ' + m.text() + ' ' + m.location().url); });
   const until = async (fn, ms = 20000, arg) => { const t0 = Date.now(); let v; while (Date.now() - t0 < ms) { v = await p.evaluate(fn, arg).catch(() => null); if (v) return v; await p.waitForTimeout(200); } return v; };
   try {
     await p.goto(BASE); await p.waitForTimeout(1200);
@@ -119,6 +119,40 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     await p.evaluate(() => { const v = document.querySelector('.vid video'); v.currentTime = v.duration - 0.3; return v.play(); }).catch(() => {});
     ok(await until(yt => localStorage.getItem('vdone:' + yt) === 'true', 8000, v0.yt), 'watching to the end marks the video watched');
 
+    // with Draw on: a tap presses the video, a stroke draws on it
+    await p.evaluate(yt => { localStorage.removeItem('vpos:' + yt); }, v0.yt);
+    await p.goto(BASE + '#/lesson/2-2/videos'); await p.waitForTimeout(300); await p.goto(BASE + '#/lesson/2-1/videos'); await p.waitForTimeout(600);
+    await p.click('#b-pen'); await p.waitForTimeout(150);
+    const strokes = () => p.evaluate(() => App.ink._state().strokes.length), state = () => p.evaluate(() => { const v = document.querySelector('.vid video'); return v && { paused: v.paused, t: v.currentTime }; });
+    const pen = (type, x, y) => p.evaluate(([type, x, y]) => document.elementFromPoint(x, y).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'pen', isPrimary: true, clientX: x, clientY: y, buttons: type === 'pointerup' ? 0 : 1 })), [type, x, y]);
+    const penTap = async (x, y) => { await pen('pointerdown', x, y); await pen('pointermove', x + 1, y + 1); await pen('pointerup', x + 1, y + 1); };
+    const penLine = async (x, y, dx, dy) => { await pen('pointerdown', x, y); for (let i = 1; i <= 10; i++) await pen('pointermove', x + dx * i / 10, y + dy * i / 10); await pen('pointerup', x + dx, y + dy); };
+    const mid = async sel => { await p.locator(sel).first().evaluate(n => n.scrollIntoView({ block: 'center' })); await p.waitForTimeout(250); const q = await p.locator(sel).first().boundingBox(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, w: q.width, h: q.height, left: q.x, top: q.y }; };
+    let c = await mid('.vid .poster'); await penTap(c.x, c.y);
+    ok(await until(() => { const v = document.querySelector('.vid video'); return v && !v.paused && v.currentTime > 0.3; }, 10000) && await strokes() === 0, 'with Draw on, a Pencil tap on a saved video starts it and leaves no dot', await state());
+    c = await mid('.vid video'); await penTap(c.x, c.y); await p.waitForTimeout(250); const st1 = await state();
+    await penTap(c.x, c.y); await p.waitForTimeout(250); const st2 = await state();
+    ok(st1.paused && !st2.paused && await strokes() === 0, 'a tap pauses it, another tap plays it', { st1, st2 });
+    await p.mouse.click(c.x, c.y); await p.waitForTimeout(250); const st3 = await state(); ok(st3.paused && await strokes() === 0, 'a mouse click with Draw on presses it once, not twice', st3);
+    await p.evaluate(() => { document.querySelector('.vid video').currentTime = 11.5; }); await p.waitForTimeout(250);
+    await penLine(c.left + c.w * 0.15, c.y - 40, 80, 10); await penLine(c.left + c.w * 0.15, c.y, 80, -10); await p.waitForTimeout(250); const st4 = await state();
+    ok(await strokes() === 2 && st4.paused && Math.abs(st4.t - 11.5) < 0.1, 'moving the Pencil over the paused video draws; two quick strokes do not skip back 10 s', { ...st4, strokes: await strokes() });
+    await penTap(c.left + c.w * 0.15 + 40, c.y - 30); await p.waitForTimeout(200); ok(await strokes() === 3 && (await state()).paused, 'a dot right after writing on the video is ink, not a press');
+    await p.waitForTimeout(1300); await penLine(c.x, c.top + c.h - 18, 60, 0); await p.waitForTimeout(200); ok(await strokes() === 3, 'the time bar at the bottom of the video is left to the video');
+    await setT(11.5); await penTap(c.left + c.w * 0.2, c.y + 40); await p.waitForTimeout(100); await penTap(c.left + c.w * 0.2, c.y + 40); await p.waitForTimeout(200); const st5 = await state();
+    ok(st5.t > 1.2 && st5.t < 2 && st5.paused && await strokes() === 3, 'two quick Pencil taps on a side go back 10 s with Draw on too', st5);
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true }); await p.evaluate(yt => { localStorage.removeItem('vpos:' + yt); }, vids[1].yt);
+    c = await mid('.vid .poster'); await tap({ x: c.x, y: c.y });
+    ok(await until(() => { const v = document.querySelectorAll('.vid')[1].querySelector('video'); return v && !v.paused; }, 10000) && await strokes() === 3, 'with Draw on, a finger tap on a video starts it');
+    await p.evaluate(() => document.querySelectorAll('.vid video').forEach(v => v.pause()));
+    await p.click('#inkbar button:has-text("Pencil only")'); await p.waitForTimeout(100);
+    await p.goto(BASE + '#/lesson/2-2/videos'); await p.waitForTimeout(600); c = await mid('.vid .poster');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: c.x - 60, y: c.y }] }); for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: c.x - 60 + i * 12, y: c.y + i }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(200);
+    const drawn = await strokes(), y0 = await p.evaluate(() => scrollY); await tap({ x: c.x, y: c.y });
+    ok(drawn === 1 && await until(() => { const v = document.querySelector('.vid video'); return v && !v.paused; }, 10000) && await strokes() === 1, 'with "Finger draws", a finger stroke draws on the video and a finger tap still starts it', { drawn, y0 });
+    await p.click('#inkbar button:has-text("Finger draws")'); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    await p.evaluate(() => document.querySelectorAll('.vid video').forEach(v => v.pause())); await p.click('#inkbar button:text-is("Done")');
+
     // the service worker answers byte ranges from the pack
     const r = await p.evaluate(async yt => { const x = await fetch(`media/u2/v/${yt}.mp4`, { headers: { Range: 'bytes=100-199' } }); return [x.status, (await x.arrayBuffer()).byteLength, x.headers.get('content-range')]; }, v0.yt);
     ok(r[0] === 206 && r[1] === 100 && /^bytes 100-199\//.test(r[2]), 'service worker: a byte range of a saved video', r);
@@ -161,7 +195,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     ok(await p.locator('.guide h2').count() > 3, 'the guide still opens offline');
 
     // removing
-    await net(false); await ctx.setOffline(false);
+    await Promise.all([net(false), ctx.setOffline(false)]); // both at once: the page hears "online" at the first and checks for updates while the other still blocks it
     await p.goto(BASE); await p.waitForTimeout(800);
     const rm = p.locator('#packcard .packrow button', { hasText: 'Remove' });
     await rm.click(); ok(/Tap again/.test(await p.locator('#packcard .packrow button').textContent()), 'remove asks for a second tap');

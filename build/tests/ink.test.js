@@ -1,5 +1,6 @@
-// Ink: strokes stay pinned to what they were drawn on, survive reloads, don't press links,
-// and ink saved by the first version is converted. node tests/ink.test.js [baseURL]
+// Ink: strokes stay pinned to the words, figure, answer or animation step they were drawn on, survive
+// reloads, a tap presses while a stroke draws, and ink saved by earlier versions is converted.
+// node tests/ink.test.js [baseURL]
 const { chromium } = require(__dirname + '/../tools/node_modules/playwright-core');
 const BASE = process.argv[2] || 'http://localhost:8765/';
 let pass = 0, fail = 0;
@@ -9,7 +10,8 @@ const ok = (c, msg, extra) => { if (c) pass++; else fail++; console.log((c ? 'PA
 const redIn = (p, box) => p.evaluate(b => {
   const cv = document.getElementById('ink'), dpr = window.devicePixelRatio || 1;
   const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0);
-  const x = Math.max(0, Math.round(b.x * dpr)), y = Math.max(0, Math.round(b.y * dpr)), w = Math.round(b.w * dpr), h = Math.round(b.h * dpr);
+  const o = cv.getBoundingClientRect(); // the canvas lies on the page and reaches past the screen
+  const x = Math.max(0, Math.round((b.x - o.left) * dpr)), y = Math.max(0, Math.round((b.y - o.top) * dpr)), w = Math.round(b.w * dpr), h = Math.round(b.h * dpr);
   if (w <= 0 || h <= 0 || y >= cv.height) return 0;
   const d = c.getContext('2d').getImageData(x, y, Math.min(w, cv.width - x), Math.min(h, cv.height - y)).data; let n = 0;
   for (let i = 0; i < d.length; i += 4) if (d[i] > 150 && d[i + 1] < 90 && d[i + 2] < 90 && d[i + 3] > 100) n++;
@@ -24,9 +26,11 @@ const figRect = (p, i) => p.evaluate(i => { const r = document.querySelectorAll(
   p.on('pageerror', e => errs.push('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()); });
   await p.goto(BASE + '#/lesson/2-3'); await p.waitForSelector('.anim svg'); await p.waitForTimeout(800);
   ok(await p.evaluate(() => KV.backend()) === 'indexeddb', 'ink and chats are stored in IndexedDB');
-  // the canvas matches the window exactly (not 100vh)
-  const cvs = await p.evaluate(() => { const c = document.getElementById('ink'); return [c.style.width, c.style.height, innerWidth + 'px', innerHeight + 'px']; });
-  ok(cvs[0] === cvs[2] && cvs[1] === cvs[3], 'ink canvas is sized to the visible window', cvs);
+  // the canvas covers the window, and still does after scrolling anywhere
+  const covers = () => p.evaluate(() => { const r = document.getElementById('ink').getBoundingClientRect(); return r.left <= 0 && r.right >= innerWidth && r.top <= 0 && r.bottom >= innerHeight; });
+  const cov = [await covers()];
+  for (const y of [300, 700, 5000, 5600, 99999, 0]) { await p.evaluate(y => window.scrollTo(0, y), y); await p.waitForTimeout(120); cov.push(await covers()); }
+  ok(cov.every(Boolean), 'ink canvas covers the visible window wherever the page is scrolled', cov);
 
   // draw a red line across the middle of the 2nd figure
   await p.evaluate(() => document.querySelectorAll('.guide figure')[1].scrollIntoView({ block: 'center' })); await p.waitForTimeout(400);
@@ -90,11 +94,6 @@ const figRect = (p, i) => p.evaluate(i => { const r = document.querySelectorAll(
   await p.goto(BASE + '#/lesson/2-4'); await p.reload(); await p.waitForSelector('.anim svg'); await p.waitForTimeout(2200);
   const conv = await p.evaluate(async () => ({ ls: localStorage.getItem('ink:2-4/guide'), kv: await KV.get('ink:2-4/guide', []) }));
   ok(conv.ls === null && conv.kv.length === 1 && conv.kv[0].a, 'old ink moved from localStorage and pinned to a block', conv.kv.map(s => s.a));
-
-  // drawing over a video: iframes ignore the pointer while the pen is on
-  await p.goto(BASE + '#/lesson/2-2/videos'); await p.waitForTimeout(400);
-  await p.click('#b-pen');
-  ok(await p.evaluate(() => { const fr = document.createElement('iframe'); fr.className = 't'; document.querySelector('.vid').append(fr); return getComputedStyle(fr).pointerEvents; }) === 'none', 'videos let the pen draw over them while drawing');
 
   ok(errs.length === 0, 'no page errors', errs.slice(0, 5));
   console.log(`ink tests: ${pass} passed, ${fail} failed`);

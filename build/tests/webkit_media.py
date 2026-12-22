@@ -114,6 +114,23 @@ try:
     time.sleep(1); seek(5); dtap(vb[0] + vb[2] * 0.2, vb[1] + vb[3] / 2, kind, 600); time.sleep(0.3)
     t = js("return document.querySelector('.vid video').currentTime")  # a single tap may start playback, so only check it did not jump back
     ok(t >= 4.9 and js("return document.querySelectorAll('.vid .skipfx').length") == 0, 'two slow taps do not skip', t)
+    # with Draw on: a pen tap plays and pauses the video, moving the pen draws on it
+    go('#/lesson/2-2/videos', 2)
+    tap(*center('#b-pen')); time.sleep(0.4)
+    def pen_line(x, y, dx):
+        act([{'type': 'pointer', 'id': 'p2', 'parameters': {'pointerType': 'pen'}, 'actions': [{'type': 'pointerMove', 'x': int(x), 'y': int(y), 'duration': 0}, {'type': 'pointerDown', 'button': 0}]
+            + [{'type': 'pointerMove', 'x': int(x + dx * i / 10), 'y': int(y + i), 'duration': 16} for i in range(1, 11)] + [{'type': 'pointerUp', 'button': 0}]}])
+    def pen_tap(x, y):
+        act([{'type': 'pointer', 'id': 'p2', 'parameters': {'pointerType': 'pen'}, 'actions': [{'type': 'pointerMove', 'x': int(x), 'y': int(y), 'duration': 0}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerUp', 'button': 0}]}])
+    n_ink = lambda: js("return App.ink._state().strokes.length")
+    pen_tap(*center('.vid .poster'))
+    t = wait_for("const v = document.querySelector('.vid video'); return v && !v.paused && v.currentTime > 0.3 ? v.currentTime : null", 20)
+    ok(bool(t) and n_ink() == 0, 'with Draw on, a pen tap on a saved video starts it and leaves no dot', [t, n_ink()])
+    vc = center('.vid video'); time.sleep(0.3); pen_tap(*vc); time.sleep(0.5)
+    ok(js("return document.querySelector('.vid video').paused") and n_ink() == 0, 'another pen tap pauses it')
+    t0 = js("return document.querySelector('.vid video').currentTime"); pen_line(vc[0] - 60, vc[1], 120); time.sleep(0.4)
+    ok(n_ink() == 1 and js("return document.querySelector('.vid video').paused") and abs(js("return document.querySelector('.vid video').currentTime") - t0) < 0.1, 'moving the pen over the paused video draws on it', n_ink())
+    tap(*center('#b-pen')); time.sleep(0.3); go('#/lesson/2-1/videos', 2)
     yt = js("return document.querySelector('.vid').id.slice(2)")
     r = ajs("const d = arguments[arguments.length-1]; fetch('media/u2/v/' + arguments[0] + '.mp4', {headers: {Range: 'bytes=0-1023'}}).then(async x => d([x.status, (await x.arrayBuffer()).byteLength, x.headers.get('content-range')]))", yt)
     ok(r[0] == 206 and r[1] == 1024, 'service worker answers a byte range', r)

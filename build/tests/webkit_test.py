@@ -117,8 +117,12 @@ try:
     # 5. drawing with the pen
     js("window.scrollTo(0, 0)"); time.sleep(0.3)
     b = js("const b = document.getElementById('b-pen').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]"); tap(*b); time.sleep(0.5)
-    cv = js("const c = document.getElementById('ink'); return {w: c.width, h: c.height, cw: c.clientWidth, ch: c.clientHeight, iw: innerWidth, ih: innerHeight, dpr: devicePixelRatio}")
-    ok(cv['cw'] == cv['iw'] and cv['ch'] == cv['ih'], 'drawing layer covers exactly the window', cv)
+    # the drawing layer lies on the page and reaches past the screen, so ink scrolls with the page
+    cov = []
+    for y in (0, 400, 3000, 3500, 99999, 0):
+        js(f"window.scrollTo(0, {y})"); time.sleep(0.2)
+        cov.append(js("const r = document.getElementById('ink').getBoundingClientRect(); return r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight"))
+    ok(all(cov), 'drawing layer covers the window wherever the page is scrolled', cov)
     js("window.__pe = {}; ['pointerdown','pointermove','pointerup'].forEach(t => document.addEventListener(t, e => { const k = t + ':' + e.pointerType; __pe[k] = (__pe[k] || 0) + 1; }, true))")
     stroke([(420 + i * 8, 330 + (i % 5) * 6) for i in range(40)], 'pen'); time.sleep(0.8)
     pe = js("return __pe")
@@ -136,10 +140,39 @@ try:
     tg = js("const s = [...document.querySelectorAll('#page details summary')][0]; const b = s.getBoundingClientRect(); return [b.x + 20, b.y + b.height / 2]")
     stroke([(tg[0] + i * 3, tg[1]) for i in range(12)], 'pen'); time.sleep(0.6)
     ok(js("return document.querySelectorAll('#page details')[0].open") is False, 'drawing over an Answer toggle does not open it')
+    # ...but a pen tap on it does, and leaves no dot
+    tap(tg[0], tg[1], 'pen'); time.sleep(0.6)
+    ok(js("return document.querySelectorAll('#page details')[0].open && App.ink._state().strokes.length === 2"), 'with Draw on, a pen tap opens an Answer and leaves no dot', js("return App.ink._state().strokes.length"))
+    js("document.querySelectorAll('#page details')[0].open = false")
     js("[...document.querySelectorAll('#inkbar button')].find(b => b.textContent === 'Done').click()")
     go('#/lesson/2-2', 3)
     n2 = ajs("const d = arguments[arguments.length-1]; KV.get('ink:2-2/guide', []).then(v => d(v.length))")
     ok(n2 == 2, 'drawings are still there after reloading', n2)
+
+    # 5b. a circle stays on its word: Lessons menu open or closed, another width, after coming back
+    call('POST', S + '/window/rect', {'width': 1080, 'height': 820}); go('#/lesson/2-5', 3); js("location.reload()"); time.sleep(3)
+    js('''window.__word = () => { const all = document.querySelector('.guide').textContent;
+        const w = [...document.querySelectorAll('.guide > p')].filter(x => x.textContent.length > 260).map(x => (x.textContent.match(/[A-Za-z]{5,}/g) || []).filter(w => all.split(w).length === 2).pop()).filter(Boolean)[0];
+        const tw = document.createTreeWalker(document.querySelector('.guide'), NodeFilter.SHOW_TEXT); let n;
+        while ((n = tw.nextNode())) { const i = n.data.indexOf(w); if (i >= 0) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + w.length); return [w, r]; } } };''')
+    word = """window.__word = window.__word || null; if (!window.__word) return null; const [w, r] = __word(); let b = r.getBoundingClientRect(); if (arguments[0]) window.scrollBy(0, b.top - innerHeight / 2); b = r.getBoundingClientRect(); return [w, b.left, b.top, b.width, b.height]"""
+    fn = js("return String(window.__word)")
+    def where():
+        js("window.__word = window.__word || (0, eval)('(' + arguments[0] + ')')", fn); js(word, True); time.sleep(0.4); w = js(word, False)
+        k = js('''const c = document.getElementById('ink'), o = c.getBoundingClientRect(), z = c.width / o.width, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+            for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 100) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+            return x1 < 0 ? null : [(x0 + x1) / 2 / z + o.left, (y0 + y1) / 2 / z + o.top]''')
+        return w, k and [round(k[0] - w[1] - w[3] / 2), round(k[1] - w[2] - w[4] / 2)]
+    import math
+    w, _ = where()
+    b = js("const b = document.getElementById('b-pen').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]"); tap(*b); time.sleep(0.4)
+    stroke([(w[1] + w[3] / 2 + (w[3] / 2 + 7) * math.cos(i / 30 * 6.28), w[2] + w[4] / 2 + (w[4] / 2 + 5) * math.sin(i / 30 * 6.28)) for i in range(31)], 'pen'); time.sleep(0.5); tap(*b); time.sleep(0.3)
+    res = {'word': w[0], 'drawn': where()[1]}
+    js("document.getElementById('b-menu').click()"); time.sleep(0.6); res['menu closed'] = where()[1]; shot('circle-menu-closed')
+    call('POST', S + '/window/rect', {'width': 744, 'height': 900}); time.sleep(0.8); res['744 wide'] = where()[1]; shot('circle-744')
+    call('POST', S + '/window/rect', {'width': 1080, 'height': 820}); time.sleep(0.5); js("document.getElementById('b-menu').click()"); go('#/lesson/2-6', 2); go('#/lesson/2-5', 3); res['came back'] = where()[1]
+    ok(all(v and abs(v[0]) <= 4 and abs(v[1]) <= 4 for k, v in res.items() if k != 'word'), 'a circle stays on its word at every width and after coming back', res)
+    call('POST', S + '/window/rect', {'width': 1180, 'height': 820}); time.sleep(0.4)
 
     # 6. Claude's answer rendering (sanitizer + shadow root + KaTeX)
     rr = ajs("""const d = arguments[arguments.length-1];

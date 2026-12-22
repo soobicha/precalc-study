@@ -12,7 +12,10 @@ function emit(id,full,caps){
   if(!st||!loopRe.test(full)){bad.push(id+': frame-loop patch did not match');return}
   const B=`(${st[1]}.${st[3]}||${st[1]}.p<${st[1]}.${st[2]})`;
   full=full.replace(loopRe,(m,body)=>`React.useEffect(()=>{if(!${B})return;${body}},[${B}])`);
-  const src2='(function(){'+full.replace('export default()=>','return ()=>')+'})()';
+  // App copy only: start at step s (the step the reader's ink was drawn on) instead of always at 0.
+  const st0=full.replace(/useState\(\{p:0,(t|target):0,/,'useState({p:inp.s||0,$1:inp.s||0,');
+  if(st0===full||!st0.includes('export default()=>')){bad.push(id+': start-step patch did not match');return}
+  const src2='(function(){'+st0.replace('export default()=>','return (inp)=>')+'})()';
   try{let js=esbuild.transformSync(src2,{loader:'tsx',jsx:'transform',minify:true,charset:'utf8'}).code;
   fs.writeFileSync(`${out}/${id}.js`,`(window.ANIM=window.ANIM||{})[${JSON.stringify(id)}]=${js.trim().replace(/;$/,'')};`);meta[id]=caps;ok++}catch(e){bad.push(id+': '+e.message.slice(0,200))}
 }

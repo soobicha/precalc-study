@@ -137,9 +137,17 @@ h1 { font-size: 27px; line-height: 1.25; margin: 4px 0 4px; }
 }
 
 /* ink */
-#ink { position: fixed; left: 0; top: 0; z-index: 65; pointer-events: none; } /* size set in px by ink.js (100vh is taller than the visible area in iPad Safari) */
-body.pen-on .vid iframe { pointer-events: none; } /* so the Pencil can write over a paused video */
-body.finger-ink #ink { pointer-events: auto; touch-action: none; }
+/* the ink lies on the page (not on the screen), so it scrolls and zooms with it; js/ink.js sizes and moves the canvas */
+html { height: 100%; }
+body { position: relative; min-height: 100%; }
+#inkwrap { position: absolute; inset: 0; overflow: hidden; z-index: 65; pointer-events: none; }
+#ink { position: absolute; left: 0; top: 0; pointer-events: none; }
+body.finger-ink #main { touch-action: none; }
+/* a YouTube player gets every press itself, so drawing over it is a choice: the button under it */
+.vid .inkvid { display: none; margin-top: 8px; }
+body.pen-on .vid .frame:not(.hidden) + .inkvid { display: block; }
+body.pen-on .vid.inkable iframe { pointer-events: none; }
+details.has-ink:not([open]) > summary::after { content: '✎ your ink is inside'; margin-left: 10px; font-weight: 400; font-size: 13.5px; color: var(--muted); }
 body.pen-on { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #inkbar { position: fixed; z-index: 80; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 6px 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 16px); justify-content: center; }
 #inkbar .dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
@@ -162,7 +170,6 @@ body.pen-on { -webkit-user-select: none; user-select: none; -webkit-touch-callou
 .tx p { margin: 8px 0; padding: 2px 4px; border-radius: 6px; }
 .tx p.cur { background: var(--accent-soft); }
 .tx .ts { border: 0; background: none; color: var(--accent); font: 600 13px ui-monospace, Menlo, monospace; padding: 2px 4px; cursor: pointer; }
-body.pen-on .vid video, body.pen-on .vid .poster { pointer-events: none; }
 ::cue { font-size: 90%; background: rgba(0,0,0,.72); }
 
 /* unit packs: home card */

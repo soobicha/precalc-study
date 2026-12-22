@@ -245,17 +245,18 @@
   const SKIP = 10, TAP_GAP = 350;
   function doubleTapBack(stage, video) {
     let last = -1e9, lastSide = '', swallow = false;
-    const side = e => {
-      const r = video.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = e.clientY - r.top;
+    const side = (cx, cy) => {
+      const r = video.getBoundingClientRect(), x = (cx - r.left) / r.width, y = cy - r.top;
       if (y < 44 || y > r.height - 56) return '';
       return x < 0.38 ? 'left' : x > 0.62 ? 'right' : '';
     };
-    video.addEventListener('pointerup', e => {
-      const s = e.pointerType === 'mouse' ? '' : side(e);
+    const tap = (s, t) => {
       if (!s) { last = -1e9; return; }
-      if (e.timeStamp - last < TAP_GAP && s === lastSide) { last = -1e9; swallow = true; back(s); }
-      else { last = e.timeStamp; lastSide = s; }
-    });
+      if (t - last < TAP_GAP && s === lastSide) { last = -1e9; swallow = true; setTimeout(() => { swallow = false; }, 400); back(s); }
+      else { last = t; lastSide = s; }
+    };
+    video.addEventListener('pointerup', e => tap(e.pointerType === 'mouse' ? '' : side(e.clientX, e.clientY), e.timeStamp));
+    video.addEventListener('pentap', e => tap(side(e.detail.x, e.detail.y), e.detail.t)); // a tap while Draw is on (js/ink.js)
     // keep the browser's own double-tap handling (Chrome seeks ±10 s itself, Safari may zoom) out of it
     video.addEventListener('touchend', e => { if (swallow) { swallow = false; e.preventDefault(); } }, { passive: false });
     function back(s) {
