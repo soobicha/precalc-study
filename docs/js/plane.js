@@ -1,6 +1,7 @@
-// The complex plane in unit pack pages (made by build/media/mkres.js):
-//   .plane[data-plane]  a grid that turns and stretches as it is multiplied by one number after another
-//   .plot[data-plot]    a question: tap where the number sits
+// Moving pictures and tap-the-point questions in unit pack pages (made by build/media/mkres.js):
+//   .plane[data-plane]  a grid of the complex plane that turns and stretches as it is multiplied by one number after another
+//   .plot[data-plot]    a question: tap where the number sits, or tap one or more points on an x-y graph (.plot.xy)
+//   .hline[data-hline]  a graph with a level line to slide: how many inputs share one output?
 (function () {
   'use strict';
   const { el } = App;
@@ -144,10 +145,73 @@
     box.append(svg, el('div', { class: 'chrow' }, check, fb));
   }
 
+  // Pixels of a ready-made x-y graph from its coordinates, and back
+  const scale = sp => ({ X: v => (v - sp.x[0]) / (sp.x[1] - sp.x[0]) * sp.W, Y: v => (sp.y[1] - v) / (sp.y[1] - sp.y[0]) * sp.H });
+
+  // ---------- tap one or more points on an x-y graph ----------
+  function mountXY(box, done) {
+    const sp = JSON.parse(box.dataset.plot), N = sp.pts.length, { X, Y } = scale(sp), svg = box.querySelector('svg');
+    const dots = sv('g', {}), ask = N > 1 ? `Tap the graph to place your ${N} points.` : 'Tap the graph to place your point.';
+    const fb = el('span', { class: 'fb', 'aria-live': 'polite' }, ask);
+    const check = el('button', { type: 'button', class: 'btn small check-plot' }, 'Check');
+    let at = [];
+    const show = p => `(${minus(p[0])}, ${minus(p[1])})`, same = (p, q) => p[0] === q[0] && p[1] === q[1];
+    svg.append(dots);
+    function draw(judge) {
+      dots.replaceChildren(...at.map(p => sv('circle', { class: 'pl-dot' + (!judge ? '' : sp.pts.some(q => same(p, q)) ? ' good' : ' bad'), r: 7, cx: X(p[0]), cy: Y(p[1]) })));
+      box.dataset.at = at.map(p => p.join(',')).join(';');
+    }
+    svg.addEventListener('click', e => {
+      const r = svg.getBoundingClientRect(), c = (v, [a, b]) => Math.max(Math.ceil(a), Math.min(Math.floor(b), Math.round(v)));
+      const p = [c(sp.x[0] + (e.clientX - r.left) / r.width * (sp.x[1] - sp.x[0]), sp.x), c(sp.y[1] - (e.clientY - r.top) / r.height * (sp.y[1] - sp.y[0]), sp.y)];
+      const k = at.findIndex(q => same(p, q));
+      if (k >= 0) at.splice(k, 1); else { at.push(p); if (at.length > N) at.shift(); } // a second tap takes a point away
+      draw();
+      fb.textContent = at.length ? `Your point${at.length > 1 ? 's' : ''}: ${at.map(show).join(' and ')}.` + (at.length < N ? ` ${N - at.length} more to place.` : '') : ask;
+    });
+    check.addEventListener('click', () => {
+      if (at.length < N) { fb.textContent = at.length ? `Place ${N - at.length} more first.` : 'Tap the graph first.'; return; }
+      const right = at.filter(p => sp.pts.some(q => same(p, q))).length, ok = right === N;
+      draw(true);
+      fb.textContent = ok ? '✓ Right.'
+        : at.every(p => sp.pts.some(q => same([p[1], p[0]], q))) ? '✗ Those are the right numbers in the wrong order. The first number goes left or right, the second goes up or down.'
+        : right ? `✗ ${right} of ${N} points ${right === 1 ? 'is' : 'are'} right.` : '✗ Not there yet. ' + (sp.tip || 'The first number goes left or right, the second goes up or down.');
+      done(ok);
+    });
+    box.append(el('div', { class: 'chrow' }, check, fb));
+  }
+
+  // ---------- the horizontal line test ----------
+  function mountLine(box) {
+    const sp = JSON.parse(box.dataset.hline), { X, Y } = scale(sp), svg = box.querySelector('svg');
+    const line = sv('line', { class: 'hl-line', x1: 0, x2: sp.W }), dots = sv('g', {}), words = el('p', { class: 'hl-n', 'aria-live': 'polite' });
+    const range = el('input', { type: 'range', min: sp.lo, max: sp.hi, step: sp.step, value: sp.at, 'aria-label': 'Slide the level line up and down' });
+    svg.append(line, dots);
+    // neighbours with the same height become one stretch from a to b, so that a flat spot counts once
+    const flats = sp.runs.map(run => run.reduce((o, [x, y]) => { const z = o[o.length - 1]; if (z && z.y === y) z.b = x; else o.push({ y, a: x, b: x }); return o; }, []));
+    function draw() {
+      const c = +range.value, hits = [];
+      for (const run of flats) for (let i = 0; i < run.length; i++) {
+        const p = run[i], q = run[i + 1], o = run[i - 1];
+        if (Math.abs(p.y - c) < 1e-6) hits.push((p.a + p.b) / 2);
+        else if (q && (p.y - c) * (q.y - c) < -1e-12) hits.push(p.b + (q.a - p.b) * (c - p.y) / (q.y - p.y));
+        else if (o && q && Math.abs(p.y - c) < 0.012 && (p.y - o.y) * (q.y - p.y) < 0) hits.push((p.a + p.b) / 2); // the line touches a turning point
+      }
+      const at = hits.sort((a, b) => a - b).filter((x, i) => (!i || x - hits[i - 1] > 0.06) && x >= sp.x[0] && x <= sp.x[1]);
+      const n = v => minus((Math.round(v * 100) / 100 || 0));
+      line.setAttribute('y1', Y(c)); line.setAttribute('y2', Y(c));
+      dots.replaceChildren(...at.map(x => sv('circle', { class: 'pl-dot bad', cx: X(x), cy: Y(c), r: 6 })));
+      words.textContent = `The line y = ${n(c)} ` + (!at.length ? 'does not meet the graph here.' : `meets the graph ${at.length === 1 ? 'once' : at.length === 2 ? 'twice' : at.length + ' times'}: x ≈ ${at.map(n).join(', ')}.`).replace(/≈ (−?\d+(?:, −?\d+)*)\.$/, '= $1.');
+    }
+    range.addEventListener('input', draw);
+    box.append(words, el('div', { class: 'pl-ctl', 'data-noink': '' }, el('span', { class: 'pl-n' }, 'Slide the line'), range)); draw();
+  }
+
   window.Plane = {
     mount(root, onAnswer) {
       root.querySelectorAll('.plane[data-plane]').forEach(mountPlane);
-      root.querySelectorAll('.plot[data-plot]').forEach(b => mountPlot(b, ok => onAnswer(b.closest('.q'), ok)));
+      root.querySelectorAll('.hline[data-hline]').forEach(mountLine);
+      root.querySelectorAll('.plot[data-plot]').forEach(b => (b.classList.contains('xy') ? mountXY : mountPlot)(b, ok => onAnswer(b.closest('.q'), ok)));
     },
   };
 })();

@@ -73,7 +73,7 @@ try:
     got = wait_for("return !Media.job.running && (Media.has(2) ? 'ok' : Media.job.error)", 120)
     ok(got == 'ok', 'the pack imports through the file picker', got)
     n = ajs("const d = arguments[arguments.length-1]; caches.open('precalc-media').then(c => c.keys()).then(k => d(k.length))")
-    ok(n == 115, 'every file of the pack is saved', n)
+    ok(n == 116, 'every file of the pack is saved', n)
 
     def play_check(label):
         go('#/lesson/2-1/videos', 2.5)
@@ -140,6 +140,18 @@ try:
     tap(*center('.q .ch', 1)); tap(*center('.q .check', 0)); time.sleep(0.3)
     ok('Right' in js("return document.querySelector('.q .fb').textContent"), 'a quiz choice checks right with a tap')
     ok(js("return document.querySelectorAll('figure.tri polygon').length") == 1 and js("return document.querySelectorAll('.guide .katex').length") > 3, 'quiz math and figure render')
+
+    # graphs: the sliding level line, a picture choice, two points on an x-y graph
+    go('#/res/2/tgraph', 2)
+    said = js("const h = document.querySelector('.hline'), r = h.querySelector('input'); return [0, -8].map(v => { r.value = v; r.dispatchEvent(new Event('input')); return h.querySelector('.hl-n').textContent; })")
+    ok(said == ['The line y = 0 meets the graph once: x = 0.', 'The line y = −8 meets the graph once: x = −2.'], 'the level line counts where it meets the graph', said)
+    tap(*center('.choices.pics .ch', 1)); tap(*center('.choices.pics .check', 0)); time.sleep(0.3)
+    for x, y in ((2, 0), (0, 4)):
+        center('.plot.xy svg', 0); b = js("const b = document.querySelector('.plot.xy svg').getBoundingClientRect(); return [b.x, b.y, b.width, b.height]")
+        tap(b[0] + b[2] * (x + 6.5) / 13, b[1] + b[3] * (6.5 - y) / 13); time.sleep(0.2)
+    tap(*center('.plot.xy .check-plot', 0)); time.sleep(0.3)
+    fb = js("return [...document.querySelectorAll('.q .fb')].map(f => f.textContent)")
+    ok('2 right' in js("return document.querySelector('.scorebar').textContent"), 'tapping a picture and tapping two points check right', fb)
 
     # server gone
     srv.terminate(); srv.wait(); time.sleep(0.5)

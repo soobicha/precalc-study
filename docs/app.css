@@ -284,6 +284,23 @@ figure.tri svg { width: 100%; max-width: 520px; height: auto; display: block; }
 .pl-ctl .pl-n { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .plot .chrow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .plot .fb { font-size: 15px; }
+/* x-y graphs drawn from their equations: figures, picture options, tap-the-point questions, the horizontal line test */
+svg.gr { display: block; width: 100%; height: auto; margin: 0 auto; }
+.gr-c { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke: #1f5fbf; } .gr-c.r { stroke: #c62828; } .gr-c.g { stroke: #2e7d32; } .gr-c.p { stroke: #7b1fa2; }
+.gr-c.dash { stroke-dasharray: 7 5; }
+.gr-as { stroke: #8a5300; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.gr-p { fill: #1d1d1b; } .gr-p.open { fill: #fff; stroke: #1f5fbf; stroke-width: 2.4; }
+.gr-t { font: 600 14px -apple-system, system-ui, sans-serif; fill: #1d1d1b; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.gr-t.b { fill: #1f5fbf; } .gr-t.r { fill: #c62828; } .gr-t.g { fill: #2e7d32; } .gr-t.p { fill: #7b1fa2; }
+.hline { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; }
+.hl-line { stroke: #c62828; stroke-width: 2.4; }
+.hline .hl-n { margin: 8px 4px; font-size: 16px; }
+.nb { white-space: nowrap; } /* a formula and the full stop or comma after it */
+.choices.pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.choices.pics .chrow { grid-column: 1 / -1; }
+.choices .ch.pic { display: flex; align-items: flex-start; gap: 8px; }
+.choices .ch.pic .lt { font-size: 17px; }
+.choices .ch.pic > svg, .choices .ch.pic > .graphie { flex: 1; min-width: 0; }
 /* Khan Academy graphs: a drawing with typeset labels on top */
 .graphie .gbox { position: relative; margin: 0 auto; }
 .graphie .gbox > svg { display: block; width: 100%; height: auto; }

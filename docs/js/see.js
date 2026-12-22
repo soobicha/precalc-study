@@ -80,6 +80,11 @@
       return `\n[${n.dataset.title || 'Animation'}${st ? `, showing ${st.toLowerCase()}` : ''}. Words in it now: ${w.join(' | ').slice(0, 900)}]\n`;
     }
     if (cl.contains('plane')) { const c = n.querySelector('.pl-cap.on'); return `\n[A complex plane whose grid moves, now at step ${n.dataset.step || 0}. Caption: ${c ? kids(c).trim() : ''}]\n`; }
+    if (cl.contains('hline')) return `\n[A graph with a level line the learner can slide. ${n.querySelector('svg').getAttribute('aria-label')} ${n.querySelector('.hl-n').textContent}]\n`;
+    if (cl.contains('plot') && cl.contains('xy')) {
+      const fb = n.querySelector('.fb'), at = n.dataset.at ? n.dataset.at.split(';').map(p => `(${p})`).join(' and ') : '';
+      return `\n[Answer by tapping points on an x-y graph. ${n.querySelector('svg').getAttribute('aria-label')} ${at ? `The learner's points: ${at}.` : 'No point placed yet.'}${fb && at ? ' ' + fb.textContent : ''}]\n`;
+    }
     if (cl.contains('plot')) {
       const fb = n.querySelector('.fb'), at = n.dataset.at && n.dataset.at.split(',');
       return `\n[Answer by tapping a point on the complex plane. ${at ? `The learner's point: ${at[0]} on the real axis, ${at[1]} on the imaginary axis.` : 'No point placed yet.'}${fb && at ? ' ' + fb.textContent : ''}]\n`;
@@ -217,8 +222,8 @@
       }
       if (P.tab === 'quiz') { const s = pageEl.querySelector('.scorebar span'); if (s) out.score = s.textContent.trim(); }
     } else out.now = '';
-    const f = B.filter((n, i) => on[i] && n.matches('figure, .anim, .plane'));
-    out.picture = f.length === 1 ? (f[0].matches('.anim, .plane') ? 'an animation' : 'a figure') : f.length ? f.length + ' pictures' : '';
+    const f = B.filter((n, i) => on[i] && n.matches('figure, .anim, .plane, .hline'));
+    out.picture = f.length === 1 ? (f[0].matches('.anim, .plane, .hline') ? 'an animation' : 'a figure') : f.length ? f.length + ' pictures' : '';
     const M = App.ink ? App.ink.marks().map(k => describe(k, V)) : [];
     out.marks = M.filter(m => m.seen); out.away = M.filter(m => !m.seen && !m.shut);
     out.newest = out.marks.length ? out.marks.reduce((x, m) => m.at >= x.at ? m : x) : null;

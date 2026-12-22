@@ -5,13 +5,17 @@
 // Source format: front matter (key: value lines between ---), then Markdown with
 //   $...$ and $$...$$     math, typeset with KaTeX
 //   ::fig tri {json}      a triangle drawn to scale (see triSVG below)
+//   ::graph {json}        an x-y graph drawn from its equations (see graphSVG below)
+//   ::hline {json}        a graph with a level line to slide up and down: the horizontal line test (js/plane.js moves it)
 //   ::plane {json}        the grid of the complex plane turning and stretching (js/plane.js draws it)
 //   ::graphie <hash> alt  a Khan Academy graph: assets/<hash>.svg with its labels, assets/<hash>-data.json
 //   ::img <file> alt      a picture from assets/, stored inside the page
 //   ::more Title … ::endmore   a part that opens on tap
 //   :::q Title            a question, closed by a line ":::", with optional parts
 //     ::choices single|multi   then "- [x] right option" / "- [ ] wrong option" lines
-//     ::plot {json}            tap the point on the complex plane: {"rng":10,"pt":[-4,7]}
+//                              an option can be a picture: "- [x] ::graph {json}" or "- [x] ::graphie <hash> alt"
+//     ::plot {json}            tap the point on the complex plane: {"rng":10,"pt":[-4,7]}, or tap one or more
+//                              points on an x-y graph: {"pts":[[5,-8],[5,4]],"tip":"said after a wrong try","graph":{json of ::graph}}
 //     ::hint  ::answer  ::solution
 const fs = require('fs'), path = require('path');
 const T = path.join(__dirname, '..', 'tools', 'node_modules') + '/';
@@ -25,7 +29,8 @@ const errs = [];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Khan Academy's colour names in formulas, in shades that read well on white
-const COL = { blueD: '0b7a9e', greenD: '1a7f3c', goldD: 'b35c00', purpleC: '6b3fb5', purple: '6b3fb5' }; // no #: KaTeX would read it as a macro argument
+const COL = { blueD: '0b7a9e', blueE: '0b6a8e', greenD: '1a7f3c', greenE: '1a6f3c', goldD: 'b35c00', goldE: '9a5000', purpleC: '6b3fb5', purpleD: '6b3fb5',
+  purpleE: '5a32a0', purple: '6b3fb5', tealD: '00766c', tealE: '00695c', redD: 'c02a2a', redE: 'a82020', maroonD: 'a03060', maroonE: '8a2850', gray: '666666' }; // no #: KaTeX would read it as a macro argument
 const macros = Object.fromEntries(Object.entries(COL).map(([k, v]) => ['\\' + k, `{\\textcolor{${v}}{#1}}`]));
 const tex = (m, displayMode, throwOnError) => katex.renderToString(m, { displayMode, throwOnError, strict: false, macros: { ...macros } });
 
@@ -35,10 +40,12 @@ function md(text, inline) {
   let t = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => { math.push([m, true]); return `MATHTOKEN${math.length - 1}X`; });
   t = t.replace(/\$([^$\n]+?)\$/g, (_, m) => { math.push([m, false]); return `MATHTOKEN${math.length - 1}X`; });
   let html = inline ? marked.parseInline(t) : marked.parse(t);
-  html = html.replace(/MATHTOKEN(\d+)X/g, (_, i) => {
-    const [m, disp] = math[+i];
-    try { return tex(m, disp, true); }
-    catch (e) { errs.push(e.message.slice(0, 140)); return tex(m, disp, false); }
+  html = html.replace(/MATHTOKEN(\d+)X([.,;:?!)]*)/g, (_, i, end) => {
+    const [m, disp] = math[+i]; let h;
+    try { h = tex(m, disp, true); }
+    catch (e) { errs.push(e.message.slice(0, 140)); h = tex(m, disp, false); }
+    // a full stop or comma stays on the line of its formula, unless the formula is long enough to need breaking itself
+    return end && !disp && (m.length <= 24 || h.split('class="base"').length === 2) ? `<span class="nb">${h}${end}</span>` : h + end;
   });
   // a table without column titles
   html = html.replace(/<thead>\s*<tr>(\s*<th[^>]*><\/th>)+\s*<\/tr>\s*<\/thead>/g, '');
@@ -130,7 +137,7 @@ function graphie(hash, alt) {
   const data = JSON.parse(read('-data.json').trim().replace(/^\w+\(/, '').replace(/\);?$/, ''));
   const [[x0, x1], [y0, y1]] = data.range, pc = v => (100 * v).toFixed(2) + '%';
   const labels = data.labels.map(l => {
-    const [x, y] = l.coordinates, t = l.content.replace(/\\small\s*(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\text\{[^{}]*\})/g, '$1').replace(/\\large/g, '');
+    const [x, y] = l.coordinates, t = l.content.replace(/\\llap\{-\}/g, '-').replace(/\\small\s*(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\text\{[^{}]*\})/g, '$1').replace(/\\large/g, '');
     let html; try { html = tex(t, false, true); } catch (e) { errs.push(hash + ': ' + e.message.slice(0, 120)); html = esc(t); }
     return `<span class="gl ${l.alignment || 'center'}${/small/.test(l.content) ? ' small' : ''}" style="left:${pc((x - x0) / (x1 - x0))};top:${pc((y1 - y) / (y1 - y0))}">${html}</span>`;
   }).join('');
@@ -139,6 +146,81 @@ function graphie(hash, alt) {
 function image(file, alt) {
   const b = fs.readFileSync(path.join(src, 'assets', file)), type = file.endsWith('.png') ? 'png' : file.endsWith('.webp') ? 'webp' : 'jpeg';
   return `<figure class="fig pic" data-ink="pic${++gn}"><img alt="${esc(alt)}" src="data:image/${type};base64,${b.toString('base64')}"></figure>`;
+}
+
+// ---------- x-y graphs drawn from their equations ----------
+// spec: x [from, to], y [from, to]; step = grid line spacing (1), lab = spacing of the numbers; w, h = size in pixels
+//   curves: {f:"x*x", on:[from, to], c} a function of x (breaks at the v lines), {ell:[cx, cy, rx, ry]},
+//           {hyp:[cx, cy, across, up, "x" or "y"]} opening along x or y, {line:[x1, y1, x2, y2]}
+//   v, h: dashed lines x = ..., y = ...;  pts: [x, y, "label", "o" for an open circle];  txt: [x, y, "words", c]
+//   box: [cx, cy, across, up] a dashed box;  c: b blue, r red, g green, p purple;  alt: the description
+let grn = 0;
+function graphSVG(sp, cls = '') {
+  const [x0, x1] = sp.x || [-10, 10], [y0, y1] = sp.y || [-10, 10], W = sp.w || 380, H = sp.h2 || Math.round(W * (y1 - y0) / (x1 - x0));
+  const X = v => (v - x0) / (x1 - x0) * W, Y = v => (y1 - v) / (y1 - y0) * H, f = n => (+n.toFixed(1)).toString();
+  const step = sp.step || 1, lab = sp.lab || ((x1 - x0) > 12 ? 2 : 1), minus = v => String(v).replace('-', '−'), id = 'gr' + (++grn);
+  if (!sp.alt) throw new Error('graph without alt: ' + JSON.stringify(sp).slice(0, 80));
+  const o = [`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`, '<g class="pl-base">'];
+  for (let k = Math.ceil(x0 / step) * step; k <= x1; k += step) o.push(`<line x1="${f(X(k))}" x2="${f(X(k))}" y1="0" y2="${H}"/>`);
+  for (let k = Math.ceil(y0 / step) * step; k <= y1; k += step) o.push(`<line x1="0" x2="${W}" y1="${f(Y(k))}" y2="${f(Y(k))}"/>`);
+  const ax = Math.min(H - 1, Math.max(1, Y(0))), ay = Math.min(W - 1, Math.max(1, X(0)));
+  o.push(`<line class="ax" x1="0" x2="${W}" y1="${f(ax)}" y2="${f(ax)}"/><line class="ax" x1="${f(ay)}" x2="${f(ay)}" y1="0" y2="${H}"/>`);
+  for (let k = Math.ceil(x0 / lab) * lab; k <= x1; k += lab) if (k && X(k) > 8 && X(k) < W - 16) o.push(`<text x="${f(X(k))}" y="${f(ax + 15 > H ? ax - 5 : ax + 15)}" text-anchor="middle">${minus(k)}</text>`);
+  const laby = sp.laby || lab;
+  for (let k = Math.ceil(y0 / laby) * laby; k <= y1; k += laby) if (k && Y(k) > 16 && Y(k) < H - 6) o.push(`<text x="${f(ay < 26 ? ay + 5 : ay - 5)}" y="${f(Y(k) + 4)}" text-anchor="${ay < 26 ? 'start' : 'end'}">${minus(k)}</text>`);
+  o.push(`<text class="nm" x="${W - 5}" y="${f(ax - 6)}" text-anchor="end">x</text><text class="nm" x="${f(ay + 6)}" y="12">y</text></g>`);
+  for (const v of sp.v || []) o.push(`<line class="gr-as" x1="${f(X(v))}" x2="${f(X(v))}" y1="0" y2="${H}"/>`);
+  for (const v of sp.h || []) o.push(`<line class="gr-as" x1="0" x2="${W}" y1="${f(Y(v))}" y2="${f(Y(v))}"/>`);
+  if (sp.box) { const [cx, cy, a, b] = sp.box; o.push(`<rect class="gr-as" fill="none" x="${f(X(cx - a))}" y="${f(Y(cy + b))}" width="${f(X(a) - X(-a))}" height="${f(Y(-b) - Y(b))}"/>`); }
+  const runs = [];
+  for (const c of sp.curves || []) {
+    const cl = `gr-c ${c.c || 'b'}${c.dash ? ' dash' : ''}`, P = [];
+    if (c.line) P.push([[c.line[0], c.line[1]], [c.line[2], c.line[3]]]);
+    else if (c.ell) { const [cx, cy, a, b] = c.ell; P.push(Array.from({ length: 121 }, (_, i) => [cx + a * Math.cos(i * Math.PI / 60), cy + b * Math.sin(i * Math.PI / 60)])); }
+    else if (c.hyp) {
+      const [cx, cy, a, b, d] = c.hyp;
+      for (const s of [1, -1]) P.push(Array.from({ length: 161 }, (_, i) => { const t = (i - 80) / 20, ch = s * Math.cosh(t), sh = Math.sinh(t); return d === 'x' ? [cx + a * ch, cy + b * sh] : [cx + a * sh, cy + b * ch]; }));
+    } else {
+      const fn = new Function('x', 'with (Math) { return ' + c.f + '; }'), [a, b] = c.on || [x0, x1];
+      const cuts = [a, ...(sp.v || []).filter(v => v > a && v < b).sort((p, q) => p - q), b];
+      for (let k = 0; k + 1 < cuts.length; k++) {
+        const e = (b - a) / 4000, l = cuts[k] + (k ? e : 0), r = cuts[k + 1] - (k + 2 < cuts.length ? e : 0), n = Math.max(60, Math.round(300 * (r - l) / (x1 - x0))), run = [];
+        for (let i = 0; i <= n; i++) { // closer together near the ends, where a branch can be steep
+          const t = l + (r - l) * (1 - Math.cos(Math.PI * i / n)) / 2, y = fn(t);
+          if (Number.isFinite(y)) run.push([t, y]);
+        }
+        P.push(run);
+      }
+    }
+    const pad = (y1 - y0) * 0.6, padx = (x1 - x0) * 0.6;
+    for (const run of P) { // keep only what is in or near the picture
+      let cur = [];
+      const flush = () => { if (cur.length > 1) { o.push(`<polyline class="${cl}" points="${cur.map(p => f(X(p[0])) + ',' + f(Y(p[1]))).join(' ')}"/>`); runs.push(cur); } cur = []; };
+      run.forEach((p, i) => {
+        const out = q => !q || q[1] < y0 - pad || q[1] > y1 + pad || q[0] < x0 - padx || q[0] > x1 + padx;
+        if (!out(p)) { if (!cur.length && i && out(run[i - 1])) cur.push(clampTo(run[i - 1], p)); cur.push(p); }
+        else if (cur.length) { cur.push(clampTo(p, run[i - 1])); flush(); }
+      });
+      flush();
+      function clampTo(q, inside) { // the point where the branch leaves the enlarged picture
+        const lim = q[1] > y1 + pad ? y1 + pad : q[1] < y0 - pad ? y0 - pad : q[1], t = q[1] === inside[1] ? 1 : (lim - inside[1]) / (q[1] - inside[1]);
+        return [inside[0] + (q[0] - inside[0]) * t, lim];
+      }
+    }
+  }
+  for (const [x, y, l, open] of sp.pts || []) {
+    o.push(`<circle class="gr-p${open === 'o' ? ' open' : ''}" cx="${f(X(x))}" cy="${f(Y(y))}" r="4.5"/>`);
+    if (l) { const left = X(x) > W * 0.72; o.push(`<text class="gr-t k" x="${f(X(x) + (left ? -9 : 9))}" y="${f(Y(y) - 8)}" text-anchor="${left ? 'end' : 'start'}">${esc(l)}</text>`); }
+  }
+  for (const [x, y, t, c, anchor] of sp.txt || []) o.push(`<text class="gr-t ${c || 'k'}" x="${f(X(x))}" y="${f(Y(y))}" text-anchor="${anchor || 'middle'}">${esc(t)}</text>`);
+  return { svg: `<svg class="gr${cls}" viewBox="0 0 ${W} ${H}" style="max-width:${sp.max || W}px" role="img" aria-label="${esc(sp.alt)}">${o.join('')}</svg>`, view: { x: [x0, x1], y: [y0, y1], W, H }, runs };
+}
+const graph = sp => `<figure class="fig gr">${graphSVG(sp).svg}</figure>`;
+// The app moves the line and reads off where it meets the curve; the curve goes along as a list of points.
+let hn = 0;
+function hline(sp) {
+  const g = graphSVG(sp.graph), pts = g.runs.map(r => r.map(p => p.map(v => +v.toFixed(3))));
+  return `<div class="hline" data-ink="hline${++hn}" data-hline="${esc(JSON.stringify({ ...g.view, at: sp.at, lo: sp.lo, hi: sp.hi, step: sp.step || 0.5, runs: pts }))}">${g.svg}</div>`;
 }
 // The app draws the moving grid; the words for each step are typeset here.
 let pn = 0;
@@ -166,11 +248,16 @@ function question(title, lines) {
     const ch = parts.choices.filter(l => /^- \[[ x]\] /.test(l));
     const nok = ch.filter(l => l.startsWith('- [x]')).length;
     if (!nok) throw new Error('no right choice in ' + title);
-    h += `<div class="choices" data-multi="${choiceKind === 'multi' ? 1 : 0}" data-noink>` + ch.map(l =>
-      `<button type="button" class="ch" data-ok="${l.startsWith('- [x]') ? 1 : 0}">${md(l.slice(6), true)}</button>`).join('') +
+    let nth = 0; // picture options get a letter, so the words around them can name them
+    const hasLetter = hash => /"content":"\\\\(?:large|small|text|\{)*\{?\s*[A-F]\}*"/.test(fs.readFileSync(path.join(src, 'assets', hash + '-data.json'), 'utf8')); // some of Khan Academy's pictures carry it already
+    const letter = () => `<b class="lt">${'ABCDEF'[nth++]}</b>`;
+    const choice = t => /^::graph /.test(t) ? letter() + graphSVG(JSON.parse(t.slice(8))).svg : /^::graphie /.test(t) ? (hasLetter(t.slice(10, 50)) ? '' : letter()) + graphie(t.slice(10, 50), t.slice(51)).replace(/^<figure/, '<span').replace(/figure>$/, 'span>') : md(t, true);
+    h += `<div class="choices${ch.some(l => /^::/.test(l.slice(6))) ? ' pics' : ''}" data-multi="${choiceKind === 'multi' ? 1 : 0}" data-noink>` + ch.map(l =>
+      `<button type="button" class="ch${/^::/.test(l.slice(6)) ? ' pic' : ''}" data-ok="${l.startsWith('- [x]') ? 1 : 0}">${choice(l.slice(6))}</button>`).join('') +
       `<div class="chrow"><button type="button" class="btn small check">Check</button><span class="fb" aria-live="polite"></span></div></div>`;
   }
-  if (plot) h += `<div class="plot" data-noink data-plot="${esc(JSON.stringify(plot))}"></div>`;
+  if (plot && plot.graph) { const g = graphSVG(plot.graph); h += `<div class="plot xy" data-noink data-plot="${esc(JSON.stringify({ pts: plot.pts, tip: plot.tip, ...g.view }))}">${g.svg}</div>`; }
+  else if (plot) h += `<div class="plot" data-noink data-plot="${esc(JSON.stringify(plot))}"></div>`;
   if (parts.hint) h += `<details class="hint"><summary>Hint</summary>${blocks(parts.hint)}</details>`;
   if (parts.answer || parts.solution) {
     h += `<details class="ans"><summary>${parts.solution ? 'Answer and worked solution' : 'Answer'}</summary>`;
@@ -181,16 +268,18 @@ function question(title, lines) {
   if (!parts.choices && !plot) h += `<div class="mark" data-noink><span>How did it go?</span><button type="button" class="btn small" data-m="1">✓ Got it</button><button type="button" class="btn small" data-m="0">✗ Missed it</button></div>`;
   return h + '</section>';
 }
-// Markdown with ::fig, ::plane, ::graphie, ::img and ::more lines
+// Markdown with ::fig, ::graph, ::hline, ::plane, ::graphie, ::img and ::more lines
 function blocks(lines) {
   let h = '', buf = [], more = 0;
   const flush = () => { if (buf.join('').trim()) h += md(buf.join('\n')); buf = []; };
   for (const ln of lines) {
-    const m = ln.match(/^::(fig tri|plane|graphie|img|more|endmore)\b ?(.*?)\s*$/);
+    const m = ln.match(/^::(fig tri|graphie|graph|hline|plane|img|more|endmore)\b ?(.*?)\s*$/);
     if (!m) { buf.push(ln); continue; }
     flush();
     const [, what, arg] = m, [first, ...rest] = arg.split(' ');
     if (what === 'fig tri') h += triSVG(JSON.parse(arg));
+    else if (what === 'graph') h += graph(JSON.parse(arg));
+    else if (what === 'hline') h += hline(JSON.parse(arg));
     else if (what === 'plane') h += plane(JSON.parse(arg));
     else if (what === 'graphie') h += graphie(first, rest.join(' '));
     else if (what === 'img') h += image(first, rest.join(' '));
@@ -209,7 +298,7 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md')).sort()) {
   if (!fm) throw new Error(f + ': no front matter');
   const m = {}; fm[1].split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) m[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
   const lines = text.slice(fm[0].length).split('\n');
-  let html = '', buf = []; qn = gn = pn = 0;
+  let html = '', buf = []; qn = gn = pn = hn = 0;
   for (let i = 0; i < lines.length; i++) {
     const q = lines[i].match(/^:::q (.*)$/);
     if (!q) { buf.push(lines[i]); continue; }

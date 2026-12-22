@@ -57,7 +57,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     await p.setInputFiles('#packcard input[type=file]', W + '/pack.zip');
     ok(await until(() => Media.has(2) && !Media.job.running, 60000), 'the pack imports');
     const n = await p.evaluate(async () => (await (await caches.open('precalc-media')).keys()).length);
-    ok(n === vids.length * 3 + 3 + 1, 'every file of the pack is in the media cache', { n, want: vids.length * 3 + 4 });
+    ok(n === vids.length * 3 + 4 + 1, 'every file of the pack is in the media cache', { n, want: vids.length * 3 + 5 });
     ok(await p.locator('.unitcard.haspack').count() === 1 && await p.locator('#side a.unitlink').count() === 1, 'home and sidebar link the unit 2 pack');
 
     // offline from here on
@@ -205,6 +205,25 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     await plotAt(-4, 3); sq = await see(); await p.click('.check-plot');
     ok(/wrong axes|✗/.test(w1) && /✓ Right/.test(await p.textContent('.plot .fb')) && /1 right/.test(await p.textContent('.scorebar')), 'tapping the right point scores it', w1);
     ok(/The learner's point: -4 on the real axis, 3 on the imaginary axis/.test(sq.text) && !/\(-4, 3\)/.test(sq.text), 'Ask Claude gets the point tapped, not the answer');
+    // graphs: the sliding level line, picture choices, tapping more than one point
+    await p.goto(BASE + '#/res/2/tgraph'); await p.waitForTimeout(600);
+    const lines = await p.evaluate(() => [...document.querySelectorAll('.hline')].map(h => { const r = h.querySelector('input'); return [-8, 0, 2, 4, -1].map(v => { r.value = v; r.dispatchEvent(new Event('input')); return h.querySelector('.hl-n').textContent.replace(/^The line y = /, '') + ' ' + h.querySelectorAll('.pl-dot').length; }); }));
+    ok(JSON.stringify(lines) === JSON.stringify([
+      ['−8 meets the graph once: x = −2. 1', '0 meets the graph once: x = 0. 1', '2 meets the graph once: x ≈ 1.26. 1', '4 meets the graph once: x ≈ 1.59. 1', '−1 meets the graph once: x = −1. 1'],
+      ['−1 does not meet the graph here. 0', '0 meets the graph once: x = 0. 1', '2 meets the graph twice: x ≈ −1.41, 1.41. 2', '4 meets the graph twice: x = −2, 2. 2', '−1 does not meet the graph here. 0']]), 'the level line counts where it meets x³ and x², also at the flat spot and the turning point', lines);
+    ok(/slide\. The graph of y = x³ for x from -6 to 6\. The line y = −1 meets the graph once: x = −1\./.test((await see()).text), 'Ask Claude gets the graph and where the line is');
+    const gq = p.locator('.q').nth(0), g2 = p.locator('.q').nth(1);
+    ok((await gq.locator('.ch').allTextContents()).map(t => t.trim()[0]).join('') === 'AB' && await gq.locator('.ch svg.gr').count() === 2, 'picture choices get letters');
+    await gq.locator('.ch').nth(1).click(); await gq.locator('.check').click(); ok(/Right/.test(await gq.locator('.fb').textContent()), 'the right graph is marked right');
+    await gq.scrollIntoViewIfNeeded(); ok(/B[\s\S]{0,40}A rising line through \(0, 1\)/.test((await see()).text), 'Ask Claude gets the graphs in the choices in words');
+    await g2.locator('svg').scrollIntoViewIfNeeded(); await p.waitForTimeout(150);
+    const tapXY = async (x, y) => { const g = g2.locator('.plot svg'), r = await g.boundingBox(); await g.click({ position: { x: r.width * (x + 6.5) / 13, y: r.height * (6.5 - y) / 13 } }); }, said = () => g2.locator('.plot .fb').textContent();
+    await tapXY(0, 2); await g2.locator('.check-plot').click(); const s1 = await said(); await tapXY(4, 0); await g2.locator('.check-plot').click(); const s2 = await said();
+    await tapXY(4, 0); const s3 = await said(); await tapXY(0, 2); await tapXY(1, 1); await tapXY(3, 3); await g2.locator('.check-plot').click(); const s4 = await said();
+    await tapXY(2, 0); await g2.locator('.check-plot').click(); const s5 = await said(); await tapXY(0, 4); sq = await see(); await g2.locator('.check-plot').click(); const s6 = await said();
+    ok(/^Place 1 more first/.test(s1) && /wrong order/.test(s2) && /^Your point: \(0, 2\)\. 1 more/.test(s3) && /Not there yet\. Set one of the two numbers to zero\./.test(s4) && /1 of 2 points is right/.test(s5) && s6 === '✓ Right.', 'two points: one missing, swapped, taken away, wrong, half right, right', [s1, s2, s3, s4, s5, s6]);
+    ok(/A falling line\. The learner's points: \(2,0\) and \(0,4\)/.test(sq.text) && !/still to find/.test(sq.text), 'Ask Claude gets both points');
+    ok(/2 right/.test(await p.locator('.scorebar').textContent()), 'both graph questions are scored');
     await p.goto(BASE + '#/res/2/tart'); await p.waitForTimeout(500);
     ok(await p.locator('.guide table .katex').count() >= 2, 'the review article renders its table with math');
 
