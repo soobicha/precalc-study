@@ -67,7 +67,8 @@ const ok = (c, msg, extra) => { if (c) pass++; else fail++; console.log((c ? 'PA
   ok(req && req.headers['anthropic-dangerous-direct-browser-access'] === 'true', 'browser access header sent');
   ok(req && req.body.cache_control && req.body.cache_control.type === 'ephemeral' && req.body.output_config.effort === 'medium', 'prompt caching and effort set', req && { cc: req.body.cache_control, oc: req.body.output_config });
   ok(req && req.body.system.includes('What the learner says about themselves: Returning to math; mixes up SOH and CAH. ') && (req.body.system.match(/learner says about themselves/g) || []).length === 1 && await p.evaluate(() => typeof window.LEARNER_PROFILE === 'undefined'), 'About-you note goes in the instructions; nothing personal is built in', req && req.body.system.slice(0, 200));
-  ok(req && req.body.messages[0].content.includes('Trigonometric identities on the unit circle') && req.body.messages[0].content.includes('[The guide section'), 'question carries the lesson and the guide section');
+  const words = req ? [].concat(req.body.messages[0].content)[0].text || '' : ''; // the words come first, then the pictures (tests/see.test.js)
+  ok(words.includes('Trigonometric identities on the unit circle') && words.includes('[On my screen right now') && words.includes('The one idea behind the whole lesson'), 'question carries the lesson and the part of the guide on screen');
   const shown = await p.evaluate(() => [...document.querySelectorAll('#ask .msg')].map(m => { const R = m.querySelector('.md') ? m.querySelector('.md').shadowRoot : m; return m.className + '|' + R.querySelectorAll('.katex').length + '|' + R.textContent.slice(0, 60); }));
   ok(shown.length === 2 && /msg a\|1\|/.test(shown[1]), 'streamed answer shows with typeset math', shown);
 

@@ -389,6 +389,12 @@
     here.forEach(r => body.append(row(r)));
     if (more.length) { body.append(el('div', { class: 'crumb', style: 'margin-top:12px' }, 'Also covers this lesson:')); more.forEach(r => body.append(row(r))); }
   };
+  // The cleaning below drops the TeX that KaTeX stores in each formula: keep it on the formula, for Ask Claude (js/see.js).
+  function keepTex(html) {
+    const d = new DOMParser().parseFromString(html, 'text/html');
+    d.querySelectorAll('.katex').forEach(k => { const a = k.querySelector('annotation'); if (a) { k.dataset.tex = a.textContent; a.remove(); } });
+    return d.body.innerHTML;
+  }
   Media.resourcePage = async function (u, id) {
     const p = document.getElementById('page'); p.innerHTML = '';
     const ix = units[u], r = ix && ix.resources.find(x => x.id === id);
@@ -405,6 +411,7 @@
     body.append(g); p.append(body);
     let html;
     try { html = await text(u, `res/${id}.html`); } catch (e) { g.append(el('div', { class: 'notice' }, 'Could not open: ' + e.message)); return; }
+    html = keepTex(html);
     g.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html, { ADD_ATTR: ['data-ok', 'data-multi', 'data-q', 'data-m', 'data-noink'] }) : html;
     if (window.Plane) Plane.mount(g, (q, ok) => { res[q.dataset.q] = ok ? 1 : 0; save(); mark(q, res[q.dataset.q]); });
     p.append(el('div', { class: 'notice small' }, r.origin, r.source ? el('span', {}, ' ', el('a', { href: r.source, target: '_blank', rel: 'noopener' }, 'Original on Khan Academy ↗')) : ''));

@@ -41,7 +41,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
   const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error' && !/favicon|youtube/i.test(m.text())) errs.push('console ' + m.text() + ' ' + m.location().url); });
+  p.on('console', m => { if (m.type() === 'error' && !/favicon|youtube/i.test(m.text())) { errs.push('console ' + m.text() + ' ' + m.location().url + ' (after check ' + (pass + fail) + ')'); } });
   const until = async (fn, ms = 20000, arg) => { const t0 = Date.now(); let v; while (Date.now() - t0 < ms) { v = await p.evaluate(fn, arg).catch(() => null); if (v) return v; await p.waitForTimeout(200); } return v; };
   try {
     await p.goto(BASE); await p.waitForTimeout(1200);
@@ -56,7 +56,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     await p.setInputFiles('#packcard input[type=file]', W + '/pack.zip');
     ok(await until(() => Media.has(2) && !Media.job.running, 60000), 'the pack imports');
     const n = await p.evaluate(async () => (await (await caches.open('precalc-media')).keys()).length);
-    ok(n === vids.length * 3 + 2 + 1, 'every file of the pack is in the media cache', { n, want: vids.length * 3 + 3 });
+    ok(n === vids.length * 3 + 3 + 1, 'every file of the pack is in the media cache', { n, want: vids.length * 3 + 4 });
     ok(await p.locator('.unitcard.haspack').count() === 1 && await p.locator('#side a.unitlink').count() === 1, 'home and sidebar link the unit 2 pack');
 
     // offline from here on
@@ -84,6 +84,14 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     ok(await until(() => document.querySelector('.tx p.cur') && document.querySelector('.tx p.cur').dataset.k === '1'), 'the current paragraph is highlighted');
     await p.evaluate(() => document.querySelector('.vid video').pause()); await p.waitForTimeout(300);
     const pos = await p.evaluate(yt => JSON.parse(localStorage.getItem('vpos:' + yt)), v0.yt);
+    // Ask Claude on a video: where it stands, what was said, and the frame itself in the picture (the test clip is colourful)
+    const sv = await p.evaluate(async () => {
+      const v = document.querySelector('.vid video'); v.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 200));
+      const o = App.see.look(), ps = await App.see.pictures(o), i = await createImageBitmap(ps[0].blob), r = v.getBoundingClientRect(), k = i.width / (o.view.x1 - o.view.x0), c = document.createElement('canvas'); c.width = c.height = 40;
+      const g = c.getContext('2d'); g.drawImage(i, (r.left - o.view.x0) * k, (r.top - o.view.y0) * k, r.width * k, r.height * k, 0, 0, 40, 40); const a = g.getImageData(0, 0, 40, 40).data, seen = new Set(); for (let q = 0; q < a.length; q += 4) seen.add([a[q] >> 6, a[q + 1] >> 6, a[q + 2] >> 6].join());
+      return { text: o.now, colours: seen.size };
+    });
+    ok(/The video is paused at 0:0\d+ of 0:12\. Said in the last 40 seconds: ".*unit circle/.test(sv.text) && sv.colours > 8, 'Ask Claude gets the time, the last words said and the video frame', sv);
     ok(pos >= 7, 'the place you stopped is saved', pos);
     // double-tap the left or right side to go back 10 s (finger taps through CDP touch, then a mouse double-click)
     await p.evaluate(() => { document.querySelector('.vid video').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(300);
@@ -178,6 +186,24 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     ok(/1 missed/.test(await p.locator('.scorebar').textContent()) && /2 right/.test(await p.locator('.scorebar').textContent()), 'the score bar counts right and missed', await p.locator('.scorebar').textContent());
     await p.reload(); await p.waitForTimeout(800);
     ok(/2 right/.test(await p.locator('.scorebar').textContent()) && await p.locator('.q.wrong').count() === 1, 'scores survive a reload (offline)');
+    // what Ask Claude gets on a quiz: formulas in TeX, the picks made, and no answer that is still closed
+    const see = () => p.evaluate(async () => { const o = App.see.look(), ps = await App.see.pictures(o); return { text: o.text, place: o.place, kb: ps.map(x => Math.round(x.blob.size / 1024)) }; });
+    let sq = await see();
+    ok(sq.text.includes('Which number is $\\frac{\\pi}{2}$ rounded') && /\[The learner has this question right\]/.test(sq.text) && !/half of it is about/.test(sq.text) && /still closed/.test(sq.text) && sq.place.key === 'res/2/tquiz' && sq.kb.length === 1, 'Ask Claude reads the quiz: formulas as TeX, the score, closed answers left out', { place: sq.place.key, kb: sq.kb });
+    await p.locator('.q').nth(0).locator('.ch').nth(2).click(); sq = await see();
+    ok(/\[x\] \(chosen, not checked yet\) C\. \$6\.28\$/.test(sq.text), 'and the choice picked but not checked yet');
+    // the moving grid, and tapping a point
+    await p.goto(BASE + '#/res/2/tplane'); await p.waitForTimeout(600);
+    const pl = () => p.evaluate(() => { const b = document.querySelector('.plane'), d = b.querySelector('.pl-move line.re'); return { step: b.dataset.step, cap: b.querySelector('.pl-cap.on').textContent.slice(0, 13), re: ['x1', 'y1', 'x2', 'y2'].map(a => Math.round(d.getAttribute(a))) }; });
+    const g0 = await pl(); await p.click('.pl-ctl button[aria-label="One step on"]'); await until(() => document.querySelector('.plane').dataset.step === '1', 8000); await p.waitForTimeout(300); const g1 = await pl();
+    ok(g0.step === '0' && g0.re[1] === g0.re[3] && g1.step === '1' && g1.re[0] === g1.re[2] && /^Multiplied by/.test(g1.cap), 'the grid of the complex plane turns a quarter turn when multiplied by i', { g0, g1 });
+    ok(/whose grid moves, now at step 1\. Caption: Multiplied by \$i\$: turned \$90\^\\circ\$/.test((await see()).text), 'Ask Claude gets its step and caption');
+    await p.locator('.plot').scrollIntoViewIfNeeded(); await p.waitForTimeout(150);
+    const pb = await p.locator('.plot svg').boundingBox(), plotAt = (a, b2) => p.mouse.click(pb.x + pb.width * (0.5 + a / 21), pb.y + pb.height * (0.5 - b2 / 21));
+    await plotAt(3, -4); await p.click('.check-plot'); const w1 = await p.textContent('.plot .fb');
+    await plotAt(-4, 3); sq = await see(); await p.click('.check-plot');
+    ok(/wrong axes|✗/.test(w1) && /✓ Right/.test(await p.textContent('.plot .fb')) && /1 right/.test(await p.textContent('.scorebar')), 'tapping the right point scores it', w1);
+    ok(/The learner's point: -4 on the real axis, 3 on the imaginary axis/.test(sq.text) && !/\(-4, 3\)/.test(sq.text), 'Ask Claude gets the point tapped, not the answer');
     await p.goto(BASE + '#/res/2/tart'); await p.waitForTimeout(500);
     ok(await p.locator('.guide table .katex').count() >= 2, 'the review article renders its table with math');
 

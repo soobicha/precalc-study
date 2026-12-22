@@ -73,7 +73,7 @@ try:
     got = wait_for("return !Media.job.running && (Media.has(2) ? 'ok' : Media.job.error)", 120)
     ok(got == 'ok', 'the pack imports through the file picker', got)
     n = ajs("const d = arguments[arguments.length-1]; caches.open('precalc-media').then(c => c.keys()).then(k => d(k.length))")
-    ok(n == 114, 'every file of the pack is saved', n)
+    ok(n == 115, 'every file of the pack is saved', n)
 
     def play_check(label):
         go('#/lesson/2-1/videos', 2.5)

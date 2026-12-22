@@ -11,7 +11,7 @@
 //   ::more Title … ::endmore   a part that opens on tap
 //   :::q Title            a question, closed by a line ":::", with optional parts
 //     ::choices single|multi   then "- [x] right option" / "- [ ] wrong option" lines
-//     ::plot {json}            tap the point on the complex plane: {"range":10,"pt":[-4,7]}
+//     ::plot {json}            tap the point on the complex plane: {"rng":10,"pt":[-4,7]}
 //     ::hint  ::answer  ::solution
 const fs = require('fs'), path = require('path');
 const T = path.join(__dirname, '..', 'tools', 'node_modules') + '/';

@@ -84,14 +84,14 @@ const redIn = (p, box) => p.evaluate(b => {
     await p.setViewportSize({ width: 1180, height: 820 }); await p.waitForTimeout(200); await clearInk(); }
 
   // ink inside an Answer: hidden (with a note) while it is closed, back in place when it opens
-  { await lesson('2-3'); const D = '.guide details.ans', aw = await p.evaluate(() => { const d = document.querySelector('.guide details.ans'); d.open = true; return (d.querySelector('p').textContent.match(/[A-Za-z]{5,}/g) || []).pop(); });
-    await p.waitForTimeout(200); await pen(true); await ring((await bring(D + ' > p', aw))[0]); await pen(false); const m0 = await miss(D + ' > p', aw);
+  { await lesson('2-3'); const D = '.guide details.ans', T = D + ' li', aw = await p.evaluate(() => { const d = document.querySelector('.guide details.ans'); d.open = true; return (d.querySelector('li').textContent.match(/[A-Za-z]{5,}/g) || []).pop(); });
+    await p.waitForTimeout(200); await pen(true); await ring((await bring(T, aw))[0]); await pen(false); const m0 = await miss(T, aw);
     const note = () => p.evaluate(() => { const d = document.querySelector('.guide details.ans'); return [d.open, d.classList.contains('has-ink')]; });
     await lesson('2-4'); await lesson('2-3'); await p.evaluate(() => document.querySelector('.guide details.ans').scrollIntoView({ block: 'center' })); await p.waitForTimeout(400);
     const hidden = await inkBox(), n1 = await note();
     ok(hidden === null && n1[0] === false && n1[1] === true, 'ink drawn inside an Answer is hidden while the answer is closed, and the answer says so', { ink: hidden, open_note: n1 });
     if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/answer-closed.png' });
-    await p.click(D + ' summary'); await p.waitForTimeout(400); const m1 = await miss(D + ' > p', aw), n2 = await note();
+    await p.click(D + ' summary'); await p.waitForTimeout(400); const m1 = await miss(T, aw), n2 = await note();
     ok(close(m0) && close(m1) && n2[1] === false, 'opening the answer shows the ink on the same word', { before: m0, after: m1 });
     await clearInk(); }
 

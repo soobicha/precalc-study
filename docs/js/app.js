@@ -337,6 +337,7 @@
 
   async function init() {
     $('#b-menu').addEventListener('click', () => {
+      if (document.body.classList.contains('side-tucked')) { document.body.classList.remove('side-tucked', 'side-closed'); return; } // put away while Ask Claude is open
       if (window.innerWidth <= 1000) document.body.classList.toggle('side-open');
       else store.set('side-closed', document.body.classList.toggle('side-closed'));
     });

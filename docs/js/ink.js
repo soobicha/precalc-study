@@ -263,7 +263,7 @@
       if (D) pl.shut = closedAround(D, block);
       if (!m && block.tagName === 'DETAILS' && !block.open) { const h = br.height; for (let i = 1; i < s.p.length; i += 2) if (s.p[i] > h + 4) { pl.shut = block; break; } }
       if (found.idx) {
-        const A = atomsOf(block), at = found.idx.map(i => A[i]);
+        const A = atomsOf(block), at = found.idx.map(i => A[i]); pl.idx = found.idx;
         const away = at.find(a => a.hid); if (away) pl.shut = closedAround(away.el || away.n.parentElement, block) || pl.shut;
         const now = away ? [] : toLines(at.map(atomRect).filter(r => r.width && r.height)).map(l => [l[0] - br.left, l[1] - br.top, l[2] - br.left, l[3] - br.top]);
         if (!now.length) pl.hid = true;
@@ -345,12 +345,14 @@
     // strokes of one note share one mark: share it again after loading, so the next letter can join it
     const marks = new Map();
     strokes = (saved || []).map(s => { if (s.m && !s.m.on) { const k = JSON.stringify(s.m); if (marks.has(k)) s.m = marks.get(k); else marks.set(k, s.m); } return s; });
-    draw(); later();
+    draw(); later(); tell();
   }
   // once the page and its fonts are ready
   function later() { const my = loadSeq; (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { if (my === loadSeq) { invalidate(); upgradeAll(); draw(); } }, 60)); }
   const saveT = {};
+  const tell = () => document.dispatchEvent(new CustomEvent('inkchange')); // Ask Claude shows what is marked (js/see.js)
   function persist() {
+    tell();
     const key = pageKey;
     const slim = strokes.map(s => Object.assign({ c: s.c, w: s.w, t: s.t }, s.a ? { a: s.a, aw: r1(s.aw || 0), ay: Math.round(s.ay || 0) } : {}, { p: s.p.map(r1) }, s.m ? { m: s.m } : {}));
     clearTimeout(saveT[key]);
@@ -390,6 +392,17 @@
     c.beginPath(); parts.forEach(p => trace(c, p)); c.stroke(); c.globalAlpha = 1;
   }
   const GHOST = 0.15; // ink drawn on another step of an animation
+  function paintAll(c, top, bottom, shut) { // every stroke between two heights of the screen
+    const rects = new Map(), steps = new Map();
+    for (const s of strokes) {
+      const { pl, parts } = onScreen(s, rects);
+      if (pl && pl.shut && shut) shut.add(pl.shut);
+      if (!parts.length || parts.every(p => { const b = box(p); return b[3] < top - 20 || b[1] > bottom + 20; })) continue;
+      let alpha = 1;
+      if (pl && pl.step != null) { if (!steps.has(pl.el)) steps.set(pl.el, stepOf(pl.el)); const st = steps.get(pl.el); if (st != null && st !== pl.step) alpha = GHOST; }
+      paint(c, s, parts, pl ? pl.k : 1, alpha);
+    }
+  }
   let raf = 0;
   function draw() {
     cancelAnimationFrame(raf);
@@ -397,15 +410,8 @@
       const o = cv.getBoundingClientRect();
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.setTransform(dpr, 0, 0, dpr, -o.left * dpr, -o.top * dpr);
-      const rects = new Map(), steps = new Map(), shut = new Set();
-      if (!(S.hidden && !on)) for (const s of strokes) {
-        const { pl, parts } = onScreen(s, rects);
-        if (pl && pl.shut) shut.add(pl.shut);
-        if (!parts.length || parts.every(p => { const b = box(p); return b[3] < o.top - 20 || b[1] > o.bottom + 20; })) continue;
-        let alpha = 1;
-        if (pl && pl.step != null) { if (!steps.has(pl.el)) steps.set(pl.el, stepOf(pl.el)); const st = steps.get(pl.el); if (st != null && st !== pl.step) alpha = GHOST; }
-        paint(ctx, s, parts, pl ? pl.k : 1, alpha);
-      }
+      const shut = new Set();
+      if (!(S.hidden && !on)) paintAll(ctx, o.top, o.bottom, shut);
       if (cur) paint(ctx, cur, [toClient(cur.d)], 1);
       // a closed answer says that there is ink inside
       document.querySelectorAll('details.has-ink').forEach(d => { if (!shut.has(d)) d.classList.remove('has-ink'); });
@@ -500,7 +506,7 @@
     if (cur) {
       const s = { c: cur.c, w: cur.w, t: cur.t, p: [] }, pts = toClient(cur.d);
       invalidate();
-      if (pin(s, pts, e.timeStamp)) { strokes.push(s); undo.push({ remove: s }); persist(); }
+      if (pin(s, pts, e.timeStamp)) { drawnAt.set(s, Date.now()); strokes.push(s); undo.push({ remove: s }); persist(); }
       cur = null;
     }
     draw();
@@ -631,10 +637,45 @@
   // #main as well as #page: opening the Lessons menu can move the page sideways without changing its size
   if (window.ResizeObserver) { const ro = new ResizeObserver(relayout); ro.observe(pageEl); ro.observe(document.getElementById('main')); }
   resize(); load();
+  // ---- what the marks mean (for Ask Claude, js/see.js) ----
+  const drawnAt = new WeakMap(); // stroke -> when it was drawn, in this visit
+  const NAMES = { '#1d1d1b': 'black', '#c62828': 'red', '#1f5fbf': 'blue', '#2e7d32': 'green', '#ef6c00': 'orange', '#7b1fa2': 'purple' };
+  // circled, underlined, crossed out, highlighted, drawn over, or written in empty space
+  function kindOf(s) {
+    const m = s.m; if (!m || !m.on || !m.r) return 'note';
+    if (s.t === 'hl') return 'highlighted';
+    const p = s.p, B = box(p), w = B[2] - B[0], h = B[3] - B[1], size = Math.max(w, h), r = hull(m.r);
+    if (h < 16 && w > 20) { const cy = (B[1] + B[3]) / 2; return cy > r[3] - 0.28 * (r[3] - r[1]) ? 'underlined' : 'crossed out'; }
+    let len = 0; for (let i = 2; i < p.length; i += 2) len += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]);
+    const n = p.length, gap = Math.hypot(p[0] - p[n - 2], p[1] - p[n - 1]);
+    return gap < 0.4 * size && len > 1.7 * size ? 'circled' : 'drew on';
+  }
+  // The marks on this page, oldest first. Letters of one handwritten note are one mark.
+  //   atoms and idx: the block's words, formulas and pictures, and which of them are marked (for a note: the one it stands beside)
+  //   box: where the mark is on screen now, null when it can't be seen (inside a closed answer)
+  function marks() {
+    const out = [], notes = new Map(), rects = new Map();
+    strokes.forEach(s => {
+      const { pl, parts } = onScreen(s, rects), at = drawnAt.get(s) || 0, kind = kindOf(s);
+      const B = parts.length ? hull(parts.map(box)) : null;
+      let k = kind === 'note' && s.m && notes.get(s.m);
+      if (k) { k.strokes++; k.at = Math.max(k.at, at); if (B) k.box = k.box ? hull([k.box, B]) : B; out.push(out.splice(out.indexOf(k), 1)[0]); return; }
+      k = { kind, color: NAMES[s.c] || 'coloured', strokes: 1, at, box: B, block: pl && pl.el, atoms: pl ? atomsOf(pl.el) : [], idx: (pl && pl.idx) || [],
+        shut: !!(pl && pl.shut), step: pl && pl.step != null ? pl.step : null, stepNow: pl && pl.step != null ? stepOf(pl.el) : null };
+      if (kind === 'note' && s.m) { // on which side of its words it stands
+        notes.set(s.m, k);
+        if (s.m.g && s.m.r) { const o = s.m.r[0], [x, y] = s.m.g; k.side = y > o[3] ? 'below' : y < o[1] ? 'above' : x > o[2] ? 'right of' : 'left of'; }
+      }
+      out.push(k);
+    });
+    return out;
+  }
+  // paints the ink on another canvas whose units are screen pixels, between two heights of the screen
+  const paintOn = (c, top, bottom) => { if (!(S.hidden && !on)) paintAll(c, top, bottom); };
   // the step an animation was on when it was last drawn on: it reopens there, so the ink matches the picture
   async function stepFor(id) {
     await Promise.race([loaded, new Promise(r => setTimeout(r, 1500))]);
     let k = 0; strokes.forEach(s => { if (s.a === 'anim:' + id && s.m && s.m.st != null) k = s.m.st; }); return k;
   }
-  App.ink = { toggle, stepFor, _state: () => ({ strokes, pageKey }) };
+  App.ink = { toggle, stepFor, marks, stepOf, atomRect, paintOn, _state: () => ({ strokes, pageKey }) };
 })();
