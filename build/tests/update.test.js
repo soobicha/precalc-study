@@ -46,6 +46,32 @@ const ok = (c, msg, extra) => { if (c) pass++; else fail++; console.log((c ? 'PA
     ok(imgs.length > 0 && imgs.every(Boolean), 'figures load offline', imgs);
     ok((await p.textContent('#netchip')).includes('Offline'), 'status chip says Offline', await p.textContent('#netchip'));
     await ctx.setOffline(false);
+
+    // the address still hands out an old file after an update (seen on GitHub Pages: up to 10 minutes)
+    const sums = f => crypto.createHash('sha1').update(fs.readFileSync(DIR + '/' + f)).digest('hex').slice(0, 12);
+    const release = (version, edit) => { const j = JSON.parse(fs.readFileSync(DIR + '/files.json')); j.version = version; j.files = j.files.map(([f, hh]) => [f, edit[f] || hh]); fs.writeFileSync(DIR + '/files.json', JSON.stringify(j)); };
+    const saved = f => p.evaluate(async f => (await (await (await caches.open('precalc-files')).match(f)).text()), f);
+    const ask0 = fs.readFileSync(DIR + '/js/ask.js', 'utf8'), ink0 = fs.readFileSync(DIR + '/js/ink.js', 'utf8'), ask1 = ask0 + '\n// v3', ink1 = ink0 + '\n// v3';
+    fs.writeFileSync(DIR + '/js/ask.js', ask1); fs.writeFileSync(DIR + '/js/ink.js', ink1); release('v3', { 'js/ask.js': sums('js/ask.js'), 'js/ink.js': sums('js/ink.js') });
+    fs.writeFileSync(DIR + '/js/ink.js', ink0); // still the old one
+    await p.reload(); await p.waitForTimeout(500);
+    for (let k = 0; k < 60 && !await p.evaluate(() => App.offline.error); k++) await p.waitForTimeout(250);
+    s = await p.evaluate(() => [App.offline.done, App.offline.total, App.offline.error, document.querySelector('#netchip').textContent, document.querySelector('#offcard') ? document.querySelector('#offcard').textContent : null]);
+    ok(s[0] === total - 1 && /not arrived yet/.test(s[2] || '') && /update paused/.test(s[3]), 'an old file from the address is noticed, and the app says it will try again', s);
+    ok(await saved('js/ask.js') === ask0 && await saved('js/ink.js') === ink0, 'until all of it is here, the saved copy stays the old version, with no mix');
+    await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(1000);
+    ok(await p.locator('#upd-marker').count() === 1, 'the old version still opens offline meanwhile');
+    await Promise.all([ctx.setOffline(false), p.waitForTimeout(100)]);
+    fs.writeFileSync(DIR + '/js/ink.js', ink1);
+    await p.evaluate(() => App.saveAll()); s = await waitSaved(30000);
+    ok(s[0] === total && !s[3] && await saved('js/ask.js') === ask1 && await saved('js/ink.js') === ink1, 'when the last file arrives, the whole new version is switched on', s);
+    ok(await p.evaluate(async () => !(await caches.keys()).includes('precalc-next')), 'the waiting copy is cleared away');
+
+    // a copy that an earlier version of the app saved wrongly (old file, new entry) is repaired
+    await p.evaluate(async t => { await (await caches.open('precalc-files')).put('js/ink.js', new Response(t, { headers: { 'content-type': 'text/javascript' } })); localStorage.removeItem(Object.keys(localStorage).find(k => k.endsWith('saved-checked'))); }, ink0);
+    const was = await saved('js/ink.js') === ink0;
+    await p.reload(); await p.waitForTimeout(500); s = await waitSaved(30000);
+    ok(was && s[0] === total && await saved('js/ink.js') === ink1, 'a wrongly saved file is found and fetched again', s);
   } catch (e) { fail++; console.log('FAIL exception', e.message); }
   ok(errs.length === 0, 'no page errors', errs.slice(0, 5));
   console.log(`update tests: ${pass} passed, ${fail} failed`);

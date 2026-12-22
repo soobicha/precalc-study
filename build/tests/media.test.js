@@ -41,7 +41,8 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
   const ctx = await b.newContext({ viewport: { width: 1180, height: 820 } });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push('pageerror ' + e.message));
-  p.on('console', m => { if (m.type() === 'error' && !/favicon|youtube/i.test(m.text())) { errs.push('console ' + m.text() + ' ' + m.location().url + ' (after check ' + (pass + fail) + ')'); } });
+  let switching = false;
+  p.on('console', m => { if (m.type() === 'error' && !/favicon|youtube/i.test(m.text()) && !(switching && /files\.json\?fresh=/.test(m.location().url))) { errs.push('console ' + m.text() + ' ' + m.location().url + ' (after check ' + (pass + fail) + ')'); } });
   const until = async (fn, ms = 20000, arg) => { const t0 = Date.now(); let v; while (Date.now() - t0 < ms) { v = await p.evaluate(fn, arg).catch(() => null); if (v) return v; await p.waitForTimeout(200); } return v; };
   try {
     await p.goto(BASE); await p.waitForTimeout(1200);
@@ -221,7 +222,9 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     ok(await p.locator('.guide h2').count() > 3, 'the guide still opens offline');
 
     // removing
-    await Promise.all([net(false), ctx.setOffline(false)]); // both at once: the page hears "online" at the first and checks for updates while the other still blocks it
+    // two switches hold the network off. The page hears "online" at the first and looks for an update while the second still blocks it,
+    // so that one request may fail here: a race of this test, not of the app
+    switching = true; await Promise.all([net(false), ctx.setOffline(false)]); await p.waitForTimeout(300); switching = false;
     await p.goto(BASE); await p.waitForTimeout(800);
     const rm = p.locator('#packcard .packrow button', { hasText: 'Remove' });
     await rm.click(); ok(/Tap again/.test(await p.locator('#packcard .packrow button').textContent()), 'remove asks for a second tap');

@@ -278,7 +278,7 @@
     let s = online ? 'Online' : 'Offline';
     if (off.running) s += ` · saving ${off.done}/${off.total}`;
     else if (off.total && off.done === off.total) s += ' · all saved ✓';
-    else if (off.error) s += ' · save paused';
+    else if (off.error) s += store.get('saved-ok', null) ? ' · update paused' : ' · save paused';
     c.textContent = s; c.classList.toggle('off', !online);
     const card = $('#offcard'); if (card) card.replaceWith(offlineCard());
   }
@@ -288,13 +288,20 @@
     if (!('serviceWorker' in navigator) || !window.caches) { box.append('This browser can’t save the app for offline use.'); return box; }
     box.append(el('b', {}, ok ? 'Saved for offline ✓ ' : 'Offline copy: '),
       ok ? `All ${off.total} files (guides, figures, animations, calculator) are on this device.`
-        : off.running ? `Saving ${off.done} of ${off.total} files…` : off.error ? `Paused: ${off.error}. ` : 'Not saved yet. ');
+        : off.running ? `Saving ${off.done} of ${off.total} files…` : off.error ? `Paused: ${off.error}. ${store.get('saved-ok', null) ? 'The version on this device still works offline. ' : ''}` : 'Not saved yet. ');
     if (!ok && !off.running) box.append(' ', el('button', { class: 'btn small', onclick: () => saveAll() }, 'Save everything for offline'));
     box.append(el('div', { class: 'crumb' }, 'On iPad, open the app from its Home Screen icon and save there: Safari and the Home Screen app keep separate copies.'));
     return box;
   }
+  // The address may still hand out an old file for some minutes after an update. So every file is checked
+  // against the list, and a new version is switched on only when all of it is here.
+  const NEXT = 'precalc-next';
+  const sum = async r => crypto.subtle ? [...new Uint8Array(await crypto.subtle.digest('SHA-1', await r.clone().arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 12) : null;
+  const same = async (r, hash) => { const h = await sum(r); return h === null || h === hash; };
+  let again = 0;
   async function saveAll() {
     if (off.running) return;
+    clearTimeout(again);
     if (!navigator.onLine) {
       const ok = store.get('saved-ok', null);
       if (ok) { off.total = off.done = ok.total; off.error = null; } else off.error = 'no internet';
@@ -305,31 +312,41 @@
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     try {
       const m = await (await fetch('files.json?fresh=' + Date.now(), { cache: 'no-store' })).json();
-      const have = store.get('saved-files', {});
-      const cache = await caches.open(CACHE);
+      const have = store.get('saved-files', {}), before = store.get('saved-ok', null), checked = store.get('saved-checked', null) === m.version;
+      const cache = await caches.open(CACHE), next = await caches.open(NEXT);
       off.total = m.files.length; off.done = 0;
       const todo = [];
       for (const [path, hash] of m.files) {
-        if (have[path] === hash && await cache.match(path)) off.done++; else todo.push([path, hash]);
+        const hit = have[path] === hash && await cache.match(path);
+        if (hit && (checked || await same(hit, hash))) off.done++; else todo.push([path, hash, 'next/' + hash + '/' + path]);
       }
       chip();
-      let i = 0;
+      let i = 0, late = 0;
       const worker = async () => {
         while (i < todo.length) {
-          const [path, hash] = todo[i++];
-          // "fresh" makes the service worker go to the network instead of answering from the saved copy
-          const r = await fetch(path + '?fresh=' + hash, { cache: 'reload' });
-          if (!r.ok) throw new Error(path + ' ' + r.status);
-          await cache.put(path, r);
-          have[path] = hash; off.done++;
+          const [path, hash, key] = todo[i++];
+          if (!(before && await next.match(key))) { // not here yet from an earlier try
+            // "fresh" makes the service worker go to the network instead of answering from the saved copy
+            const r = await fetch(path + '?fresh=' + hash, { cache: 'reload' });
+            if (!r.ok) throw new Error(path + ' ' + r.status);
+            if (!await same(r, hash)) { late++; continue; }
+            if (before) await next.put(key, r); else { await cache.put(path, r); have[path] = hash; }
+          }
+          off.done++;
           if (off.done % 20 === 0) { store.set('saved-files', have); chip(); }
         }
       };
       await Promise.all([worker(), worker(), worker(), worker()]);
-      store.set('saved-files', have);
-      const before = store.get('saved-ok', null);
-      if (off.done === off.total) store.set('saved-ok', { version: m.version, total: off.total });
-      if (todo.length && before && before.version !== m.version) toast('The app was updated. Close it and open it again to use the new version.', 6000);
+      if (late) {
+        store.set('saved-files', have);
+        again = setTimeout(saveAll, 3 * 60e3);
+        throw new Error('part of the new version has not arrived yet, trying again in 3 minutes');
+      }
+      if (before) for (const [path, hash, key] of todo) { await cache.put(path, await next.match(key)); have[path] = hash; }
+      store.set('saved-files', have); store.set('saved-checked', m.version);
+      store.set('saved-ok', { version: m.version, total: off.total });
+      await caches.delete(NEXT);
+      if (todo.length && before) toast('The app was updated. Close it and open it again to use the new version.', 6000);
     } catch (e) { off.error = e.message; }
     off.running = false; chip();
   }
