@@ -1,0 +1,321 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 6) | Chain rule, implicit equations, inverse functions and inverse trig functions | c3-6 | c3-1 c3-2 c3-3 c3-4 c3-5 c3-6
+> Ten questions on lessons 1 to 6. In every chain, write the **inner derivative** down first. It is the factor that gets lost.
+? Inner and outer
+$y=\cos^4x$. Which is the outer and which is the inner function?
++ outer $u^4$, inner $\cos x$
+- outer $\cos u$, inner $x^4$
+- outer $\cos u$, inner $4x$
+- It is a product, not a composition.
+* $\cos^4x$ means $(\cos x)^4$. What do you calculate last?
+= First the cosine, then the fourth power. The last step is the outer function: $u^4$.
+? One line
+$\frac{d}{dx}(4x^2-3)^6=\ ?$
++ $48x(4x^2-3)^5$
+- $6(4x^2-3)^5$
+- $6(8x)^5$
+- $48x(4x^2-3)^6$
+* Outer derivative $6u^5$ with $u=4x^2-3$, times the inner derivative.
+= $6(4x^2-3)^5\cdot8x=48x(4x^2-3)^5$.
+! D((4*x**2-3)**6,48*x*(4*x**2-3)**5)
+? Values from a table
+| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |
+| --- | --- | --- | --- | --- |
+| $1$ | $4$ | $-2$ | $3$ | $5$ |
+| $3$ | $0$ | $6$ | $1$ | $-1$ |
+
+$H(x)=f(g(x))$. What is $H'(1)$?
++ $30$
+- $-10$
+- $6$
+- $11$
+* $H'(1)=f'(g(1))\cdot g'(1)$. First find $g(1)$.
+= $g(1)=3$, so $H'(1)=f'(3)\cdot g'(1)=6\cdot5=30$. With $f'(1)$ you would get $-10$: that is the wrong place.
+! eq(6*5,30)
+? Another base
+$\frac{d}{dx}\,2^{x^3}=\ ?$
++ $3x^2\cdot2^{x^3}\ln2$
+- $x^3\cdot2^{x^3-1}$
+- $2^{x^3}\ln2$
+- $3x^2\cdot2^{x^3}$
+* Copy the function, times $\ln2$, times the derivative of the exponent.
+= $2^{x^3}\cdot\ln2\cdot3x^2$. The power rule doesn't work, because the variable is in the exponent.
+! near(diff(2**(x**3),x).subs(x,1.3),float((3*x**2*2**(x**3)*log(2)).subs(x,1.3)))
+? A logarithm with a base
+$y=\log_3(5x+1)$. Find $y'$.
++ $\frac{5}{(5x+1)\ln3}$
+- $\frac{1}{(5x+1)\ln3}$
+- $\frac{5\ln3}{5x+1}$
+- $\frac{5}{5x+1}$
+* $\frac{d}{dx}\log_au=\frac{1}{u\ln a}\cdot u'$.
+= $\frac{1}{(5x+1)\ln3}\cdot5$.
+! near(diff(log(5*x+1)/log(3),x).subs(x,1.3),float((5/((5*x+1)*log(3))).subs(x,1.3)))
+? An implicit equation
+$x^2+3xy+y^2=11$. What is the slope at $(1,2)$?
++ $-\frac87$
+- $-\frac78$
+- $-\frac27$
+- $\frac87$
+* $3xy$ is a product: $3y+3x\frac{dy}{dx}$.
+= $2x+3y+3x\frac{dy}{dx}+2y\frac{dy}{dx}=0$. At $(1,2)$: $2+6+3\frac{dy}{dx}+4\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\frac87$.
+! eq(1+6+4,11); eq(-(2+6)/Rational(7),-Rational(8,7))
+? Which lines are right?
+Each line differentiates with respect to $x$, and $y$ depends on $x$. Choose all that are correct.
++ $\frac{d}{dx}(y^3)=3y^2\frac{dy}{dx}$
++ $\frac{d}{dx}(x^2y)=2xy+x^2\frac{dy}{dx}$
++ $\frac{d}{dx}\sin(y)=\cos(y)\frac{dy}{dx}$
+- $\frac{d}{dx}(xy)=y\frac{dy}{dx}$
+- $\frac{d}{dx}(y)=1$
+* Go through all five. A product always gives two terms.
+= The first three are right. $\frac{d}{dx}(xy)=y+x\frac{dy}{dx}$, and $\frac{d}{dx}(y)=\frac{dy}{dx}$.
+? Slope of an inverse
+$f(4)=7$ and $f'(4)=\frac25$. The function $g$ is the inverse of $f$. Which statement is true?
++ $g'(7)=\frac52$
+- $g'(4)=\frac52$
+- $g'(7)=\frac25$
+- $g'(4)=-\frac25$
+* The point $(4,7)$ on $f$ becomes $(7,4)$ on $g$.
+= $g(7)=4$, so $g'(7)=\frac{1}{f'(4)}=\frac52$.
+! eq(1/Rational(2,5),Rational(5,2))
+? From a formula
+$f(x)=x^3+2x+1$ and $g$ is its inverse. What is $g'(4)$?
+A 1/5
+* Which $x$ gives $f(x)=4$? Try small whole numbers.
+= $f(1)=4$, so $g(4)=1$. $f'(x)=3x^2+2$, $f'(1)=5$. So $g'(4)=\frac15$.
+! F=lambda u:u**3+2*u+1; eq(F(1),4); eq(3+2,5)
+? Inverse trig
+$\frac{d}{dx}\arctan(x^2)=\ ?$
++ $\frac{2x}{1+x^4}$
+- $\frac{1}{1+x^4}$
+- $\frac{2x}{1+x^2}$
+- $\frac{2x}{\sqrt{1-x^4}}$
+* $\frac{1}{1+u^2}\cdot u'$ with $u=x^2$.
+= $u^2=x^4$ and $u'=2x$: $\frac{2x}{1+x^4}$.
+! D(atan(x**2),2*x/(1+x**4))
+=== quiz2 | Practice quiz 2 (lessons 7 to 11) | Strategy, several rules, second derivatives, disguised derivatives and ln first | c3-11 | c3-7 c3-8 c3-9 c3-10 c3-11
+> Nine questions on lessons 7 to 11. Before you start each one, ask: what is the **last operation**?
+? The right order
+$y=\frac{\cos(x^2)}{x}$ in its current form. Which rules do you need, in which order?
++ quotient rule, then chain rule
+- chain rule, then quotient rule
+- product rule, then chain rule
+- chain rule twice
+* What do you calculate last?
+= The last operation is the division: quotient rule. The top is a composition: chain rule.
+? Find the error
+Someone differentiates $y=(x^2+1)\sin x$. Step 1: “It is a product.” Step 2: “$f'=2x$ and $g'=\cos x$.” Step 3: “$y'=2x\cos x$.” Where is the first mistake?
++ in Step 3
+- in Step 1
+- in Step 2
+-. There is no mistake.
+* Check every step by itself.
+= Steps 1 and 2 are right. In Step 3 the two derivatives were multiplied. The product rule gives $2x\sin x+(x^2+1)\cos x$.
+! D((x**2+1)*sin(x),2*x*sin(x)+(x**2+1)*cos(x))
+? Rewrite first
+$y=\frac{3x^4-6x}{x^2}$. Find $y'$.
++ $6x+\frac{6}{x^2}$
+- $6x-\frac{6}{x^2}$
+- $\frac{12x^3-6}{2x}$
+- $6x-6$
+* Divide each term by $x^2$.
+= $y=3x^2-6x^{-1}$, so $y'=6x+6x^{-2}$.
+! D((3*x**4-6*x)/x**2,6*x+6/x**2)
+? Product and chain
+$\frac{d}{dx}\bigl(x^2e^{5x}\bigr)=\ ?$
++ $x\,e^{5x}(2+5x)$
+- $10x\,e^{5x}$
+- $2x\,e^{5x}+x^2e^{5x}$
+- $e^{5x}(2x+5)$
+* Two terms. The derivative of $e^{5x}$ is $5e^{5x}$.
+= $2x\,e^{5x}+x^2\cdot5e^{5x}=x\,e^{5x}(2+5x)$.
+! D(x**2*exp(5*x),x*exp(5*x)*(2+5*x))
+? Three layers
+$\frac{d}{dx}\sin^2(4x)=\ ?$
++ $8\sin(4x)\cos(4x)$
+- $2\sin(4x)\cos(4x)$
+- $2\sin(4x)$
+- $8\cos(4x)$
+* Square, sine, $4x$: one factor for each layer.
+= $2\sin(4x)\cdot\cos(4x)\cdot4=8\sin(4x)\cos(4x)$.
+! D(sin(4*x)**2,8*sin(4*x)*cos(4*x))
+? Second derivative
+$f(x)=x^4-2x^3$. What is $f''(1)$?
+A 0
+* Differentiate twice, and only then put $1$ in.
+= $f'(x)=4x^3-6x^2$, $f''(x)=12x^2-12x$, $f''(1)=0$.
+! eq(diff(x**4-2*x**3,x,2).subs(x,1),0)
+? Only the slope is given
+$\frac{dy}{dx}=3x-2y$. What is $\frac{d^2y}{dx^2}$ in terms of $x$ and $y$?
++ $3-6x+4y$
+- $3-6x-4y$
+- $1$
+- $3-2y$
+* $\frac{d}{dx}(-2y)=-2\frac{dy}{dx}$. Then put $\frac{dy}{dx}$ in, with brackets.
+= $3-2\frac{dy}{dx}=3-2(3x-2y)=3-6x+4y$. The minus goes to both terms.
+! y=Symbol('y'); eq(expand(3-2*(3*x-2*y)),3-6*x+4*y)
+? In disguise
+Choose all limits that are equal to a derivative of $\ln x$.
++ $\lim_{h\to0}\frac{\ln(2+h)-\ln2}{h}$
++ $\lim_{h\to0}\frac{\ln(1+h)}{h}$
++ $\lim_{x\to e}\frac{\ln x-1}{x-e}$
+- $\lim_{h\to0}\frac{\ln(2+h)}{h}$
+- $\lim_{x\to2}\frac{\ln x-\ln2}{x+2}$
+* Test $f(a)$ each time. $\ln1=0$ and $\ln e=1$.
+= In the second, $a=1$ and $f(1)=0$ is not written. In the third, $f(e)=1$. In the fourth the top goes to $\ln2$, not to $0$. In the fifth the bottom is not $x-2$.
+! h=Symbol('h'); eq(limit(log(1+h)/h,h,0),1)
+? Below and above
+$y=x^{3x}$ for $x>0$. Find $y'$.
++ $x^{3x}(3\ln x+3)$
+- $3x\cdot x^{3x-1}$
+- $3\ln x+3$
+- $x^{3x}\cdot3\ln x$
+* $\ln y=3x\ln x$. Differentiate both sides, then multiply by $y$.
+= $\frac{y'}{y}=3\ln x+3$, so $y'=x^{3x}(3\ln x+3)$.
+! near(diff(x**(3*x),x).subs(x,1.3),float((x**(3*x)*(3*log(x)+3)).subs(x,1.3)))
+=== test | Unit 3 practice test (all 12 lessons) | Chain rule, implicit equations, inverse functions, several rules, second derivatives | c3-12 | c3-1 c3-2 c3-3 c3-4 c3-5 c3-6 c3-7 c3-8 c3-9 c3-10 c3-11 c3-12
+> Sixteen questions on the whole unit, about 45 minutes. Work on paper and check every inner derivative before you choose.
+? Composition or not
+Choose all functions that are compositions, so that the chain rule is the first rule.
++ $\sqrt{\cos x}$
++ $e^{x^2-x}$
++ $(\ln x)^3$
+- $x^3\ln x$
+- $\frac{\cos x}{\sqrt x}$
+* What is the last operation? “Times” and “divided by” are no compositions.
+= The first three are a function of something. The fourth is a product, the fifth a quotient.
+? A root
+$\frac{d}{dx}\sqrt{6x+1}=\ ?$
++ $\frac{3}{\sqrt{6x+1}}$
+- $\frac{1}{2\sqrt{6x+1}}$
+- $\frac{6}{\sqrt{6x+1}}$
+- $\frac{1}{2\sqrt6}$
+* $\frac{1}{2\sqrt u}\cdot u'$.
+= $\frac{6}{2\sqrt{6x+1}}=\frac{3}{\sqrt{6x+1}}$.
+! D(sqrt(6*x+1),3/sqrt(6*x+1))
+? Slope from two graphs
+The graphs show $f$ (the V shape) and $g$ (the line). $H(x)=f(g(x))$. What is $H'(1)$?
+::graph {"x":[-1,7],"y":[-1,6],"w":440,"curves":[{"f":"abs(x-3)","on":[-0.8,6.8]},{"f":"6-2*x","on":[0,3.4]}],"pts":[[1,4]],"alt":"Two graphs. f is a V with its lowest point at (3, 0): slope -1 on the left and slope 1 on the right. g is a falling line through (0, 6), (1, 4) and (3, 0)."}
++ $-2$
+- $2$
+- $-1$
+- $4$
+* First read $g(1)$. Then take the slope of $f$ at that place.
+= $g(1)=4$. At $4$ the V rises with slope $1$, so $f'(4)=1$. $g'(1)=-2$. $H'(1)=1\cdot(-2)=-2$.
+! eq(6-2*1,4)
+? Base ten
+The pH value is $-\log(c)$ with base 10. What is its derivative with respect to $c$?
++ $-\frac{1}{c\ln10}$
+- $-\frac1c$
+- $-\frac{\ln10}{c}$
+- $\frac{1}{c\ln10}$
+* $\log c=\frac{\ln c}{\ln10}$.
+= $-\frac{1}{\ln10}\cdot\frac1c$. It is negative: more acid, lower pH.
+! D(-log(x)/log(10),-1/(x*log(10)))
+? Tangent line of a circle
+What is the slope of the tangent line to $x^2+y^2=169$ at $(5,-12)$?
++ $\frac{5}{12}$
+- $-\frac{5}{12}$
+- $\frac{12}{5}$
+- $-\frac{12}{5}$
+* $2x+2y\frac{dy}{dx}=0$.
+= $\frac{dy}{dx}=-\frac xy=-\frac{5}{-12}=\frac5{12}$.
+! eq(25+144,169)
+? Implicit with a product
+$e^{xy}=x+y$. Which expression is $\frac{dy}{dx}$?
++ $\frac{1-y\,e^{xy}}{x\,e^{xy}-1}$
+- $\frac{1}{x\,e^{xy}-1}$
+- $\frac{1-y\,e^{xy}}{x\,e^{xy}+1}$
+- $e^{xy}-1$
+* Left: $e^{xy}\left(y+x\frac{dy}{dx}\right)$. Right: $1+\frac{dy}{dx}$.
+= $y\,e^{xy}+x\,e^{xy}\frac{dy}{dx}=1+\frac{dy}{dx}$. Collect: $\frac{dy}{dx}(x\,e^{xy}-1)=1-y\,e^{xy}$.
+! Y=Symbol('Y'); F=exp(x*Y)-x-Y; eq(simplify(-diff(F,x)/diff(F,Y)-(1-Y*exp(x*Y))/(x*exp(x*Y)-1)),0)
+? Inverse function from a table
+| $x$ | $f(x)$ | $f'(x)$ |
+| --- | --- | --- |
+| $2$ | $6$ | $4$ |
+| $6$ | $9$ | $\frac13$ |
+
+$g$ is the inverse of $f$. What is $g'(6)$?
++ $\frac14$
+- $3$
+- $4$
+- $\frac13$
+* Which $x$ gives $f(x)=6$?
+= $f(2)=6$, so $g(6)=2$ and $g'(6)=\frac1{f'(2)}=\frac14$. The $3$ comes from taking $f'(6)$: the wrong place.
+? arcsin with an inside
+$\frac{d}{dx}\arcsin(2x)=\ ?$
++ $\frac{2}{\sqrt{1-4x^2}}$
+- $\frac{1}{\sqrt{1-4x^2}}$
+- $\frac{2}{\sqrt{1-2x^2}}$
+- $\frac{2}{1+4x^2}$
+* Square the whole inside.
+= $\frac{1}{\sqrt{1-(2x)^2}}\cdot2$.
+! D(asin(2*x),2/sqrt(1-4*x**2))
+? Three rules
+$y=\frac{e^{3x}}{x^2}$. Find $y'$ and simplify.
++ $\frac{e^{3x}(3x-2)}{x^3}$
+- $\frac{3e^{3x}}{2x}$
+- $\frac{e^{3x}(3x+2)}{x^3}$
+- $\frac{e^{3x}(1-2x)}{x^3}$
+* Quotient rule: $\frac{3e^{3x}x^2-e^{3x}\cdot2x}{x^4}$. Factor out $x\,e^{3x}$.
+= $\frac{x\,e^{3x}(3x-2)}{x^4}=\frac{e^{3x}(3x-2)}{x^3}$.
+! D(exp(3*x)/x**2,exp(3*x)*(3*x-2)/x**3)
+? With letters
+$h(x)=x\cdot f(x^2)$, $f(4)=3$ and $f'(4)=-2$. What is $h'(2)$?
+A -13
+* Product rule: $1\cdot f(x^2)+x\cdot f'(x^2)\cdot2x$.
+= At $2$: $f(4)+2\cdot f'(4)\cdot4=3-16=-13$.
+! eq(3+2*(-2)*4,-13)
+? Second derivative with a rule
+$y=\sin(3x)$. What is $\frac{d^2y}{dx^2}$?
++ $-9\sin(3x)$
+- $9\sin(3x)$
+- $-3\sin(3x)$
+- $-9\cos(3x)$
+* The factor $3$ comes out twice.
+= $3\cos(3x)$, then $-9\sin(3x)$.
+! eq(diff(sin(3*x),x,2),-9*sin(3*x))
+? Second derivative at a point
+$y^2=x^3$ and at $(4,8)$ the slope is $\frac{dy}{dx}=3$. From $2y\frac{dy}{dx}=3x^2$ follows $\frac{dy}{dx}=\frac{3x^2}{2y}$. What is $\frac{d^2y}{dx^2}$ at $(4,8)$?
++ $\frac38$
+- $\frac32$
+- $4$
+- $-\frac38$
+* Quotient rule: $\frac{6x\cdot2y-3x^2\cdot2\frac{dy}{dx}}{(2y)^2}$. Put the numbers in.
+= $\frac{24\cdot16-48\cdot6}{256}=\frac{384-288}{256}=\frac{96}{256}=\frac38$. Check: $y=x^{3/2}$ has the second derivative $\frac34x^{-1/2}=\frac38$ at $4$.
+! eq(Rational(24*16-48*6,256),Rational(3,8)); eq(diff(x**Rational(3,2),x,2).subs(x,4),Rational(3,8))
+? A limit in disguise
+$\lim_{h\to0}\frac{\cos(\frac\pi6+h)-\frac{\sqrt3}{2}}{h}=\ ?$
++ $-\frac12$
+- $\frac12$
+- $-\frac{\sqrt3}2$
+- $0$
+* $\cos\frac\pi6=\frac{\sqrt3}2$. So it is a derivative of the cosine.
+= $f(x)=\cos x$, $a=\frac\pi6$: $f'(a)=-\sin\frac\pi6=-\frac12$.
+! eq(diff(cos(x),x).subs(x,pi/6),-Rational(1,2))
+? Logarithmic differentiation
+$y=x^{\sqrt x}$. What is $\ln y$, and what is $\frac{y'}{y}$?
++ $\sqrt x\ln x$, and $\frac{\ln x+2}{2\sqrt x}$
+- $\sqrt x\ln x$, and $\frac{1}{2x\sqrt x}$
+- $\ln\sqrt x$, and $\frac{1}{2x}$
+- $x\ln\sqrt x$, and $\frac{\ln x+1}{2}$
+* Product rule: $\frac{1}{2\sqrt x}\ln x+\sqrt x\cdot\frac1x$.
+= $\sqrt x\cdot\frac1x=\frac1{\sqrt x}=\frac{2}{2\sqrt x}$. Together: $\frac{\ln x+2}{2\sqrt x}$.
+! near(diff(sqrt(x)*log(x),x).subs(x,2.3),float(((log(x)+2)/(2*sqrt(x))).subs(x,2.3)))
+? Continuous or not
+$f'(3)$ exists. Choose all statements that must be true.
++ $f$ is continuous at $3$.
++ $\lim_{x\to3}f(x)=f(3)$.
++ The graph has no corner at $3$.
+- $f'(x)$ exists for all $x$.
+- $f(3)=0$.
+* Which of them follow from “there is a derivative at $3$”?
+= A derivative at a point makes the function continuous there, and the second statement says the same in other words. A corner has no derivative. The last two say nothing about the place $3$ or about slopes.
+? Growing and slowing
+The size of a tumor after $t$ weeks is $S(t)=20\,e^{0.1t}$ cubic millimeters. What is $S'(10)$, rounded to two decimals, and in which unit?
++ $5.44$ cubic millimeters per week
+- $54.37$ cubic millimeters per week
+- $2.72$ cubic millimeters per week
+- $5.44$ cubic millimeters
+* The inner derivative is $0.1$.
+= $S'(t)=20\cdot0.1\,e^{0.1t}=2e^{0.1t}$, and $S'(10)=2e\approx5.44$ per week.
+! near(2*E,5.44); near(20*E,54.37)

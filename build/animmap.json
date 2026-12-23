@@ -629,5 +629,37 @@
 "c3-8": [
 "uc3l8_onion",
 "uc3l8_plan"
+],
+"c3-9": [
+"uc3l9_slope",
+"uc3l9_implicit"
+],
+"c3-10": [
+"uc3l10_unmask",
+"uc3l10_zoom"
+],
+"c3-11": [
+"uc3l11_method",
+"uc3l11_sort"
+],
+"c3-12": [
+"uc3l12_cont",
+"uc3l12_chain"
+],
+"c4-1": [
+"uc4l1_sentence",
+"uc4l1_speed"
+],
+"c4-2": [
+"uc4l2_walk",
+"uc4l2_distance"
+],
+"c4-3": [
+"uc4l3_drain",
+"uc4l3_unit"
+],
+"c4-4": [
+"uc4l4_ring",
+"uc4l4_pick"
 ]
 }

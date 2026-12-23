@@ -127,3 +127,63 @@ A('uc3l8_plan', 320, [
   'Multiply out and cancel the common factor $3$.',
 ], L => { const y = L.Y0 + 116, bx = (x, w, on, t, c, k) => h('g', { key: k }, h('rect', { x, y: y - 34, width: w, height: 32, rx: 5, fill: on ? c + '22' : 'none', stroke: c, strokeWidth: 1.6, strokeDasharray: on ? 'none' : '5 4' }), on ? L.t(x + w / 2, y - 11, t, { a: 'middle', size: 19, c }) : null);
   return p => [L.t(100, L.Y0 + 26, 'sin($x^2$)', { a: 'middle', size: 21 }), L.ln([56, L.Y0 + 34], [144, L.Y0 + 34], L.TX, 1.8), L.t(100, L.Y0 + 56, '$3x$', { a: 'middle', size: 21 }), L.show(p, 1, bx(40, 132, p >= 1.95, 'cos($x^2$) · $2x$', L.BLUE, 'a'), L.t(182, y - 11, '· $3x$  −  sin($x^2$) ·', { size: 20 }), bx(374, 46, p >= 2.95, '$3$', L.GREEN, 'b'), L.ln([36, y + 8], [430, y + 8], L.TX, 2), L.t(232, y + 34, '$(3x)^2 = 9x^2$', { a: 'middle', size: 21 })), L.show(p, 4, L.t(40, L.Y0 + 222, '=', { size: 23 }), L.t(190, L.Y0 + 206, '$2x^2$ cos($x^2$) − sin($x^2$)', { a: 'middle', size: 21, b: 1 }), L.ln([66, L.Y0 + 215], [314, L.Y0 + 215], L.TX, 2), L.t(190, L.Y0 + 240, '$3x^2$', { a: 'middle', size: 21, b: 1 }))]; });
+// ---------- 3.9 second derivatives ----------
+A('uc3l9_slope', 330, [
+  'The curve $y = x^3/3 − x$ with a tangent line at $x = −2$. Its slope is $x^2 − 1 = 3$.',
+  'Walk to $x = 0$. The slope falls from 3 to −1. The second derivative $2x$ is negative here.',
+  'Walk on to $x = 2$. The slope rises again to 3. The second derivative is positive.',
+], L => { const G = L.graph({ x: [-2.6, 2.6], y: [-2.4, 2.4], at: [20, L.Y0 + 6, 330, 240], sx: 1, sy: 1 }), f = x => x * x * x / 3 - x;
+  return p => { const a = -2 + 2 * L.seg(p, 1) + 2 * L.seg(p, 2), m = a * a - 1, k = 2 * a, d = 1.1 / Math.sqrt(1 + m * m); return [G.axes(), G.f(f, L.BLUE, { w: 3 }), G.seg([a - d, f(a) - m * d], [a + d, f(a) + m * d], L.RED, 3), G.pt(a, f(a), L.RED), L.t(400, L.Y0 + 50, '$x$ = ' + L.num(a, 2), { size: 20 }), L.t(400, L.Y0 + 100, 'slope: ' + L.num(m, 2), { size: 20, c: L.RED, b: 1 }), L.t(400, L.Y0 + 150, 'second derivative: ' + L.num(k, 2), { size: 20, c: k < -0.005 ? L.PURPLE : L.GREEN, b: 1 }), L.t(400, L.Y0 + 190, k < -0.005 ? 'the slope is falling' : k > 0.005 ? 'the slope is rising' : 'turning point of the slope', { size: 17, c: L.T2 })]; }; });
+A('uc3l9_implicit', 330, [
+  'Known: $y^2 − x^2 = 9$ and its first derivative.',
+  'Differentiate $x/y$ with the quotient rule. $y$ depends on $x$, so $dy/dx$ appears.',
+  'Replace $dy/dx$ by $x/y$.',
+  'Multiply the top and the bottom by $y$. Then use $y^2 − x^2 = 9$.',
+], L => { const y = i => L.Y0 + 32 + i * 66, F = (x, yy, a, b, w, c) => L.frac(x, yy, a, b, { w, c, size: 21 });
+  return p => [L.frac(66, y(0), '$dy$', '$dx$', { w: 34, c: L.RED, size: 21 }), L.t(98, y(0) + 6, '=', { size: 22 }), L.frac(136, y(0), '$x$', '$y$', { w: 26, c: L.RED, size: 21 }), L.show(p, 1, L.frac(66, y(1), '$d^2y$', '$dx^2$', { w: 44, size: 21 }), L.t(102, y(1) + 6, '=', { size: 22 }), F(236, y(1), p < 1.95 || p >= 1 ? '$y − x$ · $dy/dx$' : '', '$y^2$', 170), L.t(340, y(1) + 6, 'quotient rule', { size: 16, c: L.T2 })), L.show(p, 2, L.t(102, y(2) + 6, '=', { size: 22 }), F(236, y(2), '$y − x$ · $x/y$', '$y^2$', 170, L.RED), L.t(340, y(2) + 6, '$dy/dx$ replaced', { size: 16, c: L.RED })), L.show(p, 3, L.t(102, y(3) + 6, '=', { size: 22 }), F(196, y(3), '$y^2 − x^2$', '$y^3$', 100), L.t(268, y(3) + 6, '=', { size: 22 }), F(316, y(3), '$9$', '$y^3$', 40, L.GREEN))]; });
+// ---------- 3.10 disguised derivatives ----------
+A('uc3l10_unmask', 330, [
+  'Below is a limit. Above is the definition of the derivative. Compare them piece by piece.',
+  '$f(a + h)$ stands where $(2 + h)^4$ is. So $a = 2$ and $f(x) = x^4$.',
+  'Test: $f(a)$ must be 16. And $2^4 = 16$. It fits.',
+  'So the limit is $f′(2)$. With the power rule: $4 · 2^3 = 32$.',
+], L => { const X = 200, y1 = L.Y0 + 50, y2 = L.Y0 + 140, hi = (x, y, w, c, on, k) => on ? h('rect', { key: k, x, y, width: w, height: 32, rx: 6, fill: c + '2a', stroke: c, strokeWidth: 1.6 }) : null;
+  return p => [hi(108, y1 - 40, 84, L.BLUE, p >= 0.95, 'a'), hi(108, y2 - 40, 84, L.BLUE, p >= 0.95, 'b'), hi(218, y1 - 40, 56, L.ORANGE, p >= 1.95, 'c'), hi(218, y2 - 40, 56, L.ORANGE, p >= 1.95, 'd'), L.t(30, y1 + 6, 'lim', { size: 20 }), L.t(150, y1 - 17, '$f(a + h)$', { a: 'middle', size: 21 }), L.t(204, y1 - 17, '−', { a: 'middle', size: 21 }), L.t(246, y1 - 17, '$f(a)$', { a: 'middle', size: 21 }), L.ln([100, y1], [282, y1], L.TX, 2), L.t(191, y1 + 24, '$h$', { a: 'middle', size: 21 }), L.t(30, y2 + 6, 'lim', { size: 20 }), L.t(150, y2 - 17, '$(2 + h)^4$', { a: 'middle', size: 21 }), L.t(204, y2 - 17, '−', { a: 'middle', size: 21 }), L.t(246, y2 - 17, '$16$', { a: 'middle', size: 21 }), L.ln([100, y2], [282, y2], L.TX, 2), L.t(191, y2 + 24, '$h$', { a: 'middle', size: 21 }), L.show(p, 1, L.t(360, L.Y0 + 60, '$a = 2$,  $f(x) = x^4$', { size: 21, c: L.BLUE, b: 1 })), L.show(p, 2, L.t(360, L.Y0 + 100, '$f(2) = 16$  ✓', { size: 21, c: L.ORANGE, b: 1 })), L.show(p, 3, L.t(30, L.Y0 + 226, 'limit = $f′(2) = 4 · 2^3 = 32$', { size: 23, c: L.GREEN, b: 1 }))]; });
+A('uc3l10_zoom', 330, [
+  'The limit of $(3^h − 1)/h$ is the slope of $y = 3^x$ at 0. Start with $h = 1$.',
+  '$h = 0.1$: the secant is almost the tangent line. Slope 1.1612.',
+  '$h = 0.01$ gives 1.1047 and $h = 0.001$ gives 1.0992.',
+  'The rule says: $f′(0) = 3^0 · $ ln $3$ = 1.0986. The table agrees.',
+], L => { const G = L.graph({ x: [-1.4, 1.5], y: [-0.4, 3.6], at: [20, L.Y0 + 6, 300, 240], sx: 1, sy: 1 }), f = x => Math.pow(3, x);
+  return p => { const q = p <= 1 ? 1 - 0.9 * Math.max(p, 0) : Math.max(0.001, 0.1 - 0.09 * Math.min(p - 1, 1)), m = (f(q) - 1) / q; return [G.axes(), G.f(f, L.BLUE, { w: 3 }), G.line(0, 1, m, L.ORANGE, 2.4), G.pt(0, 1, L.RED), q > 0.05 ? G.pt(q, f(q), L.ORANGE) : null, L.t(370, L.Y0 + 36, '$h$', { size: 18, c: L.T2 }), L.t(450, L.Y0 + 36, 'slope of the secant', { size: 18, c: L.T2 }), L.t(370, L.Y0 + 72, '1', { size: 20 }), L.t(450, L.Y0 + 72, '2.0000', { size: 20 }), L.show(p, 1, L.t(370, L.Y0 + 106, '0.1', { size: 20 }), L.t(450, L.Y0 + 106, '1.1612', { size: 20 })), L.show(p, 2, L.t(370, L.Y0 + 140, '0.01', { size: 20 }), L.t(450, L.Y0 + 140, '1.1047', { size: 20 }), L.t(370, L.Y0 + 174, '0.001', { size: 20 }), L.t(450, L.Y0 + 174, '1.0992', { size: 20 })), L.show(p, 3, L.t(370, L.Y0 + 222, 'ln 3 = 1.0986', { size: 22, b: 1, c: L.GREEN }))]; }; });
+// ---------- 3.11 logarithmic differentiation ----------
+A('uc3l11_method', 330, [
+  '$y = x^x$ has the variable below and above. No rule fits.',
+  'Take ln of both sides. The exponent $x$ comes down and becomes a factor.',
+  'Differentiate both sides. Left: chain rule. Right: product rule.',
+  'Multiply both sides by $y$.',
+  'Put $x^x$ back in for $y$.',
+], L => { const y = i => L.Y0 + 34 + i * 54, X = 230;
+  return p => [L.t(X - 20, y(0), '$y$', { a: 'end', size: 24 }), L.t(X, y(0), '=', { a: 'middle', size: 22 }), L.t(X + 22, y(0), '$x^x$', { size: 26, b: 1, c: L.BLUE }), L.show(p, 1, L.t(X - 20, y(1), 'ln $y$', { a: 'end', size: 24 }), L.t(X, y(1), '=', { a: 'middle', size: 22 }), L.t(X + 22, y(1), '$x$ ln $x$', { size: 24, c: L.BLUE }), L.t(420, y(1), 'the exponent is a factor now', { size: 16, c: L.T2 })), L.show(p, 2, L.t(X - 20, y(2), '$1/y$ · $dy/dx$', { a: 'end', size: 24, c: L.RED }), L.t(X, y(2), '=', { a: 'middle', size: 22 }), L.t(X + 22, y(2), 'ln $x$ + 1', { size: 24, c: L.RED })), L.show(p, 3, L.t(X - 20, y(3), '$dy/dx$', { a: 'end', size: 24 }), L.t(X, y(3), '=', { a: 'middle', size: 22 }), L.t(X + 22, y(3), '$y$ (ln $x$ + 1)', { size: 24 })), L.show(p, 4, L.t(X, y(4), '=', { a: 'middle', size: 22 }), L.t(X + 22, y(4), '$x^x$ (ln $x$ + 1)', { size: 26, b: 1, c: L.GREEN }))]; });
+A('uc3l11_sort', 330, [
+  'Five powers. Where is the variable: below, above, or in both places?',
+  '$x^7$: only below. Power rule.',
+  '$7^x$ and $e^{5x}$: only above. Exponential rule.',
+  '$x^{5x}$ and (sin $x$)$^x$: in both places. Take ln first.',
+], L => { const B = [['only below', 'power rule', 110, L.BLUE], ['only above', 'exponential rule', 330, L.GREEN], ['both', 'ln first', 550, L.RED]], F = [['$x^7$', 80, 0, 0, 1], ['$x^{5x}$', 200, 2, 0, 3], ['$7^x$', 320, 1, 0, 2], ['(sin $x$)$^x$', 450, 2, 1, 3], ['$e^{5x}$', 570, 1, 1, 2]];
+  return p => [...B.map((b, i) => h('g', { key: 'b' + i }, h('rect', { x: b[2] - 100, y: L.Y0 + 92, width: 200, height: 170, rx: 8, fill: b[3] + '18', stroke: b[3], strokeWidth: 1.6 }), L.t(b[2], L.Y0 + 116, b[0], { a: 'middle', size: 17, b: 1, c: b[3] }), L.t(b[2], L.Y0 + 138, b[1], { a: 'middle', size: 15, c: L.T2 }))), ...F.map((f, i) => { const m = L.seg(p, f[4]), b = B[f[2]]; return h('g', { key: 'f' + i }, L.t(L.lerp(f[1], b[2], m), L.lerp(L.Y0 + 46, L.Y0 + 184 + 48 * f[3], m), f[0], { a: 'middle', size: 25, c: m > 0.6 ? b[3] : L.TX })); })]; });
+// ---------- 3.12 proofs ----------
+A('uc3l12_cont', 330, [
+  'The parabola $y = x^2$ at $c = 1$. The point $x = 2$ is one step away. Height difference: slope 3 times step 1.',
+  'Come closer: $x = 1.5$. Slope 2.5 times step 0.5.',
+  'Closer still: $x = 1.1$. The slope is 2.1, close to $f′(1) = 2$. The step is 0.1.',
+  'The slope stays near 2 and the step goes to 0. So the product, the height difference, goes to 0.',
+], L => { const G = L.graph({ x: [-0.3, 2.3], y: [-0.4, 4.6], at: [20, L.Y0 + 6, 300, 240], sx: 1, sy: 1 }), f = x => x * x;
+  return p => { const s = p <= 1 ? 1 - 0.5 * p : p <= 2 ? 0.5 - 0.4 * (p - 1) : 0.1 - 0.09 * Math.min(p - 2, 1), a = 1 + s, m = 2 + s; return [G.axes(), G.f(f, L.BLUE, { a: 0, w: 3 }), G.seg([1, 1], [a, 1], L.ORANGE, 3), G.seg([a, 1], [a, f(a)], L.GREEN, 4), G.line(1, 1, m, L.RED, 1.8), G.pt(1, 1, L.TX), G.pt(a, f(a), L.TX), L.t(370, L.Y0 + 50, 'slope: ' + L.num(m, 2), { size: 21, c: L.RED }), L.t(370, L.Y0 + 92, 'step: ' + L.num(s, 2), { size: 21, c: L.ORANGE }), L.ln([370, L.Y0 + 108], [620, L.Y0 + 108], L.T2, 1.4), L.t(370, L.Y0 + 138, 'height difference: ' + L.num(m * s, 2), { size: 21, c: L.GREEN, b: 1 })]; }; });
+A('uc3l12_chain', 330, [
+  '$u = x^2$ and $y = u^3$ at $x = 1$. The chain rule predicts 2 · 3 = 6.',
+  'Step $Δx = 0.1$: two quotients. Their product is the quotient for the whole function.',
+  'Step 0.01: all three come closer.',
+  'Step 0.001: nearly 2, nearly 3, nearly 6.',
+], L => { const X = [100, 260, 420, 580], R = [['0.1', '2.1000', '3.6741', '7.7156'], ['0.01', '2.0100', '3.0607', '6.1520'], ['0.001', '2.0010', '3.0060', '6.0150']], C = [L.TX, L.BLUE, L.GREEN, L.RED], y = i => L.Y0 + 104 + i * 44;
+  return p => [L.t(X[0], L.Y0 + 42, '$Δx$', { a: 'middle', size: 21 }), L.frac(X[1], L.Y0 + 36, '$Δu$', '$Δx$', { w: 40, c: L.BLUE, size: 20 }), L.t((X[1] + X[2]) / 2, L.Y0 + 42, '·', { a: 'middle', size: 24 }), L.frac(X[2], L.Y0 + 36, '$Δy$', '$Δu$', { w: 40, c: L.GREEN, size: 20 }), L.t((X[2] + X[3]) / 2, L.Y0 + 42, '=', { a: 'middle', size: 22 }), L.frac(X[3], L.Y0 + 36, '$Δy$', '$Δx$', { w: 40, c: L.RED, size: 20 }), L.ln([40, L.Y0 + 72], [640, L.Y0 + 72], L.T2, 1.4), ...R.map((r, i) => L.show(p, i + 1, ...r.map((v, j) => L.t(X[j], y(i), v, { a: 'middle', size: 21, c: C[j] })))), L.show(p, 3, L.t(X[0], y(3) + 4, 'limit', { a: 'middle', size: 20, b: 1 }), L.t(X[1], y(3) + 4, '2', { a: 'middle', size: 22, b: 1, c: L.BLUE }), L.t(X[2], y(3) + 4, '3', { a: 'middle', size: 22, b: 1, c: L.GREEN }), L.t(X[3], y(3) + 4, '6', { a: 'middle', size: 22, b: 1, c: L.RED }))]; });

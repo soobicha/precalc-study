@@ -1,0 +1,75 @@
+unit: The chain rule: how to differentiate a function inside a function. From it follow implicit equations, inverse functions and powers with a variable in the exponent.
+use: Training a neural network is the chain rule, repeated layer by layer. Its name there is backpropagation. This is the most important unit of the course for your goal.
+care: Lesson 1 carries all the others. Take two sittings for it and do not go on until the inner derivative comes by itself. Lessons 4 and 12 are extra and can be read quickly.
+@c3-1
+can: name the inner and the outer function | use the chain rule with every kind of outer function | find values from a table
+need: 1-1: composite functions | c2-6: the power rule | c2-9: sine, exponential and logarithm
+go: O S1 V3 P2 S2 V1 P3 / S3 V4 V5* V6 S4 V7 P4 / S5 V2 P1* S6 C
+slip: The derivative of the inside is a factor. Write it down first, before you simplify anything.
+done: you differentiate sin(5x), (x² + 1)⁴ and ln(3x) in one line each.
+@c3-2
+can: differentiate powers with any base and logarithms with any base | put a function inside | handle roots of any order
+need: c3-1: the chain rule | log rules: change of base
+go: O S1 V1 S2 V2 P1 / S3 V3 V4 S4 V6 S5 V5 S6 P2 P3* P4* C
+slip: The variable is in the exponent: no power rule. Copy the function and multiply by ln of the base.
+done: you differentiate 5 to the power x² and the base-3 logarithm of 2x + 1.
+@c3-3
+can: differentiate an equation with x and y | solve it for dy/dx | find a slope at a point
+need: c3-1: the chain rule | c2-10: the product rule
+go: O S1 V1 S2 V2 S3 / S4 V3 S5 S6 V4 S7 P1 P2* C
+slip: Each time you differentiate a y, write dy/dx next to it. In a product of x and y there are two terms.
+done: you find the slope of x² + y² = 25 at (3, 4) without solving for y.
+@c3-4
+can: handle functions with both letters inside | keep the overview in long lines | prove the derivative of ln x
+need: c3-3: implicit differentiation | c3-1: the chain rule
+go: O S1 V1 S2 V2* S3 V3* S4 V4 S5 S6 P1* C
+slip: Multiply the factor into the bracket before you collect the terms with dy/dx.
+done: you explain in three lines why the derivative of ln x is 1/x.
+@c3-5
+can: find the slope of an inverse function | read it from a table | choose the right place to put in
+need: 1-3: inverse functions | c3-1: the chain rule
+go: O S1 V1 S2 S3 V3 S4 V2 S5 S6 P1 C
+slip: The slope in the denominator is taken at the output of the inverse, not at x.
+done: with f(2) = 5 and f′(2) = 3 you say at once which slope of the inverse you know.
+@c3-6
+can: give the derivatives of arcsin, arccos and arctan | derive one of them | use them with an inside
+need: 2-3: inverse trig functions | c3-3: implicit differentiation
+go: O S1 V1 S2 V2 S3 V3 / S4 S5 S6 P1 P2* C
+slip: Square the whole inside: for 3x it is 9x², not 3x².
+done: you differentiate arctan(4x) without a table.
+@c3-7
+can: choose the rule by the last operation | rewrite a function so that it gets easier | find a mistake in someone's work
+need: c2-10: the product rule | c2-11: the quotient rule | c3-1: the chain rule
+go: O S1 S2 V1 P2 P1* / S3 V2 S4 S5 S6 P3 C
+slip: Ask first if you can multiply out, split or cancel. Only factors cancel.
+done: you say the rule for five functions in one minute.
+@c3-8
+can: plan the order of the rules | use two or three rules in one problem | simplify the result by factoring
+need: c3-7: the last operation | c3-1: the chain rule
+go: O S1 V1 P1 S2 V3 V5 / S3 V2 V4 S4 S5 V6* / S6 P2 C
+slip: Put brackets around an inner derivative that has more than one term.
+done: you differentiate x² sin(3x) and the cube of a sine without a break.
+@c3-9
+can: differentiate twice | say what the sign of the second derivative means | find a second derivative from an implicit equation
+need: c2-6: the power rule | c3-3: implicit differentiation
+go: O S1 V1 S2 S3 P1 / S4 V2 S5 S6 V3 S7 P2 P3* C
+slip: In the second round y still depends on x. Then replace dy/dx by what you know.
+done: you find both derivatives for y² = 6x.
+@c3-10
+can: see a derivative inside a limit | name the function and the point | say when it is not a derivative
+need: c2-3: the definition as a limit | c2-9: sine, exponential and logarithm
+go: O S1 V1 S2 S3 S4 S5 S6 P1 C
+slip: Test f(a): it must be the number that is subtracted.
+done: you see at once that a limit with (2 + h)⁴ − 16 is 32.
+@c3-11
+can: differentiate powers with a variable below and above | use ln to split long products | explain the relative rate of change
+need: c3-3: implicit differentiation | log rules
+go: O S1 V1 S2 V2 S3 S4 / S5 S6 P1 C
+slip: You have found y′ divided by y. Multiply by y at the end.
+done: you differentiate x to the power x in four lines.
+@c3-12
+can: say why a derivative needs continuity | follow the proof of the chain rule | get the quotient rule back when you forget it
+need: c1-11: continuity at a point | c2-10: the product rule
+go: O S1 V1 S2 V2 S3 V3 S4 V4 S5 C
+slip: Continuous does not mean that there is a derivative. Only the other direction is true.
+done: you write the quotient rule down starting from f times g to the power −1.

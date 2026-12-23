@@ -1,0 +1,160 @@
+Calculus 1, unit 4, lesson 3 from scratch: rates of change without motion
+Costs, volumes, words you forget, steps of a computer search: the derivative works for all of them. This lesson joins the calculation of unit 2 and 3 with the sentence of lesson 4.1.
+
+The one idea behind the whole lesson: **“instantaneous rate of change” means: find the derivative, then put the number in. The unit is output per input.**
+
+**Where you will use this.** Dose-response, incidence, cost per additional patient: all of these are rates that change. “Marginal” in health economics is exactly this derivative. And the learning curve of a model is read the same way: how much does the error still fall per 1,000 more examples?
+
+@fig idea | The volume of a draining tank as a falling curve V(t) = 3000(1 − 0.05t)². At 10 minutes a point with the height 750 liters and the tangent line with slope −150 liters per minute.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Find $\frac{d}{dt}(1-0.1t)^2$.
+
+(b) Find $\frac{d}{dt}e^{-0.8t}$.
+
+(c) Find $\frac{d}{dn}\ln(0.9n)$.
+
+(d) What is the unit of $V'(t)$, if $V$ is in liters and $t$ in minutes?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2(1-0.1t)\cdot(-0.1)=-0.2(1-0.1t)$. See lesson 3.1.
+=> (b) $-0.8e^{-0.8t}$. See lesson 3.1.
+=> (c) $\frac{0.9}{0.9n}=\frac1n$. See lesson 3.1.
+=> (d) Liters per minute. See lesson 4.1.
+
+## Step 1. The four steps
+
+A tank is drained. After $t$ minutes it holds $V(t)=3000(1-0.05t)^2$ liters. What is the instantaneous rate of change after 10 minutes?
+
+1. **What is asked?** A rate of change: $V'$, not $V$.
+2. **Differentiate.** Chain rule: $V'(t)=3000\cdot2(1-0.05t)\cdot(-0.05)=-300(1-0.05t)$.
+3. **Put the number in.** $V'(10)=-300\cdot0.5=-150$.
+4. **Unit and sentence.** After 10 minutes the volume is decreasing at 150 liters per minute.
+
+$V(10)=3000\cdot0.25=750$ is one of the wrong choices: 750 liters are still in the tank, but that isn't the rate.
+
+!! the inner derivative is negative. | $(1-0.05t)$ has the derivative $-0.05$. Without it you'd get $+3000$, and a tank that is drained would fill up. The sign tells you if the result makes sense.
+
+@anim uc4l3_drain | **Watch it move: the tank empties, ever more slowly.** | A tank empties and at the same time the volume curve is drawn. The outflow rate shrinks from 300 to 150 to 0 liters per minute
+
+?? For the same tank, find the rate at the start, $t=0$.
+=> $-300$ liters per minute.
+
+## Step 2. Average or instantaneous?
+
+“How many liters per minute on average in the first 10 minutes?” That is a different question: $\frac{V(10)-V(0)}{10}=\frac{750-3000}{10}=-225$ liters per minute.
+
+| Wording | calculation |
+| --- | --- |
+| “after 10 minutes”, “instantaneous” | $V'(10)$ |
+| “in the first 10 minutes”, “on average” | $\frac{V(10)-V(0)}{10-0}$ |
+| “how much is left after 10 minutes” | $V(10)$ |
+
+@fig both | The same curve with a secant line from 0 to 10 with slope −225 and the tangent line at 10 with slope −150.
+
+?? $W(t)=60(1-0.2t)$ words are remembered after $t$ days. Which is larger: the average rate over the first 3 days, or the rate at day 3?
+=> $W$ is a line with slope $-12$. Both are $-12$ words per day.
+
+## Step 3. A drug in the blood
+
+$M(t)=50e^{-0.2t}$ milligrams after $t$ hours. $M'(t)=-10e^{-0.2t}$. After 3 hours: $-10e^{-0.6}\approx-5.49$ milligrams per hour.
+
+One more fact is hidden here: $M'(t)=-0.2\cdot M(t)$. The rate is always 20 % of what is still there. That is the reason why such functions appear so often. Unit 7 is about it.
+
+?? How many milligrams are left after 3 hours, and what is the rate per hour in percent of it?
+=> $50e^{-0.6}\approx27.44$ mg; $\frac{5.49}{27.44}=0.2$: 20 %.
+
+## Step 4. Marginal cost
+
+$C(q)$ is the cost of producing $q$ units. $C'(q)$ is called the **marginal cost**: roughly, what the next unit costs.
+
+$C(q)=1000+4q+0.02q^2$ dollars. $C'(q)=4+0.04q$. At $q=100$: 8 dollars per unit.
+
+Test: $C(101)-C(100)=1608.02-1600=8.02$. Almost the same as 8.
+
+@fig marginal | The cost curve C(q) = 1000 + 4q + 0.02q² with the tangent line at 100. A magnified inset shows one more unit: 8.02 dollars on the curve, 8 dollars on the tangent line.
+
+A company sells the unit for 10 dollars. The next unit is worth producing as long as its marginal cost is below 10: $4+0.04q<10$, so $q<150$.
+
+**Average cost** is something else: $\frac{C(100)}{100}=16$ dollars per unit. The fixed cost of 1000 is in there.
+
+?? For the same cost function, find the marginal cost at 200 units.
+=> $4+8=12$ dollars per unit.
+
+## Step 5. Units upside down
+
+In the practice set two choices often have the same number, one with “liters per minute” and one with “minutes per liter”. The input is **below**. $S(n)=5\ln(2n)$ gives the steps of a search with $n$ terms: $S'(n)=\frac5n$ steps **per term**, never “per second”: time doesn't appear in the problem.
+
+@anim uc4l3_unit | **Watch it move: where does the unit come from?** | The slope triangle of a graph: the vertical side carries the unit of the output, the horizontal side the unit of the input, and the quotient gives the unit of the slope
+
+?? $S(n)=5\ln(2n)$. Find $S'(10)$ with its unit.
+=> 0.5 steps per term.
+
+## Step 6. The practice set
+
+**Rates of change in other applied contexts (non-motion problems):** one number comes from $f$, the other from $f'$, each with two units. Decide on the unit first. Then only two choices are left.
+
+## Summary
+
+| Step | Question |
+| --- | --- |
+| 1 | amount, average rate or instantaneous rate? |
+| 2 | differentiate, watch the inner derivative |
+| 3 | put the number in |
+| 4 | unit: output per input; does the sign make sense? |
+
+## Check yourself
+
+1. $V(t)=200(1-0.1t)^2$ liters after $t$ minutes. Find $V'(5)$ with its unit.
+=> $V'(t)=-40(1-0.1t)$: $-20$ liters per minute.
+
+2. How much is in that tank after 5 minutes?
+=> $200\cdot0.25=50$ liters.
+
+3. What is the average rate over the first 5 minutes?
+=> $\frac{50-200}{5}=-30$ liters per minute.
+
+4. $C(x)=0.001x^3-0.1x^2+20x+500$ dollars for $x$ gallons. Find $C'(100)$.
+=> $0.003x^2-0.2x+20$: $30-20+20=30$ dollars per gallon.
+
+5. $N(t)=1000e^{0.3t}$ bacteria after $t$ hours. Find $N'(2)$.
+=> $300e^{0.6}\approx546.6$ bacteria per hour.
+
+6. $T(m)=20+70e^{-0.1m}$ is the temperature of a tea in °C after $m$ minutes. Find $T'(0)$.
+=> $-7$ °C per minute.
+
+7. For the same tea: what happens to $T'(m)$ for large $m$? What does it mean?
+=> It goes to 0. The tea is almost at 20 °C, the temperature of the room.
+
+8. $S(n)=3\ln(4n)$ steps for $n$ terms. Find $S'(12)$.
+=> $\frac{3}{12}=0.25$ steps per term.
+
+9. $R(p)=300p-5p^2$ is the revenue in dollars at a price of $p$ dollars. Find $R'(20)$ and say it.
+=> $300-200=100$. At a price of 20 dollars the revenue rises by 100 dollars per dollar of price.
+
+10. For which price is $R'(p)=0$?
+=> $300-10p=0$: 30 dollars. There the revenue is highest.
+
+11. $C(q)=500+3q+0.01q^2$. Find the marginal cost at 50 and the true cost of unit number 51.
+=> $4$; $C(51)-C(50)=679.01-675=4.01$.
+
+12. $A(r)=\pi r^2$ is the area of an oil spill in m$^2$, $r$ in m. Find $A'(10)$ with its unit.
+=> $20\pi\approx62.8$ m$^2$ per meter.
+
+13. The risk of a disease at age $a$ is $r(a)=0.2e^{0.05a}$ per 1000 people. Find $r'(60)$ with its unit.
+=> $0.01e^{3}\approx0.201$ cases per 1000 people per year of age.
+
+14. The error of a model after training with $n$ thousand examples is $E(n)=\frac{12}{n}$ percent. Find $E'(4)$. Is it worth getting another thousand examples?
+=> $-\frac{12}{16}=-0.75$: about 0.75 percentage points less error per thousand. At $n=20$ it would be only 0.03.
+
+15. $V(t)$ liters, $t$ minutes. Choose all that ask for $V'(8)$. (a) How fast is the volume changing at 8 minutes? (b) How much is in the tank at 8 minutes? (c) What is the slope of the tangent line at $t=8$? (d) How fast did it change on average in the first 8 minutes? (e) What is the instantaneous rate of change at $t=8$?
+=> (a), (c) and (e).
+
+16. Find the mistake. “$M(t)=20e^{-0.8t}$, so $M'(1)=20e^{-0.8}\approx9$ mg per hour.”
+=> The inner derivative $-0.8$ is missing: $-16e^{-0.8}\approx-7.19$ mg per hour. The sign must be negative, since the drug is leaving.
+
+17. **Mixed review (unit 4, lesson 2).** $v=-6$, $a=-1$. Speeding up or slowing down?
+=> Speeding up: same sign.
+
+**Ready for the practice set?** The exercise is **Rates of change in other applied contexts (non-motion problems)**. If questions 1, 8 and 15 went well, go ahead. After it, practice quiz 1 in the app covers lessons 1 to 3.

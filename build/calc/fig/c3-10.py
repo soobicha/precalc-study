@@ -1,0 +1,13 @@
+from math import *
+p=P((0,14),(0,5.4),axes=False)
+p.rect(.2,.3,6.6,4.8,'white',B).rect(7.2,.3,6.6,4.8,'white',G)
+p.txt(3.5,4.55,'with $h$',c=B,fs=14).txt(10.5,4.55,'with $x\\to a$',c=G,fs=14)
+p.txt(3.5,3.05,"$\\lim_{h\\to0}\\ \\frac{f(a+h)-f(a)}{h}$",fs=22).txt(10.5,3.05,"$\\lim_{x\\to a}\\ \\frac{f(x)-f(a)}{x-a}$",fs=22)
+p.txt(3.5,1.15,"$=f'(a)$",c=B,fs=20).txt(10.5,1.15,"$=f'(a)$",c=G,fs=20)
+fig(1,'idea','The two masks of the same number.',[p],w=9,h=3.5)
+q=P((0,20),(0,5.2),None,step=5,ystep=1,xt=[(9,'9'),(16,'16')]).f(sqrt,B,0,19.8,lw=2.8).seg((0,3-9/7),(19.8,3+10.8/7),O,1.8,'--').tan(sqrt,9,R,half=8).pt(9,3,'$(9,3)$',c=R,dy=12,dx=-6,ha='right').pt(16,4,'$(x,\\sqrt{x})$',c=O,dx=4,dy=-16,ha='left').txt(11.6,1.5,'secant: $\\frac{\\sqrt{x}-3}{x-9}$',c=O,ha='left',fs=16,bg='white').txt(11.6,.6,'tangent at 9: slope $\\frac{1}{6}$',c=R,ha='left',fs=14,bg='white')
+fig(2,'sqrt','The limit of the secant slopes is the slope of the tangent line at 9.',[q],w=7.2,h=4)
+r=P((0,14),(0,6.2),axes=False)
+for i,(t,c) in enumerate((('1. Does the top go to 0?',B),('2. Is the bottom exactly $h$ or $x-a$?',O),('3. Is $f(a)$ really the number that is subtracted?',V))): r.rect(.3,4.7-1.35*i,8.6,1.05,'white',c).txt(.7,5.22-1.35*i,t,c=c,ha='left',fs=14)
+r.rect(10.3,3.35,3.4,1.75,'#e4f2e4',G).txt(12,4.22,"three times yes:\n$f'(a)$",c=G,fs=14).rect(10.3,1.0,3.4,1.75,'#fbe6e2',R).txt(12,1.87,'one no:\nold limit methods',c=R,fs=13).arr((9.0,4.2),(10.2,4.2),G,2).arr((9.0,2.4),(10.2,1.9),R,2)
+fig(3,'check','Three questions before you use a rule.',[r],w=8.6,h=3.8)

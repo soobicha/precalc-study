@@ -1,0 +1,183 @@
+Calculus 1, unit 4, lesson 4 from scratch: related rates, the set-up
+A stone falls into water. The ring grows: its radius by 1 centimeter per second. How fast does its **area** grow? Two quantities change at the same time, and an equation ties them together. If you know the rate of one, you can find the rate of the other.
+
+The one idea behind the whole lesson: **write an equation between the quantities, then differentiate both sides with respect to time $t$. Every changing quantity gives a factor “its own rate”.**
+
+**Where you will use this.** It is implicit differentiation with $t$ in place of $x$. In physics and engineering such problems are daily work. For you it is strong practice for the chain rule with several variables, the core of backpropagation.
+
+@fig idea | A circle at three moments with radius 1, 2 and 3. The rings between them get larger and larger, although the radius grows evenly.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $y$ depends on $x$. Find $\frac{d}{dx}(y^2)$.
+
+(b) Write the formulas for the area of a circle, of a triangle and of a rectangle.
+
+(c) What does the theorem of Pythagoras say?
+
+(d) In a right triangle with the angle $\theta$: which ratio is $\tan\theta$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2y\frac{dy}{dx}$. See lesson 3.3.
+=> (b) $\pi r^2$, $\frac12bh$, $lw$. See Step 4.
+=> (c) $a^2+b^2=c^2$ with $c$ across from the right angle. See Step 4.
+=> (d) Opposite over adjacent. See lesson 2-1 of precalculus.
+
+## Step 1. Differentiate with respect to time
+
+$A=\pi r^2$, and both $A$ and $r$ change with time. So both are functions of $t$. Differentiate both sides with respect to $t$. The chain rule gives the factor $\frac{dr}{dt}$:
+
+$$ \frac{dA}{dt}=2\pi r\cdot\frac{dr}{dt}
+
+With $r=3$ cm and $\frac{dr}{dt}=1$ cm per second: $\frac{dA}{dt}=6\pi\approx18.85$ cm$^2$ per second.
+
+It is the same thing as $\frac{d}{dx}(y^2)=2y\frac{dy}{dx}$. Only the letter below is $t$ now.
+
+@anim uc4l4_ring | **Watch it move: even radius, faster area.** | A circle grows with the radius increasing by 1 per second. The rate of the area is shown: 2π, 4π, 6π
+
+!! $\frac{dr}{dt}$ is not $r$. | $r=3$ is a length, in cm. $\frac{dr}{dt}=1$ is a rate, in cm per second. Both belong in the formula, at different places.
+
+?? The side $s$ of a square grows at 4 cm per second. How fast does the area grow when $s=5$ cm?
+=> $A=s^2$, $\frac{dA}{dt}=2s\frac{ds}{dt}=2\cdot5\cdot4=40$ cm$^2$ per second.
+
+## Step 2. Sort the information
+
+“The base $b(t)$ of a triangle is **decreasing** at 13 m per hour, the height $h(t)$ is increasing at 6 m per hour. At a certain moment $t_0$ the base is 5 m and the height 1 m. How fast does the area $A(t)$ change at that moment?”
+
+| Expression | meaning | value | unit |
+| --- | --- | --- | --- |
+| $b(t_0)$ | base at that moment | 5 | m |
+| $h(t_0)$ | height at that moment | 1 | m |
+| $b'(t_0)$ | rate of the base | $-13$ | m per hour |
+| $h'(t_0)$ | rate of the height | 6 | m per hour |
+| $A'(t_0)$ | rate of the area | **asked** | m$^2$ per hour |
+
+“Decreasing” makes the rate negative. $t_0$ is just a name for “that moment”. $b'(t)$ and $\frac{db}{dt}$ are two ways to write the same rate.
+
+The unit tells you what is what: with “per hour” it is a rate, without it is a length or an area.
+
+?? “A cube's volume grows at 12 cm$^3$ per minute; at a moment the side is 2 cm.” Which expressions do you know?
+=> $V'=12$ cm$^3$ per minute and $s=2$ cm.
+
+## Step 3. A product needs the product rule
+
+$A=\frac12bh$, and **both** factors change. So:
+
+$$ \frac{dA}{dt}=\frac12\left(\frac{db}{dt}\cdot h+b\cdot\frac{dh}{dt}\right)
+
+$$ =\frac12\bigl((-13)\cdot1+5\cdot6\bigr)=\frac12\cdot17=8.5
+
+The area grows at 8.5 m$^2$ per hour, although the base shrinks.
+
+!! don't put the numbers in too early. | First differentiate, then put in $b=5$. If you put it in first, $b$ is a constant, and its rate disappears from the equation.
+
+@fig product | A rectangle whose width grows and whose height grows. Two strips are added: one on the side, one on the top. Each strip is one term of the product rule.
+
+?? The sides of a rectangle: $l=8$ cm growing at 2 cm/s, $w=3$ cm shrinking at 1 cm/s. How fast does the area change?
+=> $l'w+lw'=2\cdot3+8\cdot(-1)=-2$ cm$^2$ per second.
+
+## Step 4. Which equation?
+
+Draw the situation. Write letters at everything that changes, and numbers at what stays the same. Then ask: which sentence of geometry connects exactly these letters?
+
+| Situation | equation |
+| --- | --- |
+| area of a circle, of a rectangle | $A=\pi r^2$, $A=lw$ |
+| two directions at a right angle | $x^2+y^2=d^2$ |
+| an angle and two sides | $\tan\theta=\frac{y}{x}$, $\cos\theta=\frac{x}{c}$ |
+| volume of a cone | $V=\frac13\pi r^2h$ |
+
+@fig cars | Two cars drive toward a crossing at a right angle. The distances x and y to the crossing are the legs of a right triangle, the distance d between the cars is the hypotenuse.
+
+**Two cars at a right angle:** the distances to the crossing $x$ and $y$ are the legs, the distance $d$ between them is the long side: $x^2+y^2=d^2$.
+
+**A ladder of 10 m and its angle $\theta$ with the ground**, foot at the distance $x$ from the wall: $x$ is adjacent, 10 is the hypotenuse. So $\cos\theta=\frac{x}{10}$. Choose the trig function that contains **what you know and what you want**, and nothing else.
+
+@anim uc4l4_pick | **Watch it move: draw, name, connect.** | For a balloon that rises 500 m away from an observer, the height h, the fixed distance 500 and the angle appear one after another, and then the equation tan θ = h/500
+
+?? A kite is 40 m high and moves away horizontally. The string has the length $s$, the horizontal distance is $x$. Which equation?
+=> $x^2+40^2=s^2$. The 40 stays the same.
+
+## Step 5. When one quantity is missing
+
+$x$ and $y$ are related by $xy=12$, and $\frac{dx}{dt}=2$. Find $\frac{dy}{dt}$ when $x=3$.
+
+Differentiate: $\frac{dx}{dt}y+x\frac{dy}{dt}=0$. You need $y$. Get it from the **original** equation: $3y=12$, so $y=4$.
+
+$$ 2\cdot4+3\frac{dy}{dt}=0,\qquad\frac{dy}{dt}=-\frac83
+
+It makes sense: if $x$ grows and the product stays 12, $y$ must fall.
+
+?? $y^2=x+3$ and $\frac{dx}{dt}=8$. Find $\frac{dy}{dt}$ when $y=2$.
+=> $2y\frac{dy}{dt}=\frac{dx}{dt}$, so $\frac{8}{4}=2$. ($x$ is not needed.)
+
+## Step 6. The practice sets
+
+- **Analyzing related rates problems: expressions:** sort values and units, as in Step 2.
+- **Analyzing related rates problems: equations:** only choose the equation.
+- **Differentiate related functions:** no story, just Step 5.
+
+## Summary
+
+| Step | What |
+| --- | --- |
+| 1 | draw and name everything that changes |
+| 2 | write down known values and known rates (decreasing: minus) |
+| 3 | equation between the quantities |
+| 4 | differentiate with respect to $t$ |
+| 5 | put numbers in, solve |
+
+## Check yourself
+
+1. $V=s^3$. Find $\frac{dV}{dt}$ in terms of $s$ and $\frac{ds}{dt}$.
+=> $3s^2\frac{ds}{dt}$.
+
+2. The circumference is $C=2\pi r$ and $\frac{dr}{dt}=3$ cm/s. Find $\frac{dC}{dt}$.
+=> $6\pi$ cm/s, at every radius.
+
+3. A circle has $r=10$ m and $\frac{dr}{dt}=-0.5$ m/min. Find $\frac{dA}{dt}$.
+=> $2\pi\cdot10\cdot(-0.5)=-10\pi$ m$^2$ per minute.
+
+4. “The water level falls at 2 cm per hour.” Write it with $h$.
+=> $\frac{dh}{dt}=-2$ cm per hour.
+
+5. Which unit has $\frac{dV}{dt}$, for $V$ in m$^3$ and $t$ in hours?
+=> m$^3$ per hour.
+
+6. $y=\sqrt x$ and $\frac{dx}{dt}=20$. Find $\frac{dy}{dt}$ at $x=25$.
+=> $\frac{1}{2\cdot5}\cdot20=2$.
+
+7. $x^2+y^2=25$, $\frac{dx}{dt}=2$. Find $\frac{dy}{dt}$ at $x=3$, $y=4$.
+=> $2\cdot3\cdot2+2\cdot4\frac{dy}{dt}=0$: $-\frac32$.
+
+8. $\frac xy=6$ and $\frac{dy}{dt}=-\frac12$. Find $\frac{dx}{dt}$.
+=> $x=6y$: $-3$.
+
+9. The height of a triangle grows at 4 cm/s, the base stays 10 cm. How fast does the area grow?
+=> $\frac12\cdot10\cdot4=20$ cm$^2$ per second.
+
+10. A rectangle: $l=6$, $l'=3$, $w=2$, $w'=-1$. Find the rate of the area.
+=> $3\cdot2+6\cdot(-1)=0$: at this moment it doesn't change.
+
+11. A person walks away from a lamp post. The angle at the lamp is $\theta$, the lamp is 5 m high, the person is $x$ m away. Which equation connects $\theta$ (at the top) and $x$?
+=> $\tan\theta=\frac x5$: opposite is $x$, adjacent is 5.
+
+12. $\sin x+\cos y=1$ with $\frac{dx}{dt}=3$. Write the equation after differentiating with respect to $t$.
+=> $\cos x\cdot3-\sin y\cdot\frac{dy}{dt}=0$.
+
+13. BMI is $\frac{m}{h^2}$ with $m$ in kg and $h$ in m. A child has $m=30$, $m'=3$ kg/year, $h=1.25$ and $h'=0.05$ m/year. Is the BMI rising?
+=> $\frac{m'}{h^2}-\frac{2mh'}{h^3}=1.92-1.536=0.384$: rising by about 0.38 per year.
+
+14. The loss is $L=(wx-y)^2$ with fixed $x=2$, $y=1$. In training, $w$ changes at the rate $\frac{dw}{dt}=-0.5$ and is now 3. Find $\frac{dL}{dt}$.
+=> $2(wx-y)\cdot x\cdot\frac{dw}{dt}=2\cdot5\cdot2\cdot(-0.5)=-10$: the loss is falling.
+
+15. A circle grows with $r(t)$. Choose all correct statements. (a) $\frac{dA}{dt}=2\pi r\frac{dr}{dt}$. (b) $\frac{dA}{dt}=2\pi r$. (c) If $\frac{dr}{dt}$ is constant, $\frac{dA}{dt}$ is constant too. (d) If $\frac{dr}{dt}$ is constant, $\frac{dA}{dt}$ grows with $r$. (e) $\frac{dC}{dt}=2\pi\frac{dr}{dt}$.
+=> (a), (d) and (e).
+
+16. Find the mistake. “$A=\frac12bh$, so $\frac{dA}{dt}=\frac12\frac{db}{dt}\cdot\frac{dh}{dt}$.”
+=> Product rule: $\frac12\left(\frac{db}{dt}h+b\frac{dh}{dt}\right)$.
+
+17. **Mixed review (unit 4, lesson 3).** $C(q)=200+q^2$. Find the marginal cost at $q=15$.
+=> 30.
+
+**Ready for the practice sets?** The exercises are the two sets **Analyzing related rates problems** (expressions and equations) and **Differentiate related functions**. If questions 7, 10 and 13 went well, go ahead.

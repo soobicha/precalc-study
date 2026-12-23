@@ -1,0 +1,167 @@
+Calculus 1, unit 4, lesson 1 from scratch: what a derivative means in real life
+You can calculate derivatives now. From here on the numbers have units and a story. This lesson has almost no calculation. It is about one sentence: how do you say $C'(500)=80$ in plain words, without a mistake?
+
+The one idea behind the whole lesson: **$f'(a)$ is a rate at one moment. Its unit is “output unit per input unit”.**
+
+**Where you will use this.** Your work is full of rates: cases per week, milligrams per hour, dollars per patient. A model's gradient is the same thing: change of the error per change of a weight. Papers often state such numbers without a unit, and then you have to add it in your head.
+
+@fig idea | A machine f. The input is time in hours, the output is an amount in milligrams. Below it the machine f′: the same input in hours, but the output is in milligrams per hour.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the difference between $f(3)$ and $f'(3)$ on a graph?
+
+(b) What is the difference between an average and an instantaneous rate of change?
+
+(c) A line has slope $-3$. What happens to $y$ when $x$ grows by 1?
+
+(d) Find $f'(10)$ for $f(x)=0.2x^2$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) A height and a slope. See lesson 2.1.
+=> (b) Over an interval, and at one point. See lesson 2.1.
+=> (c) It falls by 3. See Step 3.
+=> (d) $f'(x)=0.4x$, so 4. See lesson 2.6.
+
+## Step 1. The sentence with four parts
+
+A tank is being filled. $V(t)$ is the volume in liters after $t$ minutes, and $V'(5)=12$. In words:
+
+**After 5 minutes** (the input), **the volume** (what $V$ measures) **is growing** (the sign) **at a rate of 12 liters per minute** (number and unit).
+
+| Part | where it comes from |
+| --- | --- |
+| at which moment | the number in the brackets |
+| which quantity | the meaning of the letter $V$ |
+| up or down | the sign of the derivative |
+| number and unit | the value; output unit per input unit |
+
+@anim uc4l1_sentence | **Watch it move: build the sentence.** | The parts of V′(5) = 12 light up one after another, and each part becomes a part of the sentence
+
+?? $B(d)$ is the number of bacteria, in thousands, on day $d$. Say $B'(3)=7$ in one sentence.
+=> On day 3 the number of bacteria is growing at a rate of 7 thousand per day.
+
+## Step 2. The unit is a quotient
+
+A derivative is a limit of $\frac{\text{change of the output}}{\text{change of the input}}$. So its unit is output unit **per** input unit. The input doesn't have to be time:
+
+- $C(w)$ in dollars, $w$ in pounds: $C'(w)$ in dollars per pound.
+- $H(a)$ in centimeters, $a$ in years: $H'(a)$ in centimeters per year.
+- $R(d)$ in percent, $d$ in milligrams: $R'(d)$ in percentage points per milligram.
+
+@fig units | A graph of the cost C in dollars against the weight w in pounds, with a tangent line at 500 pounds. A slope triangle shows 1 pound to the right and 80 dollars up.
+
+!! two typical wrong choices. | “at a rate of 80 dollars” has no “per”. “per dollar” has the quotient upside down. Cover the answer, write the unit yourself, then look for it.
+
+?? $S(n)$ is the number of steps of a search in a list of $n$ terms. What is the unit of $S'(n)$?
+=> Steps per term.
+
+## Step 3. The sign becomes a word
+
+$M(t)$ is the amount of a drug in the blood, in milligrams, after $t$ hours. $M'(5)=-1.5$ means:
+
+After 5 hours the amount is **decreasing** at a rate of 1.5 milligrams per hour.
+
+“Decreasing at a rate of $-1.5$” would say it twice. The minus is already in the word.
+
+@fig sign | A falling curve of a drug amount over time with the tangent line at 5 hours. Slope −1.5, in words: decreasing at 1.5 milligrams per hour.
+
+?? A tank is drained. $V'(7)=-3$ (liters, minutes). Say it in words.
+=> After 7 minutes the tank is being drained at a rate of 3 liters per minute.
+
+## Step 4. At a moment, not during a time
+
+“**During the first 3 hours** she drove at 90 km per hour” is about an interval. $D'(3)=90$ says nothing about it. It says: 3 hours after the start, at that moment, the speedometer showed 90.
+
+| Wording | belongs to |
+| --- | --- |
+| “after 3 hours”, “at $t=3$”, “when the weight is 500” | $f'(3)$ |
+| “during the first 3 hours”, “from 0 to 3” | average rate |
+| “after 3 hours she **was** 90 km away” | $f(3)$, a height |
+| “the average cost per pound” | $\frac{C(w)}{w}$ |
+
+@anim uc4l1_speed | **Watch it move: distance and speedometer.** | A car drives while the graph of the distance is drawn. The speedometer shows the slope of the graph at each moment
+
+?? $D(2)=130$ and $D'(2)=80$ for a trip in km and hours. What does each number mean?
+=> After 2 hours, 130 km have been driven. At that moment the speed is 80 km per hour.
+
+## Step 5. The four wrong answers
+
+The practice set always shows four sentences. The wrong ones have one of these faults:
+
+1. wrong unit (“90 kilometers”)
+2. interval instead of a moment (“during”)
+3. height instead of slope (“was 90 km away”)
+4. wrong quantity (“Carlos's weight” instead of the amount of the drug)
+
+Go through these four questions for each choice. Exactly one sentence is left.
+
+?? $C'(500)=80$, cost in dollars, weight in pounds. What is wrong with “The cost of shredding 500 pounds is 80 dollars”?
+=> That would be $C(500)=80$, a height. It should be: at 500 pounds the cost is rising at 80 dollars per pound.
+
+## Step 6. The practice set
+
+**Interpreting the meaning of the derivative in context:** the statement comes as a formula ($C'(500)=80$), as “the slope of the tangent line” or as “the value of the derivative”. All three mean the same.
+
+## Summary
+
+| You see | you say |
+| --- | --- |
+| $f(a)=b$ | at $a$ the amount **is** $b$ (unit of $f$) |
+| $f'(a)=m>0$ | at $a$ it is **increasing** at $m$ (unit of $f$ per unit of $x$) |
+| $f'(a)=-m$ | at $a$ it is **decreasing** at $m$ |
+
+## Check yourself
+
+1. $T(h)$ is the temperature in °C at a height of $h$ meters. Unit of $T'(h)$?
+=> °C per meter.
+
+2. Say $T'(800)=-0.0065$ in words.
+=> At a height of 800 meters the temperature falls at a rate of 0.0065 °C per meter.
+
+3. $P(t)$ is a population in millions, $t$ in years since 2000. Say $P'(12)=0.4$.
+=> In 2012 the population was growing at a rate of 0.4 million people per year.
+
+4. “The slope of the tangent line to $D$ at $t=3$ is 90.” ($D$ in km, $t$ in hours.) Say it in words.
+=> 3 hours after the start the speed is 90 km per hour.
+
+5. Which statement is a height: $f(4)=10$ or $f'(4)=10$?
+=> $f(4)=10$.
+
+6. $N(w)$ is the number of people with flu in week $w$. Say $N(6)=2000$ and $N'(6)=-150$ together.
+=> In week 6, 2000 people have the flu, and the number is falling by 150 people per week.
+
+7. What is wrong with “After 2 minutes the tank is filled at a rate of 5 liters”?
+=> The unit: liters **per minute**.
+
+8. What is wrong with “During the first 2 minutes the tank is filled at 5 liters per minute”, for $V'(2)=5$?
+=> It names an interval. $V'(2)$ is about the moment $t=2$.
+
+9. $E(x)$ is the electricity use in kWh at an outside temperature of $x$ °C. Say $E'(-5)=-3$.
+=> At −5 °C, the use falls at a rate of 3 kWh per degree of warming.
+
+10. $C(q)=2000+5q+0.01q^2$ is the cost in dollars of $q$ units. Find $C'(100)$ and say it.
+=> $5+0.02\cdot100=7$. At 100 units the cost rises at 7 dollars per unit.
+
+11. From $V'(5)=12$ liters per minute, estimate how much the volume grows in the next half minute.
+=> About $12\cdot0.5=6$ liters.
+
+12. $f(2)=8$ and $f'(2)=0$ for a height in meters and time in seconds. What happens at 2 seconds?
+=> The height is 8 meters and is not changing at that moment.
+
+13. $I(t)$ is the number of new cancer cases per 100,000 people in year $t$. Unit of $I'(t)$? What does $I'(2015)=-2$ mean?
+=> New cases per 100,000 per year. In 2015 the rate was going down by 2 cases per 100,000 each year.
+
+14. $E(w)$ is the error of a model as a function of a weight $w$. $E'(0.3)=-4$. Should $w$ be made larger or smaller, to lower the error?
+=> Larger: at 0.3 the error falls by about 4 units per unit of $w$.
+
+15. $G(x)$ is the growth of a plant in cm at $x$ grams of fertilizer. Choose all correct readings of $G'(20)=0.3$. (a) At 20 g, growth increases by 0.3 cm per gram. (b) At 20 g, the plant grows 0.3 cm. (c) The slope of the graph at 20 is 0.3. (d) With 21 g the growth is about 0.3 cm more than with 20 g. (e) The average growth per gram is 0.3 cm.
+=> (a), (c) and (d).
+
+16. Find the mistake. “$M'(4)=-2$: after 4 hours the amount is decreasing at a rate of −2 mg per hour.”
+=> The minus is said twice. “Decreasing at a rate of 2 mg per hour” or “changing at a rate of −2 mg per hour”.
+
+17. **Mixed review (unit 3, lesson 9).** Find $f''(x)$ for $f(x)=x^3-4x$.
+=> $6x$.
+
+**Ready for the practice set?** The exercise is **Interpreting the meaning of the derivative in context**. If questions 6, 8 and 15 went well, go ahead.

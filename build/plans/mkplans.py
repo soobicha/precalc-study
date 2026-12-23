@@ -108,6 +108,8 @@ def lesson(l, src, quizzes, err):
     sit, j = [], n
     while j: i = best[j][1]; sit.insert(0, items[i:j]); j = i
     for it in items: it.pop('brk', None); it['m'] = max(1, round(it['m']))
+    for x in sit:
+        if not 25 <= sum(i['m'] for i in x) <= 75: err.append(f"{key}: a sitting of {sum(i['m'] for i in x)} minutes")
     need = []
     for x in [x.strip() for x in src.get('need', '').split('|') if x.strip()]:
         a = re.match(r'(c?\d+-\d+): *(.+)', x); b = re.match(r'(c?\d+-\d+) and (c?\d+-\d+): *(.+)', x)
