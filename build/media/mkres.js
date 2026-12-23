@@ -6,6 +6,9 @@
 //   $...$ and $$...$$     math, typeset with KaTeX
 //   ::fig tri {json}      a triangle drawn to scale (see triSVG below)
 //   ::graph {json}        an x-y graph drawn from its equations (see graphSVG below)
+//                         {"bar":[["2",0.35],…],"max":0.4,"by":0.1,"xl":"X"}  a bar graph of probabilities
+//                         {"venn":["tea","coffee"],"n":[8,5,12,"25"]}  two circles: left only, both, right only, outside
+//                         {"spin":[["win",1],["lose",3]]}  a spinner, each part as wide as its number says
 //   ::hline {json}        a graph with a level line to slide up and down: the horizontal line test (js/plane.js moves it)
 //   ::plane {json}        the grid of the complex plane turning and stretching (js/plane.js draws it)
 //   ::move {json}         the x-y plane moved by 2 x 2 matrices: {"rng":5,"steps":[[[1,3],[-2,0]]],"arrows":1,"v":[-1,2],"caps":[…]};
@@ -163,7 +166,35 @@ function image(file, alt) {
 //   bars: [[x, height, "words under it"], ...] a bar chart, bw = width of a bar (0.7)
 //   box: [cx, cy, across, up] a dashed box;  c: b blue, r red, g green, p purple;  alt: the description
 let grn = 0;
+const pic = (sp, W, H, inner, cls) => ({ svg: `<svg class="gr${cls}" viewBox="0 0 ${W} ${H}" style="max-width:${sp.max_w || W}px" role="img" aria-label="${esc(sp.alt)}">${inner.join('')}</svg>` });
+const TINT = ['#bcd3ec', '#f3c9c4', '#ffffff', '#cfe6d0', '#efe3c2', '#e0d3ee'];
+function barSVG(sp, cls) {
+  const n = sp.bar.length, W = sp.w || 90 + n * 48, H = sp.h2 || 210, by = sp.by || 0.1, top = sp.max || 0.5, L = 46, R = 10, T = 16, B = 40, f = v => (+v.toFixed(1)).toString();
+  const Y = v => T + (H - T - B) * (1 - v / top), cw = (W - L - R) / n, bw = cw * 0.66, o = [`<rect width="${W}" height="${H}" fill="#fff"/><g class="pl-base">`];
+  for (let k = 0; k * by <= top + 1e-9; k++) { const v = +(k * by).toFixed(4); o.push(`<line x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}"${k ? '' : ' class="ax"'}/><text x="${L - 6}" y="${f(Y(v) + 4)}" text-anchor="end">${v}</text>`); }
+  sp.bar.forEach(([t, v], i) => { const x = L + cw * (i + 0.5); o.push(`<text x="${f(x)}" y="${H - B + 16}" text-anchor="middle">${esc(t)}</text>`);
+    o.push(`<rect x="${f(x - bw / 2)}" y="${f(Y(v))}" width="${f(bw)}" height="${f(Y(0) - Y(v))}" fill="#bcd3ec" stroke="#1f5fbf" stroke-width="1.4"/>`); });
+  o.push(`<text class="nm" x="${f((L + W - R) / 2)}" y="${H - 6}" text-anchor="middle">${esc(sp.xl || 'X')}</text></g>`);
+  return pic(sp, W, H, o, cls);
+}
+function vennSVG(sp, cls) {
+  const [a, b] = sp.venn, [l, m, r, out] = sp.n, t = (x, y, s, c = 'k') => s === undefined || s === '' ? '' : `<text class="gr-t ${c}" x="${x}" y="${y}" text-anchor="middle">${esc(s)}</text>`;
+  return pic(sp, 380, 220, ['<rect x="1" y="1" width="378" height="218" fill="#fff" stroke="#55554f" stroke-width="1.4"/>',
+    '<circle cx="150" cy="120" r="80" fill="#bcd3ec" fill-opacity=".55" stroke="#1f5fbf" stroke-width="2"/><circle cx="230" cy="120" r="80" fill="#f3c9c4" fill-opacity=".55" stroke="#c62828" stroke-width="2"/>',
+    t(110, 26, a, 'b'), t(270, 26, b, 'r'), t(110, 125, l), t(190, 125, m), t(270, 125, r), t(348, 206, out)], cls);
+}
+function spinSVG(sp, cls) {
+  const tot = sp.spin.reduce((s, p) => s + p[1], 0), R = 98, o = [], P = (r, a) => (110 + r * Math.sin(a)).toFixed(1) + ',' + (110 - r * Math.cos(a)).toFixed(1), names = [...new Set(sp.spin.map(p => p[0]))]; let at = 0;
+  for (const [t, w] of sp.spin) { const a = at / tot * 2 * Math.PI, b = (at + w) / tot * 2 * Math.PI, c = (a + b) / 2; at += w;
+    o.push(`<path d="M110,110 L${P(R, a)} A${R},${R} 0 ${b - a > Math.PI ? 1 : 0} 1 ${P(R, b)} Z" fill="${TINT[names.indexOf(t) % TINT.length]}" stroke="#1d1d1b" stroke-width="1.6"/>`);
+    const [x, y] = P(62, c).split(','); o.push(`<text class="gr-t k" x="${x}" y="${(+y + 5).toFixed(1)}" text-anchor="middle">${esc(t)}</text>`); }
+  return pic(sp, 220, 220, o, cls);
+}
 function graphSVG(sp, cls = '') {
+  if ((sp.bar || sp.venn || sp.spin) && !sp.alt) throw new Error('picture without alt: ' + JSON.stringify(sp).slice(0, 80));
+  if (sp.bar) return barSVG(sp, cls);
+  if (sp.venn) return vennSVG(sp, cls);
+  if (sp.spin) return spinSVG(sp, cls);
   const [x0, x1] = sp.x || [-10, 10], [y0, y1] = sp.y || [-10, 10], W = sp.w || 380, H = sp.h2 || Math.round(W * (y1 - y0) / (x1 - x0));
   const X = v => (v - x0) / (x1 - x0) * W, Y = v => (y1 - v) / (y1 - y0) * H, f = n => (+n.toFixed(1)).toString();
   const step = sp.step || 1, lab = sp.lab || ((x1 - x0) > 12 ? 2 : 1), minus = v => String(v).replace('-', '−'), id = 'gr' + (++grn);
