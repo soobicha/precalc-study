@@ -149,8 +149,9 @@ function graphie(hash, alt) {
   return `<figure class="fig graphie" role="img" aria-label="${esc(alt)}"><div class="gbox" style="max-width:${Math.max(420, Math.round(w * 1.25))}px">${svg}${labels}</div></figure>`;
 }
 function image(file, alt) {
-  const b = fs.readFileSync(path.join(src, 'assets', file)), type = file.endsWith('.png') ? 'png' : file.endsWith('.webp') ? 'webp' : 'jpeg';
-  return `<figure class="fig pic" data-ink="pic${++gn}"><img alt="${esc(alt)}" src="data:image/${type};base64,${b.toString('base64')}"></figure>`;
+  const b = fs.readFileSync(path.join(src, 'assets', file)), type = (file.match(/\.(png|webp|gif)$/) || [, 'jpeg'])[1];
+  const size = type === 'gif' ? ` style="max-width:${Math.min(480, Math.round(b.readUInt16LE(6) * 1.35))}px"` : ''; // a small moving picture is not blown up
+  return `<figure class="fig pic" data-ink="pic${++gn}"><img${size} alt="${esc(alt)}" src="data:image/${type};base64,${b.toString('base64')}"></figure>`;
 }
 
 // ---------- x-y graphs drawn from their equations ----------
