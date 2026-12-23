@@ -1,0 +1,120 @@
+"""Figures of the Calculus 1 guides. A figure script holds calls such as
+
+  fig(2,'secant','Caption. Math goes in $...$.',[P((-1,5),(-2,8)).f(lambda x:x**2/2,B,lab=('$y=x^2/2$',3.2,7)).pt(2,2,'(2, 2)')])
+
+P is one panel (a graph with axes unless axes=False). Every method returns the panel, so calls chain.
+Style: STIX type, black lines, light gray fill; red and blue for the two things a figure compares, green for the result."""
+import os,re,sys
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt, numpy as np
+from matplotlib.patches import Polygon,Rectangle
+plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix','font.size':13,'axes.linewidth':1.0})
+R='#c0392b';B='#1f5fa8';G='#2e7d32';O='#d9730d';V='#6a1b9a';K='#111111';D='#555555';L='#e6e6e6'
+CTX={'key':None,'out':None,'png':None}
+def num(v):
+    s=('%.10g'%v).replace('-','−'); return s
+class P:
+    def __init__(s,x,y,title=None,axes=True,xt=None,yt=None,step=None,ystep=None,xl='x',yl='y',grid=False,w=None,h=None,eq=False,nox=False,noy=False):
+        m=lambda q:'\\mathrm{'+q.replace(' ','\\ ')+'}' if len(q)>1 and re.fullmatch('[A-Za-z ]+',q) else q; s.x,s.y,s.title,s.axes,s.xt,s.yt,s.step,s.ystep,s.xl,s.yl,s.grid,s.eq=x,y,title,axes,xt,yt,step,ystep,m(xl),m(yl),grid,eq; s.ops=[]; s.w,s.h=w,h; s.nox,s.noy=nox,noy
+    def op(s,f): s.ops.append(f); return s
+    def f(s,fn,c=K,a=None,b=None,lw=2,ls='-',lab=None,n=600,fs=13):
+        def go(ax):
+            x=np.linspace(s.x[0] if a is None else a,s.x[1] if b is None else b,n)
+            with np.errstate(all='ignore'): y=np.array([fn(t) if True else 0 for t in x],dtype=float)
+            r=s.y[1]-s.y[0]; y[(y>s.y[1]+r*.6)|(y<s.y[0]-r*.6)|~np.isfinite(y)]=np.nan
+            j=np.where(np.abs(np.diff(y))>r*.9)[0]; y=y.copy(); y[j]=np.nan
+            ax.plot(x,y,color=c,lw=lw,ls=ls,zorder=3,clip_on=True)
+            if lab: ax.text(lab[1],lab[2],lab[0],color=c,fontsize=fs,ha=lab[3] if len(lab)>3 else 'left',va='center',zorder=7)
+        return s.op(go)
+    def par(s,fx,fy,a,b,c=K,lw=2,ls='-'):
+        t=np.linspace(a,b,600); return s.op(lambda ax:ax.plot([fx(i) for i in t],[fy(i) for i in t],color=c,lw=lw,ls=ls,zorder=3))
+    def pt(s,x,y,t=None,c=K,dx=8,dy=8,ha=None,ms=7,fs=12.5):
+        def go(ax):
+            ax.plot([x],[y],'o',color=c,ms=ms,zorder=6)
+            if t: ax.annotate(t,(x,y),xytext=(dx,dy),textcoords='offset points',color=c,fontsize=fs,ha=ha or ('left' if dx>=0 else 'right'),va='center',zorder=8)
+        return s.op(go)
+    def hole(s,x,y,t=None,c=K,dx=8,dy=8,ha=None,ms=7.5,fs=12.5):
+        def go(ax):
+            ax.plot([x],[y],'o',mfc='white',mec=c,mew=1.6,ms=ms,zorder=6)
+            if t: ax.annotate(t,(x,y),xytext=(dx,dy),textcoords='offset points',color=c,fontsize=fs,ha=ha or ('left' if dx>=0 else 'right'),va='center',zorder=8)
+        return s.op(go)
+    def seg(s,p,q,c=K,lw=2,ls='-',z=4): return s.op(lambda ax:ax.plot([p[0],q[0]],[p[1],q[1]],color=c,lw=lw,ls=ls,zorder=z))
+    def dash(s,p,q,c=D,lw=1.2): return s.seg(p,q,c,lw,(0,(5,4)),2)
+    def arr(s,p,q,c=K,lw=1.8,both=False,t=None,at=.5,dx=0,dy=9,fs=12.5,ms=14):
+        def go(ax):
+            ax.annotate('',xy=q,xytext=p,arrowprops=dict(arrowstyle='<|-|>' if both else '-|>',color=c,lw=lw,shrinkA=0,shrinkB=0,mutation_scale=ms),zorder=6)
+            if t: ax.annotate(t,(p[0]+(q[0]-p[0])*at,p[1]+(q[1]-p[1])*at),xytext=(dx,dy),textcoords='offset points',color=c,fontsize=fs,ha='center',va='center',zorder=8)
+        return s.op(go)
+    def txt(s,x,y,t,c=K,fs=13,ha='center',va='center',bg=False,rot=0,ls=1.35): return s.op(lambda ax:ax.text(x,y,t,color=c,fontsize=fs,ha=ha,va=va,zorder=8,rotation=rot,linespacing=ls,bbox=dict(fc='white',ec='none',pad=1.5) if bg else None))
+    def tan(s,fn,a,c=R,half=1.2,lw=2,m=None,ls='-'):
+        d=m if m is not None else (fn(a+1e-5)-fn(a-1e-5))/2e-5; return s.seg((a-half,fn(a)-d*half),(a+half,fn(a)+d*half),c,lw,ls,5)
+    def area(s,fn,a,b,c=B,al=.18,g=None,hatch=None):
+        def go(ax):
+            x=np.linspace(a,b,400); y=[fn(t) for t in x]; ax.fill_between(x,y,[g(t) for t in x] if g else 0,color=c,alpha=al,lw=0,zorder=1,hatch=hatch)
+        return s.op(go)
+    def bars(s,fn,a,b,n,rule='left',c=B,al=.25,g=None):
+        def go(ax):
+            w=(b-a)/n
+            for i in range(n):
+                x0=a+i*w; q={'left':x0,'right':x0+w,'mid':x0+w/2}.get(rule)
+                if rule=='trap': ax.add_patch(Polygon([(x0,0),(x0,fn(x0)),(x0+w,fn(x0+w)),(x0+w,0)],fc=c,alpha=al,zorder=1)); ax.add_patch(Polygon([(x0,0),(x0,fn(x0)),(x0+w,fn(x0+w)),(x0+w,0)],fc='none',ec=c,lw=1.2,zorder=2))
+                else:
+                    h=fn(q); ax.add_patch(Rectangle((x0,min(0,h)),w,abs(h),fc=c,alpha=al,zorder=1)); ax.add_patch(Rectangle((x0,min(0,h)),w,abs(h),fc='none',ec=c,lw=1.2,zorder=2))
+        return s.op(go)
+    def rect(s,x,y,w,h,fc=L,ec=K,lw=1.4,al=1,z=1):
+        return s.op(lambda ax:ax.add_patch(Rectangle((x,y),w,h,fc=fc,ec=ec,lw=lw,alpha=al,zorder=z)))
+    def poly(s,ps,fc=L,ec=K,lw=1.5,al=1,z=1): return s.op(lambda ax:ax.add_patch(Polygon(ps,closed=True,fc=fc,ec=ec or 'none',lw=lw,alpha=al,zorder=z)))
+    def band(s,a,b,c='#e9e9e9',al=1): return s.op(lambda ax:ax.axvspan(a,b,color=c,alpha=al,zorder=0,lw=0))
+    def hband(s,a,b,c='#e9e9e9',al=1): return s.op(lambda ax:ax.axhspan(a,b,color=c,alpha=al,zorder=0,lw=0))
+    def field(s,m,xs,ys,c=D,k=.38,lw=1.5):
+        def go(ax):
+            w,h=ax.get_window_extent().width,ax.get_window_extent().height; ux=w/(s.x[1]-s.x[0]); uy=h/(s.y[1]-s.y[0]); un=min((xs[1]-xs[0])*ux,(ys[1]-ys[0])*uy)
+            for a in xs:
+                for b in ys:
+                    try: q=m(a,b)
+                    except ZeroDivisionError: q=1e9
+                    t=np.arctan2(q*uy,ux); dx=k*un*np.cos(t)/ux; dy=k*un*np.sin(t)/uy; ax.plot([a-dx,a+dx],[b-dy,b+dy],color=c,lw=lw,zorder=2,solid_capstyle='round')
+        return s.op(go)
+    def draw(s,ax):
+        ax.set_xlim(*s.x); ax.set_ylim(*s.y)
+        if s.eq: ax.set_aspect('equal')
+        if not s.axes: ax.set_axis_off()
+        else:
+            for q in('top','right'): ax.spines[q].set_visible(False)
+            y0=0 if s.y[0]<=0<=s.y[1] else s.y[0]; x0=0 if s.x[0]<=0<=s.x[1] else s.x[0]
+            ax.spines['left'].set_position(('data',x0)); ax.spines['bottom'].set_position(('data',y0))
+            ax.plot(1,y0,'>k',transform=ax.get_yaxis_transform(),clip_on=False,ms=5.5); ax.plot(x0,1,'^k',transform=ax.get_xaxis_transform(),clip_on=False,ms=5.5)
+            ax.annotate('$'+s.xl+'$',(1,y0),xycoords=('axes fraction','data'),xytext=(9,0),textcoords='offset points',ha='left',va='center',fontsize=14); ax.annotate('$'+s.yl+'$',(x0,1),xycoords=('data','axes fraction'),xytext=(0,9),textcoords='offset points',ha='center',va='bottom',fontsize=14)
+            def ticks(rng,given,step,o,other):
+                if given is not None: return list(given)
+                st=step or next(k for k in(.1,.2,.25,.5,1,2,5,10,20,25,50,100,200,500,1000,2000,5000,1e4) if (rng[1]-rng[0])/k<=9); a=np.ceil(rng[0]/st-1e-9)*st; v=[a+i*st for i in range(400) if a+i*st<rng[1]-1e-9*st]
+                return [t for t in v if abs(t-o)>1e-9 and t>rng[0]+(rng[1]-rng[0])*.02 and t<rng[1]-(rng[1]-rng[0])*.02]
+            for axis,rng,given,st,o,no in((ax.xaxis,s.x,s.xt,s.step,x0,s.nox),(ax.yaxis,s.y,s.yt,s.ystep,y0,s.noy)):
+                v=[] if no else ticks(rng,given,st,o,0); pos=[t[0] if isinstance(t,tuple) else t for t in v]; axis.set_ticks(pos); axis.set_ticklabels([t[1] if isinstance(t,tuple) else num(round(t,8)) for t in v],fontsize=11.5)
+            for lab in ax.get_xticklabels()+ax.get_yticklabels(): lab.set_bbox(dict(fc='white',ec='none',pad=.6,alpha=.85)); lab.set_zorder(2.5)
+            if s.grid: ax.grid(True,color='#dddddd',lw=.8,zorder=0); ax.set_axisbelow(True)
+        for o in s.ops: o(ax)
+        if s.title: ax.set_title(s.title,fontsize=13.5,pad=16 if s.axes else 6)
+def fig(n,name,cap,panels,w=None,h=None,cols=None,wr=None,ws=.28,hs=.42):
+    """n: figure number, name: file name, cap: caption, panels: list of P (one row unless cols says less)"""
+    k=len(panels); cols=cols or k; rows=-(-k//cols); w=w or {1:6.6,2:10.6,3:13}.get(cols,13); h=h or 4.1*rows
+    f,axs=plt.subplots(rows,cols,figsize=(w,h),squeeze=False,gridspec_kw=dict(wspace=ws,hspace=hs,**({'width_ratios':wr} if wr else {}))); axs=[a for r in axs for a in r]
+    for a,p in zip(axs,panels): p.draw(a)
+    for a in axs[k:]: a.set_axis_off()
+    toks=re.findall(r'\$[^$]*\$\S*|\S+',cap); lines=[];cur=[];m=0; width=int(w*13.2)
+    vis=lambda t:max(1,int(len(re.sub(r'[{}$^_\\ ]','',re.sub(r'\\[a-zA-Z]+','x',re.sub(r'\\d?frac','',t))))*.75)) if '$' in t else len(t)
+    for t in toks:
+        if cur and m+vis(t)+1>width: lines.append(' '.join(cur)); cur=[];m=0
+        cur.append(t); m+=vis(t)+1
+    if cur: lines.append(' '.join(cur))
+    f.canvas.draw(); bb=f.get_tightbbox(f.canvas.get_renderer()); 
+    f.text((bb.x0+bb.x1)/2/w,bb.y0/h-.16/h,r'$\mathbf{Figure\ '+str(n)+r'.}$  '+'\n'.join(lines),ha='center',va='top',fontsize=12.5,linespacing=1.5)
+    os.makedirs(CTX['png'],exist_ok=True); path=f"{CTX['png']}/fig{n}-{name}.png"; f.savefig(path,dpi=150,bbox_inches='tight',pad_inches=.22,facecolor='white'); plt.close(f)
+    from PIL import Image
+    im=Image.open(path).convert('RGB'); w2=min(1600,im.width); im.resize((w2,round(im.height*w2/im.width)),Image.LANCZOS).save(f"{CTX['out']}/u{CTX['key'].replace('-','l')}-f{n}.webp",'WEBP',quality=90,method=4)
+def table(rows,w=6.6,h=2.6,hl=(),colw=None,fs=14):
+    """a panel with a table: rows of strings, first row = header; hl: {(row,col): color}"""
+    r,c=len(rows),len(rows[0]); p=P((0,c),(0,r),axes=False); hl=dict(hl)
+    for i,row in enumerate(rows):
+        for j,t in enumerate(row): p.rect(j,r-1-i,1,1,fc='#f0f0f0' if i==0 else 'white',lw=1).txt(j+.5,r-.5-i,t,c=hl.get((i,j),K),fs=fs)
+    return p

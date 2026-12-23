@@ -5,7 +5,8 @@
   const { el, store } = App, KA = 'https://www.khanacademy.org';
   const Plan = window.Plan = { data: null };
   const get = key => Plan.data && Plan.data.lessons[key];
-  const nl = key => key.replace('-', '.');
+  // “Lesson 2.3” for a lesson of the same course, “Precalculus lesson 2.3” for one of the other course
+  const nl = (key, from) => (key[0] === 'c') === (from[0] === 'c') ? 'Lesson ' + key.replace(/^c/, '').replace('-', '.') : App.lessonName(key);
   const link = (key, sub) => `#/lesson/${key}/${sub}`;
   const ICON = { guide: '📖', video: '▶', practice: '✎', article: '📄', check: '✓?', quiz: '★', later: '↻' };
   const dur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
@@ -67,16 +68,16 @@
       box.append(el('p', { class: 'psum' }, el('b', {}, `${count(n, 'sitting')}, about ${dur(p.m)}`), p.short < p.m ? ` (${dur(p.short)} without the extras)` : '', '. ',
         lt ? `${items.filter(i => isDone(l.key, i)).length} of ${items.length} steps done, about ${dur(lt)} left with the quizzes and the look back.` : 'All done ✓'));
       box.append(el('h2', {}, 'After this lesson you can'), el('ul', {}, ...p.can.map(c => el('li', {}, c + '.'))));
-      if (p.need.length) box.append(el('h2', {}, 'What you need before'), el('ul', {}, ...p.need.map(x => el('li', {}, x.t + '.', ...x.k.map(k => [' ', el('a', { href: link(k, 'plan') }, `Lesson ${nl(k)}`)]).flat()))));
+      if (p.need.length) box.append(el('h2', {}, 'What you need before'), el('ul', {}, ...p.need.map(x => el('li', {}, x.t + '.', ...x.k.map(k => [' ', el('a', { href: link(k, 'plan') }, nl(k, l.key))]).flat()))));
       p.sit.forEach((s, i) => box.append(el('h2', {}, n > 1 ? `Sitting ${i + 1}` : 'The sitting', el('small', {}, ` about ${dur(s.reduce((a, x) => a + x.m, 0))}`)), el('div', { class: 'prows' }, ...s.map(it => row(l, it, draw)))));
       box.append(el('blockquote', {}, el('p', {}, el('b', {}, 'Watch out: '), p.slip)));
       box.append(el('h2', {}, 'How you know that you have it'), el('p', {}, 'You have it when ' + p.done), el('p', { class: 'crumb' }, 'Practice sets: go on with 80% or more. With less, open the step of the guide again and try the set once more tomorrow.'));
       const after = [...p.quiz, laterItem(p)];
       box.append(el('h2', {}, 'Afterwards'), el('div', { class: 'prows' }, ...after.map(it => row(l, it, draw))));
-      if (p.quiz.length && !(window.Media && Media.has(l.unit.n))) box.append(el('p', { class: 'crumb' }, App.inClaude ? 'The quizzes are in the unit packs, which only the website version can open. Khan Academy has its own quizzes for this unit, too.' : `The quizzes are in the unit ${l.unit.n} pack (import it on the home page). Khan Academy has its own quizzes for this unit, too.`));
+      if (p.quiz.length && !(window.Media && Media.has(l.unit.n))) box.append(el('p', { class: 'crumb' }, App.inClaude ? 'The quizzes are in the unit packs, which only the website version can open. Khan Academy has its own quizzes for this unit, too.' : `The quizzes are in the pack of this unit (import it on the home page). Khan Academy has its own quizzes for this unit, too.`));
       box.append(el('div', { class: 'pbtns', 'data-noink': '' },
         el('button', { class: 'btn small', onclick: () => { mark(l.key, 'all', !allDone(l.key)); draw(); } }, allDone(l.key) ? 'Take back “whole lesson done”' : '✓ Mark the whole lesson as done'),
-        el('a', { class: 'btn small', href: `#/plan/${l.unit.n}` }, `Plan and timetable of unit ${l.unit.n}`)));
+        el('a', { class: 'btn small', href: `#/plan/${l.unit.n}` }, `Plan and timetable of unit ${l.unit.no}`)));
       document.dispatchEvent(new CustomEvent('pagechange'));
     };
     draw(); window.scrollTo(0, 0);
@@ -118,14 +119,14 @@
   const routeNote = () => route() === 'full' ? 'Everything: all steps, videos, practice sets, quizzes and look backs.' : 'Short route: without background steps, extra videos, articles, the smaller quizzes and the look backs. The practice sets and the unit test stay.';
 
   Plan.unit = function (n) {
-    const u = App.course.units[n - 1], U = Plan.data && Plan.data.units[n], page = document.querySelector('#page');
+    const u = App.unit(n), U = Plan.data && Plan.data.units[n], page = document.querySelector('#page');
     if (!u || !U) return Plan.all();
-    document.querySelector('#title').textContent = `Unit ${n} · lesson plans`;
+    document.querySelector('#title').textContent = `${App.unitName(u)} · lesson plans`;
     const draw = () => {
       const y = window.scrollY; page.innerHTML = '';
       const box = el('div', { class: 'plan', 'data-noink': '' }); page.append(box);
       const tot = u.lessons.reduce((a, l) => a + total(l.key), 0), lt = u.lessons.reduce((a, l) => a + left(l.key), 0), W = weeks(queue([u]));
-      box.append(el('div', { class: 'crumb' }, el('a', { href: '#/plan' }, 'All lesson plans')), el('h1', {}, `Unit ${n}: ${u.title}`), el('p', { class: 'subtitle' }, U.about),
+      box.append(el('div', { class: 'crumb' }, el('a', { href: '#/plan/' + u.course }, `All lesson plans of ${App.courseOf(u).name}`)), el('h1', {}, `${App.unitName(u)}: ${u.title}`), el('p', { class: 'subtitle' }, U.about),
         el('p', {}, el('b', {}, 'Where you will use it. '), U.use), el('p', {}, el('b', {}, 'How to go about it. '), U.care), controls(draw), el('p', { class: 'crumb' }, routeNote()),
         el('p', { class: 'psum' }, el('b', {}, `${u.lessons.length} lessons, about ${hours(tot)}.`), lt ? ` ${hours(lt)} left: ${count(W.length, 'week')}, until about ${fmt(day(W.length * 7 - 1), true)} if you start today.` : ' All done ✓'),
         el('h2', {}, 'Lessons'));
@@ -142,25 +143,33 @@
         W.forEach((w, i) => box.append(el('div', { class: 'pweek' }, el('b', {}, `Week ${i + 1}`), el('small', {}, `${fmt(day(i * 7))} to ${fmt(day(i * 7 + 6))} · ${dur(w.m)}`),
           el('ul', {}, ...w.s.map(s => el('li', {}, s.test ? el('a', { href: link(s.l.key, 'plan') }, s.name) : [el('a', { href: link(s.l.key, 'plan') }, `Lesson ${s.l.n}`), s.name ? `, ${s.name}` : `, ${s.l.title}`], el('small', {}, ` ${dur(s.m)}`)))))));
       }
-      box.append(el('div', { class: 'pn' }, n > 1 ? el('a', { class: 'btn', href: `#/plan/${n - 1}` }, `← Unit ${n - 1}`) : el('span'), n < App.course.units.length ? el('a', { class: 'btn', href: `#/plan/${n + 1}` }, `Unit ${n + 1} →`) : el('span')));
+      const us = App.unitsOf(u.course), i = us.indexOf(u), a = us[i - 1], b = us[i + 1];
+      box.append(el('div', { class: 'pn' }, a ? el('a', { class: 'btn', href: `#/plan/${a.n}` }, `← Unit ${a.no}`) : el('span'), b ? el('a', { class: 'btn', href: `#/plan/${b.n}` }, `Unit ${b.no} →`) : el('span')));
       window.scrollTo(0, y);
     };
     window.scrollTo(0, 0); draw(); window.scrollTo(0, 0);
   };
 
-  Plan.all = function () {
-    const page = document.querySelector('#page'); document.querySelector('#title').textContent = 'Lesson plans';
+  const ORDER = {
+    precalc: 'The units are in Khan Academy’s order. You can move units 4, 5 and 8, because they do not need the unit right before them. Unit 7 needs unit 6, lesson 9.3 needs combinations from lesson 8.4, and unit 10 uses units 1, 2 and 4.',
+    calc1: 'The units are in Khan Academy’s order, and here the order matters: units 2 and 3 give the rules for derivatives, units 4 and 5 use them, unit 6 runs them backwards, and units 7 and 8 use unit 6. Unit 1 goes through limits a second time, one level deeper than unit 10 of Precalculus. If that unit is still fresh, take the short route through unit 1.',
+  };
+  Plan.all = function (id) {
+    const C = App.courses.find(c => c.id === id) || App.courses[0];
+    const page = document.querySelector('#page'); document.querySelector('#title').textContent = `Lesson plans · ${C.name}`;
     const draw = () => {
       const y = window.scrollY; page.innerHTML = ''; const box = el('div', { class: 'plan', 'data-noink': '' }); page.append(box);
-      box.append(el('h1', {}, 'Lesson plans'));
+      box.append(el('h1', {}, `Lesson plans: ${C.name}`), el('div', { class: 'jump' }, ...App.courses.filter(c => App.unitsOf(c.id).length).map(c => el('a', { class: 'btn small' + (c === C ? ' on' : ''), href: '#/plan/' + c.id }, c.name))));
       if (!Plan.data) { box.append(el('p', { class: 'crumb' }, 'The plans are not saved on this device yet. Open the app once with internet.')); return; }
-      const us = App.course.units, W = weeks(queue(us)), lt = us.reduce((a, u) => a + u.lessons.reduce((b, l) => b + left(l.key), 0), 0);
-      const ends = {}; W.forEach((w, i) => w.s.forEach(s => { ends[s.u.n] = i; }));
-      box.append(el('p', { class: 'subtitle' }, 'A plan for each of the 89 lessons: what to do in which order, how long it takes, and how you know that you have it.'), controls(draw), el('p', { class: 'crumb' }, routeNote()),
-        el('p', { class: 'psum' }, lt ? [el('b', {}, `${hours(lt)} left.`), ` At ${count(pace(), 'hour')} a week that is ${count(W.length, 'week')}, until about ${fmt(day(W.length * 7 - 1), true)}.`] : 'All done ✓'));
+      // Calculus 1 comes after what is left of Precalculus
+      const wait = C.id === 'precalc' ? 0 : weeks(queue(App.unitsOf('precalc'))).length;
+      const us = App.unitsOf(C.id), W = weeks(queue(us)), lt = us.reduce((a, u) => a + u.lessons.reduce((b, l) => b + left(l.key), 0), 0);
+      const ends = {}; W.forEach((w, i) => w.s.forEach(s => { ends[s.u.n] = i + wait; }));
+      box.append(el('p', { class: 'subtitle' }, `A plan for each of the ${us.reduce((a, u) => a + u.lessons.length, 0)} lessons: what to do in which order, how long it takes, and how you know that you have it.`), controls(draw), el('p', { class: 'crumb' }, routeNote()),
+        el('p', { class: 'psum' }, lt ? [el('b', {}, `${hours(lt)} left.`), ` At ${count(pace(), 'hour')} a week that is ${count(W.length, 'week')}, ${wait ? `from about ${fmt(day(wait * 7), true)} (when what is left of Precalculus is done) ` : ''}until about ${fmt(day((wait + W.length) * 7 - 1), true)}.`] : 'All done ✓'));
       us.forEach(u => {
         const t = u.lessons.reduce((a, l) => a + total(l.key), 0), r = u.lessons.reduce((a, l) => a + left(l.key), 0), d = u.lessons.filter(l => !open(l.key).length).length;
-        box.append(el('div', { class: 'prow' + (r ? '' : ' done'), 'data-unit': u.n }, el('span', { class: 'ptxt' }, el('a', { href: `#/plan/${u.n}` }, `Unit ${u.n}: ${u.title}`), el('small', {}, `${d} of ${u.lessons.length} lessons done · about ${hours(t)}`), el('span', { class: 'pbar' }, el('i', { style: `width:${Math.round(100 * (1 - r / t))}%` }))),
+        box.append(el('div', { class: 'prow' + (r ? '' : ' done'), 'data-unit': u.n }, el('span', { class: 'ptxt' }, el('a', { href: `#/plan/${u.n}` }, `Unit ${u.no}: ${u.title}`), el('small', {}, `${d} of ${u.lessons.length} lessons done · about ${hours(t)}`), el('span', { class: 'pbar' }, el('i', { style: `width:${Math.round(100 * (1 - r / t))}%` }))),
           el('span', { class: 'pmin' }, r ? `until ${fmt(day(ends[u.n] * 7 + 6), true)}` : 'done ✓')));
       });
       box.append(el('h2', {}, 'How a plan works'), el('ul', {},
@@ -169,7 +178,7 @@
         el('li', {}, 'Go on with 80% or more in a practice set. With less, open the step again and try the set once more tomorrow.'),
         el('li', {}, 'Do the odd-numbered questions of Check yourself now and the even ones about a week later. That week in between is what makes it stick.'),
         el('li', {}, 'Tick what you have finished. The dates move with you.')),
-      el('h2', {}, 'The order'), el('p', {}, 'The units are in Khan Academy’s order. You can move units 4, 5 and 8, because they do not need the unit right before them. Unit 7 needs unit 6, lesson 9.3 needs combinations from lesson 8.4, and unit 10 uses units 1, 2 and 4.'),
+      el('h2', {}, 'The order'), el('p', {}, ORDER[C.id]),
       el('p', { class: 'crumb' }, 'The times are estimates from the length of the guides, the real length of the videos and 12 minutes for a practice set. Nobody has measured them on you, so change the hours a week until the dates look right.'));
       window.scrollTo(0, y);
     };

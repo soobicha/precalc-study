@@ -289,7 +289,7 @@
     sendHere(t, c);
   }
   const base64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result.split(',')[1]); f.onerror = () => rej(f.error); f.readAsDataURL(blob); });
-  const SYSTEM = 'You are a patient precalculus tutor for an adult learner who is working through Khan Academy Precalculus with from-scratch study guides. ';
+  const SYSTEM = 'You are a patient tutor in precalculus and calculus for an adult learner who is working through Khan Academy Precalculus and Calculus 1 with from-scratch study guides. ';
   const STYLE = 'Explain in plain words, define any new symbol or term right where you use it, and give a small worked numeric example after any definition. ' +
     'Watch for the common slips: distributing a minus sign, exponent rules, π versus degrees, and SOH versus CAH. ';
   const SEEING = 'You sit beside the learner in their study app. A question can come with their screen: the words on it (formulas in TeX), a list of what they marked on it with the pen, and, for the newest question, pictures of it with their ink. ' +

@@ -27,7 +27,7 @@ const ok = (c, m, x) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL 
         if (o.wide || o.un || o.dead || o.rows !== D.lessons[l.key].sit.flat().length + D.lessons[l.key].quiz.length + 1) probs.push([l.key, w, o]);
       }
     }
-    ok(!probs.length, 'all 89 plan pages open at two sizes: nothing too wide, no gaps, every line has a link', probs);
+    ok(!probs.length, `all ${L.length} plan pages open at two sizes: nothing too wide, no gaps, every line has a link`, probs);
     // every guide line lands on its heading
     const lost = [];
     for (const u of C.units) {

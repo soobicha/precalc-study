@@ -7,7 +7,7 @@ def toks(s):
     s=s.lower().replace('−','-')
     return set(re.findall(r'[a-z]{3,}|\d+(?:\.\d+)?|[π√θ]',s))
 res={};report=[]
-for f in sorted(glob.glob('md/*.md')):
+for f in sorted(glob.glob('md/[0-9]*.md')):
     k=os.path.basename(f)[:-3];u,l=k.split('-')
     lines=open(f).read().split('\n')
     phs=[]

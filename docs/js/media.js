@@ -7,7 +7,8 @@
   'use strict';
   const App = window.App, { el, store, toast } = App;
   const MEDIA = 'precalc-media';
-  const units = {};            // unit number -> pack index (see mkpack.py)
+  const units = {};            // unit id -> pack index (see mkpack.py)
+  const uname = id => { const u = App.unit(id); return u ? App.unitName(u) : 'Unit ' + id; };
   const urls = [];             // blob: URLs made for the current page, freed on the next route
   const Media = window.Media = { units };
   const abs = p => new URL(p, document.baseURI).href;
@@ -116,8 +117,8 @@
     if (job.running) return;
     try {
       const z = await zipEntries(file);
-      const ie = [...z.values()].find(e => /^media\/u\d+\/index\.json$/.test(e.name));
-      if (!ie) throw new Error('this .zip is not a Precalc Study pack (it has no media/u<N>/index.json)');
+      const ie = [...z.values()].find(e => /^media\/uc?\d+\/index\.json$/.test(e.name));
+      if (!ie) throw new Error('this .zip is not a pack for this app (it has no media/u<N>/index.json)');
       for (const e of z.values()) if (e.method !== 0 || e.csize !== e.size) throw new Error('the pack was compressed after it was made (' + e.name + '). Use the original pack file');
       const is = await entryStart(file, ie);
       const index = JSON.parse(await file.slice(is, is + ie.size).text());
@@ -128,7 +129,7 @@
         return file.slice(s, s + e.size).arrayBuffer();
       }, 'Importing');
       job.running = false; changed();
-      toast(`Unit ${index.unit} pack saved: ${Object.keys(index.videos).length} videos and ${index.resources.length} quizzes and reviews.`, 5000);
+      toast(`${uname(index.unit)} pack saved: ${Object.keys(index.videos).length} videos and ${index.resources.length} quizzes and reviews.`, 5000);
     } catch (e) { job.running = false; job.error = e.message; changed(); }
   };
   // a website copy of the pack (media/u<N>/ next to the app), when there is one: files.json lists it under "packs"
@@ -146,20 +147,20 @@
     if (job.running) return;
     try {
       const index = await Media.serverPack(u);
-      if (!index) throw new Error('the website has no unit ' + u + ' pack, or there is no internet connection');
+      if (!index) throw new Error('the website has no pack for ' + uname(u) + ', or there is no internet connection');
       await spaceFor(index.bytes);
       await savePack(index, async f => {
         const r = await fetch(f.path + '?fresh=' + f.sha256.slice(0, 12), { cache: 'no-store' });
         if (!r.ok) throw new Error(f.path + ': ' + r.status);
         return r.arrayBuffer();
       }, 'Downloading');
-      job.running = false; changed(); toast(`Unit ${u} videos saved for offline.`, 4000);
+      job.running = false; changed(); toast(`${uname(u)}: videos saved for offline.`, 4000);
     } catch (e) { job.running = false; job.error = e.message; changed(); }
   };
   Media.remove = async function (u) {
     const c = await caches.open(MEDIA);
     for (const req of await c.keys()) if (req.url.includes(`/media/u${u}/`)) await c.delete(req);
-    delete units[u]; changed(); toast(`Unit ${u} pack removed from this device.`);
+    delete units[u]; changed(); toast(`${uname(u)} pack removed from this device.`);
   };
 
   // ---------- the "videos and quizzes for offline" card (home page) ----------
@@ -171,21 +172,21 @@
     const have = Object.values(units);
     if (!have.length) list.append(el('div', {}, 'No unit pack on this device yet.'));
     have.forEach(ix => {
-      const u = App.course.units[ix.unit - 1];
+      const u = App.unit(ix.unit);
       let armed = false;
       const rm = el('button', { class: 'btn small', onclick: () => {
         if (!armed) { armed = true; rm.textContent = `Tap again to remove (frees ${MB(ix.bytes)})`; return; }
         Media.remove(ix.unit);
       } }, 'Remove');
       list.append(el('div', { class: 'packrow' }, el('span', { class: 'ok' }, '✓'),
-        el('a', { href: `#/unit/${ix.unit}` }, `Unit ${ix.unit}: ${u ? u.title : ix.title}`),
+        el('a', { href: `#/unit/${ix.unit}` }, `${uname(ix.unit)}: ${u ? u.title : ix.title}`),
         el('small', {}, `${Object.keys(ix.videos).length} videos, ${ix.resources.length} quizzes and reviews · ${MB(ix.bytes)}`), rm));
     });
     box.append(list);
     if (job.running) {
       const pct = job.totalBytes ? Math.round(100 * job.bytes / job.totalBytes) : 0;
       box.append(el('div', { class: 'prog' }, el('div', { style: `width:${pct}%` })),
-        el('div', { class: 'crumb' }, `${job.what} unit ${job.unit}: ${job.done} of ${job.total} files (${MB(job.bytes)} of ${MB(job.totalBytes)}). Keep the app open until it finishes.`));
+        el('div', { class: 'crumb' }, `${job.what} ${uname(job.unit)}: ${job.done} of ${job.total} files (${MB(job.bytes)} of ${MB(job.totalBytes)}). Keep the app open until it finishes.`));
     } else {
       if (job.error) box.append(el('div', { class: 'err' }, 'Not saved: ' + job.error + '.'));
       const input = el('input', { type: 'file', class: 'hidden', onchange: () => { if (input.files[0]) Media.importFile(input.files[0]); input.value = ''; } });
@@ -198,11 +199,11 @@
           el('li', {}, 'Wait for the bar to finish (about a minute for 400 MB). After that the videos, captions, transcripts, quizzes and reviews work with no internet. You can delete the copy in Files afterwards.'))));
       // offer a website copy, if this site has one
       Media.servedPacks().then(list => list.forEach(n => {
-        const u = App.course.units[n - 1];
+        const u = App.unit(n);
         if (!u || units[u.n]) return;
         Media.serverPack(u.n).then(ix => {
           if (!ix) return; const dl = box.querySelector('.dl'); if (!dl) return;
-          dl.append(el('button', { class: 'btn small', onclick: () => Media.download(u.n) }, `Download unit ${u.n} (${MB(ix.bytes)})`));
+          dl.append(el('button', { class: 'btn small', onclick: () => Media.download(u.n) }, `Download ${uname(u.n)} (${MB(ix.bytes)})`));
         });
       }));
     }
@@ -398,11 +399,11 @@
   Media.resourcePage = async function (u, id) {
     const p = document.getElementById('page'); p.innerHTML = '';
     const ix = units[u], r = ix && ix.resources.find(x => x.id === id);
-    const unit = App.course.units[u - 1];
+    const unit = App.unit(u);
     document.getElementById('title').textContent = r ? r.title : 'Not found';
-    if (!r) { p.append(el('div', { class: 'notice' }, `This page is part of the unit ${u} pack, which is not saved on this device. Import it from the home page.`)); return; }
+    if (!r) { p.append(el('div', { class: 'notice' }, `This page is part of a pack (${uname(u)}) that is not saved on this device. Import it from the home page.`)); return; }
     const lesson = App.lessons.find(x => x.key === r.attach);
-    p.append(el('div', { class: 'crumb' }, el('a', { href: `#/unit/${u}` }, `Unit ${u}: ${unit.title}`), ' · ', r.kind === 'quiz' ? 'Practice quiz' : 'Review article'),
+    p.append(el('div', { class: 'crumb' }, el('a', { href: `#/unit/${u}` }, `${uname(u)}: ${unit.title}`), ' · ', r.kind === 'quiz' ? 'Practice quiz' : 'Review article'),
       el('h1', {}, r.title), r.subtitle ? el('p', { class: 'subtitle' }, r.subtitle) : '');
     const sb = el('div', { class: 'scorebar', 'data-noink': '' });
     if (r.questions) p.append(sb);
@@ -417,7 +418,7 @@
     p.append(el('div', { class: 'notice small' }, r.origin, r.source ? el('span', {}, ' ', el('a', { href: r.source, target: '_blank', rel: 'noopener' }, 'Original on Khan Academy ↗')) : ''));
     p.append(el('div', { class: 'pn', 'data-noink': '' },
       lesson ? el('a', { class: 'btn', href: `#/lesson/${lesson.key}/practice` }, `← Lesson ${lesson.n}: ${lesson.title}`) : el('span'),
-      el('a', { class: 'btn', href: `#/unit/${u}` }, `Unit ${u} resources →`)));
+      el('a', { class: 'btn', href: `#/unit/${u}` }, `${uname(u)} resources →`)));
     const res = score(u, id);
     const save = () => { store.set(`qres:${u}:${id}`, res); bar(); };
     function bar() {
@@ -468,11 +469,11 @@
   // ---------- unit page: pack contents, transcript search, every video ----------
   Media.unitPage = function (u) {
     const p = document.getElementById('page'); p.innerHTML = '';
-    const unit = App.course.units[u - 1]; if (!unit) return;
+    const unit = App.unit(u); if (!unit) return;
     const ix = units[u];
-    document.getElementById('title').textContent = `Unit ${u}: ${unit.title}`;
-    p.append(el('div', { class: 'crumb' }, el('a', { href: '#/' }, 'Course map')), el('h1', {}, `Unit ${u}: ${unit.title}`));
-    if (!ix) { p.append(el('div', { class: 'notice' }, `The unit ${u} pack is not on this device. Import it from the home page to watch the videos and take the quizzes offline.`)); return; }
+    document.getElementById('title').textContent = `${uname(u)}: ${unit.title}`;
+    p.append(el('div', { class: 'crumb' }, el('a', { href: '#/' }, 'Course map')), el('h1', {}, `${uname(u)}: ${unit.title}`));
+    if (!ix) { p.append(el('div', { class: 'notice' }, `The pack of this unit is not on this device. Import it from the home page to watch the videos and take the quizzes offline.`)); return; }
     const vids = unit.lessons.flatMap(l => l.items.filter(i => i.kind === 'video').map(v => ({ ...v, l })));
     const watched = vids.filter(v => store.get('vdone:' + v.yt, false)).length;
     p.append(el('p', { class: 'subtitle' }, `Saved on this device: ${Object.keys(ix.videos).length} videos with captions and transcripts, ${ix.resources.length} quizzes and reviews. You have watched ${watched} of ${vids.length} videos.`));

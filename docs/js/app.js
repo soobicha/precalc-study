@@ -1,4 +1,4 @@
-// Precalc Study: course map, lesson pages, videos, offline download.
+// Math Study (Precalculus and Calculus 1): course map, lesson pages, videos, offline download.
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -48,6 +48,17 @@
   const inClaude = !!(window.claude && typeof window.claude.use === 'function') || /claudeusercontent|claude\.ai$/.test(location.hostname);
   const App = window.App = { el, store, toast, draggable, inClaude, course: null, route: null, lesson: null };
 
+  // ---------- courses ----------
+  // A unit has a course, an id (n: 1 to 10 for Precalculus, 'c1' to 'c8' for Calculus 1) and its number in the course (no).
+  // The id is in every address, file name and storage key: #/lesson/c1-3, guidepack/uc1.json, media/uc1/.
+  const COURSES = App.courses = [{ id: 'precalc', name: 'Precalculus', ka: 'Khan Academy Precalculus' }, { id: 'calc1', name: 'Calculus 1', ka: 'Khan Academy Calculus 1' }];
+  App.uid = id => /^\d+$/.test(id) ? +id : id;
+  App.unit = id => App.course.units.find(u => String(u.n) === String(id));
+  App.courseOf = u => COURSES.find(c => c.id === u.course);
+  App.unitsOf = id => App.course.units.filter(u => u.course === id);
+  App.unitName = u => (u.course === 'precalc' ? 'Unit ' : App.courseOf(u).name + ', unit ') + u.no;  // “Unit 3”, “Calculus 1, unit 3”
+  App.lessonName = key => { const m = key.match(/^(c?)(\d+)-(\d+)$/); return `${m[1] ? 'Calculus' : 'Precalculus'} lesson ${m[2]}.${m[3]}`; };
+
   // ---------- data ----------
   async function loadCourse() {
     const r = await fetch('data/course.json');
@@ -61,11 +72,13 @@
   function buildSide() {
     const side = $('#side'); side.innerHTML = '';
     side.append(el('a', { href: '#/' }, '🏠 Course map'), el('a', { href: '#/plan', 'data-key': 'plan' }, '📋 Lesson plans and timetable'));
+    let course = null;
     App.course.units.forEach(u => {
+      if (u.course !== course) { course = u.course; side.append(el('div', { class: 'sidecourse' }, App.courseOf(u).name)); }
       const d = el('details', { 'data-unit': u.n },
-        el('summary', {}, `Unit ${u.n}: ${u.title}`, el('small', {}, `${u.lessons.length} lessons`)),
+        el('summary', {}, `Unit ${u.no}: ${u.title}`, el('small', {}, `${u.lessons.length} lessons`)),
         ...u.lessons.map(l => el('a', { href: `#/lesson/${l.key}`, 'data-key': l.key }, el('span', { class: 'n' }, `${l.n}.`), l.title)),
-        window.Media && Media.has(u.n) ? el('a', { href: `#/unit/${u.n}`, 'data-key': 'unit-' + u.n, class: 'unitlink' }, `📦 Unit ${u.n} quizzes, reviews and video search`) : null);
+        window.Media && Media.has(u.n) ? el('a', { href: `#/unit/${u.n}`, 'data-key': 'unit-' + u.n, class: 'unitlink' }, `📦 Unit ${u.no} quizzes, reviews and video search`) : null);
       side.append(d);
     });
     if (side.dataset.wired) return; side.dataset.wired = 1;
@@ -81,23 +94,27 @@
   // ---------- pages ----------
   function home() {
     App.lesson = null; markSide(null);
-    $('#title').textContent = 'Precalculus';
+    $('#title').textContent = 'Precalculus and Calculus 1';
     const p = $('#page'); p.innerHTML = '';
     const last = store.get('lastLesson', null);
-    p.append(el('h1', {}, 'Khan Academy Precalculus'),
+    p.append(el('h1', {}, 'Precalculus and Calculus 1'),
       el('p', { class: 'subtitle' }, 'Every unit and lesson in Khan Academy order. Each lesson has your from-scratch guide and animations (they work offline), its Khan Academy videos and the practice on Khan Academy. A unit pack saves that unit’s videos, quizzes and reviews on this device too.'));
     if (last) {
       const l = App.lessons.find(x => x.key === last);
-      if (l) p.append(el('p', {}, el('a', { class: 'btn primary', href: `#/lesson/${l.key}` }, `Continue: Unit ${l.unit.n}, lesson ${l.n}, ${l.title}`)));
+      if (l) p.append(el('p', {}, el('a', { class: 'btn primary', href: `#/lesson/${l.key}` }, `Continue: ${App.unitName(l.unit)}, lesson ${l.n}, ${l.title}`)));
     }
     p.append(el('p', {}, el('a', { class: 'btn', href: '#/plan' }, '📋 Lesson plans and timetable')));
     p.append(inClaude ? el('div', { class: 'notice' }, el('b', {}, 'claude.ai version. '), 'Ask Claude answers right here in the page. This copy needs internet, and videos open on Khan Academy. For offline use on the iPad, use the website version from your Home Screen.') : offlineCard());
     const pc = window.Media && Media.card(); if (pc) p.append(pc);
+    const used = COURSES.filter(c => App.unitsOf(c.id).length);
+    if (used.length > 1) p.append(el('div', { class: 'jump', 'data-noink': '' }, ...used.map(c => el('button', { class: 'btn small', onclick: () => document.getElementById('course-' + c.id).scrollIntoView({ behavior: 'smooth' }) }, `↓ ${c.name}: ${App.unitsOf(c.id).length} units`))));
+    let course = null;
     App.course.units.forEach(u => {
+      if (u.course !== course) { course = u.course; p.append(el('h2', { class: 'course', id: 'course-' + course }, App.courseOf(u).name)); }
       const vids = u.lessons.reduce((a, l) => a + l.items.filter(i => i.kind === 'video').length, 0);
       const pack = window.Media && Media.has(u.n);
       p.append(el('div', { class: 'unitcard' + (pack ? ' haspack' : '') },
-        el('h2', {}, `Unit ${u.n}: ${u.title}`),
+        el('h2', {}, `Unit ${u.no}: ${u.title}`),
         el('div', { class: 'crumb' }, `${u.lessons.length} lessons · ${vids} videos · `, el('a', { href: `#/plan/${u.n}` }, '📋 Lesson plans'),
           pack ? el('span', {}, ' · ', el('a', { href: `#/unit/${u.n}` }, '📦 Saved offline: videos, quizzes and reviews')) : null),
         el('div', { class: 'lessonlist' }, ...u.lessons.map(l => {
@@ -115,11 +132,11 @@
     if (!l) return home();
     App.lesson = l; markSide(key); store.set('lastLesson', key);
     $('#title').innerHTML = '';
-    $('#title').append(`Unit ${l.unit.n} · Lesson ${l.n} `, el('small', {}, l.title));
+    $('#title').append(`${App.unitName(l.unit)} · Lesson ${l.n} `, el('small', {}, l.title));
     const p = $('#page'); p.innerHTML = '';
     const vids = l.items.filter(i => i.kind === 'video');
     const prac = l.items.filter(i => i.kind !== 'video');
-    p.append(el('div', { class: 'crumb' }, `Unit ${l.unit.n}: ${l.unit.title}`),
+    p.append(el('div', { class: 'crumb' }, `${App.unitName(l.unit)}: ${l.unit.title}`),
       el('h1', {}, `Lesson ${l.n}: ${l.title}`),
       el('p', { class: 'subtitle' }, l.guideTitle));
     const tabs = el('div', { class: 'tabs', 'data-noink': '' });
@@ -136,8 +153,8 @@
     else renderPractice(l, prac, body);
     const i = App.lessons.indexOf(l), prev = App.lessons[i - 1], next = App.lessons[i + 1];
     p.append(el('div', { class: 'pn', 'data-noink': '' },
-      prev ? el('a', { class: 'btn', href: `#/lesson/${prev.key}` }, `← ${prev.unit.n}.${prev.n} ${prev.title}`) : el('span'),
-      next ? el('a', { class: 'btn', href: `#/lesson/${next.key}` }, `${next.unit.n}.${next.n} ${next.title} →`) : el('span')));
+      prev ? el('a', { class: 'btn', href: `#/lesson/${prev.key}` }, `← ${prev.unit.no}.${prev.n} ${prev.title}`) : el('span'),
+      next ? el('a', { class: 'btn', href: `#/lesson/${next.key}` }, `${next.unit.no}.${next.n} ${next.title} →`) : el('span')));
   }
 
   // guides come one file per unit: guidepack/u<N>.json = { "2-1": html, ... }
@@ -199,7 +216,7 @@
   const loading = {};
   function loadAnim(id) {
     if (window.ANIM && window.ANIM[id]) return Promise.resolve(window.ANIM[id]);
-    const src = `animpack/u${id.match(/^u(\d+)l/)[1]}.js`;
+    const src = `animpack/u${id.match(/^u(c?\d+)l/)[1]}.js`;
     if (!loading[src]) loading[src] = new Promise((res, rej) => {
       const s = document.createElement('script'); s.src = src;
       s.onload = res;
@@ -277,9 +294,9 @@
     const h = location.hash.replace(/^#\/?/, '').split('/');
     App.route = location.hash || '#/';
     if (h[0] === 'lesson') lessonPage(h[1], h[2], h[3], h[4]);
-    else if (h[0] === 'plan') { App.lesson = null; markSide('plan'); if (h[1]) Plan.unit(+h[1]); else Plan.all(); }
-    else if (h[0] === 'unit' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.unitPage(+h[1]); }
-    else if (h[0] === 'res' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.resourcePage(+h[1], h[2]); }
+    else if (h[0] === 'plan') { App.lesson = null; markSide('plan'); if (h[1] && App.unit(h[1])) Plan.unit(App.uid(h[1])); else Plan.all(h[1]); }
+    else if (h[0] === 'unit' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.unitPage(App.uid(h[1])); }
+    else if (h[0] === 'res' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.resourcePage(App.uid(h[1]), h[2]); }
     else home();
     document.dispatchEvent(new CustomEvent('routechange'));
     if ((h[0] !== 'lesson' && h[0] !== 'res') || (h[2] && h[2] !== 'guide')) document.dispatchEvent(new CustomEvent('pagechange'));

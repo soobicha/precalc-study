@@ -3,6 +3,7 @@
 # app/ = the website (offline-capable); p/ = the claude.ai copy.
 set -euo pipefail
 cd "$(dirname "$0")"
+if [ $# -gt 0 ]; then python3 calc/figs.py "$@" && python3 calc/mk.py "$@"; fi  # Calculus 1: figures (calc/fig) and guide text (calc/src -> md)
 python3 prep.py                      # md/ -> pre/ (figures, animation slots, answer toggles)
 node build.js                        # pre/ -> app/guides/*.html + app/data/course.json
 python3 plans/mkplans.py             # plans/u<N>.txt -> app/data/plans.json (lesson plans)
@@ -18,10 +19,11 @@ PY
 rm -rf app/anims && mkdir -p app/anims
 (cd anim && node buildall.js)        # animation sources -> app/anims/<id>.js
 mkdir -p app/animpack
-for u in $(ls app/anims | sed -E 's/^u([0-9]+)l.*/\1/' | sort -un); do
+for u in $(ls app/anims | sed -E 's/^u(c?[0-9]+)l.*/\1/' | sort -un); do
   cat $(ls app/anims/u${u}l*.js | sort -V) > app/animpack/u${u}.js
 done
 rm -rf app/anims
+(cd anim && node buildcal.js)        # Calculus 1: calc/anim/<unit>.js -> app/animpack/u<unit>.js
 python3 mkfiles.py                   # app/files.json: what "Save everything for offline" downloads
 # claude.ai copy: no service worker, no file list, no API client; adds the private learner profile
 rm -rf p && mkdir p && cp -r app/. p/ && rm -f p/sw.js p/files.json p/vendor/claude-sdk.js  # app/. : app may be a link (to ../docs)

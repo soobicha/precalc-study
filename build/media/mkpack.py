@@ -16,7 +16,7 @@ Needs Python 3.8+ and, for the poster pictures, ffmpeg and ffprobe. The zip is s
 import argparse, glob, hashlib, io, json, os, re, subprocess, sys, tempfile, time, zipfile
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--unit', type=int, required=True)
+ap.add_argument('--unit', type=lambda s: int(s) if s.isdigit() else s, required=True)
 ap.add_argument('--src', required=True)
 ap.add_argument('--res', required=True)
 ap.add_argument('--course', required=True)
@@ -25,7 +25,7 @@ ap.add_argument('--dir')
 a = ap.parse_args()
 U = a.unit
 course = json.load(open(a.course, encoding='utf-8'))
-unit = course['units'][U - 1]
+unit = next(u for u in course['units'] if u['n'] == U)
 want = {}  # youtube id -> (lesson key, title, duration)
 for l in unit['lessons']:
     for it in l['items']:

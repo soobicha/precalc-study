@@ -9,6 +9,6 @@ for root,ds,fs in os.walk(A):
 files.sort()
 ver=hashlib.sha1(json.dumps(files).encode()).hexdigest()[:12]
 import glob
-packs=sorted(int(os.path.basename(os.path.dirname(f))[1:]) for f in glob.glob(A+'/media/u*/index.json'))  # unit packs this site serves
+packs=sorted((lambda s:int(s) if s.isdigit() else s)(os.path.basename(os.path.dirname(f))[1:]) for f in glob.glob(A+'/media/u*/index.json'))  # unit packs this site serves
 json.dump({'version':ver,'bytes':tot,'files':files,'packs':packs},open(A+'/files.json','w'))
 print(len(files),'files',round(tot/1e6,1),'MB version',ver)

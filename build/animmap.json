@@ -474,5 +474,10 @@
 "u9l4_balance",
 "u9l4_count",
 "u9l4_gapavg"
+],
+"c1-1": [
+"uc1l1_close",
+"uc1l1_jump",
+"uc1l1_speed"
 ]
 }
