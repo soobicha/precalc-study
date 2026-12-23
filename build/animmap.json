@@ -833,5 +833,45 @@
 "c8-3": [
 "uc8l3_fill",
 "uc8l3_hours"
+],
+"c8-4": [
+"uc8l4_strip",
+"uc8l4_shift"
+],
+"c8-5": [
+"uc8l5_strip",
+"uc8l5_flip"
+],
+"c8-6": [
+"uc8l6_swap",
+"uc8l6_fold"
+],
+"c8-7": [
+"uc8l7_build",
+"uc8l7_heights"
+],
+"c8-8": [
+"uc8l8_shapes",
+"uc8l8_circle"
+],
+"c8-9": [
+"uc8l9_spin",
+"uc8l9_disc"
+],
+"c8-10": [
+"uc8l10_disc",
+"uc8l10_axis"
+],
+"c8-11": [
+"uc8l11_ring",
+"uc8l11_run"
+],
+"c8-12": [
+"uc8l12_run",
+"uc8l12_axis"
+],
+"c8-13": [
+"uc8l13_back",
+"uc8l13_dist"
 ]
 }

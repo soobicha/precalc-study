@@ -223,6 +223,10 @@ function graphSVG(sp, cls = '') {
     }
   }
   if (sp.box) { const [cx, cy, a, b] = sp.box; o.push(`<rect class="gr-as" fill="none" x="${f(X(cx - a))}" y="${f(Y(cy + b))}" width="${f(X(a) - X(-a))}" height="${f(Y(-b) - Y(b))}"/>`); }
+  if (sp.fill) { // the region between two curves: [top, bottom, from, to]
+    const [t, u] = sp.fill.map((q, i) => i < 2 && new Function('x', 'with (Math) { return ' + q + '; }')), [, , a, b] = sp.fill, P = Array.from({ length: 81 }, (_, i) => a + (b - a) * i / 80);
+    o.push(`<polygon points="${[...P.map(x => [x, t(x)]), ...P.reverse().map(x => [x, u(x)])].map(p => f(X(p[0])) + ',' + f(Y(p[1]))).join(' ')}" fill="#cfe0f3" stroke="none"/>`);
+  }
   if (sp.poly) o.push(`<polygon points="${sp.poly.map(p => f(X(p[0])) + ',' + f(Y(p[1]))).join(' ')}" fill="#e6e6e0" stroke="none"/>`);
   const INK = { b: '#1f5fbf', r: '#c62828', g: '#2e7d32', p: '#7b1fa2', k: '#1d1d1b' };
   for (const [x, v, w] of sp.bars || []) {

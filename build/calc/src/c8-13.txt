@@ -1,0 +1,195 @@
+Calculus 1, unit 8, lesson 13 from scratch: problems with the calculator
+In the last lesson of the course the functions have no antiderivative that you can write down, for example $e^{-x^2}$ or $\cos(x^2)$. So the calculator does the integral. Your part is what the calculator can't do: read the question, set up the right expression, and judge the number. There is no video, only one practice set that goes across the whole unit.
+
+The one idea behind the whole lesson: **you write the integral, the calculator gives the number.** Everything from lessons 8.1 to 8.12 can be asked.
+
+**Where you will use this.** $e^{-x^2}$ is the bell curve. Every p-value of a normal distribution is such an integral that no one can solve by hand. Software approximates it, with many thin strips.
+
+@fig idea | The curve e^(−x²) from 0 to 2 with its average value 0.441. There is no antiderivative that you can write down, but the area is still there: 0.882.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Average value of $f$ on $[a,b]$?
+
+(b) $f(b)$, if $f(a)$ and $f'$ are given?
+
+(c) Total distance from the velocity?
+
+(d) Volume with rings around the x-axis?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac{1}{b-a}\int_a^bf(x)\,dx$. Lesson 8.1.
+=> (b) $f(a)+\int_a^bf'(x)\,dx$. Lesson 8.2.
+=> (c) $\int_a^b\lvert v(t)\rvert\,dt$. Lesson 8.2.
+=> (d) $\pi\int_a^b\left(R^2-r^2\right)dx$. Lesson 8.11.
+
+## Step 1. Before the first number
+
+1. **Radians.** Put the calculator in radian mode. Every question with sine and cosine in calculus needs it.
+2. **Parentheses.** `e^(-X^2)` and `(e^(-X))^2` are different things.
+3. **Type the function once,** as Y1. Then use the name Y1.
+4. **Three decimals at the end.** Don't round in between.
+
+| You want | You type (TI-84) |
+| --- | --- |
+| $\int_0^2e^{-x^2}\,dx$ | `fnInt(e^(-X^2),X,0,2)` |
+| $\int_a^b\lvert v\rvert\,dt$ | `fnInt(abs(Y1),X,A,B)` |
+| $f'(5)$ | `nDeriv(Y1,X,5)` |
+| zero or crossing | menu CALC: zero, intersect |
+
+!! the wrong mode gives a number too. | $2+\int_0^2\cos(x^2)\,dx$ is 2.461 in radians. In degree mode the calculator shows 3.999, without any warning.
+
+?? Which test tells you the mode at once?
+=> Type `sin(π)`. In radians you get 0, in degrees 0.0548.
+
+## Step 2. Which question is it?
+
+| Words in the question | Expression |
+| --- | --- |
+| average value | $\frac{1}{b-a}\int f$ |
+| $f'$ and one value of $f$ are given, another value is asked | known value $+\int f'$ |
+| total distance | $\int\lvert v\rvert$ |
+| how many people came | $\int$ rate |
+| how fast does the rate change | derivative of the rate |
+| area between two curves | $\int\lvert f-g\rvert$ |
+| volume | $\int$ area of the slice |
+
+**Average value.** $f(x)=e^{-x^2}$ on $[0,2]$: $\frac12\int_0^2e^{-x^2}\,dx\approx0.441$.
+
+**From the derivative back.** $f'(x)=\cos(x^2)$ and $f(0)=2$. What is $f(2)$?
+
+$$ f(2)=2+\int_0^2\cos(x^2)\,dx\approx2.461
+
+@anim uc8l13_back | **Watch it move: from the known value to the asked one.** | The area under f' is collected from 0 to 2 and added to the start value 2. The curve of f grows below it
+
+!! which value is known? | If $f(2)=5$ is known and $f(0)$ is asked, go backwards: $f(0)=5-\int_0^2\cos(x^2)\,dx\approx4.539$.
+
+?? $f'(x)=\sqrt{x^3+1}$, $f(0)=1$. What do you type for $f(2)$?
+=> `1+fnInt(√(X^3+1),X,0,2)`, about 4.241
+
+## Step 3. Motion
+
+$v(t)=3\cos\left(\frac{t^2}{2}\right)$ for $0\le t\le3$, and $s(0)=4$.
+
+@fig motion | The velocity from 0 to 3. It is positive until 1.772 and negative after that.
+
+| Question | Expression | Number |
+| --- | --- | --- |
+| Where is it at $t=3$? | $4+\int_0^3v(t)\,dt$ | $5.729$ |
+| Displacement | $\int_0^3v(t)\,dt$ | $1.729$ |
+| Total distance | $\int_0^3\lvert v(t)\rvert\,dt$ | $6.564$ |
+| When does it turn? | $v(t)=0$ | $t\approx1.772$ |
+
+@anim uc8l13_dist | **Watch it move: displacement and distance.** | Time runs from 0 to 3. The displacement falls after 1.772, the distance keeps growing
+
+?? The acceleration at $t=2$: integral or derivative?
+=> Derivative of $v$: `nDeriv(Y1,X,2)`
+
+## Step 4. A rate
+
+$r(t)=20e^{\sin(t/3)}$ people per hour come to a vaccination center, $0\le t\le8$.
+
+- **How many come in these 8 hours?** $\int_0^8r(t)\,dt\approx336.2$, so about 336.
+- **How many come per hour at $t=5$?** $r(5)\approx54.1$. No integral.
+- **Is the rate rising or falling at $t=5$?** $r'(5)\approx-1.727$. Falling.
+
+Three questions about the same function, three different operations. Read whether an amount, a rate, or the change of the rate is asked.
+
+?? “How many people come per hour on average?”
+=> $\frac18\int_0^8r(t)\,dt\approx42.0$
+
+## Step 5. Area and volume
+
+The region between $y=e^{-x^2}$ and $y=x^2$.
+
+@fig region | The bell curve and the parabola cross at −0.753 and 0.753. Between them lies the region.
+
+1. Crossings: $x\approx\pm0.7531$. Store them as A and B.
+2. **Area:** $\int_A^B\left(e^{-x^2}-x^2\right)dx\approx0.979$
+3. **Squares on this base,** perpendicular to the x-axis: $\int_A^B\left(e^{-x^2}-x^2\right)^2dx\approx0.775$
+4. **Around the x-axis:** $\pi\int_A^B\left(\left(e^{-x^2}\right)^2-\left(x^2\right)^2\right)dx\approx3.113$
+5. **Around $y=-1$:** $\pi\int_A^B\left(\left(e^{-x^2}+1\right)^2-\left(x^2+1\right)^2\right)dx\approx9.266$
+
+All four use the same two functions and the same bounds. Only the expression inside changes.
+
+!! $\pi$ is easily forgotten. | Rings and discs have a $\pi$, squares don't. Half circles have $\frac\pi8$.
+
+?? Half circles stand on the same base. How do you get the volume from line 3?
+=> $\frac\pi8\cdot0.775\approx0.304$
+
+## Step 6. Does the number make sense?
+
+- **Average value:** it lies between the smallest and the largest value of the function. $0.441$ lies between $e^{-4}\approx0.018$ and 1.
+- **Distance:** never smaller than the displacement (without its sign).
+- **Area:** smaller than the box around it. Here the box is about $1.51$ wide and 1 high, and $0.979<1.51$.
+- **Volume:** never negative.
+
+?? Someone gets the average value 2.3 for a function between 0 and 2. What do you say?
+=> Impossible. Perhaps the division by the width is missing.
+
+## Summary
+
+| Your work | The calculator's work |
+| --- | --- |
+| choose integral, derivative or function value | calculate it |
+| set the bounds and the start value | find zeros and crossings |
+| check mode, parentheses and size | three decimals |
+
+This was the last lesson of Calculus 1. From the first limit to volumes around any axis: everything was built from slopes and areas.
+
+## Check yourself
+
+You need a calculator for questions 1 to 8.
+
+1. Average value of $\sin(x^2)$ on $[0,1.5]$
+=> $\frac{1}{1.5}\int_0^{1.5}\sin(x^2)\,dx\approx0.519$
+
+2. $f'(x)=\ln(x+2)$, $f(1)=3$. What is $f(4)$?
+=> $3+\int_1^4\ln(x+2)\,dx\approx7.455$
+
+3. $\int_0^2\sqrt{x^3+1}\,dx$
+=> $\approx3.241$
+
+4. $v(t)=3\cos\left(\frac{t^2}{2}\right)$ as in Step 3. Average velocity on $[0,3]$?
+=> $\frac{1.729}{3}\approx0.576$
+
+5. $y=\sqrt{\ln(x+1)}$ from 0 to 3 around the x-axis
+=> $\pi\int_0^3\ln(x+1)\,dx\approx7.996$
+
+6. The region of Step 5 around the line $y=2$. Set up and test: which curve is far?
+=> $x^2$ is far. $\pi\int_A^B\left((2-x^2)^2-\left(2-e^{-x^2}\right)^2\right)dx\approx9.193$
+
+7. $g'(x)=\cos(x^2)$ and $g(2)=10$. What is $g(0)$?
+=> $10-0.461=9.539$
+
+8. $r(t)=20e^{\sin(t/3)}$: how many people come between $t=2$ and $t=4$?
+=> $\int_2^4r(t)\,dt\approx91.9$, about 92
+
+9. Which operation: “How fast does the water level rise at $t=3$?”, if the level $h(t)$ is given?
+=> Derivative, $h'(3)$
+
+10. Which operation: “By how much did the level rise in the first 3 hours?”, if $h'(t)$ is given?
+=> Integral, $\int_0^3h'(t)\,dt$
+
+11. Why can't you find $\int e^{-x^2}\,dx$ with $u=-x^2$?
+=> $du=-2x\,dx$, and there is no factor $x$. For $\int xe^{-x^2}\,dx$ it works.
+
+12. $\int_1^4f\,dx=9$. Average value? And if $f=v$ is a velocity: what is 9?
+=> 3. The displacement between $t=1$ and $t=4$.
+
+13. **Health.** Values are normally distributed with $\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$. What do you type for the share between $-1.96$ and $1.96$, and what comes out?
+=> `fnInt(1/√(2π)*e^(-X^2/2),X,-1.96,1.96)`, about 0.950. This is the 95 percent interval.
+
+14. **Machine learning.** A program approximates $\int_0^2e^{-x^2}\,dx$ with strips. With 10 it gets 0.8822, with 1000 it gets 0.8821. What do the two numbers tell you?
+=> The result has settled, about 0.882. If two very different numbers of strips give the same digits, you can trust these digits.
+
+15. **Choose all that apply.** $f'$ is given and $f(3)=8$. Which expressions give $f(6)$? (A) $8+\int_3^6f'(x)\,dx$ (B) $\int_3^6f'(x)\,dx$ (C) $f(0)+\int_0^6f'(x)\,dx$ (D) $8+f'(6)$ (E) $8-\int_6^3f'(x)\,dx$
+=> A, C and E. In E the bounds are swapped and the sign too.
+
+16. **Find the mistake.** “Distance from 0 to 3 for $v=3\cos\left(\frac{t^2}{2}\right)$: `abs(fnInt(Y1,X,0,3))` $=1.729$.”
+=> The absolute value must be inside: `fnInt(abs(Y1),X,0,3)`, about 6.564.
+
+17. **Mixed review (unit 8, lesson 12).** Axis $y=3$, curves $y=x$ (near) and $y=x^2$ (far) on $[0,1]$. Expression?
+=> $\pi\int_0^1\left((3-x^2)^2-(3-x)^2\right)dx$
+
+**Ready for the practice set?** You need the table in Step 2, radian mode and parentheses.

@@ -73,6 +73,38 @@ class P:
     def poly(s,ps,fc=L,ec=K,lw=1.5,al=1,z=1): return s.op(lambda ax:ax.add_patch(Polygon(ps,closed=True,fc=fc,ec=ec or 'none',lw=lw,alpha=al,zorder=z)))
     def band(s,a,b,c='#e9e9e9',al=1): return s.op(lambda ax:ax.axvspan(a,b,color=c,alpha=al,zorder=0,lw=0))
     def hband(s,a,b,c='#e9e9e9',al=1): return s.op(lambda ax:ax.axhspan(a,b,color=c,alpha=al,zorder=0,lw=0))
+    def ell(s,x,y,rx,ry,fc=None,ec=K,lw=1.6,al=1,z=3,ls='-',a=0,b=360):  # ellipse or arc (degrees): the round edge of a solid seen from the side
+        t=np.radians(np.linspace(a,b,181)); X,Y=x+rx*np.cos(t),y+ry*np.sin(t)
+        def go(ax):
+            if fc: ax.fill(X,Y,fc=fc,ec='none',alpha=al,zorder=z)
+            if ec: ax.plot(X,Y,color=ec,lw=lw,ls=ls,zorder=z+.1)
+        return s.op(go)
+    def sol(s,r,a,b,axis=0,k=.2,fc='#cfe2f5',ec=B,horiz=True,n=0,lw=2.2,hole=None,al=1):
+        """A solid of revolution from the side: radius r(t) for t from a to b around the horizontal line y=axis (or the vertical line x=axis). hole: inner radius. n: thin rings in between."""
+        t=np.linspace(a,b,160); q=np.array([r(u) for u in t],dtype=float); XY=(lambda u,v:(u,v)) if horiz else (lambda u,v:(v,u))
+        def el(u,rad): w=np.linspace(0,2*np.pi,121); return XY(u+k*rad*np.cos(w),axis+rad*np.sin(w))
+        def go(ax):
+            X,Y=XY(np.r_[t,t[::-1]],np.r_[axis+q,(axis-q)[::-1]]); ax.fill(X,Y,fc=fc,ec='none',zorder=1,alpha=al)
+            for u,v in((a,q[0]),(b,q[-1])):
+                if v>1e-6: ax.fill(*el(u,v),fc=fc,ec='none',zorder=1,alpha=al)
+            for sg in(1,-1): ax.plot(*XY(t,axis+sg*q),color=ec,lw=lw,zorder=3)
+            for u in np.linspace(a,b,n+2)[1:-1]:  # thin rings: only the front half
+                w=np.linspace(-np.pi/2,np.pi/2,60); v=r(u); ax.plot(*XY(u+k*v*np.cos(w),axis+v*np.sin(w)),color=ec,lw=.8,alpha=.6,zorder=2)
+            if q[-1]>1e-6: ax.fill(*el(b,q[-1]),fc='white',ec='none',zorder=2.5,alpha=.35); ax.plot(*el(b,q[-1]),color=ec,lw=lw*.8,zorder=3)
+            if q[0]>1e-6: w=np.linspace(np.pi/2,3*np.pi/2,60) if horiz else np.linspace(np.pi/2,3*np.pi/2,60); ax.plot(*XY(a+k*q[0]*np.cos(w),axis+q[0]*np.sin(w)),color=ec,lw=lw*.8,zorder=3)
+            if hole is not None:
+                hh=np.array([hole(u) for u in t],dtype=float); ax.fill(*el(b,hh[-1]),fc='white',ec=ec,lw=lw*.7,zorder=3.2)
+                for sg in(1,-1): ax.plot(*XY(t,axis+sg*hh),color=ec,lw=1.2,ls=(0,(4,3)),zorder=2.8)
+        return s.op(go)
+    def disc(s,u,r,axis=0,d=.14,k=.2,fc='#fbe3cd',ec=O,horiz=True,inner=0,lw=1.9,z=5):  # one slice of it
+        XY=(lambda p,v:(p,v)) if horiz else (lambda p,v:(v,p)); w=np.linspace(0,2*np.pi,121)
+        def go(ax):
+            e=lambda c,rad:XY(c+k*rad*np.cos(w),axis+rad*np.sin(w)); L0,R0=u-d/2,u+d/2
+            ax.fill(*e(L0,r),fc=fc,ec=ec,lw=lw,zorder=z); ax.fill(*XY(np.array([L0,R0,R0,L0]),axis+np.array([r,r,-r,-r])),fc=fc,ec='none',zorder=z)
+            for sg in(1,-1): ax.plot(*XY(np.array([L0,R0]),axis+sg*np.array([r,r])),color=ec,lw=lw,zorder=z)
+            ax.fill(*e(R0,r),fc=fc,ec=ec,lw=lw,zorder=z)
+            if inner: ax.fill(*e(R0,inner),fc='white',ec=ec,lw=lw,zorder=z)
+        return s.op(go)
     def field(s,m,xs,ys,c=D,k=.38,lw=1.5):
         def go(ax):
             w,h=ax.get_window_extent().width,ax.get_window_extent().height; ux=w/(s.x[1]-s.x[0]); uy=h/(s.y[1]-s.y[0]); un=min((xs[1]-xs[0])*ux,(ys[1]-ys[0])*uy)
@@ -107,6 +139,35 @@ class P:
         if s.title:
             fr=(max(s.x[0],min(0,s.x[1]))-s.x[0])/(s.x[1]-s.x[0]) if s.x[0]<=0<=s.x[1] else 0
             ax.set_title(s.title,fontsize=13.5,pad=6 if not s.axes else 30 if .12<fr<.88 else 16)  # above the name of the y-axis when that stands in the middle
+def outline(shape,w,h=0):  # a slice seen from the front, on a base from 0 to w: points (along the base, up)
+    if shape=='sq': h=w
+    if shape in('sq','rect'): return [(0,0),(w,0),(w,h),(0,h)]
+    if shape=='semi': return [(w/2-w/2*np.cos(t),w/2*np.sin(t)) for t in np.linspace(0,np.pi,41)]
+    return {'eq':[(0,0),(w,0),(w/2,w*3**.5/2)],'hyp':[(0,0),(w,0),(w/2,w/2)],'leg':[(0,0),(w,0),(0,w)]}[shape]
+class P3(P):
+    """A panel with a solid in parallel projection: x to the right and a little forward, y to the back, z up. Later calls are drawn in front."""
+    def __init__(s,x,y,title=None,ex=(.95,-.18),ey=(.62,.40),ez=(0,1)):
+        P.__init__(s,x,y,title,axes=False,eq=True); s.e=(ex,ey,ez); s.k=2
+    def q(s,x,y,z=0): return tuple(x*s.e[0][i]+y*s.e[1][i]+z*s.e[2][i] for i in(0,1))
+    def face(s,ps,fc,ec=K,lw=1.4,al=1): s.k+=.01; k=s.k; Q=[s.q(*p) for p in ps]; return s.op(lambda ax:ax.add_patch(Polygon(Q,closed=True,fc=fc,ec=ec or 'none',lw=lw,alpha=al,zorder=k,joinstyle='round')))
+    def ln(s,ps,c=K,lw=2,ls='-'): s.k+=.01; k=s.k; Q=[s.q(*p) for p in ps]; return s.op(lambda ax:ax.plot([p[0] for p in Q],[p[1] for p in Q],color=c,lw=lw,ls=ls,zorder=k,solid_capstyle='round'))
+    def cur(s,fn,a,b,c=K,lw=2.4,ls='-'): return s.ln([fn(t) for t in np.linspace(a,b,80)],c,lw,ls)
+    def base(s,fn,gn,a,b,fc='#dfe5ea'): t=np.linspace(a,b,60); return s.face([(u,fn(u),0) for u in t]+[(u,gn(u),0) for u in t[::-1]],fc,None)
+    def ax3(s,xm,ym,zm=None,x0=0,y0=0,fs=14):
+        for p,q,l in(((x0,0,0),(xm,0,0),'$x$'),((0,y0,0),(0,ym,0),'$y$'))+((((0,0,0),(0,0,zm),'$z$'),) if zm else ()):
+            a,b=s.q(*p),s.q(*q); s.op(lambda ax,a=a,b=b:ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle='-|>',color=K,lw=1.2,mutation_scale=11,shrinkA=0,shrinkB=0),zorder=1.9)); d=((b[0]-a[0])**2+(b[1]-a[1])**2)**.5 or 1; s.op(lambda ax,u=b[0]+(b[0]-a[0])/d*.3,v=b[1]+(b[1]-a[1])/d*.3,l=l:ax.text(u,v,l,fontsize=fs,ha='center',va='center',zorder=1.95))
+        return s
+    def t3(s,x,y,z,t,c=K,fs=14,**k): a=s.q(x,y,z); return s.txt(a[0],a[1],t,c=c,fs=fs,**k)
+    def slx(s,x,lo,hi,shape='sq',h=0,d=.14,fc='#cfe2f5',ec=B,lw=1.3):  # a slab across the x-axis, thickness d, base from y=lo to y=hi
+        O_=outline(shape,hi-lo,h); A=[(x-d/2,lo+u,z) for u,z in O_]; C=[(x+d/2,lo+u,z) for u,z in O_]; s.face(A,fc,ec,lw)
+        for i in range(len(O_)):
+            j=(i+1)%len(O_); s.face([A[i],A[j],C[j],C[i]],fc,ec if len(O_)<9 else fc,lw)
+        return s.face(C,fc,ec,lw)
+    def sly(s,y,lo,hi,shape='sq',h=0,d=.14,fc='#cfe2f5',ec=B,lw=1.3):  # across the y-axis, base from x=lo to x=hi
+        O_=outline(shape,hi-lo,h); A=[(lo+u,y+d/2,z) for u,z in O_]; C=[(lo+u,y-d/2,z) for u,z in O_]; s.face(A,fc,ec,lw)
+        for i in range(len(O_)):
+            j=(i+1)%len(O_); s.face([A[i],A[j],C[j],C[i]],fc,ec if len(O_)<9 else fc,lw)
+        return s.face(C,fc,ec,lw)
 def fig(n,name,cap,panels,w=None,h=None,cols=None,wr=None,ws=.28,hs=.42):
     """n: figure number, name: file name, cap: caption, panels: list of P (one row unless cols says less)"""
     k=len(panels); cols=cols or k; rows=-(-k//cols); w=w or {1:6.6,2:10.6,3:13}.get(cols,13); h=h or 4.1*rows

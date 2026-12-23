@@ -1,0 +1,170 @@
+Calculus 1, unit 8, lesson 10 from scratch: discs around other axes
+A region can turn around any line, for example around $y=2$ or $x=-1$. The solid is still a stack of discs. Only the radius is new: it no longer begins at 0 but at the line. Three videos, one practice set.
+
+The one idea behind the whole lesson: **the radius is the distance between the axis and the curve: larger value minus smaller value.** Then everything goes on as in lesson 8.9.
+
+**Where you will use this.** To measure from another line than 0 is an everyday step in statistics: you subtract the mean, then you square. $\left(x-\mu\right)^2$ and $\left(f(x)-k\right)^2$ are the same thought.
+
+@fig idea | Left: the region between y = √x and the line y = 2, from 0 to 4. A strip hangs from the line down to the curve. Right: the solid around the line y = 2.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) How far is it from the height 2 down to the height 0.5? And from the height $-2$ up to 0.5?
+
+(b) $\left(2-\sqrt x\right)^2$ in full?
+
+(c) What kind of line is $y=2$, and what kind is $x=-1$?
+
+(d) $\int_0^4\sqrt x\,dx$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2-0.5=1.5$, and $0.5-(-2)=2.5$. Always top minus bottom.
+=> (b) $4-4\sqrt x+x$. The middle term is $-2\cdot2\cdot\sqrt x$.
+=> (c) $y=2$ is horizontal: all points with the height 2. $x=-1$ is vertical.
+=> (d) $\frac{16}{3}$
+
+## Step 1. The radius begins at the axis
+
+The region between $y=\sqrt x$ and $y=2$ (from 0 to 4) turns around the line $y=2$. The strip hangs from the line. One end is on the axis, the other one on the curve:
+
+$$ r=2-\sqrt x
+
+1. $r^2=4-4\sqrt x+x$
+2. $V=\pi\int_0^4\left(4-4\sqrt x+x\right)dx=\pi\left[4x-\frac83x^{3/2}+\frac{x^2}{2}\right]_0^4$
+3. $=\pi\left(16-\frac{64}{3}+8\right)=\frac{8\pi}{3}\approx8.4$
+
+@anim uc8l10_disc | **Watch it move: a disc around the line y = 2.** | The disc runs from 0 to 4. At the left its radius is 2, at the right 0. The volume so far is written next to it
+
+!! $\left(2-\sqrt x\right)^2$ has three terms. | $4-x$ would be wrong. Write the parentheses twice and multiply: $(2-\sqrt x)(2-\sqrt x)$.
+
+?? The region between $y=x^2$ and $y=9$ turns around $y=9$. What is $r$?
+=> $r=9-x^2$, from $x=-3$ to 3
+
+## Step 2. Is the axis above or below?
+
+@fig sides | Left: the axis is above the curve, r = axis − curve. Right: the axis is below the curve, r = curve − axis.
+
+| Position | Radius | Example |
+| --- | --- | --- |
+| axis $y=k$ above the curve | $k-f(x)$ | $y=2$, $\sqrt x$: $2-\sqrt x$ |
+| axis $y=k$ below the curve | $f(x)-k$ | $y=3$, $x^2+3$: $x^2$ |
+| axis $y=-2$ | $f(x)-(-2)=f(x)+2$ | the axis is lower, so the radius is longer |
+
+For a disc it doesn't even matter which one you subtract, because it is squared: $(2-\sqrt x)^2=(\sqrt x-2)^2$. But get used to the right order. In lesson 8.12 you need it.
+
+**Example.** The region between $y=x^2+3$ and $y=3$, from 0 to 2, turns around $y=3$. $r=x^2+3-3=x^2$:
+
+$$ V=\pi\int_0^2x^4\,dx=\frac{32\pi}{5}\approx20.1
+
+@anim uc8l10_axis | **Watch it move: the axis is moved.** | The curve stays, the line y = k goes down from the curve. The radius at x = 1 becomes longer: curve minus axis
+
+!! a negative axis makes the radius longer. | For the axis $y=-2$ the radius is $f(x)+2$, not $f(x)-2$. Draw the arrow from the line to the curve and count.
+
+?? The axis is $y=-4$, the curve $y=x^3$ lies above it. Radius?
+=> $x^3+4$
+
+## Step 3. Vertical axes
+
+The axis is $x=k$. The strip lies, the radius is a difference of x-values, everything is written with $y$.
+
+@fig vertical | Left: the region between x = y² + 1 and the line x = 1, up to y = 2. Right: the solid around the line x = 1.
+
+**Example.** The region between $x=y^2+1$ and $x=1$, from $y=0$ to 2, turns around $x=1$.
+
+$r=y^2+1-1=y^2$, so $V=\pi\int_0^2y^4\,dy=\frac{32\pi}{5}$.
+
+**Axis on the left.** The region between $x=y^2$ and the line $x=-1$, from $y=0$ to 1, turns around $x=-1$.
+
+1. $r=y^2-(-1)=y^2+1$
+2. $r^2=y^4+2y^2+1$
+3. $V=\pi\left[\frac{y^5}{5}+\frac{2y^3}{3}+y\right]_0^1=\pi\left(\frac15+\frac23+1\right)=\frac{28\pi}{15}\approx5.9$
+
+If the curve is given as $y=\ldots$, solve for $x$ first. $y=\sqrt{x-1}$ becomes $x=y^2+1$.
+
+?? The curve is $y=x-3$, the axis is $x=3$, from $y=0$ to $y=2$. Which radius?
+=> $x=y+3$, $r=y+3-3=y$
+
+## Step 4. When is it a disc at all?
+
+A disc is full. This happens only if the region **touches the axis** everywhere. If there is a gap between the region and the axis, there is a hole in the solid. Then you need the washers of lesson 8.11.
+
+| Region | Axis | Solid |
+| --- | --- | --- |
+| between $\sqrt x$ and $y=2$ | $y=2$ | full, disc |
+| between $\sqrt x$ and the x-axis | $y=2$ | with a hole, washer |
+
+?? The region under $y=x^2$ (down to the x-axis) turns around $y=-1$. Disc or washer?
+=> Washer. Between the x-axis and $y=-1$ there is a gap.
+
+## Step 5. The practice set
+
+1. Draw the axis as a line into the picture.
+2. Horizontal axis: $dx$. Vertical axis: $dy$, solve for $x$.
+3. Radius: larger minus smaller, with parentheses.
+4. Square with the middle term, integrate, $\pi$ in front.
+
+In many questions you only choose the integral. Then compare first the axis inside the parentheses, then the bounds, then the letter.
+
+## Summary
+
+| Axis | Radius | Thickness |
+| --- | --- | --- |
+| $y=k$ | $\lvert f(x)-k\rvert$ | $dx$ |
+| $x=k$ | $\lvert g(y)-k\rvert$ | $dy$ |
+
+$$ V=\pi\int\left(\text{curve}-\text{axis}\right)^2
+
+## Check yourself
+
+1. Radius: curve $y=x^2+1$, axis $y=1$
+=> $x^2$
+
+2. Radius: curve $y=\sin x$, axis $y=2$
+=> $2-\sin x$
+
+3. Radius: curve $y=\sqrt x$, axis $y=-3$
+=> $\sqrt x+3$
+
+4. Radius: curve $x=y^2$, axis $x=5$, curve on the left
+=> $5-y^2$
+
+5. The region between $y=x$ and $y=3$ from 0 to 3 around $y=3$
+=> $\pi\int_0^3(3-x)^2\,dx=9\pi$. A cone with the radius 3 and the height 3.
+
+6. The region between $y=x^2$ and $y=1$ around $y=1$
+=> $\pi\int_{-1}^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}$
+
+7. The region between $y=e^x+1$ and $y=1$ from 0 to 1 around $y=1$
+=> $\pi\int_0^1e^{2x}\,dx=\frac{\pi(e^2-1)}{2}$
+
+8. The region between $y=x+2$ and $y=-1$ from 0 to 1 around $y=-1$
+=> $r=x+3$, $\pi\left[\frac{(x+3)^3}{3}\right]_0^1=\frac{37\pi}{3}$
+
+9. The region between $x=3-y$ and $x=0$, $y$ from 0 to 3, around the y-axis
+=> $\pi\int_0^3(3-y)^2\,dy=9\pi$
+
+10. The region between $x=y^3+2$ and $x=2$, $y$ from 0 to 1, around $x=2$
+=> $\pi\int_0^1y^6\,dy=\frac\pi7$
+
+11. $y=\sqrt{x+4}$: solve for $x$. Radius to the axis $x=-4$?
+=> $x=y^2-4$, $r=y^2$
+
+12. The region between $y=4$ and $y=1$ from 0 to 5 around $y=1$. Which solid, which volume?
+=> A cylinder, $r=3$, $45\pi$
+
+13. **Health.** Measurements lie on the curve $f(x)$, their mean is $m$. What does $\int_a^b\left(f(x)-m\right)^2dx$ measure, and what is it in the picture of this lesson?
+=> How much the curve varies around the mean (after division by $b-a$ it is the variance). Times $\pi$ it is the volume of the solid around $y=m$.
+
+14. **Machine learning.** The squared loss of a constant prediction $k$ is $L(k)=\int_0^2(x^2-k)^2\,dx=\frac{32}{5}-\frac{16k}{3}+2k^2$. For which $k$ is it smallest?
+=> $L'(k)=-\frac{16}{3}+4k=0$, $k=\frac43$. That is the average value of $x^2$ on $[0,2]$ (lesson 8.1).
+
+15. **Choose all that apply.** The region between $y=\sqrt x$ and $y=3$ from 0 to 9 turns around $y=3$. Which are right? (A) $\pi\int_0^9(3-\sqrt x)^2\,dx$ (B) $\pi\int_0^9(\sqrt x-3)^2\,dx$ (C) $\pi\int_0^9(9-x)\,dx$ (D) $\pi\int_0^9(9-6\sqrt x+x)\,dx$ (E) $\pi\int_0^3(3-\sqrt x)^2\,dx$
+=> A, B and D. All three are $\frac{27\pi}{2}$.
+
+16. **Find the mistake.** “Curve $y=x^2$, axis $y=-1$, so $r=x^2-1$.”
+=> $r=x^2-(-1)=x^2+1$. The axis is below, the radius is longer than $x^2$.
+
+17. **Mixed review (unit 8, lesson 9).** $y=\sqrt{x}$ from 0 to 6 around the x-axis?
+=> $\pi\int_0^6x\,dx=18\pi$
+
+**Ready for the practice set?** You need one arrow: from the axis to the curve.

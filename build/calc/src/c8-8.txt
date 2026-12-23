@@ -1,0 +1,182 @@
+Calculus 1, unit 8, lesson 8 from scratch: volumes from slices, triangles and half circles
+In the last lesson squares stood on the base. Now triangles and half circles stand on it. The only new thing is the formula for the area of the slice, and each of these formulas is a number times $s^2$. Two videos, one practice set.
+
+The one idea behind the whole lesson: **if all slices have the same shape, the area is a fixed number times $s^2$. So the volume is this number times $\int s^2\,dx$.**
+
+**Where you will use this.** Shapes that keep their proportions grow with the square of the length: the cross section of a blood vessel, of a bone, of a tree. Twice the diameter means four times the area.
+
+@fig shapes | Five shapes on the same base s: square, right triangle with a leg on the base, equilateral triangle, half circle, right triangle with the hypotenuse on the base. Below each one the number in front of s².
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) The area of a circle with the **diameter** 6?
+
+(b) What is the height of an equilateral triangle with the side 2?
+
+(c) $\int_{-3}^3(9-x^2)\,dx$?
+
+(d) A circle has the equation $x^2+y^2=9$. How long is the upright line through the circle at $x=1$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) Radius 3, area $9\pi$. The radius is half of the diameter.
+=> (b) $\sqrt{2^2-1^2}=\sqrt3\approx1.73$. Precalculus unit 2, special triangles.
+=> (c) 36. Lesson 8.4.
+=> (d) From $-\sqrt8$ to $\sqrt8$, so $2\sqrt8\approx5.66$.
+
+## Step 1. The number that belongs to each shape
+
+The strip in the base has the length $s$. It is the lower edge of the slice.
+
+| Slice | Area | Number |
+| --- | --- | --- |
+| square | $s^2$ | $1$ |
+| right triangle with two equal legs, a **leg** on the base | $\frac12\cdot s\cdot s$ | $\frac12$ |
+| equilateral triangle | $\frac12\cdot s\cdot\frac{\sqrt3}{2}s$ | $\frac{\sqrt3}{4}\approx0.433$ |
+| half circle, the **diameter** on the base | $\frac12\pi\left(\frac s2\right)^2$ | $\frac\pi8\approx0.393$ |
+| right triangle with two equal legs, the **hypotenuse** on the base | $\frac12\cdot s\cdot\frac s2$ | $\frac14$ |
+
+You don't have to learn the numbers by heart. The next figure shows how to get each one from “half times base times height” and the area of the circle.
+
+@fig why | Three slices with their measures. Half circle: the radius is s/2. Equilateral triangle: height s√3/2 from Pythagoras. Right triangle with the hypotenuse below: height s/2.
+
+- **Half circle:** the strip is the whole diameter. So the radius is $\frac s2$.
+- **Equilateral:** half of the triangle has the hypotenuse $s$ and the leg $\frac s2$. Height $\sqrt{s^2-\frac{s^2}{4}}=\frac{\sqrt3}{2}s$.
+- **Hypotenuse on the base:** this triangle is half of a square that stands on its corner. Its height is $\frac s2$.
+
+!! half circle: $s$ is not the radius. | $\frac12\pi s^2$ is four times too much. Halve first, then square: $\left(\frac s2\right)^2=\frac{s^2}{4}$.
+
+@anim uc8l8_shapes | **Watch it move: one base, different slices.** | The strip stays, the shape on it changes. Next to it the number in front of s²
+
+?? A half circle stands on a strip with the length 4. What is its area?
+=> Radius 2, $\frac12\pi\cdot4=2\pi$
+
+## Step 2. A base that is a circle
+
+“The base is the circle $x^2+y^2=9$. The cross sections perpendicular to the x-axis are equilateral triangles.”
+
+@fig circle | Left: the circle from above with an upright strip from the lower to the upper half circle. Right: the solid with equilateral slices.
+
+1. **Strip:** from $-\sqrt{9-x^2}$ to $\sqrt{9-x^2}$, so $s=2\sqrt{9-x^2}$.
+2. $s^2=4(9-x^2)$. The root disappears.
+3. $\int_{-3}^3s^2\,dx=4\cdot36=144$
+4. Times the number: $V=\frac{\sqrt3}{4}\cdot144=36\sqrt3\approx62.4$
+
+Now you have all other solids on this base too:
+
+| Slices | Volume |
+| --- | --- |
+| squares | $144$ |
+| equilateral triangles | $36\sqrt3\approx62.4$ |
+| half circles | $\frac\pi8\cdot144=18\pi\approx56.5$ |
+| hypotenuse on the base | $\frac14\cdot144=36$ |
+
+The half circles give half of a ball with the radius 3: $\frac12\cdot\frac43\pi\cdot27=18\pi$. The formula for the ball comes out by itself.
+
+@anim uc8l8_circle | **Watch it move: over the circle.** | Equilateral slices from −3 to 3. The strip becomes longer and shorter again, and the volume grows up to 62.4
+
+!! the strip goes through the whole circle. | $s=\sqrt{9-x^2}$ is only the upper half. The 2 becomes a 4 when you square, so forgetting it makes the volume four times too small.
+
+?? Base $x^2+y^2=1$, squares. What is $A(x)$?
+=> $\left(2\sqrt{1-x^2}\right)^2=4(1-x^2)$
+
+## Step 3. A base between a curve and the axis
+
+The base lies between $y=2x-x^2$ and the x-axis (from 0 to 2), half circles perpendicular to the x-axis.
+
+1. $s=2x-x^2$
+2. $s^2=4x^2-4x^3+x^4$
+3. $\int_0^2s^2\,dx=\frac{32}{3}-16+\frac{32}{5}=\frac{16}{15}$
+4. $V=\frac\pi8\cdot\frac{16}{15}=\frac{2\pi}{15}\approx0.42$
+
+With $e$: the base lies under $y=e^{-x/2}$ from 0 to 2. $s^2=\left(e^{-x/2}\right)^2=e^{-x}$, and $\int_0^2e^{-x}\,dx=1-e^{-2}$. With a leg on the base: $V=\frac12(1-e^{-2})\approx0.43$.
+
+?? $\left(e^{3x}\right)^2$?
+=> $e^{6x}$. Exponents are multiplied, not squared.
+
+## Step 4. Perpendicular to the y-axis
+
+The base lies between $y=x^2$ and $y=9$. Half circles perpendicular to the **y-axis**.
+
+1. The strip lies, from $-\sqrt y$ to $\sqrt y$: $s=2\sqrt y$
+2. $s^2=4y$
+3. $\int_0^94y\,dy=162$
+4. $V=\frac\pi8\cdot162=\frac{81\pi}{4}\approx63.6$
+
+**An ellipse.** $\frac{x^2}{25}+\frac{y^2}{4}=1$, cuts perpendicular to the y-axis. Solve for $x$: $x=\pm5\sqrt{1-\frac{y^2}{4}}$. So $s^2=100\left(1-\frac{y^2}{4}\right)$ and $\int_{-2}^2s^2\,dy=100\left(4-\frac43\right)=\frac{800}{3}$. With the hypotenuse on the base: $\frac14\cdot\frac{800}{3}=\frac{200}{3}$.
+
+?? The same parabola, but the cuts are perpendicular to the x-axis. What is $s$?
+=> Upright strip: $s=9-x^2$
+
+## Step 5. The practice set
+
+1. Draw the base and the strip. Upright or lying?
+2. Write $s$, then $s^2$. Often a root disappears.
+3. Which shape, and which edge lies on the base? Take the number.
+4. Number in front of the integral, bounds, calculate.
+
+The last step saves time: take the number out of the integral at once.
+
+## Summary
+
+| Shape on the strip | Volume |
+| --- | --- |
+| square | $\int s^2$ |
+| half circle | $\frac\pi8\int s^2$ |
+| equilateral triangle | $\frac{\sqrt3}{4}\int s^2$ |
+| right with equal legs, leg below | $\frac12\int s^2$ |
+| right with equal legs, hypotenuse below | $\frac14\int s^2$ |
+
+## Check yourself
+
+1. Area of an equilateral triangle with the side 6
+=> $\frac{\sqrt3}{4}\cdot36=9\sqrt3\approx15.6$
+
+2. Area of a half circle with the diameter 10
+=> $\frac\pi8\cdot100=12.5\pi\approx39.3$
+
+3. A right triangle with equal legs and the hypotenuse 8. Area?
+=> $\frac14\cdot64=16$
+
+4. Base under $y=4-2x$ from 0 to 2, squares. $\int s^2\,dx$?
+=> $\int_0^2(4-2x)^2\,dx=\frac{32}{3}$
+
+5. The same base, half circles
+=> $\frac\pi8\cdot\frac{32}{3}=\frac{4\pi}{3}\approx4.19$
+
+6. The same base, equilateral triangles
+=> $\frac{\sqrt3}{4}\cdot\frac{32}{3}=\frac{8\sqrt3}{3}\approx4.62$
+
+7. Base under $y=\sqrt x$ from 0 to 8, a leg on the base
+=> $\frac12\int_0^8x\,dx=16$
+
+8. Base $x^2+y^2=25$, squares perpendicular to the x-axis
+=> $4\int_{-5}^5(25-x^2)\,dx=4\cdot\frac{500}{3}=\frac{2000}{3}$
+
+9. The same base, half circles. Which solid is it?
+=> $\frac\pi8\cdot\frac{2000}{3}=\frac{250\pi}{3}$, half of a ball with the radius 5
+
+10. Base between $y=x$ and $y=x^2$, hypotenuse on the base, cuts perpendicular to the x-axis
+=> $\frac14\cdot\frac1{30}=\frac1{120}$
+
+11. Base between $y=x^2$ and $y=1$, equilateral, perpendicular to the y-axis
+=> $s^2=4y$, $\frac{\sqrt3}{4}\cdot2=\frac{\sqrt3}{2}$
+
+12. Squares give the volume 24. Which volume do half circles on the same base give?
+=> $\frac\pi8\cdot24=3\pi\approx9.42$
+
+13. **Health.** A vein has the diameter $d$ and a round cross section. What is the number in front of $d^2$? The diameter falls from 4 mm to 2 mm: what happens to the area?
+=> $\pi\left(\frac d2\right)^2=\frac\pi4d^2$. The area falls to one quarter.
+
+14. **Machine learning.** An image has the side $s$ and $s^2$ pixels. You halve the side. How many pixels are left, and how is that like this lesson?
+=> A quarter. Every area with a fixed shape is a number times $s^2$, so half of $s$ gives $\frac14$.
+
+15. **Choose all that apply.** Half circles with the diameter $s=6-x$ on the base from 0 to 6. Which integrals are right? (A) $\frac\pi8\int_0^6(6-x)^2\,dx$ (B) $\frac12\pi\int_0^6(6-x)^2\,dx$ (C) $\int_0^6\frac12\pi\left(\frac{6-x}{2}\right)^2dx$ (D) $\frac\pi8\left(\int_0^6(6-x)\,dx\right)^2$ (E) $\frac\pi8\int_0^6u^2\,du$
+=> A, C and E. E comes from $u=6-x$, and all three are $9\pi$.
+
+16. **Find the mistake.** “Base: the circle $x^2+y^2=16$, equilateral: $\frac{\sqrt3}{4}\int_{-4}^4(16-x^2)\,dx$.”
+=> The strip is $2\sqrt{16-x^2}$, so $s^2=4(16-x^2)$. The factor 4 is missing.
+
+17. **Mixed review (unit 8, lesson 3).** A tank contains 30 liters and is filled at the rate $6t$ liters per minute. How much is in it after 4 minutes?
+=> $30+\left[3t^2\right]_0^4=78$ liters
+
+**Ready for the practice set?** You need $s^2$, and the number that belongs to the shape.

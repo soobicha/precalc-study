@@ -1,0 +1,177 @@
+Calculus 1, unit 8, lesson 9 from scratch: turning a region around an axis, discs
+Take a region and turn it once around the x-axis. It sweeps out a solid: a bowl, a cone, a ball, a vase. Every cut through this solid is a circle. So you need only one formula for the area, the one of the circle. Three videos, one practice set.
+
+The one idea behind the whole lesson: **each slice is a disc with the area $\pi r^2$. The radius is the distance from the axis to the curve.**
+
+$$ V=\pi\int_a^br^2\,dx
+
+**Where you will use this.** Many parts of the body are round: vessels, the eye, the left chamber of the heart. In an ultrasound the volume of the heart chamber is calculated as a stack of discs (the method is really called “method of disks”).
+
+@fig idea | Left: the region under y = √x with one upright strip, its height is the radius r. Right: the solid that comes out when it turns around the x-axis, with one disc.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the area of a circle with the radius $\sqrt x$?
+
+(b) $\left(x^3\right)^2$?
+
+(c) Volume of a cone with the radius 6 and the height 2? (Formula: $\frac13\pi r^2h$)
+
+(d) Solve $y=x^3$ for $x$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\pi\left(\sqrt x\right)^2=\pi x$
+=> (b) $x^6$. Exponents are multiplied.
+=> (c) $\frac13\pi\cdot36\cdot2=24\pi$. In Step 3 this number comes out of an integral.
+=> (d) $x=\sqrt[3]y=y^{1/3}$
+
+## Step 1. From the strip to the disc
+
+An upright strip stands on the x-axis. If it turns around the x-axis, it makes a flat disc, like a coin.
+
+@anim uc8l9_spin | **Watch it move: the region turns once.** | The region under the root turns around the x-axis, and the solid comes out
+
+@fig disc | Left: a disc from the front, a circle with the radius r and the area πr². Right: the disc from the side, with the thickness dx.
+
+- the radius is the length of the strip: $r=f(x)$
+- the area is $\pi r^2$
+- the thickness is $dx$
+
+This is lesson 8.7 again, “area of the slice times thickness”. Only the slices are not standing on a base now. They sit with their center on the axis.
+
+?? The strip at $x=4$ under $y=\sqrt x$: which radius and which area has the disc?
+=> $r=2$, area $4\pi$
+
+## Step 2. The first volume
+
+$y=\sqrt x$ from 0 to 4 turns around the x-axis.
+
+1. $r=\sqrt x$
+2. $r^2=x$
+3. $V=\pi\int_0^4x\,dx=\pi\cdot8=8\pi\approx25.1$
+
+@anim uc8l9_disc | **Watch it move: disc after disc.** | A disc runs from 0 to 4. Its radius grows, and the volume so far grows up to 8π
+
+!! square first, then integrate. | $\pi\left(\int_0^4\sqrt x\,dx\right)^2$ is something else and wrong. And don't forget the square: $\pi\int\sqrt x\,dx$ would add circles with the wrong size.
+
+?? $y=x^3$ from 0 to 1 around the x-axis?
+=> $\pi\int_0^1x^6\,dx=\frac\pi7$
+
+## Step 3. A test with a solid that you know
+
+$y=3x$ from 0 to 2 turns around the x-axis. A straight line makes a cone. At the end the radius is 6, the height is 2.
+
+$$ V=\pi\int_0^2(3x)^2\,dx=\pi\int_0^29x^2\,dx=\pi\left[3x^3\right]_0^2=24\pi
+
+@fig cone | The line y = 3x and the cone that it makes. Radius 6, height 2.
+
+The same as $\frac13\pi r^2h$ in the warm-up. Now you know where the $\frac13$ comes from: from the antiderivative of $x^2$.
+
+!! $(3x)^2$ is $9x^2$. | Not $3x^2$. The square belongs to the 3 as well.
+
+?? Which solid is made by $y=5$ from 0 to 4, around the x-axis? Volume?
+=> A cylinder. $\pi\int_0^425\,dx=100\pi$
+
+## Step 4. Around the y-axis
+
+Now the strip lies, from the y-axis to the curve. The radius is an **x-value**, and everything is written with $y$.
+
+@fig yaxis | Left: the region between y = x² and the y-axis up to y = 9 with a lying strip. Right: the bowl that comes out when it turns around the y-axis.
+
+**Example.** The region between $y=x^2$, the y-axis and $y=9$ turns around the y-axis.
+
+1. Radius: $x$. From $y=x^2$ you get $x^2=y$.
+2. $r^2=x^2=y$. You don't even need the root.
+3. $V=\pi\int_0^9y\,dy=\frac{81\pi}{2}\approx127.2$
+
+**More examples.**
+
+- $y=x^3$ from $y=1$ to $y=8$: $r=y^{1/3}$, $r^2=y^{2/3}$, $V=\pi\left[\frac35y^{5/3}\right]_1^8=\pi\cdot\frac35(32-1)=\frac{93\pi}{5}$
+- $y=\sqrt{25-x^2}$ from $y=0$ to $y=3$: $x^2=25-y^2$, $V=\pi\left[25y-\frac{y^3}{3}\right]_0^3=\pi(75-9)=66\pi$. This is a slice of a ball with the radius 5.
+
+!! around the y-axis: $dy$ and heights. | The disc is flat and lies. Its thickness is a small piece of the y-axis. So the bounds are y-values.
+
+?? $y=\ln x$ from $y=0$ to $y=1$ around the y-axis. What are $r$ and $r^2$?
+=> $r=e^y$, $r^2=e^{2y}$
+
+## Step 5. When a cosine is squared
+
+$y=\cos x$ from 0 to $\frac\pi2$ around the x-axis: $V=\pi\int_0^{\pi/2}\cos^2x\,dx$. Use $\cos^2x=\frac{1+\cos2x}{2}$ (lesson 6.15):
+
+$$ \pi\left[\frac x2+\frac{\sin2x}{4}\right]_0^{\pi/2}=\pi\cdot\frac\pi4=\frac{\pi^2}{4}
+
+Other squares are easier: $\left(e^x\right)^2=e^{2x}$, $\left(\frac1x\right)^2=x^{-2}$, $\left(\sqrt{9-x^2}\right)^2=9-x^2$.
+
+?? $\left(x+1\right)^2$ in full?
+=> $x^2+2x+1$. The middle term is the one that gets lost.
+
+## Step 6. The practice set
+
+1. Which axis? x-axis: $dx$. y-axis: $dy$.
+2. Radius: the distance from the axis to the curve.
+3. Square it. Often a root disappears.
+4. $\pi$ in front, bounds that fit the letter.
+
+Leave $\pi$ in the answer, unless a decimal number is asked.
+
+## Summary
+
+| Axis | Radius | Volume |
+| --- | --- | --- |
+| x-axis | $y=f(x)$ | $\pi\int_a^b\left(f(x)\right)^2dx$ |
+| y-axis | $x$, written with $y$ | $\pi\int_c^dx^2\,dy$ |
+
+## Check yourself
+
+1. $y=x^2$ from 0 to 1 around the x-axis
+=> $\pi\int_0^1x^4\,dx=\frac\pi5$
+
+2. $y=2\sqrt x$ from 0 to 3 around the x-axis
+=> $\pi\int_0^34x\,dx=18\pi$
+
+3. $y=\frac1x$ from 1 to 5 around the x-axis
+=> $\pi\left[-\frac1x\right]_1^5=\frac{4\pi}{5}$
+
+4. $y=e^{x}$ from 0 to 1 around the x-axis
+=> $\pi\cdot\frac{e^2-1}{2}\approx10.0$
+
+5. $y=\sqrt{4-x^2}$ from $-2$ to 2 around the x-axis. Which solid?
+=> $\pi\int_{-2}^2(4-x^2)\,dx=\frac{32\pi}{3}$, a ball with the radius 2
+
+6. $y=x+1$ from 0 to 3 around the x-axis
+=> $\pi\left[\frac{(x+1)^3}{3}\right]_0^3=\pi\cdot\frac{64-1}{3}=21\pi$
+
+7. $y=x^2$ from $y=0$ to $y=5$ around the y-axis
+=> $\pi\int_0^5y\,dy=\frac{25\pi}{2}$
+
+8. $y=2x$ from $y=0$ to $y=6$ around the y-axis
+=> $x=\frac y2$, $\pi\int_0^6\frac{y^2}{4}\,dy=18\pi$
+
+9. $y=4-x^2$ from $y=0$ to $y=4$ around the y-axis
+=> $x^2=4-y$, $\pi\left[4y-\frac{y^2}{2}\right]_0^4=8\pi$
+
+10. $y=\ln x$ from $y=0$ to $y=1$ around the y-axis
+=> $\pi\int_0^1e^{2y}\,dy=\pi\cdot\frac{e^2-1}{2}$. The same as in question 4, only turned.
+
+11. $y=k$ (a constant) from 0 to $h$ around the x-axis. Which known formula?
+=> $\pi k^2h$, the cylinder
+
+12. The region under $y=\sqrt x$ from 0 to $b$ makes a volume of $18\pi$. What is $b$?
+=> $\frac{b^2}{2}=18$, $b=6$
+
+13. **Health.** A heart chamber is modeled by $r^2=6-\frac{x^2}{4}$ (in cm$^2$) for $0\le x\le4$ cm along its long axis. What is its volume?
+=> $\pi\left[6x-\frac{x^3}{12}\right]_0^4=\pi\left(24-\frac{16}{3}\right)=\frac{56\pi}{3}\approx58.6$ cm$^3$
+
+14. **Machine learning.** A round hill over the plane has the height $h$ and at the height $y$ a circle with $r^2=-\ln y$, $0<y\le1$ (this is $y=e^{-r^2}$). The volume is $\pi\int_0^1(-\ln y)\,dy$. The antiderivative of $-\ln y$ is $y-y\ln y$, and $y\ln y$ goes to 0 at 0. What is the volume?
+=> $\pi(1-0)=\pi$. From this number comes the $\sqrt\pi$ in the formula of the normal distribution.
+
+15. **Choose all that apply.** Which are discs with the right radius? (A) $y=x^4$, x-axis: $\pi\int x^8\,dx$ (B) $y=5x$, x-axis: $\pi\int5x^2\,dx$ (C) $y=x^2$, y-axis: $\pi\int y\,dy$ (D) $y=\sqrt x$, y-axis: $\pi\int y^4\,dy$ (E) $y=e^x$, x-axis: $\pi\int e^{x^2}\,dx$
+=> A, C and D. In B it must be $25x^2$, in E $e^{2x}$.
+
+16. **Find the mistake.** “$y=x^2$ from $x=0$ to $x=2$, around the y-axis: $\pi\int_0^2y\,dy=2\pi$.”
+=> The bounds must be heights. $x=2$ belongs to $y=4$: $\pi\int_0^4y\,dy=8\pi$.
+
+17. **Mixed review (unit 8, lesson 8).** Half circles with the diameter $s=\sqrt x$ stand on the base from 0 to 4. Volume?
+=> $\frac\pi8\int_0^4x\,dx=\pi$
+
+**Ready for the practice set?** You need one circle and its radius.

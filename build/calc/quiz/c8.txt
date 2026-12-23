@@ -1,0 +1,406 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 3) | Average value, motion, rates in context | c8-3 | c8-1 c8-2 c8-3
+> Ten questions on lessons 1 to 3. Underline what is asked: a change, an amount, a whole way, or an average.
+? Average value
+What is the average value of $f(x)=3x^2-2x$ on the interval $[1,4]$?
++ $16$
+- $48$
+- $20.5$
+- $13$
+* Area divided by width.
+= $\left[x^3-x^2\right]_1^4=48-0=48$, and $48\div3=16$. ($20.5$ is the average of the two ends, $13$ is the average rate of change.)
+! I(3*x**2-2*x,1,4,48); eq(Rational(1+40,2),Rational(41,2)); eq(Rational(40-1,3),13)
+? Average value with cosine
+What is the average value of $\cos x$ on $[-2,6]$?
++ $\dfrac{\sin6+\sin2}{8}$
+- $\dfrac{\sin6-\sin2}{8}$
+- $\dfrac{\sin6-\sin2}{4}$
+- $\dfrac{\sin6+\sin2}{4}$
+- $\dfrac{\cos6-\cos2}{8}$
+* Width first: $6-(-2)$. Then: sine is odd.
+= $\frac18\left(\sin6-\sin(-2)\right)=\frac{\sin6+\sin2}{8}$.
+! eq(integrate(cos(x),(x,-2,6)),sin(6)+sin(2))
+? From the average to the integral
+The average value of $f$ on $[-1,5]$ is $4$. What is $\int_{-1}^5f(x)\,dx$?
+A 24
+* Height times width.
+= The width is $5-(-1)=6$, and $4\cdot6=24$.
+? The whole way
+A point moves with the velocity $v(t)=3t^2-12$ meters per second, $0\le t\le3$. How many meters does it move in total?
+A 23
+* Where is the velocity 0? Split there.
+= $v=0$ at $t=2$. From $0$ to $2$: $\left[t^3-12t\right]_0^2=-16$. From $2$ to $3$: $-9-(-16)=7$. Distance $16+7=23$. (The displacement is $-9$.)
+! I(3*x**2-12,0,2,-16); I(3*x**2-12,2,3,7); I(3*x**2-12,0,3,-9)
+? Which expression?
+At $t=4$ a particle is $6$ meters to the left of the origin. Its velocity is $v(t)$. Which expression gives its position at $t=9$?
++ $-6+\displaystyle\int_4^9v(t)\,dt$
+- $\displaystyle\int_4^9v(t)\,dt$
+- $-6+\displaystyle\int_0^9v(t)\,dt$
+- $-6+\displaystyle\int_4^9\lvert v(t)\rvert\,dt$
+- $-6+v(9)$
+* The place is asked. So start plus change.
+= The known position is $-6$ at $t=4$. From there to $9$ you add the change.
+? Position as a function
+$v(t)=6t^2-4$ and $s(1)=5$. What is $s(t)$?
++ $2t^3-4t+7$
+- $2t^3-4t+5$
+- $2t^3-4t+3$
+- $12t-7$
+* Integrate with $+C$, then put in $t=1$.
+= $s=2t^3-4t+C$. $2-4+C=5$, so $C=7$.
+! D(2*x**3-4*x+7,6*x**2-4); eq(2-4+7,5)
+? Two steps up
+$a(t)=6t$, $v(1)=4$ and $s(0)=2$. What is $s(2)$?
+A 12
+* First the velocity with its constant, then the position.
+= $v=3t^2+C$ with $3+C=4$, so $v=3t^2+1$. $s=t^3+t+2$, and $s(2)=8+2+2=12$.
+! D(3*x**2+1,6*x); D(x**3+x+2,3*x**2+1); eq(8+2+2,12)
+? One sentence
+$w(t)$ is the weight of a patient in kilograms, $t$ days after an operation. What does $\int_5^9w'(t)\,dt=-2.3$ mean?
++ Between day 5 and day 9 the patient lost 2.3 kilograms.
+- On day 9 the patient weighed 2.3 kilograms less than on the day of the operation.
+- On each day between day 5 and day 9 the patient lost 2.3 kilograms.
+- Between day 5 and day 9 the loss of weight became slower by 2.3 kilograms per day.
+* $w'$ is the rate, so the integral is a change of the weight. From when to when?
+= $\int_5^9w'(t)\,dt=w(9)-w(5)=-2.3$. The start is day $5$, not day $0$.
+? The amount at the end
+A tank contains $75$ liters at $t=2$. Water flows in at the rate $r(t)$ liters per minute. $V(t)$ is the volume. Which expressions give the volume at $t=12$? Choose all.
++ $75+\displaystyle\int_2^{12}r(t)\,dt$
++ $V(0)+\displaystyle\int_0^{12}r(t)\,dt$
+- $75+\displaystyle\int_0^{12}r(t)\,dt$
+- $\displaystyle\int_2^{12}r(t)\,dt$
+- $75+r(12)$
+* The lower bound must be the time of the amount in front.
+= $75$ belongs to $t=2$, and $V(0)$ belongs to $t=0$. The integral alone is only the change.
+? Growth
+A culture grows at the rate $8e^{0.25t}$ (thousand cells per hour). By how many thousand cells does it grow from $t=0$ to $t=4$?
++ $32e-32$
+- $32e$
+- $2e-2$
+- $8e-8$
+* $\int e^{0.25t}\,dt=4e^{0.25t}$. And $e^0=1$.
+= $\left[32e^{0.25t}\right]_0^4=32e-32\approx55.0$.
+! eq(integrate(8*exp(x/4),(x,0,4)),32*E-32); near(32*E-32,55.0,.03)
+=== quiz2 | Practice quiz 2 (lessons 4 to 6) | Areas with upright and lying strips, more than two crossings | c8-6 | c8-4 c8-5 c8-6
+> Ten questions on lessons 4 to 6. Draw one strip before you write the integral.
+? Below the axis
+What is the area between $y=3x^2-12$ and the x-axis?
+A 32
+* Zeros first. Is the curve above or below?
+= Zeros $\pm2$, the curve lies below. $\int_{-2}^2(12-3x^2)\,dx=\left[12x-x^3\right]_{-2}^2=32$.
+! I(12-3*x**2,-2,2,32)
+? Read the picture
+::graph {"x":[-4,3.4],"y":[-5,6],"w":380,"fill":["5-x*x","x-1",-3,2],"curves":[{"f":"5-x*x"},{"f":"x-1","c":"g"}],"pts":[[-3,-4],[2,1]],"alt":"A parabola that opens downward, y = 5 minus x squared, and the line y = x minus 1. They meet at (-3, -4) and (2, 1). The region between them is colored."}
+The curves are $y=5-x^2$ and $y=x-1$. Which integral gives the colored area?
++ $\displaystyle\int_{-3}^2(6-x-x^2)\,dx$
+- $\displaystyle\int_{-3}^2(4-x-x^2)\,dx$
+- $\displaystyle\int_{-3}^2(x^2+x-6)\,dx$
+- $\displaystyle\int_{-4}^1(6-x-x^2)\,dx$
+* Top minus bottom, with parentheses around $x-1$.
+= $5-x^2-(x-1)=6-x-x^2$. The bounds are x-values.
+! root(5-x**2-(x-1),-3,2); eq(5-x**2-(x-1),6-x-x**2)
+? Two curves
+What is the area between $y=2x^2$ and $y=6x$?
+A 9
+* Set them equal. Then test $x=1$.
+= They meet at $0$ and $3$. The line is at the top. $\int_0^3(6x-2x^2)\,dx=27-18=9$.
+! root(6*x-2*x**2,0,3); I(6*x-2*x**2,0,3,9)
+? A curve below the axis
+What is the area between $y=e^x$ and $y=-x$ from $x=0$ to $x=1$?
++ $e-\dfrac12$
+- $e-\dfrac32$
+- $e-1$
+- $e+\dfrac12$
+* Top minus bottom: $e^x-(-x)$.
+= $\int_0^1(e^x+x)\,dx=(e-1)+\frac12=e-\frac12$.
+! I(exp(x)+x,0,1,E-Rational(1,2))
+? A corner at the top
+A region lies above the x-axis and below both lines $y=2x$ and $y=6-x$. What is its area?
+A 12
+* Where do the lines meet? There the top changes.
+= They meet at $x=2$. $\int_0^22x\,dx+\int_2^6(6-x)\,dx=4+8=12$.
+! root(2*x-6+x,2); I(2*x,0,2,4); I(6-x,2,6,8)
+? Lying strips
+Which integral gives the area between $x=10-y^2$ and the line $x=1$?
++ $\displaystyle\int_{-3}^3(9-y^2)\,dy$
+- $\displaystyle\int_1^{10}(9-y^2)\,dy$
+- $\displaystyle\int_0^3(9-y^2)\,dy$
+- $\displaystyle\int_{-3}^3(11-y^2)\,dy$
+* The bounds are heights. Where is $10-y^2=1$?
+= $y^2=9$, so $y=\pm3$. Right minus left: $10-y^2-1=9-y^2$.
+! root(10-x**2-1,-3,3)
+? Right minus left
+What is the area between $x=y^2-2y$ and $x=y+4$?
++ $\dfrac{125}{6}$
+- $\dfrac{56}{3}$
+- $\dfrac{13}{6}$
+- $\dfrac{125}{3}$
+* $y^2-3y-4=0$. The line is on the right.
+= Bounds $-1$ and $4$. $\left[\frac{3y^2}{2}+4y-\frac{y^3}{3}\right]_{-1}^4=\frac{56}{3}-\left(-\frac{13}{6}\right)=\frac{125}{6}$.
+! root(x**2-3*x-4,-1,4); I(3*x+4-x**2,-1,4,Rational(125,6)); eq(24+16-Rational(64,3),Rational(56,3)); eq(Rational(3,2)-4+Rational(1,3),-Rational(13,6))
+? A curve and the y-axis
+The curve is $y=\ln\dfrac x2$. What is the area between it and the y-axis, from $y=0$ to $y=\ln3$?
+A 4
+* Solve for $x$ first.
+= $x=2e^y$. $\int_0^{\ln3}2e^y\,dy=2\cdot3-2=4$.
+! I(2*exp(x),0,log(3),4)
+? Three crossings
+What is the whole area between $y=x^3$ and $y=3x^2-2x$?
+A $\dfrac12$
+* $x^3-3x^2+2x=x(x-1)(x-2)$. The top changes at $1$.
+= $\int_0^1(x^3-3x^2+2x)\,dx=\frac14$ and $\int_1^2=-\frac14$. The areas are $\frac14+\frac14=\frac12$.
+! root(x**3-3*x**2+2*x,0,1,2); I(x**3-3*x**2+2*x,0,1,Rational(1,4)); I(x**3-3*x**2+2*x,1,2,-Rational(1,4))
+? Which are right?
+$f$ is above $g$ on $[0,3]$, and $g$ is above $f$ on $[3,5]$. Which expressions give the whole area between them from $0$ to $5$? Choose all.
++ $\displaystyle\int_0^3(f-g)\,dx+\int_3^5(g-f)\,dx$
++ $\displaystyle\int_0^5\lvert f-g\rvert\,dx$
++ $\displaystyle\int_0^3(f-g)\,dx-\int_3^5(f-g)\,dx$
+- $\displaystyle\left\lvert\int_0^5(f-g)\,dx\right\rvert$
+- $\displaystyle\int_0^5(f-g)\,dx$
+* Each piece must be positive before you add.
+= If the absolute value is outside, the two pieces have already canceled in part.
+=== quiz3 | Practice quiz 3 (lessons 7 to 13) | Volumes from slices, discs and washers, calculator | c8-13 | c8-7 c8-8 c8-9 c8-10 c8-11 c8-12 c8-13
+> Twelve questions on lessons 7 to 13. For every solid: which slice, which thickness, which area?
+? Squares
+The base lies under $y=\sqrt{6x}$ from $0$ to $2$. The cross sections perpendicular to the x-axis are squares. What is the volume?
+A 12
+* The side is $\sqrt{6x}$. What is its square?
+= $\int_0^26x\,dx=\left[3x^2\right]_0^2=12$.
+! I(6*x,0,2,12)
+? Rectangles
+The base lies between $y=\sqrt x$ (top) and $y=x^2$ (bottom) from $0$ to $1$. The cross sections perpendicular to the x-axis are rectangles with the height $4x$. Which integral gives the volume?
++ $\displaystyle\int_0^14x\left(\sqrt x-x^2\right)dx$
+- $4x\displaystyle\int_0^1\left(\sqrt x-x^2\right)dx$
+- $\displaystyle\int_0^14x\left(\sqrt x-x^2\right)^2dx$
+- $\displaystyle\int_0^1\left(4x-\left(\sqrt x-x^2\right)\right)dx$
+* Strip times height.
+= The strip is $\sqrt x-x^2$, the area of the slice is this times $4x$. The $x$ must stay inside the integral. The value is $\frac35$.
+! X=Symbol('X',positive=True); eq(integrate(expand(4*X*(sqrt(X)-X**2)),(X,0,1)),Rational(3,5))
+? Across the y-axis
+The base lies between $y=x^3$, the y-axis and $y=8$. The cross sections perpendicular to the **y-axis** are squares. Which integral gives the volume?
++ $\displaystyle\int_0^8y^{2/3}\,dy$
+- $\displaystyle\int_0^8y^6\,dy$
+- $\displaystyle\int_0^2(8-x^3)^2\,dx$
+- $\displaystyle\int_0^2y^{2/3}\,dy$
+- $\displaystyle\int_0^8y^{1/3}\,dy$
+* The strip lies: from $x=0$ to $x=\sqrt[3]y$.
+= Side $y^{1/3}$, area $y^{2/3}$, heights from $0$ to $8$. The third choice belongs to cuts perpendicular to the x-axis.
+? Half circles
+The base lies under $y=4-x$ from $0$ to $4$. Half circles stand on it with their diameter in the base, perpendicular to the x-axis. What is the volume?
++ $\dfrac{8\pi}{3}$
+- $\dfrac{32\pi}{3}$
+- $\dfrac{64\pi}{3}$
+- $\dfrac{16\pi}{3}$
+* The radius is half of the strip.
+= $\frac\pi8\int_0^4(4-x)^2\,dx=\frac\pi8\cdot\frac{64}{3}=\frac{8\pi}{3}$. With the strip as the radius you would get $\frac{32\pi}{3}$.
+! I((4-x)**2,0,4,Rational(64,3)); eq(pi/8*Rational(64,3),8*pi/3); eq(pi/2*Rational(64,3),32*pi/3)
+? Equilateral triangles
+The base is the circle $x^2+y^2=4$. The cross sections perpendicular to the x-axis are equilateral triangles. What is the volume?
++ $\dfrac{32\sqrt3}{3}$
+- $\dfrac{8\sqrt3}{3}$
+- $\dfrac{128}{3}$
+- $\dfrac{16\sqrt3}{3}$
+* $s=2\sqrt{4-x^2}$. The number for this triangle is $\frac{\sqrt3}{4}$.
+= $\int_{-2}^24(4-x^2)\,dx=\frac{128}{3}$, times $\frac{\sqrt3}{4}$ gives $\frac{32\sqrt3}{3}$.
+! I(4*(4-x**2),-2,2,Rational(128,3)); eq(sqrt(3)/4*Rational(128,3),32*sqrt(3)/3)
+? A disc
+$y=\sqrt{x+1}$ from $0$ to $4$ turns around the x-axis. What is the volume?
+A $12\pi$
+* $r^2=x+1$
+= $\pi\int_0^4(x+1)\,dx=\pi(8+4)=12\pi$.
+! I(x+1,0,4,12)
+? Around the y-axis
+The region between $y=\dfrac{x^2}{2}$, the y-axis and $y=6$ turns around the y-axis. What is the volume?
++ $36\pi$
+- $18\pi$
+- $72\pi$
+- $\dfrac{54\pi}{5}$
+* You need $x^2$, written with $y$.
+= $x^2=2y$. $\pi\int_0^62y\,dy=36\pi$.
+! I(2*x,0,6,36)
+? Another axis
+The region between $y=4-x$ and $y=1$, from $0$ to $3$, turns around the line $y=1$. What is the volume?
++ $9\pi$
+- $21\pi$
+- $3\pi$
+- $\dfrac{9\pi}{2}$
+* The radius begins at $y=1$.
+= $r=4-x-1=3-x$. $\pi\int_0^3(3-x)^2\,dx=9\pi$. ($21\pi$ comes out if you turn around the x-axis without subtracting.)
+! I((3-x)**2,0,3,9); I((4-x)**2,0,3,21)
+? A washer
+The region between $y=3x$ and $y=x^2$ turns around the x-axis. Which integral gives the volume?
++ $\pi\displaystyle\int_0^3(9x^2-x^4)\,dx$
+- $\pi\displaystyle\int_0^3(3x-x^2)^2\,dx$
+- $\pi\displaystyle\int_0^3(3x^2-x^4)\,dx$
+- $\pi\displaystyle\int_0^3(x^4-9x^2)\,dx$
+- $\pi\displaystyle\int_0^9(9x^2-x^4)\,dx$
+* Far circle minus near circle. Square each one first.
+= $R=3x$, $r=x^2$, from $0$ to $3$. The value is $\frac{162\pi}{5}$.
+! I(9*x**2-x**4,0,3,Rational(162,5)); root(3*x-x**2,0,3)
+? The axis is above
+The region between $y=x$ and $y=x^3$ (from $0$ to $1$) turns around the line $y=2$. Which integral gives the volume?
++ $\pi\displaystyle\int_0^1\left((2-x^3)^2-(2-x)^2\right)dx$
+- $\pi\displaystyle\int_0^1\left((2-x)^2-(2-x^3)^2\right)dx$
+- $\pi\displaystyle\int_0^1\left((x+2)^2-(x^3+2)^2\right)dx$
+- $\pi\displaystyle\int_0^1\left(2-x+x^3\right)^2dx$
+* Test $x=0.5$: which curve is farther away from the height $2$?
+= At $0.5$ the heights are $0.5$ and $0.125$. From $2$ the lower one is farther away, so $R=2-x^3$.
+? A vertical axis
+The region between $x=3y$ and $x=y^2$ turns around the line $x=-2$. Which integral gives the volume?
++ $\pi\displaystyle\int_0^3\left((3y+2)^2-(y^2+2)^2\right)dy$
+- $\pi\displaystyle\int_0^3\left((3y-2)^2-(y^2-2)^2\right)dy$
+- $\pi\displaystyle\int_0^3\left((y^2+2)^2-(3y+2)^2\right)dy$
+- $\pi\displaystyle\int_0^3(3y-y^2)^2\,dy$
+* How far is it from $-2$ to $3y$?
+= $3y-(-2)=3y+2$ is far (at $y=1$: $5$), $y^2+2$ is near (at $y=1$: $3$).
+! root(3*x-x**2,0,3)
+? With the calculator
+$f'(x)=e^{-x^2}$ and $f(1)=3$. What is $f(3)$, with three decimals? (Use a calculator.)
+A 3.139
+* Known value plus the integral from $1$ to $3$.
+= $3+\int_1^3e^{-x^2}\,dx\approx3+0.139=3.139$. On the TI-84: `3+fnInt(e^(-X^2),X,1,3)`.
+! import mpmath as mp; near(3+mp.quad(lambda t:mp.exp(-t*t),[1,2,3]),3.139,.0005)
+=== test | Unit 8 practice test (all 13 lessons) | Eighteen questions on the whole unit | c8-13 | c8-1 c8-2 c8-3 c8-4 c8-5 c8-6 c8-7 c8-8 c8-9 c8-10 c8-11 c8-12 c8-13
+> Eighteen questions on the whole unit. Only the last one needs a calculator.
+? Average value
+What is the average value of $\dfrac4x$ on $[1,e^2]$?
++ $\dfrac{8}{e^2-1}$
+- $8$
+- $\dfrac{8}{e^2}$
+- $\dfrac{4}{e^2-1}$
+* $\ln e^2=2$. And the width?
+= $\left[4\ln x\right]_1^{e^2}=8$, the width is $e^2-1$.
+! I(4/x,1,E**2,8)
+? Where is the average reached?
+$f(x)=x^2-2x$ on $[0,3]$. At which $x$ does $f$ have its average value? Choose all.
++ $0$
++ $2$
+- $1$
+- $3$
+* Calculate the average value first.
+= $\int_0^3(x^2-2x)\,dx=9-9=0$. So $x^2-2x=0$, $x=0$ and $x=2$. Both are in the interval.
+! I(x**2-2*x,0,3,0); root(x**2-2*x,0,2)
+? The whole way
+$v(t)=10-4t$ meters per second. Which distance is covered from $t=0$ to $t=4$, in meters?
+A 17
+* It turns around at $t=2.5$.
+= From $0$ to $2.5$: $25-12.5=12.5$. From $2.5$ to $4$: $8-12.5=-4.5$. Distance $12.5+4.5=17$.
+! I(10-4*x,0,Rational(5,2),Rational(25,2)); I(10-4*x,Rational(5,2),4,-Rational(9,2))
+? Find the position
+$v(t)=3\cos t$ and $s\!\left(\frac\pi2\right)=1$. What is $s(t)$?
++ $3\sin t-2$
+- $3\sin t+1$
+- $-3\sin t+4$
+- $3\sin t+4$
+* $\sin\frac\pi2=1$
+= $s=3\sin t+C$, $3+C=1$, $C=-2$.
+! D(3*sin(x)-2,3*cos(x)); eq(3*sin(pi/2)-2,1)
+? The highest point
+An object has the acceleration $a(t)=-4$, $v(0)=12$ and $s(0)=5$. What is the largest value of $s(t)$ for $t\ge0$?
+A 23
+* At the highest point the velocity is 0.
+= $v=12-4t$, zero at $t=3$. $s=5+12t-2t^2$, $s(3)=5+36-18=23$.
+! D(5+12*x-2*x**2,12-4*x); eq(5+36-18,23)
+? Which hour?
+Snow falls at the rate $r(t)$ centimeters per hour, $t$ hours after midnight. Which integral gives the snow that falls during the **sixth** hour?
++ $\displaystyle\int_5^6r(t)\,dt$
+- $\displaystyle\int_6^7r(t)\,dt$
+- $\displaystyle\int_0^6r(t)\,dt$
+- $\displaystyle\int_5^6r'(t)\,dt$
+* The first hour is from $0$ to $1$.
+= The sixth hour begins at $5$ and ends at $6$.
+? What is left?
+A tank contains $500$ liters. Water runs out at the rate $6t^2$ liters per hour. How many liters are left after $5$ hours?
+A 250
+* What runs out is subtracted.
+= $500-\left[2t^3\right]_0^5=500-250=250$.
+! I(6*x**2,0,5,250)
+? Lying strips in a picture
+::graph {"x":[-1,5],"y":[-2.6,2.6],"w":380,"fill":["sqrt(x)","-sqrt(x)",0,4],"curves":[{"f":"sqrt(x)","on":[0,5]},{"f":"-sqrt(x)","on":[0,5]}],"v":[4],"pts":[[4,2],[4,-2]],"alt":"The parabola x = y squared opens to the right. The vertical line x = 4 cuts it at (4, 2) and (4, -2). The region between them is colored."}
+The curve is $x=y^2$, the line is $x=4$. Which expressions give the colored area? Choose all.
++ $\displaystyle\int_{-2}^2(4-y^2)\,dy$
++ $\displaystyle\int_0^42\sqrt x\,dx$
+- $\displaystyle\int_0^4(4-y^2)\,dy$
+- $\displaystyle\int_{-2}^2(y^2-4)\,dy$
+- $\displaystyle\int_0^4\sqrt x\,dx$
+* Lying strips: right minus left, bounds are heights. Upright strips: from $-\sqrt x$ to $\sqrt x$.
+= Both right answers have the value $\frac{32}{3}$. The last one is only the upper half.
+! I(4-x**2,-2,2,Rational(32,3)); I(2*sqrt(x),0,4,Rational(32,3))
+? Two parabolas
+What is the area between $y=4x-x^2$ and $y=x^2-4x$?
++ $\dfrac{64}{3}$
+- $0$
+- $\dfrac{32}{3}$
+- $\dfrac{128}{3}$
+* Top minus bottom: minus a negative number.
+= They meet at $0$ and $4$. $\int_0^4(8x-2x^2)\,dx=64-\frac{128}{3}=\frac{64}{3}$.
+! root(8*x-2*x**2,0,4); I(8*x-2*x**2,0,4,Rational(64,3))
+? Given ends
+What is the area between $y=\cos x$ and $y=-1$ from $x=0$ to $x=\pi$?
+A $\pi$
+* Cosine is never below $-1$.
+= $\int_0^\pi(\cos x+1)\,dx=\left[\sin x+x\right]_0^\pi=\pi$.
+! I(cos(x)+1,0,pi,pi)
+? Three crossings
+What is the whole area between $y=x^3$ and $y=16x$?
+A 128
+* Don't divide by $x$. There are three crossings.
+= They cross at $-4$, $0$ and $4$. $\int_0^4(16x-x^3)\,dx=128-64=64$, and the left piece is just as large.
+! root(x**3-16*x,-4,0,4); I(16*x-x**3,0,4,64)
+? A constant height
+The base lies between $y=2x-x^2$ and the x-axis. The cross sections perpendicular to the x-axis are rectangles with the height $5$. What is the volume?
++ $\dfrac{20}{3}$
+- $\dfrac43$
+- $\dfrac{16}{3}$
+- $\dfrac{100}{3}$
+* Area of the base times the height.
+= $5\int_0^2(2x-x^2)\,dx=5\cdot\frac43=\frac{20}{3}$.
+! I(2*x-x**2,0,2,Rational(4,3))
+? Find the mistake
+Half circles stand on a base with the strip $s=6-2x$ (from $0$ to $3$), diameter in the base. Someone writes $V=\dfrac\pi2\displaystyle\int_0^3(6-2x)^2\,dx$. What is wrong?
++ The strip is the diameter. The radius is $\dfrac{6-2x}{2}$.
+- The square must be outside the integral.
+- A half circle has the area $\pi r^2$.
+- The bounds must be $0$ and $6$.
+- Nothing is wrong.
+* What is the radius of a circle with the diameter $s$?
+= With $r=3-x$: $\frac\pi2\int_0^3(3-x)^2\,dx=\frac{9\pi}{2}$. The written integral is four times as large.
+! I((3-x)**2,0,3,9); I((6-2*x)**2,0,3,36)
+? A disc with three terms
+$y=x^2+1$ from $0$ to $1$ turns around the x-axis. What is the volume?
++ $\dfrac{28\pi}{15}$
+- $\dfrac{6\pi}{5}$
+- $\dfrac{16\pi}{9}$
+- $\dfrac{4\pi}{3}$
+* $(x^2+1)^2=x^4+2x^2+1$
+= $\pi\left(\frac15+\frac23+1\right)=\frac{28\pi}{15}$. Without the middle term it would be $\frac{6\pi}{5}$.
+! I((x**2+1)**2,0,1,Rational(28,15)); I(x**4+1,0,1,Rational(6,5)); I(x**2+1,0,1,Rational(4,3))
+? A root around sine
+$y=\sqrt{\sin x}$ from $0$ to $\pi$ turns around the x-axis. What is the volume?
+A $2\pi$
+* The root disappears when you square.
+= $\pi\int_0^\pi\sin x\,dx=2\pi$.
+! I(sin(x),0,pi,2)
+? Around the y-axis
+The region under $y=x^3$ (above the x-axis) from $x=0$ to $x=1$ turns around the **y-axis**. Which integral gives the volume?
++ $\pi\displaystyle\int_0^1\left(1-y^{2/3}\right)dy$
+- $\pi\displaystyle\int_0^1y^{2/3}\,dy$
+- $\pi\displaystyle\int_0^1x^6\,dx$
+- $\pi\displaystyle\int_0^1\left(1-y^{1/3}\right)^2dy$
+* The region lies between the curve and the line $x=1$. So there is a hole.
+= Far: $x=1$. Near: $x=y^{1/3}$. $R^2-r^2=1-y^{2/3}$. The value is $\frac{2\pi}{5}$.
+! I(1-x**Rational(2,3),0,1,Rational(2,5))
+? A line above
+The region between $y=x^2$ and $y=4$ turns around the line $y=5$. Which integral gives the volume?
++ $\pi\displaystyle\int_{-2}^2\left((5-x^2)^2-1\right)dx$
+- $\pi\displaystyle\int_{-2}^2\left(1-(5-x^2)^2\right)dx$
+- $\pi\displaystyle\int_{-2}^2(4-x^2)^2\,dx$
+- $\pi\displaystyle\int_{-2}^2\left(16-x^4\right)dx$
+- $\pi\displaystyle\int_{-2}^2\left((5-x^2)^2-16\right)dx$
+* How far is $y=4$ from $y=5$?
+= $R=5-x^2$, $r=5-4=1$. Between the region and the axis there is a gap of $1$.
+? With the calculator
+$v(t)=e^{\sin t}-1.5$ meters per second. What is the total distance from $t=0$ to $t=4$, with two decimals? (Radians, calculator.)
+A 2.64
+* The absolute value belongs inside the integral.
+= `fnInt(abs(e^(sin(X))-1.5),X,0,4)`. The displacement is only about 0.80.
+! import mpmath as mp; v=lambda t:mp.exp(mp.sin(t))-1.5; p=mp.findroot(v,.4); q=mp.findroot(v,2.7); near(mp.quad(v,[p,q])-mp.quad(v,[0,p])-mp.quad(v,[q,4]),2.64,.005); near(mp.quad(v,[0,p,q,4]),0.80,.005)

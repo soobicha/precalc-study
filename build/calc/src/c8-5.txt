@@ -1,0 +1,185 @@
+Calculus 1, unit 8, lesson 5 from scratch: strips that lie down
+Some regions are awkward with upright strips: the top changes in the middle, or the curve is given as $x=\ldots$ instead of $y=\ldots$. Then let the strips lie. Everything from the last lesson stays, only the two letters change their roles. Two videos, one practice set.
+
+The one idea behind the whole lesson: **a lying strip has the length “right minus left” and the thickness $dy$. Everything is written with $y$, and the bounds are heights.**
+
+$$ A=\int_c^d\left(\text{right}-\text{left}\right)dy
+
+**Where you will use this.** In statistics you often read a curve from the side: “for which value is the probability 0.9?” The mean waiting time or mean survival time is an area that you can add up from the bottom or from the side.
+
+@fig idea | The same region twice. Left: upright strips, the top changes, two integrals. Right: lying strips, one integral.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Solve $y=\sqrt x$ for $x$.
+
+(b) Solve $y=6-x$ for $x$.
+
+(c) $\int_1^{e^2}\frac8y\,dy$?
+
+(d) Which value is further to the right: $-3$ or $-1$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $x=y^2$, for $y\ge0$. Precalculus, inverse functions.
+=> (b) $x=6-y$
+=> (c) $\left[8\ln y\right]_1^{e^2}=8\cdot2-0=16$. Lesson 6.11.
+=> (d) $-1$. Right means larger.
+
+## Step 1. Why lying strips?
+
+In lesson 8.4 the region between $y=\sqrt x$, $y=6-x$ and the x-axis needed two integrals, $\frac{16}{3}+2=\frac{22}{3}$, because the top changes at $x=4$.
+
+Now with a lying strip at the height $y$. On the left it begins at the root, on the right it ends at the line. This is so for every height from 0 to 2. Nothing changes in the middle.
+
+@anim uc8l5_strip | **Watch it move: the lying strip climbs.** | A strip from the root curve to the line. It climbs from 0 to 2, and the area grows up to 22/3
+
+$$ \int_0^2\left((6-y)-y^2\right)dy=\left[6y-\frac{y^2}{2}-\frac{y^3}{3}\right]_0^2=12-2-\frac83=\frac{22}{3}
+
+The same number as before, with one integral.
+
+?? A strip at the height $y=1$: where does it begin, where does it end, how long is it?
+=> It begins at $x=1^2=1$ and ends at $x=6-1=5$. Length 4.
+
+## Step 2. Rewriting everything with y
+
+| Upright strip | Lying strip |
+| --- | --- |
+| thickness $dx$ | thickness $dy$ |
+| curves as $y=\ldots$ | curves as $x=\ldots$ |
+| top minus bottom | right minus left |
+| bounds: from left to right | bounds: from the bottom to the top |
+
+@fig map | A lying strip with four labels: left end, right end, thickness dy, height y.
+
+!! the bounds are y-values. | The line ends at $x=6$, but in the integral with $dy$ you don't see any 6 as a bound. The region is 2 high, so from 0 to 2.
+
+?? The region goes from the point $(1,3)$ to the point $(5,7)$. Which bounds belong to $dy$?
+=> 3 and 7
+
+## Step 3. A curve and the y-axis
+
+The y-axis is the curve $x=0$. If the curve is to the right of it, the length is simply the x-value.
+
+**Example.** The area between $x=6y-y^2$ and the y-axis, from $y=1$ to $y=4$:
+
+$$ \int_1^4(6y-y^2)\,dy=\left[3y^2-\frac{y^3}{3}\right]_1^4=\left(48-\frac{64}{3}\right)-\left(3-\frac13\right)=45-21=24
+
+@fig yaxis | The curve x = 6y − y², a parabola that opens to the left. The area between it and the y-axis from y = 1 to y = 4.
+
+**Example.** $y=\frac8x$ and the y-axis, from $y=1$ to $y=e^2$. The curve is given as $y=\ldots$, so solve first: $x=\frac8y$. Then $\int_1^{e^2}\frac8y\,dy=16$.
+
+!! first solve, then integrate. | $\int_1^{e^2}\frac8x\,dy$ makes no sense: with $dy$ there may be no $x$ left.
+
+?? $y=x^3$ and the y-axis, from $y=0$ to $y=8$. Which integral?
+=> $x=\sqrt[3]y$, so $\int_0^8y^{1/3}\,dy=\frac34\cdot16=12$
+
+## Step 4. Two curves
+
+**Example.** The area between $x=y^2-3$ and $x=2y$.
+
+1. **Where do they meet?** $y^2-3=2y$, $y^2-2y-3=0$, $(y-3)(y+1)=0$. So $y=-1$ and $y=3$.
+2. **Which one is on the right?** Test $y=0$: the parabola has $x=-3$, the line has $x=0$. The line is on the right.
+3. **Right minus left:** $2y-(y^2-3)=2y-y^2+3$
+4. **Integrate:** $\left[y^2-\frac{y^3}{3}+3y\right]_{-1}^3=9-\left(1+\frac13-3\right)=9+\frac53=\frac{32}{3}$
+
+@fig two | The parabola x = y² − 3 on the left and the line x = 2y on the right. They meet at y = −1 and y = 3.
+
+With upright strips you would have to solve $y=\pm\sqrt{x+3}$ and split at $x=-2$. Lying strips are much easier here.
+
+?? At the height $y=1$: how long is the strip?
+=> Right 2, left $-2$. Length 4.
+
+## Step 5. If you prefer to see it upright
+
+@anim uc8l5_flip | **Watch it move: swap x and y.** | The region is mirrored at the diagonal. The lying strip becomes an upright one, right becomes top. The area stays the same
+
+If you swap the two letters, the picture is mirrored at the line $y=x$. Lengths and areas stay the same. So $\int_{-1}^3(2y-y^2+3)\,dy$ is the same number as $\int_{-1}^3(2x-x^2+3)\,dx$. You may calculate as in lesson 8.4.
+
+**With a substitution.** Area between $x=\frac{12y}{(y^2+1)^2}$ and the y-axis from 0 to 2: $u=y^2+1$, $du=2y\,dy$, bounds 1 and 5:
+
+$$ \int_1^5\frac{6}{u^2}\,du=\left[-\frac6u\right]_1^5=-\frac65+6=\frac{24}{5}
+
+?? In $x=y\,e^{y^2}$, what is $u$?
+=> $u=y^2$, $du=2y\,dy$
+
+## Step 6. Which strips are better?
+
+| Situation | Strips |
+| --- | --- |
+| curves given as $y=\ldots$, top and bottom stay | upright, $dx$ |
+| curves given as $x=\ldots$ | lying, $dy$ |
+| the top changes, but left and right don't | lying, $dy$ |
+| you can't solve for $x$ | upright, $dx$, and split |
+
+Both ways are allowed and give the same area. If you have time, one is a good test for the other.
+
+?? The region between $x=y^2$ and $x=4$. How many integrals with $dy$, how many with $dx$?
+=> One each. $dy$: $\int_{-2}^2(4-y^2)\,dy$. $dx$: top $\sqrt x$, bottom $-\sqrt x$, $\int_0^42\sqrt x\,dx$. Both $\frac{32}{3}$.
+
+## Step 7. The practice set
+
+You see a picture with two curves $x=\ldots$ and a colored region. Read the bounds on the **y-axis** or set the curves equal. Test one height: which curve is on the right? Then integrate.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| Length of the strip | right minus left |
+| Everything in the letter | $y$ |
+| Bounds | lowest and highest height |
+| y-axis | the curve $x=0$ |
+
+## Check yourself
+
+1. Area between $x=4y-y^2$ and the y-axis
+=> Zeros $y=0$ and 4. $\left[2y^2-\frac{y^3}{3}\right]_0^4=32-\frac{64}{3}=\frac{32}{3}$
+
+2. Area between $x=y^2$ and the y-axis from $y=0$ to 3
+=> 9
+
+3. Area between $x=e^y$ and the y-axis from $y=0$ to 1
+=> $e-1\approx1.72$
+
+4. Area between $y=\ln x$, the two axes and the line $y=1$
+=> $x=e^y$, $\int_0^1e^y\,dy=e-1$. The same area as in question 3.
+
+5. Area between $x=y^2$ and $x=y+2$
+=> $y=-1$ and 2. $\left[\frac{y^2}{2}+2y-\frac{y^3}{3}\right]_{-1}^2=\frac{10}{3}+\frac76=\frac92$
+
+6. Area between $x=8-y^2$ and $x=y^2$
+=> $y=\pm2$. $\int_{-2}^2(8-2y^2)\,dy=\frac{64}{3}$
+
+7. Area between $x=y^2-4$ and the y-axis
+=> The curve is on the left. $\int_{-2}^2(0-(y^2-4))\,dy=\frac{32}{3}$
+
+8. Area between $x=\frac3y$ and the y-axis from $y=1$ to $e$
+=> 3
+
+9. Area between $x=y$ and $x=y^3$ for $y\ge0$
+=> $\int_0^1(y-y^3)\,dy=\frac12-\frac14=\frac14$
+
+10. Region between $y=x^2$, the y-axis and $y=9$ (right side). With $dy$?
+=> $\int_0^9\sqrt y\,dy=\frac23\cdot27=18$
+
+11. The same with $dx$?
+=> Top 9, bottom $x^2$: $\int_0^3(9-x^2)\,dx=27-9=18$
+
+12. $x=3$ is on the right, $x=y^2-6y+8$ on the left. Bounds?
+=> $y^2-6y+5=0$, so $y=1$ and $y=5$
+
+13. **Health.** At the height $p$ a survival curve has the value $t(p)$: at this time the share $p$ is still alive. $t(p)=10(1-p)$ years. What is the area from $p=0$ to 1, and what does it mean?
+=> $\left[10p-5p^2\right]_0^1=5$. The mean survival time is 5 years.
+
+14. **Machine learning.** The threshold as a function of the share $q$ of the data below it is $x(q)=q^2$. What is the average of $x$ over all $q$ from 0 to 1?
+=> $\int_0^1q^2\,dq=\frac13$. Adding up from the side gives the mean of the data.
+
+15. **Choose all that apply.** Which integrals give the area between $y=x^2$ and $y=4$? (A) $\int_{-2}^2(4-x^2)\,dx$ (B) $\int_0^42\sqrt y\,dy$ (C) $\int_0^4\sqrt y\,dy$ (D) $\int_{-2}^22\sqrt y\,dy$ (E) $2\int_0^2(4-x^2)\,dx$
+=> A, B and E. All three are $\frac{32}{3}$.
+
+16. **Find the mistake.** “Area between $x=y^2$ and $x=9$: they meet at $x=9$, so $\int_0^9(9-y^2)\,dy$.”
+=> The bounds must be heights: $y=\pm3$. $\int_{-3}^3(9-y^2)\,dy=36$.
+
+17. **Mixed review (unit 8, lesson 1).** What is the average value of $3\sqrt x$ on $[0,4]$?
+=> $\frac14\cdot\left[2x^{3/2}\right]_0^4=\frac{16}{4}=4$
+
+**Ready for the practice set?** You need one lying strip and two questions: where does it end on the right, where on the left?

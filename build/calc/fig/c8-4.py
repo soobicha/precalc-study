@@ -1,0 +1,18 @@
+from math import *
+f=lambda x:4*x-x*x; g=lambda x:x
+p=P((0,4.4),(0,4.8),None,step=1,ystep=1).area(f,0,3,B,g=g).rect(1.42,1.5,.16,f(1.5)-1.5,'#fbe3cd',O,2.2).f(f,B,0,4,lw=3.2).f(g,G,0,3.7,lw=3).pt(0,0,None,c=K).pt(3,3,None,c=K).txt(2.9,4.1,r'$y=4x-x^2$',c=B,fs=16).txt(4.05,3.45,r'$y=x$',c=G,fs=16).arr((.62,3.7),(1.4,3.0),O,2).txt(.62,4.05,'top − bottom',c=O,fs=15).txt(1.52,.55,r'width $dx$',c=O,fs=15)
+fig(1,'idea','One strip: height top minus bottom, width $dx$.',[p],w=6.4,h=4.2)
+h=lambda x:x*x-4*x
+p=P((0,6.6),(-7.4,13),None,step=1,ystep=4).area(h,0,4,R).area(h,4,6,G).f(h,B,0,6,lw=3.2).txt(2,-6,r'$-\frac{32}{3}$',c=R,fs=22).txt(5.72,1.6,r'$+\frac{32}{3}$',c=G,fs=16,ha='right').txt(4.2,8,r'$y=x^2-4x$',c=B,fs=16)
+fig(2,'below','The integral from 0 to 6 is 0. The area is $\\frac{64}{3}$.',[p],w=6.2,h=3.7)
+Q=[]
+for s,t in((0,'above'),(-2,'across'),(-5,'below')):
+    F=lambda x,s=s:4*x-x*x+s; Gg=lambda x,s=s:x+s
+    Q.append(P((0,3.9),(-5.4,4.6),t,step=1,ystep=2).area(F,0,3,B,g=Gg).rect(.92,1+s,.16,2,'#fbe3cd',O,2.2).f(F,B,0,3.6,lw=2.8).f(Gg,G,0,3.5,lw=2.6).txt(1.25,2+s-.12,'2',c=O,fs=17,ha='left'))
+fig(3,'shift','$3-1=2$, $\\;1-(-1)=2$, $\\;-2-(-4)=2$. The strip keeps its height.',Q,w=9.6,h=3.7)
+p=P((-.2,5),(-1.4,1.5),None,step=9,ystep=1,xt=[(pi/4,r'$\frac{\pi}{4}$'),(pi,r'$\pi$'),(5*pi/4,r'$\frac{5\pi}{4}$')]).area(sin,pi/4,5*pi/4,B,g=cos).f(sin,B,0,4.8,lw=3).f(cos,G,0,4.8,lw=3).pt(pi/4,sin(pi/4),None).pt(5*pi/4,sin(5*pi/4),None).txt(2.1,1.18,r'$\sin x$ (top)',c=B,fs=15).txt(1.35,-.85,r'$\cos x$ (bottom)',c=G,fs=15)
+fig(4,'trig',r'Area $2\sqrt{2}\approx2.83$.',[p],w=6.4,h=3.2)
+r=sqrt; l=lambda x:6-x
+a=P((0,6.8),(0,6.8),'up to the y-axis',step=1,ystep=2).area(l,0,4,B,g=r).f(r,G,0,6.5,lw=3).f(l,B,0,6,lw=3).pt(4,2,None).txt(1.35,3,r'$\frac{32}{3}$',c=B,fs=22)
+b=P((0,6.8),(0,6.8),'down to the x-axis',step=1,ystep=2).area(r,0,4,G).area(l,4,6,O).f(r,G,0,6.5,lw=3).f(l,B,0,6,lw=3).dash((4,0),(4,2),K).pt(4,2,None).txt(2.6,.72,r'$\frac{16}{3}$',c=G,fs=18).txt(4.55,.6,'2',c=O,fs=17).txt(2.6,4.5,r'$6-x$',c=B,fs=15).txt(6.0,3.0,r'$\sqrt{x}$',c=G,fs=15)
+fig(5,'corner','The same two curves, two different regions.',[a,b],w=8.6,h=4)

@@ -1,0 +1,182 @@
+Calculus 1, unit 8, lesson 7 from scratch: volumes from slices, squares and rectangles
+A loaf of bread is a sum of slices. If you know the area of each slice and its thickness, you know the volume. This works for solids that no formula covers. In this lesson the slices are squares and rectangles. The hard part is not the integral but the picture in your head, so there are many pictures here. Three videos, two practice sets.
+
+The one idea behind the whole lesson: **volume of a slice = area of the slice times its thickness. The integral adds up all slices.**
+
+$$ V=\int_a^bA(x)\,dx
+
+**Where you will use this.** A CT or MRI scan does exactly this: it measures the area of an organ or a tumor in each slice, and the software multiplies by the distance between the slices and adds.
+
+@fig idea | A solid that lies on a flat base. The base is the region under y = √x from 0 to 4. Square slices stand on it, small on the left and larger to the right.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) A slice of cheese has the area 20 cm$^2$ and is 0.5 cm thick. What is its volume?
+
+(b) $\left(\sqrt x\right)^2$?
+
+(c) $\left(3x-x^2\right)^2$?
+
+(d) The region lies between $y=4x-x^2$ (top) and $y=x$ (bottom). How long is the upright strip at $x=1$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $20\cdot0.5=10$ cm$^3$
+=> (b) $x$, for $x\ge0$
+=> (c) $9x^2-6x^3+x^4$. The middle term is $-2\cdot3x\cdot x^2$. Don't square only the two terms.
+=> (d) $3-1=2$. Lesson 8.4.
+
+## Step 1. How to read such a text
+
+“The base of a solid is the region between $y=\sqrt x$, the x-axis and $x=4$. The cross sections perpendicular to the x-axis are squares. What is the volume?”
+
+| Words | What they mean |
+| --- | --- |
+| base | the region that lies flat on the table |
+| cross section | the surface that you see when you cut |
+| perpendicular to the x-axis | you cut across the x-axis, so each cut has one fixed $x$ |
+| are squares | on each cut stands a square, and its lower side lies in the base |
+
+@fig views | Left: the base from above, with one strip at x = 2.5. Its length is s. Right: the slice from the front, a square with the side s and the area s².
+
+The strip in the base is the same one as in lesson 8.4. There you added its length. Here a whole surface stands on it.
+
+!! the region is not the solid. | You see the region from above. The solid rises out of the paper, toward you. The height isn't in the drawing. It is in the text: “squares”.
+
+?? Perpendicular to the x-axis: is the thickness $dx$ or $dy$?
+=> $dx$. You walk along the x-axis from one cut to the next.
+
+## Step 2. The three steps
+
+1. **Length of the strip:** $s=\text{top}-\text{bottom}=\sqrt x$
+2. **Area of the slice:** square, so $A=s^2=\left(\sqrt x\right)^2=x$
+3. **Integrate:** $V=\int_0^4x\,dx=\left[\frac{x^2}{2}\right]_0^4=8$
+
+@anim uc8l7_build | **Watch it move: slice after slice.** | The square slices appear from left to right. Next to it the front view of the newest slice, its side, its area, and the volume so far
+
+!! first the area, then the integral. | $\left(\int_0^4\sqrt x\,dx\right)^2=\left(\frac{16}{3}\right)^2$ is the area of the base, squared. That is not a volume. The square belongs inside the integral.
+
+?? The base is the region under $y=3-x$ from 0 to 3, square slices perpendicular to the x-axis. Which integral?
+=> $\int_0^3(3-x)^2\,dx=9$
+
+## Step 3. A base between two curves
+
+The base lies between $y=4x-x^2$ and $y=x$, from 0 to 3. Squares again.
+
+1. $s=(4x-x^2)-x=3x-x^2$
+2. $A=(3x-x^2)^2=9x^2-6x^3+x^4$
+3. $V=\int_0^3(9x^2-6x^3+x^4)\,dx=\left[3x^3-\frac{3x^4}{2}+\frac{x^5}{5}\right]_0^3=81-121.5+48.6=8.1$
+
+!! subtract first, then square. | $(\text{top}-\text{bottom})^2$, not $\text{top}^2-\text{bottom}^2$. The side of the square is the whole strip. (In lesson 8.11 the other order comes, for another solid.)
+
+?? Top $5$, bottom $x^2$, squares. What is $A(x)$?
+=> $(5-x^2)^2=25-10x^2+x^4$
+
+## Step 4. Rectangles: the height is told separately
+
+The base is the same as in Step 3. Now the slices are rectangles.
+
+@fig three | The same base three times with different slices: squares, rectangles with the height 2, rectangles with the height x.
+
+| Slices | $A(x)$ | Volume |
+| --- | --- | --- |
+| squares | $(3x-x^2)^2$ | $8.1$ |
+| rectangles with the height 2 | $(3x-x^2)\cdot2$ | $2\cdot4.5=9$ |
+| rectangles with the height $x$ | $(3x-x^2)\cdot x=3x^2-x^3$ | $27-\frac{81}{4}=6.75$ |
+
+@anim uc8l7_heights | **Watch it move: one base, three solids.** | The base stays. The slices change from squares to the height 2 and to the height x, and the volume changes with them
+
+With a constant height the volume is the area of the base times the height, as for a box or a cylinder. With the height $x$ the slices are low on the left and high on the right.
+
+?? Base under $y=6-x$ from 0 to 6, rectangles with the height $x$. What is $A(x)$?
+=> $(6-x)\cdot x=6x-x^2$. The volume is 36.
+
+## Step 5. Cuts perpendicular to the y-axis
+
+Now you cut at a fixed height $y$. The strip lies, as in lesson 8.5: right minus left, all with $y$, thickness $dy$.
+
+**Example.** The base lies between $y=4-x^2$, the x-axis and the y-axis, for $x\ge0$. Squares, perpendicular to the y-axis.
+
+@fig cuty | Left: the base from above with a lying strip from the y-axis to the curve. Right: the solid with square slices.
+
+1. Solve: $x^2=4-y$, $x=\sqrt{4-y}$. That is the length $s$ (the left end is 0).
+2. $A(y)=\left(\sqrt{4-y}\right)^2=4-y$
+3. $V=\int_0^4(4-y)\,dy=16-8=8$
+
+**Rectangles with the height $y$.** The base lies between $y=6-2x$ and both axes. Cuts perpendicular to the y-axis, height $y$. Solve: $x=\frac{6-y}{2}$. So $A(y)=\frac{6-y}{2}\cdot y=3y-\frac{y^2}{2}$ and
+
+$$ V=\int_0^6\left(3y-\frac{y^2}{2}\right)dy=\left[\frac{3y^2}{2}-\frac{y^3}{6}\right]_0^6=54-36=18
+
+!! “perpendicular to the y-axis” means $dy$. | Many people read “y” and take top minus bottom. Draw the cut: it crosses the y-axis, so the strip lies.
+
+?? Base between $y=x^3$, the y-axis and $y=8$, squares perpendicular to the y-axis. What is $A(y)$?
+=> $x=y^{1/3}$, $A(y)=y^{2/3}$
+
+## Step 6. The two practice sets
+
+In the first set the picture is given and you choose or write the integral. In the second one only the text is given. Then draw the base first, also if it is only a small sketch. In many questions you don't have to calculate the integral, only to set it up. Read what is asked.
+
+A test for your integral: the thickness, the variable and the bounds must belong together. $dx$ with x-bounds, $dy$ with y-bounds.
+
+## Summary
+
+| Step | What |
+| --- | --- |
+| 1 | Draw the base and one strip. Across the x-axis: upright, $dx$. Across the y-axis: lying, $dy$. |
+| 2 | Length of the strip $s$ |
+| 3 | Area: $s^2$, or $s$ times the given height |
+| 4 | $V=\int A$ |
+
+## Check yourself
+
+1. Base under $y=2x$ from 0 to 3, squares perpendicular to the x-axis
+=> $\int_0^34x^2\,dx=36$
+
+2. Base under $y=x^2$ from 0 to 2, squares perpendicular to the x-axis
+=> $\int_0^2x^4\,dx=\frac{32}{5}$
+
+3. Base under $y=e^x$ from 0 to 1, squares perpendicular to the x-axis
+=> $\int_0^1e^{2x}\,dx=\frac{e^2-1}{2}\approx3.19$
+
+4. Base between $y=x$ and $y=x^2$, squares perpendicular to the x-axis
+=> $\int_0^1(x-x^2)^2\,dx=\frac13-\frac12+\frac15=\frac1{30}$
+
+5. The same base, rectangles with the height 6
+=> $6\cdot\frac16=1$
+
+6. The same base, rectangles with the height $x$
+=> $\int_0^1(x^2-x^3)\,dx=\frac13-\frac14=\frac1{12}$
+
+7. Base between $y=x^2$ and $y=4$, squares perpendicular to the x-axis. Set up.
+=> $\int_{-2}^2(4-x^2)^2\,dx$
+
+8. The same base, squares perpendicular to the y-axis
+=> $s=2\sqrt y$, $\int_0^44y\,dy=32$
+
+9. Base under $y=\frac1x$ from 1 to 4, squares perpendicular to the x-axis
+=> $\int_1^4\frac{1}{x^2}\,dx=1-\frac14=\frac34$
+
+10. Base: the triangle between $y=x$, the x-axis and $x=2$. Squares perpendicular to the y-axis.
+=> From $x=y$ to $x=2$: $s=2-y$. $\int_0^2(2-y)^2\,dy=\frac83$
+
+11. A box: base 3 by 5, height 4. As an integral?
+=> $\int_0^53\cdot4\,dx=60$
+
+12. Base between $y=\ln x$, the x-axis and $x=e$, squares perpendicular to the y-axis. Set up.
+=> From $x=e^y$ to $x=e$: $\int_0^1(e-e^y)^2\,dy$
+
+13. **Health.** A scan has slices every 5 mm. The areas of a tumor in five slices are 1.2, 2.5, 3.0, 2.1 and 0.8 cm$^2$. What is the volume, roughly?
+=> $0.5\cdot(1.2+2.5+3.0+2.1+0.8)=0.5\cdot9.6=4.8$ cm$^3$
+
+14. **Machine learning.** The probability of a pair $(x,y)$ is a “hill” over a region. For a fixed $x$ the cut through the hill has the area $A(x)=\frac{3}{4}x(2-x)$, $0\le x\le2$. What is the whole volume, and why must it be this number?
+=> $\frac34\left[x^2-\frac{x^3}{3}\right]_0^2=\frac34\cdot\frac43=1$. All probabilities together are 1.
+
+15. **Choose all that apply.** The base lies between $y=f(x)$ (top) and $y=g(x)$ (bottom) from $a$ to $b$. For which slices perpendicular to the x-axis is the volume right? (A) squares: $\int_a^b(f-g)^2\,dx$ (B) squares: $\int_a^b(f^2-g^2)\,dx$ (C) height 3: $3\int_a^b(f-g)\,dx$ (D) height $x$: $\int_a^bx(f-g)\,dx$ (E) height $x$: $x\int_a^b(f-g)\,dx$
+=> A, C and D. In E the $x$ would have to be inside.
+
+16. **Find the mistake.** “Base under $y=\sqrt x$ from 0 to 9, squares perpendicular to the y-axis: $\int_0^9x\,dx$.”
+=> This is the integral for cuts perpendicular to the x-axis. For the y-axis: from $x=y^2$ to $x=9$, $\int_0^3(9-y^2)^2\,dy$.
+
+17. **Mixed review (unit 8, lesson 4).** Area between $y=6-x^2$ and $y=2$?
+=> $\int_{-2}^2(4-x^2)\,dx=\frac{32}{3}$
+
+**Ready for the practice sets?** You need one strip, the surface that stands on it, and its thickness.
