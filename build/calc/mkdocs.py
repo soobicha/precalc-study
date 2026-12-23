@@ -1,6 +1,6 @@
 r"""python3 calc/mkdocs.py OUT [c1-1 ...]: guide text (md/<key>.md) -> OUT/<key>.json, the blocks of a tab in a Claude Doc.
 A Claude Doc typesets displayed formulas only, so a formula inside a sentence becomes text: x², x₀, and real superscripts and subscripts where no such sign exists;
-long fraction formulas at the end of a line get a displayed line of their own (function big).  Figures: OUT/blobs.txt gives the blob id of each picture
+long fraction formulas at the end of a line get a displayed line of their own (function big).  A path to a .md file works in place of a key (lesson plans, start pages).  Figures: OUT/blobs.txt gives the blob id of each picture
 ("uc1l1-f1 blob/...", one per line); a picture without an id stops the run.  Animations become a link to the app."""
 import re,sys,os,json,glob
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); APP='https://soobicha.github.io/precalc-study/'
@@ -242,11 +242,11 @@ def inline(s,bold=False,ital=False):
         elif x.startswith('**') and x.endswith('**') and len(x)>4: o+=inline(x[2:-2],True,ital)
         elif x[0]=='*' and x[-1]=='*' and len(x)>2: o+=inline(x[1:-1],bold,True)
         elif re.fullmatch(r'\[[^\]]+\]\([^)\s]+\)',x):
-            a,u=re.fullmatch(r'\[([^\]]+)\]\(([^)\s]+)\)',x).groups(); o.append(T(a,([M['b']] if bold else [])+[{'type':'link','href':u}]))
+            a,u=re.fullmatch(r'\[([^\]]+)\]\(([^)\s]+)\)',x).groups(); o.append({'type':'mention','attrs':{'ref':u}} if u.startswith('file/') else T(a,([M['b']] if bold else [])+[{'type':'link','href':u}]))
         else: o.append(T(re.sub(r'\\([$*_#\[\]|])',r'\1',x.replace('&#91;','[').replace('&amp;','&').replace('&lt;','<').replace('&gt;','>')),([M['b']] if bold else [])+([M['i']] if ital else [])))
     r=[]
     for t in o:  # neighbours with the same marks become one piece
-        if r and r[-1].get('marks')==t.get('marks'): r[-1]['text']+=t['text']
+        if r and 'text' in r[-1] and 'text' in t and r[-1].get('marks')==t.get('marks'): r[-1]['text']+=t['text']
         else: r.append(t)
     return r
 def para(s,**a): return {'type':'paragraph',**({'attrs':a} if a else {}),'content':inline(s)}
@@ -319,13 +319,13 @@ def check(k,x,incode=False):  # nothing of the source's own signs may be left in
         if x.get('type')=='text' and not incode and {'type':'code'} not in x.get('marks',[]): assert not re.search(r'\\|\*\*|&#|\{|\}|(?<!\w)\*\w|\$(?!\d)',x['text']),(k,x['text'])
         for y in x.values(): check(k,y,x.get('type')=='codeBlock')
 if __name__=='__main__':
-    out=sys.argv[1]; keys=sys.argv[2:] or [os.path.basename(f)[:-3] for f in glob.glob(f'{B}/md/c*.md')]; keys.sort(key=lambda k:[int(x) for x in k[1:].split('-')])
+    out=sys.argv[1]; keys=sys.argv[2:] or [os.path.basename(f)[:-3] for f in glob.glob(f'{B}/md/c*.md')]; keys.sort(key=lambda k:[int(x) for x in re.findall(r'\d+',os.path.basename(k))])
     f=f'{out}/blobs.txt'; blobs=dict(l.split() for l in open(f) if l.strip()) if os.path.exists(f) else {}
     class D(dict):
         def __missing__(s,k):
             if os.environ.get('TRY'): return 'blob/none'
             raise SystemExit(f'no blob for picture {k}')
     for k in keys:
-        t=open(f'{B}/md/{k}.md',encoding='utf8').read(); used=[]; b=clean(blocks(t.split('\n'),k,D(blobs),used)); s=json.dumps(b,ensure_ascii=False,separators=(',',':'))
+        f=k if k.endswith('.md') else f'{B}/md/{k}.md'; k=os.path.basename(f)[:-3]; t=open(f,encoding='utf8').read(); used=[]; b=clean(blocks(t.split('\n'),k,D(blobs),used)); s=json.dumps(b,ensure_ascii=False,separators=(',',':'))
         check(k,b)
         open(f'{out}/{k}.json','w',encoding='utf8').write(s); print(k,'blocks',len(b),'figures',len(used),'KB',len(s.encode())//1024,STAT); STAT.update({x:0 for x in STAT})

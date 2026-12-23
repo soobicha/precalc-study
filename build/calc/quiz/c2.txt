@@ -63,7 +63,7 @@ A river's height $H(t)$ in centimeters at the hour $t$: $H(0)=120$, $H(3)=126$, 
 ! eq(Rational(140-126,2),7); near(28/9,3.11)
 ? Where is it not differentiable?
 Use the graph of $f$. Choose all values of $x$ where $f$ is not differentiable.
-::graph {"x":[-6,7],"y":[-3,6],"w":440,"curves":[{"f":"x+5","on":[-6,-2]},{"f":"-1.5*x","on":[-2,1]},{"f":"0.5*(x-3)*(x-3)-2.0","on":[1,4]},{"f":"x-5","on":[4,7]}],"pts":[[1,-1.5],[1,0,"","o"]],"alt":"Graph of f. A line rises to a peak with a corner at (-2, 3). From there a line falls to a solid dot at (1, -1.5). A second piece starts at an open circle at (1, 0), falls to a smooth lowest point at (3, -2), climbs to (4, -1.5) and jumps to a line that starts at height -1."}
+::graph {"x":[-6,7],"y":[-3,6],"w":440,"curves":[{"f":"x+5","on":[-6,-2]},{"f":"-1.5*x","on":[-2,1]},{"f":"0.5*(x-3)*(x-3)-2.0","on":[1,4]},{"f":"x-5.5","on":[4,7]}],"pts":[[1,-1.5],[1,0,"","o"]],"alt":"Graph of f. A line rises to a peak with a corner at (-2, 3). From there a line falls to a solid dot at (1, -1.5). A second piece starts at an open circle at (1, 0), falls to a smooth lowest point at (3, -2) and climbs from there without a break or a corner."}
 + $-2$
 + $1$
 - $0$
