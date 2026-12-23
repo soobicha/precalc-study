@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""The lesson plans as Markdown, one file for each unit and one overview, for the Claude Docs copy: mkdoc.py <folder>."""
+import json, os, sys
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = json.load(open(f'{B}/app/data/plans.json')); C = json.load(open(f'{B}/app/data/course.json')); O = sys.argv[1]
+KA = 'https://www.khanacademy.org'; APP = 'https://soobicha.github.io/precalc-study/'
+dur = lambda m: f'{m} min' if m < 60 else f'{m // 60} h' + (f' {m % 60} min' if m % 60 else '')
+hrs = lambda m: f'{m / 60:.1f}'.replace('.0', '') + ' hours'
+esc = lambda s: s.replace('|', '\\|').replace('*', '\\*').replace('_', '\\_')
+nl = lambda k: k.replace('-', '.')
+by = {l['key']: l for U in C['units'] for l in U['lessons']}
+def line(l, i):
+    t = esc(i['t']); n = {'video': f"Video {i.get('n')}: ", 'practice': 'Practice: ', 'article': 'Article: '}.get(i['k'], '')
+    url = next(x['url'] for x in l['items'] if x['kind'] == 'video' and x.get('yt') == i['yt']) if i['k'] == 'video' else i.get('url')
+    if url: s = f'[{n}{t}]({KA}{url})'
+    elif i['k'] == 'check': s = f"Summary and Check yourself, the odd-numbered questions. Keep the even ones of the {D['lessons'][l['key']]['nq']} questions for the look back."
+    else: s = 'Guide, ' + t[0].lower() + t[1:].replace(', step', ' step', 1) + (': ' + (esc(i['s'][0].lower() + i['s'][1:]) if i['at'] == 'top' else esc(i['s'])) if i['s'] else '')
+    return s + (' *(skip if the warm-up was easy)*' if i.get('bg') else ' *(extra)*' if i.get('x') else '')
+def lesson(l):
+    p = D['lessons'][l['key']]; n = len(p['sit']); o = [f"## {nl(l['key'])} {l['title']}", '']
+    o += [f"{n} sitting{'s' if n > 1 else ''}, about {dur(p['m'])}" + (f" ({dur(p['short'])} without the extras)" if p['short'] < p['m'] else '') + f". [Guide]({l['guideDoc']}) · [In the app]({APP}#/lesson/{l['key']}/plan)", '']
+    o += ['**After this lesson you can**', ''] + [f'- {esc(c)}.' for c in p['can']] + ['']
+    if p['need']: o += ['**What you need before:** ' + '; '.join(esc(x['t']) + (f" (lesson {' and '.join(nl(k) for k in x['k'])})" if x['k'] else '') for x in p['need']) + '.', '']
+    o += ['| Sitting | What to do | Minutes |', '| --- | ------------------ | -: |']
+    for k, s in enumerate(p['sit']):
+        for j, i in enumerate(s): o.append(f"| {k + 1 if j == 0 else ''} | {line(l, i)} | {i['m']} |")
+    o += [f"| After | Look back: Check yourself, the even-numbered questions, about a week later | {p['later']} |"] + [f"| After | {esc(q['t'])}: {q['s']} | {q['m']} |" for q in p['quiz']]
+    return o + ['', f"**Watch out:** {esc(p['slip'])}", '', f"**You have it when** {esc(p['done'])}", '']
+tot = sum(u['m'] for u in D['units'].values()); short = sum(u['short'] for u in D['units'].values())
+for U in C['units']:
+    u = D['units'][str(U['n'])]
+    o = [f"# Unit {U['n']}: {U['title']}", '', u['about'], '', f"**Where you will use it.** {u['use']}", '', f"**How to go about it.** {u['care']}", '', f"{len(U['lessons'])} lessons, about {hrs(u['m'])} with quizzes and look backs ({hrs(u['short'])} on the short route).", '']
+    for l in U['lessons']: o += lesson(l)
+    open(f"{O}/unit{U['n']:02d}.md", 'w').write('\n'.join(o))
+o = ['# Lesson plans for Khan Academy Precalculus', '', f"One plan for each of the 89 lessons: what to do in which order, how long it takes, and how you know that you have it. Every unit has its own tab. The same plans are in the [study app]({APP}#/plan), where you can tick them off and where the dates move with you.", '', '## Time', '',
+     f"The whole course is about {tot / 60:.0f} hours, or {short / 60:.0f} hours on the short route. At 5 hours a week that is about {tot / 300:.0f} weeks, or {short / 300:.0f} weeks. The short route leaves out background steps, extra videos, articles, the smaller quizzes and the look backs. It keeps every practice set and the unit tests.", '',
+     '| Unit | Lessons | Everything | Short route | Weeks at 5 hours |', '| ---- | -: | -: | -: | -: |'] + [f"| {U['n']}. {U['title']} | {len(U['lessons'])} | {hrs(D['units'][str(U['n'])]['m'])} | {hrs(D['units'][str(U['n'])]['short'])} | {D['units'][str(U['n'])]['m'] / 300:.1f} |" for U in C['units']]
+o += ['', 'The times are estimates: 130 words a minute for the guides, 90 seconds for each question in them, the real length of the videos, 12 minutes for a practice set and about 2 minutes for a quiz question. They have not been measured on you. If your first two lessons take longer, change the hours a week in the app until the dates look right.', '', '## How a plan works', '',
+      '- Start with the warm-up. If it was easy, skip the background steps.', '- Read a step first, then watch the video that belongs to it. The plan lists them in that order.', '- Go on with 80% or more in a practice set. With less, open the step again and try the set once more tomorrow.', '- Do the odd-numbered questions of Check yourself now and the even ones about a week later. That week in between is what makes it stick.', '- Take the quizzes and the unit test from the unit pack in the app, or Khan Academy’s own ones.', '',
+      '## The order', '', 'The units are in Khan Academy’s order. You can move units 4, 5 and 8, because they do not need the unit right before them. Unit 7 needs unit 6, lesson 9.3 needs combinations from lesson 8.4, and unit 10 uses units 1, 2 and 4.', '']
+open(f'{O}/overview.md', 'w').write('\n'.join(o))
