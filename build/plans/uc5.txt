@@ -3,7 +3,7 @@ use: Training a model means finding a minimum. This unit is the smallest version
 care: The words are the hard part: relative or absolute, the place or the value, the graph of f or of f′. Say aloud which graph you are looking at before you answer.
 @c5-1
 can: say the mean value theorem in one sentence | find c with a calculation | write a complete justification
-need: c2-1: secant and tangent lines | c1-12: the intermediate value theorem | c2-4: where a derivative does not exist
+need: c2-1: secant and tangent lines | c1-16: the intermediate value theorem | c2-5: where a derivative does not exist
 go: O S1 V1 S2 S3 V2 V3 P1 / S4 S5 V4 V5 V6* P2 S6 P3 S7 S8 P4 C
 slip: The theorem needs two conditions: continuous on the closed interval, differentiable on the open one. Name both.
 done: you find c for the square root function on the interval from 0 to 9.

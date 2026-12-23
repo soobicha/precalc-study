@@ -1,0 +1,548 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 5) | Area under a rate, Riemann sums, sigma, the definite integral | c6-5 | c6-1 c6-2 c6-3 c6-4 c6-5
+> Ten questions on lessons 1 to 5. Write the width of the strips down first, every time.
+? Water from a graph
+The graph shows the rate at which water flows into a tank, in liters per minute. How many liters flow in from $x=0$ to $x=8$?
+::graph {"x":[-1,9],"y":[-1,7],"w":420,"curves":[{"f":"3*x","on":[0,2]},{"f":"6","on":[2,5]},{"f":"16-2*x","on":[5,8]}],"pts":[[0,0],[2,6],[5,6],[8,0]],"alt":"Graph of a rate. It rises in a line from (0, 0) to (2, 6), stays at 6 until x = 5, and falls in a line to (8, 0)."}
+A 33
+* A triangle, a rectangle and a triangle.
+= $\dfrac12\cdot2\cdot6+3\cdot6+\dfrac12\cdot3\cdot6=6+18+9=33$.
+! I(3*x,0,2,6); I(16-2*x,5,8,9); eq(6+18+9,33)
+? What does it mean?
+$r(t)$ is the rate at which snow melts, in grams per hour, $t$ hours after sunrise. What does $\displaystyle\int_3^7 r(t)\,dt=250$ mean?
++ From hour $3$ to hour $7$, $250$ grams of snow melted.
+- At hour $7$, $250$ grams of snow are left.
+- From hour $3$ to hour $7$ the rate grew by $250$ grams per hour.
+- In the first $7$ hours $250$ grams of snow melted.
+* The integral of a rate is a change of the amount.
+= The bounds are the start and the end. Nothing is said about how much snow there was.
+? The amount at the end
+A tank holds $40$ liters. The rate of change of its content is $r(t)$, and $\displaystyle\int_0^6 r(t)\,dt=-12$. How many liters are in the tank at $t=6$?
+A 28
+* Start plus change.
+= $40+(-12)=28$. The integral alone is only the change.
+? A left sum
+Approximate the area under $f(x)=x^2+1$ from $0$ to $6$ with a **left** Riemann sum with three equal strips.
+A 46
+* The width is $2$. The left ends are $0$, $2$ and $4$.
+= $2\,(1+5+17)=46$.
+! f=x**2+1; eq(2*(f.subs(x,0)+f.subs(x,2)+f.subs(x,4)),46)
+? Trapezoids from a table
+| $x$ | $0$ | $3$ | $5$ | $10$ |
+| --- | --- | --- | --- | --- |
+| $f(x)$ | $4$ | $6$ | $10$ | $2$ |
+
+Approximate $\displaystyle\int_0^{10}f(x)\,dx$ with three trapezoids.
+A 61
+* The strips are $3$, $2$ and $5$ wide. For each one take the average of its two heights.
+= $3\cdot5+2\cdot8+5\cdot6=15+16+30=61$.
+! eq(3*Rational(4+6,2)+2*Rational(6+10,2)+5*Rational(10+2,2),61)
+? Too large or too small?
+$f$ is increasing and concave down on $[a,b]$. Choose everything that is true.
++ The left Riemann sum is too small.
++ The right Riemann sum is too large.
++ The trapezoidal sum is too small.
+- The trapezoidal sum is too large.
+- The left Riemann sum is too large.
+* Draw a curve that rises and gets flatter. Then draw one strip of each kind.
+= Rising: the left height is the lowest, the right one the highest. Concave down: the line between two points of the curve lies below the curve.
+? Calculate the sum
+$\displaystyle\sum_{k=2}^{5}\left(k^2-1\right)$
+A 50
+* Four terms: $k=2,3,4,5$.
+= $3+8+15+24=50$.
+! eq(sum(k**2-1 for k in range(2,6)),50)
+? Write it with sigma
+Which sums are equal to $7+11+15+19+23$? Choose all.
++ $\displaystyle\sum_{n=0}^{4}(7+4n)$
++ $\displaystyle\sum_{n=1}^{5}(3+4n)$
+- $\displaystyle\sum_{n=1}^{5}(7+4n)$
+- $\displaystyle\sum_{n=0}^{5}(7+4n)$
+* Put in the first and the last value of $n$. Then count the terms.
+= The first two begin with $7$ and end with $23$. The third begins with $11$. The fourth has six terms.
+! eq(sum(7+4*n for n in range(0,5)),75); eq(sum(3+4*n for n in range(1,6)),75); eq(7+11+15+19+23,75)
+? The right sum
+Which sum is the **right** Riemann sum for $\displaystyle\int_2^8\ln x\,dx$ with $12$ equal strips?
++ $\displaystyle\sum_{i=1}^{12}0.5\ln(2+0.5i)$
+- $\displaystyle\sum_{i=0}^{11}0.5\ln(2+0.5i)$
+- $\displaystyle\sum_{i=1}^{12}0.5\ln(0.5i)$
+- $\displaystyle\sum_{i=1}^{12}\ln(2+0.5i)$
+* $\Delta x=\dfrac{8-2}{12}$. The first right end is $2+\Delta x$.
+= The second one is the left sum. The third one forgets the start $2$. The fourth one forgets the width.
+! eq(Rational(8-2,12),Rational(1,2))
+? From the limit to the integral
+$\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{1+\frac{3i}{n}}\cdot\frac3n$
++ $\displaystyle\int_1^4\sqrt x\,dx$
+- $\displaystyle\int_0^3\sqrt x\,dx$
+- $\displaystyle\int_1^3\sqrt x\,dx$
+- $\displaystyle\int_0^1\sqrt{1+3x}\,dx$
+* The width $\dfrac3n$ says how long the interval is. The inside starts at $1$.
+= Start $1$, length $3$, so the end is $4$. The last choice is three times too small, because its strips have the width $\dfrac1n$.
+! eq(integrate(sqrt(1+3*t),(t,0,1))*3,Rational(14,3)); eq(integrate(sqrt(t),(t,1,4)),Rational(14,3))
+=== quiz2 | Practice quiz 2 (lessons 6 to 8) | The area function, its derivative and its shape, properties of integrals | c6-8 | c6-6 c6-7 c6-8
+> Ten questions on lessons 6 to 8. For every question with a letter $x$ in a bound, ask first: where is it, at the top or at the bottom?
+? A value of the area function
+Here is the graph of $f$. $g(x)=\displaystyle\int_0^xf(t)\,dt$. Find $g(5)$.
+::graph {"x":[-1,6],"y":[-3,5],"w":400,"curves":[{"f":"2*x-2","on":[0,3]},{"f":"4","on":[3,5]}],"pts":[[0,-2],[3,4],[5,4]],"alt":"Graph of f. A line rises from (0, -2) through (1, 0) to (3, 4). From there the graph stays at 4 until x = 5."}
+A 11
+* From $0$ to $1$ the area lies below the axis.
+= $-1+4+8=11$.
+! I(2*x-2,0,1,-1); I(2*x-2,1,3,4); eq(-1+4+8,11)
+? The derivative at a point
+$g(x)=\displaystyle\int_1^x\frac{t^2+5}{t+1}\,dt$. Find $g'(3)$.
+A 3.5
+* You don't need the integral.
+= $g'(x)=\dfrac{x^2+5}{x+1}$, so $g'(3)=\dfrac{14}{4}=3.5$.
+! near(14/4,3.5)
+? A power in the upper bound
+$F(x)=\displaystyle\int_0^{x^4}\sqrt{1+t^2}\,dt$. What is $F'(x)$?
++ $4x^3\sqrt{1+x^8}$
+- $\sqrt{1+x^8}$
+- $4x^3\sqrt{1+x^2}$
+- $4x^3\sqrt{1+x^6}$
+* Put the bound in for $t$. Then multiply by the derivative of the bound.
+= $t^2$ becomes $\left(x^4\right)^2=x^8$, and the derivative of $x^4$ is $4x^3$.
+! X=Symbol('X',positive=True); eq(diff(integrate(sqrt(1+t**2),(t,0,X**4)),X),4*X**3*sqrt(1+X**8))
+? The right reason
+$g(x)=\displaystyle\int_0^xf(t)\,dt$. $g$ has a relative maximum at $x=5$. Which reason is correct?
++ $f$ changes from positive to negative at $5$.
+- $f(5)=0$
+- $f$ has a relative maximum at $5$.
+- $f$ is decreasing at $5$.
+* $f$ is the derivative of $g$.
+= $f(5)=0$ alone is not enough, the sign must change. A maximum of $f$ gives an inflection point of $g$.
+? The shape of g
+$f$ is positive and decreasing on $(2,6)$, and $g(x)=\displaystyle\int_0^xf(t)\,dt$. Choose everything that is true on $(2,6)$.
++ $g$ is increasing.
++ $g$ is concave down.
+- $g$ is decreasing.
+- $g$ is concave up.
+- $g$ has a relative maximum.
+* Positive tells one thing, decreasing another.
+= $g'=f>0$: increasing. $g''=f'<0$: concave down. There is no change of sign of $f$, so no maximum.
+? A half circle
+$\displaystyle\int_{-5}^{5}-\sqrt{25-x^2}\,dx$
++ $-\dfrac{25\pi}{2}$
+- $-25\pi$
+- $\dfrac{25\pi}{2}$
+- $-\dfrac{5\pi}{2}$
+* $y=-\sqrt{25-x^2}$ is the lower half of a circle.
+= Radius $5$, half of the area $25\pi$, below the axis.
+! I(-sqrt(25-x**2),-5,5,-25*pi/2)
+? Put together
+$\displaystyle\int_2^6f(x)\,dx=9$ and $\displaystyle\int_2^6g(x)\,dx=-4$. Find $\displaystyle\int_2^6\left(f(x)-3g(x)+2\right)dx$.
+A 29
+* The $2$ is a rectangle over an interval of the length $4$.
+= $9-3\cdot(-4)+2\cdot4=9+12+8=29$.
+? A missing piece
+$\displaystyle\int_1^4f(x)\,dx=6$ and $\displaystyle\int_1^{10}f(x)\,dx=2$. Find $\displaystyle\int_{10}^4f(x)\,dx$.
+A 4
+* First from $4$ to $10$. Then turn around.
+= $\displaystyle\int_4^{10}=2-6=-4$. Turned around: $4$.
+? x at the bottom
+$F(x)=\displaystyle\int_x^2e^{-t^2}dt$. What is $F'(x)$?
++ $-e^{-x^2}$
+- $e^{-x^2}$
+- $2xe^{-x^2}$
+- $e^{-4}-e^{-x^2}$
+* Turn the bounds around first.
+= $F(x)=-\displaystyle\int_2^xe^{-t^2}dt$. The constant bound $2$ plays no role.
+! eq(diff(integrate(exp(-t**2),(t,x,2)),x),-exp(-x**2))
+? x in both bounds
+$F(x)=\displaystyle\int_x^{x^3}\cos t\,dt$. What is $F'(x)$?
++ $3x^2\cos\left(x^3\right)-\cos x$
+- $\cos\left(x^3\right)-\cos x$
+- $3x^2\cos\left(x^3\right)+\cos x$
+- $3x^2\cos\left(x^3\right)$
+* Top minus bottom, each one with the derivative of its bound.
+= The top gives $\cos(x^3)\cdot3x^2$, the bottom gives $\cos x\cdot1$ with a minus.
+! eq(diff(integrate(cos(t),(t,x,x**3)),x),3*x**2*cos(x**3)-cos(x))
+=== quiz3 | Practice quiz 3 (lessons 9 and 10) | The theorem as F(b) − F(a), the reverse power rule | c6-10 | c6-9 c6-10
+> Nine questions on lessons 9 and 10. Check every antiderivative by differentiating it.
+? F is given
+$F(x)=x^3-5x+1$ and $f(x)=F'(x)$. Find $\displaystyle\int_{-2}^1f(x)\,dx$.
+A −6
+* $F(1)-F(-2)$. Put the second value into parentheses.
+= $(1-5+1)-(-8+10+1)=-3-3=-6$.
+! F=x**3-5*x+1; eq(F.subs(x,1)-F.subs(x,-2),-6)
+? Back to F
+$F'=f$, $F(3)=10$ and $\displaystyle\int_3^8f(x)\,dx=-6.5$. Find $F(8)$.
+A 3.5
+* $F(8)-F(3)=-6.5$
+= $F(8)=10-6.5=3.5$.
+? Which antiderivative?
+Which one is an antiderivative of $6(2x+3)^2$?
++ $(2x+3)^3$
+- $2(2x+3)^3$
+- $24(2x+3)$
+- $\dfrac{(2x+3)^3}{3}$
+* Differentiate the choices. Don't forget the inside.
+= $\left((2x+3)^3\right)'=3(2x+3)^2\cdot2$. The third choice is the derivative.
+! D((2*x+3)**3,6*(2*x+3)**2); D(6*(2*x+3)**2,24*(2*x+3))
+? A whole power
+$\displaystyle\int y^8\,dy$
++ $\dfrac{y^9}{9}+C$
+- $\dfrac{y^9}{8}+C$
+- $8y^7+C$
+- $\dfrac{y^7}{7}+C$
+* Up by one, then divide by the new power.
+= Check: $\left(\dfrac{y^9}{9}\right)'=y^8$.
+? A negative power
+$\displaystyle\int\frac{1}{x^7}\,dx$
++ $-\dfrac{1}{6x^6}+C$
+- $-\dfrac{1}{8x^8}+C$
+- $\dfrac{1}{6x^6}+C$
+- $\ln\left|x^7\right|+C$
+* $x^{-7}$. Up from $-7$ is $-6$.
+= $\dfrac{x^{-6}}{-6}=-\dfrac{1}{6x^6}$.
+! D(-1/(6*x**6),x**-7)
+? A fraction as power
+$\displaystyle\int\sqrt[5]{x^4}\,dx$
++ $\dfrac59x^{9/5}+C$
+- $\dfrac95x^{9/5}+C$
+- $\dfrac45x^{-1/5}+C$
+- $\dfrac49x^{9/4}+C$
+* $x^{4/5}$, and $\dfrac45+1=\dfrac95$.
+= Dividing by $\dfrac95$ means: times $\dfrac59$. The last choice comes from $x^{5/4}$, with top and bottom mixed up.
+! X=Symbol('X',positive=True); eq(diff(Rational(5,9)*X**Rational(9,5),X),X**Rational(4,5))
+? A sum
+Find $\displaystyle\int\left(20x^4-9x^2+2\right)dx$. Write your answer, then compare.
+A $4x^5-3x^3+2x+C$
+* One term after the other. The lonely $2$ gets an $x$.
+= $20\cdot\dfrac{x^5}{5}-9\cdot\dfrac{x^3}{3}+2x+C$.
+! D(4*x**5-3*x**3+2*x,20*x**4-9*x**2+2)
+? A square
+$\displaystyle\int\left(x^2+3\right)^2dx$
++ $\dfrac{x^5}{5}+2x^3+9x+C$
+- $\dfrac{(x^2+3)^3}{3}+C$
+- $\dfrac{x^5}{5}+9x+C$
+- $\dfrac{(x^2+3)^3}{6x}+C$
+* Multiply out first. A square of a sum has three terms.
+= $x^4+6x^2+9$. The third choice forgets the middle term.
+! D(x**5/5+2*x**3+9*x,(x**2+3)**2)
+? A fraction
+$\displaystyle\int\frac{6x^5-4x}{x^3}\,dx$
++ $2x^3+\dfrac4x+C$
+- $2x^3-\dfrac4x+C$
+- $\dfrac{x^6-2x^2}{x^4/4}+C$
+- $2x^3+\dfrac{4}{3x^3}+C$
+* Divide each term by $x^3$.
+= $6x^2-4x^{-2}$. Then $2x^3-4\cdot\dfrac{x^{-1}}{-1}=2x^3+\dfrac4x$.
+! D(2*x**3+4/x,(6*x**5-4*x)/x**3)
+=== quiz4 | Practice quiz 4 (lessons 11 and 12) | Table of integrals, areas of common functions, pieces, absolute value | c6-12 | c6-11 c6-12
+> Ten questions on lessons 11 and 12. Angles are in radians.
+? Exponential and logarithm
+$\displaystyle\int\left(6e^x+\frac5x\right)dx$
++ $6e^x+5\ln|x|+C$
+- $e^{6x}+5\ln|x|+C$
+- $6e^x+\ln|5x|+C$
+- $6e^x-\dfrac{5}{x^2}+C$
+* The numbers stay in front.
+= The third choice is wrong, because its derivative is $6e^x+\dfrac1x$. The last one differentiates $\dfrac5x$.
+! X=Symbol('X',positive=True); eq(diff(6*exp(X)+5*log(X),X),6*exp(X)+5/X); eq(diff(log(5*X),X),1/X)
+? A sine
+$\displaystyle\int-8\sin x\,dx$
++ $8\cos x+C$
+- $-8\cos x+C$
+- $8\sin x+C$
+- $-4\sin^2x+C$
+* $\displaystyle\int\sin x\,dx=-\cos x+C$
+= Two minus signs: $-8\cdot(-\cos x)=8\cos x$.
+! D(8*cos(x),-8*sin(x))
+? With a cosecant
+$\displaystyle\int\left(3-\csc^2x\right)dx$
++ $3x+\cot x+C$
+- $3x-\cot x+C$
+- $3x-\tan x+C$
+- $3x-\dfrac{\csc^3x}{3}+C$
+* $\left(\cot x\right)'=-\csc^2x$
+= $-\csc^2x$ is exactly the derivative of $\cot x$.
+! D(3*x+cot(x),3-csc(x)**2)
+? Which lines are correct?
+Choose all.
++ $\displaystyle\int\sec x\tan x\,dx=\sec x+C$
++ $\displaystyle\int\frac{1}{1+x^2}\,dx=\arctan x+C$
++ $\displaystyle\int\cos x\,dx=\sin x+C$
+- $\displaystyle\int5^x\,dx=5^x+C$
+- $\displaystyle\int\frac{1}{x^3}\,dx=\ln\left|x^3\right|+C$
+* Differentiate the right sides.
+= $\left(5^x\right)'=5^x\ln5$, so a division by $\ln5$ is missing. $\dfrac1{x^3}$ is a power: $-\dfrac{1}{2x^2}+C$.
+! D(5**x,5**x*log(5)); D(-1/(2*x**2),x**-3); D(sec(x),sec(x)*tan(x))
+? A polynomial
+$\displaystyle\int_{-1}^2\left(3x^2+2x\right)dx$
+A 12
+* $\left[x^3+x^2\right]_{-1}^2$
+= $(8+4)-(-1+1)=12$.
+! I(3*x**2+2*x,-1,2,12)
+? A root below the line
+$\displaystyle\int_1^8\frac{1}{\sqrt[3]x}\,dx$
+A 4.5
+* $x^{-1/3}$, up by one: $\dfrac23$.
+= $\left[\dfrac32x^{2/3}\right]_1^8=\dfrac32(4-1)=4.5$.
+! X=Symbol('X',positive=True); eq(integrate(X**Rational(-1,3),(X,1,8)),Rational(9,2))
+? A piece of an arch
+$\displaystyle\int_{\pi/3}^{\pi}2\sin x\,dx$
+A 3
+* $\cos\pi=-1$ and $\cos\dfrac\pi3=\dfrac12$
+= $\left[-2\cos x\right]_{\pi/3}^{\pi}=2-(-1)=3$.
+! I(2*sin(x),pi/3,pi,3)
+? Divide first
+$\displaystyle\int_1^4\frac{x^2-2x+3}{x}\,dx$
++ $\dfrac32+3\ln4$
+- $3\ln4$
+- $-\dfrac32+3\ln4$
+- $\dfrac{9}{\ln4}$
+* $x-2+\dfrac3x$
+= $\left[\dfrac{x^2}{2}-2x+3\ln x\right]_1^4=(8-8+3\ln4)-\left(\dfrac12-2\right)$.
+! X=Symbol('X',positive=True); eq(integrate(X-2+3/X,(X,1,4)),Rational(3,2)+3*log(4))
+? In pieces
+$f(x)=\begin{cases}3x^2&x<1\\5-2x&x\ge1\end{cases}$ Find $\displaystyle\int_0^3f(x)\,dx$.
+A 3
+* Cut at $1$.
+= $\left[x^3\right]_0^1+\left[5x-x^2\right]_1^3=1+(6-4)=3$.
+! I(3*x**2,0,1,1); I(5-2*x,1,3,2)
+? Absolute value
+$\displaystyle\int_{-1}^4|x-2|\,dx$
++ $6.5$
+- $-2.5$
+- $2.5$
+- $12.5$
+* The inside is $0$ at $2$. Draw the two triangles.
+= $\dfrac12\cdot3\cdot3+\dfrac12\cdot2\cdot2=4.5+2=6.5$. Without the absolute value it would be $-2.5$.
+! I(2-x,-1,2,Rational(9,2)); I(x-2,2,4,2); I(x-2,-1,4,Rational(-5,2))
+=== quiz5 | Practice quiz 5 (lessons 13 to 15) | u-substitution, long division, completing the square, powers of sine and cosine | c6-15 | c6-13 c6-14 c6-15
+> Ten questions on lessons 13 to 15. Before you start to calculate, name the method.
+? Choose u
+$\displaystyle\int\left(8x^3+2x\right)e^{2x^4+x^2}dx$. What should $u$ be?
++ $u=2x^4+x^2$
+- $u=e^{2x^4+x^2}$
+- $u=8x^3+2x$
+- $u=e^x$
+* Which inside has its derivative next to it?
+= $\left(2x^4+x^2\right)'=8x^3+2x$. The integral becomes $\displaystyle\int e^u\,du$.
+! D(2*x**4+x**2,8*x**3+2*x)
+? A number is missing
+$\displaystyle\int x^4\cos\left(x^5\right)dx$
++ $\dfrac15\sin\left(x^5\right)+C$
+- $\sin\left(x^5\right)+C$
+- $5\sin\left(x^5\right)+C$
+- $\dfrac{x^5}{5}\sin\left(x^5\right)+C$
+* $du=5x^4\,dx$
+= $x^4\,dx=\dfrac15\,du$.
+! D(sin(x**5)/5,x**4*cos(x**5))
+? A line inside
+$\displaystyle\int(5x-4)^3\,dx$
++ $\dfrac{(5x-4)^4}{20}+C$
+- $\dfrac{(5x-4)^4}{4}+C$
+- $\dfrac{5(5x-4)^4}{4}+C$
+- $15(5x-4)^2+C$
+* Divide by the new power **and** by the $5$.
+= $\dfrac15\cdot\dfrac{(5x-4)^4}{4}$.
+! D((5*x-4)**4/20,(5*x-4)**3)
+? The derivative on top
+$\displaystyle\int\frac{\sin x}{2+\cos x}\,dx$
++ $-\ln(2+\cos x)+C$
+- $\ln(2+\cos x)+C$
+- $-\ln(\sin x)+C$
+- $\dfrac{-\cos x}{2x+\sin x}+C$
+* $u=2+\cos x$. What is $du$?
+= $du=-\sin x\,dx$, so $-\displaystyle\int\frac1u\,du$.
+! D(-log(2+cos(x)),sin(x)/(2+cos(x)))
+? With bounds
+$\displaystyle\int_0^16x^2\left(x^3+1\right)^2dx$
+A 14/3
+* $6x^2\,dx=2\,du$. Translate the bounds.
+= $\displaystyle\int_1^22u^2\,du=\frac23(8-1)=\frac{14}{3}$.
+! I(6*x**2*(x**3+1)**2,0,1,Rational(14,3))
+? An x is left over
+$\displaystyle\int_0^4\frac{x}{\sqrt{2x+1}}\,dx$
+A 10/3
+* $u=2x+1$, so $x=\dfrac{u-1}{2}$ and $dx=\dfrac12\,du$. The bounds are $1$ and $9$.
+= $\dfrac14\displaystyle\int_1^9\left(u^{1/2}-u^{-1/2}\right)du=\frac14\left[\frac23u^{3/2}-2u^{1/2}\right]_1^9=\frac14\left(12+\frac43\right)=\frac{10}{3}$.
+! u=Symbol('u',positive=True); eq(integrate(u**Rational(1,2)-u**Rational(-1,2),(u,1,9))/4,Rational(10,3))
+? A line over a line
+$\displaystyle\int\frac{3x+2}{x-1}\,dx$
++ $3x+5\ln|x-1|+C$
+- $3x+2\ln|x-1|+C$
+- $3x-\ln|x-1|+C$
+- $\ln|3x+2|+C$
+* $3x+2=3(x-1)+\ldots$
+= $3x+2=3(x-1)+5$, so $3+\dfrac{5}{x-1}$.
+! eq(expand(3*(x-1)+5),3*x+2)
+? Complete the square
+$\displaystyle\int\frac{1}{x^2-4x+29}\,dx$
++ $\dfrac15\arctan\dfrac{x-2}{5}+C$
+- $\arctan\dfrac{x-2}{5}+C$
+- $\dfrac{1}{25}\arctan\dfrac{x-2}{5}+C$
+- $\ln\left|x^2-4x+29\right|+C$
+* $(x-2)^2+\ldots$
+= $(x-2)^2+25$, so $a=5$ and the factor is $\dfrac15$.
+! D(atan((x-2)/5)/5,1/(x**2-4*x+29))
+? An odd power
+$\displaystyle\int\sin^3x\cos^6x\,dx$
++ $-\dfrac{\cos^7x}{7}+\dfrac{\cos^9x}{9}+C$
+- $\dfrac{\cos^7x}{7}-\dfrac{\cos^9x}{9}+C$
+- $\dfrac{\sin^4x\cos^7x}{28}+C$
+- $\dfrac{\sin^4x}{4}-\dfrac{\sin^6x}{6}+C$
+* The odd power is the $3$. Split off one $\sin x$.
+= $u=\cos x$: $-\displaystyle\int(1-u^2)u^6\,du=-\frac{u^7}{7}+\frac{u^9}{9}$.
+! D(-cos(x)**7/7+cos(x)**9/9,sin(x)**3*cos(x)**6)
+? An even power
+$\displaystyle\int_0^{\pi/6}\sin^2(3x)\,dx$
++ $\dfrac{\pi}{12}$
+- $\dfrac{\pi}{6}$
+- $\dfrac13$
+- $\dfrac{\pi}{12}-\dfrac1{12}$
+* $\sin^2(3x)=\dfrac{1-\cos(6x)}{2}$
+= $\left[\dfrac x2-\dfrac{\sin(6x)}{12}\right]_0^{\pi/6}=\dfrac{\pi}{12}-0$, because $\sin\pi=0$.
+! I(sin(3*x)**2,0,pi/6,pi/12)
+=== test | Unit 6 practice test (all 16 lessons) | Twenty questions across the whole unit | c6-16 | c6-1 c6-2 c6-3 c6-4 c6-5 c6-6 c6-7 c6-8 c6-9 c6-10 c6-11 c6-12 c6-13 c6-14 c6-15 c6-16
+> Twenty questions in mixed order. Allow about 50 minutes. Without a calculator.
+? Start plus change
+A tank holds $30$ liters at $t=0$. Water flows in at the rate $12-2t$ liters per minute. How many liters are in the tank at $t=5$?
+A 65
+* The area under the rate is a trapezoid with the heights $12$ and $2$.
+= $30+5\cdot\dfrac{12+2}{2}=30+35=65$.
+! I(12-2*x,0,5,35)
+? Measure in the middle
+Approximate $\displaystyle\int_0^6x^2\,dx$ with a **midpoint** sum with three equal strips.
+A 70
+* The middles are $1$, $3$ and $5$.
+= $2\,(1+9+25)=70$. (The exact value is $72$.)
+! eq(2*(1+9+25),70); I(x**2,0,6,72)
+? A speed table
+| $t$ (s) | $0$ | $2$ | $6$ | $9$ |
+| --- | --- | --- | --- | --- |
+| $v(t)$ (m/s) | $3$ | $7$ | $5$ | $11$ |
+
+Estimate the distance from $t=0$ to $t=9$ with three trapezoids.
+A 58
+* The widths are $2$, $4$ and $3$.
+= $2\cdot5+4\cdot6+3\cdot8=10+24+24=58$ meters.
+! eq(2*Rational(3+7,2)+4*Rational(7+5,2)+3*Rational(5+11,2),58)
+? Which sums are too large?
+$f$ is decreasing and concave up on $[a,b]$. Which sums are larger than $\displaystyle\int_a^bf(x)\,dx$? Choose all.
++ the left Riemann sum
++ the trapezoidal sum
+- the right Riemann sum
+* Draw a curve that falls and gets flatter.
+= Falling: the left height of each strip is the largest. Concave up: the line between two points lies above the curve.
+? Sigma
+$\displaystyle\sum_{i=1}^43\cdot2^{i-1}$
+A 45
+* The first term is $3\cdot2^0$.
+= $3+6+12+24=45$.
+! eq(sum(3*2**(i-1) for i in range(1,5)),45)
+? From the integral to the limit
+Which limit is $\displaystyle\int_2^5x^3\,dx$?
++ $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\left(2+\frac{3i}{n}\right)^3\cdot\frac3n$
+- $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\left(2+\frac{5i}{n}\right)^3\cdot\frac5n$
+- $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\left(\frac{3i}{n}\right)^3\cdot\frac3n$
+- $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\left(2+\frac{3i}{n}\right)^3\cdot\frac1n$
+* $\Delta x=\dfrac{5-2}{n}$
+= Start $2$, steps of $\dfrac3n$, and the same $\dfrac3n$ as the width.
+? A value of g
+Here is the graph of $f$: a half circle and a line. $g(x)=\displaystyle\int_{-2}^xf(t)\,dt$. Find $g(4)$.
+::graph {"x":[-3,5],"y":[-5,3],"w":400,"curves":[{"f":"sqrt(4-x*x)","on":[-2,2]},{"f":"4-2*x","on":[2,4]}],"pts":[[-2,0],[2,0],[4,-4]],"alt":"Graph of f. A half circle above the axis goes from (-2, 0) over (0, 2) to (2, 0). A line falls from (2, 0) to (4, -4)."}
++ $2\pi-4$
+- $2\pi+4$
+- $4\pi-4$
+- $2\pi-8$
+* The radius is $2$. The triangle lies below the axis.
+= Half circle: $\dfrac12\cdot4\pi=2\pi$. Triangle: $-\dfrac12\cdot2\cdot4=-4$.
+! I(4-2*x,2,4,-4); I(sqrt(4-x**2),-2,2,2*pi)
+? x at the bottom
+$g(x)=\displaystyle\int_x^6\sqrt{t^3+8}\,dt$. Find $g'(1)$.
+A −3
+* Turn around first.
+= $g'(x)=-\sqrt{x^3+8}$, so $g'(1)=-\sqrt9=-3$.
+! eq(-sqrt(1+8),-3)
+? Both bounds
+$F(x)=\displaystyle\int_{2x}^{x^2}\frac1t\,dt$ for $x>0$. What is $F'(x)$?
++ $\dfrac1x$
+- $\dfrac{1}{x^2}-\dfrac{1}{2x}$
+- $\dfrac2x$
+- $\dfrac3x$
+* Top: $\dfrac{1}{x^2}\cdot2x$. Bottom: $\dfrac{1}{2x}\cdot2$.
+= $\dfrac2x-\dfrac1x=\dfrac1x$.
+! X=Symbol('X',positive=True); eq(diff(log(X**2)-log(2*X),X),1/X)
+? Why is g concave up?
+$g(x)=\displaystyle\int_1^xf(t)\,dt$. Which property of $f$ is the reason that $g$ is concave up on $(3,7)$?
++ $f$ is increasing on $(3,7)$.
+- $f$ is positive on $(3,7)$.
+- $f$ is concave up on $(3,7)$.
+- $f$ has a relative minimum at $3$.
+* One level down.
+= $g''=f'$. So $g$ is concave up where $f$ is increasing.
+? Properties
+$\displaystyle\int_0^9f(x)\,dx=12$ and $\displaystyle\int_0^5f(x)\,dx=15$. Find $\displaystyle\int_9^52f(x)\,dx$.
+A 6
+* First $\displaystyle\int_5^9f(x)\,dx$.
+= $\displaystyle\int_5^9f=12-15=-3$. Turned around: $3$. Times $2$: $6$.
+? The theorem
+$F(x)=xe^x$ and $f=F'$. What is $\displaystyle\int_0^2f(x)\,dx$?
++ $2e^2$
+- $3e^2-1$
+- $2e^2-1$
+- $e^2$
+* You don't have to find $f$.
+= $F(2)-F(0)=2e^2-0$. The second choice puts the bounds into $f(x)=e^x+xe^x$.
+! I(exp(x)+x*exp(x),0,2,2*E**2)
+? Rewrite first
+$\displaystyle\int(x-4)\sqrt x\,dx$
++ $\dfrac25x^{5/2}-\dfrac83x^{3/2}+C$
+- $\left(\dfrac{x^2}{2}-4x\right)\cdot\dfrac23x^{3/2}+C$
+- $\dfrac52x^{5/2}-6x^{3/2}+C$
+- $\dfrac25x^{5/2}-4x+C$
+* $x^{3/2}-4x^{1/2}$
+= There is no product rule for integrals. Multiply out, then up and divide.
+! X=Symbol('X',positive=True); eq(diff(Rational(2,5)*X**Rational(5,2)-Rational(8,3)*X**Rational(3,2),X),(X-4)*sqrt(X))
+? From the table
+$\displaystyle\int\left(\sec^2x-\frac7x\right)dx$
++ $\tan x-7\ln|x|+C$
+- $\tan x+\dfrac{7}{x^2}+C$
+- $\dfrac{\sec^3x}{3}-7\ln|x|+C$
+- $-\cot x-7\ln|x|+C$
+* Which function has the derivative $\sec^2x$?
+= $(\tan x)'=\sec^2x$ and $(\ln|x|)'=\dfrac1x$.
+? An exponential function
+$\displaystyle\int_0^{\ln3}4e^x\,dx$
+A 8
+* $e^{\ln3}=3$ and $e^0=1$
+= $4\cdot3-4\cdot1=8$.
+! I(4*exp(x),0,log(3),8)
+? Fold it up
+$\displaystyle\int_0^3\left|x^2-1\right|dx$
+A 22/3
+* The inside is negative for $x<1$.
+= $\left[x-\dfrac{x^3}{3}\right]_0^1+\left[\dfrac{x^3}{3}-x\right]_1^3=\dfrac23+\left(6+\dfrac23\right)=\dfrac{22}{3}$.
+! I(1-x**2,0,1,Rational(2,3)); I(x**2-1,1,3,Rational(20,3))
+? Substitution with bounds
+$\displaystyle\int_1^e\frac{(1+\ln x)^2}{x}\,dx$
+A 7/3
+* $u=1+\ln x$. At $x=1$ it is $1$, at $x=e$ it is $2$.
+= $\displaystyle\int_1^2u^2\,du=\frac{8-1}{3}=\frac73$.
+! u=Symbol('u'); eq(integrate(u**2,(u,1,2)),Rational(7,3))
+? Divide
+$\displaystyle\int\frac{x^2+2x+5}{x+1}\,dx$
++ $\dfrac{x^2}{2}+x+4\ln|x+1|+C$
+- $\dfrac{x^2}{2}+2x+5\ln|x+1|+C$
+- $\ln\left|x^2+2x+5\right|+C$
+- $\dfrac{x^2}{2}+x+5\ln|x+1|+C$
+* $x^2+2x+1=(x+1)^2$
+= $x+1+\dfrac{4}{x+1}$.
+! eq(expand((x+1)**2+4),x**2+2*x+5)
+? Below a root
+$\displaystyle\int\frac{1}{\sqrt{-x^2+4x+12}}\,dx$
++ $\arcsin\dfrac{x-2}{4}+C$
+- $\dfrac14\arcsin\dfrac{x-2}{4}+C$
+- $\arctan\dfrac{x-2}{4}+C$
+- $\arcsin\dfrac{x-2}{16}+C$
+* $16-(x-2)^2$
+= $-(x^2-4x)+12=-(x-2)^2+4+12$, so $a=4$. The arcsine has no factor in front.
+! eq(expand(16-(x-2)**2),-x**2+4*x+12); D(asin((x-2)/4),1/sqrt(16-(x-2)**2))
+? Powers of sine and cosine
+$\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$
+A 2/15
+* $u=\cos x$ goes from $1$ to $0$.
+= $\displaystyle\int_0^1(1-u^2)u^2\,du=\frac13-\frac15=\frac{2}{15}$.
+! I(sin(x)**3*cos(x)**2,0,pi/2,Rational(2,15))

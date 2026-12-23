@@ -1,0 +1,15 @@
+from math import *
+f=lambda x:1.6-.9*cos(.9*x); F=lambda x:.35+1.6*x-sin(.9*x)
+u=P((0,6),(0,3.3),'the rate $f$',xt=[(1.2,'$a$'),(4.4,'$b$')],yt=[]).area(f,1.2,4.4,B).f(f,B,0,5.6,lw=3).txt(2.9,.9,'area',c=B,fs=18)
+d=P((0,6),(0,9.6),'the total $F$',xt=[(1.2,'$a$'),(4.4,'$b$')],yt=[(F(1.2),'$F(a)$'),(F(4.4),'$F(b)$')]).f(F,G,0,5.4,lw=3).dash((0,F(1.2)),(4.4,F(1.2)),K).dash((0,F(4.4)),(4.4,F(4.4)),K).arr((4.4,F(1.2)),(4.4,F(4.4)),O,2.8,both=1).txt(4.55,3.4,'$F(b)-F(a)$',c=O,fs=16,ha='left')
+fig(1,'trip','The area on the left is the climb on the right.',[u,d],w=9,h=3.8)
+q=P((0,10),(0,5),axes=False).rect(.6,3.3,3.4,1.1,'#dcefdc',G,1.8).txt(2.3,3.85,'$F(x)=2x^3-x$',c=G,fs=17).rect(.6,.6,3.4,1.1,'#cfe2f5',B,1.8).txt(2.3,1.15,"$f(x)=F'(x)$",c=B,fs=17).arr((2.3,3.2),(2.3,1.8),R,2.4).txt(2.5,2.5,'differentiate',c=R,fs=14,ha='left').txt(7.3,1.15,r'$\int_1^3f(x)\,dx$',c=B,fs=19).txt(7.3,3.85,'$F(3)-F(1)=50$',c=G,fs=18).arr((7.3,1.9),(7.3,3.2),O,2.6).txt(7.5,2.5,'use the upper rung',c=O,fs=14,ha='left')
+fig(2,'ladder','The integral of the lower function is a difference of the upper one.',[q],w=7.4,h=3.5)
+p=P((-3,3.4),(-4.5,8.5),None,step=1,ystep=2)
+for c,col in ((3,O),(1,G),(0,B),(-3,V)): p.f(lambda x,c=c:x*x+c,col,-2.9,2.9,lw=2.6).tan(lambda x,c=c:x*x+c,1,R,half=.6,lw=2.2).pt(1,1+c,None,c=R,ms=6)
+fig(3,'family','Every member of $x^2+C$ has the slope 2 at $x=1$.',[p],w=5.6,h=4.6)
+L=['$6x-7$','$4\\cos(4x+1)$',r'$\frac{6x}{3x^2+2}$']; Rr=['$\\sin(4x+1)$','$\\ln(3x^2+2)$','$3x^2-7x$']; M=[(0,1),(1,2),(2,0)]
+q=P((0,10),(0,6.2),axes=False)
+for i,(a,b) in enumerate(zip(L,Rr)): q.rect(.4,4.3-1.9*i,3,1.3,'#cfe2f5',B,1.6).txt(1.9,4.95-1.9*i,a,c=B,fs=16).rect(6.6,4.3-1.9*i,3,1.3,'#dcefdc',G,1.6).txt(8.1,4.95-1.9*i,b,c=G,fs=16)
+for (a,b),c in zip(M,(O,V,R)): q.arr((6.5,4.95-1.9*a),(3.5,4.95-1.9*b),c,2.4)
+fig(4,'match','Differentiate the right side. Then you see where it belongs.',[q.txt(5,5.75,'differentiate',c=K,fs=14)],w=7,h=3.9)

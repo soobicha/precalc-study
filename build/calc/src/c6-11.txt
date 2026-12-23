@@ -1,0 +1,205 @@
+Calculus 1, unit 6, lesson 11 from scratch: the table of derivatives, read from right to left
+In units 2 and 3 you learned a table: $\sin x$ becomes $\cos x$, $\ln x$ becomes $\frac1x$, and so on. In this lesson you learn nothing new. You read the same table in the other direction. Two things need care: the minus signs, and the absolute value in $\ln\lvert x\rvert$.
+
+The one idea behind the whole lesson: **if $\left(F\right)'=f$ is in your table, then $\int f\,dx=F+C$.**
+
+**Where you will use this.** $\int\frac1x\,dx$ appears wherever something grows by percent. $\int e^x\,dx$ appears in every model for decay and survival. $\int\cos x\,dx$ belongs to everything with seasons.
+
+@fig table | A table with two columns, F and f. An arrow to the right says differentiate, an arrow to the left says integrate.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the derivative of $\cos x$?
+
+(b) What is the derivative of $\ln x$?
+
+(c) What is $\int x^3\,dx$?
+
+(d) For which $x$ is $\ln x$ defined?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $-\sin x$. Lesson 2.9.
+=> (b) $\frac1x$. Lesson 2.9.
+=> (c) $\frac{x^4}{4}+C$. Lesson 6.10.
+=> (d) Only for $x>0$.
+
+## Step 1. The gap at $n=-1$
+
+The reverse power rule fails for $\frac1x=x^{-1}$. But you know a function whose derivative is $\frac1x$: the natural logarithm. So for $x>0$:
+
+$$ \int\frac1x\,dx=\ln x+C
+
+Only: $\frac1x$ also exists for negative $x$. $\ln x$ doesn't. What fits on the left side?
+
+**$\ln(-x)$.** For $x=-3$ it is $\ln3$. That works. Its derivative by the chain rule: $\frac{1}{-x}\cdot(-1)=\frac1x$. Exactly right!
+
+Both cases in one sign: $\ln\lvert x\rvert$.
+
+$$ \int\frac1x\,dx=\ln\lvert x\rvert+C
+
+@fig ln | Above the graph of ln|x| with two branches, mirrored at the y-axis. Below the graph of 1/x. On the left the slope of ln|x| is negative, and so is 1/x.
+
+@anim uc6l11_ln | **Watch it move: the slope of $\ln|x|$ on both sides.** | A point runs on both branches. Its slope is always 1/x: negative on the left, positive on the right
+
+!! not every fraction gives a logarithm. | $\int\frac{1}{x^2}\,dx$ is a power: $-\frac1x+C$. Only $\frac1x$ itself, to the power $-1$, gives $\ln\lvert x\rvert$.
+
+?? $\int\frac7x\,dx$?
+=> $7\ln\lvert x\rvert+C$.
+
+## Step 2. $e^x$ stays $e^x$
+
+$\left(e^x\right)'=e^x$. So
+
+$$ \int e^x\,dx=e^x+C
+
+**Example.** $\int\left(9e^x-\frac4x\right)dx=9e^x-4\ln\lvert x\rvert+C$.
+
+**Other bases.** $\left(a^x\right)'=a^x\ln a$. That is $\ln a$ times too much, so divide: $\int a^x\,dx=\frac{a^x}{\ln a}+C$. For example $\int10^x\,dx=\frac{10^x}{\ln10}+C$.
+
+!! $e^x$ is not a power of $x$. | In $x^5$ the $x$ is **below**. In $e^x$ it is **above**. $\int e^x\,dx$ is not $\frac{e^{x+1}}{x+1}$. The power rule is only for $x$ below.
+
+?? $\int\left(\frac{1}{2x}+3e^x\right)dx$?
+=> $\frac{1}{2x}=\frac12\cdot\frac1x$. So $\frac12\ln\lvert x\rvert+3e^x+C$.
+
+## Step 3. Sine and cosine: who gets the minus?
+
+From the table: $(\sin x)'=\cos x$ and $(\cos x)'=-\sin x$. Read backwards:
+
+$$ \int\cos x\,dx=\sin x+C\qquad\int\sin x\,dx=-\cos x+C
+
+@fig circle | A circle with sin x, cos x, −sin x and −cos x. Clockwise is differentiating, counterclockwise is integrating.
+
+**The circle:** $\sin\to\cos\to-\sin\to-\cos\to\sin$. Forwards you differentiate. Backwards you integrate. From $\sin$ one step back you are at $-\cos$.
+
+!! the minus changes its place. | When you **differentiate**, the cosine gets the minus. When you **integrate**, the sine gets it. If you are not sure: write down an answer and differentiate it.
+
+@anim uc6l11_circle | **Watch it move: backwards around the circle.** | We start at cos x and integrate four times: sin x, −cos x, −sin x, cos x
+
+?? $\int-7\sin x\,dx$?
+=> $-7\cdot(-\cos x)=7\cos x+C$.
+
+## Step 4. The other four trig integrals
+
+From lesson 2.12:
+
+| $F$ | $F'$ | So |
+| --- | --- | --- |
+| $\tan x$ | $\sec^2x$ | $\int\sec^2x\,dx=\tan x+C$ |
+| $\cot x$ | $-\csc^2x$ | $\int\csc^2x\,dx=-\cot x+C$ |
+| $\sec x$ | $\sec x\tan x$ | $\int\sec x\tan x\,dx=\sec x+C$ |
+| $\csc x$ | $-\csc x\cot x$ | $\int\csc x\cot x\,dx=-\csc x+C$ |
+
+**Memory help:** every function that begins with “c” brings a minus: $\cos$, $\cot$, $\csc$. This holds for the $F$ in the table.
+
+@fig pairs | Four pairs. Without minus: sec² and tan, sec tan and sec. With minus: csc² and −cot, csc cot and −csc.
+
+!! $\sec^2x$ is not a power of $x$. | $\int\sec^2x\,dx$ is not $\frac{\sec^3x}{3}$. In the practice set such an answer is offered.
+
+?? $\int5\csc^2x\,dx$?
+=> $-5\cot x+C$.
+
+## Step 5. Two that you will need later
+
+From lesson 3.6, the derivatives of the inverse trig functions:
+
+$$ \int\frac{1}{1+x^2}\,dx=\arctan x+C\qquad\int\frac{1}{\sqrt{1-x^2}}\,dx=\arcsin x+C
+
+They are surprising: no trigonometry in the question, but an angle in the answer. In lesson 6.14 you will use them.
+
+!! no logarithm here. | $\int\frac{1}{1+x^2}\,dx$ is not $\ln(1+x^2)$. Check: $\left(\ln(1+x^2)\right)'=\frac{2x}{1+x^2}$. That is something else.
+
+?? $\int\frac{6}{1+x^2}\,dx$?
+=> $6\arctan x+C$.
+
+## Step 6. Put together, and check
+
+$$ \int\left(3\cos x-\frac{5}{x}+2x^4-8\right)dx=3\sin x-5\ln\lvert x\rvert+\frac25x^5-8x+C
+
+**Check:** $3\cos x-\frac5x+2x^4-8$. Correct.
+
+Sometimes you must rewrite first:
+
+- $\int\frac{x^3+4}{x}\,dx=\int\left(x^2+\frac4x\right)dx=\frac{x^3}{3}+4\ln\lvert x\rvert+C$
+- $\int\frac{1}{\cos^2x}\,dx=\int\sec^2x\,dx=\tan x+C$
+- $\int\frac{\sin x}{\cos^2x}\,dx=\int\sec x\tan x\,dx=\sec x+C$, because $\frac{\sin x}{\cos^2x}=\frac{1}{\cos x}\cdot\frac{\sin x}{\cos x}$.
+
+?? $\int\frac{x-6}{x^2}\,dx$?
+=> $\int\left(\frac1x-6x^{-2}\right)dx=\ln\lvert x\rvert+\frac6x+C$.
+
+## Step 7. The practice sets
+
+1. **$e^x$ and $\frac1x$:** choose the answer. Wrong offers: $e^{3x}$ instead of $3e^x$, or $\ln\lvert3\rvert$ instead of $3\ln\lvert x\rvert$.
+2. **Sine and cosine:** type the answer. Watch the minus.
+3. **Integrating trig functions:** the four pairs of Step 4.
+
+## Summary
+
+| $f$ | $\int f\,dx$ |
+| --- | --- |
+| $x^n$, $n\neq-1$ | $\frac{x^{n+1}}{n+1}+C$ |
+| $\frac1x$ | $\ln\lvert x\rvert+C$ |
+| $e^x$ | $e^x+C$ |
+| $a^x$ | $\frac{a^x}{\ln a}+C$ |
+| $\cos x$ | $\sin x+C$ |
+| $\sin x$ | $-\cos x+C$ |
+| $\sec^2x$ | $\tan x+C$ |
+| $\csc^2x$ | $-\cot x+C$ |
+| $\sec x\tan x$ | $\sec x+C$ |
+| $\csc x\cot x$ | $-\csc x+C$ |
+| $\frac{1}{1+x^2}$ | $\arctan x+C$ |
+| $\frac{1}{\sqrt{1-x^2}}$ | $\arcsin x+C$ |
+
+## Check yourself
+
+1. $\int8e^x\,dx$
+=> $8e^x+C$
+
+2. $\int-\frac{9}{x}\,dx$
+=> $-9\ln\lvert x\rvert+C$
+
+3. $\int11\cos x\,dx$
+=> $11\sin x+C$
+
+4. $\int9\sin x\,dx$
+=> $-9\cos x+C$
+
+5. $\int-2\sin x\,dx$
+=> $2\cos x+C$
+
+6. $\int\left(\sec^2x-\cos x\right)dx$
+=> $\tan x-\sin x+C$
+
+7. $\int3\sec x\tan x\,dx$
+=> $3\sec x+C$
+
+8. $\int-4\csc x\cot x\,dx$
+=> $4\csc x+C$
+
+9. $\int\left(2^x+x^2\right)dx$
+=> $\frac{2^x}{\ln2}+\frac{x^3}{3}+C$
+
+10. $\int\frac{5x^2-3}{x}\,dx$
+=> $\int\left(5x-\frac3x\right)dx=\frac52x^2-3\ln\lvert x\rvert+C$
+
+11. $\int\left(\frac{1}{x}+\frac{1}{x^2}+\frac{1}{x^3}\right)dx$
+=> $\ln\lvert x\rvert-\frac1x-\frac{1}{2x^2}+C$
+
+12. What is the derivative of $\ln\lvert x\rvert$ at $x=-4$?
+=> $\frac{1}{-4}=-\frac14$.
+
+13. A drug concentration changes at the rate $-\frac{6}{t}$ mg/l per hour for $t\ge1$. By how much does it change from $t=1$ to $t=e$?
+=> $\left[-6\ln t\right]_1^e=-6$. It falls by 6 mg/l.
+
+14. In machine learning the softplus function has the derivative $\frac{e^x}{1+e^x}$. Is $\ln(1+e^x)$ an antiderivative?
+=> Yes: $\left(\ln(1+e^x)\right)'=\frac{1}{1+e^x}\cdot e^x$.
+
+15. Choose every correct line. (a) $\int\sin x\,dx=\cos x+C$ (b) $\int e^x\,dx=e^x+C$ (c) $\int\frac{1}{x^2}\,dx=\ln(x^2)+C$ (d) $\int\csc^2x\,dx=-\cot x+C$ (e) $\int\frac{1}{x}\,dx=\ln\lvert x\rvert+C$
+=> (b), (d) and (e). (a) needs a minus. (c) is $-\frac1x+C$.
+
+16. Find the mistake. “$\int\frac{1}{3x}\,dx=\ln\lvert3x\rvert\cdot3+C$.”
+=> $\frac{1}{3x}=\frac13\cdot\frac1x$. So $\frac13\ln\lvert x\rvert+C$.
+
+17. **Mixed review (unit 6, lesson 10).** $\int\sqrt{x}\,(x+5)\,dx$
+=> $\int\left(x^{3/2}+5x^{1/2}\right)dx=\frac25x^{5/2}+\frac{10}{3}x^{3/2}+C$
+
+**Ready for the practice sets?** The exercises are **Indefinite integrals: $e^x$ and $\frac1x$**, **Indefinite integrals: sine and cosine** and **Integrating trig functions**. If questions 1, 2, 5 and 8 went well, go ahead.

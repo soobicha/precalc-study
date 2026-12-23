@@ -1,0 +1,211 @@
+Calculus 1, unit 6, lesson 15 from scratch: powers of sine and cosine
+$\int\cos x\,dx$ is easy. $\int\sin^3x\,dx$ is not in any table. But with two identities from trigonometry you can rewrite it so that lesson 6.13 (substitution) or lesson 6.11 (the table) does the rest. Which of the two identities? You decide with one look: **is there an odd power?**
+
+The one idea behind the whole lesson: **odd power: split off one factor and keep it for $du$. Only even powers: halve the power with the double angle.**
+
+**Where you will use this.** The average of $\sin^2$ over a full wave is $\frac12$. That is why the strength of sound, light and alternating current is half of the peak value. In Fourier analysis, which takes signals apart, these integrals appear all the time.
+
+@fig choose | A decision chart. An odd power leads to: split off one factor, the rest with sin² + cos² = 1. Only even powers lead to: the double angle.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\sin^2x+\cos^2x=\,?$
+
+(b) $\int u^2\,du$ and then $u=\cos x$: what is the result in $x$?
+
+(c) $\int\cos(2x)\,dx$?
+
+(d) What does $\sin^3x$ mean?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 1. Precalculus, lesson 2.2.
+=> (b) $\frac{\cos^3x}{3}+C$.
+=> (c) $\frac12\sin(2x)+C$. Lesson 6.13.
+=> (d) $(\sin x)^3$: first the sine, then the third power.
+
+## Step 1. The two tools
+
+**Tool 1**, from the unit circle:
+
+$$ \sin^2x=1-\cos^2x\qquad\cos^2x=1-\sin^2x
+
+**Tool 2**, from $\cos(2x)=1-2\sin^2x$ and $\cos(2x)=2\cos^2x-1$, solved for the squares:
+
+$$ \sin^2x=\frac{1-\cos(2x)}{2}\qquad\cos^2x=\frac{1+\cos(2x)}{2}
+
+@fig half | The graph of sin² x. It swings between 0 and 1 around the line one half, twice as fast as sin x.
+
+The picture shows tool 2: $\sin^2x$ is a wave around the height $\frac12$, with the double speed.
+
+!! plus or minus? | Test with $x=0$: $\sin^20=0$, so it must be $\frac{1-1}{2}$. $\cos^20=1$, so it must be $\frac{1+1}{2}$. This takes five seconds.
+
+?? Test tool 2 at $x=\frac\pi2$ for the sine.
+=> $\frac{1-\cos\pi}{2}=\frac{1+1}{2}=1$, and $\sin^2\frac\pi2=1$. Correct.
+
+## Step 2. An odd power: split one off
+
+$$ \int\sin^3x\,dx
+
+1. **Split off one factor:** $\sin^2x\cdot\sin x$.
+2. **Change the rest with tool 1:** $(1-\cos^2x)\sin x$.
+3. **Substitute:** $u=\cos x$, $du=-\sin x\,dx$. The factor that was split off is used up by $du$.
+
+$$ -\int(1-u^2)\,du=-u+\frac{u^3}{3}+C=-\cos x+\frac{\cos^3x}{3}+C
+
+**Check:** $\sin x+\cos^2x\cdot(-\sin x)=\sin x\,(1-\cos^2x)=\sin^3x$. Correct.
+
+@anim uc6l15_split | **Watch it move: one factor goes to $du$.** | Three blocks sin x. One moves to the right and becomes −du. The other two become 1 − u²
+
+!! always split off from the **odd** power. | For $\cos^3x$ split off a $\cos x$ and choose $u=\sin x$. $u$ is always the **other** function.
+
+?? $\int\cos^3x\,\sin x\,dx$. Do you have to split here?
+=> No. $u=\cos x$, and $\sin x\,dx$ is already there. Result: $-\frac{\cos^4x}{4}+C$.
+
+## Step 3. Two powers multiplied
+
+$$ \int\sin^4x\cos^3x\,dx
+
+The odd power belongs to the cosine. Split off $\cos x$, change $\cos^2x$ into $1-\sin^2x$, choose $u=\sin x$:
+
+$$ \int u^4(1-u^2)\,du=\int\left(u^4-u^6\right)du=\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C
+
+Now one with a larger odd power: $\cos^5x=\left(\cos^2x\right)^2\cos x=(1-\sin^2x)^2\cos x$. Then
+
+$$ \int(1-u^2)^2du=\int\left(1-2u^2+u^4\right)du=\sin x-\frac23\sin^3x+\frac15\sin^5x+C
+
+!! $(1-u^2)^2$ has three terms. | $1-2u^2+u^4$. The middle term is often forgotten.
+
+?? $\int\sin^3x\cos^2x\,dx$?
+=> $u=\cos x$: $-\int(1-u^2)u^2\,du=-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C$.
+
+## Step 4. Only even powers: the double angle
+
+$$ \int\sin^2x\,dx
+
+There is no odd power. If you split off one, a single $\sin x$ is left over that doesn't fit. So use tool 2:
+
+$$ \int\frac{1-\cos(2x)}{2}\,dx=\frac x2-\frac{\sin(2x)}{4}+C
+
+The 4 comes from $\frac12\cdot\frac12$: one half from the tool, one half from the inside $2x$.
+
+**A full wave:**
+
+$$ \int_0^{2\pi}\cos^2x\,dx=\left[\frac x2+\frac{\sin(2x)}{4}\right]_0^{2\pi}=\pi
+
+That is the width $2\pi$ times the average $\frac12$.
+
+@fig rect | The area under cos² x from 0 to 2π. The hills above one half fit exactly into the valleys below it. So the area is that of a rectangle with the height one half.
+
+@anim uc6l15_fill | **Watch it move: sine squared and cosine squared share a strip.** | At every place the heights of sin² x and cos² x together are 1. Over a full wave both get the same share: half of the area 2π
+
+?? $\int_0^{\pi/4}\cos^2x\,dx$?
+=> $\left[\frac x2+\frac{\sin(2x)}{4}\right]_0^{\pi/4}=\frac\pi8+\frac14$.
+
+## Step 5. The fourth power
+
+$$ \cos^4x=\left(\cos^2x\right)^2=\left(\frac{1+\cos(2x)}{2}\right)^2=\frac{1+2\cos(2x)+\cos^2(2x)}{4}
+
+There is a square again. Use tool 2 once more, now with $2x$ inside, so $4x$ comes out: $\cos^2(2x)=\frac{1+\cos(4x)}{2}$.
+
+$$ \cos^4x=\frac38+\frac{\cos(2x)}{2}+\frac{\cos(4x)}{8}
+
+$$ \int\cos^4x\,dx=\frac{3x}{8}+\frac{\sin(2x)}{4}+\frac{\sin(4x)}{32}+C
+
+@fig fourth | cos⁴ x becomes a fraction with cos² (2x) in it. That square is changed once more, and only simple cosines are left.
+
+Check at $x=0$: $\frac38+\frac12+\frac18=1=\cos^40$. Correct.
+
+?? Where does the $\frac38$ come from?
+=> $\frac14\left(1+\frac12\right)=\frac14\cdot\frac32=\frac38$.
+
+## Step 6. Tangent and secant
+
+Divide $\sin^2x+\cos^2x=1$ by $\cos^2x$:
+
+$$ \tan^2x+1=\sec^2x\qquad\Rightarrow\qquad\tan^2x=\sec^2x-1
+
+And $\sec^2x\,dx$ is $du$ for $u=\tan x$.
+
+- $\int\tan^2x\,dx=\int\left(\sec^2x-1\right)dx=\tan x-x+C$
+- $\int\tan^4x\,dx=\int\tan^2x\sec^2x\,dx-\int\tan^2x\,dx=\frac{\tan^3x}{3}-\tan x+x+C$
+
+**A mixture:** $\int\cos^3x\tan^2x\,dx$. First write everything with sine and cosine: $\cos^3x\cdot\frac{\sin^2x}{\cos^2x}=\sin^2x\cos x$. Then $u=\sin x$: $\frac{\sin^3x}{3}+C$.
+
+?? $\int\tan x\sec^2x\,dx$?
+=> $u=\tan x$: $\frac{\tan^2x}{2}+C$.
+
+## Step 7. The practice set
+
+**Integration using trigonometric identities.** Three kinds:
+
+1. One odd power: split off.
+2. $\sin^2$ or $\cos^2$ with bounds: double angle. The bounds are in radians.
+3. Tangent: use $\tan^2x=\sec^2x-1$, or write everything with sine and cosine.
+
+You choose from four answers. **A quick test:** differentiate an answer, or put $x=0$ into it and into the integral.
+
+## Summary
+
+| You see | You do |
+| --- | --- |
+| $\sin^3x$, $\sin^5x$ | split off $\sin x$, $u=\cos x$ |
+| $\cos^3x$, $\cos^5x$ | split off $\cos x$, $u=\sin x$ |
+| $\sin^mx\cos^nx$, one odd | split off from the odd one |
+| $\sin^2x$, $\cos^2x$, $\cos^4x$ | $\frac{1\mp\cos(2x)}{2}$ |
+| $\tan^2x$ | $\sec^2x-1$ |
+| a mixture with $\tan$ | write with $\sin$ and $\cos$ |
+
+## Check yourself
+
+1. $\int\sin^2x\cos x\,dx$
+=> $\frac{\sin^3x}{3}+C$
+
+2. Which $u$ do you choose for $\int\sin^5x\cos^2x\,dx$?
+=> $u=\cos x$. The odd power belongs to the sine.
+
+3. $\int\cos^3(x)\sin^4(x)\,dx$: which factor is split off?
+=> One $\cos x$.
+
+4. $\int\sin^3x\cos^4x\,dx$
+=> $-\frac{\cos^5x}{5}+\frac{\cos^7x}{7}+C$
+
+5. $\int\sin^5x\,dx$
+=> $-\int(1-u^2)^2du=-\cos x+\frac23\cos^3x-\frac15\cos^5x+C$
+
+6. $\int\cos^2x\,dx$
+=> $\frac x2+\frac{\sin(2x)}{4}+C$
+
+7. $\int_0^{2\pi}\sin^2x\,dx$
+=> $\pi$
+
+8. $\int_0^{\pi/4}\sin^2x\,dx$
+=> $\frac\pi8-\frac14$
+
+9. $\int\sin^2(3x)\,dx$
+=> $\int\frac{1-\cos(6x)}{2}\,dx=\frac x2-\frac{\sin(6x)}{12}+C$
+
+10. $\int\tan^2x\,dx$
+=> $\tan x-x+C$
+
+11. $\int\sec^4x\,dx$
+=> $\int\left(1+\tan^2x\right)\sec^2x\,dx=\tan x+\frac{\tan^3x}{3}+C$
+
+12. $\int\sin^2x\cos^2x\,dx$ with $\sin x\cos x=\frac12\sin(2x)$
+=> $\frac14\int\sin^2(2x)\,dx=\frac x8-\frac{\sin(4x)}{32}+C$
+
+13. The number of cases per week follows $40\sin^2\left(\frac{\pi t}{52}\right)$, $t$ in weeks. How many cases in one year (52 weeks)?
+=> A full wave of $\sin^2$: average 20. $20\cdot52=1040$.
+
+14. Position codes in transformers use sine and cosine of the same angle. Why is $\sin^2\theta+\cos^2\theta$ always 1 useful there?
+=> Every pair has the same length 1, whatever the position is.
+
+15. For which integrals do you need the double angle? Choose all. (a) $\int\sin^4x\,dx$ (b) $\int\sin^2x\cos^3x\,dx$ (c) $\int\cos^2x\,dx$ (d) $\int\sin^2x\cos^2x\,dx$ (e) $\int\cos^7x\,dx$
+=> (a), (c) and (d): only even powers.
+
+16. Find the mistake. “$\int\sin^2x\,dx=\frac{\sin^3x}{3}+C$.”
+=> The factor $\cos x$ for $du$ is not there. The derivative of $\frac{\sin^3x}{3}$ is $\sin^2x\cos x$. Correct: $\frac x2-\frac{\sin(2x)}{4}+C$.
+
+17. **Mixed review (unit 6, lesson 14).** $\int\frac{1}{x^2+2x+10}\,dx$
+=> $(x+1)^2+9$: $\frac13\arctan\frac{x+1}{3}+C$.
+
+**Ready for the practice set?** The exercise is **Integration using trigonometric identities**. If questions 4, 7 and 10 went well, go ahead.

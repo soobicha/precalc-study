@@ -757,5 +757,45 @@
 "c6-7": [
 "uc6l7_pair",
 "uc6l7_level"
+],
+"c6-8": [
+"uc6l8_scale",
+"uc6l8_both"
+],
+"c6-9": [
+"uc6l9_two",
+"uc6l9_c"
+],
+"c6-10": [
+"uc6l10_square",
+"uc6l10_steps"
+],
+"c6-11": [
+"uc6l11_ln",
+"uc6l11_circle"
+],
+"c6-12": [
+"uc6l12_cut",
+"uc6l12_abs"
+],
+"c6-13": [
+"uc6l13_stretch",
+"uc6l13_translate"
+],
+"c6-14": [
+"uc6l14_div",
+"uc6l14_square"
+],
+"c6-15": [
+"uc6l15_split",
+"uc6l15_fill"
+],
+"c6-16": [
+"uc6l16_squeeze",
+"uc6l16_mean"
+],
+"c7-1": [
+"uc7l1_follow",
+"uc7l1_balance"
 ]
 }

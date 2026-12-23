@@ -20,7 +20,7 @@ The one idea behind the whole lesson: **a difference quotient of a composition s
 => All four answers, with the place to look if one was hard:
 => (a) $\lim_{x\to c}f(x)=f(c)$. See lesson 1.11.
 => (b) $\lim_{x\to c}\frac{f(x)-f(c)}{x-c}$. See lesson 2.3.
-=> (c) The product of the two limits. See lesson 1.4.
+=> (c) The product of the two limits. See lesson 1.5.
 => (d) $f'g+fg'$. See lesson 2.10.
 
 ## Step 1. If $f$ has a derivative at $c$, it is continuous at $c$
