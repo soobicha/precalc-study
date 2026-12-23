@@ -1,0 +1,302 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 4) | What a differential equation says, testing solutions, slope fields | c7-4 | c7-1 c7-2 c7-3 c7-4
+> Ten questions on lessons 1 to 4. For a slope field, first look at rows and columns, then at one point.
+? From words to an equation
+The number of people $R$ who know a rumor grows at a rate that is proportional to the square root of $R$. Which equation says this?
++ $\dfrac{dR}{dt}=k\sqrt R$
+- $R(t)=k\sqrt t$
+- $\dfrac{dR}{dt}=k\sqrt t$
+- $R(t)=k\sqrt R$
+- $\dfrac{dR}{dt}=\dfrac{k}{\sqrt R}$
+* Is there a rate on the left? What does it depend on?
+= “Grows at a rate” is $\frac{dR}{dt}$. “Proportional to the square root of $R$” is $k\sqrt R$.
+? In and out
+A lake contains $F$ fish. Their number grows by $6\%$ per year, and $450$ fish are caught every year. Which equation says this?
++ $\dfrac{dF}{dt}=0.06F-450$
+- $\dfrac{dF}{dt}=0.06(F-450)$
+- $\dfrac{dF}{dt}=6F-450$
+- $F(t)=0.06F-450$
+* The $450$ fish are caught no matter how many there are.
+= In: $0.06F$. Out: $450$. With parentheses only $0.06\cdot450=27$ fish would be caught.
+! eq(Rational(6,100)*450,27)
+? Is it a solution?
+Is $y=4x^2$ a solution of $\dfrac{dy}{dx}=\dfrac{2y}{x}$?
++ Yes, because both sides are $8x$.
+- Yes, because both sides are $8$.
+- No, the left side is $8x$ and the right side is $4x$.
+- No, the left side is $8x$ and the right side is $8x^2$.
+* Differentiate on the left. On the right put $4x^2$ in for $y$.
+= Left: $8x$. Right: $\frac{2\cdot4x^2}{x}=8x$.
+! eq(diff(4*x**2,x),2*4*x**2/x)
+? Choose the solutions
+Which functions are solutions of $y'=-3y$? Choose all.
++ $y=e^{-3x}$
++ $y=-2e^{-3x}$
++ $y=0$
+- $y=e^{-3x}+2$
+- $y=e^{-x^3}$
+* A factor may stay. A summand may not.
+= For $e^{-3x}+2$ the left side is $-3e^{-3x}$, the right side $-3e^{-3x}-6$. For $e^{-x^3}$ the derivative is $-3x^2e^{-x^3}$.
+! eq(diff(-2*exp(-3*x),x),-3*(-2*exp(-3*x))); D(exp(-x**3),-3*x**2*exp(-x**3))
+? Find the number
+For which number $a$ is $y=ax+1$ a solution of $y'=y-2x+1$?
+A 2
+* Left side: $a$. Right side: $ax+1-2x+1$.
+= $a=(a-2)x+2$ must hold for every $x$. So $a-2=0$, and then $a=2$ fits.
+! eq((2*x+1)-2*x+1,2)
+? Fill in the slopes
+In the slope field of $\dfrac{dy}{dx}=2y-x$, what is the slope of the short line at the point $(-3,1)$?
+A 5
+* Minus a negative number.
+= $2\cdot1-(-3)=2+3=5$.
+? Which equation?
+::graph {"x":[-3.4,3.4],"y":[-3.4,3.4],"w":360,"field":"x-1","alt":"Slope field. In every column the short lines are parallel. In the column x = 1 they are horizontal, to the right they rise, to the left they fall."}
+Which equation belongs to this slope field?
++ $\dfrac{dy}{dx}=x-1$
+- $\dfrac{dy}{dx}=y-1$
+- $\dfrac{dy}{dx}=1-x$
+- $\dfrac{dy}{dx}=x\,y$
+* Columns or rows? Then look at $x=3$.
+= The columns are parallel, so only $x$ stands on the right side. At $x=3$ the lines rise. So $x-1$, not $1-x$.
+? Which field?
+Which slope field belongs to $\dfrac{dy}{dx}=\dfrac{x}{y}$?
++ ::graph {"x":[-3.4,3.4],"y":[-3.4,3.4],"w":300,"field":"y===0&&x===0?NaN:x/y","alt":"Slope field. Vertical on the x-axis, horizontal on the y-axis. In the upper right the lines rise."}
+- ::graph {"x":[-3.4,3.4],"y":[-3.4,3.4],"w":300,"field":"y===0&&x===0?NaN:-x/y","alt":"Slope field. Vertical on the x-axis, horizontal on the y-axis. In the upper right the lines fall."}
+- ::graph {"x":[-3.4,3.4],"y":[-3.4,3.4],"w":300,"field":"x*y/2","alt":"Slope field. Horizontal on both axes. In the upper right the lines rise."}
+- ::graph {"x":[-3.4,3.4],"y":[-3.4,3.4],"w":300,"field":"y","alt":"Slope field. All rows are parallel, horizontal on the x-axis, rising above it."}
+* Where is the denominator $0$? And which sign does $\frac xy$ have in the upper right?
+= $y=0$ on the $x$-axis: vertical there. In the upper right $\frac xy$ is positive, so the lines rise.
+? Read the range
+::graph {"x":[-0.7,7],"y":[-0.7,7.6],"w":380,"field":"(3-y)*0.6","alt":"Slope field. All rows are parallel. At height 3 the lines are horizontal, above they fall, below they rise."}
+A solution of this field starts at $(0,7)$. What is its range for $x\ge0$?
++ $(3,7]$
+- $[3,7]$
+- $[0,7]$
+- $(-\infty,7]$
+* Where are the lines horizontal in a whole row? Is this height ever reached?
+= The curve falls toward $3$ without reaching it. The height $7$ is reached at the start. So $(3,7]$.
+? Which family?
+A slope field belongs to $\dfrac{dy}{dx}=-x\,y$. What is the general solution?
++ $y=Ce^{-x^2/2}$
+- $y=Ce^{x^2/2}$
+- $x^2+y^2=C$
+- $y=-x^2+C$
+* Differentiate the choices.
+= $\left(Ce^{-x^2/2}\right)'=-x\cdot Ce^{-x^2/2}=-x\,y$.
+! D(5*exp(-x**2/2),-x*5*exp(-x**2/2))
+=== quiz2 | Practice quiz 2 (lessons 5 to 7) | Separation of variables, particular solutions, exponential models | c7-7 | c7-5 c7-6 c7-7
+> Ten questions on lessons 5 to 7. Write $+C$ in the line in which the integral signs disappear.
+? Sort it
+Which line is a correct first step for $\dfrac{dy}{dx}=x^4y^3$?
++ $\dfrac{1}{y^3}\,dy=x^4\,dx$
+- $y^3\,dy=x^4\,dx$
+- $\dfrac{1}{y^3}\,dy=\dfrac{1}{x^4}\,dx$
+- $dy=x^4y^3\,dx$ and then integrate the right side with respect to $x$
+* Divide by the $y$-part.
+= The factor $y^3$ is divided to the left side, $dx$ is multiplied to the right side.
+? Separable or not?
+Which equations can be solved by separating the variables? Choose all.
++ $\dfrac{dy}{dx}=\dfrac{\ln x}{y+2}$
++ $\dfrac{dy}{dx}=6y-xy$
++ $\dfrac{dy}{dx}=e^{3x-y}$
+- $\dfrac{dy}{dx}=6y-x$
+- $\dfrac{dy}{dx}=\cos(x-y)$
+* A product of an $x$-part and a $y$-part. Factor first.
+= $6y-xy=y(6-x)$ and $e^{3x-y}=e^{3x}\cdot e^{-y}$. In $6y-x$ there is no common factor.
+? Solve it
+$\dfrac{dy}{dx}=\dfrac{e^x}{y^2}$
++ $y=\sqrt[3]{3e^x+C}$
+- $y=\sqrt[3]{3e^x}+C$
+- $y=\pm\sqrt[3]{3e^x+C}$
+- $y=\sqrt[3]{e^x+C}$
+* $\int y^2\,dy=\frac{y^3}{3}$. Multiply $C$, too: it stays an unknown number.
+= $\frac{y^3}{3}=e^x+C$, so $y^3=3e^x+C$. A third root needs no $\pm$.
+! X=Symbol('X',positive=True); g=(3*exp(X)+2)**Rational(1,3); eq(diff(g,X),exp(X)/g**2)
+? With a logarithm
+$\dfrac{dy}{dx}=y\cos x$
++ $y=Ce^{\sin x}$
+- $y=e^{\sin x}+C$
+- $y=Ce^{-\sin x}$
+- $y=e^{C\sin x}$
+* $\ln|y|=\sin x+C_1$. What becomes of a sum in the exponent?
+= $|y|=e^{C_1}\cdot e^{\sin x}$. So $C$ becomes a factor.
+! D(3*exp(sin(x)),3*exp(sin(x))*cos(x))
+? Find the mistake
+Somebody solves $\dfrac{dy}{dx}=8x^3y^2$:
+
+Step 1: $\displaystyle\int\frac{1}{y^2}\,dy=\int8x^3\,dx$
+
+Step 2: $-\dfrac1y=2x^4+C$
+
+Step 3: $y=-\dfrac{1}{2x^4}+C$
+
+Where is the first mistake?
+- Step 1
+- Step 2
++ Step 3
+- Everything is correct.
+* The reciprocal is taken of the whole side.
+= $\frac1y=-(2x^4+C)$, so $y=-\frac{1}{2x^4+C}$. $C$ stays in the denominator.
+! g=-1/(2*x**4+3); eq(diff(g,x),8*x**3*g**2)
+? One value is known
+$f'(x)=6x^2-10x$ and $f(2)=1$. What is $f(1)$?
+A 2
+* $f(x)=2x^3-5x^2+C$. The $1$ belongs to $x=2$.
+= $16-20+C=1$, so $C=5$. $f(1)=2-5+5=2$.
+! eq(16-20+5,1); eq(2-5+5,2)
+? Leave $e$ alone
+$f'(x)=9e^x$ and $f(3)=9e^3-4$. What is $f(0)$?
+A 5
+* $9e^3$ is on both sides.
+= $f(x)=9e^x+C$ and $C=-4$. $f(0)=9-4=5$.
+? Plus or minus
+$\dfrac{dy}{dx}=\dfrac{3x^2}{y}$ and $y(1)=-2$. Which function is the solution?
++ $y=-\sqrt{2x^3+2}$
+- $y=\sqrt{2x^3+2}$
+- $y=\pm\sqrt{2x^3+2}$
+- $y=-\sqrt{2x^3}-2$
+* $\frac{y^2}{2}=x^3+C$. Put the point in here.
+= $2=1+C$, so $C=1$ and $y^2=2x^3+2$. The point has a negative height, so minus.
+! X=Symbol('X',positive=True); g=-sqrt(2*X**3+2); eq(diff(g,X),3*X**2/g); eq(g.subs(X,1),-2)
+? Start not at 0
+$\dfrac{dy}{dx}=-6y$ and $y=8$ when $x=2$. Which function is the solution?
++ $y=8e^{12-6x}$
+- $y=8e^{-6x}$
+- $y=8e^{-6x-12}$
+- $y=8e^{2-6x}$
+* At $x=2$ the exponent must be $0$.
+= $y=8e^{-6(x-2)}=8e^{-6x+12}$.
+! g=8*exp(12-6*x); eq(diff(g,x),-6*g); eq(g.subs(x,2),8)
+? A colony
+The number of cells grows at a rate proportional to the number. At the start there are $400$, and they double every $9$ hours. How many are there after $24$ hours? Round to the nearest whole number.
+A 2540
+* Start times factor to the power of time divided by $9$.
+= $400\cdot2^{24/9}\approx2539.8$. Test: after $27$ hours it would be $400\cdot8=3200$.
+! near(400*2**(24/9),2540,.3)
+=== test | Unit 7 practice test (all 7 lessons) | Sixteen questions on the whole unit | c7-7 | c7-1 c7-2 c7-3 c7-4 c7-5 c7-6 c7-7
+> Sixteen questions on the whole unit. Take about 45 minutes, without the guides.
+? Translate
+An ice cube melts. Its volume $V$ decreases at a rate that is proportional to $V^{2/3}$. $k$ is positive. Which equation says this?
++ $\dfrac{dV}{dt}=-k\,V^{2/3}$
+- $V(t)=-k\,t^{2/3}$
+- $\dfrac{dV}{dt}=-k\,t^{2/3}$
+- $\dfrac{dV}{dt}=-\dfrac{k}{V^{2/3}}$
+* Rate on the left. On the right the volume, not the time.
+= “Decreases” gives the minus, “proportional to” gives $k$ times.
+? Nothing changes
+A savings account follows $\dfrac{dA}{dt}=0.05A-2000$. For which $A$ does nothing change?
+A 40000
+* Set the rate to $0$.
+= $0.05A=2000$, so $A=40{,}000$.
+! eq(2000/Rational(5,100),40000)
+? Test it
+Which function is a solution of $y'=y+2x$?
++ $y=-2x-2$
+- $y=2x+2$
+- $y=x^2$
+- $y=-2x+2$
+* Left: the slope. Right: put in $y$, in parentheses.
+= For $-2x-2$: left $-2$, right $-2x-2+2x=-2$.
+! eq((-2*x-2)+2*x,-2)
+? Second derivative
+For which positive number $k$ is $y=\cos(kx)$ a solution of $y''=-49y$?
+A 7
+* $y''=-k^2\cos(kx)$.
+= $k^2=49$, so $k=7$.
+! eq(diff(cos(7*x),x,2),-49*cos(7*x))
+? Which equation?
+::graph {"x":[-3.4,3.4],"y":[-3.4,3.4],"w":360,"field":"x+y","alt":"Slope field. Neither rows nor columns are parallel. Along the line y = minus x the short lines are horizontal. Above this line they rise, below it they fall."}
+Which equation belongs to this slope field?
++ $\dfrac{dy}{dx}=x+y$
+- $\dfrac{dy}{dx}=x-y$
+- $\dfrac{dy}{dx}=y-x$
+- $\dfrac{dy}{dx}=x\,y$
+* On which line are the short lines horizontal?
+= Horizontal along $y=-x$, so $x+y=0$ there.
+? True about the field
+$\dfrac{dy}{dx}=y^2-9$. Choose everything that is true for its slope field.
++ In every row the short lines are parallel.
++ At $y=3$ and $y=-3$ they are horizontal.
++ Between $y=-3$ and $y=3$ they fall.
+- In every column the short lines are parallel.
+- At $x=3$ they are vertical.
+* Only $y$ stands on the right side. Put in $y=0$.
+= Only $y$: rows. $y^2=9$ gives $3$ and $-3$. At $y=0$ the slope is $-9$.
+? The range
+A solution of $\dfrac{dy}{dx}=y\,(6-y)$ starts at $(0,2)$. What is its range for $x\ge0$?
++ $[2,6)$
+- $(2,6)$
+- $[2,6]$
+- $[0,6)$
+- $[2,\infty)$
+* Which horizontal lines are solutions? Can a curve cross them?
+= The slope at $2$ is $8$, the curve rises toward $6$ and never reaches it.
+? The family
+Which differential equation belongs to the family $x^2+4y^2=C$?
++ $\dfrac{dy}{dx}=-\dfrac{x}{4y}$
+- $\dfrac{dy}{dx}=-\dfrac{4y}{x}$
+- $\dfrac{dy}{dx}=\dfrac{x}{4y}$
+- $\dfrac{dy}{dx}=-\dfrac{x}{y}$
+* Differentiate both sides with respect to $x$.
+= $2x+8y\,y'=0$, so $y'=-\frac{2x}{8y}=-\frac{x}{4y}$.
+? Can it be separated?
+Which equations are separable? Choose all.
++ $\dfrac{dy}{dx}=\dfrac{x^2+1}{\sin y}$
++ $\dfrac{dy}{dx}=xy-2x+3y-6$
+- $\dfrac{dy}{dx}=\dfrac{x+y}{x}$
+- $\dfrac{dy}{dx}=\ln(x+y)$
+* The second one: factor in groups.
+= $xy-2x+3y-6=(x+3)(y-2)$. $\frac{x+y}{x}=1+\frac yx$ is a sum that can't be factored.
+! eq(expand((x+3)*(Symbol('y')-2)),x*Symbol('y')-2*x+3*Symbol('y')-6)
+? Solve it
+$\dfrac{dy}{dx}=\dfrac{\sin x}{y}$
++ $y=\pm\sqrt{C-2\cos x}$
+- $y=\pm\sqrt{-2\cos x}+C$
+- $y=\pm\sqrt{2\cos x+C}$
+- $y=Ce^{-\cos x}$
+* $\int\sin x\,dx=-\cos x$.
+= $\frac{y^2}{2}=-\cos x+C$, so $y^2=-2\cos x+C$.
+! g=sqrt(5-2*cos(x)); eq(diff(g,x),sin(x)/g)
+? Solve it with a logarithm
+$\dfrac{dy}{dx}=10x^4\,y$. Which function is the general solution?
++ $y=Ce^{2x^5}$
+- $y=e^{2x^5}+C$
+- $y=Ce^{10x^5}$
+- $y=Ce^{40x^3}$
+* $\int10x^4\,dx=2x^5$.
+= $\ln|y|=2x^5+C_1$, so $y=Ce^{2x^5}$.
+! D(3*exp(2*x**5),10*x**4*3*exp(2*x**5))
+? A value of $y$
+$\dfrac{dy}{dx}=4y^2$ and $y(0)=-1$. What is $y(2)$?
+A $-\dfrac19$
+* $-\frac1y=4x+C$. Put the point in here.
+= $1=C$, so $y=-\frac{1}{4x+1}$ and $y(2)=-\frac19$.
+! g=-1/(4*x+1); eq(diff(g,x),4*g**2); eq(g.subs(x,2),-Rational(1,9)); eq(g.subs(x,0),-1)
+? Without solving for $y$
+$(e^y+2)\,\dfrac{dy}{dx}=6x$ and $y(1)=0$. Which equation does the solution satisfy?
++ $e^y+2y=3x^2-2$
+- $e^y+2y=3x^2$
+- $e^y+2y=3x^2-3$
+- $e^y+2y=6x-5$
+* $e^0=1$.
+= $e^y+2y=3x^2+C$. Put in: $1+0=3+C$, so $C=-2$.
+? When?
+$\dfrac{dy}{dt}=2y$ and $y(0)=5$. When is $y=35$?
++ $t=\dfrac{\ln7}{2}$
+- $t=\dfrac{\ln35}{2}$
+- $t=\dfrac{\ln35}{10}$
+- $t=\ln\dfrac72$
+* First divide by $5$, then take the logarithm.
+= $5e^{2t}=35$, $e^{2t}=7$, $2t=\ln7$.
+! near(5*exp(2*log(7)/2),35,1e-9)
+? A drug
+The amount of a drug decreases at a rate proportional to the amount. $200$ milligrams are given, and it is halved every $7$ hours. How many milligrams are left after $10$ hours? Round to one decimal place.
+A 74.3
+* Between $100$ (after $7$ hours) and $50$ (after $14$ hours).
+= $200\cdot\left(\frac12\right)^{10/7}\approx74.3$.
+! near(200*.5**(10/7),74.3,.05)
+? Two values
+A price rises at a rate proportional to the price. It is $50$ dollars at the start and $80$ dollars after $5$ years. What is it after $3$ years? Round to the cent.
+A 66.29
+* Factor $\frac{80}{50}$ in the time $5$.
+= $50\cdot1.6^{3/5}\approx66.29$. The straight line would give $68$, too much.
+! near(50*1.6**.6,66.29,.005); eq(50+Rational(30*3,5),68)

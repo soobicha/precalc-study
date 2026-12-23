@@ -1,0 +1,215 @@
+Calculus 1, unit 7, lesson 3 from scratch: slope fields
+A differential equation tells you a slope at every point. So draw it. At many points you place a short line with exactly this slope. The picture is called a **slope field**, and it shows how all solutions run, before you have calculated a single one.
+
+The one idea behind the whole lesson: **put a point into the rule, get a number, draw a short line with this slope. Repeat.**
+
+**Where you will use this.** A slope field is what you see on a weather map with wind arrows: at every place a direction. In machine learning the picture of the directions in which training moves is the same idea.
+
+@fig idea | Left: at the point (1, 1) the rule dy/dx = x + 2y gives 3, a steep short line. Right: the same at many points gives the slope field.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Which slope does a horizontal line have? And a line that rises at 45 degrees?
+
+(b) Calculate $x+2y$ for $x=-1$, $y=1$.
+
+(c) What is $\frac05$, and what is $\frac50$?
+
+(d) In which quadrants is $x\cdot y$ positive?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 0 and 1. Slope is “up divided by to the right”. Lesson 2.1.
+=> (b) $-1+2=1$.
+=> (c) $\frac05=0$. $\frac50$ does not exist. For a slope this means: vertical.
+=> (d) In quadrant 1 (both positive) and quadrant 3 (both negative).
+
+## Step 1. What the numbers look like
+
+@fig slopes | Eight short lines with the slopes 0, one half, 1, 3, minus one half, minus 1, minus 3 and one vertical line without a slope.
+
+| Number | Short line |
+| --- | --- |
+| 0 | horizontal |
+| 1 | rises at 45 degrees |
+| large, such as 5 | almost vertical, rising |
+| negative | falls |
+| division by 0 | vertical (or no line at all) |
+
+!! slope, not height. | The number says how steep the short line is. It does not say where it is. Where it is, is told by the point.
+
+?? The rule gives $-4$ at the point $(3,2)$. Describe the short line.
+=> It lies at the point $(3,2)$ and falls steeply.
+
+## Step 2. From the equation to the field, point by point
+
+$$ \frac{dy}{dx}=x+2y
+
+Make a table with nine points. In each cell stands $x+2y$.
+
+| | $x=-1$ | $x=0$ | $x=1$ |
+| --- | --- | --- | --- |
+| $y=1$ | $1$ | $2$ | $3$ |
+| $y=0$ | $-1$ | $0$ | $1$ |
+| $y=-1$ | $-3$ | $-2$ | $-1$ |
+
+Then draw nine short lines.
+
+@fig nine | Nine points with their short lines for dy/dx = x + 2y. The slope is written next to each one.
+
+@anim uc7l3_build | **Watch it move: a field appears.** | First the middle row, then the row above, then the row below. After this many more points
+
+?? Which slope does this field have at $(2,-1)$?
+=> $2+2\cdot(-1)=0$. A horizontal line.
+
+## Step 3. Three signatures
+
+Before you calculate, look at which letters are on the right side.
+
+@fig sign | Three fields. dy/dx = x/2: in each column all lines are parallel. dy/dx = 2 − y: in each row all lines are parallel. dy/dx = x + 2y: neither, but along one slanted line all are horizontal.
+
+| Right side contains | Then | Example |
+| --- | --- | --- |
+| only $x$ | in every **column** the lines are parallel | $\frac x2$ |
+| only $y$ | in every **row** the lines are parallel | $2-y$ |
+| both | neither | $x+2y$ |
+
+**Why?** If the rule only contains $x$, the height doesn't matter. Going straight up doesn't change $x$, so the slope stays the same.
+
+!! only $x$ means columns. | It feels like $x$ belongs to rows, because the $x$-axis runs sideways. But all points with the same $x$ stand on top of each other. That is a column.
+
+?? In a field all lines in each row are parallel. Can $\frac{dy}{dx}=x-3$ be the equation?
+=> No. Only $x$ means parallel columns. Here only $y$ may be on the right side.
+
+## Step 4. Where is it horizontal? Where is it vertical?
+
+These are the two best clues.
+
+- **horizontal:** set the right side to 0
+- **vertical:** set the denominator to 0
+
+| Equation | horizontal where | vertical where |
+| --- | --- | --- |
+| $\frac x2$ | $x=0$, the $y$-axis | nowhere |
+| $2-y$ | $y=2$ | nowhere |
+| $x+2y$ | $y=-\frac x2$ | nowhere |
+| $x\,y$ | both axes | nowhere |
+| $\frac xy$ | $x=0$, the $y$-axis | $y=0$, the $x$-axis |
+| $\frac yx$ | $y=0$, the $x$-axis | $x=0$, the $y$-axis |
+
+?? A field has vertical lines on the whole $x$-axis. What does the equation look like?
+=> There is a $y$ in the denominator, because on the $x$-axis $y=0$.
+
+## Step 5. Signs in the four quadrants
+
+@fig quad | Four fields: x·y, minus x·y, x/y and minus x/y. Green lines rise, red lines fall.
+
+| | right above | left above | left below | right below |
+| --- | --- | --- | --- | --- |
+| $xy$ and $\frac xy$ | $+$ | $-$ | $+$ | $-$ |
+| $-xy$ and $-\frac xy$ | $-$ | $+$ | $-$ | $+$ |
+
+$xy$ and $\frac xy$ have the same signs. How do you tell them apart? By the $x$-axis: for $xy$ it is horizontal there, for $\frac xy$ vertical.
+
+?? In quadrant 1 the lines fall. On the $x$-axis they are vertical. Which of the four is it?
+=> $-\frac xy$.
+
+## Step 6. From the field to the equation: exclude
+
+Which equation belongs to this field? (A) $y-2$ (B) $x-2$ (C) $2-y$ (D) $xy$
+
+@fig puzzle | A field with parallel rows. At y = 2 all lines are horizontal. Below y = 2 they rise, above they fall.
+
+1. Rows are parallel, so there is only $y$. B and D are out.
+2. Horizontal at $y=2$. Fits A and C.
+3. One point, for example $(0,0)$: A gives $-2$, C gives $+2$. In the picture the line rises. So **C**.
+
+@anim uc7l3_exclude | **Watch it move: three clues, one equation is left.** | The rows, the horizontal line and one point cross out the choices one after the other
+
+!! choose a point that decides. | $(0,2)$ gives 0 in A and in C. It decides nothing. Take a point at which the remaining choices give different signs.
+
+?? Which point is better to tell $x+y$ from $x-y$: $(2,0)$ or $(0,2)$?
+=> $(0,2)$: it gives 2 and $-2$. At $(2,0)$ both give 2.
+
+## Step 7. From the equation to the field
+
+Now you have one equation and several pictures. The same clues, the other way around. For $\frac{dy}{dx}=x-2y$:
+
+1. Both letters: neither rows nor columns parallel.
+2. Horizontal where $x=2y$: on a line through the origin that rises slowly, through $(2,1)$.
+3. A point far away: $(-2,2)$ gives $-6$, so left above it falls steeply. $(2,-2)$ gives 6, so right below it rises steeply.
+
+One picture is left.
+
+?? $\frac{dy}{dx}=3x-y$. Where are the lines horizontal?
+=> On the line $y=3x$.
+
+## Step 8. The practice set
+
+1. **Field given:** letters, horizontal places, one point. Exclude.
+2. **Equation given:** the same clues for each picture. Compare one corner.
+3. **Fill in the slopes:** put the point into the rule. Pay attention to negative coordinates: $y-3x$ at $(-2,1)$ is $1-3\cdot(-2)=1+6=7$.
+
+## Summary
+
+| Clue | Question |
+| --- | --- |
+| columns or rows parallel | only $x$, or only $y$? |
+| horizontal | where is the right side 0? |
+| vertical | where is the denominator 0? |
+| signs | does it rise or fall in this corner? |
+| one number | what does the rule give at an easy point? |
+
+## Check yourself
+
+1. $\frac{dy}{dx}=2x-3y$. Slope at $(1,1)$?
+=> $-1$
+
+2. The same rule at $(-1,2)$?
+=> $-2-6=-8$
+
+3. The same rule at $(3,-1)$?
+=> $6+3=9$
+
+4. $\frac{dy}{dx}=\frac{x-1}{y}$. Slope at $(1,4)$?
+=> 0. Horizontal.
+
+5. The same rule at $(4,0)$?
+=> Division by 0. Vertical.
+
+6. For which equations are all columns parallel: $x^2-1$, $y^2-1$, $x+y$?
+=> Only for $x^2-1$.
+
+7. Where is the field of $\frac{dy}{dx}=y^2-4$ horizontal?
+=> At $y=2$ and at $y=-2$.
+
+8. Where is the field of $\frac{dy}{dx}=x\,(y+1)$ horizontal?
+=> On the $y$-axis ($x=0$) and on the line $y=-1$.
+
+9. Which sign does $\frac{dy}{dx}=-\frac yx$ have in quadrant 2?
+=> $x$ negative, $y$ positive: $\frac yx$ is negative, so $-\frac yx$ is positive. It rises.
+
+10. A field is horizontal along the line $y=x$. Which fits: $x+y$, $x-y$ or $xy$?
+=> $x-y$.
+
+11. Tell $y-x$ from $x-y$ with one point.
+=> For example $(0,1)$: $1$ and $-1$.
+
+12. $\frac{dy}{dx}=\cos x$. Which lines are parallel, and where is it horizontal first to the right of 0?
+=> Columns. At $x=\frac\pi2$ (an angle in radians, about 1.57).
+
+13. **Health.** A drug amount $M$ follows $M'=6-0.2M$ over the time $t$. Which lines in the field are parallel, and where are they horizontal?
+=> The rule contains only $M$, so all rows. Horizontal at $M=30$.
+
+14. **Machine learning.** A weight follows $\frac{dw}{dt}=-2(w-3)$. Does it rise or fall at $w=5$, and at $w=0$?
+=> At $w=5$: $-4$, it falls. At $w=0$: $6$, it rises. From both sides it moves to 3.
+
+15. **Choose all that apply.** Which equations have a horizontal line at the origin? (A) $x+y$ (B) $xy+1$ (C) $x^2-y$ (D) $y-1$ (E) $3x$
+=> A, C and E. B gives 1, D gives $-1$.
+
+16. **Find the mistake.** “For $y-4x$ I draw a line with the slope $-7$ at the point $(-2,1)$: $1-8=-7$.”
+=> $4\cdot(-2)=-8$ and minus a minus gives plus: $1-(-8)=9$.
+
+17. **Mixed review (unit 5, lesson 3).** $f'(x)=x^2-4x$. On which interval is $f$ decreasing?
+=> $x(x-4)<0$ for $0<x<4$.
+
+**Ready for the practice set?** You need three clues: letters, horizontal places, one good point.

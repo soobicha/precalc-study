@@ -1,0 +1,13 @@
+from math import *
+r=lambda t:4+1.6*sin(.7*t)
+p=P((0,8),(0,7.2),None,step=1,ystep=2,xl='minutes',yl='liters per minute').area(r,0,7,B).rect(3,0,1,r(3.5),'#fbe3cd',O,2.4).f(r,B,0,7.2,lw=3).arr((5.1,6.3),(3.7,4.0),O,2.2).txt(5.2,6.6,'liters per minute  · minutes = liters',c=O,fs=14)
+fig(1,'units','Height times width: the minutes cancel.',[p],w=6.8,h=3.7)
+b=P((60,125),(-1.7,2),axes=False).seg((64,0),(122,0),K,2)
+for i in range(70,121,10): b.seg((i,-.12),(i,.12),K,1.6).txt(i,-.48,str(i),fs=14)
+b.arr((80,.55),(110,.55),O,4.5).txt(95,1.15,r'$\int_2^5 r(t)\,dt=30$',c=O,fs=18).pt(80,0,None,c=B,ms=11).pt(110,0,None,c=G,ms=11).txt(80,-1.15,'$t=2$: start 80',c=B,fs=15).txt(110,-1.15,'$t=5$: $80+30$',c=G,fs=15)
+fig(2,'line','The integral is the arrow. The amount at the end is start plus arrow.',[b],w=7,h=2.7)
+q=P((-.4,5.6),(-1.2,1.7),axes=False)
+for i,(t,fc,c) in enumerate((('1st hour','#cfe2f5',B),('2nd hour','#dcefdc',G),('3rd hour','#e6d8f0',V),('4th hour','#fbe3cd',O),('5th hour','#eceff2',D))): q.rect(i,0,1,.95,fc,c,2).txt(i+.5,.47,t,c=c,fs=15)
+for i in range(6): q.seg((i,-.12),(i,.0),K,2).txt(i,-.5,str(i),fs=16)
+q.txt(5.45,-.5,'$t$',fs=16).txt(3.5,1.35,'from 3 to 4',c=O,fs=16)
+fig(3,'hours','The fourth hour ends at 4.',[q],w=7,h=2.4)

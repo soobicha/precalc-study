@@ -67,7 +67,7 @@ h1 { font-size: 27px; line-height: 1.25; margin: 4px 0 4px; }
 .tabs button.cur { color: var(--accent); border-color: var(--accent); }
 .guide h2 { font-size: 22px; margin: 34px 0 8px; line-height: 1.3; }
 .guide h3 { font-size: 18px; margin: 24px 0 6px; }
-.guide table { border-collapse: collapse; margin: 12px 0; font-size: 15.5px; display: block; overflow-x: auto; }
+.guide table { border-collapse: collapse; margin: 12px 0; font-size: 15.5px; display: block; overflow-x: auto; position: relative; } /* relative: the hidden text of a formula stays inside the scrolling table */
 .guide th, .guide td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .guide th { background: var(--bg2); }
 .guide .math { overflow-x: auto; overflow-y: hidden; margin: 10px 0; padding: 2px 0; }

@@ -1,0 +1,21 @@
+from math import *
+f=lambda t:exp(t/2)
+p=P((-.4,3.5),(0,5.2),None,step=1,ystep=1,xl='t').f(f,B,-.35,3.25,lw=3)
+for y0,l in((1,'height 1: slope 0.5'),(2,'height 2: slope 1'),(4,'height 4: slope 2')):
+    t0=2*log(y0); s=y0/2; d=.42/sqrt(1+s*s*.5); p.dash((t0,0),(t0,y0),G).seg((t0-d,y0-d*s),(t0+d,y0+d*s),O,4.5).pt(t0,y0,None,c=R)
+p.txt(.18,.62,'height 1: slope 0.5',c=O,fs=13.5,ha='left').txt(1.55,1.7,'height 2: slope 1',c=O,fs=13.5,ha='left').txt(2.6,4.1,'height 4: slope 2',c=O,fs=13.5,ha='right')
+fig(1,'prop','The slope is always half the height: $k=0.5$.',[p],w=6.2,h=3.9)
+a=P((0,4.4),(0,6.4),'the same $k$, different $C$',step=1,ystep=1,xl='t')
+for C_,c in((.5,G),(1,B),(2,O)): a.f(lambda t,C_=C_:C_*exp(.45*t),c,0,min(4.2,log(6.2/C_)/.45),lw=3).pt(0,C_,None,c=c)
+a.txt(1.35,4.4,'$C=2$',c=O,fs=14,ha='right').txt(3.2,5.1,'$C=1$',c=B,fs=14,ha='right').txt(4.35,1.5,r'$C=\frac{1}{2}$',c=G,fs=14,ha='right')
+b=P((0,4.4),(0,6.4),'the same $C$, different $k$',step=1,ystep=1,xl='t').f(lambda t:3*exp(.35*t),B,0,2.05,lw=3).f(lambda t:3,K,0,4.2,lw=3).f(lambda t:3*exp(-.7*t),R,0,4.2,lw=3).pt(0,3,None,c=K).txt(2.2,5.6,'$k>0$',c=B,fs=14,ha='left').txt(3.6,3.45,'$k=0$',fs=14).txt(2.3,1.25,'$k<0$',c=R,fs=14,ha='left')
+fig(2,'ck','$C$ is the start. $k$ decides between growth and decay.',[a,b],w=8.8,h=3.6)
+p=P((-.6,4),(0,15),None,step=1,ystep=7).f(lambda x:7*exp(2*x),'#a9b2bb',-.6,.36,lw=2.6).f(lambda x:7*exp(2*(x-3)),B,.6,3.36,lw=3.2).f(lambda x:7*exp(2*(x-3)),B,-.5,.6,lw=3.2).pt(0,7,None,c=D).pt(3,7,'$(3,7)$',c=R,dx=11,dy=-7,ms=9).arr((.35,7),(2.8,7),O,2.6).txt(1.5,8,'3 to the right',c=O,fs=14).txt(.5,12.5,'$7e^{2x}$',c=D,fs=16,ha='left').txt(2.95,12.5,'$7e^{2(x-3)}$',c=B,fs=16,ha='right')
+fig(3,'shift','Same curve, counted from $x=3$.',[p],w=6.4,h=3.7)
+p=P((0,17),(0,46),None,xt=[(5,'5'),(10,'10'),(15,'15')],yt=[(40,'40'),(20,'20'),(10,'10'),(5,'5')],xl='hours',yl='mg').f(lambda t:40*.5**(t/5),B,0,16.6,lw=3)
+for t,y in((0,40),(5,20),(10,10),(15,5)): p.pt(t,y,None,c=R).dash((t,0),(t,y),G).dash((0,y),(t,y),G)
+for t,y in((0,20),(5,10),(10,5)): p.txt(t+3.2,40*.5**((t+2.5)/5)+3.2,r'$\cdot\,\frac{1}{2}$',c=O,fs=16)
+fig(4,'half','Every 5 hours half of it is left.',[p],w=6.4,h=3.8)
+g=lambda t:2*2.2**t
+p=P((0,1.25),(0,5.2),None,xt=[(1,'1 year')],yt=[],xl='t',yl='balance').f(g,B,0,1.12,lw=3.2).seg((0,2),(1.12,2+2.4*1.12),R,2.6,'--').pt(0,2,None).pt(1,4.4,None).txt(.42,3.75,'straight line',c=R,fs=14).txt(.72,2.25,'proportional to the balance',c=B,fs=14)
+fig(5,'line','The same two points. In between, the curve lies below the line. (The bend is drawn too strong.)',[p],w=6.2,h=3.5)

@@ -1,0 +1,182 @@
+Calculus 1, unit 8, lesson 1 from scratch: the average of infinitely many numbers
+The average of five numbers is easy: add, divide by five. But what is the average temperature of a day? The temperature has a value at every moment, infinitely many of them. The integral adds them up. In this unit you use integrals for one thing after the other: averages, ways, areas, volumes. You don't need new antiderivatives, only new pictures.
+
+The one idea behind the whole lesson: **the average value of a function is the height of a rectangle that has the same width and the same area as the region under the curve.**
+
+**Where you will use this.** The average blood level of a drug over 24 hours, the average number of patients per day, the expected value of a random variable: each one is an integral divided by a length, or a weighted version of it.
+
+@fig idea | The curve 6x − x² from 0 to 6 and a rectangle with the height 6. Both have the area 36.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the average of 4, 9, 11 and 12?
+
+(b) $\int_0^6(6x-x^2)\,dx$?
+
+(c) What is $\sin(-5)$ in terms of $\sin5$? And $\cos(-5)$?
+
+(d) What does the mean value theorem say about a slope?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac{36}{4}=9$
+=> (b) $\left[3x^2-\frac{x^3}{3}\right]_0^6=108-72=36$. Lesson 6.12.
+=> (c) $-\sin5$ and $\cos5$. Sine changes its sign, cosine doesn't.
+=> (d) At some point between $a$ and $b$ the tangent has the same slope as the line through both ends. Lesson 5.1.
+
+## Step 1. From a list to a curve
+
+Measure the temperature 4 times, add, divide by 4. That is a rough average. Measure 24 times: better. Measure at every moment: exact.
+
+@anim uc8l1_samples | **Watch it move: more and more measurements.** | The average of 3, 6, 12 and 48 measured heights. The number settles at 6
+
+Why does an integral come out of this? With $n$ measurements the strips have the width $\Delta x=\frac{b-a}{n}$, so $\frac1n=\frac{\Delta x}{b-a}$:
+
+$$ \frac{f(x_1)+\ldots+f(x_n)}{n}=\frac{1}{b-a}\left(f(x_1)\,\Delta x+\ldots+f(x_n)\,\Delta x\right)
+
+In the parentheses stands a Riemann sum (lesson 6.2). For $n\to\infty$ it becomes the integral.
+
+?? You measure a height at 10 places on the interval $[2,7]$. How wide is one strip?
+=> $\Delta x=\frac{7-2}{10}=0.5$
+
+## Step 2. The formula
+
+$$ f_{\text{avg}}=\frac{1}{b-a}\int_a^bf(x)\,dx
+
+In words: **area divided by width gives the height.** You don't have to learn it by heart. Width times average height must be the area, as for a rectangle.
+
+**The example of the picture.** $f(x)=6x-x^2$ on $[0,6]$: area 36, width 6. Average value $\frac{36}{6}=6$.
+
+@anim uc8l1_level | **Watch it move: the hill becomes flat.** | The curve sinks where it is high and rises where it is low, until it is a horizontal line at the height 6. The area stays 36
+
+**Second example.** $f(x)=x^2+2x$ on $[1,4]$:
+
+$$ \int_1^4(x^2+2x)\,dx=\left[\frac{x^3}{3}+x^2\right]_1^4=\left(\frac{64}{3}+16\right)-\left(\frac13+1\right)=36
+
+Width $4-1=3$. Average value $\frac{36}{3}=12$.
+
+!! divide by the width, not by 2. | $\frac{f(1)+f(4)}{2}=\frac{3+24}{2}=13.5$ is the average of only two values. This is right for a straight line, not for a curve.
+
+?? What is the average value of $f(x)=3x^2$ on $[0,2]$?
+=> $\frac12\left[x^3\right]_0^2=\frac82=4$
+
+## Step 3. Signs with sine and cosine
+
+In the practice set there are questions such as: average value of $\cos x$ on $[-1,5]$.
+
+$$ \frac{1}{5-(-1)}\int_{-1}^5\cos x\,dx=\frac{\sin5-\sin(-1)}{6}=\frac{\sin5+\sin1}{6}
+
+Two places for a mistake:
+
+- **The width:** $5-(-1)=6$, not 4.
+- **Sine is odd:** $\sin(-1)=-\sin1$. Minus a minus gives plus.
+
+And with $\sin x$ on $[-4,-1]$: the antiderivative is $-\cos x$.
+
+$$ \frac{1}{3}\left[-\cos x\right]_{-4}^{-1}=\frac{-\cos(-1)+\cos(-4)}{3}=\frac{\cos4-\cos1}{3}
+
+Here the minus inside disappears, because cosine is even. (4 and 1 are angles in radians.)
+
+@fig odd | Left: sine at 1 and at −1 has opposite heights. Right: cosine at 1 and at −1 has the same height.
+
+?? What is the width of the interval $[-3,8]$?
+=> $8-(-3)=11$
+
+## Step 4. The average is really reached somewhere
+
+If $f$ is continuous on $[a,b]$, there is at least one $c$ in the interval with $f(c)=f_{\text{avg}}$. This is the **mean value theorem for integrals**.
+
+In the picture: a continuous curve can't be above its average all the time, and not below it all the time. So it crosses it.
+
+@fig reach | The curve 6x − x² and the line y = 6. They meet at x = 1.27 and x = 4.73.
+
+**Example.** $6x-x^2=6$, so $x^2-6x+6=0$ and $x=3\pm\sqrt3$, about 1.27 and 4.73. Both lie in $[0,6]$.
+
+This theorem is the one from lesson 5.1 in other clothes. Take $F$ with $F'=f$. Then the average value of $f$ is $\frac{F(b)-F(a)}{b-a}$, the average slope of $F$. And lesson 5.1 says that $F'(c)=f(c)$ has this value somewhere.
+
+?? $f(x)=2x$ on $[0,10]$ has the average value 10. Where is it reached?
+=> $2c=10$, $c=5$
+
+## Step 5. Two averages that sound alike
+
+| Question | Calculation | Picture |
+| --- | --- | --- |
+| average **value** of $f$ | $\frac{1}{b-a}\int_a^bf(x)\,dx$ | a height |
+| average **rate of change** of $f$ | $\frac{f(b)-f(a)}{b-a}$ | a slope |
+
+@fig two | The same curve twice. Left: the average value is the height of a rectangle. Right: the average rate of change is the slope of the line through both ends.
+
+They are connected: the average value of the **rate** $f'$ is the average rate of change of $f$, because $\int_a^bf'(x)\,dx=f(b)-f(a)$.
+
+!! read the word after “average”. | “Average velocity” from the position: a difference divided by the time. “Average velocity” from the velocity function: an integral divided by the time. Both give the same number, but only one of the two functions is given.
+
+?? A curve goes from $f(1)=5$ to $f(4)=5$ and is higher in between. What is the average rate of change, and is the average value more or less than 5?
+=> The average rate of change is 0. The average value is more than 5.
+
+## Step 6. The practice set
+
+1. **Choices with sine and cosine:** calculate the width, then the signs (Step 3).
+2. **A number to type:** antiderivative, bounds, divide by the width. Don't forget the last division.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| Average value | area divided by width |
+| Width | $b-a$, careful with a negative $a$ |
+| Is it reached? | yes, if $f$ is continuous |
+| Average value of $f'$ | average rate of change of $f$ |
+
+## Check yourself
+
+1. Average value of $f(x)=4x$ on $[0,5]$
+=> $\frac15\left[2x^2\right]_0^5=\frac{50}{5}=10$
+
+2. Average value of $f(x)=6x^2$ on $[1,3]$
+=> $\frac12\left[2x^3\right]_1^3=\frac{54-2}{2}=26$
+
+3. Average value of $f(x)=\sqrt x$ on $[0,9]$
+=> $\frac19\cdot\frac23\cdot27=2$
+
+4. Average value of $f(x)=e^x$ on $[0,2]$
+=> $\frac{e^2-1}{2}\approx3.19$
+
+5. Average value of $\cos x$ on $[-3,4]$
+=> $\frac{\sin4+\sin3}{7}$
+
+6. Average value of $\sin x$ on $[0,\pi]$
+=> $\frac1\pi\left[-\cos x\right]_0^\pi=\frac2\pi\approx0.64$
+
+7. Average value of $x^3$ on $[-2,2]$
+=> 0. The areas below and above cancel.
+
+8. The average value of $f$ on $[2,8]$ is 7. What is $\int_2^8f(x)\,dx$?
+=> $7\cdot6=42$
+
+9. The average value of $f$ on $[0,k]$ for $f(x)=2x$ is 9. What is $k$?
+=> $\frac{k^2}{k}=k=9$
+
+10. Where does $f(x)=x^2$ reach its average value on $[0,3]$?
+=> Average $\frac{9}{3}=3$. $c=\sqrt3\approx1.73$
+
+11. $f(1)=2$ and $f(6)=17$. What is the average value of $f'$ on $[1,6]$?
+=> $\frac{17-2}{5}=3$
+
+12. Average value of $\frac1x$ on $[1,e]$
+=> $\frac{1}{e-1}\approx0.58$
+
+13. **Health.** The level of a drug in the blood is $M(t)=20e^{-t/4}$ over the first 8 hours. What is the average level?
+=> $\frac18\left[-80e^{-t/4}\right]_0^8=10\,(1-e^{-2})\approx8.65$
+
+14. **Machine learning.** A loss is $L(w)=(w-2)^2$, and $w$ is equally likely to be anywhere in $[0,6]$. What is the average loss?
+=> $\frac16\left[\frac{(w-2)^3}{3}\right]_0^6=\frac{64+8}{18}=4$
+
+15. **Choose all that apply.** $f$ is continuous on $[a,b]$ and has the average value 5 there. What must be true? (A) $\int_a^bf(x)\,dx=5(b-a)$ (B) $f(c)=5$ for some $c$ in $[a,b]$ (C) $\frac{f(a)+f(b)}{2}=5$ (D) $f(x)\ge5$ everywhere (E) the average value of $2f$ is 10
+=> A, B and E.
+
+16. **Find the mistake.** “Average value of $3x^2$ on $[-1,2]$: $\left[x^3\right]_{-1}^2=8-1=7$, divided by $2-1=1$, so 7.”
+=> Twice the sign is missing. $8-(-1)=9$, width $2-(-1)=3$. Average value 3.
+
+17. **Mixed review (unit 7, lesson 6).** $f'(x)=6x-1$, $f(1)=4$. What is $f(3)$?
+=> $f=3x^2-x+2$, $f(3)=26$
+
+**Ready for the practice set?** You need one picture: a rectangle with the same area.

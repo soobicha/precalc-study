@@ -1,0 +1,249 @@
+Calculus 1, unit 7, lesson 5 from scratch: separating the variables
+Now you solve differential equations with a calculation. There is one method in this course, and it works whenever you can sort $x$ and $y$. This is the longest lesson of the unit: four videos, two articles and three practice sets.
+
+The one idea behind the whole lesson: **bring everything with $y$ to $dy$ and everything with $x$ to $dx$. Then integrate both sides.**
+
+**Where you will use this.** Growth of a population, a drug leaving the body, a cup of coffee cooling down: all three are solved with exactly this method. Lesson 7.7 does it for growth.
+
+@fig sort | The equation dy/dx = 3x²·y is sorted. dy and y go to the left, 3x² and dx go to the right. Below stands: one over y, dy, equals 3x² dx.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\int y^{-2}\,dy$?
+
+(b) $\int\frac1y\,dy$?
+
+(c) Write $e^{x^3+5}$ as a product.
+
+(d) Solve $\ln\lvert y\rvert=2$ for $y$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac{y^{-1}}{-1}+C=-\frac1y+C$. Lesson 6.10.
+=> (b) $\ln\lvert y\rvert+C$. Lesson 6.11.
+=> (c) $e^{x^3}\cdot e^5$. A sum in the exponent is a product.
+=> (d) $\lvert y\rvert=e^2$, so $y=e^2$ or $y=-e^2$.
+
+## Step 1. The form you want
+
+$$ (\text{only }y)\cdot dy=(\text{only }x)\cdot dx
+
+You treat $\frac{dy}{dx}$ like a fraction: multiply both sides by $dx$. Step 3 explains why this is allowed.
+
+| Equation | Sorted |
+| --- | --- |
+| $\frac{dy}{dx}=\frac{x^2}{y}$ | $y\,dy=x^2\,dx$ |
+| $\frac{dy}{dx}=3x^2\,y$ | $\frac1y\,dy=3x^2\,dx$ |
+| $\frac{dy}{dx}=\frac{\cos x}{y^4}$ | $y^4\,dy=\cos x\,dx$ |
+
+A $y$ in the denominator is multiplied to the left. A $y$ as a factor is divided to the left.
+
+!! $dy$ and $dx$ stay on top. | $\frac{y}{dy}=\ldots$ or $\frac{1}{dx}$ can't be integrated. If this happens, you multiplied instead of divided.
+
+?? Sort $\frac{dy}{dx}=\frac{y^3}{x}$.
+=> $\frac{1}{y^3}\,dy=\frac1x\,dx$.
+
+## Step 2. A complete example
+
+$$ \frac{dy}{dx}=\frac{x^2}{y}
+
+1. **Sort:** $y\,dy=x^2\,dx$
+2. **Integrate both sides:** $\frac{y^2}{2}=\frac{x^3}{3}+C$
+3. **Solve for $y$:** $y^2=\frac{2x^3}{3}+2C$. Twice an unknown number is again an unknown number, so write $C$ for $2C$.
+
+$$ y=\pm\sqrt{\frac{2x^3}{3}+C}
+
+**Check it** (lesson 7.2). For the plus sign: $y'=\frac{2x^2}{2\sqrt{\ldots}}=\frac{x^2}{y}$. Correct.
+
+Why only one $C$? Both integrals give a constant. But two constants can be put together into one on the right side.
+
+@anim uc7l5_sort | **Watch it move: the equation is sorted.** | $y$ goes from the right to the left, $dx$ goes from the left to the right. Then the integral signs appear
+
+?? Solve $\frac{dy}{dx}=\frac{6x}{y}$ up to the line with $C$.
+=> $y\,dy=6x\,dx$, so $\frac{y^2}{2}=3x^2+C$.
+
+## Step 3. Why may you split $\frac{dy}{dx}$?
+
+$\frac{dy}{dx}$ is not a real fraction, it is a limit of fractions. But the chain rule does the work for you. Leave everything as a function of $x$:
+
+$$ y\cdot\frac{dy}{dx}=x^2\quad\Rightarrow\quad\int y\,\frac{dy}{dx}\,dx=\int x^2\,dx
+
+On the left stands $y$ and next to it the derivative of $y$. That is a substitution as in lesson 6.13: $\frac{dy}{dx}\,dx$ becomes $dy$. So it is $\int y\,dy$. “Multiply by $dx$” is a short way to write this.
+
+?? What does $\int y^2\cdot\frac{dy}{dx}\,dx$ become?
+=> $\int y^2\,dy=\frac{y^3}{3}+C$.
+
+## Step 4. The $C$ must come at the right moment
+
+$C$ appears **when you integrate**, not at the end. This makes a real difference. For $\frac{dy}{dx}=\frac{1}{2y}$: $2y\,dy=dx$, so $y^2=x+C$.
+
+| | Result | Correct? |
+| --- | --- | --- |
+| $C$ when integrating | $y=\sqrt{x+C}$ | yes |
+| $C$ added at the end | $y=\sqrt x+C$ | no |
+
+The rule says: at height 2 the slope is $\frac{1}{2\cdot2}=\frac14$. Look at the picture:
+
+@fig inout | Left: the curves √(x + C) are moved sideways. At height 2 all have the slope one quarter. Right: the curves √x + C are moved upward. At height 2 the slopes are different.
+
+@anim uc7l5_const | **Watch it move: C inside and outside of the root.** | Inside, the curve moves sideways and the slope at height 2 stays one quarter. Outside, it moves up and the slope no longer fits
+
+!! the most frequent mistake of this lesson. | Write “$+C$” in the same line in which the integral signs disappear. Then solve for $y$, and take $C$ along: into the root, into the logarithm, into the denominator.
+
+?? $y^3=5x+C$. Solve for $y$.
+=> $y=\sqrt[3]{5x+C}$, not $\sqrt[3]{5x}+C$.
+
+## Step 5. If $y$ is a factor: $\ln$ and $e$
+
+$$ \frac{dy}{dx}=3x^2\,y
+
+| Line | Why |
+| --- | --- |
+| $\frac1y\,dy=3x^2\,dx$ | divided by $y$ |
+| $\ln\lvert y\rvert=x^3+C_1$ | integrated |
+| $\lvert y\rvert=e^{x^3+C_1}=e^{C_1}\cdot e^{x^3}$ | $e$ on both sides, sum becomes product |
+| $y=\pm e^{C_1}\cdot e^{x^3}$ | absolute value removed |
+| $y=C\,e^{x^3}$ | $\pm e^{C_1}$ is just a number, call it $C$ |
+
+So here $C$ becomes a **factor**. This happens every time $\frac1y\,dy$ is on the left.
+
+And $C=0$? Then $y=0$. This is also a solution: $0=3x^2\cdot0$. When dividing by $y$ you had left it out, so it is good that $C\,e^{x^3}$ contains it again.
+
+@fig factor | Curves C times e to the x cubed for C = 2, 1, one half, 0 and minus 1. All of them are solutions.
+
+!! $e^{a+b}$ is not $e^a+e^b$. | $e^{x^3+C_1}$ becomes $e^{x^3}\cdot e^{C_1}$. So the result is $Ce^{x^3}$, not $e^{x^3}+C$.
+
+?? Solve $\frac{dy}{dx}=-6y$.
+=> $\ln\lvert y\rvert=-6x+C_1$, so $y=Ce^{-6x}$.
+
+## Step 6. Seven types, one method
+
+In the practice set these seven types come up. Only the left side changes.
+
+| Equation | Sorted | Integrated | Solved for $y$ |
+| --- | --- | --- | --- |
+| $y'=6e^x$ | $dy=6e^x\,dx$ | $y=6e^x+C$ | $y=6e^x+C$ |
+| $y'=\frac{\cos(x-2)}{y}$ | $y\,dy=\cos(x-2)\,dx$ | $\frac{y^2}{2}=\sin(x-2)+C$ | $y=\pm\sqrt{2\sin(x-2)+C}$ |
+| $y'=\frac{5e^x}{y^2}$ | $y^2\,dy=5e^x\,dx$ | $\frac{y^3}{3}=5e^x+C$ | $y=\sqrt[3]{15e^x+C}$ |
+| $y'=3x^2y^2$ | $\frac{1}{y^2}\,dy=3x^2\,dx$ | $-\frac1y=x^3+C$ | $y=-\frac{1}{x^3+C}$ |
+| $y'=4x^3e^{-y}$ | $e^y\,dy=4x^3\,dx$ | $e^y=x^4+C$ | $y=\ln(x^4+C)$ |
+| $y'=2y\sin x$ | $\frac1y\,dy=2\sin x\,dx$ | $\ln\lvert y\rvert=-2\cos x+C$ | $y=Ce^{-2\cos x}$ |
+| $y'=\frac{e^x}{\cos y}$ | $\cos y\,dy=e^x\,dx$ | $\sin y=e^x+C$ | $y=\arcsin(e^x+C)$ |
+
+**When $\pm$?** A square root needs $\pm$. A third root doesn't, because there is only one number for each third power.
+
+**Dividing by $e^{-y}$ gives $e^y$.** The minus in the exponent disappears when it changes sides.
+
+?? $\frac{dy}{dx}=\frac{8x}{y^3}$. What does the left side look like after integrating, and does the result need $\pm$?
+=> $\frac{y^4}{4}=4x^2+C$. A fourth root: yes, $\pm$.
+
+## Step 7. Can it be sorted at all?
+
+An equation that can be sorted is called **separable**. The test: can you write the right side as (something with $x$) **times** (something with $y$)?
+
+| Right side | As a product | Separable? |
+| --- | --- | --- |
+| $\frac{x^3}{y+1}$ | $x^3\cdot\frac{1}{y+1}$ | yes |
+| $xy+4x$ | $x\,(y+4)$ | yes, after factoring |
+| $3y-x^2y$ | $y\,(3-x^2)$ | yes, after factoring |
+| $e^{x+y}$ | $e^x\cdot e^y$ | yes |
+| $x+y$ | not possible | no |
+| $4x-y+1$ | not possible | no |
+| $\sin(x+y)$ | not possible | no |
+
+@fig flow | A decision diagram: product or quotient of an x-part and a y-part, then separable. If not, can you factor? If yes, separable. If no, not separable.
+
+First solve for $\frac{dy}{dx}$, if it isn't alone yet. Example: $x\,y'+y=2$. Then $x\,y'=2-y$ and $y'=\frac1x\cdot(2-y)$. Separable.
+
+!! common factor or not. | In $xy+4x$ both terms contain $x$. In $xy+4$ they don't. Then you can't factor, and it isn't separable.
+
+?? Is $\frac{dy}{dx}=x^2y-9y$ separable?
+=> Yes: $y\,(x^2-9)$.
+
+## Step 8. Find the mistake
+
+In this practice set someone has solved an equation. You say in which line the mistake is. Check these places, in this order:
+
+| Place | Typical mistake |
+| --- | --- |
+| sorting | $e^{-y}\,dy$ instead of $e^y\,dy$, or $y$ multiplied instead of divided |
+| integrating | wrong antiderivative |
+| $+C$ | missing in the line where the integral signs disappear |
+| solving for $y$ | $C$ is added at the end, or a reciprocal is taken term by term |
+
+**Example.** $\frac{dy}{dx}=5x^4y^2$. Somebody writes $-\frac1y=x^5+C$, then $y=-\frac{1}{x^5}+C$. The first line is correct. The second is wrong: the reciprocal of a sum is $\frac{1}{x^5+C}$, not $\frac{1}{x^5}+\frac1C$.
+
+There are also questions in which everything is correct. Don't invent a mistake.
+
+?? Somebody writes: $\frac1y\,dy=2x\,dx$, then $\ln\lvert y\rvert=x^2$, then $y=e^{x^2}+C$. Which line has the first mistake?
+=> The second: $+C$ is missing there.
+
+## Step 9. The three practice sets
+
+1. **Find the error:** go through the four places of Step 8 line by line.
+2. **Solve the equation:** sort, integrate with $C$, solve for $y$. You can also differentiate the choices.
+3. **Separable, yes or no:** product test, factor first.
+
+## Summary
+
+| Step | What you write |
+| --- | --- |
+| 1. sort | $y$ to $dy$, $x$ to $dx$ |
+| 2. integrate | both sides, $+C$ on the right, right now |
+| 3. solve for $y$ | take $C$ along |
+| 4. simplify $C$ | $2C$ becomes $C$, $\pm e^{C_1}$ becomes $C$ |
+| 5. check | differentiate, compare |
+
+## Check yourself
+
+1. Solve $\frac{dy}{dx}=\frac{4x^3}{y}$.
+=> $\frac{y^2}{2}=x^4+C$, so $y=\pm\sqrt{2x^4+C}$
+
+2. Solve $\frac{dy}{dx}=\frac{x}{y^2}$.
+=> $\frac{y^3}{3}=\frac{x^2}{2}+C$, so $y=\sqrt[3]{\frac{3x^2}{2}+C}$
+
+3. Solve $\frac{dy}{dx}=8x\,y$.
+=> $\ln\lvert y\rvert=4x^2+C_1$, so $y=Ce^{4x^2}$
+
+4. Solve $\frac{dy}{dx}=y^2\cos x$.
+=> $-\frac1y=\sin x+C$, so $y=-\frac{1}{\sin x+C}$
+
+5. Solve $\frac{dy}{dx}=e^{x-y}$.
+=> $e^{x-y}=e^x\cdot e^{-y}$, so $e^y\,dy=e^x\,dx$ and $y=\ln(e^x+C)$
+
+6. Solve $\frac{dy}{dx}=\frac{y}{x}$ for $x>0$.
+=> $\ln\lvert y\rvert=\ln x+C_1$, so $y=Cx$. All lines through the origin.
+
+7. Solve $\frac{dy}{dx}=x\,(y+3)$.
+=> $\ln\lvert y+3\rvert=\frac{x^2}{2}+C_1$, so $y=Ce^{x^2/2}-3$
+
+8. Is $\frac{dy}{dx}=\frac{x+1}{y^2+y}$ separable?
+=> Yes. $(y^2+y)\,dy=(x+1)\,dx$
+
+9. Is $\frac{dy}{dx}=xy+x+y$ separable?
+=> No. There is no common factor. ($xy+x+y+1$ would be $(x+1)(y+1)$.)
+
+10. Is $\frac{dy}{dx}=7y-2xy$ separable?
+=> Yes: $y\,(7-2x)$
+
+11. Is $\frac{dy}{dx}=\cos(x)\cdot\cos(y)$ separable? And $\cos(xy)$?
+=> The first yes, the second no.
+
+12. Solve $\frac{dy}{dx}=\frac{1}{1+x^2}\cdot\frac1y$.
+=> $\frac{y^2}{2}=\arctan x+C$, so $y=\pm\sqrt{2\arctan x+C}$
+
+13. **Health.** Coffee at $T$ degrees cools down in a room with 20 degrees: $\frac{dT}{dt}=-0.1(T-20)$. Solve.
+=> $\ln\lvert T-20\rvert=-0.1t+C_1$, so $T=20+Ce^{-0.1t}$
+
+14. **Machine learning.** The learning rate of a training run falls according to $\frac{dr}{dt}=-r^2$. Solve.
+=> $-\frac1r=-t+C$, so $r=\frac{1}{t+C}$ (with a new $C$). This is the “$\frac1t$ schedule”.
+
+15. **Choose all that apply.** Which equations are separable? (A) $y'=x^2+y^2$ (B) $y'=x^2y^2$ (C) $y'=\frac{x-3}{y}$ (D) $y'=e^{2x+y}$ (E) $y'=xy-5$
+=> B, C and D. (D is $e^{2x}\cdot e^y$.) A and E are sums without a common factor.
+
+16. **Find the mistake.** “$\frac{dy}{dx}=\frac{2x}{y}$. $\int y\,dy=\int2x\,dx$, so $\frac{y^2}{2}=x^2$, so $y=\sqrt{2x^2}+C$.”
+=> $C$ comes too late. $\frac{y^2}{2}=x^2+C$, so $y=\pm\sqrt{2x^2+C}$. The $\pm$ is missing, too.
+
+17. **Mixed review (unit 6, lesson 12).** Calculate $\int_1^4\frac{3}{\sqrt x}\,dx$.
+=> $\left[6\sqrt x\right]_1^4=12-6=6$
+
+**Ready for the practice sets?** You need three habits: sort, write $C$ at once, take $C$ along.

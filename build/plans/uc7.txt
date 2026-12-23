@@ -1,0 +1,45 @@
+unit: Equations that say how fast something changes, and how to find the function behind them: test it, draw it, calculate it.
+use: Epidemics, drugs in the blood, interest and cooling are written in this language. In machine learning, training with small steps is a differential equation, and image generators solve one.
+care: The constant C. It comes when you integrate, it is taken along when you solve for y, and one known point gives its value.
+@c7-1
+can: say what a differential equation and its solution are | write one down from a sentence | tell a rate that depends on the amount from one that depends on the time
+need: c4-1: what a rate means | c3-9: second derivatives
+go: O S1 S2 S3 V1 S4 S5 V2 S6 S7 S8 P1 C
+slip: Is there a rate on the left? And does the right side use the amount or the time?
+done: you write the equation for a culture that grows by 3% per hour and loses 500 cells per hour.
+@c7-2
+can: test if a function is a solution | say no with one number and yes only with letters | test a whole family with C
+need: c3-1: the chain rule | c7-1: what a solution is
+go: O S1 S2 V1 S3 S4 S5 S6 S7 S8 P1 C
+slip: Put y in with parentheses. A factor may stay, a summand may not.
+done: you show in three lines that √(x² + 9) solves y′ = x/y.
+@c7-3
+can: draw short lines from an equation | find the equation that belongs to a field | find the field that belongs to an equation
+need: c2-1: slope | c7-1: a rule for the slope
+go: O S1 S2 V1 V4 S3 S4 S5 / S6 V2 S7 V3 S8 P1 C
+slip: Only x on the right side means that columns are parallel, not rows.
+done: you exclude three of four equations with two clues and one point.
+@c7-4
+can: follow a field from a starting point | read the range of a solution | match a field with a family of solutions
+need: c7-3: slope fields | c3-3: implicit differentiation
+go: O S1 V1 S2 S3 S4 V2 S5 S6 S7 P1 C
+slip: The start is reached, so a bracket. The limit is only approached, so a parenthesis.
+done: you write the range (5, 7] for the start at 7 and say why.
+@c7-5
+can: sort x and y and integrate both sides | write C at the right moment | see if an equation is separable | find a mistake in a solution
+need: c6-10: reverse power rule | c6-11: ln, e, sin and cos | c6-13: substitution
+go: O S1 V1 S2 S3 V2 S4 P1 S5 / S6 V3 P3 S7 V4 P4 P5 S8 P2 S9 C
+slip: Write + C in the line in which the integral signs disappear. Then take it along.
+done: you solve y′ = 3x²y and explain why C becomes a factor.
+@c7-6
+can: find f from f′ and one value | find the one solution through a point | choose plus or minus with the point
+need: c7-5: separating variables | c6-10: reverse power rule
+go: O S1 V1 S2 S3 V2 P1 S4 V3 S5 / S6 S7 V4 S8 P2 C
+slip: Calculate C before you solve for y. The given x and the asked x are two different numbers.
+done: you find y(2) for y′ = 3y² with y(0) = −1.
+@c7-7
+can: write the solution of y′ = ky at once | find k from a second value | calculate with doubling times and half-lives
+need: c7-5: separating variables | logarithms
+go: O S1 V1 S2 S3 V3 P1 S4 V2 S5 S6 S7 P2 C
+slip: The exponent is time divided by the time for one factor, not the other way around.
+done: you say how much of 40 mg is left after 12 hours if it is halved every 5 hours.

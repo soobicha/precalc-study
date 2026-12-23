@@ -797,5 +797,41 @@
 "c7-1": [
 "uc7l1_follow",
 "uc7l1_balance"
+],
+"c7-2": [
+"uc7l2_compare",
+"uc7l2_family"
+],
+"c7-3": [
+"uc7l3_build",
+"uc7l3_exclude"
+],
+"c7-4": [
+"uc7l4_follow",
+"uc7l4_range"
+],
+"c7-5": [
+"uc7l5_sort",
+"uc7l5_const"
+],
+"c7-6": [
+"uc7l6_slide",
+"uc7l6_branch"
+],
+"c7-7": [
+"uc7l7_slope",
+"uc7l7_half"
+],
+"c8-1": [
+"uc8l1_samples",
+"uc8l1_level"
+],
+"c8-2": [
+"uc8l2_walk",
+"uc8l2_climb"
+],
+"c8-3": [
+"uc8l3_fill",
+"uc8l3_hours"
 ]
 }

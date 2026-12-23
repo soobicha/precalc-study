@@ -167,7 +167,7 @@ function image(file, alt) {
 //           {hyp:[cx, cy, across, up, "x" or "y"]} opening along x or y, {line:[x1, y1, x2, y2]}
 //   v, h: dashed lines x = ..., y = ...;  pts: [x, y, "label", "o" for an open circle];  txt: [x, y, "words", c]
 //   arr: [x1, y1, x2, y2, "label", c] an arrow (a vector), its label beside the middle;  poly: [[x, y], ...] a grey area behind the curves
-//   bars: [[x, height, "words under it"], ...] a bar chart, bw = width of a bar (0.7)
+//   field: "x + y" a slope field, a short line at every grid point, fs = spacing (1);  bars: [[x, height, "words under it"], ...] a bar chart, bw = width of a bar (0.7)
 //   box: [cx, cy, across, up] a dashed box;  c: b blue, r red, g green, p purple;  alt: the description
 let grn = 0;
 const pic = (sp, W, H, inner, cls) => ({ svg: `<svg class="gr${cls}" viewBox="0 0 ${W} ${H}" style="max-width:${sp.max_w || W}px" role="img" aria-label="${esc(sp.alt)}">${inner.join('')}</svg>` });
@@ -214,6 +214,14 @@ function graphSVG(sp, cls = '') {
   o.push(`<text class="nm" x="${W - 5}" y="${f(ax - 6)}" text-anchor="end">x</text><text class="nm" x="${f(ay + 6)}" y="12">y</text></g>`);
   for (const v of sp.v || []) o.push(`<line class="gr-as" x1="${f(X(v))}" x2="${f(X(v))}" y1="0" y2="${H}"/>`);
   for (const v of sp.h || []) o.push(`<line class="gr-as" x1="0" x2="${W}" y1="${f(Y(v))}" y2="${f(Y(v))}"/>`);
+  if (sp.field) { // a slope field: a short line with the slope of the rule at every point; upright where it divides by 0
+    const m = new Function('x', 'y', 'with (Math) { return ' + sp.field + '; }'), q = sp.fs || 1, px = W / (x1 - x0), py = H / (y1 - y0), len = 0.36 * q * Math.min(px, py);
+    for (let i = Math.ceil(x0 / q + 0.4); i * q < x1 - 0.4 * q; i++) for (let j = Math.ceil(y0 / q + 0.4); j * q < y1 - 0.4 * q; j++) {
+      const k = m(i * q, j * q); if (Number.isNaN(k)) continue;
+      const t = Number.isFinite(k) ? Math.atan2(k * py, px) : Math.PI / 2, dx = len * Math.cos(t), dy = len * Math.sin(t), a = X(i * q), b = Y(j * q);
+      o.push(`<line class="gr-fl" x1="${f(a - dx)}" y1="${f(b + dy)}" x2="${f(a + dx)}" y2="${f(b - dy)}" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>`);
+    }
+  }
   if (sp.box) { const [cx, cy, a, b] = sp.box; o.push(`<rect class="gr-as" fill="none" x="${f(X(cx - a))}" y="${f(Y(cy + b))}" width="${f(X(a) - X(-a))}" height="${f(Y(-b) - Y(b))}"/>`); }
   if (sp.poly) o.push(`<polygon points="${sp.poly.map(p => f(X(p[0])) + ',' + f(Y(p[1]))).join(' ')}" fill="#e6e6e0" stroke="none"/>`);
   const INK = { b: '#1f5fbf', r: '#c62828', g: '#2e7d32', p: '#7b1fa2', k: '#1d1d1b' };

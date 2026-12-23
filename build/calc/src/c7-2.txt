@@ -1,0 +1,204 @@
+Calculus 1, unit 7, lesson 2 from scratch: is this function a solution?
+You don't have to solve a differential equation to test a solution. Testing is much easier: put the function in and compare. This lesson has one video and one practice set, and the test comes back on almost every exam.
+
+The one idea behind the whole lesson: **a function is a solution if the left side and the right side are the same for every $x$. So put it in on both sides, separately, and compare.**
+
+**Where you will use this.** If a program or an AI gives you a solution of a differential equation, you don't have to trust it. You differentiate, put it in, and you know. It is the same habit as checking an antiderivative by differentiating it.
+
+@fig scale | Two boxes. Left: differentiate y. Right: put y into the rule. Below stands the question: the same for every x?
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the derivative of $2e^{x^3}$?
+
+(b) What is the derivative of $\sqrt{x^2+9}$?
+
+(c) Simplify $\frac{3\cdot5x^3}{x}$.
+
+(d) Multiply out: $4x-2(2x-1)$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2e^{x^3}\cdot3x^2=6x^2e^{x^3}$. Chain rule, lesson 3.1.
+=> (b) $\frac{2x}{2\sqrt{x^2+9}}=\frac{x}{\sqrt{x^2+9}}$. Lesson 3.1.
+=> (c) $15x^2$. One $x$ cancels, because $x^3$ is a factor.
+=> (d) $4x-4x+2=2$. The minus also belongs to the $-1$.
+
+## Step 1. Two sides, two calculations
+
+$$ \frac{dy}{dx}=\frac{3y}{x}\qquad\text{Is }y=5x^3\text{ a solution?}
+
+Work on both sides separately. Don't move anything across the equals sign.
+
+| Left side: $\frac{dy}{dx}$ | Right side: $\frac{3y}{x}$ |
+| --- | --- |
+| differentiate $y=5x^3$ | put in $5x^3$ for $y$ |
+| $15x^2$ | $\frac{3\cdot5x^3}{x}=15x^2$ |
+
+The same for every $x$ (except 0, where the rule doesn't exist). So yes, $y=5x^3$ is a solution.
+
+**Now $y=x^2$.** Left: $2x$. Right: $\frac{3x^2}{x}=3x$. Not the same. So no.
+
+?? Is $y=-7x^3$ a solution of $\frac{dy}{dx}=\frac{3y}{x}$?
+=> Left: $-21x^2$. Right: $\frac{3\cdot(-7x^3)}{x}=-21x^2$. Yes.
+
+## Step 2. What the test means in the picture
+
+At every point the rule names a slope. At every point the curve has a slope. For a solution both slopes agree **everywhere on the curve**.
+
+@fig fit | The rule dy/dx = 2y/x. Left: along y = x² the short lines of the rule lie on the curve. Right: along the line y = x + 1 the short lines cross it.
+
+@anim uc7l2_compare | **Watch it move: two slopes at one point.** | A point walks along y = x². The slope of the curve and the slope of the rule always agree. On the line y = x + 1 they don't
+
+?? The rule is $\frac{dy}{dx}=\frac{2y}{x}$. Which slope does it ask for at the point $(2,3)$?
+=> $\frac{2\cdot3}{2}=3$.
+
+## Step 3. A line
+
+$$ y'=4x-2y\qquad\text{Is }y=2x-1\text{ a solution?}
+
+- Left: $y'=2$
+- Right: $4x-2(2x-1)=4x-4x+2=2$
+
+The $x$ drops out, 2 is left on both sides. Yes.
+
+!! parentheses. | You put in a whole sum for $y$. Write it in parentheses: $4x-2(2x-1)$. Without them you get $4x-4x-1=-1$, and you say “no” to a correct solution.
+
+?? $y'=x+2y$. Is $y=-\frac12x-\frac14$ a solution?
+=> Left: $-\frac12$. Right: $x+2\left(-\frac12x-\frac14\right)=x-x-\frac12=-\frac12$. Yes.
+
+## Step 4. Exponential functions: look closely at the exponent
+
+The equation is $y'=3y$, “the slope is three times the height”.
+
+| Candidate | Left: $y'$ | Right: $3y$ | Solution? |
+| --- | --- | --- | --- |
+| $y=2e^{3x}$ | $6e^{3x}$ | $6e^{3x}$ | yes |
+| $y=2e^{x^3}$ | $6x^2e^{x^3}$ | $6e^{x^3}$ | no |
+| $y=e^{3x}+2$ | $3e^{3x}$ | $3e^{3x}+6$ | no |
+| $y=3e^x$ | $3e^x$ | $9e^x$ | no |
+
+Rows 2 to 4 look like the right one. Only the calculation shows the difference.
+
+!! a factor may stay, a summand may not. | $2e^{3x}$ is a solution of $y'=3y$, but $e^{3x}+2$ is not. The 2 disappears on the left (it is a constant), but on the right it becomes $3\cdot2=6$.
+
+?? Is $y=e^{5x}-4$ a solution of $y'=5y+20$?
+=> Left: $5e^{5x}$. Right: $5(e^{5x}-4)+20=5e^{5x}-20+20=5e^{5x}$. Yes. Here the $+20$ repairs it.
+
+## Step 5. Roots: write $y$ back in
+
+$$ \frac{dy}{dx}=\frac xy\qquad\text{Is }y=\sqrt{x^2+9}\text{ a solution?}
+
+- Left, from warm-up (b): $\frac{x}{\sqrt{x^2+9}}$
+- Right: $\frac xy=\frac{x}{\sqrt{x^2+9}}$
+
+The same. Yes.
+
+And $y=\sqrt{x+9}$? Left: $\frac{1}{2\sqrt{x+9}}$. Right: $\frac{x}{\sqrt{x+9}}$. The numerators are $\frac12$ and $x$. Not the same for every $x$. No.
+
+?? Is $y=\sqrt{x^2-1}$ a solution of $\frac{dy}{dx}=\frac xy$?
+=> Left: $\frac{2x}{2\sqrt{x^2-1}}=\frac{x}{\sqrt{x^2-1}}$. That is $\frac xy$. Yes.
+
+## Step 6. “For every $x$” is the important part
+
+$$ y'=y+1\qquad\text{Is }y=x^2\text{ a solution?}
+
+Left: $2x$. Right: $x^2+1$. At $x=1$ both are 2. Is this enough? No. At $x=0$ the left side is 0 and the right side is 1.
+
+@fig once | The line 2x and the parabola x² + 1 touch at x = 1. Everywhere else they are apart.
+
+| What you find | What you know |
+| --- | --- |
+| the same at one $x$ | nothing yet |
+| different at one $x$ | not a solution, done |
+| the same after simplifying, with $x$ still inside | a solution |
+
+So one number can be used to say **no** quickly. For a **yes** you need the letters.
+
+?? $y'=x\cdot y$ and $y=x^2$. Test $x=1$.
+=> Left: 2. Right: $1\cdot1=1$. Different. So it is not a solution.
+
+## Step 7. Whole families, and second derivatives
+
+**With a constant $C$.** Is $y=Ce^x+2$ a solution of $y'=y-2$ for every $C$? Left: $Ce^x$. Right: $Ce^x+2-2=Ce^x$. Yes, whatever $C$ is. This is called the **general solution**. One fixed $C$ gives a **particular solution**.
+
+@fig family | Curves y = C times e to the x plus 2 for six values of C. The line y = 2 belongs to C = 0.
+
+@anim uc7l2_family | **Watch it move: C changes, the equation stays true.** | C goes from 1.5 down to minus 1. Each curve on the way is a solution. At one height all curves have the same slope
+
+**With a second derivative.** Is $y=\sin(3x)$ a solution of $y''=-9y$? $y'=3\cos(3x)$, $y''=-9\sin(3x)$. Right side: $-9\sin(3x)$. Yes.
+
+?? Is $y=\sin(3x)+1$ also a solution of $y''=-9y$?
+=> Left: $-9\sin(3x)$. Right: $-9\sin(3x)-9$. No.
+
+## Step 8. The practice set
+
+Every question is “yes or no”. Three lines are enough:
+
+1. Left: calculate $y'$.
+2. Right: put in $y$, in parentheses, and simplify.
+3. Compare. If you want to be quick, first put in one simple number such as $x=1$. If the sides differ, the answer is no.
+
+## Summary
+
+| Situation | What to look at |
+| --- | --- |
+| a line or a sum | parentheses when you put it in |
+| $e^{\ldots}$ | the derivative of the exponent |
+| a root | chain rule, then recognize $y$ in the denominator |
+| same at one $x$ | not enough |
+| different at one $x$ | enough for “no” |
+
+## Check yourself
+
+1. Is $y=x^4$ a solution of $y'=\frac{4y}{x}$?
+=> Left $4x^3$, right $\frac{4x^4}{x}=4x^3$. Yes.
+
+2. Is $y=4x$ a solution of $y'=\frac{4y}{x}$?
+=> Left 4, right 16. No.
+
+3. Is $y=3x+2$ a solution of $y'=y-3x+1$?
+=> Left 3, right $(3x+2)-3x+1=3$. Yes.
+
+4. Is $y=e^{-2x}$ a solution of $y'=-2y$?
+=> Left $-2e^{-2x}$, right $-2e^{-2x}$. Yes.
+
+5. Is $y=e^{x^2}$ a solution of $y'=2xy$?
+=> Left $2xe^{x^2}$, right $2xe^{x^2}$. Yes. Here the $x$ in the rule fits.
+
+6. Is $y=e^{x^2}$ a solution of $y'=2y$?
+=> Left $2xe^{x^2}$, right $2e^{x^2}$. No.
+
+7. Is $y=\frac1x$ a solution of $y'=-y^2$?
+=> Left $-\frac{1}{x^2}$, right $-\frac{1}{x^2}$. Yes.
+
+8. Is $y=\sqrt{25-x^2}$ a solution of $y'=-\frac xy$?
+=> Left $\frac{-2x}{2\sqrt{25-x^2}}=-\frac{x}{\sqrt{25-x^2}}$, right the same. Yes. It is the upper half of a circle.
+
+9. Is $y=\ln x$ a solution of $y'=e^{-y}$?
+=> Left $\frac1x$. Right $e^{-\ln x}=\frac1x$. Yes.
+
+10. Is $y=x\,e^x$ a solution of $y'=y+e^x$?
+=> Product rule: $e^x+xe^x$. Right: $xe^x+e^x$. Yes.
+
+11. For which $k$ is $y=e^{kx}$ a solution of $y''=16y$?
+=> $k^2e^{kx}=16e^{kx}$, so $k=4$ or $k=-4$.
+
+12. For which $a$ is $y=ax$ a solution of $y'=\frac{2y}{x}-3$?
+=> Left $a$, right $2a-3$. So $a=3$.
+
+13. **Health.** A drug is given by a drip at a steady rate. The amount follows $M'=6-0.2M$. Is $M=30-30e^{-0.2t}$ a solution?
+=> Left: $6e^{-0.2t}$. Right: $6-0.2(30-30e^{-0.2t})=6-6+6e^{-0.2t}=6e^{-0.2t}$. Yes. It starts at 0 and approaches 30.
+
+14. **Machine learning.** The sigmoid $\sigma(x)=\frac{1}{1+e^{-x}}$ satisfies $\sigma'=\sigma(1-\sigma)$. Check it at $x=0$. Is this already a proof?
+=> $\sigma(0)=\frac12$ and $\sigma'(0)=\frac{e^0}{(1+e^0)^2}=\frac14$. Right: $\frac12\cdot\frac12=\frac14$. It fits, but one point is no proof. (It is true for every $x$.)
+
+15. **Choose all that apply.** Which functions are solutions of $y'=2y$? (A) $e^{2x}$ (B) $-5e^{2x}$ (C) $e^{2x}+5$ (D) $0$ (E) $e^{2x+1}$
+=> A, B, D and E. In D both sides are 0. E is $e\cdot e^{2x}$. In C the right side has an extra 10.
+
+16. **Find the mistake.** “Is $y=x+3$ a solution of $y'=2x-2y+7$? Right side: $2x-2x+3+7=10$. Left side: 1. No.”
+=> The parentheses are missing: $2x-2(x+3)+7=2x-2x-6+7=1$. Both sides are 1. It is a solution.
+
+17. **Mixed review (unit 6, lesson 10).** Calculate $\int\left(6x^2-\frac{4}{x^3}\right)dx$.
+=> $2x^3+\frac{2}{x^2}+C$, because $\int-4x^{-3}dx=\frac{-4x^{-2}}{-2}=2x^{-2}$.
+
+**Ready for the practice set?** You need two separate calculations and parentheses.

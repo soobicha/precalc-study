@@ -1,0 +1,210 @@
+Calculus 1, unit 7, lesson 6 from scratch: one point picks one curve
+The general solution contains a $C$. It is a whole family of curves. If you also know one point, only one curve is left. In this lesson you find it. You already know nearly everything: it is integrating (unit 6), separating (lesson 7.5) and then one small equation for $C$.
+
+The one idea behind the whole lesson: **integrate, put the known point in, calculate $C$. Only then answer the question.**
+
+**Where you will use this.** “The dose at the start was 80 milligrams” or “on day 0 there were 12 cases”: this is a point. Without it a model says only how something changes. With it the model says how much there is.
+
+@fig pick | A family of curves 3x³ − 2x² + C. Only one of them goes through the point (1, 2). It has C = 1.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\int\frac{18}{x^3}\,dx$?
+
+(b) Solve $-\frac1y=3x+1$ for $y$.
+
+(c) What is $e^0$?
+
+(d) $\int\cos y\,dy$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $18\cdot\frac{x^{-2}}{-2}+C=-\frac{9}{x^2}+C$. Lesson 6.10.
+=> (b) $y=-\frac{1}{3x+1}$. Reciprocal of the **whole** side.
+=> (c) 1
+=> (d) $\sin y+C$. Lesson 6.11.
+
+## Step 1. You know $f'$ and one value of $f$
+
+$$ f'(x)=9x^2-4x,\qquad f(1)=2.\qquad\text{What is }f(2)?
+
+1. **Integrate:** $f(x)=3x^3-2x^2+C$
+2. **Put in the point:** $f(1)=3-2+C=2$, so $C=1$
+3. **Write down the function:** $f(x)=3x^3-2x^2+1$
+4. **Answer:** $f(2)=24-8+1=17$
+
+@anim uc7l6_slide | **Watch it move: find the C.** | The curve moves up and down when C changes. At C = 1 it goes through the point (1, 2). There it stays
+
+!! two different $x$-values. | One $x$ belongs to the known point, the other to the question. Known: $f(1)=2$. Asked: $f(2)$. Underline them in two colors.
+
+?? $f'(x)=2x+5$ and $f(0)=-3$. What is $f(2)$?
+=> $f(x)=x^2+5x+C$, $C=-3$. $f(2)=4+10-3=11$.
+
+## Step 2. Fractions: the sign of the exponent
+
+$$ f'(x)=\frac{18}{x^3},\qquad f(3)=5.\qquad\text{What is }f(1)?
+
+From warm-up (a): $f(x)=-\frac{9}{x^2}+C$. Put in 3: $-\frac99+C=5$, so $C=6$. Then $f(1)=-9+6=-3$.
+
+!! two minus signs. | $\frac{1}{x^3}=x^{-3}$. Add 1 to the exponent: $-2$ (not $-4$). Divide by $-2$: this gives the minus. Check by differentiating: $\left(-9x^{-2}\right)'=18x^{-3}$.
+
+(In such questions both $x$-values lie on the same side of 0. Then no gap at $x=0$ is between them.)
+
+?? $f'(x)=-\frac{5}{x^2}$ and $f(5)=4$. What is $f(1)$?
+=> $f(x)=\frac5x+C$, $1+C=4$, $C=3$. $f(1)=8$.
+
+## Step 3. Exponential functions: leave $e$ alone
+
+$$ f'(x)=7e^x,\qquad f(4)=7e^4-10.\qquad\text{What is }f(0)?
+
+$f(x)=7e^x+C$. Put in 4: $7e^4+C=7e^4-10$. The $7e^4$ is on both sides. So $C=-10$. Then $f(0)=7\cdot1-10=-3$.
+
+Don't calculate $e^4$. It was put there so that it disappears.
+
+?? $f'(x)=-2e^x$ and $f(3)=9-2e^3$. What is $f(0)$?
+=> $C=9$, $f(0)=-2+9=7$.
+
+## Step 4. With separation: calculate $C$ early
+
+$$ \frac{dy}{dx}=3y^2,\qquad y(0)=-1.\qquad\text{What is }y(2)?
+
+$y(0)=-1$ means: at $x=0$ the value of $y$ is $-1$.
+
+1. **Sort:** $\frac{1}{y^2}\,dy=3\,dx$
+2. **Integrate:** $-\frac1y=3x+C$
+3. **Point, right now:** $-\frac{1}{-1}=0+C$, so $C=1$
+4. **Solve for $y$:** $y=-\frac{1}{3x+1}$
+5. **Answer:** $y(2)=-\frac17$
+
+**Why early?** In line 2 the equation is still simple. If you first solve for $y$, the $C$ stands in a denominator, below a root or in an exponent.
+
+@fig gap | The curve y = minus 1 divided by (3x + 1). It has a gap at x = minus one third. The solution through (0, −1) is only the right branch.
+
+**A look at the gap.** $-\frac{1}{3x+1}$ has no value at $x=-\frac13$. The solution belongs only to the branch on which the point lies, here to the right of the gap. $x=2$ is on this side, so the answer is allowed.
+
+?? $\frac{dy}{dx}=\frac{4x}{y^2}$ and $y(0)=3$. Find $C$.
+=> $\frac{y^3}{3}=2x^2+C$. Put in: $9=0+C$, so $C=9$.
+
+## Step 5. Plus or minus: the point decides
+
+$$ \frac{dy}{dx}=-\frac{2x}{y},\qquad\text{through }(1,-4)
+
+$y\,dy=-2x\,dx$, so $\frac{y^2}{2}=-x^2+C$. Put in: $\frac{16}{2}=-1+C$, so $C=9$. Then $y^2=18-2x^2$ and
+
+$$ y=-\sqrt{18-2x^2}
+
+**Minus**, because the point has the height $-4$. With plus the curve would go through $(1,4)$.
+
+@fig branch | An oval, y² = 18 − 2x². The upper half is the plus sign, the lower half the minus sign. The point (1, −4) lies on the lower half.
+
+@anim uc7l6_branch | **Watch it move: first C, then the sign.** | The oval grows until it goes through the point (1, −4). Then the upper half disappears
+
+!! only one sign. | A particular solution is one function. $\pm$ in the final answer is a mistake here. Put the point in at the end: $-\sqrt{18-2}=-4$. Correct.
+
+?? $y=\pm\sqrt{x^2+C}$ goes through $(3,5)$. Which function is it?
+=> $25=9+C$, $C=16$. $y=+\sqrt{x^2+16}$.
+
+## Step 6. If $y$ is a factor
+
+$$ \frac{dy}{dx}=2x\,y,\qquad y(0)=5
+
+$\ln\lvert y\rvert=x^2+C_1$, so $y=Ce^{x^2}$ (lesson 7.5). Put in: $5=C\cdot e^0=C$. So $y=5e^{x^2}$.
+
+If the point doesn't lie at $x=0$: $f'(x)=4f(x)$, $f(2)=3$. Then $f(x)=Ce^{4x}$ and $3=Ce^8$, so $C=3e^{-8}$. Together:
+
+$$ f(x)=3e^{-8}\cdot e^{4x}=3e^{4x-8}
+
+And $f(5)=3e^{20-8}=3e^{12}$. In the practice set you type in the 3 and the 12.
+
+**Asked the other way around.** $\frac{dy}{dt}=5y$, $y(0)=3$. When is $y=12$? $3e^{5t}=12$, so $e^{5t}=4$ and $t=\frac{\ln4}{5}$.
+
+!! divide before you take $\ln$. | $3e^{5t}=12$: first divide by 3. $\ln(3e^{5t})$ is $\ln3+5t$, not $3\cdot5t$.
+
+?? $\frac{dy}{dt}=-2y$, $y(0)=10$. When is $y=5$?
+=> $e^{-2t}=\frac12$, so $t=\frac{\ln2}{2}$, about 0.35.
+
+## Step 7. If you can't solve for $y$
+
+$$ \left(3y^2+1\right)\frac{dy}{dx}=4x,\qquad y(1)=0.\qquad\text{What is }x\text{ when }y=2?
+
+$(3y^2+1)\,dy=4x\,dx$, so $y^3+y=2x^2+C$. Put in: $0=2+C$, so $C=-2$.
+
+$$ y^3+y=2x^2-2
+
+You can't easily solve this for $y$. You don't have to. Put in $y=2$: $10=2x^2-2$, so $x^2=6$ and $x=\pm\sqrt6$.
+
+@fig implicit | The curve y³ + y = 2x² − 2. It goes through (1, 0). At the height y = 2 there are two points, at minus and plus the square root of 6.
+
+Here $\pm$ is right: it is about two $x$-values with the same height.
+
+?? $\sin y+3y=x^2+C$ goes through $(2,0)$. Find $C$.
+=> $0=4+C$, so $C=-4$.
+
+## Step 8. The practice sets
+
+1. **Particular solutions:** $f'$ and one value are given. Integrate, $C$, answer. (Steps 1 to 3)
+2. **Separable equations:** five kinds of questions, all of them in Steps 4 to 7. Read what is asked: the equation, a value of $y$, or a value of $x$ or $t$.
+
+## Summary
+
+| Step | What you write |
+| --- | --- |
+| 1 | sort (if needed) and integrate, $+C$ |
+| 2 | put in the point, calculate $C$ |
+| 3 | solve for $y$, choose the sign with the point |
+| 4 | answer the question |
+| 5 | test: does the point fit? |
+
+## Check yourself
+
+1. $f'(x)=4x^3-2$, $f(1)=6$. What is $f(2)$?
+=> $f=x^4-2x+C$, $C=7$. $f(2)=16-4+7=19$
+
+2. $f'(x)=\cos x$, $f(0)=2$. What is $f\left(\frac\pi2\right)$?
+=> $f=\sin x+2$. The value is 3. ($\frac\pi2$ is an angle in radians.)
+
+3. $f'(x)=\frac{8}{x^2}$, $f(2)=1$. What is $f(4)$?
+=> $f=-\frac8x+C$, $-4+C=1$, $C=5$. $f(4)=3$
+
+4. $f'(x)=10e^x$, $f(1)=10e+6$. What is $f(0)$?
+=> $C=6$, $f(0)=16$
+
+5. $f'(x)=\frac3x$, $f(1)=4$. What is $f(e^2)$?
+=> $f=3\ln x+4$. $f(e^2)=10$
+
+6. $\frac{dy}{dx}=\frac{x}{y}$ through $(0,-3)$. Which function?
+=> $y^2=x^2+9$, so $y=-\sqrt{x^2+9}$
+
+7. $\frac{dy}{dx}=y^2$, $y(1)=1$. What is $y(0)$?
+=> $-\frac1y=x+C$, $C=-2$. $y=\frac{1}{2-x}$, $y(0)=\frac12$
+
+8. $\frac{dy}{dx}=e^{-y}$, $y(0)=0$. Which function?
+=> $e^y=x+C$, $C=1$. $y=\ln(x+1)$
+
+9. $f'(x)=-2f(x)$, $f(1)=7$. Write $f(4)$ as $m\,e^n$.
+=> $f(x)=7e^{-2(x-1)}$, so $f(4)=7e^{-6}$
+
+10. $\frac{dy}{dt}=4y$, $y(0)=2$. When is $y=10$?
+=> $e^{4t}=5$, so $t=\frac{\ln5}{4}$
+
+11. $(2y+\cos y)\frac{dy}{dx}=1$, $y(3)=0$. Find the equation of the curve.
+=> $y^2+\sin y=x+C$, $0=3+C$. So $y^2+\sin y=x-3$
+
+12. $\frac{dy}{dx}=\frac{6x^2}{y}$, $y(0)=4$. What is $y(2)$?
+=> $\frac{y^2}{2}=2x^3+8$, $y=\sqrt{4x^3+16}$. $y(2)=\sqrt{48}\approx6.93$
+
+13. **Health.** A drug amount follows $\frac{dM}{dt}=-0.3M$. At $t=2$ hours there are 60 milligrams. How much was there at the start?
+=> $M=60e^{-0.3(t-2)}$. $M(0)=60e^{0.6}\approx109.3$ milligrams
+
+14. **Machine learning.** A loss follows $\frac{dL}{dt}=-L^2$ and starts at $L(0)=2$. When has it fallen to $0.1$?
+=> $-\frac1L=-t+C$, $C=-\frac12$, so $\frac1L=t+\frac12$. $10=t+\frac12$, so $t=9.5$
+
+15. **Choose all that apply.** Which statements are true for the solution of $\frac{dy}{dx}=\frac xy$ through $(4,5)$? (A) $C$ is 9 in $y^2=x^2+C$ (B) $y=\pm\sqrt{x^2+9}$ (C) $y=\sqrt{x^2+9}$ (D) $y(0)=3$ (E) $y(0)=-3$
+=> A, C and D. The point has a positive height, so only the plus sign.
+
+16. **Find the mistake.** “$f'(x)=6x$, $f(1)=5$, asked $f(3)$. $f(x)=3x^2+C$. $5=27+C$, so $C=-22$.”
+=> The 5 belongs to $x=1$, not to $x=3$. $5=3+C$, $C=2$, $f(3)=29$.
+
+17. **Mixed review (unit 7, lesson 5).** Is $\frac{dy}{dx}=xy^2+4y^2$ separable?
+=> Yes: $y^2(x+4)$.
+
+**Ready for the practice sets?** You need one habit: calculate $C$ as soon as it appears.
