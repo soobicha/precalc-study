@@ -26,6 +26,7 @@ for f in sorted(glob.glob(f'{B}/md/*.md')):
         if m:
             alt=unesc(m.group(1)); seq+=1
             fm=re.match(r'Figure (\d+)\.',alt); n=int(fm.group(1)) if fm else seq
+            if not fm: alt=f'Figure {n}. {alt}'  # unit 1's older descriptions leave the number out; the picture shows it
             dst=f'figs/u{U}l{L}-f{FILENO.get((key,n),n)}.webp'
             if not os.path.exists(f'{B}/app/{dst}'):  # new figure: convert its PNG from FIG
                 c=glob.glob(f'{FIG}/unit{U}/lesson{L}/fig{n}-*.png')

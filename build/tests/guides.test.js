@@ -18,7 +18,7 @@ const ok = (c, msg, extra) => { if (c) pass++; else { fail++; console.log('FAIL 
     const r = await p.evaluate(() => {
       const g = document.querySelector('.guide'), c = g.cloneNode(true); c.querySelectorAll('.katex, .anim, code').forEach(n => n.remove());
       const t = c.textContent, h2 = [...g.querySelectorAll('h2')], chk = h2.find(h => /^Check yourself/.test(h.textContent));
-      const qs = []; for (let n = chk; n; n = n.nextElementSibling) if (n.tagName === 'OL') qs.push(+(n.getAttribute('start') || 1));
+      const qs = []; for (let n = chk; n; n = n.nextElementSibling) if (n.tagName === 'OL' && !qs.b) qs.push(+(n.getAttribute('start') || 1)); else { const b = n.tagName === 'P' && n.firstElementChild, m = b && b.tagName === 'STRONG' && n.firstChild === b && b.textContent.match(/^(\d+)\./); if (m) { qs.b = 1; qs.push(+m[1]); } } // units 1 to 5 write the number in bold
       const fig = [...g.querySelectorAll('img')].map(i => +((i.alt.match(/^Figure (\d+)\./) || [])[1]));
       return { broken: [...g.querySelectorAll('img')].filter(i => !i.naturalWidth).map(i => i.alt.slice(0, 30)), left: (t.match(/\*\*|&#\d+|\\\[|\\text|<\/?(details|summary)|image: Figure|\$\$/g) || []), kerr: g.querySelectorAll('.katex-error').length,
         qs, fig, steps: h2.map(h => +((h.textContent.match(/^Step (\d+)\./) || [])[1])).filter(Boolean), ans: g.querySelectorAll('details').length, gone: g.querySelectorAll('.anim-wait').length };
