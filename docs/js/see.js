@@ -79,7 +79,7 @@
       const svg = n.querySelector('svg'), w = svg ? svgWords(svg).filter(t => !/^Step \d+ of \d+$/.test(t)) : [], st = (n.textContent.match(/Step \d+ of \d+/) || [])[0];
       return `\n[${n.dataset.title || 'Animation'}${st ? `, showing ${st.toLowerCase()}` : ''}. Words in it now: ${w.join(' | ').slice(0, 900)}]\n`;
     }
-    if (cl.contains('plane')) { const c = n.querySelector('.pl-cap.on'); return `\n[A complex plane whose grid moves, now at step ${n.dataset.step || 0}. Caption: ${c ? kids(c).trim() : ''}]\n`; }
+    if (cl.contains('plane')) { const c = n.querySelector('.pl-cap.on'); return `\n[${!n.dataset.move ? 'A complex plane whose grid moves' : /"line"/.test(n.dataset.move) ? 'A number line whose copy moves' : 'An x-y plane whose grid moves'}, now at step ${n.dataset.step || 0}. Caption: ${c ? kids(c).trim() : ''}]\n`; }
     if (cl.contains('hline')) return `\n[A graph with a level line the learner can slide. ${n.querySelector('svg').getAttribute('aria-label')} ${n.querySelector('.hl-n').textContent}]\n`;
     if (cl.contains('plot') && cl.contains('xy')) {
       const fb = n.querySelector('.fb'), at = n.dataset.at ? n.dataset.at.split(';').map(p => `(${p})`).join(' and ') : '';

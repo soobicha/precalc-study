@@ -8,6 +8,8 @@
 //   ::graph {json}        an x-y graph drawn from its equations (see graphSVG below)
 //   ::hline {json}        a graph with a level line to slide up and down: the horizontal line test (js/plane.js moves it)
 //   ::plane {json}        the grid of the complex plane turning and stretching (js/plane.js draws it)
+//   ::move {json}         the x-y plane moved by 2 x 2 matrices: {"rng":5,"steps":[[[1,3],[-2,0]]],"arrows":1,"v":[-1,2],"caps":[…]};
+//                         a step can also be "wave" or "shift" (not linear); with "line":1 the steps are numbers that move the number line
 //   ::graphie <hash> alt  a Khan Academy graph: assets/<hash>.svg with its labels, assets/<hash>-data.json
 //   ::img <file> alt      a picture from assets/, stored inside the page
 //   ::more Title … ::endmore   a part that opens on tap
@@ -32,7 +34,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const COL = { blueD: '0b7a9e', blueE: '0b6a8e', greenD: '1a7f3c', greenE: '1a6f3c', goldD: 'b35c00', goldE: '9a5000', purpleC: '6b3fb5', purpleD: '6b3fb5',
   purpleE: '5a32a0', purple: '6b3fb5', tealD: '00766c', tealE: '00695c', redD: 'c02a2a', redE: 'a82020', maroonD: 'a03060', maroonE: '8a2850', gray: '666666' }; // no #: KaTeX would read it as a macro argument
 const macros = Object.fromEntries(Object.entries(COL).map(([k, v]) => ['\\' + k, `{\\textcolor{${v}}{#1}}`]));
-const tex = (m, displayMode, throwOnError) => katex.renderToString(m, { displayMode, throwOnError, strict: false, macros: { ...macros } });
+// spellings that Khan Academy's own typesetter takes and KaTeX does not
+const spell = m => m.replace(/(^|[^\\])#/g, '$1\\#').replace(/\\begin\{array\}\{([A-Zlcr|]+)\}/g, (_, c) => `\\begin{array}{${c.toLowerCase()}}`)
+  .replace(/\\bold\s*(\\[a-zA-Z]+\s*(?:\{[^{}]*\}|\w))/g, '\\bold{$1}').replace(/\\(begin|end)\{align\*?\}/g, '\\$1{aligned}');
+const tex = (m, displayMode, throwOnError) => katex.renderToString(spell(m), { displayMode, throwOnError, strict: false, macros: { ...macros } });
 
 // ---------- math: pull it out before Markdown runs, put it back after ----------
 function md(text, inline) {
@@ -137,8 +142,8 @@ function graphie(hash, alt) {
   const data = JSON.parse(read('-data.json').trim().replace(/^\w+\(/, '').replace(/\);?$/, ''));
   const [[x0, x1], [y0, y1]] = data.range, pc = v => (100 * v).toFixed(2) + '%';
   const labels = data.labels.map(l => {
-    const [x, y] = l.coordinates, t = l.content.replace(/\\llap\{-\}/g, '-').replace(/\\small\s*(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\text\{[^{}]*\})/g, '$1').replace(/\\large/g, '');
-    let html; try { html = tex(t, false, true); } catch (e) { errs.push(hash + ': ' + e.message.slice(0, 120)); html = esc(t); }
+    const [x, y] = l.coordinates, t = l.content.replace(/\\llap\{-\}/g, '-').replace(/\\small\s*(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\text\{[^{}]*\})/g, '$1').replace(/\\large/g, '').replace(/\\Large\s*(?=\\begin\{align)/, '\\large ');
+    let html; try { html = l.typesetAsMath === false ? esc(l.content) : tex(t, false, true); } catch (e) { errs.push(hash + ': ' + e.message.slice(0, 120)); html = esc(t); }
     return `<span class="gl ${l.alignment || 'center'}${/small/.test(l.content) ? ' small' : ''}" style="left:${pc((x - x0) / (x1 - x0))};top:${pc((y1 - y) / (y1 - y0))}">${html}</span>`;
   }).join('');
   return `<figure class="fig graphie" role="img" aria-label="${esc(alt)}"><div class="gbox" style="max-width:${Math.max(420, Math.round(w * 1.25))}px">${svg}${labels}</div></figure>`;
@@ -239,10 +244,10 @@ function hline(sp) {
 }
 // The app draws the moving grid; the words for each step are typeset here.
 let pn = 0;
-function plane(sp) {
+function plane(sp, what = 'plane') {
   const { caps, ...spec } = sp;
-  if (caps.length !== spec.steps.length + 1) throw new Error('plane: one caption for the start and one per step');
-  return `<div class="plane" data-ink="plane${++pn}" data-plane="${esc(JSON.stringify(spec))}"><div class="pl-caps">${caps.map((c, i) =>
+  if (caps.length !== spec.steps.length + 1) throw new Error(what + ': one caption for the start and one per step');
+  return `<div class="plane" data-ink="plane${++pn}" data-${what}="${esc(JSON.stringify(spec))}"><div class="pl-caps">${caps.map((c, i) =>
     `<div class="pl-cap" data-k="${i}">${md(c, true)}</div>`).join('')}</div></div>`;
 }
 
@@ -288,14 +293,14 @@ function blocks(lines) {
   let h = '', buf = [], more = 0;
   const flush = () => { if (buf.join('').trim()) h += md(buf.join('\n')); buf = []; };
   for (const ln of lines) {
-    const m = ln.match(/^::(fig tri|graphie|graph|hline|plane|img|more|endmore)\b ?(.*?)\s*$/);
+    const m = ln.match(/^::(fig tri|graphie|graph|hline|plane|move|img|more|endmore)\b ?(.*?)\s*$/);
     if (!m) { buf.push(ln); continue; }
     flush();
     const [, what, arg] = m, [first, ...rest] = arg.split(' ');
     if (what === 'fig tri') h += triSVG(JSON.parse(arg));
     else if (what === 'graph') h += graph(JSON.parse(arg));
     else if (what === 'hline') h += hline(JSON.parse(arg));
-    else if (what === 'plane') h += plane(JSON.parse(arg));
+    else if (what === 'plane' || what === 'move') h += plane(JSON.parse(arg), what);
     else if (what === 'graphie') h += graphie(first, rest.join(' '));
     else if (what === 'img') h += image(first, rest.join(' '));
     else if (what === 'more') { h += `<details class="hint"><summary>${md(arg, true)}</summary>`; more++; }

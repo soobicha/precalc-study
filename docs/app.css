@@ -271,6 +271,12 @@ figure.tri svg { width: 100%; max-width: 520px; height: auto; display: block; }
 .pl-move line { stroke: #1f5fbf; stroke-opacity: .38; stroke-width: 1.2; }
 .pl-move line.re { stroke: #1f5fbf; stroke-opacity: 1; stroke-width: 2.4; }
 .pl-move line.im { stroke: #2e7d32; stroke-opacity: 1; stroke-width: 2.4; }
+.pl-move.xy polyline { fill: none; stroke: #1f5fbf; stroke-opacity: .38; stroke-width: 1.2; }
+.pl-move.xy polyline.ax { stroke-opacity: 1; stroke-width: 2.2; }
+.pl-arr line { stroke-width: 3.4; } .pl-arr.one { fill: #1a7f3c; stroke: #1a7f3c; } .pl-arr.two { fill: #c02a2a; stroke: #c02a2a; } .pl-arr.v { fill: #7b1fa2; stroke: #7b1fa2; }
+.pl-arr polygon { stroke: none; }
+.pl-top line.ax { stroke: #1f5fbf; stroke-width: 2; } .pl-one { stroke: #9a5000; stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-top text { font: 12px -apple-system, system-ui, sans-serif; fill: #1f5fbf; } .pl-top text.one { font-size: 15px; font-weight: 700; fill: #9a5000; }
 .pl-dot { fill: #1f5fbf; stroke: #fff; stroke-width: 2; }
 .pl-dot.good { fill: var(--green); } .pl-dot.bad { fill: var(--red); }
 .pl-arm { stroke: #7b1fa2; stroke-width: 2.5; }

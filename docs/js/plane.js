@@ -1,5 +1,6 @@
 // Moving pictures and tap-the-point questions in unit pack pages (made by build/media/mkres.js):
 //   .plane[data-plane]  a grid of the complex plane that turns and stretches as it is multiplied by one number after another
+//   .plane[data-move]   the number line moved by a number, or the x-y plane moved by a 2 x 2 matrix (or bent, as a counterexample)
 //   .plot[data-plot]    a question: tap where the number sits, or tap one or more points on an x-y graph (.plot.xy)
 //   .hline[data-hline]  a graph with a level line to slide: how many inputs share one output?
 (function () {
@@ -15,7 +16,8 @@
   const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
 
   // The fixed plane: grid, axes, numbers. R = how far it reaches on every side, S = pixels per unit.
-  function base(R, W, step) {
+  // names: [across, up, unit written after the numbers on the way up]
+  function base(R, W, step, names = ['Re', 'Im', 'i']) {
     const S = W / (2 * R), C = W / 2, g = sv('g', { class: 'pl-base' });
     const X = v => C + v * S, Y = v => C - v * S;
     for (let k = -Math.floor(R / step) * step; k <= R; k += step) {
@@ -27,9 +29,9 @@
       if (Math.abs(k) < 1e-9 || Math.abs(k) > R * 0.96) continue;
       const v = Math.round(k * 100) / 100;
       g.append(sv('text', { x: X(k), y: C + 15, 'text-anchor': 'middle' }, minus(v)),
-        sv('text', { x: C - 6, y: Y(k) + 4, 'text-anchor': 'end' }, (Math.abs(v) === 1 ? (v < 0 ? '−' : '') : minus(v)) + 'i'));
+        sv('text', { x: C - 6, y: Y(k) + 4, 'text-anchor': 'end' }, (names[2] && Math.abs(v) === 1 ? (v < 0 ? '−' : '') : minus(v)) + names[2]));
     }
-    g.append(sv('text', { class: 'nm', x: W - 6, y: C - 7, 'text-anchor': 'end' }, 'Re'), sv('text', { class: 'nm', x: C + 7, y: 14 }, 'Im'));
+    g.append(sv('text', { class: 'nm', x: W - 6, y: C - 7, 'text-anchor': 'end' }, names[0]), sv('text', { class: 'nm', x: C + 7, y: 14 }, names[1]));
     return { g, X, Y, S };
   }
 
@@ -61,6 +63,25 @@
       for (let k = 0; k < N; k++) { const f = Math.max(0, Math.min(1, t - k)); r *= Math.pow(pol[k].r, f); a += pol[k].a * f; }
       return [r * Math.cos(a), r * Math.sin(a)];
     }
+    box.prepend(svg);
+    player(box, N, caps, (t, k) => {
+      const w = at(t);
+      for (const [n, a, b] of mv) {
+        const p = mul(a, w), q = mul(b, w);
+        n.setAttribute('x1', X(p[0]).toFixed(1)); n.setAttribute('y1', Y(p[1]).toFixed(1));
+        n.setAttribute('x2', X(q[0]).toFixed(1)); n.setAttribute('y2', Y(q[1]).toFixed(1));
+      }
+      if (start) {
+        const p = mul(start, w);
+        dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); arm.setAttribute('x2', X(p[0])); arm.setAttribute('y2', Y(p[1]));
+        trail.replaceChildren();
+        if (sp.trail) for (let j = 0; j <= k; j++) { const q = mul(start, at(j)); trail.append(sv('circle', { cx: X(q[0]), cy: Y(q[1]), r: 4 })); }
+      }
+    });
+  }
+
+  // Play, one step back or on, and a slider for a picture with N steps; show(t, k) draws it at time t (0 to N), k = steps done
+  function player(box, N, caps, show) {
     let t = 0, goal = 0, raf = 0, last = 0;
     const range = el('input', { type: 'range', min: 0, max: N, step: 0.01, value: 0, 'aria-label': 'Move the grid by hand' });
     const play = el('button', { type: 'button', class: 'btn small' }, '▶ Play');
@@ -68,19 +89,8 @@
     const next = el('button', { type: 'button', class: 'btn small', 'aria-label': 'One step on' }, '›');
     const count = el('span', { class: 'pl-n' });
     function draw() {
-      const w = at(t);
-      for (const [n, a, b] of mv) {
-        const p = mul(a, w), q = mul(b, w);
-        n.setAttribute('x1', X(p[0]).toFixed(1)); n.setAttribute('y1', Y(p[1]).toFixed(1));
-        n.setAttribute('x2', X(q[0]).toFixed(1)); n.setAttribute('y2', Y(q[1]).toFixed(1));
-      }
       const k = t >= N ? N : Math.floor(t + 1e-6);
-      if (start) {
-        const p = mul(start, w);
-        dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); arm.setAttribute('x2', X(p[0])); arm.setAttribute('y2', Y(p[1]));
-        trail.replaceChildren();
-        if (sp.trail) for (let j = 0; j <= k; j++) { const q = mul(start, at(j)); trail.append(sv('circle', { cx: X(q[0]), cy: Y(q[1]), r: 4 })); }
-      }
+      show(t, k);
       caps.forEach((c, i) => c.classList.toggle('on', i === k));
       box.dataset.step = k;
       count.textContent = `Step ${k} of ${N}`;
@@ -110,7 +120,59 @@
     const ctl = el('div', { class: 'pl-ctl', 'data-noink': '' }, play);
     if (N > 1) ctl.append(back, next);
     ctl.append(range, count);
-    box.prepend(svg); box.append(ctl); draw();
+    box.append(ctl); draw();
+  }
+
+  // ---------- the number line moved by a number, the x-y plane moved by a matrix ----------
+  function mountMove(box) {
+    const sp = JSON.parse(box.dataset.move), W = 440, R = sp.rng, N = sp.steps.length, caps = [...box.querySelectorAll('.pl-cap')];
+    const part = (t, k) => Math.max(0, Math.min(1, t - k));
+    if (sp.line) { // each step is a number; the copy on top slides, the line below stays
+      const H = 118, X = v => W / 2 + v * W / (2 * R), step = R > 12 ? 2 : 1;
+      const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A number line, and a copy of it above that moves' });
+      const fix = sv('g', { class: 'pl-base' }), top = sv('g', { class: 'pl-top' }), arm = sv('line', { class: 'pl-one' });
+      fix.append(sv('line', { class: 'ax', x1: 0, x2: W, y1: 84, y2: 84 })); top.append(sv('line', { class: 'ax', x1: 0, x2: W, y1: 40, y2: 40 }));
+      for (let v = -Math.ceil(R / step - 1) * step; v < R; v += step) fix.append(sv('line', { class: 'ax', x1: X(v), x2: X(v), y1: 79, y2: 89 }), sv('text', { x: X(v), y: 107, 'text-anchor': 'middle' }, minus(v)));
+      const ticks = [];
+      for (let v = -8; v <= 8; v++) {
+        const l = sv('line', { class: 'ax', y1: 35, y2: 45 }), n = sv('text', { class: v === 1 ? 'one' : '', y: 25, 'text-anchor': 'middle' }, minus(v));
+        ticks.push([v, l, n]); top.append(l, n);
+      }
+      svg.append(fix, arm, top); box.prepend(svg);
+      player(box, N, caps, t => {
+        const w = sp.steps.reduce((r, s, k) => r * (1 + (s - 1) * part(t, k)), 1);
+        for (const [v, l, n] of ticks) { const x = X(v * w).toFixed(1); l.setAttribute('x1', x); l.setAttribute('x2', x); n.setAttribute('x', x); n.style.opacity = v % 2 && v !== 1 && Math.abs(w) * W / (2 * R) < 17 || x < 9 || x > W - 9 ? 0 : 1; }
+        const x = X(w).toFixed(1); for (const [a, v] of [['x1', x], ['x2', x], ['y1', 46], ['y2', 78]]) arm.setAttribute(a, v);
+      });
+      return;
+    }
+    const step = R > 7 ? 2 : 1, { g, X, Y } = base(R, W, step, ['x', 'y', '']), M = sp.reach || 4;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${W}`, role: 'img', 'aria-label': 'The x-y plane with a second grid on top that moves' });
+    // one step at its fraction f: a matrix [[a, b], [c, d]] or a map that bends the lines or moves the origin
+    const bend = { wave: ([x, y]) => [x + 0.7 * Math.sin(1.3 * y), y + 0.7 * Math.sin(1.3 * x)], shift: ([x, y]) => [x + 2, y + 1] };
+    const mix = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+    function move(s, p, f) {
+      if (typeof s === 'string') return mix(p, bend[s](p), f);
+      const [[a, b], [c, d]] = s;
+      if (a === d && b === -c) { const r = Math.pow(Math.hypot(a, c), f), an = Math.atan2(c, a) * f; return mul(p, [r * Math.cos(an), r * Math.sin(an)]); } // a turn stays a turn on its way
+      return mix(p, [a * p[0] + b * p[1], c * p[0] + d * p[1]], f);
+    }
+    const at = (p, t) => sp.steps.reduce((q, s, k) => move(s, q, part(t, k)), p);
+    const mg = sv('g', { class: 'pl-move xy' }), lines = [];
+    const line = (a, b, cls) => { const n = sv('polyline', { class: cls }); lines.push([n, Array.from({ length: 25 }, (_, i) => mix(a, b, i / 24))]); mg.append(n); };
+    for (let k = -M; k <= M; k++) if (k) { line([k, -M], [k, M], ''); line([-M, k], [M, k], ''); }
+    line([-M, 0], [M, 0], 'ax'); line([0, -M], [0, M], 'ax');
+    const arrow = (p, cls) => { const g = sv('g', { class: 'pl-arr ' + cls }), l = sv('line', {}), h = sv('polygon', {}); g.append(l, h); return { g, l, h, p }; };
+    const arrows = [...(sp.v ? [arrow(sp.v, 'v')] : []), ...(sp.arrows ? [arrow([1, 0], 'one'), arrow([0, 1], 'two')] : [])];
+    svg.append(g, mg, ...arrows.map(a => a.g)); box.prepend(svg);
+    player(box, N, caps, t => {
+      for (const [n, P] of lines) n.setAttribute('points', P.map(p => { const q = at(p, t); return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' '));
+      for (const { l, h, p } of arrows) {
+        const q = at(p, t), x = X(q[0]), y = Y(q[1]), dx = x - X(0), dy = y - Y(0), n = Math.hypot(dx, dy) || 1, u = [dx / n, dy / n], k = Math.min(13, n);
+        for (const [a, v] of [['x1', X(0)], ['y1', Y(0)], ['x2', x - u[0] * k * 0.8], ['y2', y - u[1] * k * 0.8]]) l.setAttribute(a, v.toFixed(1));
+        h.setAttribute('points', [[x, y], [x - u[0] * k - u[1] * 6, y - u[1] * k + u[0] * 6], [x - u[0] * k + u[1] * 6, y - u[1] * k - u[0] * 6]].map(z => z.map(v => v.toFixed(1)).join(',')).join(' '));
+      }
+    });
   }
 
   // ---------- tap the point ----------
@@ -210,6 +272,7 @@
   window.Plane = {
     mount(root, onAnswer) {
       root.querySelectorAll('.plane[data-plane]').forEach(mountPlane);
+      root.querySelectorAll('.plane[data-move]').forEach(mountMove);
       root.querySelectorAll('.hline[data-hline]').forEach(mountLine);
       root.querySelectorAll('.plot[data-plot]').forEach(b => (b.classList.contains('xy') ? mountXY : mountPlot)(b, ok => onAnswer(b.closest('.q'), ok)));
     },
