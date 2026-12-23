@@ -1,0 +1,196 @@
+Calculus 1, unit 1, lesson 16 from scratch: the intermediate value theorem
+The last lesson of the unit uses everything about continuity for one promise: a continuous function cannot skip a height. With it you can prove that an equation has a solution without solving it.
+
+The one idea behind the whole lesson: **if $f$ is continuous on $[a,b]$, it takes every value between $f(a)$ and $f(b)$ somewhere in $[a,b]$.**
+
+**Where you will use this.** Computers find roots of equations with it: if $f$ changes its sign on an interval, there is a root inside, and halving the interval again and again traps it.
+
+{cross} shows the reason. To get from the point on the left to the point on the right without lifting the pencil, you must cross the line in between.
+
+@fig cross | A continuous curve from (1, 2) to (6, 7). The dashed horizontal line y = 5 is crossed at one marked point whose x-value is labelled c.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Where are polynomials continuous?
+
+(b) What does “continuous on $[a,b]$” ask of the ends?
+
+(c) Is 0 between −3 and 5? Is 6?
+
+(d) $f(2)=7$. Which of the numbers is the input?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) Everywhere. See lesson 1.12.
+=> (b) The limit from the inside equals the value. See lesson 1.12.
+=> (c) 0 yes, 6 no. See Step 1.
+=> (d) 2. See Step 2.
+
+## Step 1. The theorem and its two conditions
+
+**Intermediate value theorem (IVT).** Suppose
+
+1. $f$ is **continuous on** $[a,b]$, and
+2. $L$ is a number **between** $f(a)$ and $f(b)$.
+
+Then there is at least one $c$ in $[a,b]$ with $f(c)=L$.
+
+It says **at least one**. There may be three. It does not tell you where $c$ is. And it says nothing about heights outside of the range from $f(a)$ to $f(b)$: the function may reach them or not.
+
+@fig many | (a) A curve from (0, 1) to (8, 5) that crosses y = 3 three times. (b) A curve with the same ends that also goes up to 7, a height the theorem does not promise. (c) A curve with a jump that skips the height 3.
+
+?? $f$ is continuous on $[2,9]$, $f(2)=-1$ and $f(9)=4$. Must $f$ take the value 3? The value 6?
+=> 3: yes, it is between −1 and 4. 6: not promised. It may happen, but it does not have to.
+
+## Step 2. What is guaranteed: keep $x$ and $y$ apart
+
+The practice set gives an interval and two values, and asks which sentence is guaranteed:
+
+$f$ is continuous on $[-3,4]$, $f(-3)=2$, $f(4)=10$.
+
+- “$f(c)=7$ for at least one $c$ between −3 and 4”: **guaranteed**. 7 is between the **heights** 2 and 10, and $c$ lies between the **inputs** −3 and 4.
+- “$f(c)=7$ for at least one $c$ between 2 and 10”: wrong. $c$ is an input.
+- “$f(c)=0$ for at least one $c$ between −3 and 4”: not guaranteed. 0 is not between 2 and 10, although it is between −3 and 4.
+
+@fig box | A rectangle in the plane with corners (−3, 2) and (4, 10): the x-interval is marked below in blue as "where c is", the y-interval on the side in red as "which values are promised".
+
+!! the promised values come from the $y$-axis, the place $c$ from the $x$-axis. | Write the two points down first, $(-3,2)$ and $(4,10)$. Between the second coordinates: the values. Between the first coordinates: $c$.
+
+?? $g$ is continuous on $[0,5]$ with $g(0)=8$ and $g(5)=-2$. Complete: $g(c)=\ ?$ is guaranteed for a $c$ between ? and ?
+=> Every value between −2 and 8, for a $c$ between 0 and 5. It does not matter that the function goes down.
+
+## Step 3. Tables
+
+A continuous function has these values:
+
+| $x$ | −2 | −1 | 0 | 1 | 2 |
+| --- | --- | --- | --- | --- | --- |
+| $f(x)$ | 5 | 1 | −3 | −4 | 2 |
+
+Where must $f(x)=0$ have a solution? Go from neighbor to neighbor and ask: is 0 between the two values?
+
+- $[-2,-1]$: 5 and 1. No.
+- $[-1,0]$: 1 and −3. **Yes.**
+- $[0,1]$: −3 and −4. No.
+- $[1,2]$: −4 and 2. **Yes.**
+
+For $f(x)=0$ this means: look for a change of sign. For $f(x)=3$ you ask whether 3 is between: $[-2,-1]$ (5 and 1) only.
+
+In the other intervals there may be a solution, but nothing forces it.
+
+@fig table | The five table points with a possible curve through them. The intervals [−1, 0] and [1, 2], where the curve must cross the x-axis, are shaded.
+
+@anim uc1l16_table | **Watch it move: is 0 between the neighbors?** Interval after interval is tested, first for 0, then for 3. | The five points stand on the graph; a bracket jumps from interval to interval; the two heights are compared with the line y = 0, and the intervals that must contain a solution turn green; then the same for the line y = 3
+
+?? In the same table: where must $f(x)=-3.5$ have a solution?
+=> In $[0,1]$ (−3 and −4) and in $[1,2]$ (−4 and 2).
+
+## Step 4. A complete justification
+
+The second practice set shows a student’s argument and asks what is missing. A complete one has three parts:
+
+1. **Continuity**, with a reason: “$f$ is a polynomial, so it is continuous on $[1,2]$.”
+2. **Between**, with numbers: “$f(1)=-2$ and $f(2)=5$, and 0 is between −2 and 5.”
+3. **Conclusion**: “By the intermediate value theorem there is a $c$ in $[1,2]$ with $f(c)=0$.”
+
+Example: show that $x^3+x=5$ has a solution between 1 and 2.
+
+Let $f(x)=x^3+x$. It is a polynomial, so it is continuous. $f(1)=2$, $f(2)=10$, and 5 is between 2 and 10. By the IVT, $f(c)=5$ for some $c$ in $[1,2]$.
+
+?? A student writes: “$h(0)=3$ and $h(4)=9$. 7 is between 3 and 9, so $h(c)=7$ for some $c$ in $[0,4]$.” What is missing?
+=> That $h$ is continuous on $[0,4]$. With a jump, $h$ could skip 7.
+
+## Step 5. Halving: from “there is one” to “here it is”
+
+$f(x)=x^3+x-5$ has a root in $[1,2]$, since $f(1)=-3$ and $f(2)=5$. Test the middle: $f(1.5)=-0.125$. Negative, so the sign changes in $[1.5,2]$. Test 1.75: $f(1.75)=2.109$. Now it is in $[1.5,1.75]$. And so on. Each step cuts the interval in half:
+
+| Interval | Middle | $f(\text{middle})$ | New interval |
+| --- | --- | --- | --- |
+| $[1,2]$ | 1.5 | −0.125 | $[1.5,2]$ |
+| $[1.5,2]$ | 1.75 | 2.109 | $[1.5,1.75]$ |
+| $[1.5,1.75]$ | 1.625 | 0.916 | $[1.5,1.625]$ |
+| $[1.5,1.625]$ | 1.5625 | 0.377 | $[1.5,1.5625]$ |
+
+After 10 steps the interval is shorter than 0.001. The root is about 1.516.
+
+@anim uc1l16_half | **Watch it move: halve the interval.** Each time the half with the change of sign stays. | On the graph of x³ + x − 5 over [1, 2] the middle is tested, one half is grayed out, and the bracket shrinks to [1.5, 1.5625]
+
+?? $f(0)=-4$, $f(8)=6$, $f(4)=1$, and $f$ is continuous. In which half must a root lie?
+=> In $[0,4]$, because the sign changes from −4 to 1. ($[4,8]$ has 1 and 6: no promise.)
+
+## Step 6. When it does not apply
+
+$f(x)=\frac1x$ has $f(-1)=-1$ and $f(1)=1$. 0 is between them, but $\frac1x$ is never 0. No contradiction: $\frac1x$ is not continuous on $[-1,1]$, so the theorem promises nothing.
+
+Always check continuity on the **whole** closed interval. One bad point is enough.
+
+## Step 7. The practice sets
+
+- **Using the intermediate value theorem:** “What is guaranteed?” with four sentences, and a table with intervals. Write the two points first.
+- **Justification with the intermediate value theorem:** choose “Yes, complete”, “No, continuity is missing” or “No, the value is not between”. Check the three parts in this order.
+
+At the end of the unit there is an article (**Intermediate value theorem review**), a quiz and the unit test.
+
+## Summary
+
+| You want | Check |
+| --- | --- |
+| $f(c)=L$ for some $c$ in $[a,b]$ | $f$ continuous on $[a,b]$, $L$ between $f(a)$ and $f(b)$ |
+| a root in $[a,b]$ | continuous, and $f(a)$, $f(b)$ have different signs |
+| the interval in a table | neighbors with $L$ between them |
+| a value outside of $f(a)$ to $f(b)$ | no promise |
+| more than one $c$ | possible, not promised |
+
+## Check yourself
+
+1. $f$ is continuous on $[1,6]$, $f(1)=4$, $f(6)=-3$. Name three values that $f$ must take.
+=> Any three between −3 and 4, for example 0, 1 and 2.5.
+
+2. In question 1, where are the $c$ for these values?
+=> Between 1 and 6.
+
+3. In question 1, must $f$ take the value 5?
+=> No. 5 is not between −3 and 4.
+
+4. $g$ is continuous on $[-4,2]$, $g(-4)=0$, $g(2)=9$. A student says: “$g(c)=1$ for some $c$ between 0 and 9.” Correct it.
+=> $c$ is between −4 and 2. The numbers 0 and 9 are values.
+
+5. A continuous $f$ has $f(0)=2$, $f(3)=6$, $f(6)=1$, $f(9)=-2$. In which intervals must $f(x)=4$ have a solution?
+=> $[0,3]$ and $[3,6]$.
+
+6. For the same $f$, where must $f(x)=0$ have a solution?
+=> $[6,9]$.
+
+7. For the same $f$, how many solutions does $f(x)=1.5$ have at least, and where?
+=> At least one, in $[3,6]$, because 1.5 is between 6 and 1. The other neighbors (2 and 6, 1 and −2) do not enclose it.
+
+8. Show that $x^4=20$ has a solution between 2 and 3.
+=> $f(x)=x^4$ is a polynomial, so continuous. $f(2)=16$, $f(3)=81$, and 20 is between. By the IVT there is a $c$ in $[2,3]$ with $c^4=20$.
+
+9. Show that $\cos x=x$ has a solution between 0 and 1 (radians).
+=> $f(x)=\cos x-x$ is continuous. $f(0)=1$, $f(1)=\cos1-1\approx-0.46$. 0 is between, so $f(c)=0$ for some $c$ in $[0,1]$.
+
+10. $h(x)=\frac{1}{x-2}$, $h(1)=-1$, $h(3)=1$. Must $h$ be 0 somewhere in $[1,3]$?
+=> No. $h$ is not continuous at 2.
+
+11. What is missing? “$p$ is continuous on $[0,10]$, $p(0)=5$, $p(10)=8$. So $p(c)=9$ for some $c$ in $[0,10]$.”
+=> 9 is not between 5 and 8. The second condition fails.
+
+12. Choose all that follow from: $f$ continuous on $[0,4]$, $f(0)=-2$, $f(4)=6$. (a) $f$ has a root in $[0,4]$. (b) $f(2)=2$. (c) $f(c)=5$ for some $c$ in $[0,4]$. (d) $f$ never exceeds 6. (e) $f$ has exactly one root in $[0,4]$.
+=> (a) and (c). The curve need not be a line, it may go higher, and it may cross 0 more than once.
+
+13. Find the mistake. “$f(1)=3$ and $f(5)=3$. So by the IVT, $f(c)=0$ for some $c$.”
+=> Nothing is between 3 and 3 except 3 itself. No other value is promised.
+
+14. Do two steps of halving for $x^2=7$ on $[2,3]$.
+=> $f(x)=x^2-7$: $f(2)=-3$, $f(3)=2$. $f(2.5)=-0.75$, so $[2.5,3]$. $f(2.75)=0.5625$, so $[2.5,2.75]$. ($\sqrt7\approx2.646$.)
+
+15. A patient’s temperature was 36.8°C at 8 AM and 39.1°C at noon. Was it exactly 38°C at some time? Which assumption do you use?
+=> Yes, if temperature changes continuously, which is reasonable for a body. 38 is between.
+
+16. The number of patients in a ward was 12 in the morning and 15 in the evening. Was it 13.5 at some time?
+=> No. The number of patients jumps by whole numbers. It is not continuous.
+
+17. **Mixed review (unit 1, lesson 15).** $f(x)=\frac{x^3}{x^2+1}$. Find its limits at $\pm\infty$. Why must $f(x)=1000$ have a solution?
+=> $\infty$ and $-\infty$. $f$ is continuous, $f(0)=0$, and somewhere it is above 1000. So it takes the value 1000 in between.
+
+**Ready for the practice sets?** The exercises are **Using the intermediate value theorem** and **Justification with the intermediate value theorem**. If you kept $c$ and the values apart in questions 2 and 4, go ahead. After that comes the unit test.

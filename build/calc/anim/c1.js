@@ -282,3 +282,85 @@ A('uc1l11_slide', 300, [
 ], L => { const G = L.graph({ x: [-0.6, 5.4], y: [-2.5, 16], at: [24, 14, 400, 270], sx: 1, sy: 4 });
   return p => { const c = p <= 1 ? -2 : p <= 2 ? L.lerp(-2, 5, L.seg(p, 2)) : L.lerp(5, 2, L.seg(p, 3)), r = 6 + c, ok = Math.abs(r - 8) < 0.02;
     return [G.axes(), G.f(x => x * x - 1, L.BLUE, { a: -0.6, b: 3 }), G.f(x => 2 * x + c, L.RED, { a: 3, b: 5.4 }), ok ? null : L.ln([G.X(3), G.Y(8)], [G.X(3), G.Y(r)], L.ORANGE, 3, { k: 'gap' }), h('g', { key: 'a' }, G.pt(3, r, L.RED, '', { hole: 1 })), h('g', { key: 'b' }, G.pt(3, 8, L.BLUE)), L.t(460, L.Y0 + 70, `$c$ = ${L.num(c, 1)}`, { size: 20 }), L.t(460, L.Y0 + 110, 'left end: $8$', { c: L.BLUE }), L.t(460, L.Y0 + 138, `right start: ${L.num(r, 1)}`, { c: L.RED }), L.t(460, L.Y0 + 166, `gap: ${L.num(Math.abs(r - 8), 1)}`, { c: L.ORANGE }), L.t(460, L.Y0 + 206, ok ? 'continuous' : 'not continuous', { b: 1, size: 19, c: ok ? L.GREEN : L.RED })]; }; });
+// ---------- 1.12 continuity over an interval ----------
+A('uc1l12_scan', 320, [
+  'One graph with a hole at $2$ and a jump at $5$. The dot at $5$ belongs to the right piece.',
+  '$[0, 1.5]$: no break on the way, both ends are on the graph. Continuous.',
+  '$[1, 3]$: the finger falls into the hole at $2$. Not continuous.',
+  '$[3, 5]$: no break inside, but the right end arrives at the open circle, not at $f(5)$. Not continuous.',
+  '$[5, 7]$: the left end starts on the dot. Continuous.',
+], L => { const G = L.graph({ x: [-0.4, 7.6], y: [-1.6, 5.2], at: [20, 14, 440, 280], sx: 1, sy: 1 }), f = x => x < 2 ? 1 + 0.5 * x : x < 5 ? 2 + 0.4 * Math.pow(x - 2, 1.3) : 1.2 + 0.25 * (x - 5) * (x - 5), e = 2 + 0.4 * Math.pow(3, 1.3), I = [[0, 1.5, 1.5, 1], [1, 3, 2, 0], [3, 5, 5, 0], [5, 7, 7, 1]];
+  return p => { const m = Math.ceil(p - 1e-9), r = I[m - 1], x = r ? L.lerp(r[0], r[2], L.seg(p, m)) : 0, y = r ? (m === 3 && x > 4.99 ? e : f(x)) : 0;
+    return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 1.999 }), G.f(f, L.BLUE, { a: 2, b: 4.999 }), G.f(f, L.BLUE, { a: 5, b: 7.2 }), ...[[2, 2, 1], [5, e, 1], [5, 1.2, 0], [0, 1, 0]].map(([a, b, o], i) => h('g', { key: i }, G.pt(a, b, L.BLUE, '', { hole: o }))), r ? [L.ln([G.X(r[0]), G.Y(-0.9)], [G.X(r[1]), G.Y(-0.9)], r[3] ? L.GREEN : L.RED, 6, { k: 'bar' }), h('g', { key: 'e1' }, G.pt(r[0], -0.9, r[3] ? L.GREEN : L.RED)), h('g', { key: 'e2' }, G.pt(r[1], -0.9, r[3] ? L.GREEN : L.RED)), L.ln([G.X(x), G.Y(-1.4)], [G.X(x), G.Y(5)], L.RED, 1.5, { d: 1, k: 'v' }), h('g', { key: 'f' }, G.pt(x, y, L.RED, '', { hole: m === 2 && x > 1.99 || m === 3 && x > 4.99 })), L.t(490, L.Y0 + 90, `$[${r[0]}, ${r[1]}]$`, { size: 20, k: 'n' }), L.seg(p, m) > 0.95 ? L.t(490, L.Y0 + 126, r[3] ? 'continuous' : 'not continuous', { b: 1, size: 18, c: r[3] ? L.GREEN : L.RED, k: 'w' }) : null] : null].flat(); }; });
+A('uc1l12_domain', 320, [
+  'Where is ln$(x^2 − 4)$ defined? A point runs along the $x$-axis. The inside must be greater than $0$.',
+  'From $−4$ to $−2$ the inside is positive. The logarithm is defined, and the graph is drawn.',
+  'From $−2$ to $2$ the inside is zero or negative. No logarithm, no graph.',
+  'From $2$ on it is positive again. Domain: $x < −2$ or $x > 2$. There the function is continuous.',
+], L => { const G = L.graph({ x: [-4.4, 4.4], y: [-4.4, 3.4], at: [20, 14, 400, 284], sx: 1, sy: 2 });
+  return p => { const x = p <= 1 ? L.lerp(-4, -2.02, L.seg(p, 1)) : p <= 2 ? L.lerp(-2, 2, L.seg(p, 2)) : L.lerp(2.02, 4, L.seg(p, 3)), q = x * x - 4, ok = q > 1e-9, f = t => t * t - 4 > 0 ? Math.log(t * t - 4) : NaN;
+    return [G.axes(), G.band ? null : null, h('rect', { key: 'b', x: G.X(-2), y: G.Y(3.4), width: G.X(2) - G.X(-2), height: G.Y(-4.4) - G.Y(3.4), fill: L.RED, opacity: p > 1 ? 0.09 : 0 }), G.f(f, L.BLUE, { a: -4, b: Math.min(x, -2.012), n: 400 }), x > 2.01 ? h('g', { key: 'r' }, G.f(f, L.BLUE, { a: 2.012, b: x, n: 400 })) : null, h('g', { key: 'p' }, G.pt(x, 0, ok ? L.GREEN : L.RED)), L.t(450, L.Y0 + 70, `$x$ = ${L.num(x, 2)}`, { size: 19 }), L.t(450, L.Y0 + 104, `$x^2 − 4$ = ${L.num(q, 2)}`, { c: ok ? L.GREEN : L.RED, b: 1 }), L.t(450, L.Y0 + 138, ok ? `ln = ${L.num(Math.log(q), 2)}` : 'ln: undefined', { c: ok ? L.TX : L.RED })]; }; });
+// ---------- 1.13 removing discontinuities ----------
+A('uc1l13_dot', 300, [
+  '$f(x) = (x^2 − x − 6)/(x − 3)$ and $f(3) = k$. The hole is at height $5$. Now $k = 1$.',
+  'Raise $k$ to $3$. The dot is still too low.',
+  '$k = 5$: the dot sits in the hole. Limit and value agree. Continuous.',
+  '$k = 7$: too high. The hole is open again. Only the limit fits.',
+], L => { const G = L.graph({ x: [-2.6, 6.4], y: [-1, 8.6], at: [24, 14, 380, 270], sx: 1, sy: 1 });
+  return p => { const k = p <= 2 ? L.lerp(1, 5, p / 2) : L.lerp(5, 7, L.seg(p, 3)), ok = Math.abs(k - 5) < 0.02; return [G.axes(), G.f(x => x + 2, L.BLUE), h('g', { key: 'h' }, G.pt(3, 5, L.BLUE, '', { hole: 1 })), L.ln([G.X(3), G.Y(0)], [G.X(3), G.Y(8.6)], L.AX, 1, { d: 1 }), h('g', { key: 'd' }, G.pt(3, k, ok ? L.GREEN : L.RED)), L.t(440, L.Y0 + 80, 'limit: $5$', { c: L.BLUE }), L.t(440, L.Y0 + 112, `$k$ = ${L.num(k, 2)}`, { c: ok ? L.GREEN : L.RED, b: 1, size: 19 }), L.t(440, L.Y0 + 150, ok ? 'continuous' : 'not continuous', { b: 1, c: ok ? L.GREEN : L.RED })]; }; });
+A('uc1l13_bend', 310, [
+  'Red: $k · x + 3$ up to $x = 4$. Blue: $x^2 − 1$ from $4$ on, which starts at $15$. Now $k = 0$.',
+  '$k = 2$: the red end is at $4 · 2 + 3 = 11$. Too low.',
+  '$k = 4$: the red end is at $19$. Too high.',
+  '$k = 3$: the red end is at $15$. The two pieces meet. $4k + 3 = 15$ gives $k = 3$.',
+], L => { const G = L.graph({ x: [-0.8, 5.4], y: [-1, 24], at: [24, 14, 380, 280], sx: 1, sy: 5 });
+  return p => { const k = p <= 2 ? 2 * p : L.lerp(4, 3, L.seg(p, 3)), e = 4 * k + 3, ok = Math.abs(e - 15) < 0.05; return [G.axes(), G.f(x => x * x - 1, L.BLUE, { a: 4, b: 5 }), G.f(x => k * x + 3, L.RED, { a: -0.8, b: 4 }), h('g', { key: 'b' }, G.pt(4, 15, L.BLUE, '', { hole: 1 })), h('g', { key: 'r' }, G.pt(4, e, ok ? L.GREEN : L.RED)), L.t(440, L.Y0 + 80, `$k$ = ${L.num(k, 2)}`, { size: 19 }), L.t(440, L.Y0 + 112, `red end: ${L.num(e, 1)}`, { c: L.RED }), L.t(440, L.Y0 + 140, 'blue start: $15$', { c: L.BLUE }), L.t(440, L.Y0 + 178, ok ? 'continuous' : 'not continuous', { b: 1, c: ok ? L.GREEN : L.RED })]; }; });
+// ---------- 1.14 infinite limits ----------
+A('uc1l14_sign', 310, [
+  '$f(x) = (x − 5)/(x − 2)$ at $2$. Put in $2$: $−3/0$. So it is unbounded. Up or down?',
+  'From the left: the top is near $−3$, the bottom is small and negative. Minus over minus: plus. It runs up.',
+  'From the right: the top is near $−3$, the bottom is small and positive. Minus over plus: minus. It runs down.',
+], L => { const G = L.graph({ x: [-3.4, 7.4], y: [-16, 16], at: [22, 14, 370, 280], sx: 2, sy: 5 }), f = x => (x - 5) / (x - 2);
+  return p => { const x = p <= 1 ? L.lerp(0.5, 1.8, L.seg(p, 1)) : L.lerp(3.8, 2.2, L.seg(p, 2)), t = x - 5, b = x - 2, q = t / b, C = v => v > 0 ? L.GREEN : L.RED, S = v => (v > 0 ? '+' : '') + L.num(v, 2);
+    return [G.axes(), L.ln([G.X(2), G.Y(-16)], [G.X(2), G.Y(16)], L.AX, 1.2, { d: 1 }), G.f(f, L.BLUE, { a: -3.4, b: 1.82 }), G.f(f, L.BLUE, { a: 2.18, b: 7.4 }), h('g', { key: 'p' }, G.pt(x, q, L.RED)), L.t(430, L.Y0 + 60, `$x$ = ${L.num(x, 2)}`, { size: 19 }), L.t(430, L.Y0 + 98, `top $x − 5$ = ${S(t)}`, { c: C(t), b: 1 }), L.t(430, L.Y0 + 128, `bottom $x − 2$ = ${S(b)}`, { c: C(b), b: 1 }), L.t(430, L.Y0 + 166, `quotient = ${S(q)}`, { c: C(q), b: 1 }), p === 1 || p === 2 ? L.t(430, L.Y0 + 204, p === 1 ? 'left limit $∞$' : 'right limit $−∞$', { b: 1, size: 19 }) : null]; }; });
+A('uc1l14_match', 290, [
+  'Given: the left limit at $3$ is $−∞$ and the right limit at $3$ is $∞$. Which graph agrees with both?',
+  'Left side: it must run down. (b) and (c) pass, (a) and (d) are out.',
+  'Right side: it must run up. (b) runs down on the right and is out.',
+  'Only (c) agrees with both lines.',
+], L => { const F = [x => 1 / (x - 3) ** 2, x => -1 / (x - 3) ** 2, x => 1 / (x - 3), x => -1 / (x - 3)], G = [0, 1, 2, 3].map(i => L.graph({ x: [0.6, 5.4], y: [-7, 7], at: [10 + i * 168, 40, 146, 190], nox: 1, noy: 1 })), l = [1, 0, 0, 1], r = [1, 0, 1, 0];
+  return p => G.map((g, i) => { const out = (p >= 0.9 && l[i]) || (p >= 1.9 && !r[i]); return h('g', { key: i, opacity: out ? 0.28 : 1 }, L.ln([g.X(3), g.Y(-7)], [g.X(3), g.Y(7)], L.AX, 1.2, { d: 1 }), L.ln([g.X(0.6), g.Y(0)], [g.X(5.4), g.Y(0)], L.AX, 1.2), h('g', { key: 'l' }, g.f(F[i], L.BLUE, { a: 0.6, b: i < 2 ? 2.6 : 2.85 })), h('g', { key: 'r' }, g.f(F[i], L.BLUE, { a: i < 2 ? 3.4 : 3.15, b: 5.4 })), L.t(g.X(3), L.Y0 + 26, '(' + 'abcd'[i] + ')', { a: 'middle', b: 1 }), p > 0.2 ? L.t(g.X(1.8), L.Y0 + 256, l[i] ? 'up' : 'down', { a: 'middle', c: l[i] ? L.RED : L.GREEN, b: 1 }) : null, p > 1.2 ? L.t(g.X(4.2), L.Y0 + 256, r[i] ? 'up' : 'down', { a: 'middle', c: r[i] ? L.GREEN : L.RED, b: 1 }) : null, p > 2.5 && i === 2 ? h('rect', { x: g.X(0.6) - 4, y: L.Y0 + 6, width: 156, height: 262, rx: 8, fill: 'none', stroke: L.GREEN, strokeWidth: 3 }) : null); }); });
+// ---------- 1.15 limits at infinity ----------
+A('uc1l15_shrink', 290, [
+  '$(6x^2 − 5x + 1)/(3x^2 + 4)$, every term divided by $x^2$. At $x = 1$ all terms count.',
+  '$x = 10$: the small terms are already short.',
+  '$x = 100$: only $6$ and $3$ are left to see.',
+  '$x = 10000$: the quotient is $1.9998$. The limit is $6/3 = 2$.',
+], L => p => { const e = p <= 1 ? L.seg(p, 1) : p <= 2 ? 1 + L.seg(p, 2) : 2 + 2 * L.seg(p, 3), x = Math.pow(10, e), T = [['$6$', 6, L.BLUE], ['$−5/x$', -5 / x, L.RED], ['$1/x^2$', 1 / x / x, L.GREEN]], B = [['$3$', 3, L.BLUE], ['$4/x^2$', 4 / x / x, L.GREEN]], row = (q, i, x0) => h('g', { key: x0 + i }, L.t(x0, L.Y0 + 92 + i * 38, q[0], { c: q[2] }), h('rect', { x: x0 + 58, y: L.Y0 + 78 + i * 38, width: Math.max(1.5, Math.abs(q[1]) * 18), height: 18, fill: q[2], opacity: 0.75 }), L.t(x0 + 178, L.Y0 + 92 + i * 38, L.num(q[1], 4), { size: 14 })), t = T.reduce((s, q) => s + q[1], 0), b = B.reduce((s, q) => s + q[1], 0);
+  return [L.t(20, L.Y0 + 26, `$x$ = ${Math.round(x)}`, { size: 20, b: 1 }), L.t(20, L.Y0 + 56, 'top', { c: L.T2 }), L.t(350, L.Y0 + 56, 'bottom', { c: L.T2 }), ...T.map((q, i) => row(q, i, 20)), ...B.map((q, i) => row(q, i, 350)), L.ln([20, L.Y0 + 200], [650, L.Y0 + 200], L.AX, 1), L.t(20, L.Y0 + 232, `top = ${L.num(t, 4)}`), L.t(230, L.Y0 + 232, `bottom = ${L.num(b, 4)}`), L.t(440, L.Y0 + 232, `quotient = ${L.num(t / b, 4)}`, { b: 1, c: L.ORANGE })]; });
+A('uc1l15_ends', 300, [
+  '$√(9x^2 + 5)/(2x + 1)$. Where does it settle at the two ends?',
+  'To the right: $√(9x^2)$ is $3x$, so the height goes to $3x/(2x) = 1.5$.',
+  'To the left: $x$ is negative, so $√(9x^2)$ is $−3x$, and the height goes to $−1.5$.',
+], L => { const G = L.graph({ x: [-21, 21], y: [-4, 4], at: [20, 14, 430, 270], sx: 5, sy: 1 }), f = x => Math.sqrt(9 * x * x + 5) / (2 * x + 1);
+  return p => { const x = p <= 1 ? L.lerp(1, 20, L.seg(p, 1)) : L.lerp(-2, -20, L.seg(p, 2)); return [G.axes(), G.f(f, L.BLUE, { a: -21, b: -0.9 }), G.f(f, L.BLUE, { a: -0.18, b: 21 }), L.show(p, 1, L.ln([G.X(0), G.Y(1.5)], [G.X(21), G.Y(1.5)], L.RED, 1.6, { d: 1 })), L.show(p, 2, L.ln([G.X(-21), G.Y(-1.5)], [G.X(0), G.Y(-1.5)], L.RED, 1.6, { d: 1 })), h('g', { key: 'p' }, G.pt(x, f(x), L.RED)), L.t(480, L.Y0 + 80, `$x$ = ${L.num(x, 1)}`, { size: 19 }), L.t(480, L.Y0 + 114, `height = ${L.num(f(x), 3)}`, { b: 1 }), L.show(p, 1, L.t(480, L.Y0 + 156, 'right end: $1.5$', { c: L.RED })), L.show(p, 2, L.t(480, L.Y0 + 184, 'left end: $−1.5$', { c: L.RED }))]; }; });
+// ---------- 1.16 intermediate value theorem ----------
+A('uc1l16_table', 320, [
+  'A continuous function, known at five points. First question: where must $f(x) = 0$ have a solution?',
+  '$[−2, −1]$: from $5$ to $1$. $0$ is not between. No promise.',
+  '$[−1, 0]$: from $1$ to $−3$. $0$ is between. There must be a solution.',
+  '$[0, 1]$: from $−3$ to $−4$. No promise.',
+  '$[1, 2]$: from $−4$ to $2$. There must be another one.',
+  'Now $f(x) = 3$: only in $[−2, −1]$ is $3$ between the two values, $5$ and $1$.',
+], L => { const G = L.graph({ x: [-2.6, 2.7], y: [-5, 6], at: [22, 14, 400, 290], sx: 1, sy: 2 }), X = [-2, -1, 0, 1, 2], Y = [5, 1, -3, -4, 2];
+  return p => { const m = Math.ceil(p - 1e-9), v = p > 4 ? L.lerp(0, 3, L.seg(p, 5)) : 0, hit = i => v < 0.01 ? (Y[i] - 0) * (Y[i + 1] - 0) < 0 && p >= i + 0.9 : p > 4.9 && (Y[i] - 3) * (Y[i + 1] - 3) < 0, i = Math.min(3, m - 1);
+    return [...[0, 1, 2, 3].map(j => hit(j) ? h('rect', { key: 'g' + j, x: G.X(X[j]), y: G.Y(6), width: G.X(X[j + 1]) - G.X(X[j]), height: G.Y(-5) - G.Y(6), fill: L.GREEN, opacity: 0.14 }) : null), G.axes(), L.ln([G.X(-2.6), G.Y(v)], [G.X(2.7), G.Y(v)], L.RED, 2, { d: 1 }), ...X.map((x, j) => h('g', { key: 'p' + j }, G.pt(x, Y[j], m && m < 5 && (j === i || j === i + 1) ? L.ORANGE : L.BLUE))), m && m < 5 ? [L.ln([G.X(X[i]), G.Y(-4.7)], [G.X(X[i + 1]), G.Y(-4.7)], L.ORANGE, 5, { k: 'b' }), L.t(460, L.Y0 + 90, `$${String(X[i]).replace('-', '−')}$ to $${String(X[i + 1]).replace('-', '−')}$`, { size: 19, k: 'i' }), L.t(460, L.Y0 + 122, `heights $${String(Y[i]).replace('-', '−')}$ and $${String(Y[i + 1]).replace('-', '−')}$`, { c: L.ORANGE, k: 'h' }), L.t(460, L.Y0 + 158, Y[i] * Y[i + 1] < 0 ? '$0$ is between' : '$0$ is not between', { b: 1, c: Y[i] * Y[i + 1] < 0 ? L.GREEN : L.RED, k: 'v' })] : m === 5 ? [L.t(460, L.Y0 + 90, `line at ${L.num(v, 1)}`, { c: L.RED, k: 'l' }), L.t(460, L.Y0 + 122, 'solution in $[−2, −1]$', { b: 1, c: L.GREEN, k: 's' })] : null].flat(); }; });
+A('uc1l16_half', 300, [
+  '$f(x) = x^3 + x − 5$. $f(1) = −3$ and $f(2) = 5$: there is a root in $[1, 2]$.',
+  'Middle $1.5$: $f(1.5) = −0.125$, negative. The change of sign is on the right: $[1.5, 2]$.',
+  'Middle $1.75$: $f = 2.109$, positive. Keep the left half: $[1.5, 1.75]$.',
+  'Middle $1.625$: $f = 0.916$, positive. Keep $[1.5, 1.625]$.',
+  'Middle $1.5625$: $f = 0.377$, positive. Keep $[1.5, 1.5625]$. The root is about $1.516$.',
+], L => { const G = L.graph({ x: [0.9, 2.1], y: [-4, 6], at: [30, 14, 420, 270], sx: 0.25, sy: 2 }), f = x => x * x * x + x - 5, I = [[1, 2], [1.5, 2], [1.5, 1.75], [1.5, 1.625], [1.5, 1.5625]];
+  return p => { const m = Math.ceil(p - 1e-9), s = L.seg(p, m), a = m ? L.lerp(I[m - 1][0], I[m][0], L.fade ? Math.max(0, s * 2 - 1) : s) : 1, b = m ? L.lerp(I[m - 1][1], I[m][1], Math.max(0, s * 2 - 1)) : 2, mid = m ? (I[m - 1][0] + I[m - 1][1]) / 2 : 1.5;
+    return [h('rect', { key: 'r', x: G.X(a), y: G.Y(6), width: Math.max(2, G.X(b) - G.X(a)), height: G.Y(-4) - G.Y(6), fill: L.GREEN, opacity: 0.16 }), G.axes(), L.ln([G.X(0.9), G.Y(0)], [G.X(2.1), G.Y(0)], L.AX, 1.4), G.f(f, L.BLUE, { a: 1, b: 2 }), h('g', { key: 'a' }, G.pt(a, f(a), L.RED)), h('g', { key: 'b' }, G.pt(b, f(b), L.GREEN)), m && s < 0.75 || m && p === m ? h('g', { key: 'm' }, G.pt(mid, f(mid), L.ORANGE)) : null, L.t(480, L.Y0 + 80, 'interval', { c: L.T2 }), L.t(480, L.Y0 + 106, `${L.num(a, 4)} to ${L.num(b, 4)}`, { b: 1 }), L.t(480, L.Y0 + 140, `length ${L.num(b - a, 4)}`), m ? L.t(480, L.Y0 + 178, `$f(${mid})$ = ${L.num(f(mid), 3)}`, { c: L.ORANGE }) : null]; }; });

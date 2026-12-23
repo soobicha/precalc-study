@@ -1,0 +1,5 @@
+side=lambda f,a,l,r:eq(int(limit(f,x,a,'-')==l and limit(f,x,a,'+')==r),1)
+side(1/(x-2)**2,2,oo,oo); side(1/(x-2),2,-oo,oo); side((x-5)/(x-2),2,oo,-oo); side((x-5)/(x-2)**2,2,-oo,-oo); side(x/(x+3),-3,oo,-oo); side(1/(1-cos(x)),0,oo,oo); side((x-4)/sin(x),0,oo,-oo); side(1/sin(x)**2,0,oo,oo)
+side(4/(x-6),6,-oo,oo); side(-4/(x-6),6,oo,-oo); side(-1/(x+5)**2,-5,-oo,-oo); side(2*x/(x-1),1,-oo,oo); side(2*x/(x+1)**2,-1,-oo,-oo); side((x+1)/(4-x),4,oo,-oo); side(1/tan(x),0,-oo,oo); side((x-1)/(1-cos(x)),0,-oo,-oo)
+near((1.99-5)/(1.99-2),301,1e-6); near((2.01-5)/(2.01-2),-299,1e-6)
+eq(int(limit(log(x-3),x,3,'+')==-oo and limit(-log(x),x,0,'+')==oo and limit(-log(x),x,1)==0),1)

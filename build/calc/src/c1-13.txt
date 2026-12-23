@@ -1,0 +1,170 @@
+Calculus 1, unit 1, lesson 13 from scratch: removing discontinuities
+A removable discontinuity can be repaired with one point. This lesson does the repair: you get a function with a hole and an unknown value $k$, and you find the $k$ that closes the hole.
+
+The one idea behind the whole lesson: **the right value for the missing point is the limit. So find the limit, and set $k$ equal to it.**
+
+**Where you will use this.** Software does this all the time: $\frac{\sin x}{x}$ is programmed with the value 1 at $x=0$, because the formula alone would divide by zero.
+
+{fix} shows a graph with a hole and three candidates for the dot. Only one of them closes the hole.
+
+@fig fix | The line-like graph with a hole at (3, 5) and three candidate dots at x = 3 with heights 2, 5 and 7. The dot at height 5 fits and is green.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Which condition makes $f$ continuous at $a$?
+
+(b) Find $\lim_{x\to3}\frac{x^2-x-6}{x-3}$.
+
+(c) What is $(\sqrt{x+7}-3)(\sqrt{x+7}+3)$?
+
+(d) Which types of discontinuities cannot be removed?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\lim_{x\to a}f(x)=f(a)$. See Step 1.
+=> (b) $\frac{(x-3)(x+2)}{x-3}=x+2\to5$. See Step 2.
+=> (c) $x+7-9=x-2$. See Step 3.
+=> (d) Jumps and infinite ones. See Step 4.
+
+## Step 1. What the question looks like
+
+$$ f(x)=\frac{x^2-x-6}{x-3}\ \text{ for }x\neq3,\qquad f(x)=k\ \text{ for }x=3
+
+“Which value of $k$ makes $f$ continuous at $x=3$?” Read it in parts:
+
+- The first rule works everywhere except at 3. At 3 it would be $\frac00$.
+- The second rule says $f(3)=k$. It is one single dot, and you may choose its height.
+- Continuous at 3 means $\lim_{x\to3}f(x)=f(3)$. So $k$ must be the limit.
+
+The second rule plays no part in the limit, because a limit does not look at $x=3$ itself.
+
+?? $\lim_{x\to1}g(x)=-4$ and $g(1)=k$. Which $k$ makes $g$ continuous at 1?
+=> $k=-4$.
+
+## Step 2. Factoring
+
+$$ k=\lim_{x\to3}\frac{x^2-x-6}{x-3}=\lim_{x\to3}\frac{(x-3)(x+2)}{x-3}=\lim_{x\to3}(x+2)=5
+
+With $k=5$ the function is simply the line $x+2$, everywhere.
+
+A second one, with a square on the bottom too:
+
+$$ \lim_{x\to-2}\frac{x^2+7x+10}{x^2-4}=\lim_{x\to-2}\frac{(x+2)(x+5)}{(x+2)(x-2)}=\frac{3}{-4}=-\frac34
+
+@anim uc1l13_dot | **Watch it move: the dot climbs into the hole.** $k$ runs from 1 to 7. | The line with a hole at (3, 5); the dot (3, k) climbs; the readout compares k with the limit 5; at k = 5 the hole closes; above it opens again
+
+?? $f(x)=\frac{x^2-8x+12}{x-2}$ for $x\neq2$ and $f(2)=k$. Find $k$.
+=> $\frac{(x-2)(x-6)}{x-2}=x-6\to-4$. $k=-4$.
+
+## Step 3. Conjugates
+
+$$ f(x)=\frac{\sqrt{x+7}-3}{x-2}\ \text{ for }x\ge-7,\ x\neq2,\qquad f(2)=k
+
+$$ k=\lim_{x\to2}\frac{\sqrt{x+7}-3}{x-2}\cdot\frac{\sqrt{x+7}+3}{\sqrt{x+7}+3}=\lim_{x\to2}\frac{x-2}{(x-2)(\sqrt{x+7}+3)}=\frac{1}{\sqrt9+3}=\frac16
+
+@fig root | The graph of y = (√(x+7) − 3)/(x − 2), a slowly falling curve, with a hole at (2, 1/6) that is filled by k = 1/6.
+
+?? $f(x)=\frac{x-5}{\sqrt{x+4}-3}$ for $x\neq5$ and $f(5)=k$. Find $k$.
+=> Multiply by $\sqrt{x+4}+3$: the bottom becomes $x+4-9=x-5$. What is left is $\sqrt{x+4}+3\to6$. $k=6$.
+
+## Step 4. When there is no such $k$
+
+$$ f(x)=\frac{x+1}{x-3}\ \text{ for }x\neq3,\qquad f(3)=k
+
+Here $\frac{4}{0}$: the function is unbounded at 3. No height of the dot closes a wall. The same holds for a jump: the dot can fit one side, never both.
+
+@fig no | (a) The graph of (x+1)/(x−3) with its asymptote: no k works. (b) A jump at x = 3 with ends at 2 and 4: a dot at 2 fits the left side only.
+
+?? Does a $k$ exist for $\frac{|x-3|}{x-3}$ at $x=3$?
+=> No. The left limit is −1 and the right limit is 1.
+
+## Step 5. $k$ inside of a rule
+
+Sometimes $k$ stands in one of two rules. Then you do not calculate a limit of the type $\frac00$. You make the two ends meet:
+
+$$ f(x)=x^2+k\ \text{ for }x<2,\qquad f(x)=5x-1\ \text{ for }x\ge2
+
+Left end: $4+k$. Right end and value: $9$. They must be equal: $4+k=9$, so $k=5$.
+
+If $k$ is a factor, it works in the same way:
+
+$$ kx+3=x^2-1\ \text{ at }x=4:\qquad4k+3=15\ \Rightarrow\ k=3
+
+@fig meet | f(x) = x² + k for x < 2 drawn for k = 1, 3 and 5, and the line 5x − 1 for x ≥ 2 starting at (2, 9). Only k = 5 meets it.
+
+@anim uc1l13_bend | **Watch it move: the factor $k$ turns the line.** The line $kx+3$ turns until its end hits the curve. | The line y = kx + 3 for x ≤ 4 rotates around (0, 3) while k runs from 0 to 4; the parabola x² − 1 starts at (4, 15); at k = 3 the end meets it
+
+?? $f(x)=kx-2$ for $x\le3$ and $f(x)=x+4$ for $x>3$. Find $k$.
+=> $3k-2=7$, so $k=3$.
+
+!! $k$ is the limit, not the zero of the bottom. | In $\frac{x^2-x-6}{x-3}$ the answer is 5, not 3. The 3 is the place (input), the 5 is the height (output).
+
+## Step 6. The practice set
+
+**Removable discontinuities** gives a function with $k$ at one point. Half of the questions need factoring, half need the conjugate. Write down $k=\lim\dots$ as the first line, then work as in lesson 1.7. The answers are often negative or fractions. If you have a choice between 0, a number and “no such $k$”, check for $\frac b0$ first.
+
+## Summary
+
+| Given | Do |
+| --- | --- |
+| $f$ with a hole at $a$ and $f(a)=k$ | $k=\lim_{x\to a}f(x)$ |
+| the limit is $\frac00$ with polynomials | factor, cancel, substitute |
+| the limit is $\frac00$ with a root | conjugate, cancel, substitute |
+| $\frac b0$ or a jump | no $k$ works |
+| $k$ inside a rule | set the two ends equal and solve |
+
+## Check yourself
+
+For questions 1 to 6, find the $k$ that makes $f$ continuous. The first rule holds for all other $x$ in its domain.
+
+1. $f(x)=\frac{x^2-49}{x-7}$, $f(7)=k$
+=> $x+7\to14$. $k=14$.
+
+2. $f(x)=\frac{x^2+3x-4}{x+4}$, $f(-4)=k$
+=> $\frac{(x+4)(x-1)}{x+4}=x-1\to-5$. $k=-5$.
+
+3. $f(x)=\frac{x^2-5x}{x^2-25}$, $f(5)=k$
+=> $\frac{x(x-5)}{(x-5)(x+5)}=\frac{x}{x+5}\to\frac12$. $k=\frac12$.
+
+4. $f(x)=\frac{\sqrt{x+12}-4}{x-4}$, $f(4)=k$
+=> $\frac{1}{\sqrt{x+12}+4}\to\frac18$. $k=\frac18$.
+
+5. $f(x)=\frac{3-\sqrt{x}}{9-x}$, $f(9)=k$
+=> Conjugate: $\frac{9-x}{(9-x)(3+\sqrt x)}=\frac{1}{3+\sqrt x}\to\frac16$. $k=\frac16$.
+
+6. $f(x)=\frac{\sin x}{2x}$, $f(0)=k$
+=> $\frac12\cdot\frac{\sin x}{x}\to\frac12$. $k=\frac12$.
+
+7. $f(x)=\frac{x+6}{x-6}$, $f(6)=k$. Find $k$, if there is one.
+=> $\frac{12}{0}$: none.
+
+8. $f(x)=2x+k$ for $x<1$ and $f(x)=x^2+6$ for $x\ge1$. Find $k$.
+=> $2+k=7$, $k=5$.
+
+9. $f(x)=k\sqrt x$ for $0\le x\le9$ and $f(x)=x-3$ for $x>9$. Find $k$.
+=> $3k=6$, $k=2$.
+
+10. $f(x)=e^x+k$ for $x\le0$ and $f(x)=\cos x$ for $x>0$. Find $k$.
+=> $1+k=1$, $k=0$.
+
+11. $g$ is continuous everywhere and $g(x)=\frac{x^2-2x}{x}$ for $x\neq0$. What is $g(0)$?
+=> The limit: $x-2\to-2$.
+
+12. Choose all functions whose discontinuity at 1 can be removed. (a) $\frac{x^2-1}{x-1}$. (b) $\frac{x}{x-1}$. (c) $\frac{|x-1|}{x-1}$. (d) $\frac{\sqrt x-1}{x-1}$.
+=> (a), limit 2, and (d), limit $\frac12$. (b) is infinite, (c) is a jump.
+
+13. Find the mistake. $f(x)=\frac{x^2-9}{x-3}$, $f(3)=k$. “At $x=3$ the top is 0, so $k=0$.”
+=> Top and bottom are both 0. The limit is $x+3\to6$, so $k=6$.
+
+14. Find the mistake. “$\frac{x^2-x-6}{x-3}=x+2$, so the hole was never there.”
+=> The two are equal only for $x\neq3$. At 3 the fraction is undefined, and that is the hole. With $f(3)=5$ it is closed.
+
+15. A program calculates the average rate $\frac{(5+h)^2-25}{h}$. Which value should it return for $h=0$ so that the output has no break?
+=> $\frac{10h+h^2}{h}=10+h\to10$.
+
+16. A dose curve is $\frac{40}{w}$ for $w<20$ and $c-0.1w$ for $w\ge20$. Which $c$ makes it continuous?
+=> $2=c-2$, so $c=4$.
+
+17. **Mixed review (unit 1, lesson 12).** Where is $\frac{\sqrt{x+7}-3}{x-2}$ from Step 3 continuous, before the repair?
+=> For $x\ge-7$ except 2 (at −7 from the right).
+
+**Ready for the practice set?** The exercise is **Removable discontinuities**. If questions 3 to 5 came out right, go ahead.

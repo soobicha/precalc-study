@@ -526,5 +526,25 @@
 "c1-11": [
 "uc1l11_stairs",
 "uc1l11_slide"
+],
+"c1-12": [
+"uc1l12_scan",
+"uc1l12_domain"
+],
+"c1-13": [
+"uc1l13_dot",
+"uc1l13_bend"
+],
+"c1-14": [
+"uc1l14_sign",
+"uc1l14_match"
+],
+"c1-15": [
+"uc1l15_shrink",
+"uc1l15_ends"
+],
+"c1-16": [
+"uc1l16_table",
+"uc1l16_half"
 ]
 }
