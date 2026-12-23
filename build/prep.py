@@ -8,7 +8,8 @@ IMG=re.compile(r'^&#91;image: (.*)\\\]\s*$')
 WID=re.compile(r'^\*Diagram: Step-by-step animation \((.*)\)\*\s*$')
 # A figure added in the middle of a guide moves the numbers after it. The app's file names stay with the picture, not the
 # number, because ink drawn on a figure is stored under its file name: (lesson, figure number) -> file number.
-FILENO={('2-2',8):'7b',('2-2',9):'8',('2-2',10):'9',('2-2',11):'10'}
+FILENO={('2-2',8):'7b',('2-2',9):'8',('2-2',10):'9',('2-2',11):'10',
+        ('7-15',3):'4',('7-15',4):'3'}
 report=[];nfig=0
 unesc=lambda t: re.sub(r'\\([\\`*_{}\[\]()#+\-.!|<>~])', r'\1', t)  # markdown escapes left in alt text
 for f in sorted(glob.glob(f'{B}/md/*.md')):
