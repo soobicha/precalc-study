@@ -205,7 +205,9 @@ try:
     time.sleep(2)
     off['loaded'] = js("return [...document.querySelectorAll('#page img')].filter(i => i.complete && i.naturalWidth > 0).length")
     shot('offline')
-    ok(off['katex'] == 21 and off['anims'] == 3 and off['imgs'] == 4 and off['loaded'] == 4, 'with the server gone, lesson 7-13 opens from the offline copy (math, figures, animations)', off)
+    g = json.load(open(os.path.join(APP, 'guidepack/u7.json'), encoding='utf8'))['7-13']  # what the guide holds now
+    want = {'katex': g.count('class="katex"'), 'anims': g.count('class="anim"'), 'imgs': g.count('<img '), 'loaded': g.count('<img ')}
+    ok(want['imgs'] > 3 and want['anims'] and all(off[k] == v for k, v in want.items()), 'with the server gone, lesson 7-13 opens from the offline copy (math, figures, animations)', off)
     print('calc panel open after reload:', js("return !document.getElementById('calc').classList.contains('hidden')"))
     if js("return document.getElementById('calc').classList.contains('hidden')"):
         b = js("const b = document.getElementById('b-calc').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]"); tap(*b); time.sleep(0.4)
