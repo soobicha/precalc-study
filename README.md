@@ -1,13 +1,13 @@
 # Precalc Study
 
-A study app for Khan Academy Precalculus that works on an iPad, also without a network connection.
+A study app for Khan Academy Precalculus and Calculus 1 that works on an iPad, also without a network connection.
 
 Open it at **https://soobicha.github.io/precalc-study/**. On an iPad, open that address in Safari, tap Share, then **Add to Home Screen**. The first time it opens with a connection, it saves every file it needs, so it keeps working offline.
 
 ## What's in it
 
-- All 10 units and 89 lessons of Khan Academy Precalculus, in Khan Academy's order.
-- A from-scratch study guide for each lesson, with typeset math, numbered figures, answer toggles and 298 step-by-step animations (Play, Back, Next).
+- All 10 units and 89 lessons of Khan Academy Precalculus, in Khan Academy's order, and Calculus 1 unit by unit as its guides are finished (8 units, 98 lessons; a unit shows up when all of its guides exist).
+- A from-scratch study guide for each lesson, with typeset math, numbered figures, answer toggles and step-by-step animations (298 in Precalculus) (Play, Back, Next).
 - The lesson's Khan Academy videos, played in the page when online, and links to its exercises and articles.
 - Unit packs, for studying with no connection: a unit's videos (with captions, a tappable transcript, speed control and resume), its review articles and practice quizzes (typeset math, tap-to-check choices, scores) and a search across every video transcript. A pack is a private file you make from your own downloads and import on the device (see below); it is not part of this repository or website.
 - A calculator with a graphing mode (radians or degrees, `sin^2 x`, `sin⁻¹ x`, `nCr`, `n!`, tracing).
@@ -19,6 +19,7 @@ This is a personal study project and is not affiliated with Khan Academy.
 ## Layout
 
 - `docs/` is the site that GitHub Pages serves (Settings → Pages → branch `main`, folder `/docs`).
+- `build/calc/` holds the sources of the Calculus 1 guides: text (`src/`), figures (`fig/`), animations (`anim/`), number checks (`chk/`) and practice questions (`quiz/`). Units are called `c1` to `c8` there and in the app's addresses.
 - `build/` holds the scripts that make `docs/` from the guide text (`build/md/`) and the animation sources (`build/anim/`). `build/app` is a link to `docs/`.
 
 ## Unit packs
