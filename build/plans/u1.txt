@@ -1,0 +1,33 @@
+unit: Two machines in a row, and a machine that runs backwards. This unit trains one habit that everything later uses: read a function as input, rule, output.
+use: A neural network is a long composition of functions, and training it follows that chain backwards, link by link. Inverse functions turn the log-odds of a risk model back into a probability.
+care: Lesson 5 is the hardest one, because it needs clean algebra. If time runs short, never skip its steps 1 and 2.
+@1-1
+can: plug a number or a whole expression into a function | work out f(g(x)) from formulas, tables and graphs | find one formula for two functions in a row
+need: school algebra: expanding (x + 3)² and distributing a minus sign
+go: O S1-3~ S4 V1 S5 V2 S6 V3,4 S8 V6* S7 V5 P1* P2* S9 P3 P4 P5 C
+slip: f(g(x)) starts on the inside. Work out g(x) first, then put that result into f.
+done: on an empty page you write two formulas, find both f(g(2)) and g(f(2)), and explain in one sentence why they differ.
+@1-2
+can: name the input, the output and the units of a model | say which compositions make sense in a story and which do not | build one formula out of two models and read its value in words
+need: 1-1: composing two functions
+go: O S1-3~ S4 V1 S5 V2 S6 V3 S7 S8 P1 C
+slip: Check the units before the algebra. The output of the inside function must be the input that the outside function wants.
+done: you can explain a composite model to someone else with units only, without a single formula.
+@1-3
+can: decide from a diagram, a table or a graph whether a function has an inverse | write the inverse of a small function by swapping inputs and outputs | cut the domain so that the rest is invertible
+need: 1-1: inputs and outputs in tables and graphs
+go: O S1-2~ S3 S4 P1* S5 S6 V1 S8 P2 S7 V2 P3 C
+slip: When you restrict a domain, look for a turn or an asymptote strictly inside the interval. In "choose all that apply" questions, test every option, also after you have found a right one.
+done: you draw a graph that fails the horizontal line test and mark one piece of it that passes.
+@1-4
+can: read f⁻¹ of a number from a table and from a graph | explain why swapping coordinates mirrors a graph across the line y = x | sketch the graph of an inverse from a few points
+need: 1-3: what an inverse is
+go: O S1~ S3 S4 V2 S5 V1 S2 S6 S7 P1 C
+slip: The number in f⁻¹(5) is an output of f. Look for the 5 among the heights, then read the x below it.
+done: from one graph you read both f(3) and f⁻¹(3), and you can say which axis you started on.
+@1-5
+can: use f(g(x)) = x and g(f(x)) = x as the test for inverses | check a pair from tables, from single numbers and with algebra | explain why one matching number proves nothing
+need: 1-1: finding a composite formula | 1-3: what an inverse is
+go: O S1-3~ S4 S5 V1 S6 V2 S7 V3 S8 V4 P1* S9 P2 S10 C P3*
+slip: Keep the brackets around the inside formula until the very end. Most wrong answers here are lost brackets or a lost minus sign.
+done: you verify one pair in both directions without help, and you find a pair that fails in one single step.

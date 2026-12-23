@@ -1,0 +1,93 @@
+unit: The door to calculus. What value does a function head for, even if it never gets there? The second half asks where functions are unbroken.
+use: A derivative is a limit, and training a model means following derivatives. Limits also explain why a function such as ReLU is continuous but has a corner.
+care: This is the longest unit. Lessons 1, 4, 6, 10 and 14 are the ones that calculus uses every day.
+@10-1
+can: say what a limit is in plain words | write and read limit notation | keep the limit and the value apart
+need: 1-1: function notation
+go: O S1-3~ S4 V1 S5 S6 P1* S7 S8 S9 P2 C
+slip: The limit looks at the points near x, not at x itself. Cover the dot at x with a finger.
+done: you draw a function with f(2) = 5 and limit 3 at x = 2.
+@10-2
+can: read limits off a graph, also from one side | say when a limit does not exist | recognize a graph that shoots off
+need: 10-1: what a limit is
+go: O S1-3~ S4 V1 P1* S5 S10 P2 / S6 V3 V4 P3 S7 V2 S8 V5 P4 S9 C
+slip: Walk along the curve with two fingers, one from each side. The limit is the height where both meet.
+done: you draw one graph with a jump and one with an asymptote and give the one-sided limits of both.
+@10-3
+can: choose inputs that close in from both sides | read a limit from a table | say what a table cannot prove
+need: 10-1: what a limit is
+go: O S1-3~ S4 V1 S5 S6 P1* P2 S7 V2 P3 S8 V3 S9 S10 P4 C
+slip: Use inputs from both sides, such as 1.99 and 2.01. Rounding too early hides the pattern.
+done: you estimate one limit of the form 0/0 with six inputs on a calculator.
+@10-4
+can: combine limits by adding, multiplying and dividing | find limits of combined graphs | handle a function inside a function
+need: 10-2: limits from graphs | 1-1: composition
+go: O S1-3~ S4 V1 S5 S6 V2 P1 P2 S7 V3 / S8 V4 S9 V5 V6 V7* S10 P3 C
+slip: If one of the two limits does not exist, the combination may still have one. Check left and right separately.
+done: you make two functions without a limit at 0 whose sum has one.
+@10-5
+can: find limits by plugging in | say what "a number over 0" tells you | treat a function in pieces from both sides
+need: 10-4: limit properties | 2-1: special values
+go: O S1-3~ S4 V1 P1 S5 V2 P2 S6 V3 P3 S7 V4 S8 V5 S9 P4 C
+slip: At the border of two pieces, use the left piece for the left limit and the right piece for the right limit.
+done: you name one limit that plugging in solves and one where it gives 5/0, and say what each means.
+@10-6
+can: repair 0/0 by factoring | use a conjugate with square roots | use a trig identity to cancel
+need: 10-5: plugging in | 4-1: cancelling factors | 2-9: double angles
+go: O S1-4~ S5 S6 V1 P1 S7 V2 P2 / S8 V3 S9 V4 S10 P3 C
+slip: 0/0 is not an answer. It means that a common factor is hiding, so look for it.
+done: you solve one limit by factoring and one with a conjugate, and a calculator agrees with both.
+@10-7
+can: choose the method from what plugging in gives | name the next step after 0/0 | know when to estimate instead
+need: 10-6: the rewriting tools
+go: O S1-3~ S4 V1 P1* S5 P2 S6 P3 S7 S8 P4 C
+slip: Always plug in first. The result tells you which road to take.
+done: you draw the decision chart from memory.
+@10-8
+can: say the squeeze theorem in words | use two bounds that are given | explain why (sin x)/x goes to 1
+need: 10-5: limits by plugging in | 2-1: the unit circle
+go: O S1-3~ S4 V1 S5 S9 P1 S6 S7 V2 S8 V3* C
+slip: Both bounds must head for the same number. If they do not, the theorem says nothing.
+done: you draw the three curves of one squeeze and label them.
+@10-9
+can: tell the three kinds of breaks apart | classify from a graph | classify from a formula
+need: 10-2: one-sided limits | 4-3: holes and asymptotes
+go: O S1-3~ S4 V1 S5 S6 S7 S9 P1 S8 C
+slip: Ask two questions: do both one-sided limits exist, and are they equal? The answers name the kind.
+done: you draw one example of each kind.
+@10-10
+can: say the definition of continuous at a point | check it from a graph | check it from a formula
+need: 10-9: kinds of breaks
+go: O S1-2~ S3 V1 S4 S5 V2 S8 P1 S6 V3 V4 P2 S7 C
+slip: Three things must be true: the value exists, the limit exists, and they are equal. Write all three.
+done: you give three broken examples, each failing exactly one of the three conditions.
+@10-11
+can: check continuity on an interval with and without its end points | say where common functions are continuous | read a domain from a formula
+need: 10-10: continuity at a point
+go: O S1-3~ S4 S5 V1 S8 P1 / S6 V2 S7 V3 P2 C
+slip: On a closed interval, each end needs only the limit from inside.
+done: you name the intervals where ln(x − 2) and 1/(x − 2) are continuous.
+@10-12
+can: decide whether a break can be repaired | find the value that repairs it | do that with factoring or a conjugate
+need: 10-6: factoring and conjugates | 10-9: kinds of breaks
+go: O S1-3~ S4 S5 V1 S6 V2 S7 S8 P1 C
+slip: Only a hole can be repaired. The new value is the limit, not zero.
+done: you build a function with a hole at x = 3 and repair it.
+@10-13
+can: read limits of ∞ and −∞ from a graph | find the sign near an asymptote | connect the limit with the vertical asymptote
+need: 4-3: vertical asymptotes | 10-2: one-sided limits
+go: O S1-3~ S4 V1 S5 V2 P1 S6 V3 S7 V4 S8 P2 C
+slip: Check the sign of each factor just left and just right of the asymptote. The size takes care of itself.
+done: you find both one-sided limits of (x + 1)/(x − 4) at 4 without a calculator.
+@10-14
+can: find limits at infinity | name the horizontal asymptote | handle square roots with very negative x
+need: 4-2: end behavior
+go: O S1-2~ S3 V1 P1 S4 V2 S5 S6 V3 V4 P2 S7 V5 V6 S8 P3 C
+slip: √(x²) is |x|. When x goes to −∞, that is −x, and the sign of the answer changes.
+done: you find both horizontal asymptotes of a quotient with √(4x² + 1) on top.
+@10-15
+can: say what the intermediate value theorem promises | read a guaranteed value from a graph or a table | write a complete justification
+need: 10-11: continuity on a closed interval
+go: O S1-2~ S3 V1 S4 S5 S6 V3 S8 P1 / S7 V4 V2 P2 P3* S9 C P4*
+slip: Say that the function is continuous on the closed interval, and that the number lies between the two end values. Without both, the argument does not count.
+done: you show in three sentences that x³ + x = 5 has a solution between 1 and 2.

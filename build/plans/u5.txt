@@ -1,0 +1,39 @@
+unit: Four curves that come from slicing a cone. In practice the unit is about reading an equation: center, size, direction, foci.
+use: Ellipses are the outlines of a two-dimensional normal distribution. The same algebra comes back as principal components and as the shape of a loss surface.
+care: This unit stands a little apart. If you are in a hurry, do lessons 1 to 3 (ellipses) and leave the hyperbolas for later.
+@5-1
+can: name the four conic sections | say how each one comes out of a cone | tell a parabola from one branch of a hyperbola
+need: the distance formula
+go: O S1-3~ S4 S5 V1 S6 S7 S8 S9 C
+slip: A branch of a hyperbola gets closer and closer to straight lines. A parabola never does.
+done: you draw a double cone with four cuts and label the curves.
+@5-2
+can: read center and radii from the equation | draw an ellipse from its equation | write the equation from a graph
+need: 5-1: the four curves
+go: O S1-3~ S4 V1 S5 S6 S7 S8 V3 P2 S9 V2 P3 S10 S11 P1 P4* P5* C
+slip: The number below x² is the radius squared. And x − 3 means that the center is at plus 3.
+done: you draw one ellipse from its equation and mark center, both radii and the four end points.
+@5-3
+can: say what the two foci do | find the focal length | build the equation from given features
+need: 5-2: center and radii
+go: O S1-3~ S4 S5 S6 V1 S8 P1 S7 P2 S9 S10 P3 P4* C
+slip: For an ellipse you subtract: f² = (larger radius)² − (smaller radius)². The foci always lie on the longer axis.
+done: with two pins and a loop of string (or a drawing of it) you explain why the total distance stays the same.
+@5-4
+can: tell from the equation which way a hyperbola opens | find the vertices and the asymptotes | sketch it with the help of the box
+need: 5-2: reading an ellipse equation
+go: O S1-3~ S4 V1 S5 V2 V3* S9 P1 S6 S7 V4* S8 C
+slip: The term with the plus sign decides the direction, not the larger number.
+done: you sketch one hyperbola that opens up and down, with the box and both asymptotes.
+@5-5
+can: say what stays constant on a hyperbola | find the foci from the equation | build the equation from features
+need: 5-3: foci of an ellipse | 5-4: vertices and direction
+go: O S1-3~ S4 S5 S6 V1 S7 P1 S8 S10 P2 S9 V2* C
+slip: For a hyperbola you add: f² = a² + b². The foci lie beyond the vertices.
+done: you put the ellipse rule and the hyperbola rule next to each other and explain with a sketch why one subtracts and the other adds.
+@5-6
+can: find the center of a shifted hyperbola | write its asymptotes as lines through the center | collect all features from one equation
+need: 5-4: hyperbolas | 5-2: moving the center
+go: O S1-3~ S4 V1 S5 S6 S7 S8 S9 S10 S11 S12 C P1*
+slip: Find the center first and measure everything from there. The asymptotes pass through the center, not through the origin.
+done: you make a one-page sheet with ellipse and hyperbola side by side: center, vertices, foci, direction.

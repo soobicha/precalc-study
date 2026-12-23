@@ -1,0 +1,57 @@
+unit: Numbers with two parts, seen as points and arrows. The big idea arrives in lesson 7: multiplying is stretching and turning.
+use: Rotations, signals and the Fourier transform are written with complex numbers. The picture "multiply lengths, add angles" also prepares the matrices of unit 7.
+care: Lessons 5 to 8 belong together. Try not to leave more than a week between them.
+@3-1
+can: plot a + bi as a point | add and subtract complex numbers by moving on the plane | explain the two axes
+need: adding like terms, and i² = −1
+go: O S1-3~ S4 S5 V1 P1* S8 P2 S6 S7 P3 C
+slip: The part with i goes up, not across. For z − w, add the opposite of w.
+done: you draw two arrows, their sum and their difference, and the algebra agrees with the drawing.
+@3-2
+can: find the distance between two complex numbers | find the midpoint | find a missing endpoint
+need: 3-1: complex numbers as points
+go: O S1-2~ S3 V1 S4 S7 P1 S5 S6 P2 C
+slip: Distances subtract the coordinates, midpoints add them. Say which one you need before you write.
+done: you find a distance and a midpoint for the same two points and check both on a sketch.
+@3-3
+can: write the conjugate of a number | explain why a number times its conjugate is real | divide two complex numbers
+need: multiplying two brackets
+go: O S1-3~ S4 V1 V2* S8 P1 S5 S6 V3 S7 P2 P3* C
+slip: Only the sign of the i part changes. And multiply the top as well as the bottom by the conjugate.
+done: you divide two numbers and check the result by multiplying back.
+@3-4
+can: factor a sum of squares with i | factor a polynomial completely over the complex numbers | find the first wrong line in someone's work
+need: the pattern a² − b² = (a + b)(a − b)
+go: O S1-3~ S4 V1 S5 V2 S6 V3 S7 P1 C
+slip: x² + 9 is x² − (3i)². The minus sign comes out of i², so write that step down.
+done: you factor one sum of squares and multiply it out again to check.
+@3-5
+can: find the modulus with the Pythagorean theorem | find the angle in every quadrant | go from modulus and angle back to a + bi
+need: 2-3: inverse tangent | 3-1: the complex plane
+go: O S1-2~ S3 V1 S4 V2 P1 S5 V3 P2 S6 P3 S7 P4* C
+slip: The calculator only answers between −90° and 90°. If the point is on the left side, add or subtract 180°.
+done: you find the angles of 3 + 4i and −3 − 4i, and you can say why the calculator gives the same number for both.
+@3-6
+can: read the length and the angle out of polar form | change from a + bi to polar form and back | recognize the same number in three ways of writing
+need: 3-5: modulus and angle
+go: O S1-2~ S3 V1 P1 S4 S5 V2 S6 S7 P2 P3* C
+slip: Check the calculator's angle mode first. Then check that your point lies in the quadrant of your angle.
+done: you take one point on the left side of the plane, write it in polar form and get back to where you started.
+@3-7
+can: say what multiplying by a number does to the plane | multiply by adding angles and multiplying lengths | read a multiplier off a picture
+need: 3-5: modulus and angle
+go: O S1-3~ S4 S5 V1 S6 V2 S7 S8 S11 P1 S9 S10 P2* C
+slip: Lengths multiply, angles add. Mixing the two up is the only big mistake here.
+done: you describe "times −2i" in words (longer by what, turned by how much) before you calculate it.
+@3-8
+can: multiply and divide in polar form | raise a complex number to a power | find all roots of an equation such as x³ = 1
+need: 3-6: polar form | 3-7: what multiplying does
+go: O S1-3~ S4 V1 S5 V2 P1 / S6 V3 P2* S10 P3 S7 V4 S8 S9 P4* C
+slip: A root question has as many answers as the power says. They lie evenly around a circle.
+done: you draw the three solutions of x³ = 8 and give one of them in polar form.
+@3-9
+can: say how many roots a polynomial has | explain why non-real roots come in pairs | list the possible numbers of real roots
+need: 3-3: conjugates | the quadratic formula
+go: O S1-3~ S4 S5 V1 S6 V2 S7 V3 S8 C P1*
+slip: Count a repeated root as often as it appears. Then the total always equals the degree.
+done: for degree 5 you list every possible number of real roots and say why 2 is not in the list.

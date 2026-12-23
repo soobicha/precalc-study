@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 python3 prep.py                      # md/ -> pre/ (figures, animation slots, answer toggles)
 node build.js                        # pre/ -> app/guides/*.html + app/data/course.json
+python3 plans/mkplans.py             # plans/u<N>.txt -> app/data/plans.json (lesson plans)
 python3 - <<'PY'                     # one guide file per unit (the claude.ai copy is limited to 512 files)
 import json,glob,os,collections,shutil
 g=collections.defaultdict(dict)

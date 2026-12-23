@@ -315,3 +315,28 @@ svg.gr { display: block; width: 100%; height: auto; margin: 0 auto; }
 .graphie .gl.above { transform: translate(-50%, -115%); } .graphie .gl.below { transform: translate(-50%, 30%); }
 .graphie .gl.left { transform: translate(calc(-100% - 9px), -50%); } .graphie .gl.right { transform: translate(8px, -50%); }
 .guide figure.pic img { max-width: 720px; margin: 0 auto; }
+
+/* lesson plans */
+.plan h2 { font-size: 20px; margin: 26px 0 6px; }
+.plan h2 small { font-weight: 400; font-size: 14px; color: var(--muted); }
+.plan ul { margin: 6px 0; padding-left: 22px; }
+.plan blockquote { margin: 18px 0; padding: 4px 14px; border-left: 4px solid #c0392b; background: #fdf3f2; border-radius: 0 10px 10px 0; }
+.plan .psum { font-size: 16.5px; }
+.prow { display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); min-height: 48px; }
+.prow .tick { flex: none; width: 32px; height: 32px; border-radius: 9px; border: 2px solid #a9a9a2; background: #fff; color: #fff; font-weight: 700; font-size: 18px; line-height: 1; padding: 0; cursor: pointer; }
+.prow .tick.on { background: var(--green); border-color: var(--green); }
+.prow .pic { flex: none; width: 22px; text-align: center; color: var(--muted); font-size: 15px; }
+.prow .ptxt { flex: 1; min-width: 0; line-height: 1.35; }
+.prow .ptxt a { text-decoration: none; font-weight: 600; }
+.prow .ptxt small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 1px; }
+.prow .pmin { flex: none; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.prow.done .ptxt a { color: var(--muted); }
+.prow .ptag { display: inline-block; margin-left: 8px; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--bg2); color: var(--muted); }
+.pbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.pctl { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 14px 0 4px; }
+.pctl .grp { display: inline-flex; align-items: center; gap: 8px; }
+.pbar { display: block; height: 6px; border-radius: 9px; background: var(--bg2); margin-top: 6px; overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--green); }
+.pweek { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.pweek > small { color: var(--muted); margin-left: 8px; }
+.pweek li small { color: var(--muted); }

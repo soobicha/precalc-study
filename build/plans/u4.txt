@@ -1,0 +1,45 @@
+unit: Fractions with x in them. Half of the unit is fraction arithmetic from school with letters, and the other half is reading graphs that break or level off.
+use: Dose and response curves level off, rates are fractions, and the odds p/(1 − p) of logistic regression are a rational function.
+care: Lessons 6 and 7 are pure algebra practice. You can do them right after lesson 1 if you like to stay with the algebra.
+@4-1
+can: reduce a rational expression and keep its restrictions | explain why only factors cancel | say which x are not allowed
+need: factoring x² + bx + c
+go: O S1-3~ S4 P1* S5 S6 V1 S8 S10 P3 S7 S9 P4 P2* C
+slip: Cancel factors, never terms. In (x + 3)/3 nothing cancels.
+done: you reduce one expression and test it with a number, before and after.
+@4-2
+can: tell where a rational function goes when x is huge | name the horizontal asymptote | explain why only the highest powers matter
+need: 4-1: rational expressions
+go: O S1-3~ S4 S5 V1 S6 S7 S8 P1 C
+slip: Compare the two highest powers first. Their coefficients matter only when the powers are equal.
+done: you write one example for each of the three cases and say its limit without calculating.
+@4-3
+can: tell a hole from a vertical asymptote | find the zeros | read all three from the factored form
+need: 4-1: factoring and cancelling
+go: O S1-3~ S4 S5 V1 S6 S7 S8 P1 C
+slip: Factor both the top and the bottom before you decide. A factor that cancels completely leaves a hole, a factor that stays below makes an asymptote.
+done: you write a formula with one hole at x = 2 and one asymptote at x = −1.
+@4-4
+can: sketch a rational function from its formula | match a graph to a formula with missing parts | use test points to decide above or below the axis
+need: 4-2: end behavior | 4-3: zeros, holes, asymptotes
+go: O S1-3~ S4 V1 S5 V2 V3 V4* V5* S6 P1 C
+slip: Collect the features in a fixed order: zeros, asymptotes, y-intercept, ends. Then draw.
+done: you sketch one graph from its formula, and a calculator shows the same shape.
+@4-5
+can: set up mixture and combined-rate problems | throw away a solution that does not fit the story | compare fractions without calculating them
+need: solving equations with fractions
+go: O S1-5~ S7 V3 S8 V4 V5* S9 V6 S11 P1 / S6 V1 V2* S10 V7* V8* V9* C
+slip: Two people working together add their rates (jobs per hour), not their times.
+done: you solve one combined-rate problem, and your answer is shorter than the time of the faster person.
+@4-6
+can: multiply and divide rational expressions | keep every restriction | find the wrong line in someone's work
+need: 4-1: reducing to lowest terms
+go: O S1-5~ S6 V1 S7 V2 S8 V3 S9 P1 P2 C
+slip: When you divide, the top of the second fraction must not be zero either, because it moves to the bottom.
+done: you divide two expressions and list all restrictions before you cancel anything.
+@4-7
+can: add and subtract with equal and with different denominators | build the least common denominator from factors | subtract without losing a sign
+need: 4-6: factoring and restrictions
+go: O S1-4~ S5 V1 P1* P2 S6 V2* V3 V4 / S7 S8 V5 S9 V6 S10 V7* P3* S11 P4 C P5*
+slip: When you subtract a fraction, the minus goes to every term of its top. Put brackets around that top first.
+done: you subtract two fractions with factored denominators and check the result with x = 1.

@@ -1,7 +1,7 @@
 // Offline support. The page saves every file into the "precalc-files" cache
 // (see saveAll in js/app.js); this worker answers requests from that cache first.
 const CACHE = 'precalc-files';
-const SHELL = ['./', 'index.html', 'app.css', 'js/db.js', 'js/app.js', 'js/plane.js', 'js/media.js', 'js/calc.js', 'js/ink.js', 'js/see.js', 'js/ask.js', 'js/mathparse.js', 'vendor/purify.min.js',
+const SHELL = ['./', 'index.html', 'app.css', 'js/db.js', 'js/app.js', 'js/plan.js', 'js/plane.js', 'js/media.js', 'js/calc.js', 'js/ink.js', 'js/see.js', 'js/ask.js', 'js/mathparse.js', 'vendor/purify.min.js',
   'vendor/react.production.min.js', 'vendor/react-dom.production.min.js', 'vendor/katex/katex.min.css', 'data/course.json', 'manifest.webmanifest'];
 // a file that is already saved stays: the page swaps in a new version when all of it has arrived
 self.addEventListener('install', e => {

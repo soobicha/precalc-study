@@ -1,0 +1,93 @@
+unit: Tables of numbers that act. First matrices store data, then they move points, then they are multiplied and undone.
+use: This is the most useful unit for machine learning. Every layer of a neural network is a matrix times a vector, and a data set is a matrix with one row per person.
+care: Lessons 7, 8, 10 and 13 are the heart. Lessons 3 to 5 are quick, so you can do two of them in one week without stress.
+@7-1
+can: give the dimensions of a matrix | name an entry by its row and column | say what a matrix can stand for
+need: 
+go: O S1-3~ S4 V1 S5 S6 S7 S8 P1* C
+slip: Rows first, then columns. a₂₃ sits in row 2 and column 3.
+done: you write a 2 × 3 matrix about your own week and explain what one entry means.
+@7-2
+can: turn a network into a matrix and back | read a payoff matrix | answer questions from the entries
+need: 7-1: rows, columns, entries
+go: O S1-3~ S4 S5 V1 S6 S7 V2 S8 S9 P1 C
+slip: Say the rule of the matrix in words first: "row i, column j tells how many ways lead from i to j".
+done: you draw a small network with four places and write its matrix.
+@7-3
+can: multiply a matrix by a number | work with negative and fractional numbers | find a missing entry or a missing number
+need: 6-4: multiplying vectors by a number
+go: O S1-3~ S4 V1 S5 S6 S7 S8 P1* S9 P2 C
+slip: The number multiplies every entry, not just the first row.
+done: you multiply one 2 × 2 matrix by −½ without a slip in the signs.
+@7-4
+can: add and subtract matrices | say when that is impossible | write a subtraction as an addition
+need: 7-1: dimensions
+go: O S1-3~ S4 V1 S5 S6 S7 S8 P1* S9 P2 C
+slip: Subtracting a negative entry adds. Write the step a − (−b) out.
+done: you find A − B and B − A and say how the two answers are related.
+@7-5
+can: name the rules for adding and scaling matrices | say what the zero matrix does | rewrite an expression with the rules
+need: 7-3: scaling | 7-4: adding
+go: O S1-3~ S4 P1* S5 S6 P2* S7 P3* S8 C
+slip: One example never proves a rule, but one counterexample is enough to break it.
+done: you explain with one entry why A + B = B + A must be true for all matrices of the same size.
+@7-6
+can: turn a question about data into a matrix operation | say what the result means, with units | spot an operation that means nothing
+need: 7-2: data in matrices | 7-3 and 7-4: the operations
+go: O S1-3~ S4 V1 S5 V2 S6 S7 S8 P1 C
+slip: A 15% increase is multiplying by 1.15, not by 0.15.
+done: you write one question from your own work that is answered by A − B, and one by 0.5(A + B).
+@7-7
+can: read the columns of a matrix as the places where (1, 0) and (0, 1) land | build the matrix of a turn, a mirror image or a stretch | find a determinant and say what it does to areas
+need: 6-5: adding and scaling vectors
+go: O S1-3~ S4 S5 V1 S6 V2 S7 P2* P3* S11 P1 / S8 V3 S9 V4 V5 S10 V6* C
+slip: The first column is where (1, 0) lands, the second is where (0, 1) lands. Read columns, not rows.
+done: you write the matrix of a quarter turn from a sketch, without looking it up.
+@7-8
+can: find where a vector lands | do one transformation after another | find the single matrix for both together
+need: 7-7: what the columns mean | 1-1: composition
+go: O S1-3~ S4 V1 S5 S6 V2 S7 P1 C
+slip: In BA the matrix A acts first, just as g acts first in f(g(x)).
+done: you turn and then mirror a point, then mirror and turn it, and see two different results.
+@7-9
+can: transform vectors with three and four entries | read a 3 × 3 matrix by its columns | compose two 3 × 3 matrices
+need: 7-8: the two methods in the plane
+go: O S1-3~ S4 S5 S6 S7 V1 S8 V2 S9 P1 C
+slip: Work column by column: first number times first column, and so on, then add. Keep the columns under each other.
+done: you do one 3 × 3 times vector example both ways (columns and rows) with the same result.
+@7-10
+can: multiply two matrices | say in advance whether the product exists and how big it is | explain why the order matters
+need: 7-8: composing transformations
+go: O S1-3~ S4 S5 S6 V1 P1* S7 S8 V2 S10 P2 S9 C
+slip: Row of the first times column of the second. Write the two sizes next to each other: the inner numbers must match.
+done: you multiply a 2 × 3 by a 3 × 2 matrix and say the size of the answer before you start.
+@7-11
+can: say which rules of numbers still hold for matrices and which one breaks | use the identity and the zero matrix | simplify an expression with matrices
+need: 7-10: multiplying matrices
+go: O S1-3~ S4 V1 P1* S5 V4 S6 V5* S7 P3* / S8 V2 V3* P2* S9 V6* S10 V7 V8 C
+slip: A(B + C) is AB + AC. The A has to stay on the left.
+done: you give an example with AB ≠ BA and one with AB = BA.
+@7-12
+can: write a system of equations as Ax = b | go back from the matrix equation to the system | explain the two pictures behind it
+need: 7-10: a matrix times a vector | solving two equations with two unknowns
+go: O S1-3~ S4 V1 S5 V2 S6 S7 S8 S9 P1 C
+slip: Sort the letters into the same order in every equation, and write 0 for a letter that is missing.
+done: you turn one system with a missing letter into Ax = b and multiply out to check.
+@7-13
+can: say what an inverse matrix does | decide with the determinant whether it exists | explain what a zero determinant looks like
+need: 1-3: inverse functions | 7-7: determinants
+go: O S1-3~ S4 V1 S5 S6 V2 S7 V3 S9 P1 S8 V4 C
+slip: Determinant 0 means that the plane is squashed onto a line. After that, nobody can tell where a point came from.
+done: you find a 2 × 2 matrix without an inverse and show with two points why it cannot be undone.
+@7-14
+can: find the inverse of a 2 × 2 matrix | check it by multiplying | say when the recipe fails
+need: 7-13: what an inverse is
+go: O S1-3~ S4 V1 S5 S6 S7 S8 P1 C
+slip: Swap the two numbers on the main diagonal, change the signs of the other two, divide by the determinant. Do it in this order.
+done: you invert one matrix with a negative determinant and get the identity matrix as a check.
+@7-15
+can: solve a system with the inverse matrix | reuse the inverse for a new right side | say what happens when the determinant is 0
+need: 7-12: Ax = b | 7-14: inverses
+go: O S1-3~ S4 V1 S5 S6 S7 S8 S9 P1 S10 P2* C
+slip: The inverse goes on the left of both sides: x = A⁻¹b, never bA⁻¹.
+done: you solve one system in two ways, with the inverse and with school algebra.

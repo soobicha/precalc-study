@@ -1,0 +1,57 @@
+unit: Counting without counting one by one, and what to expect on average. If you have worked with data, parts of it will look familiar, now with the reasons behind the formulas.
+use: Language models give a probability distribution over the next word. Loss functions, trial designs and decision rules are expected values.
+care: If a lesson looks familiar, try its warm-up and Check yourself first. If they go well, read only the steps you missed.
+@8-1
+can: use the addition rule | read Venn diagrams and two-way tables | say when two events are mutually exclusive
+need: fractions and percents
+go: O S1-3~ S4 V1 S5 S6 V2 S7 S8 P1* S9 S10 P2 C
+slip: "A or B" includes both. Take the overlap away once, because it was counted twice.
+done: you fill a Venn diagram from three percentages and say how many are outside.
+@8-2
+can: multiply for independent and for dependent events | read P(B | A) in words | find the probability of "neither"
+need: 8-1: events and tables
+go: O S1-3~ S4 S5 V1 V2 S6 S7 S8 V4 S9 V5 V3* S11 P1 S10 V6 P2 C
+slip: After a draw without putting back, both numbers change: the ones you want and the total.
+done: you find the chance of two aces, once with and once without putting the first card back.
+@8-3
+can: count orders with factorials | count when there are fewer places than people | say whether a choice can be used again
+need: 
+go: O S1-3~ S4 V1 S5 S6 V2 S7 V4* S8 V3 S9 V5 V6* S10 P1 C
+slip: Write one box for each place and fill in the number of choices. The formula comes afterwards.
+done: you find the number of ways to give gold, silver and bronze to 9 runners in two ways, with boxes and with factorials.
+@8-4
+can: tell when order does not matter | use the combination formula | explain the division as "taking out the repeats"
+need: 8-3: permutations
+go: O S1-3~ S4 V1 S5 V2 S6 V3* S7 V4* S8 S9 P1 C
+slip: Mix up the order of the chosen ones. If it is still the same result, use combinations.
+done: you list all pairs from five people and get the same number as the formula.
+@8-5
+can: find a probability as one count divided by another | handle "exactly so many" questions | decide between permutations and combinations
+need: 8-3: permutations | 8-4: combinations
+go: O S1-3~ S4 S5 V1 S6 V2 V3 V4 S7 V5 S10 P1 S8 V6 S9 V7* C
+slip: Count the top and the bottom in the same way. If order counts below, it counts above, too.
+done: you find the chance of exactly 2 heads in 5 flips and check it by listing.
+@8-6
+can: say what a random variable is | check whether a table is a distribution | read "at least" and "more than" correctly
+need: 8-2: multiplying probabilities
+go: O S1-3~ S4 S5 V1 S6 V2 S8 P1 S7 S9 V3 S10 P2 C
+slip: "More than 3" leaves the 3 out, "at least 3" takes it in. List the values before you add.
+done: you write a small distribution for something in your day and check that it adds up to 1.
+@8-7
+can: build a distribution by thinking and one from data | multiply along a path and add across paths | explain why the two kinds differ
+need: 8-6: distributions
+go: O S1-3~ S4 S5 V1 S6 V2 S7 P1 S8 V3 S9 S10 P2 C
+slip: Count all the paths that lead to the same value. "One success in two tries" has two paths.
+done: you roll two dice 30 times (or let a computer do it) and put your data next to the theory.
+@8-8
+can: judge whether a method is fair | say what do-overs change | repair an unfair rule
+need: 8-1: adding probabilities
+go: O S1-3~ S4 S5 V1 S6 S7 S8 S9 P1 C
+slip: Fair means the same probability for everybody. It does not mean the same number of winning totals.
+done: you invent a rule with two dice that looks unfair but is fair.
+@8-9
+can: find an expected value | say in words what it means | find the expected net gain of a bet or an insurance
+need: 8-6: distributions
+go: O S1-3~ S4 V1 S6 P1 S5 V2 S7 P2 S8 V3 S9 V4 S10 P3 S11 P4* C
+slip: Write the net gain of every outcome first. The price is paid in every case, also when you win.
+done: you explain to someone why an expected value of 2.4 children is not nonsense.

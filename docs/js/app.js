@@ -9,7 +9,7 @@
       else if (k.startsWith('on')) n.addEventListener(k.slice(2), attrs[k]);
       else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k]);
     }
-    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
+    for (const k of kids.flat(2)) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
     return n;
   };
   const KA = 'https://www.khanacademy.org';
@@ -54,12 +54,13 @@
     App.course = await r.json();
     App.lessons = [];
     App.course.units.forEach(u => u.lessons.forEach(l => { l.unit = u; App.lessons.push(l); }));
+    try { Plan.data = await (await fetch('data/plans.json')).json(); } catch (e) {} // the plans are an extra: the app works without them
   }
 
   // ---------- sidebar ----------
   function buildSide() {
     const side = $('#side'); side.innerHTML = '';
-    side.append(el('a', { href: '#/' }, '🏠 Course map'));
+    side.append(el('a', { href: '#/' }, '🏠 Course map'), el('a', { href: '#/plan', 'data-key': 'plan' }, '📋 Lesson plans and timetable'));
     App.course.units.forEach(u => {
       const d = el('details', { 'data-unit': u.n },
         el('summary', {}, `Unit ${u.n}: ${u.title}`, el('small', {}, `${u.lessons.length} lessons`)),
@@ -89,6 +90,7 @@
       const l = App.lessons.find(x => x.key === last);
       if (l) p.append(el('p', {}, el('a', { class: 'btn primary', href: `#/lesson/${l.key}` }, `Continue: Unit ${l.unit.n}, lesson ${l.n}, ${l.title}`)));
     }
+    p.append(el('p', {}, el('a', { class: 'btn', href: '#/plan' }, '📋 Lesson plans and timetable')));
     p.append(inClaude ? el('div', { class: 'notice' }, el('b', {}, 'claude.ai version. '), 'Ask Claude answers right here in the page. This copy needs internet, and videos open on Khan Academy. For offline use on the iPad, use the website version from your Home Screen.') : offlineCard());
     const pc = window.Media && Media.card(); if (pc) p.append(pc);
     App.course.units.forEach(u => {
@@ -96,7 +98,7 @@
       const pack = window.Media && Media.has(u.n);
       p.append(el('div', { class: 'unitcard' + (pack ? ' haspack' : '') },
         el('h2', {}, `Unit ${u.n}: ${u.title}`),
-        el('div', { class: 'crumb' }, `${u.lessons.length} lessons · ${vids} videos`,
+        el('div', { class: 'crumb' }, `${u.lessons.length} lessons · ${vids} videos · `, el('a', { href: `#/plan/${u.n}` }, '📋 Lesson plans'),
           pack ? el('span', {}, ' · ', el('a', { href: `#/unit/${u.n}` }, '📦 Saved offline: videos, quizzes and reviews')) : null),
         el('div', { class: 'lessonlist' }, ...u.lessons.map(l => {
           const v = l.items.filter(i => i.kind === 'video');
@@ -124,11 +126,12 @@
     const body = el('div', { id: 'tabbody' });
     const pack = window.Media && Media.has(l.unit.n);
     const nres = pack ? Media.resourcesFor(l).length : 0;
-    const T = [['guide', 'Guide'], ['videos', `Videos (${vids.length})${pack ? ' ✓' : ''}`], ['practice', `Practice & articles (${prac.length + nres})`]];
+    const T = [['plan', 'Plan'], ['guide', 'Guide'], ['videos', `Videos (${vids.length})${pack ? ' ✓' : ''}`], ['practice', `Practice & articles (${prac.length + nres})`]];
     tab = T.some(t => t[0] === tab) ? tab : 'guide';
     T.forEach(([id, label]) => tabs.append(el('button', { class: id === tab ? 'cur' : '', onclick: () => { location.hash = `#/lesson/${key}/${id}`; } }, label)));
     p.append(tabs, body);
-    if (tab === 'guide') renderGuide(l, body);
+    if (tab === 'plan') Plan.lesson(l, body);
+    else if (tab === 'guide') renderGuide(l, body, yt && decodeURIComponent(yt));
     else if (tab === 'videos') renderVideos(l, vids, body, yt ? { yt, t: t ? +t : null } : null);
     else renderPractice(l, prac, body);
     const i = App.lessons.indexOf(l), prev = App.lessons[i - 1], next = App.lessons[i + 1];
@@ -147,7 +150,8 @@
     if (!pack[l.key]) throw new Error('missing guide');
     return pack[l.key];
   }
-  async function renderGuide(l, body) {
+  // at: where to open the guide, from #/lesson/<key>/guide/<step number, a heading, or top>
+  async function renderGuide(l, body, at) {
     body.innerHTML = '<p class="crumb">Loading guide…</p>';
     let html;
     try {
@@ -172,7 +176,9 @@
     await mountAnims(g);
     if (App.lesson !== l) return;
     const y = store.get('scroll:' + l.key, 0);
-    if (y && !location.hash.endsWith('/guide')) window.scrollTo(0, y);
+    const goal = at && at !== 'top' && [...g.querySelectorAll('h2')].find(h => h.textContent.trim().startsWith(/^\d+$/.test(at) ? `Step ${at}.` : at));
+    if (goal) window.scrollTo(0, goal.getBoundingClientRect().top + window.scrollY - 120);
+    else if (y && !at && !location.hash.endsWith('/guide')) window.scrollTo(0, y);
     else window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent('pagechange'));
   }
@@ -219,7 +225,9 @@
       body.append(el('p', { class: 'crumb' }, inClaude ? 'In the claude.ai version, videos open on Khan Academy. The website version plays them inside the app.' : 'Videos play from Khan Academy’s YouTube channel, so they need internet. Your guide and animations work offline. To watch offline, import this unit’s pack on the home page (if you have one).'));
       vids.forEach((v, i) => body.append(youtubeCard(v, i)));
     }
-    if (!deep) window.scrollTo(0, 0);
+    const card = deep && !(window.Media && Media.has(l.unit.n)) && body.querySelector(`[data-ink="v-${CSS.escape(deep.yt)}"]`);
+    if (card) window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - 120);
+    else if (!deep) window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent('pagechange'));
   }
   function youtubeCard(v, i) {
@@ -269,6 +277,7 @@
     const h = location.hash.replace(/^#\/?/, '').split('/');
     App.route = location.hash || '#/';
     if (h[0] === 'lesson') lessonPage(h[1], h[2], h[3], h[4]);
+    else if (h[0] === 'plan') { App.lesson = null; markSide('plan'); if (h[1]) Plan.unit(+h[1]); else Plan.all(); }
     else if (h[0] === 'unit' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.unitPage(+h[1]); }
     else if (h[0] === 'res' && window.Media) { App.lesson = null; markSide('unit-' + h[1]); Media.resourcePage(+h[1], h[2]); }
     else home();
@@ -278,7 +287,7 @@
   let scrollT;
   window.addEventListener('scroll', () => {
     clearTimeout(scrollT);
-    scrollT = setTimeout(() => { if (App.lesson && !/\/(videos|practice)(\/|$)/.test(location.hash)) store.set('scroll:' + App.lesson.key, Math.round(window.scrollY)); }, 400);
+    scrollT = setTimeout(() => { if (App.lesson && !/\/(plan|videos|practice)(\/|$)/.test(location.hash)) store.set('scroll:' + App.lesson.key, Math.round(window.scrollY)); }, 400);
   }, { passive: true });
 
   // ---------- offline ----------

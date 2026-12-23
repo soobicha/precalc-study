@@ -1,0 +1,57 @@
+unit: Arrows with a length and a direction, and the two ways to write them. The whole unit goes back and forth between components and magnitude with direction.
+use: Vectors are the language of machine learning. An embedding is a list of components, its length is a norm, and gradient descent subtracts one small vector after another.
+care: This unit leads straight into the matrices of unit 7. Lessons 4, 5 and 7 are the ones to know by heart.
+@6-1
+can: tell a vector from a scalar | draw a vector to scale | describe directions in words and degrees
+need: angles in degrees
+go: O S1-3~ S4 V1 S5 V2 S6 S7 S8 S9 V3 S10 P1 C
+slip: "30° north of east" starts at east and turns toward north. The last word is where you start.
+done: you draw two equal vectors in different places and say why they are equal.
+@6-2
+can: read components off a graph | find components from a start and an end point | say what the signs mean
+need: 6-1: what a vector is
+go: O S1-3~ S4 V1 S7 V2 S9 P1 S5 S6 S8 V3 C
+slip: End minus start, in both coordinates. Swapped points give the opposite vector.
+done: you choose two points, find the components both ways round and see all signs change.
+@6-3
+can: find the magnitude from components, from a graph and from two points | simplify the square root | check the size of the answer
+need: 6-2: components | the Pythagorean theorem
+go: O S1-3~ S4 V2 S5 V1 S6 V3 S7 S9 P1 S8 C
+slip: Square first, with the brackets: (−5)² is +25. A magnitude is never negative.
+done: you find the magnitude of (−6, 8) in your head and explain why the minus sign does not matter.
+@6-4
+can: multiply a vector by a number | say what happens to length and direction | spot vectors that are multiples of each other
+need: 6-3: magnitude
+go: O S1-3~ S4 V1 S5 S6 V2 S9 P1 S7 S8 C
+slip: A negative number turns the arrow around but the length stays positive: the length gets multiplied by the absolute value.
+done: you draw v, 2v and −½v and give the three lengths.
+@6-5
+can: add vectors with components and head to tail | subtract vectors | read an equation from a diagram
+need: 6-4: the opposite of a vector
+go: O S1-3~ S4 V1 S5 V2 S6 V3 P1 / S7 V4 V5 S10 P2 S8 S9 V6 C
+slip: u − v points from the tip of v to the tip of u, when both start at the same place.
+done: you draw u + v and u − v for the same two arrows and check both with components.
+@6-6
+can: find the angle of a vector in every quadrant | explain the blind spot of the calculator | use one method that always works
+need: 2-3: inverse tangent | 6-2: components
+go: O S1-3~ S4 V1 S5 S6 S7 V2 S8 S9 S10 P1 C
+slip: Draw the vector first. If it points to the left, the calculator's angle needs 180° added.
+done: you find the angles of (−2, 5) and (2, −5) and say why the calculator shows the same number twice.
+@6-7
+can: find components from length and angle | give exact answers for special angles | handle angles that are measured from another line
+need: 2-2: the unit circle | 6-6: direction
+go: O S1-3~ S4 V1 S5 S6 S10 P1 S7 V2 S8 P2* S9 P3* C
+slip: Measure the angle from the positive x-axis before you use the formula. "East of south" has to be converted first.
+done: you turn (length 10, angle 120°) into components and turn the result back into length and angle.
+@6-8
+can: add two vectors given by length and angle | turn the sum back into length and angle | check the result with a sketch
+need: 6-6: direction from components | 6-7: components from direction
+go: O S1-3~ S4 S5 S6 V1 S7 S10 P1 S8 S9 C
+slip: Lengths and angles cannot be added directly. Convert, add, convert back.
+done: before you calculate, you sketch the sum and guess its length. The answer is close to your guess.
+@6-9
+can: solve boat, hiking and force problems | choose between components and the triangle laws | check whether an answer makes sense
+need: 6-8: adding vectors by length and angle | 2-6: the laws of sines and cosines
+go: O S1-3~ S4 V1 S5 V2 S6 V3 S7 S8 S9 P1 S10 P2* C
+slip: A wind "from the west" blows toward the east. Draw the arrow in the direction of motion.
+done: you invent a boat problem with your own numbers, solve it and check it with a drawing to scale.
