@@ -1,0 +1,189 @@
+Calculus 1, unit 5, lesson 13 from scratch: functions with a graphing calculator
+This lesson has only one practice set and no video. Its questions look like those you know, but the zeros can't be found by hand, for example $e^x=4x^2$. A graphing calculator finds them. **You** must know which zero you need and what it means.
+
+The one idea behind the whole lesson: **the calculator finds the zeros, and your reasoning says what happens there. First ask: is the graph I see $f$, $f'$ or $f''$?**
+
+**Where you will use this.** Real data never have nice zeros. In practice you always work like this: draw, look, let the machine compute, and then interpret.
+
+@fig idea | A graph of f'(x) = e^x − 4x² with three zeros −0.408, 0.715 and 4.307. Below it a strip says where f falls and rises.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f'<0$ on an interval. What does $f$ do?
+
+(b) $f'$ changes from negative to positive at $c$. What has $f$ there?
+
+(c) $f'$ increases on an interval. What is the shape of $f$?
+
+(d) $f''(c)=0$. Is that enough for an inflection point?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) It decreases. See lesson 5.3.
+=> (b) A relative minimum. See lesson 5.4.
+=> (c) Concave up. See lesson 5.6.
+=> (d) No, $f''$ must change its sign. See lesson 5.7.
+
+## Step 1. Four settings before you start
+
+You can use any graphing calculator. A free one in the browser is Desmos (desmos.com/calculator).
+
+1. **Radians.** As soon as $\sin$ or $\cos$ appears, the machine must be in radian mode. Test: $\sin(3.14)$ must be almost 0. If you get 0.055, it is in degree mode.
+2. **Parentheses.** Type `x^2*(x-1)`, not `x^2*x-1`. For $\ln|x|$ type `ln(abs(x))`.
+3. **The window.** If the question gives an interval, set $x$ to it. If not, start with $-10$ to 10 and then look farther. A zero outside the window is a lost zero.
+4. **The height.** Zeros are at height 0. Choose a small height such as $-5$ to 5, so that you see the crossings well.
+
+@fig window | The same function e^x − 4x² in two windows. With x from −2 to 3 only two zeros are visible. With x from −2 to 6 there is a third one at 4.307.
+
+?? For large $x$, which is larger, $e^x$ or $4x^2$? What does that tell you about the graph?
+=> $e^x$. So the graph of $e^x-4x^2$ must come up again on the right, even if your window doesn't show it.
+
+## Step 2. Where does the function decrease?
+
+The **derivative** is given: $f'(x)=e^x-4x^2$. On which intervals does $f$ decrease?
+
+**Which graph do I see?** I type in $f'$. So I must look for the parts **below the axis**, not for the parts where the graph falls.
+
+Zeros: $-0.408$, $0.715$, $4.307$. The graph of $f'$ is below the axis left of $-0.408$ and between $0.715$ and $4.307$.
+
+$$ f\text{ decreases on }(-\infty,-0.408]\text{ and }[0.715,\,4.307]
+
+@anim uc5l13_scan | **Watch it move: from the graph of f' to f.** | A dashed line runs over the graph of f'. Where the graph is below the axis the strip below turns red and says that f falls, where it is above it turns green
+
+!! falling is not below. | Between 1 and 4 the graph of $f'$ first falls and then rises. That says something about the **concavity** of $f$. For “$f$ decreases” only the sign counts: below the axis.
+
+?? Where does this $f$ have a relative maximum?
+=> Where $f'$ changes from + to −: at $x\approx0.715$.
+
+## Step 3. Relative extrema, and a zero that doesn't count
+
+$f'(x)=x^4-2x^3-5x^2+12x-4$. Where does $f$ have a relative minimum?
+
+@fig touch | The graph of f'. It crosses the axis at −2.414 (from plus to minus) and at 0.414 (from minus to plus). At 2 it only touches the axis.
+
+The graph has three places on the axis: $-2.414$, $0.414$ and 2.
+
+- $-2.414$: from + to −. Relative maximum.
+- $0.414$: from − to +. **Relative minimum.**
+- 2: the graph **touches** the axis and stays above it. No extremum.
+
+!! zoom in on a touch. | On a small screen a touch looks like two crossings, or like none. Zoom in, or compute two values: $f'(1.9)\approx0.06$ and $f'(2.1)\approx0.08$. Both are positive, so no change of sign.
+
+?? $f'(x)=x^4-3x+1$ has the zeros 0.338 and 1.307. Which one is the relative minimum of $f$?
+=> $f'(1)=-1$. So from − to + at 1.307: minimum.
+
+## Step 4. Concavity when the derivative is given
+
+$f'(x)=x\cos x$ for $0<x<6$. Where is $f$ concave up?
+
+$f$ is concave up where $f'$ **increases**. Now you do look at rising and falling of the graph on the screen. Its turning points are what you need, not its zeros.
+
+@fig rise | The graph of f'(x) = x cos x from 0 to 6. It rises from 0 to the hilltop at 0.860, falls to the valley at 3.426 and rises to 6. The rising parts are marked.
+
+The hilltop is at $x\approx0.860$, the valley at $x\approx3.426$. So $f$ is concave up on $(0,\,0.860)$ and $(3.426,\,6)$.
+
+**The other way:** differentiate once by hand, $f''(x)=\cos x-x\sin x$, draw that, and look where it is above the axis. You get the same numbers.
+
+!! three questions, one screen. | $f'$ is on the screen. “$f$ increases?” Look above the axis. “$f$ concave up?” Look at the rising parts. “Inflection points of $f$?” Look at the hilltops and valleys.
+
+?? The same $f'$. How many inflection points has $f$ on $0<x<6$?
+=> Two: at 0.860 and 3.426, where $f'$ turns.
+
+## Step 5. How many inflection points?
+
+$f''(x)=\cos(x^2)+\frac x3-1$. How many inflection points has $f$ on $0.5<x<4$?
+
+Now $f''$ is on the screen. An inflection point is where it **crosses** the axis. So count the crossings inside the interval.
+
+@fig count | The graph of f'' from 0.5 to 4. It crosses the axis five times: 0.889, 2.230, 2.790, 3.301 and 3.795.
+
+Five crossings: 0.889, 2.230, 2.790, 3.301, 3.795. So five inflection points.
+
+@anim uc5l13_count | **Watch it move: count the crossings.** | A point runs along the graph of f'' from 0.5 to 4. Each time the sign changes the counter goes up, to five
+
+!! the end of the interval. | At $x=0$ the graph also starts on the axis ($\cos0+0-1=0$). But 0 isn't in the interval $0.5<x<4$. And only crossings count, not touches.
+
+?? $f''(x)=(x-1)^2(e^x-5)$. How many inflection points has $f$?
+=> At 1 it touches (the square doesn't change sign). At $\ln5\approx1.609$ it crosses. One.
+
+## Step 6. The table for the practice set
+
+**Analyze functions (calculator-active):** four types. Say the two words first: “what is given” and “what is asked”.
+
+| Given | Asked about $f$ | Look at the screen for |
+| --- | --- | --- |
+| $f'$ | decreasing | below the axis |
+| $f'$ | relative minimum | crossing upward |
+| $f'$ | relative maximum | crossing downward |
+| $f'$ | concave up | rising parts |
+| $f'$ | inflection points | hilltops and valleys |
+| $f''$ | concave up | above the axis |
+| $f''$ | inflection points | crossings |
+
+- The wrong choices are usually right answers to a **neighbor question**: they mix up “below” and “falling”, or minimum and maximum.
+- The numbers have three decimals. Read them from the machine (“zero”, “minimum”), don't estimate.
+
+## Summary
+
+| Before you answer | Why |
+| --- | --- |
+| Radian mode? | otherwise every $\sin$ and $\cos$ is wrong |
+| Window large enough? | there may be another zero |
+| $f'$ or $f''$ on the screen? | decides what to look for |
+| Crossing or touching? | only a crossing changes the sign |
+
+## Check yourself
+
+Questions 1 to 12 need a graphing calculator.
+
+1. $f'(x)=x^3-5x+1$. Find its zeros.
+=> $-2.330$, $0.202$, $2.128$.
+
+2. Where does $f$ of question 1 decrease?
+=> $f'<0$: $(-\infty,-2.330]$ and $[0.202,\,2.128]$.
+
+3. Where has it relative minima?
+=> At $-2.330$ and $2.128$ (from − to +).
+
+4. Where is it concave up?
+=> $f'$ rises for $x<-1.291$ and $x>1.291$.
+
+5. $f'(x)=2^x-x^2$. Where does $f$ have relative maxima?
+=> Zeros $-0.767$, 2, 4. From + to − only at 2.
+
+6. $f'(x)=\ln x-\frac x4$ for $x>0$. Where does $f$ increase?
+=> Between the zeros: $[1.430,\,8.613]$.
+
+7. $f'(x)=\sin x+x\cos x$ on $0<x<6$. Where is the relative maximum of $f$?
+=> Zeros 2.029 and 4.913. From + to − at 2.029.
+
+8. $f''(x)=e^{-x}-\sin x$ on $0<x<10$. How many inflection points?
+=> Zeros 0.589, 3.096, 6.285, 9.425. All are crossings: four.
+
+9. $f''(x)=\sqrt x-2\sin x$ on $0<x<8$. How many inflection points?
+=> Zeros 0.256 and 2.285: two.
+
+10. $f'(x)=(x-3)^2(x+1)$. How many relative extrema has $f$?
+=> One, at $-1$. At 3 the graph only touches.
+
+11. You type $f'(x)=x\cos x$ and see almost a straight line. What is wrong?
+=> The calculator is in degree mode.
+
+12. $f(x)=x^4-3x+1$ itself is given (not $f'$). Where is its minimum?
+=> $4x^3=3$, $x\approx0.909$. On the screen: the valley, not a zero.
+
+13. The number of infected people is $N(t)$ and $N'(t)=t^2e^{-t}-0.2$ (thousand per week). When does $N$ grow, for $t\ge0$?
+=> $N'>0$ between the zeros 0.605 and 4.708: from week 0.6 to week 4.7.
+
+14. The derivative of a loss is $L'(w)=e^w-4w-1$. Where is the relative minimum of the loss?
+=> Zeros 0 and 2.337. From − to + at 2.337.
+
+15. $f'$ is on the screen. Choose everything you can read from it directly. (a) Where $f$ increases. (b) The value $f(0)$. (c) Where $f$ is concave down. (d) The inflection points of $f$. (e) How many zeros $f$ has.
+=> (a), (c) and (d). For (b) and (e) you would need a starting value.
+
+16. Find the mistake. “$f'(x)=e^x-4x^2$. The graph falls between 0.144 and 3.262, so $f$ decreases there.”
+=> The falling of $f'$ shows that $f$ is concave down. $f$ decreases where $f'<0$: on $[0.715,\,4.307]$ and left of $-0.408$.
+
+17. **Mixed review (unit 5, lesson 12).** Where has $x^2+4y^2=16$ vertical tangents?
+=> $\frac{dy}{dx}=-\frac{x}{4y}$, $y=0$, $x=\pm4$.
+
+**Ready for the practice sets?** The exercise is **Analyze functions (calculator-active)**. If questions 2, 4 and 8 went well, go ahead. After it come practice quiz 3 and the unit test. Then unit 5 is done.

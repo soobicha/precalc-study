@@ -1,0 +1,188 @@
+Calculus 1, unit 5, lesson 8 from scratch: the second derivative test
+You have found a place where the slope is 0. Hilltop or valley? Until now you tested the sign of $f'$ on both sides. There is a shortcut with a single number: look at $f''$ at the point itself.
+
+The one idea behind the whole lesson: **level and bent like a cup: a minimum. Level and bent like a cap: a maximum.**
+
+**Where you will use this.** In statistics you find the best estimate by setting a derivative to 0. Then you check with the second derivative that it is a maximum of the likelihood and not a minimum. Its size even tells how sure you can be.
+
+@fig idea | Two curves with a level tangent line at c. Left a cup with positive second derivative: minimum. Right a cap with negative second derivative: maximum.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f''(5)=-3$. How does the curve bend near 5?
+
+(b) What are the critical points of $x^3-12x$?
+
+(c) What does the first derivative test look at?
+
+(d) Which second derivative has $x^4$ at 0?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) Like a cap. See lesson 5.6.
+=> (b) 2 and $-2$. See lesson 5.2.
+=> (c) At the sign of $f'$ before and after the point. See lesson 5.4.
+=> (d) $12x^2$ at 0: 0.
+
+## Step 1. The test
+
+Let $f'(c)=0$, and let $f''$ exist near $c$.
+
+| $f''(c)$ | bend | at $c$ |
+| --- | --- | --- |
+| positive | cup $\cup$ | relative **minimum** |
+| negative | cap $\cap$ | relative **maximum** |
+| 0 | unknown | **the test says nothing** |
+
+!! plus means minimum. | It feels the wrong way round. Many people link “positive” with “maximum”. Draw the cup: a positive second derivative is a smile, and the special point of a smile is at the bottom.
+
+**Why?** $f''(c)>0$ means that the slope is increasing around $c$. At $c$ it is 0. So it was negative before and is positive after. That is the first derivative test: minus to plus, a minimum.
+
+@anim uc5l8_why | **Watch it move: why plus means minimum.** | A cup with a level point. The slope number grows: −2, −1, 0, 1, 2. Before the point the curve falls, after it the curve rises
+
+?? $g'(-2)=0$ and $g''(-2)=7$. What is at $-2$?
+=> A relative minimum.
+
+## Step 2. Two conditions, two numbers
+
+In the practice set you get three facts, for example: $h(4)=9$, $h'(4)=0$, $h''(4)=-2$. What happens at the point $(4,9)$?
+
+- $h(4)=9$ only gives the height. It is not needed for the answer.
+- $h'(4)=0$: level. So it is a candidate.
+- $h''(4)=-2$: cap.
+
+Together: a relative maximum.
+
+!! $f'(c)=0$ must be there. | $f''(c)<0$ alone says only that the curve is a cap there. If $f'(4)=3$, the curve rises at 4, and there is no extremum at all.
+
+?? $f(1)=6$, $f'(1)=2$, $f''(1)=5$. Is $(1,6)$ a minimum?
+=> No. The slope is 2, not 0. The curve is rising.
+
+## Step 3. When $f''(c)=0$
+
+Then the test is **inconclusive**: it says nothing. That is not the same as “no extremum”. Look at three functions. All have $f'(0)=0$ and $f''(0)=0$.
+
+@fig zero | Three curves with first and second derivative 0 at 0. x⁴ has a minimum, −x⁴ has a maximum, x³ has neither.
+
+| $f(x)$ | $f'(0)$ | $f''(0)$ | at 0 |
+| --- | --- | --- | --- |
+| $x^4$ | 0 | 0 | minimum |
+| $-x^4$ | 0 | 0 | maximum |
+| $x^3$ | 0 | 0 | neither |
+
+The same three facts, three different answers. So from these facts nobody can decide. In the practice set the right choice is then “There's not enough information to tell”. If you have the formula, go back to the **first** derivative test. It always works.
+
+@anim uc5l8_zero | **Watch it move: same numbers, different curves.** | Three curves are drawn one after another through the same level point with second derivative 0: a minimum, a maximum, neither
+
+?? $f(7)=-5$, $f'(7)=0$, $f''(7)=0$. What is at $(7,-5)$?
+=> Not enough information.
+
+## Step 4. Use it on a formula
+
+$f(x)=x^3-3x^2-24x+10$.
+
+**1.** $f'(x)=3x^2-6x-24=3(x-4)(x+2)$. Critical points: 4 and $-2$.
+
+**2.** $f''(x)=6x-6$.
+
+**3.** $f''(4)=18>0$: minimum at 4. $f''(-2)=-18<0$: maximum at $-2$.
+
+Done. No sign chart, no test numbers. Compare with lesson 5.4:
+
+| | first derivative test | second derivative test |
+| --- | --- | --- |
+| you need | sign of $f'$ on both sides | one number $f''(c)$ |
+| works at a sharp point | yes | no, $f'(c)$ must be 0 |
+| if $f''(c)=0$ | yes | no answer |
+| good for | everything | when $f''$ is easy to find |
+
+@fig example | The curve x³ − 3x² − 24x + 10 with a maximum at x = −2, where the second derivative is −18, and a minimum at x = 4, where it is 18.
+
+?? $f(x)=x^4-8x^2$. Use the second derivative test at 0 and at 2.
+=> $f''(x)=12x^2-16$. $f''(0)=-16$: maximum. $f''(2)=32$: minimum.
+
+## Step 5. A few more
+
+**With $e$.** $f(x)=xe^{-x}$: $f'=e^{-x}(1-x)$, zero at 1. $f''=e^{-x}(x-2)$, at 1: $-e^{-1}<0$. Maximum.
+
+**With ln.** $f(x)=x^2-8\ln x$: $f'=2x-\frac8x$, zero at 2. $f''=2+\frac{8}{x^2}>0$ everywhere. Minimum at 2. And since the curve is a cup everywhere, it is even the **absolute** minimum.
+
+> If $f''>0$ on the whole domain (in one piece), then a level point is the absolute minimum. If $f''<0$ everywhere, it is the absolute maximum.
+
+This will save a lot of work in lesson 5.11.
+
+**A case where the test fails.** $f(x)=x^5-5x^4$: $f'=5x^3(x-4)$, $f''=20x^2(x-3)$. $f''(4)=320>0$: minimum. $f''(0)=0$: no answer. The first derivative test from lesson 5.4 said: maximum at 0.
+
+?? $f(x)=x+\frac{16}{x}$ for $x>0$. Find the extremum and decide.
+=> $1-\frac{16}{x^2}=0$: $x=4$. $f''=\frac{32}{x^3}>0$: minimum (absolute for $x>0$), value 8.
+
+## Step 6. The practice set
+
+**Second derivative test:** three facts and three choices: minimum, maximum, not enough information. It takes ten seconds per question if you do this:
+
+1. Is $f'=0$? 2. Sign of $f''$. 3. Plus: cup, minimum. Minus: cap, maximum. Zero: not enough information.
+
+Watch the signs of the **other** numbers. A negative $x$ or a negative height has nothing to do with it.
+
+## Summary
+
+| Facts at $c$ | Result |
+| --- | --- |
+| $f'(c)=0$, $f''(c)>0$ | relative minimum |
+| $f'(c)=0$, $f''(c)<0$ | relative maximum |
+| $f'(c)=0$, $f''(c)=0$ | no answer: use the first derivative test |
+| $f'(c)\neq0$ | no extremum at $c$ |
+
+## Check yourself
+
+1. $f(3)=1$, $f'(3)=0$, $f''(3)=-4$?
+=> Relative maximum.
+
+2. $f(-6)=-2$, $f'(-6)=0$, $f''(-6)=1$?
+=> Relative minimum.
+
+3. $f(0)=0$, $f'(0)=0$, $f''(0)=0$?
+=> Not enough information.
+
+4. $f(2)=5$, $f'(2)=-1$, $f''(2)=-3$?
+=> Neither maximum nor minimum: the slope isn't 0.
+
+5. $f(x)=2x^3-15x^2+24x$. Decide at both critical points.
+=> $6(x-1)(x-4)$. $f''=12x-30$: at 1: $-18$, maximum. At 4: 18, minimum.
+
+6. $f(x)=x^2+\frac{16}{x}$. Decide at the critical point.
+=> $2x-\frac{16}{x^2}=0$: $x=2$. $f''=2+\frac{32}{x^3}=6$: minimum.
+
+7. $f(x)=x\ln x$?
+=> Critical at $\frac1e$. $f''=\frac1x=e>0$: minimum.
+
+8. $f(x)=\sin x$ at $\frac\pi2$ (radians)?
+=> $f'=\cos\frac\pi2=0$, $f''=-\sin\frac\pi2=-1$: maximum.
+
+9. $f(x)=x^4-4x^3$ at 0 and 3?
+=> $f''=12x^2-24x$. At 3: 36, minimum. At 0: 0, no answer. First test: $4x^2(x-3)$ is negative on both sides of 0. No extremum.
+
+10. $f(x)=xe^{-2x}$ at $\frac12$?
+=> $f''=4e^{-2x}(x-1)$, at $\frac12$: $-2e^{-1}<0$. Maximum.
+
+11. $f''(x)>0$ for all $x$, and $f'(9)=0$. What do you know about 9?
+=> Absolute minimum.
+
+12. Can you use the test for $\lvert x\rvert$ at 0?
+=> No. $f'(0)$ doesn't exist. Use the first derivative test.
+
+13. The log-likelihood of a rate $r$ is $\ell(r)=12\ln r-4r$ (12 cases in 4 years). Find the best $r$ and check it.
+=> $\frac{12}{r}-4=0$: $r=3$ per year. $\ell''=-\frac{12}{r^2}<0$: maximum. (12 cases in 4 years: 3 per year.)
+
+14. The loss is $L(w)=\frac{w^4}{4}-2w^2$. Which of the critical points $0,2,-2$ are minima?
+=> $L''=3w^2-4$. At 0: $-4$, maximum. At $\pm2$: 8, minima.
+
+15. $f'(c)=0$ in all cases. Choose all in which $f$ surely has a relative minimum at $c$. (a) $f''(c)=0.01$. (b) $f''(c)=0$. (c) $f(c)=-8$. (d) $f$ is concave up around $c$. (e) $f''(c)=-5$.
+=> (a) and (d).
+
+16. Find the mistake. “$f(x)=(x-2)^4$. $f'(2)=0$ and $f''(2)=0$. So $f$ has no extremum at 2.”
+=> $f''(c)=0$ gives no answer. The first derivative $4(x-2)^3$ changes from $-$ to $+$: a minimum.
+
+17. **Mixed review (unit 5, lesson 7).** Find the inflection points ($x$-values) of $f(x)=x^4-6x^3$.
+=> $12x^2-36x=12x(x-3)$: 0 and 3.
+
+**Ready for the practice sets?** The exercise is **Second derivative test**. If questions 3, 4 and 16 went well, go ahead.

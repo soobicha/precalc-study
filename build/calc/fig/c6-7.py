@@ -1,0 +1,15 @@
+from math import *
+f=lambda t:3*cos(pi*t/4); g=lambda x:12/pi*sin(pi*x/4)
+a=P((0,8.8),(-3.6,3.9),'$f$',step=2,ystep=2).f(f,B,0,8,lw=3).dash((2,-3.6),(2,3.4),O).dash((4,-3.6),(4,3.4),V).dash((6,-3.6),(6,3.4),O).pt(2,0,None,c=O,ms=8).pt(6,0,None,c=O,ms=8).pt(4,-3,None,c=V,ms=8)
+b=P((0,8.8),(-4.8,5),'$g$',step=2,ystep=2).f(g,G,0,8,lw=3).dash((2,-4.4),(2,4.6),O).dash((4,-4.4),(4,4.6),V).dash((6,-4.4),(6,4.6),O).pt(2,g(2),'maximum',c=O,dx=12,dy=12,ha='left',ms=8).pt(6,g(6),'minimum',c=O,dx=12,dy=-10,ha='left',ms=8).pt(4,0,'inflection point',c=V,dx=10,dy=14,ha='left',ms=8)
+fig(1,'pair','Above $f$, below $g$. Every special place of $g$ can be read from $f$.',[a,b],cols=1,w=7,h=6.4)
+fig(2,'sign','Blue areas are added, red areas are taken away.',[P((0,8.8),(-3.6,3.9),None,step=1,ystep=1).area(f,0,2,B).area(f,2,6,R).area(f,6,8,B).f(f,B,0,8,lw=3).txt(.75,1.1,'+',c=B,fs=22).txt(4,-1.3,'$-$',c=R,fs=22).txt(7.3,1.0,'+',c=B,fs=22).txt(1.3,3.55,'$g$ rises',c=B,fs=13,ha='left').txt(4,.55,'$g$ falls',c=R,fs=13).txt(7,3.4,'$g$ rises',c=B,fs=13,ha='right')],w=7,h=3.9)
+l=P((0,5),(-2.2,2.8),'$f$ crosses the axis',xt=[(2.5,'$c$')],yt=[]).area(lambda x:.8*(x-2.5),.4,2.5,R).area(lambda x:.8*(x-2.5),2.5,4.8,B).f(lambda x:.8*(x-2.5),B,.4,4.8,lw=3).pt(2.5,0,None,c=O,ms=8).txt(2.6,-1.75,'$g$ falls, then rises:\nminimum',c=O,fs=13,ha='left')
+r=P((0,5),(-2.2,2.8),'$f$ touches the axis',xt=[(2.5,'$c$')],yt=[]).area(lambda x:.6*(x-2.5)**2,.5,4.5,B).f(lambda x:.6*(x-2.5)**2,B,.4,4.6,lw=3).pt(2.5,0,None,c=V,ms=8).txt(2.6,-1.5,'$g$ rises, then rises:\nno extremum',c=V,fs=13,ha='center')
+fig(3,'touch','Only a change of sign gives a maximum or minimum of $g$.',[l,r],w=8,h=3.6)
+h=lambda x:.55*1.45**x
+p1=P((0,5),(0,3.9),'“$g$ is increasing”',nox=1,noy=1).area(h,0,4.7,B).f(h,B,0,4.8,lw=3).txt(2.6,.45,'$f$ is above the axis',c=B,fs=14).txt(1.9,3.1,'reason: positive',c=B,fs=15)
+p2=P((0,5),(0,3.9),'“$g$ is concave up”',nox=1,noy=1).f(h,B,0,4.8,lw=3).arr((1.2,1.35),(3.3,2.45),O,2.6).txt(3.4,.8,'$f$ goes up',c=O,fs=14).txt(1.9,3.1,'reason: increasing',c=O,fs=15)
+fig(4,'reason','The same graph of $f$, two different reasons.',[p1,p2],w=8,h=3.3)
+q=P((0,8.8),(-3.9,4),'areas of $f$',step=2,ystep=2).area(f,0,2,B).area(f,2,6,R).area(f,6,8,B).f(f,B,0,8,lw=3).txt(.8,1,'$+3.8$',c=B,fs=15).txt(4,-1.3,'$-7.6$',c=R,fs=16).txt(7.3,1,'$+3.8$',c=B,fs=15)
+fig(5,'area','Add the areas from the left. That gives the values of $g$: 0, 3.8, 0, $-3.8$, 0.',[q.txt(2,3.4,'$g(2)=3.8$',c=G,fs=13,ha='left').txt(4,.6,'$g(4)=0$',c=G,fs=13).txt(6.1,-3.3,'$g(6)=-3.8$',c=G,fs=13,ha='left').txt(8,3.5,'$g(8)=0$',c=G,fs=13)],w=7,h=3.9)

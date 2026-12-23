@@ -1,0 +1,185 @@
+Calculus 1, unit 5, lesson 12 from scratch: horizontal and vertical tangents of implicit curves
+In lesson 3.3 you found slopes on curves such as circles and ellipses, which are not functions. This short lesson asks one question about them: **where is the tangent line horizontal, and where is it vertical?** It has one video and one practice set.
+
+The one idea behind the whole lesson: **$\frac{dy}{dx}$ is a fraction. Top zero means horizontal, bottom zero means vertical. And the point must lie on the curve.**
+
+**Where you will use this.** The horizontal and vertical tangents are the frame of a closed curve: its highest, lowest, leftmost and rightmost points. A program that draws a box around a shape needs exactly these four.
+
+@fig idea | An ellipse with center (1, 0) in a frame. Horizontal tangents touch at (1, 2) and (1, −2), vertical tangents at (5, 0) and (−3, 0).
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Differentiate $y^3$ with respect to $x$.
+
+(b) Differentiate $xy$ with respect to $x$.
+
+(c) What slope does a horizontal line have? And a vertical one?
+
+(d) Solve: $y=2x$ and $x^2+y=8$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $3y^2\cdot\frac{dy}{dx}$. See lesson 3.3.
+=> (b) $y+x\frac{dy}{dx}$ (product rule).
+=> (c) 0. A vertical line has no slope (division by zero).
+=> (d) $x^2+2x-8=0$, so $x=2$, $y=4$ or $x=-4$, $y=-8$.
+
+## Step 1. Top zero, bottom zero
+
+Take a slope formula such as $\frac{dy}{dx}=\frac{1-x}{4y}$.
+
+- The fraction is 0 when its **top** is 0 and its bottom is not. Slope 0: **horizontal**.
+- The fraction “explodes” when its **bottom** is 0 and its top is not. The slope grows without limit: **vertical**.
+- If both are 0 at the same point, you know nothing yet. The exercises write “$\ne0$” to exclude this case.
+
+!! what is horizontal? | A horizontal tangent has slope 0, so it belongs to $dy=0$, the **top**. A vertical tangent belongs to $dx=0$, the **bottom**. Think of $dy$ as “up” and $dx$ as “sideways”: no “up” means flat.
+
+?? $\frac{dy}{dx}=\frac{x-3}{y+1}$. What must be true for a horizontal tangent?
+=> $x-3=0$ and $y+1\ne0$: $x=3$, $y\ne-1$.
+
+## Step 2. The missing equation is the curve
+
+The curve $x^2-2x+4y^2=15$ has the slope
+
+$$ 2x-2+8y\frac{dy}{dx}=0\quad\Rightarrow\quad\frac{dy}{dx}=\frac{2-2x}{8y}=\frac{1-x}{4y}
+
+**Horizontal:** $1-x=0$, so $x=1$. That is a line full of points, not one point. Which of them is on the curve? Put $x=1$ **into the equation of the curve**:
+
+$$ 1-2+4y^2=15\quad\Rightarrow\quad y^2=4\quad\Rightarrow\quad y=\pm2
+
+Points $(1,2)$ and $(1,-2)$. The bottom $4y$ isn't 0 there. Good.
+
+**Vertical:** $4y=0$, so $y=0$. Into the curve: $x^2-2x=15$, so $(x-5)(x+3)=0$. Points $(5,0)$ and $(-3,0)$.
+
+@anim uc5l12_walk | **Watch it move: around the ellipse.** | A tangent line travels around the ellipse. It is horizontal at (1, 2), vertical at (−3, 0), horizontal at (1, −2) and vertical at (5, 0). Top and bottom of the fraction are shown
+
+So there are always **two equations**: one from the fraction, one from the curve.
+
+?? The circle $x^2+y^2=25$ has $\frac{dy}{dx}=-\frac xy$. Where is the tangent vertical?
+=> $y=0$, then $x^2=25$: $(5,0)$ and $(-5,0)$.
+
+## Step 3. When the condition contains both letters
+
+The curve $y^3-3xy=16$ has the slope $\frac{dy}{dx}=\frac{y}{y^2-x}$.
+
+@fig cubic | The curve y³ − 3xy = 16. At (4, −2) it has a vertical tangent. It has no horizontal one.
+
+**Vertical:** $y^2-x=0$, so $x=y^2$. Put $y^2$ in place of $x$ in the curve:
+
+$$ y^3-3\cdot y^2\cdot y=16\quad\Rightarrow\quad-2y^3=16\quad\Rightarrow\quad y^3=-8\quad\Rightarrow\quad y=-2
+
+$x=(-2)^2=4$. The point is $(4,-2)$. The top is $y=-2\ne0$. Fine. The **equation of the tangent** is $x=4$.
+
+**Horizontal:** $y=0$. Into the curve: $0-0=16$. Impossible! So this curve has **no** horizontal tangent. That is a complete answer.
+
+!! which variable do I replace? | The one that stands alone. From $y^2-x=0$ you get $x=y^2$ without a root. If you solve for $y$, you get $\pm\sqrt x$ and twice the work.
+
+?? The curve is $x^3+3xy=16$ and $\frac{dy}{dx}=\frac{-(x^2+y)}{x}$. Find the point with a horizontal tangent.
+=> $y=-x^2$. $x^3-3x^3=16$, $x^3=-8$, $x=-2$, $y=-4$. The bottom is $-2\ne0$. Point $(-2,-4)$.
+
+## Step 4. A tilted ellipse
+
+$x^2+xy+y^2=12$ has $\frac{dy}{dx}=-\frac{2x+y}{x+2y}$.
+
+@fig tilted | The tilted ellipse with horizontal tangents at (−2, 4) and (2, −4) and vertical tangents at (4, −2) and (−4, 2). Two dashed lines y = −2x and x = −2y lead to these points.
+
+**Horizontal:** $2x+y=0$, so $y=-2x$.
+
+$$ x^2+x(-2x)+(-2x)^2=12\quad\Rightarrow\quad3x^2=12\quad\Rightarrow\quad x=\pm2
+
+Now go back to $y=-2x$: $(2,-4)$ and $(-2,4)$.
+
+**Vertical:** $x+2y=0$, so $x=-2y$. $4y^2-2y^2+y^2=12$, $3y^2=12$, $y=\pm2$: $(-4,2)$ and $(4,-2)$.
+
+@anim uc5l12_lines | **Watch it move: two lines find four points.** | The line y = −2x is drawn and cuts the tilted ellipse at its highest and lowest point. Then the line x = −2y cuts it at the leftmost and rightmost point. The frame appears
+
+!! $(-2x)^2=4x^2$. | Both factors are squared, and the minus disappears. And $x\cdot(-2x)=-2x^2$. If you lose one of these, the rest is wrong.
+
+?? Why do you need “$x+2y\ne0$” for the horizontal points?
+=> If the bottom were 0 as well, the fraction would be $\frac00$, and you couldn't say that the slope is 0. At $(2,-4)$ the bottom is $-6$. Fine.
+
+## Step 5. Find the error
+
+The third type of the practice set shows a solution in three steps. Check them in this order:
+
+1. **The derivative.** Differentiate for yourself. Is every $y$-term followed by $\frac{dy}{dx}$? Was a product treated with the product rule?
+2. **The system.** Horizontal wants top $=0$, vertical wants bottom $=0$. Is the curve among the equations?
+3. **The solution.** Put the points into **all** the equations, also the “$\ne0$”. Are any points missing?
+
+**An example.** “Find the vertical tangents of $x^2-6x-y^2+4y=-1$. Step 1: $\frac{dy}{dx}=\frac{x-3}{y-2}$. Step 2: curve, $y-2=0$, $x-3\ne0$. Step 3: there are no solutions.”
+
+Check: $2x-6-2y\frac{dy}{dx}+4\frac{dy}{dx}=0$, so $\frac{dy}{dx}=\frac{2x-6}{2y-4}=\frac{x-3}{y-2}$. Step 1 is right. Step 2 is right. Step 3: $y=2$ gives $x^2-6x-4+8=-1$, so $x^2-6x+5=0$, $x=1$ or $x=5$. There **are** solutions: $x=1$ and $x=5$. The error is in step 3.
+
+!! “the solution is correct” is a possible answer. | Do the work, then decide. Don't look for an error at all costs.
+
+?? “Horizontal tangents of $x^2+y^2=4x$. Step 2: curve and $y=0$.” Right?
+=> $\frac{dy}{dx}=\frac{4-2x}{2y}=\frac{2-x}{y}$. Horizontal needs $2-x=0$, not $y=0$. Step 2 is wrong.
+
+## Step 6. The practice set
+
+**Tangents to graphs of implicit relations:** vertical tangent, horizontal tangent, find the error. The derivative is usually given.
+
+- Read first: horizontal or vertical? Then underline the top or the bottom.
+- Read last: a **point** or the **equation** of a line? A vertical line is $x=\dots$, a horizontal line is $y=\dots$.
+- Put your point into the curve. It costs ten seconds.
+
+## Summary
+
+| Tangent | Condition | Second equation | Line |
+| --- | --- | --- | --- |
+| horizontal | top $=0$, bottom $\ne0$ | the curve | $y=\dots$ |
+| vertical | bottom $=0$, top $\ne0$ | the curve | $x=\dots$ |
+
+## Check yourself
+
+1. $\frac{dy}{dx}=\frac{2x+6}{y-4}$. Which $x$ belongs to a horizontal tangent?
+=> $x=-3$ (with $y\ne4$).
+
+2. And which $y$ belongs to a vertical one?
+=> $y=4$ (with $x\ne-3$).
+
+3. $x^2+4x+y^2=5$. Find $\frac{dy}{dx}$.
+=> $2x+4+2y\frac{dy}{dx}=0$: $-\frac{x+2}{y}$.
+
+4. Points with a horizontal tangent in question 3?
+=> $x=-2$: $4-8+y^2=5$, $y=\pm3$. $(-2,3)$ and $(-2,-3)$.
+
+5. Vertical tangents in question 3, as equations?
+=> $y=0$: $x^2+4x-5=0$. $x=1$ and $x=-5$.
+
+6. $y^3-6xy=32$, $\frac{dy}{dx}=\frac{2y}{y^2-2x}$. Where is the tangent vertical?
+=> $x=\frac{y^2}{2}$: $y^3-3y^3=32$, $y^3=-16$, $y=-\sqrt[3]{16}\approx-2.52$, $x\approx3.17$.
+
+7. Has that curve a horizontal tangent?
+=> $y=0$ gives $0=32$. No.
+
+8. $x^2-xy+y^2=27$, $\frac{dy}{dx}=\frac{y-2x}{2y-x}$. Horizontal tangents?
+=> $y=2x$: $x^2-2x^2+4x^2=27$, $x=\pm3$. $(3,6)$ and $(-3,-6)$.
+
+9. The same curve: vertical tangents?
+=> $x=2y$: $3y^2=27$, $y=\pm3$. $(6,3)$ and $(-6,-3)$.
+
+10. $x^2+y^3=12y$. Find $\frac{dy}{dx}$ and the points with a vertical tangent.
+=> $\frac{2x}{12-3y^2}$. $y=\pm2$: $x^2=24-8=16$ for $y=2$: $(4,2)$, $(-4,2)$. For $y=-2$: $x^2=-16$, impossible.
+
+11. $\frac{dy}{dx}=\frac{x-1}{y-2}$ and the point $(1,2)$ is on the curve. Is the tangent there horizontal?
+=> You can't tell. Top and bottom are both 0.
+
+12. A curve has $\frac{dy}{dx}=\frac{5}{y-1}$. Has it a horizontal tangent?
+=> No. The top is never 0.
+
+13. In a map of an outbreak the edge of the area is the ellipse $x^2-4x+9y^2=32$ (in miles). How far does it reach to the north and south?
+=> $\frac{dy}{dx}=\frac{2-x}{9y}$. $x=2$: $4-8+9y^2=32$, $y=\pm2$. 2 miles in each direction.
+
+14. A classifier says “yes” inside the curve $x^2+y^2-xy=12$. What are the largest and smallest values of the feature $y$ inside?
+=> $y=2x$: $x^2+4x^2-2x^2=12$, $x=\pm2$, $y=\pm4$.
+
+15. Choose every true statement. (a) Horizontal: the top is 0. (b) Vertical: the slope is 0. (c) The point must satisfy the curve's equation. (d) A curve may have no vertical tangent. (e) A vertical line has the equation $y=c$.
+=> (a), (c) and (d).
+
+16. Find the mistake. “$x^2+xy+y^2=12$, $y=-2x$: $x^2-2x^2-4x^2=12$, so $-5x^2=12$. No horizontal tangent.”
+=> $(-2x)^2=+4x^2$. So $3x^2=12$ and $x=\pm2$.
+
+17. **Mixed review (unit 5, lesson 11).** Two positive numbers have the product 100. Find the smallest sum.
+=> $S=x+\frac{100}{x}$, $1-\frac{100}{x^2}=0$, $x=10$. The sum is 20.
+
+**Ready for the practice sets?** The exercise is **Tangents to graphs of implicit relations**. If questions 5, 8 and 10 went well, go ahead.

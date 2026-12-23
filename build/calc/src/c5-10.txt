@@ -1,0 +1,205 @@
+Calculus 1, unit 5, lesson 10 from scratch: connecting f, f' and f''
+You get a picture and a sentence: “$f$ has a minimum at 3.” Your task is not to calculate. You have to say **why**, with a derivative. And sometimes you get three graphs without names and have to find out which one is $f$, which is $f'$ and which is $f''$. Both are detective work with the same small dictionary.
+
+The one idea behind the whole lesson: **the height of $f'$ is the slope of $f$. The height of $f''$ is the slope of $f'$.**
+
+**Where you will use this.** Dashboards show “cases”, “new cases per day” and “change in new cases” next to each other: $f$, $f'$ and $f''$. You have to know which curve answers which question.
+
+@fig idea | Three graphs with the same x one below the other: f, f' and f''. Dashed lines connect the maximum of f with a zero of f', and the inflection point of f with the lowest point of f' and a zero of f''.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f'(2)=-5$. Is the graph of $f'$ at 2 above or below the $x$-axis?
+
+(b) What happens with $f'$ at a relative maximum of a smooth function?
+
+(c) What is the difference between “touches the axis” and “crosses the axis”?
+
+(d) What does $f''>0$ say about $f'$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) Below. The height is $-5$.
+=> (b) It changes from $+$ to $-$. See lesson 5.4.
+=> (c) Crossing changes the sign, touching does not. See lesson 5.7.
+=> (d) $f'$ is increasing. See lesson 5.6.
+
+## Step 1. The dictionary
+
+| $f$ | $f'$ | $f''$ |
+| --- | --- | --- |
+| increasing | positive (above the axis) | |
+| decreasing | negative (below the axis) | |
+| relative maximum | crosses from above to below | |
+| relative minimum | crosses from below to above | |
+| concave up $\cup$ | increasing | positive |
+| concave down $\cap$ | decreasing | negative |
+| inflection point | has an extremum | crosses the axis |
+
+Read each line in both directions. And read it slowly. The three columns talk about **different things**: direction, height, height.
+
+Between the first and the second column there is one step (take the slope). Between the second and the third there is one step, too. So $f'$ and $f''$ fit together exactly like $f$ and $f'$.
+
+@anim uc5l10_scan | **Watch it move: one line through three graphs.** | A vertical line runs through f, f' and f'' at the same time. At the maximum of f the second graph is at 0, at the inflection point the third graph is at 0
+
+?? $f'$ has a relative maximum at $x=4$. What does $f$ have there?
+=> An inflection point. (The slope is largest: steepest place.)
+
+## Step 2. Read $f$ from the graph of $f'$
+
+@fig prime | The graph of f' from 0 to 8. It is above the axis from 0 to 2, below from 2 to 6, above from 6 to 8. Its lowest point is at 4.
+
+This is the graph of $f'$, **not** of $f$. Say that aloud before you begin.
+
+- $0<x<2$: $f'$ is above the axis. $f$ goes up.
+- $2<x<6$: below the axis. $f$ goes down.
+- $6<x<8$: above. $f$ goes up.
+- At 2: from above to below, so $f$ has a relative maximum. At 6: relative minimum.
+- At 4 $f'$ is lowest. $f$ has an inflection point.
+
+!! where is $f$ increasing? | Many people answer “for $x>4$”, because there the **drawn** curve goes up. But that is $f'$ going up. $f$ goes up where $f'$ is **above the axis**. Height, not direction!
+
+?? In this picture: where is $f$ concave up?
+=> Where $f'$ is increasing: for $x>4$.
+
+## Step 3. A justification with calculus
+
+The question “What is an appropriate calculus-based justification?” wants a sentence about a **derivative**. A true sentence about the graph of $f$ is not enough.
+
+| Fact | Right reason | True, but no calculus | Wrong |
+| --- | --- | --- | --- |
+| $f$ is increasing | $f'$ is positive | the values of $f$ get larger | $f'$ is increasing |
+| $f$ is decreasing | $f'$ is negative | the values of $f$ get smaller | $f'$ is decreasing |
+| $f$ has a maximum at $c$ | $f'$ crosses from above to below at $c$ | $f(c)$ is the highest point nearby | $f'(c)=0$ (not enough) |
+| $f$ has a minimum at $c$ | $f'$ crosses from below to above at $c$ | $f(c)$ is the lowest point nearby | $f'$ has a minimum at $c$ |
+
+So sort the choices with two questions: **Is it about a derivative?** If not, cross it out. **Is it enough?** $f'(c)=0$ alone is not.
+
+@fig justify | Left the graph of f with a minimum at c. Right the graph of f', which crosses the axis at c from below to above.
+
+**The word “it”.** “It is above the $x$-axis.” What is? $f$, $f'$ or $f''$? Such an answer doesn't count. Always name the function.
+
+?? “$g$ is decreasing on $(1,5)$, because $g'$ is decreasing there.” Good?
+=> No. The reason must be that $g'$ is **negative** there.
+
+## Step 4. The same with $f''$
+
+| Fact | Right reason |
+| --- | --- |
+| $f$ is concave up | $f''$ is positive |
+| $f$ is concave down | $f''$ is negative |
+| $f$ has an inflection point at $c$ | $f''$ crosses the axis at $c$ (changes sign) |
+| given $f'(c)=0$: relative minimum at $c$ | $f''(c)>0$ |
+| given $f'(c)=0$: relative maximum at $c$ | $f''(c)<0$ |
+
+Not enough: “$f''(c)=0$” for an inflection point (it might only touch). Not calculus: “the graph of $f$ looks like a cap”. Wrong: “$f''$ is concave down” or “$f''$ is decreasing”. The shape of $f''$ says nothing directly about $f$. **Only its sign counts.**
+
+@fig second | The graph of f''. It crosses the axis at A and C and touches it at B. Only A and C belong to inflection points of f.
+
+!! which function is drawn? | In this picture B is a relative minimum of $f''$. If you think that the picture shows $f'$, you would call B an inflection point. Read the label first.
+
+?? $h'(6)=0$ and $h''(6)=-2$. Give a calculus-based reason for what $h$ has at 6.
+=> $h$ has a relative maximum at 6, because $h'(6)=0$ and $h''(6)<0$.
+
+## Step 5. Three graphs without names
+
+@fig puzzle | Three graphs called A, B and C. A is a parabola with zeros at −2 and 2. B is a rising straight line through 0. C has a maximum at −2 and a minimum at 2.
+
+**Rule:** where one graph has a hilltop or a valley, its derivative has a **zero**.
+
+- C has a maximum at $-2$ and a minimum at 2. Which graph has zeros at $-2$ and 2? A. So A could be the derivative of C.
+- Check a sign: between $-2$ and 2 C goes down. A is below the axis there. Fits.
+- A has its lowest point at 0. B has a zero at 0. For $x>0$ A goes up, B is positive. Fits.
+
+So C is $f$, A is $f'$, B is $f''$.
+
+**And if a graph has no extremum in the window?** Then use the sign: does it go up everywhere? Then its derivative is positive everywhere.
+
+@anim uc5l10_match | **Watch it move: find the zeros.** | Two graphs are matched: from the hilltop and the valley of the first graph dashed lines go down to the second graph and meet its zeros
+
+**A tip for doubt.** The derivative of a wave has the same number of turns or one less, never the same places. And for each pair test at least **one** interval with the sign. Two candidates can have the same zeros and opposite signs.
+
+?? P has zeros at 1 and 5. Q has a maximum at 1 and a minimum at 5. Which is the derivative of which?
+=> P is the derivative of Q. (P must be $+$, $-$, $+$.)
+
+## Step 6. With an asymptote
+
+@fig asymptote | Three graphs with a gap at 1. Graph 1: −1/(x − 1)², always negative. Graph 2: 1/(x − 1). Graph 3: 2/(x − 1)³, negative on the left and positive on the right.
+
+Graph 2 falls on the left and falls on the right. So its derivative is negative on both sides: graph 1. Graph 1 falls on the left (from 0 to $-\infty$) and rises on the right. So its derivative is negative on the left and positive on the right: graph 3.
+
+So graph 2 is $f$, graph 1 is $f'$ and graph 3 is $f''$.
+
+Here you can't look for zeros. The signs do all the work.
+
+?? Could graph 3 be the first derivative of graph 2?
+=> No. On the right graph 2 falls, but graph 3 is positive there.
+
+## Step 7. The practice sets
+
+- **Justification using first derivative** and **Justification using second derivative:** cross out everything without a derivative, then everything that isn't enough.
+- **Connecting $f$, $f'$ and $f''$ graphically:** zeros under hilltops, then one sign test.
+
+## Summary
+
+| You want to show | Say |
+| --- | --- |
+| increasing | “$f'$ is positive” |
+| maximum | “$f'$ crosses the axis from above to below at $c$” |
+| concave up | “$f''$ is positive” |
+| inflection point | “$f''$ crosses the axis at $c$” |
+| which is the derivative? | zeros at the turning points, sign = direction |
+
+## Check yourself
+
+1. $f'$ is negative and increasing on $(0,3)$. What does $f$ do?
+=> It goes down, less and less steeply (concave up).
+
+2. The graph of $f'$ is a horizontal line at height $-2$. What is $f$?
+=> A falling straight line with slope $-2$.
+
+3. $f'$ crosses the axis from below to above at $x=-1$. What does $f$ have there?
+=> A relative minimum.
+
+4. $f'$ touches the axis at $x=2$ from below. What does $f$ do there?
+=> It is level for a moment and goes on falling. No extremum.
+
+5. $f''$ is positive and decreasing on an interval. Is $f$ concave up or down?
+=> Concave up. Only the sign counts.
+
+6. $f'$ has its extrema at 1 and 6. Where has $f$ inflection points?
+=> At 1 and 6.
+
+7. Give a calculus-based reason for “$g$ is increasing on $(2,7)$”.
+=> “$g'$ is positive on $(2,7)$.”
+
+8. Give one for “$g$ has an inflection point at 4”.
+=> “$g''$ changes its sign at 4.” Also right: “$g'$ changes from increasing to decreasing at 4” (or the other way round).
+
+9. A student writes: “$h$ has a maximum at 3, because $h'(3)=0$.” What is missing?
+=> That $h'$ changes from positive to negative at 3.
+
+10. A student writes: “It goes from minus to plus at 5, so there is a minimum.” What is missing?
+=> The name: “$h'$ goes from minus to plus”.
+
+11. Graph P is a cup with its lowest point at 3. Graph Q is a line. Q is the derivative of P. Where does Q cross the axis, and does it rise or fall?
+=> At 3, and it rises.
+
+12. $f'(x)=(x-1)^2(x-4)$. At which $x$ does the graph of $f'$ touch the axis, where does it cross? What does $f$ have there?
+=> Touches at 1: nothing ($f$ only pauses). Crosses at 4 upward: a minimum.
+
+13. A dashboard shows “new cases per day”. The curve is falling, but above 0. Is the total number of cases rising or falling?
+=> Rising. New cases are the derivative of the total, and they are positive. The rise slows down.
+
+14. The plot of the gradient $L'(w)$ crosses 0 at $w=2$ from below to above, and at $w=5$ from above to below. Where is a valley of the loss?
+=> At 2. At 5 there is a hilltop.
+
+15. $f$ has a relative maximum at $c$ and is smooth. Choose all calculus-based reasons that are enough. (a) $f'(c)=0$. (b) $f'$ changes from positive to negative at $c$. (c) $f(c)$ is the largest value nearby. (d) $f'(c)=0$ and $f''(c)<0$. (e) $f''(c)<0$.
+=> (b) and (d).
+
+16. Find the mistake. “The graph of $f'$ goes up on $(1,6)$. So $f$ is increasing on $(1,6)$.”
+=> $f'$ going up means that $f$ is concave up. $f$ increases only where $f'$ is above the axis.
+
+17. **Mixed review (unit 5, lesson 9).** Find the inflection points of $f(x)=\frac1{12}x^4-2x^2$ ($x$-values).
+=> $f''=x^2-4$: 2 and $-2$.
+
+**Ready for the practice sets?** The exercises are **Justification using first derivative**, **Justification using second derivative** and **Connecting $f$, $f'$ and $f''$ graphically**. If questions 5, 9 and 16 went well, go ahead.

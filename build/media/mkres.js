@@ -13,6 +13,7 @@
 //   ::plane {json}        the grid of the complex plane turning and stretching (js/plane.js draws it)
 //   ::move {json}         the x-y plane moved by 2 x 2 matrices: {"rng":5,"steps":[[[1,3],[-2,0]]],"arrows":1,"v":[-1,2],"caps":[…]};
 //                         a step can also be "wave" or "shift" (not linear); with "line":1 the steps are numbers that move the number line
+//   ![alt](graphie:<hash>) the same kind of graph inside a table cell
 //   ::graphie <hash> alt  a Khan Academy graph: assets/<hash>.svg with its labels, assets/<hash>-data.json
 //   ::img <file> alt      a picture from assets/, stored inside the page
 //   ::more Title … ::endmore   a part that opens on tap
@@ -137,7 +138,7 @@ function triSVG(sp) {
 
 // ---------- Khan Academy graphs: lines from the svg, labels from the data file ----------
 let gn = 0;
-function graphie(hash, alt) {
+function graphie(hash, alt, small) {
   const read = f => fs.readFileSync(path.join(src, 'assets', hash + f), 'utf8');
   const n = ++gn, w = +read('.svg').match(/width="([\d.]+)"/)[1], h = +read('.svg').match(/height="([\d.]+)"/)[1];
   const svg = read('.svg').replace(/^[\s\S]*?<svg/, '<svg').replace(/clip-(\d+)/g, `g${n}-clip-$1`)
@@ -149,8 +150,11 @@ function graphie(hash, alt) {
     let html; try { html = l.typesetAsMath === false ? esc(l.content) : tex(t, false, true); } catch (e) { errs.push(hash + ': ' + e.message.slice(0, 120)); html = esc(t); }
     return `<span class="gl ${l.alignment || 'center'}${/small/.test(l.content) ? ' small' : ''}" style="left:${pc((x - x0) / (x1 - x0))};top:${pc((y1 - y) / (y1 - y0))}">${html}</span>`;
   }).join('');
+  if (small) return `<span class="fig graphie" role="img" aria-label="${esc(alt)}" style="display:block;margin:4px auto;width:${Math.min(w, 230)}px"><span class="gbox" style="display:block;max-width:100%">${svg}${labels}</span></span>`;
   return `<figure class="fig graphie" role="img" aria-label="${esc(alt)}"><div class="gbox" style="max-width:${Math.max(420, Math.round(w * 1.25))}px">${svg}${labels}</div></figure>`;
 }
+// graphs in table cells: small, and spans, because a paragraph can't hold a figure
+const inCells = html => html.replace(/<img src="graphie:([0-9a-f]{40})" alt="([^"]*)"[^>]*>/g, (_, hash, alt) => graphie(hash, alt.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), true));
 function image(file, alt) {
   const b = fs.readFileSync(path.join(src, 'assets', file)), type = (file.match(/\.(png|webp|gif)$/) || [, 'jpeg'])[1];
   const size = type === 'gif' ? ` style="max-width:${Math.min(480, Math.round(b.readUInt16LE(6) * 1.35))}px"` : ''; // a small moving picture is not blown up
@@ -323,7 +327,7 @@ function question(title, lines) {
 // Markdown with ::fig, ::graph, ::hline, ::plane, ::graphie, ::img and ::more lines
 function blocks(lines) {
   let h = '', buf = [], more = 0;
-  const flush = () => { if (buf.join('').trim()) h += md(buf.join('\n')); buf = []; };
+  const flush = () => { if (buf.join('').trim()) h += inCells(md(buf.join('\n'))); buf = []; };
   for (const ln of lines) {
     const m = ln.match(/^::(fig tri|graphie|graph|hline|plane|move|img|more|endmore)\b ?(.*?)\s*$/);
     if (!m) { buf.push(ln); continue; }

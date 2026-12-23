@@ -130,3 +130,23 @@ def table(rows,w=6.6,h=2.6,hl=(),colw=None,fs=14):
     for i,row in enumerate(rows):
         for j,t in enumerate(row): p.rect(j,r-1-i,1,1,fc='#f0f0f0' if i==0 else 'white',lw=1).txt(j+.5,r-.5-i,t,c=hl.get((i,j),K),fs=fs)
     return p
+def signs(pts,rows,arrows=None,name=2.0,shape=False):
+    """a panel with a sign chart. pts: labels of the boundary points; rows: [(name, '-++', marks)], marks: one letter per point, '0' zero, 'x' undefined, '.' nothing;
+    arrows: '/\\\\-' one per interval for the last row (up, down, level); shape=True draws bowls ('u') and caps ('n') instead"""
+    n=len(pts)+1; k=len(rows)+(1 if arrows else 0); W=name+n*2.2; p=P((0,W),(0,k+1.1),axes=False); X=lambda i:name+2.2*i
+    p.arr((name,k+.35),(W,k+.35),K,1.6)
+    for i,t in enumerate(pts): p.txt(X(i+1),k+.82,t,fs=14).seg((X(i+1),k+.25),(X(i+1),k+.45),K,1.8).seg((X(i+1),0),(X(i+1),k+.2),D,1,(0,(4,3)))
+    for r,row in enumerate(rows):
+        y=k-r-.5; last=r==len(rows)-1; p.txt(name-.25,y,row[0],ha='right',fs=15)
+        if last and len(rows)>1: p.seg((0,y+.5),(W,y+.5),K,1.2)
+        for i,c in enumerate(row[1]): p.rect(X(i)+.06,y-.42,2.08,.84,fc='#e4f2e4' if c=='+' else '#fbe6e2',ec='none').txt(X(i)+1.1,y,'+' if c=='+' else '−',c=G if c=='+' else R,fs=20)
+        for i,c in enumerate(row[2] if len(row)>2 else ''):
+            if c!='.': p.txt(X(i+1),y,'0' if c=='0' else '×',fs=14,bg=True,c=K if c=='0' else O)
+    if arrows:
+        y=.5; p.txt(name-.25,y,'$f$',ha='right',fs=15)
+        for i,c in enumerate(arrows):
+            x=X(i)+1.1
+            if shape: p.op(lambda ax,x=x,s=1 if c=='u' else -1: ax.plot([x+.6*t/20 for t in range(-20,21)],[y+s*(.62*(t/20)**2-.3) for t in range(-20,21)],color=B,lw=3,solid_capstyle='round'))
+            elif c=='-': p.arr((x-.6,y),(x+.6,y),B,2.6)
+            else: s=1 if c=='/' else -1; p.arr((x-.6,y-.33*s),(x+.6,y+.33*s),B,2.6)
+    return p

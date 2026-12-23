@@ -1,0 +1,392 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 5) | Mean value theorem, critical points, where a function rises, extrema | c5-5 | c5-1 c5-2 c5-3 c5-4 c5-5
+> Ten questions on lessons 1 to 5. For every question about rising, falling or extrema, draw a small sign chart of $f'$ first.
+? Find the point c
+$f(x)=\sqrt{x+1}$ on the interval $[0,8]$. Which $c$ satisfies the conclusion of the mean value theorem?
+A 3
+* First the average rate of change from $0$ to $8$. Then set $f'(c)$ equal to it.
+= The average rate is $\dfrac{3-1}{8}=\dfrac14$. $f'(x)=\dfrac{1}{2\sqrt{x+1}}=\dfrac14$ gives $\sqrt{x+1}=2$, so $c=3$.
+! f=sqrt(x+1); eq((f.subs(x,8)-f.subs(x,0))/8,Rational(1,4)); eq(diff(f,x).subs(x,3),Rational(1,4))
+? May it be used?
+$g(x)=|x-2|$ on $[0,3]$. Does the mean value theorem apply?
++ No, because $g$ is not differentiable at $x=2$.
+- No, because $g$ is not continuous at $x=2$.
+- Yes, because $g$ is continuous on $[0,3]$.
+- Yes, because $g(0)$ and $g(3)$ exist.
+* The theorem has two conditions. One is about the closed interval, the other about the open one.
+= $g$ has a corner at $2$. It is continuous there, but it has no derivative.
+? From a table
+$h$ is differentiable everywhere, $h(2)=5$ and $h(6)=13$. Which statement must be true?
++ There is a $c$ between $2$ and $6$ with $h'(c)=2$.
+- $h'(4)=2$
+- There is a $c$ between $2$ and $6$ with $h'(c)=0$.
+- $h'(x)=2$ for all $x$ between $2$ and $6$.
+* Average rate of change: $\dfrac{13-5}{6-2}$.
+= The theorem promises that such a $c$ exists. It does not say where, so $h'(4)=2$ is not certain.
+? Is a maximum guaranteed?
+For which functions does the extreme value theorem guarantee an absolute maximum and minimum on $[-1,3]$? Choose all.
++ $y=x^2-5x$
++ $y=\ln(x+2)$
++ $y=|x|$
+- $y=\dfrac{1}{x-2}$
+- $y=\dfrac{1}{x}$
+* The only condition besides the closed interval: continuous on **all** of it.
+= $\ln(x+2)$ is defined for $x>-2$, so on the whole interval. $\dfrac1{x-2}$ and $\dfrac1x$ have a gap inside. $|x|$ has a corner, but the theorem does not ask for a derivative.
+? Critical points
+$f(x)=x^{4/3}-8x^{1/3}$ has the derivative $f'(x)=\dfrac{4(x-2)}{3x^{2/3}}$. Which $x$-values are critical points?
++ $0$ and $2$
+- only $2$
+- only $0$
+- $0$, $2$ and $8$
+* Where is $f'$ zero? Where is it undefined while $f$ is defined?
+= $f'(2)=0$. At $0$ the bottom is $0$, and $f(0)=0$ exists. So both count. At $8$ the function itself is $0$, which says nothing.
+! X=Symbol('X',positive=True); eq(diff(X**Rational(4,3)-8*X**Rational(1,3),X),4*(X-2)/(3*X**Rational(2,3)))
+? Where does it fall?
+$f(x)=2x^3-3x^2-36x+5$. On which interval is $f$ decreasing?
++ $[-2,3]$
+- $(-\infty,-2]$ and $[3,\infty)$
+- $[-3,2]$
+- $\left(-\infty,\tfrac12\right]$
+* $f'(x)=6x^2-6x-36$. Factor it.
+= $f'(x)=6(x-3)(x+2)$ is negative between $-2$ and $3$. The last choice is where $f$ is concave down.
+! D(2*x**3-3*x**2-36*x+5,6*(x-3)*(x+2)); S((x-3)*(x+2),[-3,0,4],'+-+')
+? How many extrema?
+$f'(x)=x(x-4)^2$. What is true about $f$?
++ It has a relative minimum at $0$ and no other relative extremum.
+- It has a relative minimum at $0$ and a relative maximum at $4$.
+- It has relative minima at $0$ and at $4$.
+- It has a relative maximum at $0$.
+* What does a square do with the sign?
+= $(x-4)^2$ is never negative. So $f'$ changes its sign only at $0$, from $-$ to $+$.
+! S(x*(x-4)**2,[-1,2,5],'-++')
+? Read the graph of the derivative
+The graph shows $f'$, **not** $f$. At which $x$ does $f$ have a relative maximum?
+::graph {"x":[-3.4,4.4],"y":[-4.6,4.6],"w":420,"curves":[{"f":"0.4*(x+2)*(x-1)*(x-3)","on":[-2.75,3.9]}],"pts":[[-2,0],[1,0],[3,0]],"alt":"A curve that comes from below, crosses the x-axis upward at −2, downward at 1 and upward at 3."}
++ $1$
+- $-2$
+- $3$
+- between $-2$ and $1$, where the curve has its hilltop
+* For a maximum of $f$ the derivative must go from $+$ to $-$.
+= $f'$ is positive between $-2$ and $1$ and negative between $1$ and $3$. So $f$ rises, then falls: maximum at $1$. The hilltop of $f'$ is an inflection point of $f$.
+! S((x+2)*(x-1)*(x-3),[-3,0,2,4],'-+-+')
+? Absolute maximum
+Find the absolute maximum value of $f(x)=x^3-12x+1$ on the interval $[-1,3]$.
+A 12
+* Critical points **inside** the interval, and both ends.
+= $f'(x)=3(x-2)(x+2)$. Only $2$ lies inside. $f(-1)=12$, $f(2)=-15$, $f(3)=-8$. The maximum is $12$. ($-2$ would give $17$, but it is outside.)
+! f=x**3-12*x+1; eq(f.subs(x,-1),12); eq(f.subs(x,2),-15); eq(f.subs(x,3),-8); eq(f.subs(x,-2),17)
+? The whole domain
+What is the absolute minimum value of $f(x)=xe^{x/2}$?
++ $-\dfrac2e$
+- $-2$
+- $0$
+- There is no absolute minimum.
+* Product rule and chain rule. Then factor out $e^{x/2}$.
+= $f'(x)=\left(1+\dfrac x2\right)e^{x/2}$ is negative for $x<-2$ and positive for $x>-2$. So the only valley is at $-2$: $f(-2)=-2e^{-1}$. The answer $-2$ is the place, not the value.
+! D(x*exp(x/2),(1+x/2)*exp(x/2)); eq((x*exp(x/2)).subs(x,-2),-2*exp(-1))
+=== quiz2 | Practice quiz 2 (lessons 6 to 10) | Concavity, inflection points, the second derivative test, three graphs | c5-10 | c5-6 c5-7 c5-8 c5-9 c5-10
+> Ten questions on lessons 6 to 10. Ask each time: am I looking at $f$, $f'$ or $f''$?
+? What does it look like?
+On an interval $f'$ is positive and decreasing. What does the graph of $f$ do there?
++ It rises and is concave down.
+- It rises and is concave up.
+- It falls and is concave down.
+- It falls and is concave up.
+* Positive tells you one thing, decreasing tells you another.
+= $f'>0$: $f$ rises. $f'$ decreasing means $f''<0$: concave down. It rises more and more slowly.
+? Where concave down?
+$f(x)=x^4-12x^3+30x$. On which interval is $f$ concave down?
++ $(0,6)$
+- $(-\infty,0)$ and $(6,\infty)$
+- $(0,9)$
+- $(-6,0)$
+* Differentiate twice. Then a sign chart for $f''$.
+= $f''(x)=12x^2-72x=12x(x-6)$ is negative between $0$ and $6$.
+! eq(diff(x**4-12*x**3+30*x,x,2),12*x*(x-6)); S(x*(x-6),[-1,3,7],'+-+')
+? Inflection points
+$f''(x)=x^2(x-5)(x+1)$. At which $x$-values does $f$ have an inflection point?
++ $-1$ and $5$
+- $-1$, $0$ and $5$
+- only $0$
+- only $5$
+* $f''$ must change its sign.
+= At $0$ the factor $x^2$ only touches zero, and the sign stays negative. At $-1$ and $5$ the sign changes.
+! S(x**2*(x-5)*(x+1),[-2,-0.5,2,6],'+--+')
+? A logarithm
+$f(x)=\ln(x^2+4)$ has $f''(x)=\dfrac{2(4-x^2)}{(x^2+4)^2}$. How many inflection points does it have?
+A 2
+* The bottom is always positive. So only the top matters.
+= $4-x^2$ changes its sign at $-2$ and at $2$, and $f$ is defined there. Two inflection points.
+! eq(diff(log(x**2+4),x,2),2*(4-x**2)/(x**2+4)**2); S(4-x**2,[-3,0,3],'-+-')
+? Second derivative test
+$g(4)=7$, $g'(4)=0$ and $g''(4)=-3$. What follows?
++ $g$ has a relative maximum at $(4,7)$.
+- $g$ has a relative minimum at $(4,7)$.
+- $g$ has an inflection point at $(4,7)$.
+- Nothing follows.
+* Flat tangent, and the graph bends downward.
+= $g'(4)=0$: critical point. $g''(4)<0$: concave down, like a cap. So a relative maximum.
+? When the test is silent
+$h'(1)=0$ and $h''(1)=0$. Choose all that are possible at $x=1$.
++ a relative minimum
++ a relative maximum
++ neither a minimum nor a maximum
+- a gap in the graph
+* Think of $x^4$, $-x^4$ and $x^3$, moved to $x=1$.
+= The test says nothing here. $(x-1)^4$ has a minimum, $-(x-1)^4$ a maximum, and $(x-1)^3$ neither. A gap is impossible, because $h$ has a derivative there.
+! f=(x-1)**4; eq(diff(f,x,2).subs(x,1),0); f=(x-1)**3; eq(diff(f,x,2).subs(x,1),0)
+? The graph shows the derivative
+The graph shows $f'$. How many inflection points does $f$ have between $x=0$ and $x=7$?
+::graph {"x":[0,7.4],"y":[-2.6,3.6],"w":440,"curves":[{"f":"0.5+2.2*sin(x*1.2-0.6)","on":[0,7]}],"alt":"A wave. It starts at about −0.7, rises to a high point near 1.8, falls to a low point near 4.4 and rises again to a high point near 7."}
++ $2$
+- $1$
+- $3$
+- $0$
+-. It cannot be seen from this graph.
+* An inflection point of $f$ is where $f'$ turns from rising to falling or back.
+= $f'$ turns near $1.8$ (hilltop) and near $4.4$ (valley). The next hilltop lies outside: $1.2x-0.6=\dfrac{5\pi}{2}$ gives $x\approx7.04$.
+! near((5*pi/2+0.6)/1.2,7.04); near((pi/2+0.6)/1.2,1.81); near((3*pi/2+0.6)/1.2,4.43)
+? A calculus-based reason
+Which sentence is a correct calculus-based justification for “$f$ is concave up on $(2,5)$”?
++ $f'$ is increasing on $(2,5)$.
+- The graph of $f$ looks like a cup on $(2,5)$.
+- $f'$ is positive on $(2,5)$.
+- $f$ is increasing on $(2,5)$.
+* A justification with calculus speaks about $f'$ or $f''$, and it must fit.
+= The second sentence describes the picture. $f'>0$ only shows that $f$ rises.
+? Three graphs
+At $x=2$ graph $A$ has its hilltop, graph $B$ crosses the axis from $+$ to $-$, and graph $C$ is below the axis. One of them is $f$, one is $f'$ and one is $f''$. Which is which?
++ $f$ is $A$, $f'$ is $B$, $f''$ is $C$.
+- $f$ is $B$, $f'$ is $A$, $f''$ is $C$.
+- $f$ is $C$, $f'$ is $B$, $f''$ is $A$.
+- $f$ is $A$, $f'$ is $C$, $f''$ is $B$.
+* Where a function has a hilltop, its derivative goes from $+$ to $-$.
+= $B$ is the derivative of $A$. $B$ is falling at $2$, so its derivative is negative there: $C$.
+? Sketch it in your head
+$f$ has $f(0)=0$, $f'(x)>0$ for all $x$, $f''(x)>0$ for $x<0$ and $f''(x)<0$ for $x>0$. Choose all that are true.
++ $f$ has an inflection point at $0$.
++ $f(3)>0$
++ The graph is steepest at $0$.
+- $f$ has a relative maximum at $0$.
+- $f(-1)>0$
+* $f'$ rises up to $0$ and falls after it.
+= $f$ always rises, so $f(-1)<0<f(3)$ and there is no extremum. $f'$ is largest at $0$: the steepest place, an inflection point.
+=== quiz3 | Practice quiz 3 (lessons 11 to 13) | Optimization, implicit curves, work with a calculator | c5-13 | c5-11 c5-12 c5-13
+> Nine questions on lessons 11 to 13. The last two need a graphing calculator (in radian mode).
+? Smallest sum
+Two positive numbers $x$ and $y$ have the product $48$. What is the smallest possible value of $3x+y$?
+A 24
+* Replace $y$ by $\dfrac{48}{x}$.
+= $S=3x+\dfrac{48}{x}$, $S'=3-\dfrac{48}{x^2}=0$ gives $x=4$, $y=12$. $S=12+12=24$.
+! f=3*x+48/x; eq(diff(f,x).subs(x,4),0); eq(f.subs(x,4),24)
+? A garden at a wall
+You have $60$ meters of fence for a rectangular garden. One side is the wall of the house and needs no fence. What is the largest possible area in square meters?
+A 450
+* Two sides $x$ and one side $60-2x$.
+= $A=x(60-2x)$, $A'=60-4x=0$, $x=15$. The other side is $30$. $A=450$.
+! f=x*(60-2*x); eq(diff(f,x).subs(x,15),0); eq(f.subs(x,15),450)
+? The box
+Squares of side $x$ cm are cut from the corners of a square sheet of $30$ by $30$ cm. The sides are folded up. Which $x$ gives the largest volume?
+A 5
+* Each side of the bottom is $30-2x$.
+= $V=x(30-2x)^2$, $V'=(30-2x)(30-6x)=0$: $x=5$ ($x=15$ gives volume $0$).
+! D(x*(30-2*x)**2,(30-2*x)*(30-6*x))
+? Set it up
+A can (cylinder with bottom and top) must hold $500$ cubic centimeters. Which function of the radius $r$ gives its surface?
++ $S=2\pi r^2+\dfrac{1000}{r}$
+- $S=2\pi r^2+\dfrac{500}{r}$
+- $S=\pi r^2+\dfrac{1000}{r}$
+- $S=2\pi r^2+2\pi rh$
+* $\pi r^2h=500$. The side of a can is a rectangle $2\pi r$ by $h$.
+= $h=\dfrac{500}{\pi r^2}$. $2\pi r\cdot\dfrac{500}{\pi r^2}=\dfrac{1000}{r}$. The last choice is correct as a formula, but it still has two variables.
+! eq(2*pi*r*500/(pi*r**2),1000/r)
+? The closest point
+Which $x$ belongs to the point of the curve $y=\sqrt{2x}$ that is closest to $(4,0)$?
+A 3
+* Minimize the square of the distance: $(x-4)^2+\left(\sqrt{2x}\right)^2$.
+= $D=(x-4)^2+2x$, $D'=2(x-4)+2=0$: $x=3$.
+! root(diff((x-4)**2+2*x,x),3)
+? Horizontal tangents
+$x^2+xy+2y^2=28$ has $\dfrac{dy}{dx}=-\dfrac{2x+y}{x+4y}$. At which points is the tangent line horizontal? Choose all.
++ $(2,-4)$
++ $(-2,4)$
+- $(2,4)$
+- $(4,-1)$
+- $(-4,1)$
+* $2x+y=0$, together with the equation of the curve.
+= $y=-2x$: $x^2-2x^2+8x^2=7x^2=28$, so $x=\pm2$.
+! C=x**2+x*y+2*y**2-28; eq(C.subs({x:2,y:-4}),0); eq(C.subs({x:-2,y:4}),0)
+? Vertical tangents
+$x^2-4x+3y^2=12$. What are the equations of the vertical tangent lines?
++ $x=6$ and $x=-2$
+- $x=2$
+- $y=0$
+- $x=2$ and $x=-6$
+* $\dfrac{dy}{dx}=\dfrac{2-x}{3y}$. Which part is $0$ for a vertical line?
+= $y=0$: $x^2-4x-12=(x-6)(x+2)=0$.
+! C=x**2-4*x+3*y**2-12; eq(C.subs({x:6,y:0}),0); eq(C.subs({x:-2,y:0}),0)
+? With a calculator: decreasing
+$f'(x)=e^x-5x$. On which interval is $f$ decreasing?
++ $[0.259,\,2.543]$
+- $(-\infty,\,1.609]$
+- $(-\infty,\,0.259]$ and $[2.543,\,\infty)$
+- $[1.609,\,\infty)$
+* The graph on the screen is $f'$. Look below the axis.
+= The zeros of $f'$ are $0.259$ and $2.543$, and $f'<0$ between them. $1.609$ is the valley of $f'$: that is an inflection point of $f$.
+! k=exp(x)-5*x; near(k.subs(x,0.25917),0); near(k.subs(x,2.54264),0); S(k,[0,1,3],'+-+'); near(log(5),1.609)
+? With a calculator: inflection points
+$f''(x)=\sin x-\dfrac x4$. How many inflection points does $f$ have on the interval $-4<x<4$?
+A 3
+* Count the crossings with the axis. Radian mode!
+= Crossings at $-2.475$, $0$ and $2.475$: three.
+! k=sin(x)-x/4; near(k.subs(x,2.47458),0); S(k,[-3,-1,1,3],'+-+-')
+=== test | Unit 5 practice test (all 13 lessons) | Everything about analyzing functions | c5-13 | c5-1 c5-2 c5-3 c5-4 c5-5 c5-6 c5-7 c5-8 c5-9 c5-10 c5-11 c5-12 c5-13
+> Eighteen questions on the whole unit. Take about 50 minutes. Only the last question needs a graphing calculator.
+? Mean value theorem
+$f(x)=x^3-x$ on $[0,2]$. Which $c$ satisfies the conclusion of the mean value theorem?
++ $\dfrac{2}{\sqrt3}$
+- $1$
+- $\dfrac{1}{\sqrt3}$
+- $\dfrac43$
+* Average rate: $\dfrac{f(2)-f(0)}{2}$.
+= The average rate is $\dfrac{6-0}{2}=3$. $3c^2-1=3$ gives $c^2=\dfrac43$, $c=\dfrac{2}{\sqrt3}\approx1.15$.
+! f=x**3-x; eq(f.subs(x,2)/2,3); eq(diff(f,x).subs(x,2/sqrt(3)),3)
+? On the road
+A car's position is a differentiable function of time. It drives $130$ miles from 1 pm to 3 pm. What is certain?
++ At some moment its speed was exactly $65$ miles per hour.
+- At 2 pm its speed was $65$ miles per hour.
+- Its speed was never above $65$ miles per hour.
+- At some moment it stood still.
+* Average rate of change, then the mean value theorem.
+= $\dfrac{130}{2}=65$. The theorem promises a moment, but not which one.
+? Is it guaranteed?
+$f$ is continuous on the **open** interval $(0,5)$. Must it have an absolute maximum there?
++ No. The extreme value theorem needs a closed interval.
+- Yes, because it is continuous.
+- Yes, if it is also differentiable.
+- No, because continuous functions never have a maximum.
+* Think of $\dfrac1x$ on $(0,5)$.
+= $\dfrac1x$ is continuous on $(0,5)$ and grows without limit near $0$.
+? Critical points
+How many critical points does $f(x)=x^2e^{-x}$ have?
+A 2
+* Product rule. Then factor.
+= $f'(x)=(2x-x^2)e^{-x}=x(2-x)e^{-x}$. It is $0$ at $0$ and at $2$.
+! D(x**2*exp(-x),x*(2-x)*exp(-x))
+? Where does it rise?
+$f'(x)=\dfrac{(x+1)(x-3)}{x^2}$ for $x\ne0$. Where is $f$ increasing?
++ on $(-\infty,-1]$ and $[3,\infty)$
+- on $[-1,0)$ and $(0,3]$
+- on $[-1,3]$
+- on $(-\infty,0)$
+* The bottom is a square. What decides the sign?
+= $x^2>0$, so the sign is that of $(x+1)(x-3)$: positive left of $-1$ and right of $3$.
+! S((x+1)*(x-3)/x**2,[-2,-0.5,1,4],'+--+')
+? Relative extrema
+$f(x)=3x^5-5x^3$. Choose all true statements.
++ There is a relative maximum at $-1$.
++ There is a relative minimum at $1$.
++ $0$ is a critical point, but not an extremum.
+- There is a relative minimum at $0$.
+- There is a relative maximum at $1$.
+* $f'(x)=15x^2(x^2-1)$.
+= The signs of $f'$: $+$, then $-$ from $-1$ to $1$ (also on both sides of $0$), then $+$.
+! D(3*x**5-5*x**3,15*x**2*(x**2-1)); S(15*x**2*(x**2-1),[-2,-0.5,0.5,2],'+--+')
+? Closed interval
+$f(x)=x-2\ln x$ on $[1,4]$. At which $x$ is the absolute **maximum**?
++ $4$
+- $1$
+- $2$
+- $e$
+* Compare $f(1)$, $f(2)$ and $f(4)$. $\ln2\approx0.693$.
+= $f'(x)=1-\dfrac2x=0$ at $2$. $f(1)=1$, $f(2)\approx0.61$, $f(4)\approx1.23$. The largest is $f(4)$.
+! f=x-2*log(x); near(f.subs(x,2),0.61); near(f.subs(x,4),1.23); eq(diff(f,x).subs(x,2),0)
+? Entire domain
+What is the absolute maximum value of $f(x)=4x-x^4$?
+A 3
+* There is only one critical point. Is it a hilltop?
+= $f'(x)=4-4x^3=0$ at $1$. $f'$ is positive before and negative after. $f(1)=3$.
+! f=4*x-x**4; eq(diff(f,x).subs(x,1),0); eq(f.subs(x,1),3); S(diff(f,x),[0,2],'+-')
+? Concave up
+$f(x)=x^3-9x^2+24x$. On which interval is $f$ concave up?
++ $(3,\infty)$
+- $(-\infty,3)$
+- $(-\infty,2)$ and $(4,\infty)$
+- $(2,4)$
+* Second derivative.
+= $f''(x)=6x-18>0$ for $x>3$. ($2$ and $4$ are the critical points.)
+! eq(diff(x**3-9*x**2+24*x,x,2),6*x-18); D(x**3-9*x**2+24*x,3*(x-2)*(x-4))
+? No inflection point?
+$f(x)=x+\dfrac1x$ has $f''(x)=\dfrac{2}{x^3}$. What is true?
++ The concavity changes at $0$, but there is no inflection point.
+- There is an inflection point at $x=0$.
+- The concavity never changes.
+- $f$ is concave up everywhere.
+* Is $f$ defined at $0$?
+= $f''$ is negative on the left and positive on the right. But an inflection point must be a point of the graph, and $f(0)$ does not exist.
+! eq(diff(x+1/x,x,2),2/x**3)
+? Second derivative test
+$f(x)=x^3-3x^2-9x+2$. What is at $x=-1$?
++ a relative maximum, because $f'(-1)=0$ and $f''(-1)<0$
+- a relative minimum, because $f'(-1)=0$ and $f''(-1)<0$
+- a relative minimum, because $f''(-1)>0$
+- an inflection point
+* $f'(x)=3(x-3)(x+1)$, $f''(x)=6x-6$.
+= $f''(-1)=-12<0$: concave down, a hilltop.
+! f=x**3-3*x**2-9*x+2; eq(diff(f,x).subs(x,-1),0); eq(diff(f,x,2).subs(x,-1),-12)
+? Read f from its derivative
+The graph shows $f'$. Choose all true statements about $f$.
+::graph {"x":[-0.6,6.4],"y":[-3.6,3.6],"w":420,"curves":[{"f":"0.8*(x-1)*(x-5)","on":[0.1,5.9]}],"pts":[[1,0],[3,-3.2],[5,0]],"alt":"A parabola that opens upward, with zeros at 1 and 5 and its lowest point at 3."}
++ $f$ has a relative maximum at $1$.
++ $f$ has a relative minimum at $5$.
++ $f$ has an inflection point at $3$.
++ $f$ decreases on $[1,5]$.
+- $f$ has a relative minimum at $3$.
+* Zeros of $f'$: extrema. Turning points of $f'$: inflection points.
+= $f'$ goes from $+$ to $-$ at $1$ and from $-$ to $+$ at $5$. It turns at $3$.
+? Which reason fits?
+$g$ is twice differentiable. Why does $g$ have an inflection point at $x=4$?
++ Because $g''$ changes from negative to positive at $4$.
+- Because $g''(4)=0$.
+- Because $g'(4)=0$.
+- Because $g'$ changes from negative to positive at $4$.
+* One of the choices is only a candidate.
+= $g''(4)=0$ alone is not enough. The sign of $g''$ must change.
+? The cheapest container
+An open container with a square bottom holds $54$ cubic meters. The bottom costs $4$ dollars per square meter and the sides cost $1$ dollar per square meter. What is the lowest possible cost in dollars?
+A 108
+* $C=4x^2+4xh$ and $x^2h=54$.
+= $C=4x^2+\dfrac{216}{x}$, $C'=8x-\dfrac{216}{x^2}=0$, $x^3=27$, $x=3$ (and $h=6$). $C=36+72=108$.
+! f=4*x**2+216/x; eq(diff(f,x).subs(x,3),0); eq(f.subs(x,3),108)
+? Under a parabola
+A rectangle stands on the $x$-axis. Its two upper corners lie on $y=12-x^2$. What is its largest possible area?
+A 32
+* The width is $2x$, not $x$. The height is $12-x^2$.
+= $A=2x(12-x^2)=24x-2x^3$, $A'=24-6x^2=0$, $x=2$. $A=4\cdot8=32$.
+! f=2*x*(12-x**2); eq(diff(f,x).subs(x,2),0); eq(f.subs(x,2),32)
+? An ellipse
+$x^2-6x+4y^2=27$. At which points is the tangent line horizontal?
++ $(3,3)$ and $(3,-3)$
+- $(9,0)$ and $(-3,0)$
+- $(0,3)$ and $(0,-3)$
+- $(3,0)$
+* $\dfrac{dy}{dx}=\dfrac{3-x}{4y}$
+= Top zero: $x=3$. Then $9-18+4y^2=27$, $y^2=9$. The points $(9,0)$ and $(-3,0)$ have vertical tangents.
+! C=x**2-6*x+4*y**2-27; eq(C.subs({x:3,y:3}),0); eq(C.subs({x:9,y:0}),0); eq(C.subs({x:-3,y:0}),0)
+? Sketch
+A polynomial $f$ has $f'(x)=(x-1)(x-4)$. Which description fits its graph?
++ up to $x=1$, down to $x=4$, then up, with an inflection point at $2.5$
+- down to $x=1$, up to $x=4$, then down, with an inflection point at $2.5$
+- up to $x=1$, down to $x=4$, then up, with inflection points at $1$ and $4$
+- a parabola with zeros at $1$ and $4$
+* Sign chart of $f'$. Then $f''(x)=2x-5$.
+= $f'$ is $+$, $-$, $+$. $f''=0$ at $2.5$ with a change of sign. The last choice describes $f'$.
+! S((x-1)*(x-4),[0,2,5],'+-+'); D((x-1)*(x-4),2*x-5)
+? With a calculator
+$f'(x)=x^2-3\sin x$. At which $x$ does $f$ have a relative minimum? (Radian mode)
++ $1.722$
+- $0$
+- $0.914$
+- $-1.722$
+* Zeros of $f'$, then the change of sign from $-$ to $+$.
+= $f'$ is $0$ at $0$ and at $1.722$. Between them it is negative. So $0$ is a relative maximum and $1.722$ a relative minimum. $0.914$ is the valley of $f'$.
+! k=x**2-3*sin(x); near(k.subs(x,1.7220),0); S(k,[-1,1,2],'+-+'); near(diff(k,x).subs(x,0.9148),0)

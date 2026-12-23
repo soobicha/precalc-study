@@ -1,0 +1,81 @@
+unit: How the first and second derivative tell everything about the shape of a graph, and how to find the largest and smallest value of something.
+use: Training a model means finding a minimum. This unit is the smallest version of that problem: where is a minimum, how do you recognize it, and can you be sure?
+care: The words are the hard part: relative or absolute, the place or the value, the graph of f or of f′. Say aloud which graph you are looking at before you answer.
+@c5-1
+can: say the mean value theorem in one sentence | find c with a calculation | write a complete justification
+need: c2-1: secant and tangent lines | c1-12: the intermediate value theorem | c2-4: where a derivative does not exist
+go: O S1 V1 S2 S3 V2 V3 P1 / S4 S5 V4 V5 V6* P2 S6 P3 S7 S8 P4 C
+slip: The theorem needs two conditions: continuous on the closed interval, differentiable on the open one. Name both.
+done: you find c for the square root function on the interval from 0 to 9.
+@c5-2
+can: tell the place of a maximum from its value | say when a maximum is guaranteed | find critical points
+need: c1-12: continuity on an interval | factoring
+go: O S1 S2 V1 S3 V2 S4 S5 V3 S6 P1 C
+slip: A critical point must belong to the domain of f. Also look for places where f′ is undefined.
+done: you find the critical points of a function with a root in the bottom of its derivative.
+@c5-3
+can: make a sign chart | write down where a function rises and falls | work with only f′ given
+need: c5-2: critical points | factoring a quadratic
+go: O S1 S2 V1 S3 S4 S5 V2 S6 S7 P1 P2 C
+slip: You test the sign of f′, not of f. A squared factor does not change the sign.
+done: you find the intervals for a cubic in five minutes.
+@c5-4
+can: use the first derivative test | find relative maxima and minima | say why a critical point need not be an extremum
+need: c5-3: the sign chart
+go: O S1 V1 S2 V2 P1 S3 V3 / S4 S5 V4 V5 S6 S7 P2 P3 C
+slip: Zero is not enough. The sign of f′ must change, and the point must exist.
+done: you count the extrema of f from f′(x) = x(x − 4)² at once.
+@c5-5
+can: find the largest and smallest value on a closed interval | do it on the whole domain | say when there is none
+need: c5-2: the extreme value theorem | c5-4: the first derivative test
+go: O S1 S2 V1 S3 P1 S4 V2 S5 S6 P2 P3 C
+slip: Cross out critical points outside the interval. Compare the values of f, not of f′.
+done: you fill in the table with ends and critical points and read off both answers.
+@c5-6
+can: recognize concave up and down | connect concavity with the slope | find inflection points in a graph
+need: c3-9: second derivatives | c5-3: rising and falling
+go: O S1 V1 S2 S3 V2 P1 S4 S5 V3 S6 V4 S7 P2 C
+slip: Rising and concave up are two different things. A graph can fall and be concave up.
+done: you name the shape of each quarter of a sine curve.
+@c5-7
+can: find where a function is concave up and down with a formula | find inflection points | check a candidate
+need: c5-6: concavity | c3-9: second derivatives | the quotient rule
+go: O S1 S2 V1 S3 P1 V2 S4 V3 / S5 V4 S6 S7 P2 P3 P4 P5 C
+slip: f″ = 0 gives only a candidate. The sign must change, and the point must exist.
+done: you explain why x⁴ has no inflection point.
+@c5-8
+can: decide maximum or minimum with f″ | say when the test gives no answer | choose between the two tests
+need: c5-4: the first derivative test | c5-6: concavity
+go: O S1 V1 S2 S3 S4 S5 S6 P1 C
+slip: Concave up means minimum. Think of a cup.
+done: you say what f′(4) = 0 and f″(4) = −3 mean, in one sentence.
+@c5-9
+can: collect everything about a function in one table | sketch its graph | sketch f from f′
+need: c5-4: relative extrema | c5-7: inflection points | c1-15: limits at infinity
+go: O S1 S2 V1 S3 S4 V2 / S5 S6 V3 S7 C
+slip: Put the points into f to get their heights, not into f′.
+done: you sketch a cubic with its hilltop, valley and inflection point.
+@c5-10
+can: read f from the graph of f′ | write a calculus-based justification | match f, f′ and f″
+need: c5-3: rising and falling | c5-6: concavity
+go: O S1 S2 V1 V2 S3 P1 P2 S4 V3 / V4 V5 P3 P4 S5 V6 S6 V7 S7 P5 C
+slip: Look at the label of the graph first. The hilltop of f′ is an inflection point of f.
+done: you write one correct sentence of justification without looking.
+@c5-11
+can: turn a text into one function of one variable | find the best value and check it | answer the question that was asked
+need: c5-5: absolute extrema | c5-8: the second derivative test | 1-1: putting one formula into another
+go: O S1 S2 V1 S3 V2 V3 / S4 V4 S5 V5 S6 V6 V7 / S7 S8 V9 V8* S9 P1 C
+slip: Write down two formulas: what shall be best, and what is fixed. Only the first one is differentiated.
+done: you solve the box problem with new numbers from start to end.
+@c5-12
+can: find horizontal tangents of a curve | find vertical ones | find the error in a solution
+need: c3-3: implicit differentiation | solving two equations together
+go: O S1 S2 V1 S3 S4 S5 S6 P1 C
+slip: Top zero is horizontal, bottom zero is vertical. Then put it into the equation of the curve.
+done: you find the four frame points of an ellipse.
+@c5-13
+can: set up the calculator | read the right thing from the screen | count inflection points from f″
+need: c5-10: which graph is it | radians
+go: O S1 S2 S3 S4 S5 S6 P1 C
+slip: The graph on the screen is usually f′. Below the axis is not the same as falling.
+done: you find where f decreases when f′ has zeros that cannot be calculated by hand.

@@ -1,0 +1,213 @@
+Calculus 1, unit 6, lesson 6 from scratch: the fundamental theorem and functions that count area
+This is the most important lesson of the unit. It connects the two halves of calculus: slopes (units 2 to 5) and areas (unit 6). The connection is so simple that it is hard to believe at first: **the rate at which an area grows is the height of the curve.**
+
+The one idea behind the whole lesson: **if $g(x)$ is the area under $f$ from a fixed start up to $x$, then $g'(x)=f(x)$.**
+
+**Where you will use this.** In statistics $g$ is called the cumulative distribution function: “how much probability lies to the left of $x$”. Its derivative is the density curve. Every table and every program for p-values uses this pair.
+
+@fig idea | The graph of f with the area from a to x shaded. The right edge of the region has the height f(x). An arrow says: pushing the edge to the right adds a strip of the height f(x).
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What does $\int_2^5f(t)\,dt$ mean in a picture?
+
+(b) What is $\int_3^3f(t)\,dt$?
+
+(c) What is the derivative of $\sin(5x)$?
+
+(d) What is the area of a trapezoid with the heights 2 and 4 and the width 2?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) The area between the graph and the axis from 2 to 5. See lesson 6.1.
+=> (b) 0. The region has no width.
+=> (c) $5\cos(5x)$. Chain rule, lesson 3.1.
+=> (d) 6.
+
+## Step 1. A function made of area
+
+Here is the graph of $f$. It consists of lines.
+
+@fig graph | The graph of f from 0 to 8. It rises from (0, 2) to (2, 4), stays at 4 until x = 4, falls to (6, 0) and on to (8, −2).
+
+Define a new function $g$ like this:
+
+$$ g(x)=\int_0^xf(t)\,dt
+
+In words: “give me $x$, and I tell you the area under $f$ from 0 to $x$”. The start is fixed. The end $x$ is the input.
+
+- $g(0)=0$. No width, no area.
+- $g(2)$: a trapezoid, $2\cdot\frac{2+4}{2}=6$.
+- $g(4)$: 6 plus the square $2\cdot4=8$. So 14.
+- $g(6)$: 14 plus the triangle $\frac12\cdot2\cdot4=4$. So 18.
+- $g(8)$: the last triangle lies **below** the axis. It counts as $-2$. So $18-2=16$.
+
+| $x$ | 0 | 2 | 4 | 6 | 8 |
+| --- | --- | --- | --- | --- | --- |
+| $g(x)$ | 0 | 6 | 14 | 18 | 16 |
+
+Such a $g$ is called an **accumulation function**: it accumulates (collects) area.
+
+@anim uc6l6_sweep | **Watch it move: the area becomes a graph.** | Above: the area under f grows from 0 to 8. Below: the point (x, g(x)) draws the graph of g, up to 18 and then down to 16
+
+!! why $t$ and not $x$? | $x$ is already used for the end. The variable that runs from 0 to $x$ needs its own name. Any letter will do. In the result only $x$ is left.
+
+?? The same $f$. Find $g(3)$.
+=> $6+1\cdot4=10$.
+
+## Step 2. How fast does the area grow?
+
+Move the end from $x$ a tiny bit to the right, by $h$. What is added? A thin strip. Its width is $h$. Its height is nearly $f(x)$.
+
+$$ g(x+h)-g(x)\approx f(x)\cdot h\qquad\Rightarrow\qquad\frac{g(x+h)-g(x)}{h}\approx f(x)
+
+On the left is the difference quotient of $g$. For $h\to0$ it becomes $g'(x)$, and “nearly” becomes “exactly”:
+
+$$ \frac{d}{dx}\int_a^xf(t)\,dt=f(x)
+
+That is the **fundamental theorem of calculus**. It holds for every continuous $f$.
+
+@fig strip | A zoom on the right edge. The strip between x and x + h has the width h and almost the height f(x).
+
+**Look at it with a tank.** $f$ is the rate at which water flows in. $g$ is the amount in the tank. How fast does the amount grow? At the rate $f$. Of course!
+
+?? In Step 1, how large is $g'(3)$? And $g'(6)$?
+=> $g'(3)=f(3)=4$. $g'(6)=f(6)=0$: there $g$ has its maximum, 18.
+
+## Step 3. The derivative without any work
+
+$$ g(x)=\int_3^x\sqrt{t^2+9}\,dt\qquad\text{Find }g'(4).
+
+You don't have to find the area. Replace $t$ by $x$:
+
+$$ g'(x)=\sqrt{x^2+9}\qquad g'(4)=\sqrt{25}=5
+
+**The lower bound 3 plays no role.** It only decides where you start counting. The speed of growth at the right edge does not depend on that.
+
+!! don't differentiate the inside. | $g'(x)$ is $\sqrt{x^2+9}$ itself, **not** its derivative. Integrating and differentiating cancel each other. Only the bound is put in.
+
+?? $g(x)=\int_{-2}^x(t^3-4t)\,dt$. Find $g'(3)$.
+=> $27-12=15$.
+
+## Step 4. When the upper bound is not just $x$
+
+$$ F(x)=\int_1^{x^2}\sqrt{4+t}\,dt
+
+Here the edge isn't at $x$ but at $x^2$. It moves with its own speed, $2x$. So the growth is “height at the edge **times** speed of the edge”:
+
+$$ F'(x)=\sqrt{4+x^2}\cdot2x
+
+@fig edge | The height at the edge is f(u), the speed of the edge is u'. The product is the growth of the area.
+
+**The recipe:**
+
+1. Put the upper bound in place of $t$.
+2. Multiply by the derivative of the upper bound.
+
+It is the chain rule: the outside is “area up to $u$” (its derivative is $f(u)$), the inside is $u=x^2$.
+
+$$ \frac{d}{dx}\int_a^{u(x)}f(t)\,dt=f\left(u(x)\right)\cdot u'(x)
+
+@anim uc6l6_edge | **Watch it move: an edge with its own speed.** | x moves evenly from 0.5 to 2. The edge at x² runs faster and faster, and the strips that are added get wider
+
+!! two places to put in. | $t$ becomes $x^2$, so $\sqrt{4+x^2}$. Not $\sqrt{4+x}$. And don't forget the factor $2x$.
+
+?? $F(x)=\int_2^{5x}\cos\left(t^2\right)dt$. Find $F'(x)$.
+=> $\cos(25x^2)\cdot5$.
+
+## Step 5. More examples
+
+- $\int_0^{\cos x}t^2\,dt$: put in $\cos x$, times $-\sin x$. Result: $-\cos^2x\,\sin x$.
+- $\int_1^{\sqrt x}4t^3\,dt$: $4\left(\sqrt x\right)^3\cdot\frac{1}{2\sqrt x}=2\left(\sqrt x\right)^2=2x$.
+- $\int_0^{x^4}e^{t}\,dt$: $e^{x^4}\cdot4x^3$.
+
+**Test of the second one.** Later you will see that $\int_1^{\sqrt x}4t^3\,dt=x^2-1$. Its derivative is $2x$. Fits.
+
+?? $F(x)=\int_0^{x^3}\frac{1}{1+t}\,dt$. Find $F'(x)$.
+=> $\frac{1}{1+x^3}\cdot3x^2$.
+
+## Step 6. Why “fundamental”?
+
+- **Every continuous function has an antiderivative.** (An **antiderivative** of $f$ is a function whose derivative is $f$.) Just take the area function $g$. For $\cos(t^2)$ there is no formula with the usual functions. But the area function exists, and a computer can calculate it.
+- **Integrating and differentiating undo each other**, like multiplying and dividing.
+- In lesson 6.9 this will give a method to find areas exactly, in one line.
+
+**About the name.** The theorem has two parts. This is the one that most books call part 1. The part of lesson 6.9 is part 2. In some videos this one is called the “second fundamental theorem”. The content is what counts.
+
+?? $g$ is an antiderivative of $f$. Which of the two is the derivative of the other?
+=> $g'=f$. So $f$ is the derivative of $g$.
+
+## Step 7. The practice sets
+
+1. **Functions defined by definite integrals:** read areas from a graph of lines, as in Step 1.
+2. **Finding derivative with fundamental theorem of calculus:** put in the number.
+3. **… chain rule:** bound put in, times the derivative of the bound.
+
+- In set 1 check where the lower bound is. If it is $-2$, you start counting there, not at 0.
+- In sets 2 and 3 you never need the area. If you begin to integrate, you are on the wrong road.
+
+## Summary
+
+| Task | Answer |
+| --- | --- |
+| $g(x)=\int_a^xf(t)\,dt$ | area from $a$ to $x$ |
+| $g(a)$ | 0 |
+| $g'(x)$ | $f(x)$ |
+| $\frac{d}{dx}\int_a^{u(x)}f(t)\,dt$ | $f(u(x))\cdot u'(x)$ |
+| the lower bound (a number) | doesn't matter for the derivative |
+
+## Check yourself
+
+Questions 1 to 4 belong to the graph of Step 1, with $g(x)=\int_0^xf(t)\,dt$.
+
+1. Find $g(5)$.
+=> $14+\frac{4+2}{2}\cdot1=17$.
+
+2. Find $g(7)$.
+=> $18-\frac12\cdot1\cdot1=17.5$.
+
+3. Find $g'(1)$.
+=> $f(1)=3$.
+
+4. Now $k(x)=\int_2^xf(t)\,dt$. Find $k(6)$.
+=> $8+4=12$.
+
+5. $g(x)=\int_1^x\frac{12}{t+2}\,dt$. Find $g'(4)$.
+=> $\frac{12}{6}=2$.
+
+6. $g(x)=\int_0^x(3-2\sin t)\,dt$. Find $g'\left(\frac\pi2\right)$.
+=> $3-2=1$.
+
+7. $g(x)=\int_{-5}^x(t^2-7t)\,dt$. Find $g'(2)$.
+=> $4-14=-10$.
+
+8. $F(x)=\int_0^{4x}\sqrt{1+t}\,dt$. Find $F'(x)$.
+=> $4\sqrt{1+4x}$.
+
+9. $F(x)=\int_3^{x^2}\sin t\,dt$. Find $F'(x)$.
+=> $2x\sin(x^2)$.
+
+10. $F(x)=\int_1^{\ln x}e^t\,dt$. Find $F'(x)$.
+=> $e^{\ln x}\cdot\frac1x=x\cdot\frac1x=1$.
+
+11. $F(x)=\int_0^{\sin x}5t\,dt$. Find $F'(x)$.
+=> $5\sin x\cos x$.
+
+12. $g(x)=\int_0^xf(t)\,dt$, $f(4)=-3$. Does $g$ rise or fall at 4?
+=> $g'(4)=-3$: it falls.
+
+13. $c(t)$ is the number of new cases per day, $C(x)=\int_0^xc(t)\,dt$. What is $C(30)$, and what is $C'(30)$?
+=> $C(30)$: all cases of the first 30 days. $C'(30)=c(30)$: the new cases per day on day 30.
+
+14. In machine learning $P(x)=\int_{-\infty}^xp(t)\,dt$ is the probability of a value below $x$. What is $P'(x)$?
+=> $p(x)$, the density.
+
+15. $g(x)=\int_2^x(t^2+1)\,dt$. Choose everything that is true. (a) $g(2)=0$ (b) $g'(x)=2x$ (c) $g'(x)=x^2+1$ (d) $g'(3)=10$ (e) $g'(x)=x^2+1-5$
+=> (a), (c) and (d). In (b) the inside was differentiated, in (e) the lower bound was subtracted.
+
+16. Find the mistake. “$\frac{d}{dx}\int_0^{x^3}\cos t\,dt=\cos(x^3)$.”
+=> The factor $3x^2$ is missing: $3x^2\cos(x^3)$.
+
+17. **Mixed review (unit 6, lesson 5).** Which integral is $\lim_{n\to\infty}\sum_{i=1}^{n}\left(3+\frac{2i}{n}\right)^2\cdot\frac2n$?
+=> $\int_3^5x^2\,dx$.
+
+**Ready for the practice sets?** The exercises are **Functions defined by definite integrals (accumulation functions)**, **Finding derivative with fundamental theorem of calculus** and the same with **chain rule**. If questions 1, 6 and 9 went well, go ahead.

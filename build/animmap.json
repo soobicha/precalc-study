@@ -677,5 +677,85 @@
 "c4-8": [
 "uc4l8_moves",
 "uc4l8_interest"
+],
+"c5-1": [
+"uc5l1_slide",
+"uc5l1_car"
+],
+"c5-2": [
+"uc5l2_open",
+"uc5l2_rule"
+],
+"c5-3": [
+"uc5l3_walk",
+"uc5l3_chart"
+],
+"c5-4": [
+"uc5l4_test",
+"uc5l4_powers"
+],
+"c5-5": [
+"uc5l5_table",
+"uc5l5_walk"
+],
+"c5-6": [
+"uc5l6_slopes",
+"uc5l6_sort"
+],
+"c5-7": [
+"uc5l7_chart",
+"uc5l7_touch"
+],
+"c5-8": [
+"uc5l8_why",
+"uc5l8_zero"
+],
+"c5-9": [
+"uc5l9_build",
+"uc5l9_from"
+],
+"c5-10": [
+"uc5l10_scan",
+"uc5l10_match"
+],
+"c5-11": [
+"uc5l11_box",
+"uc5l11_wire"
+],
+"c5-12": [
+"uc5l12_walk",
+"uc5l12_lines"
+],
+"c5-13": [
+"uc5l13_scan",
+"uc5l13_count"
+],
+"c6-1": [
+"uc6l1_fill",
+"uc6l1_pieces"
+],
+"c6-2": [
+"uc6l2_kinds",
+"uc6l2_more"
+],
+"c6-3": [
+"uc6l3_loop",
+"uc6l3_mean"
+],
+"c6-4": [
+"uc6l4_ith",
+"uc6l4_match"
+],
+"c6-5": [
+"uc6l5_limit",
+"uc6l5_back"
+],
+"c6-6": [
+"uc6l6_sweep",
+"uc6l6_edge"
+],
+"c6-7": [
+"uc6l7_pair",
+"uc6l7_level"
 ]
 }

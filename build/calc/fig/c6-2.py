@@ -1,0 +1,15 @@
+f=lambda x:x*x/2+1
+s=dict(step=1,ystep=2)
+fig(1,'idea','Four rectangles instead of the region under the curve.',[P((0,4.9),(0,10.4),None,**s).area(f,0,4,'#8a8a8a').bars(f,0,4,4,'left').f(f,B,0,4.15,lw=3)],w=5.8,h=3.7)
+fig(2,'leftright','Left sum 11, right sum 19. The exact area lies between.',[P((0,4.9),(0,10.4),'left sum: 11',**s).bars(f,0,4,4,'left').f(f,B,0,4.15,lw=3).op(lambda ax:ax.plot([0,1,2,3],[f(i) for i in range(4)],'o',color='#c0392b',ms=8,zorder=9)),P((0,4.9),(0,10.4),'right sum: 19',**s).bars(f,0,4,4,'right').f(f,B,0,4.15,lw=3).op(lambda ax:ax.plot([1,2,3,4],[f(i) for i in range(1,5)],'o',color='#c0392b',ms=8,zorder=9))],w=9.2,h=3.7)
+t=P((0,6.9),(0,9.4),None,step=1,ystep=2)
+for a,b,y,c in((0,2,7,'#cfe2f5'),(2,5,3,'#dcefdc'),(5,6,8,'#fbe3cd')): t.rect(a,0,b-a,y,c,K,1.6)
+for x,y,l,dx,ha in((0,4,'4',9,'left'),(2,7,'7',7,'left'),(5,3,'3',-7,'right'),(6,8,'8',7,'left')): t.pt(x,y,l,c=R,dx=dx,dy=7,ha=ha)
+t.txt(1,3.2,'$2\\cdot7$',fs=15).txt(3.5,1.4,'$3\\cdot3$',fs=15).txt(5.5,3.6,'$1\\cdot8$',fs=14)
+fig(3,'table','A right sum with three different widths: $14+9+8=31$.',[t],w=6,h=3.6)
+g=lambda x:.9+.32*x*x; q=lambda x:6.3-.33*x*x
+def m(t,fn,rule): return P((0,4.6),(0,7),t,axes=False).bars(fn,0,4,3,rule).f(fn,B,0,4,lw=3).seg((0,0),(4.4,0),K,1.5)
+fig(4,'over','One rectangle is enough to see it.',[m('rising, left:\ntoo small',g,'left'),m('rising, right:\ntoo large',g,'right'),m('falling, left:\ntoo large',q,'left'),m('falling, right:\ntoo small',q,'right')],w=10,h=3.1)
+tr=P((0,4.9),(0,10.4),'trapezoids: 15',**s)
+for i in range(4): tr.poly([(i,0),(i+1,0),(i+1,f(i+1)),(i,f(i))],'#dcefdc',G,1.6)
+fig(5,'midtrap','Both are close to the exact area 14.67.',[P((0,4.9),(0,10.4),'midpoints: 14.5',**s).bars(f,0,4,4,'mid').f(f,B,0,4.15,lw=3).op(lambda ax:ax.plot([.5,1.5,2.5,3.5],[f(i+.5) for i in range(4)],'o',color='#c0392b',ms=8,zorder=9)),tr.f(f,B,0,4.15,lw=3)],w=9.2,h=3.7)

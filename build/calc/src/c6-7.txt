@@ -1,0 +1,205 @@
+Calculus 1, unit 6, lesson 7 from scratch: reading the area function from the graph of $f$
+You see the graph of $f$. You are asked about $g(x)=\int_0^xf(t)\,dt$: does it rise, where is its maximum, how does it bend? You don't need a formula and hardly any area. You need unit 5 and one sentence from lesson 6.6.
+
+The one idea behind the whole lesson: **$f$ is the derivative of $g$. So everything you know about “$g'$ and $g$” from unit 5 holds for “$f$ and $g$”.**
+
+**Where you will use this.** The curve of new cases per day is $f$, the total number is $g$. “The total still rises, but more slowly” is a statement about $g$, and you read it from $f$: positive, but falling.
+
+@fig pair | Above the graph of f, below the graph of g. Three dashed lines join them: where f is 0, g has a maximum or minimum. Where f has its low point, g has an inflection point.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $g(x)=\int_0^xf(t)\,dt$. What is $g'(x)$?
+
+(b) $h'(x)>0$ on an interval. What does $h$ do there?
+
+(c) $h'$ goes from positive to negative at 3. What does $h$ have there?
+
+(d) $h'$ is increasing. How is $h$ bent?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $f(x)$. Lesson 6.6.
+=> (b) It increases. Lesson 5.3.
+=> (c) A relative maximum. Lesson 5.4.
+=> (d) Concave up. Lesson 5.6.
+
+## Step 1. The dictionary
+
+In unit 5 you had the pair $g'$ and $g$. Now $g'$ has the name $f$. That is all that changes.
+
+| On the graph of $f$ you see | So $g$ |
+| --- | --- |
+| $f$ is positive (above the axis) | is increasing |
+| $f$ is negative (below the axis) | is decreasing |
+| $f$ crosses the axis from above to below | has a relative maximum |
+| $f$ crosses the axis from below to above | has a relative minimum |
+| $f$ is increasing | is concave up |
+| $f$ is decreasing | is concave down |
+| $f$ has a relative maximum or minimum | has an inflection point |
+
+The first four lines ask **where** $f$ is: above or below the axis. The last three ask **how $f$ runs**: up or down.
+
+?? $f$ is negative and increasing on an interval. What does $g$ do?
+=> It decreases ($f$ negative) and is concave up ($f$ increasing).
+
+## Step 2. Rising and falling: look at the sign of $f$
+
+Here is our example, $f(t)=3\cos\left(\frac{\pi t}{4}\right)$ from 0 to 8. (The angle is in radians. You only need the picture.)
+
+@fig sign | The graph of f. It is positive from 0 to 2, negative from 2 to 6, positive from 6 to 8. The areas are blue above and red below the axis.
+
+- From 0 to 2, $f$ is positive. Area is added. $g$ rises.
+- From 2 to 6, $f$ is negative. Area is taken away. $g$ falls.
+- From 6 to 8, $f$ is positive again. $g$ rises.
+
+So $g$ has a relative maximum at 2 and a relative minimum at 6.
+
+!! the slope of $f$ doesn't matter here. | From 0 to 2 the curve of $f$ goes **down**. But $g$ still rises, because $f$ is above the axis. Money still comes in, only less every day.
+
+?? From 4 to 6 the graph of $f$ goes up. Does $g$ rise there?
+=> No. $f$ is negative there. $g$ falls, only more and more slowly.
+
+## Step 3. The bend: look at whether $f$ rises or falls
+
+$g''=f'$. So the bend of $g$ comes from the direction of $f$:
+
+- From 0 to 4, $f$ goes down. $g$ is concave down.
+- From 4 to 8, $f$ goes up. $g$ is concave up.
+- At 4, $f$ has its lowest point. There $g$ has an **inflection point**.
+
+@anim uc6l7_pair | **Watch it move: two graphs with one edge.** | The edge runs from 0 to 8. Above, areas are added or taken away. Below, the graph of g appears with maximum at 2, inflection point at 4 and minimum at 6
+
+?? $f$ has a relative maximum at 5, and $f(5)=2$. What does $g$ have at 5? A maximum?
+=> No, an inflection point. $f(5)=2$ is not 0, so $g$ still rises there, and in fact at its fastest.
+
+## Step 4. Crossing or only touching
+
+A graph of $f$ can touch the axis without crossing it.
+
+@fig touch | Left: f crosses the axis at c, and g has a minimum. Right: f touches the axis at c from above, and g has only a flat place with an inflection point.
+
+On the right $f(c)=0$, but $f$ is positive before **and** after. So $g$ rises, is flat for a moment and rises again. No maximum, no minimum. But $f$ has a minimum at $c$, so $g$ has an inflection point there.
+
+!! $f(c)=0$ is not enough. | For a maximum or minimum of $g$ the sign of $f$ must **change**. That is the same rule as in lesson 5.4.
+
+?? $f$ touches the axis at 3 from **below**. What does $g$ have at 3?
+=> $f$ is negative on both sides. $g$ falls, is flat for a moment and falls again. It has an inflection point ($f$ has a relative maximum there), but no extremum.
+
+## Step 5. Choosing the reason
+
+The practice set asks: “What is an appropriate **calculus-based justification** for the fact that $g$ …?” All three answers may be true sentences about $f$. Only one of them is the **reason**.
+
+**Example.** $f$ is positive, increasing and concave up everywhere.
+
+| Fact about $g$ | Reason |
+| --- | --- |
+| $g$ is increasing | $f$ is **positive** |
+| $g$ is concave up | $f$ is **increasing** |
+| – | “$f$ is concave up” is true, but says nothing about these two facts |
+
+@fig reason | Two questions, two reasons. g increasing: is f above the axis? g concave up: does f go up?
+
+!! the same word is the trap. | “$g$ is increasing because $f$ is increasing” sounds right and is wrong. “$g$ is concave up because $f$ is concave up” is wrong as well. The reason is always **one level down**: increasing ← positive, concave up ← increasing.
+
+@anim uc6l7_level | **Watch it move: one level down.** | A ladder with three rungs: concave up, increasing, positive. The property of g steps down one rung and becomes the property of f
+
+?? $g$ is concave **down** on an interval. Which property of $f$ is the reason?
+=> $f$ is decreasing.
+
+## Step 6. Is $g$ positive? That is a question about area
+
+“Is $g(5)$ positive?” is another kind of question. Here you need the area, not the height of $f$ at 5.
+
+In our example the positive area from 0 to 2 and the negative one from 2 to 4 are equally large. So:
+
+$$ g(2)>0,\qquad g(4)=0,\qquad g(6)<0,\qquad g(8)=0
+
+$g(3)$ is positive, although $f(3)$ is negative: more was collected than taken away.
+
+@fig area | The areas of f with their sizes: plus 3.8 from 0 to 2, minus 7.6 from 2 to 6, plus 3.8 from 6 to 8. Below a number line with the values of g.
+
+**The largest value of $g$ on $[0,8]$.** Candidates (lesson 5.5): the ends 0 and 8, and the critical points 2 and 6. $g(0)=0$, $g(2)\approx3.8$, $g(6)\approx-3.8$, $g(8)=0$. The largest is $g(2)$.
+
+?? In the example, is $g(5)$ positive or negative?
+=> Negative. Up to 4 it is 0, and from 4 to 5 more is taken away.
+
+## Step 7. The practice set
+
+**Interpreting the behavior of accumulation functions.** You see a graph of $f$ without numbers and choose the reason. Do it in two steps:
+
+1. What is claimed about $g$? Increasing, concave up, extremum or inflection point?
+2. One level down:
+
+| Claim about $g$ | Look at $f$ |
+| --- | --- |
+| increasing / decreasing | positive / negative |
+| concave up / down | increasing / decreasing |
+| relative extremum | crosses the axis |
+| inflection point | has a relative extremum |
+
+## Summary
+
+| Question about $g$ | Where to look on $f$ |
+| --- | --- |
+| rising or falling? | above or below the axis |
+| maximum or minimum? | where $f$ changes its sign |
+| bent up or down? | does $f$ go up or down |
+| inflection point? | peaks and valleys of $f$ |
+| positive or negative? | total area so far |
+
+## Check yourself
+
+In all questions $g(x)=\int_0^xf(t)\,dt$.
+
+1. $f$ is positive on $(2,5)$. What does $g$ do there?
+=> It increases.
+
+2. $f$ is decreasing on $(2,5)$. What do you know about $g$ there?
+=> It is concave down.
+
+3. $f$ crosses the axis at 4 from above to below. What does $g$ have at 4?
+=> A relative maximum.
+
+4. $f$ has a relative minimum at 6. What does $g$ have at 6?
+=> An inflection point.
+
+5. $f(t)=t-3$. Where does $g$ have its minimum?
+=> At 3. $f$ goes from negative to positive there.
+
+6. $f(t)=t-3$. Is $g$ concave up or down?
+=> Up, everywhere. $f$ is increasing.
+
+7. $f(t)=(t-2)^2$. Does $g$ have an extremum at 2?
+=> No. $f$ touches the axis and stays positive. $g$ has an inflection point at 2.
+
+8. $f(t)=t^2-6t+8$. Where does $g$ have a relative maximum, where a minimum?
+=> $f=(t-2)(t-4)$. It goes from plus to minus at 2: maximum. From minus to plus at 4: minimum.
+
+9. The same $f$. Where does $g$ have an inflection point?
+=> Where $f$ has its lowest point: at 3.
+
+10. $f$ is positive and decreasing. Describe $g$.
+=> It rises, but more and more slowly. (Increasing, concave down.)
+
+11. $f$ is negative and decreasing. Describe $g$.
+=> It falls faster and faster. (Decreasing, concave down.)
+
+12. The area above the axis from 0 to 3 is 5, the area below the axis from 3 to 7 is 9. Find $g(3)$ and $g(7)$.
+=> $g(3)=5$, $g(7)=5-9=-4$.
+
+13. $r(t)$ is the number of beds that are newly taken minus the number that become free, per day. $B(x)=\int_0^xr(t)\,dt$. When is the hospital the fullest?
+=> When $r$ goes from positive to negative (or at an end of the period).
+
+14. In training, $f$ is the change of the loss per step, always negative but closer and closer to 0. What does the loss curve look like?
+=> It falls, more and more slowly. $f$ is negative and increasing: decreasing, concave up.
+
+15. $f$ is positive and increasing on an interval. Choose everything that must be true there. (a) $g$ is increasing (b) $g$ is concave up (c) $g$ has a maximum (d) $g'$ is positive (e) $g''$ is negative
+=> (a), (b) and (d). Go through all five.
+
+16. Find the mistake. “$g$ is concave up because $f$ is concave up.”
+=> The reason must be one level down: $g$ is concave up because $f$ is **increasing**.
+
+17. **Mixed review (unit 6, lesson 6).** $F(x)=\int_2^{x^3}\sqrt{1+t}\,dt$. Find $F'(x)$.
+=> $3x^2\sqrt{1+x^3}$.
+
+**Ready for the practice set?** The exercise is **Interpreting the behavior of accumulation functions**. If questions 3, 4 and 16 went well, go ahead.

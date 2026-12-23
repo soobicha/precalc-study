@@ -1,0 +1,190 @@
+Calculus 1, unit 5, lesson 2 from scratch: the extreme value theorem and critical points
+Highest and lowest: that is what most people want from calculus. The highest profit, the smallest error, the best dose. This lesson answers two questions. When is there a highest value at all? And where do you have to look for it?
+
+The one idea behind the whole lesson: **a highest or lowest point inside an interval can only be where the derivative is 0 or does not exist. These places are called critical points.**
+
+**Where you will use this.** Training a model means looking for the lowest point of a loss function. Every method for that looks for places where the derivative is 0.
+
+@fig idea | A curve with a rounded top, a rounded bottom and a sharp peak. At the rounded ones the tangent line is level, at the sharp one there is no tangent line.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the difference between $[1,4]$ and $(1,4)$?
+
+(b) What does it mean that a function is continuous?
+
+(c) Solve $x^2-5x+6=0$.
+
+(d) Differentiate $f(x)=xe^{-x}$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $[1,4]$ includes the end points 1 and 4. $(1,4)$ does not.
+=> (b) No gaps, no jumps. You can draw it without lifting the pen. See lesson 1.11.
+=> (c) $(x-2)(x-3)=0$: $x=2$ or $x=3$.
+=> (d) Product rule: $e^{-x}-xe^{-x}=e^{-x}(1-x)$. See lessons 2.10 and 3.1.
+
+## Step 1. Words: maximum, minimum, extremum
+
+**Absolute maximum** (also **global**): the highest value of all. $f(c)\ge f(x)$ for every $x$ that is allowed.
+
+**Relative maximum** (also **local**): higher than everything close by. A hilltop, but maybe not the highest one.
+
+For minimum the same with “lowest”. **Extremum** means maximum or minimum. The plurals are maxima, minima, extrema.
+
+!! value or place? | “What is the maximum value?” asks for a height $y$. “Where is the maximum?” asks for an $x$. Read the question twice. It is the old question of output and input.
+
+?? $f(x)=5-(x-3)^2$. What is the maximum value, and where is it?
+=> The value is 5, at $x=3$. The square can't be negative.
+
+## Step 2. The extreme value theorem
+
+> If $f$ is **continuous** on a **closed** interval $[a,b]$, then $f$ has an absolute maximum and an absolute minimum there.
+
+It sounds like nothing. A curve from a left end to a right end, drawn in one line: of course it has a highest point. But both conditions are needed.
+
+@fig evt | Three pictures. Left: a continuous curve on a closed interval with highest and lowest point marked. Middle: a gap where the highest point should be. Right: an open interval, a rising line that never reaches its ends.
+
+**Not continuous.** The curve climbs toward the height 5, but at that place there is a hole. It reaches 4.9, 4.99, 4.999, and never 5. For each value there is a larger one. So there is no highest value.
+
+**Not closed.** $f(x)=x$ on the open interval $(1,4)$. You can take 3.9, 3.99, 3.999. The 4 itself is not allowed. No maximum and no minimum.
+
+@anim uc5l2_open | **Watch it move: closer, but never there.** | A point climbs a line toward an open end at height 4: 3.9, 3.99, 3.999. There is always a higher one. Then the end point is included and becomes the maximum
+
+The theorem is only a promise. It says that the extrema exist. It doesn't say where. That is the job of Steps 3 to 5.
+
+?? $f(x)=\frac1x$ on $[-1,1]$. Does the theorem promise a maximum?
+=> No. $f$ is not continuous at 0. And there really is no maximum: the values go to $\infty$.
+
+## Step 3. Where can a hilltop be?
+
+Stand on a rounded hilltop. Before it you went up, after it you go down. On the top itself the slope is 0.
+
+Stand on the tip of a tent. You went up, now you go down. But on the tip there is no slope: the derivative doesn't exist.
+
+There is no third way. If the slope at an inside point were a positive number, the curve would be higher a bit farther right. Then the point is no top. If it were negative, the curve would be higher a bit farther left.
+
+So every extremum **inside** the interval is at a place with $f'(c)=0$ or $f'(c)$ undefined. The only other places are the end points.
+
+@anim uc5l2_rule | **Watch it move: why the slope can't be positive.** | A point on a hill. With a positive slope a step to the right goes higher, with a negative slope a step to the left goes higher. Only at slope 0 both steps go down
+
+?? $f$ is differentiable everywhere and has a relative minimum at $x=7$. What is $f'(7)$?
+=> 0. Undefined isn't possible, because $f$ is differentiable everywhere.
+
+## Step 4. Critical points
+
+> $c$ is a **critical point** of $f$ if $c$ is in the domain of $f$ and $f'(c)=0$ or $f'(c)$ is undefined.
+
+Three checks for each candidate: is $f'$ zero? Is $f'$ undefined? **Does $f$ itself exist there?**
+
+!! critical does not mean extremum. | $f(x)=x^3$ has $f'(x)=3x^2$ and so the critical point 0. But the curve goes up before and after. It only takes a short rest. Critical points are **candidates**. The test comes in lesson 4.
+
+@fig candidates | Three pictures. Left: x³ with a level place at 0 and no extremum. Middle: |x| with a corner and a minimum. Right: 1/x² with no value at 0, so 0 is not a critical point.
+
+| $f(x)$ | $f'(x)$ | at $x=0$ | critical point? |
+| --- | --- | --- | --- |
+| $x^2$ | $2x$ | $f'=0$ | yes, a minimum |
+| $x^3$ | $3x^2$ | $f'=0$ | yes, but no extremum |
+| $\lvert x\rvert$ | $-1$ or 1 | $f'$ undefined | yes, a minimum |
+| $\frac{1}{x^2}$ | $-\frac{2}{x^3}$ | $f$ undefined | **no** |
+
+?? Is 2 a critical point of $f(x)=\frac{1}{x-2}$?
+=> No. $f'$ is undefined there, but $f$ is undefined too. 2 is not in the domain.
+
+## Step 5. Find them
+
+**A polynomial.** $f(x)=2x^3-15x^2+36x+1$. $f'(x)=6x^2-30x+36=6(x-2)(x-3)$. Defined everywhere. Critical points: 2 and 3.
+
+**With $e$.** $f(x)=xe^{-3x^2}$. Product rule, and the chain rule for the second factor:
+
+$$ f'(x)=e^{-3x^2}+x\cdot(-6x)e^{-3x^2}=e^{-3x^2}(1-6x^2)
+
+Factor out the $e$ part. **It is never 0.** So $1-6x^2=0$, and $x=\pm\frac{1}{\sqrt6}\approx\pm0.41$.
+
+**A root.** $f(x)=\sqrt{x^2+9}$. $f'(x)=\frac{x}{\sqrt{x^2+9}}$. The numerator is 0 for $x=0$. The denominator is at least 3, never 0. One critical point: 0.
+
+**A quotient.** $f(x)=\frac{x^2+3}{x-1}$. Quotient rule:
+
+$$ f'(x)=\frac{2x(x-1)-(x^2+3)}{(x-1)^2}=\frac{x^2-2x-3}{(x-1)^2}=\frac{(x-3)(x+1)}{(x-1)^2}
+
+Zero for 3 and $-1$. Undefined for 1, but $f$ is undefined there too. Critical points: 3 and $-1$ only.
+
+**A cube root.** $f(x)=x^{2/3}$. $f'(x)=\frac{2}{3\sqrt[3]{x}}$. Never 0. Undefined for 0, and $f(0)=0$ exists. So 0 is a critical point: a sharp tip.
+
+!! a quotient is 0 only if the top is 0. | Numerator = 0 gives “$f'=0$”. Denominator = 0 gives “$f'$ undefined”. They are two different searches. Do both.
+
+?? Find the critical points of $f(x)=\frac{x+2}{x-5}$.
+=> $f'(x)=\frac{(x-5)-(x+2)}{(x-5)^2}=\frac{-7}{(x-5)^2}$. Never 0. At 5 also $f$ is undefined. No critical points.
+
+## Step 6. The practice set
+
+**Find critical points:** a function, and you choose **all** critical points from a list. The choice “has no critical points” is often correct for quotients of two linear functions. Go through the whole list. Don't stop after the first hit.
+
+- Differentiate and simplify until you see factors.
+- Numerator 0? Denominator 0?
+- Cross out everything where $f$ itself doesn't exist.
+
+## Summary
+
+| Word | Meaning |
+| --- | --- |
+| absolute maximum | highest value of all |
+| relative maximum | highest value close by |
+| extreme value theorem | continuous on $[a,b]$: absolute maximum and minimum exist |
+| critical point | in the domain, and $f'=0$ or $f'$ undefined |
+| extremum inside | always at a critical point |
+| critical point | not always an extremum ($x^3$) |
+
+## Check yourself
+
+1. Find the critical points of $f(x)=x^2-8x+3$.
+=> $2x-8=0$: $x=4$.
+
+2. Of $f(x)=x^3-12x$.
+=> $3x^2=12$: $x=2$ and $x=-2$.
+
+3. Of $f(x)=3x^4-8x^3$.
+=> $12x^3-24x^2=12x^2(x-2)$: 0 and 2.
+
+4. Of $f(x)=e^{x^2-6x}$.
+=> $(2x-6)e^{x^2-6x}$: $x=3$.
+
+5. Of $f(x)=xe^{4x}$.
+=> $e^{4x}(1+4x)$: $x=-\frac14$.
+
+6. Of $f(x)=\frac{x^2}{x-3}$.
+=> $\frac{x^2-6x}{(x-3)^2}$: 0 and 6. Not 3, because $f(3)$ doesn't exist.
+
+7. Of $f(x)=x-\ln x$.
+=> $1-\frac1x=0$: $x=1$. Not 0, it is not in the domain.
+
+8. Of $f(x)=\sqrt[3]{x-2}$.
+=> $f'(x)=\frac{1}{3(x-2)^{2/3}}$ is undefined for $x=2$, and $f(2)=0$ exists. So 2.
+
+9. Of $f(x)=2x+5$.
+=> $f'(x)=2$. None.
+
+10. $f$ is continuous on $[0,10]$. What does the extreme value theorem say?
+=> There are an absolute maximum and an absolute minimum on $[0,10]$.
+
+11. Does $f(x)=x^2$ have a maximum on $(-1,2)$? A minimum?
+=> No maximum (the 4 at $x=2$ is not reached). The minimum is 0 at $x=0$.
+
+12. True or false: if $f'(c)=0$, then $f$ has an extremum at $c$.
+=> False. Example $x^3$ at 0.
+
+13. The concentration of a drug is $C(t)=6te^{-t/2}$ mg per liter. Find its critical point.
+=> $6e^{-t/2}\left(1-\frac t2\right)=0$: $t=2$ hours. (That is the time of the highest concentration.)
+
+14. The loss is $L(w)=(w-3)^2+4$. Find the critical point. Is the loss 0 there?
+=> $2(w-3)=0$: $w=3$. The loss is 4 there. The derivative is 0, not the loss.
+
+15. Choose all functions with a critical point at 0. (a) $x^4$. (b) $\frac1x$. (c) $\lvert x\rvert$. (d) $x^2+x$. (e) $\cos x$.
+=> (a), (c) and (e).
+
+16. Find the mistake. “$f(x)=\frac{x^2+8}{x-1}$ has $f'(x)=\frac{(x-4)(x+2)}{(x-1)^2}$. Critical points: 4, $-2$ and 1.”
+=> 1 is not in the domain of $f$. Only 4 and $-2$.
+
+17. **Mixed review (unit 5, lesson 1).** $f(x)=x^2+x$ on $[1,3]$. Find the number $c$ from the mean value theorem.
+=> Average $\frac{12-2}{2}=5$. $2x+1=5$, $c=2$.
+
+**Ready for the practice sets?** The exercise is **Find critical points**. If questions 6, 7 and 16 went well, go ahead.
