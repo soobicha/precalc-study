@@ -1,0 +1,186 @@
+Calculus 1, unit 4, lesson 7 from scratch: L'Hôpital's rule
+In unit 1 you met limits that gave $\frac00$. You had to factor, or use a conjugate, or a trig trick. Now derivatives help: a short rule finishes most of these limits in two lines. (The name is French and is pronounced “loh-pee-TAHL”.)
+
+The one idea behind the whole lesson: **if a limit of a quotient gives $\frac00$ or $\frac\infty\infty$, differentiate the top and the bottom separately, and take the limit again.**
+
+**Where you will use this.** To compare how fast functions grow: does $e^x$ beat $x^{100}$? Computer scientists compare the running times of algorithms this way.
+
+@fig idea | Two curves f and g that both pass through 0 at x = a, with their tangent lines. Close to a, the ratio of the heights is the ratio of the slopes.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What does $\frac00$ mean for a limit?
+
+(b) Find $\lim_{x\to2}\frac{x^2-4}{x-2}$ by factoring.
+
+(c) Find $\frac{d}{dx}\sin(3x)$ and $\frac{d}{dx}e^{2x}$.
+
+(d) What is $\lim_{x\to\infty}\frac{5}{x}$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) Not finished: the limit can be anything. See lesson 1.7.
+=> (b) $x+2$, so 4. See lesson 1.7.
+=> (c) $3\cos(3x)$ and $2e^{2x}$. See lesson 3.1.
+=> (d) 0. See lesson 1.15.
+
+## Step 1. The rule
+
+$$ \lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}
+
+It holds if two things are true:
+
+1. Both $f$ and $g$ go to 0, **or** both go to $\pm\infty$.
+2. The new limit exists (or is $\pm\infty$).
+
+$a$ can be a number or $\infty$.
+
+**First example.** $\lim_{x\to2}\frac{x^2-4}{x-2}$: gives $\frac00$. Top: $2x$. Bottom: 1. So the limit is $\frac{4}{1}=4$. The same as by factoring.
+
+**Second.** $\lim_{x\to0}\frac{\sin x}{x}$: $\frac00$. $\frac{\cos x}{1}\to1$. In unit 1 this needed the squeeze theorem.
+
+!! this is not the quotient rule. | You are not differentiating the quotient. Top and bottom are differentiated each for itself. No square below, no minus.
+
+@anim uc4l7_ratio | **Watch it move: heights and slopes.** | For f = sin 3x and g = x a vertical line moves toward 0. The ratio of the two heights is shown: 0.47, 1.99, 2.61, 3.00, and it goes to the ratio of the slopes, 3
+
+?? Find $\lim_{x\to0}\frac{\sin(5x)}{2x}$.
+=> $\frac00$. $\frac{5\cos(5x)}{2}\to\frac52$.
+
+## Step 2. Why it works
+
+Let $f(a)=0$ and $g(a)=0$. Close to $a$ each function is almost its tangent line (lesson 4.6): $f(x)\approx f'(a)(x-a)$ and $g(x)\approx g'(a)(x-a)$. So
+
+$$ \frac{f(x)}{g(x)}\approx\frac{f'(a)(x-a)}{g'(a)(x-a)}=\frac{f'(a)}{g'(a)}
+
+The step $x-a$ cancels. What is left is the ratio of the slopes. That is a proof for the case that $f'(a)$ and $g'(a)$ exist and $g'(a)\neq0$. The general proof is longer.
+
+It also shows why the condition is needed: if $f(a)$ is not 0, the height does not come only from the slope.
+
+?? $f(3)=g(3)=0$, $f'(3)=8$, $g'(3)=-2$. Find $\lim_{x\to3}\frac{f(x)}{g(x)}$.
+=> $-4$.
+
+## Step 3. Test first, every time
+
+$$ \lim_{x\to0}\frac{x+4}{\cos x}
+
+Put 0 in: $\frac41=4$. Done. With the rule you would get $\frac{1}{-\sin x}$, which has no limit at 0. The rule must not be used here.
+
+!! no $\frac00$, no rule. | Write “$\frac00$” next to the limit before you differentiate. If you can't write it, you may not use the rule.
+
+@fig test | A decision chart: put the number in. A number: done. 0/0 or infinity over infinity: L'Hôpital, then test again. Number over 0: no limit or infinite.
+
+?? Can you use the rule for $\lim_{x\to1}\frac{\ln x}{x^2}$?
+=> No: $\frac{0}{1}=0$. The limit is 0.
+
+## Step 4. More than once
+
+$$ \lim_{x\to0}\frac{1-\cos x}{x^2}\qquad\left(\tfrac00\right)
+
+$$ =\lim_{x\to0}\frac{\sin x}{2x}\qquad\left(\tfrac00\text{ again}\right)
+
+$$ =\lim_{x\to0}\frac{\cos x}{2}=\frac12
+
+Test after every round. Stop as soon as the form isn't $\frac00$ or $\frac\infty\infty$ any more.
+
+@anim uc4l7_rounds | **Watch it move: round after round.** | The limit of (e^x − 1 − x)/x² is treated: test, differentiate, test, differentiate, result one half
+
+?? Find $\lim_{x\to0}\frac{e^x-1-x}{x^2}$.
+=> $\frac{e^x-1}{2x}$, again $\frac00$; $\frac{e^x}{2}\to\frac12$.
+
+## Step 5. Infinity over infinity
+
+$$ \lim_{x\to\infty}\frac{5x^2-3x}{2x^2+7}=\lim_{x\to\infty}\frac{10x-3}{4x}=\lim_{x\to\infty}\frac{10}{4}=\frac52
+
+You knew that already from unit 1: compare the highest powers. For these the old way is faster. The rule shows its strength with other functions:
+
+$$ \lim_{x\to\infty}\frac{4x^3}{e^x}\to\frac{12x^2}{e^x}\to\frac{24x}{e^x}\to\frac{24}{e^x}\to0
+
+After three rounds the power is a constant, and $e^x$ is still there. So $e^x$ beats every power. And $\ln x$ loses against every positive power:
+
+$$ \lim_{x\to\infty}\frac{\ln x}{\sqrt x}=\lim_{x\to\infty}\frac{1/x}{1/(2\sqrt x)}=\lim_{x\to\infty}\frac{2}{\sqrt x}=0
+
+@fig race | The curves ln x, √x, x² and e^x up to x = 6. e^x is far above all others, ln x is lowest.
+
+?? Find $\lim_{x\to\infty}\frac{x^2}{\ln x}$.
+=> $\frac{2x}{1/x}=2x^2\to\infty$.
+
+## Step 6. Bring it into the right form first
+
+$\lim_{x\to1}\left(\frac{x}{x-1}-\frac{1}{\ln x}\right)$ gives “$\infty-\infty$”. That is not a quotient. Common denominator:
+
+$$ \frac{x\ln x-(x-1)}{(x-1)\ln x}\qquad\left(\tfrac00\right)
+
+Top: $\ln x+1-1=\ln x$. Bottom: $\ln x+\frac{x-1}{x}$. Again $\frac00$. Once more: $\frac{1/x}{1/x+1/x^2}\to\frac12$.
+
+**A product:** $\lim_{x\to0^+}x\ln x$ is “$0\cdot(-\infty)$”. Write it as $\frac{\ln x}{1/x}$. Now $\frac{1/x}{-1/x^2}=-x\to0$.
+
+?? Find the number $k$ with $\lim_{x\to0}\frac{\sqrt{9+x}-\sqrt{9-kx}}{x}=1$.
+=> $\frac{1}{2\sqrt{9+x}}+\frac{k}{2\sqrt{9-kx}}\to\frac{1+k}{6}=1$, so $k=5$.
+
+## Step 7. The practice sets
+
+- **L'Hôpital's rule: 0/0** and **$\frac\infty\infty$:** test, differentiate, test. Don't forget the inner derivatives.
+- One of the choices is often what you get if you stop too early or go one round too far.
+
+## Summary
+
+| After putting in | do |
+| --- | --- |
+| a number | that is the limit |
+| $\frac00$ or $\frac{\infty}{\infty}$ | differentiate top and bottom, test again |
+| number over 0 | no L'Hôpital: the limit is infinite or doesn't exist |
+| $\infty-\infty$, $0\cdot\infty$ | first make one quotient |
+
+## Check yourself
+
+1. $\lim_{x\to0}\frac{e^{3x}-1}{x}$
+=> 3.
+
+2. $\lim_{x\to1}\frac{\ln x}{x-1}$
+=> 1.
+
+3. $\lim_{x\to0}\frac{x^2+3x}{\sin(2x)}$
+=> $\frac{2x+3}{2\cos2x}\to\frac32$.
+
+4. $\lim_{x\to\pi}\frac{\sin x}{x-\pi}$
+=> $\cos\pi=-1$.
+
+5. $\lim_{x\to0}\frac{\cos x}{x+1}$
+=> Just put in: 1.
+
+6. $\lim_{x\to0}\frac{x-\sin x}{x^3}$
+=> $\frac{1-\cos x}{3x^2}\to\frac{\sin x}{6x}\to\frac{\cos x}{6}\to\frac16$.
+
+7. $\lim_{x\to\infty}\frac{3x+1}{e^{x}}$
+=> $\frac{3}{e^x}\to0$.
+
+8. $\lim_{x\to\infty}\frac{\ln x}{x}$
+=> 0.
+
+9. $\lim_{x\to\infty}\frac{e^{2x}}{x^2}$
+=> $\frac{2e^{2x}}{2x}\to\frac{4e^{2x}}{2}\to\infty$.
+
+10. $\lim_{x\to4}\frac{\sqrt x-2}{x-4}$
+=> $\frac{1}{2\sqrt x}\to\frac14$.
+
+11. $\lim_{x\to0}\frac{\arctan(2x)}{x}$
+=> $\frac{2}{1+4x^2}\to2$.
+
+12. $\lim_{x\to\infty}x\,e^{-x}$
+=> $\frac{x}{e^x}\to0$.
+
+13. A growth model gives $N(r)=\frac{e^{5r}-1}{r}$ people for the rate $r$. What does it give for $r\to0$?
+=> $\frac{5e^{5r}}{1}\to5$: no growth, one per year for 5 years.
+
+14. One algorithm needs $n\ln n$ steps, another $n^2$. Find $\lim_{n\to\infty}\frac{n\ln n}{n^2}$ and say what it means.
+=> $\frac{\ln n}{n}\to0$: for large $n$ the first one is much faster. This is the reason why sorting algorithms with $n\ln n$ steps are used.
+
+15. Choose all limits for which L'Hôpital's rule may be used directly. (a) $\lim_{x\to0}\frac{\tan x}{x}$. (b) $\lim_{x\to0}\frac{x+1}{x}$. (c) $\lim_{x\to\infty}\frac{x^2}{e^x}$. (d) $\lim_{x\to3}\frac{x-3}{x+3}$. (e) $\lim_{x\to1}\frac{x^5-1}{x-1}$.
+=> (a), (c) and (e).
+
+16. Find the mistake. “$\lim_{x\to0}\frac{x^2}{x+1}=\lim_{x\to0}\frac{2x}{1}=0$. The rule works.”
+=> The rule must not be used: putting in gives $\frac01=0$. The same number is luck here. With $\frac{x^2+x+3}{x+1}$ the rule would give 1 instead of 3.
+
+17. **Mixed review (unit 4, lesson 6).** $f(1)=4$, $f'(1)=-2$. Approximate $f(1.05)$.
+=> 3.9.
+
+**Ready for the practice sets?** The exercises are **L'Hôpital's rule: 0/0** and **L'Hôpital's rule: $\frac\infty\infty$**. If questions 5, 6 and 15 went well, go ahead.

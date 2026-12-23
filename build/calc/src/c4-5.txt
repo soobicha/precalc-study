@@ -1,0 +1,203 @@
+Calculus 1, unit 4, lesson 5 from scratch: solving related rates problems
+Now the complete problems: ladders, cars, a cone full of water, a shadow. They look very different, but every one is solved with the same six steps.
+
+The one idea behind the whole lesson: **draw, name, connect, differentiate, put in, answer. In this order, every time.**
+
+**Where you will use this.** You'll rarely need a sliding ladder in your work. But turning a text into variables, an equation and an answer with a unit is exactly what modeling is. And lesson 5 of this unit is known as one of the hardest of Calculus 1, so take your time.
+
+@fig idea | The six steps as a chain of boxes: draw, name, connect, differentiate, put in, answer. A bracket shows that numbers are put in only after differentiating.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Differentiate $x^2+y^2=100$ with respect to $t$.
+
+(b) A right triangle has the legs 7 and 24. How long is the long side?
+
+(c) Two triangles are similar. What is equal in both?
+
+(d) Find $\sec^2\frac\pi4$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$. See lesson 4.4.
+=> (b) $\sqrt{49+576}=25$. See Step 2.
+=> (c) The angles, and the ratios of the sides. See Step 5.
+=> (d) $\frac{1}{(\sqrt2/2)^2}=2$. See Step 6.
+
+## Step 1. One rate: circle, square, cube
+
+**The radius of a circle shrinks at 6 m per minute. How fast does the area change when $r=10$ m?**
+
+- Connect: $A=\pi r^2$.
+- Differentiate: $\frac{dA}{dt}=2\pi r\frac{dr}{dt}$.
+- Put in: $2\pi\cdot10\cdot(-6)=-120\pi$ m$^2$ per minute.
+
+Among the wrong choices you'd find $-100\pi$ (that is $-\pi r^2$, the area) and $-36\pi$ (the rate squared).
+
+?? The side of a cube grows at 0.5 cm per minute. How fast does the volume grow at $s=4$ cm?
+=> $3s^2\frac{ds}{dt}=3\cdot16\cdot0.5=24$ cm$^3$ per minute.
+
+## Step 2. The ladder
+
+**A 25 m ladder leans on a wall. Its foot slides away from the wall at 3 m per minute. How fast does the top slide down when it is 7 m above the ground?**
+
+- Draw and name: $x$ is the distance of the foot, $y$ the height of the top. The ladder stays 25.
+- Connect: $x^2+y^2=625$.
+- Differentiate: $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$. The 625 is constant, so its rate is 0.
+- What is $x$? From the equation: $x^2=625-49=576$, $x=24$.
+- Put in: $2\cdot24\cdot3+2\cdot7\cdot\frac{dy}{dt}=0$, so $\frac{dy}{dt}=-\frac{144}{14}=-\frac{72}7\approx-10.3$ m per minute.
+
+The minus says: downward. It makes sense.
+
+@anim uc4l5_ladder | **Watch it move: the ladder slides.** | The foot of a 25 m ladder moves away from the wall at an even speed. The top falls slowly at first and then faster and faster; the rate dy/dt is shown
+
+!! the missing length comes from the equation, not from the derivative. | You need $x=24$ before you can put anything in. Forgetting this step is the most common reason for getting stuck.
+
+?? Same ladder, same speed of the foot. How fast does the top fall when the foot is 15 m from the wall?
+=> $y=20$: $2\cdot15\cdot3+2\cdot20\frac{dy}{dt}=0$, $-\frac{90}{40}=-2.25$ m per minute.
+
+## Step 3. Two cars
+
+**Two cars drive toward a crossing at a right angle. The first is 0.6 km away and drives at 40 km per hour, the second is 0.8 km away and drives at 90 km per hour. How fast does the distance between them change?**
+
+- $x=0.6$, $\frac{dx}{dt}=-40$; $y=0.8$, $\frac{dy}{dt}=-90$. Toward the crossing: the distances get **smaller**, so both rates are negative.
+- $x^2+y^2=d^2$, so $d=1$ now.
+- $2x\frac{dx}{dt}+2y\frac{dy}{dt}=2d\frac{dd}{dt}$. Divide by 2 and put in: $0.6\cdot(-40)+0.8\cdot(-90)=1\cdot\frac{dd}{dt}$.
+- $\frac{dd}{dt}=-24-72=-96$ km per hour.
+
+A wrong answer you'll be offered: $\sqrt{40^2+90^2}\approx98.5$. Pythagoras holds for the **distances**, not for the speeds.
+
+?? You stand 12 m east of a crossing. A bike drives north from the crossing at 5 m/s and is 9 m away from it. How fast does its distance from you grow?
+=> You don't move: $2\cdot9\cdot5=2\cdot15\cdot\frac{dd}{dt}$, so 3 m/s.
+
+## Step 4. Water in a cone
+
+**A cone-shaped cup is 4 cm high and 4 cm wide at the top. Water runs in at 2 cm$^3$ per second. How fast does the water rise when it is 3 cm deep?**
+
+The volume is $V=\frac13\pi r^2h$: three quantities change. You know nothing about the rate of $r$. So get rid of $r$ **before** you differentiate. The water has the same shape as the cup: width = height, so $r=\frac h2$.
+
+$$ V=\frac13\pi\left(\frac h2\right)^2h=\frac{\pi}{12}h^3
+
+$$ \frac{dV}{dt}=\frac{\pi}{12}\cdot3h^2\cdot\frac{dh}{dt}=\frac{\pi}{4}h^2\frac{dh}{dt}
+
+Put in: $2=\frac\pi4\cdot9\cdot\frac{dh}{dt}$, so $\frac{dh}{dt}=\frac{8}{9\pi}\approx0.283$ cm per second.
+
+@fig cone | A cone-shaped cup with water, seen from the side. The cup has height 4 and radius 2, the water has the depth h and the radius r. The two right triangles are similar, so r/h = 2/4.
+
+@anim uc4l5_cone | **Watch it move: even flow, slower and slower rise.** | Water runs into the cone at a constant rate. The level rises fast at the tip and slowly near the top; the rate dh/dt is shown
+
+?? In the same cup: how fast does the water rise at a depth of 1 cm?
+=> $2=\frac\pi4\frac{dh}{dt}$: $\frac8\pi\approx2.55$ cm per second.
+
+## Step 5. The shadow
+
+**A lamp hangs 6 m above the ground. A person 2 m tall walks away from it at 1.5 m per second. How fast does the tip of the shadow's length $s$ grow?**
+
+$x$ is the distance of the person from the lamp post, $s$ the length of the shadow. The large triangle (height 6, base $x+s$) and the small one (height 2, base $s$) are similar:
+
+$$ \frac{6}{x+s}=\frac2s,\qquad6s=2x+2s,\qquad s=\frac x2
+
+$\frac{ds}{dt}=\frac12\cdot1.5=0.75$ m per second. First simplify, then differentiate: that saves the quotient rule.
+
+@fig shadow | A lamp post 6 m high, a person 2 m tall at the distance x and the shadow of length s behind the person. A ray of light from the lamp over the head to the tip of the shadow makes two similar triangles.
+
+?? The tip of the shadow is at the distance $x+s$ from the post. How fast does it move?
+=> $1.5+0.75=2.25$ m per second.
+
+## Step 6. An angle changes
+
+**A balloon rises straight up. You stand 500 m from the starting place and measure the angle $\theta=\frac\pi4$. It grows at 0.2 radians per minute. How fast does the balloon rise?**
+
+$$ \tan\theta=\frac{h}{500},\qquad\sec^2\theta\cdot\frac{d\theta}{dt}=\frac1{500}\cdot\frac{dh}{dt}
+
+$\sec^2\frac\pi4=2$, so $\frac{dh}{dt}=500\cdot2\cdot0.2=200$ m per minute.
+
+!! angles in radians. | The derivative rules for sine, cosine and tangent hold only in radians. 0.2 is an angle in radians, about 11°.
+
+?? The angle grows at 0.1 radians per minute when $\theta=0$. How fast does the balloon rise then?
+=> $\sec^20=1$: $500\cdot0.1=50$ m per minute.
+
+## Step 7. From one rate over a hidden quantity to another
+
+**The surface of a cube grows at 24 m$^2$ per hour. How fast does the volume grow when the surface is 54 m$^2$?** The bridge is the side $s$.
+
+1. $6s^2=54$, so $s=3$.
+2. $S=6s^2$: $\frac{dS}{dt}=12s\frac{ds}{dt}$, $24=36\frac{ds}{dt}$, $\frac{ds}{dt}=\frac23$.
+3. $V=s^3$: $\frac{dV}{dt}=3s^2\frac{ds}{dt}=27\cdot\frac23=18$ m$^3$ per hour.
+
+Two related rates problems in a row. All problems of the advanced practice set are built like this.
+
+?? The circumference of a circle grows at $4\pi$ m per hour and is $20\pi$ m now. How fast does the area grow?
+=> $r=10$, $\frac{dr}{dt}=2$; $2\pi\cdot10\cdot2=40\pi$ m$^2$ per hour.
+
+## Step 8. The practice sets
+
+- **Related rates intro:** circle and square, one rate.
+- **Related rates (multiple rates):** rectangle and triangle: product rule, watch the signs.
+- **Related rates (Pythagorean theorem):** ladder, cars, a fixed corner.
+- **Related rates (advanced):** Step 7. The formulas for spheres and cylinders are given.
+
+## Summary
+
+| Step | Question to yourself |
+| --- | --- |
+| 1 draw | what does it look like at this moment? |
+| 2 name | what changes (letter), what stays (number)? |
+| 3 connect | which equation has only these letters? Can I get rid of one? |
+| 4 differentiate | did every changing letter get its own rate? |
+| 5 put in | is a length still missing? Signs of the rates? |
+| 6 answer | does the sign make sense? Unit? |
+
+## Check yourself
+
+1. The side of a square grows at 3 cm/s. How fast does the area grow at $s=7$ cm?
+=> 42 cm$^2$ per second.
+
+2. The radius of a circle shrinks at 2 m/h. How fast does the area change at $r=5$ m?
+=> $-20\pi$ m$^2$ per hour.
+
+3. A rectangle: height 4 cm growing at 5 cm/h, width 9 cm shrinking at 2 cm/h. Rate of the area?
+=> $5\cdot9+4\cdot(-2)=37$ cm$^2$ per hour.
+
+4. A 13 m ladder: the foot is 5 m from the wall and slides at 2 m/min. Rate of the height?
+=> $y=12$: $-\frac{5\cdot2}{12}=-\frac56$ m per minute.
+
+5. Same ladder: when is $\left\lvert\frac{dy}{dt}\right\rvert$ equal to $\frac{dx}{dt}$?
+=> When $x=y$: the ladder stands at 45°.
+
+6. Two boats leave a harbor, one north at 6 km/h, one east at 8 km/h. How fast does their distance grow after 1 hour?
+=> $6\cdot6+8\cdot8=10\cdot\frac{dd}{dt}$: 10 km/h.
+
+7. A sphere has $V=\frac43\pi r^3$. Air goes in at 36$\pi$ cm$^3$/s. How fast does $r$ grow at $r=3$ cm?
+=> $4\pi\cdot9\cdot\frac{dr}{dt}=36\pi$: 1 cm per second.
+
+8. The area of the triangle under a 5 m ladder is $A=\frac12xy$. The foot is 4 m from the wall and slides at 3 m/min. Rate of $A$?
+=> $y=3$, $\frac{dy}{dt}=-4$; $\frac12(3\cdot3+4\cdot(-4))=-3.5$ m$^2$ per minute.
+
+9. Sand forms a cone with $h=r$ all the time. It falls at 4 m$^3$/min. How fast does the height grow at $h=2$ m?
+=> $V=\frac\pi3h^3$, $4=\pi\cdot4\frac{dh}{dt}$: $\frac1\pi\approx0.318$ m per minute.
+
+10. A lamp is 5 m high, a child 1 m tall. The child walks away at 2 m/s. How fast does the shadow grow?
+=> $\frac5{x+s}=\frac1s$, $s=\frac x4$: 0.5 m/s.
+
+11. A 10 m ladder makes the angle $\theta$ with the ground; $x=10\cos\theta$. The foot slides away at 1 m/s. Find $\frac{d\theta}{dt}$ when the top is 6 m high.
+=> $1=-10\sin\theta\frac{d\theta}{dt}$, $\sin\theta=0.6$: $-\frac16$ radians per second.
+
+12. The perimeter of a square grows at 8 m/h and is 20 m now. How fast does the area grow?
+=> $s=5$, $\frac{ds}{dt}=2$: 20 m$^2$ per hour.
+
+13. A round tumor has the volume $V=\frac43\pi r^3$. The radius is 10 mm and grows at 0.1 mm per week. How fast does the volume grow? What would it be at 20 mm?
+=> $4\pi\cdot100\cdot0.1=40\pi\approx126$ mm$^3$ per week. At 20 mm four times as much, although the radius grows just as fast.
+
+14. A tiny network has $z=wx$, $L=z^2$. In training both $w$ and $x$ change: $w=2$, $w'=-1$, $x=3$, $x'=0.5$. Find $\frac{dL}{dt}$.
+=> $z=6$, $z'=-3+1=-2$, $\frac{dL}{dt}=2\cdot6\cdot(-2)=-24$.
+
+15. Choose all correct steps for “a 10 m ladder slides, the foot moves away at 2 m/s”. (a) $\frac{dx}{dt}=2$. (b) $x^2+y^2=10$. (c) $\frac{dy}{dt}$ is negative. (d) The rate of the 10 is 0. (e) $\frac{dy}{dt}=-2$ all the time.
+=> (a), (c) and (d).
+
+16. Find the mistake. “Ladder of 5 m, $x=3$: put it in first, $9+y^2=25$. Differentiate: $2y\frac{dy}{dt}=0$, so $\frac{dy}{dt}=0$.”
+=> $x=3$ was put in too early. $x$ changes, too: $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$.
+
+17. **Mixed review (unit 4, lesson 3).** $V(t)=100e^{-0.1t}$. Find $V'(0)$.
+=> $-10$.
+
+**Ready for the practice sets?** The exercises are the four sets **Related rates** (intro, multiple rates, Pythagorean theorem, advanced). If questions 4, 8 and 12 went well, go ahead. After it, practice quiz 2 in the app covers lessons 4 and 5.

@@ -1,0 +1,283 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 3) | Meaning, motion and other rates of change | c4-3 | c4-1 c4-2 c4-3
+> Nine questions on lessons 1 to 3. Before each calculation, ask: is an **amount** wanted, or a **rate**?
+? In words
+$A(t)$ is the area of a forest in square kilometers, $t$ years after 2010. What is the best interpretation of $A'(8)=-3$?
++ In 2018 the forest is shrinking at a rate of $3$ square kilometers per year.
+- In 2018 the forest has lost $3$ square kilometers since 2010.
+- From 2010 to 2018 the forest shrank by $3$ square kilometers per year.
+- In 2018 the forest is shrinking at a rate of $3$ square kilometers.
+* Four parts: the moment, the quantity, up or down, the number with its unit.
+= $t=8$ is the year 2018, a moment, not an interval. The unit is square kilometers per year.
+? The unit
+$P(d)$ is the water pressure in bar at a depth of $d$ meters. What is the unit of $P'(d)$?
++ bar per meter
+- meters per bar
+- bar
+- bar per second
+* Output unit per input unit.
+= The output is in bar, the input in meters.
+? What fits?
+$H(w)$ is the height of a plant in centimeters after $w$ weeks. $H(6)=20$ and $H'(6)=1.5$. Choose all that are true.
++ After $6$ weeks the plant is $20$ cm tall.
++ After $6$ weeks it is growing at $1.5$ cm per week.
++ After $7$ weeks it will probably be about $21.5$ cm tall.
+- In the first $6$ weeks it grew $1.5$ cm per week.
+- After $6$ weeks it has grown $1.5$ cm.
+* $H(6)$ is a height, $H'(6)$ is a rate at one moment.
+= The third follows from $20+1.5\cdot1$, an approximation. The average of the first 6 weeks is a different number.
+? Velocity and direction
+$x(t)=t^3-9t^2+15t$. What is $v(2)$, and in which direction does the particle move?
++ $-9$, to the left
+- $9$, to the right
+- $2$, to the right
+- $-6$, to the left
+* $v(t)=x'(t)$. Then look at the sign.
+= $v(t)=3t^2-18t+15$, $v(2)=12-36+15=-9$: left. The $2$ is the position $x(2)$, the $-6$ is the acceleration.
+! f=x**3-9*x**2+15*x; eq(diff(f,x).subs(x,2),-9); eq(f.subs(x,2),2); eq(diff(f,x,2).subs(x,2),-6)
+? Faster or slower
+$v(t)=t^2-8t+7$. Is the particle speeding up or slowing down at $t=5$?
++ slowing down
+- speeding up
+- neither
+* Find $v(5)$ and $a(5)$ and compare the signs.
+= $v(5)=25-40+7=-8$, $a(t)=2t-8$, $a(5)=2$. Different signs: slowing down.
+! v=x**2-8*x+7; eq(v.subs(x,5),-8); eq(diff(v,x).subs(x,5),2)
+? Read the graph
+The graph shows the **velocity** of an object. During which interval is it moving backward and speeding up?
+::graph {"x":[0,8.4],"y":[-3.4,3.4],"w":440,"curves":[{"f":"2.6*sin(x*3.14159265/4)","on":[0,8]}],"pts":[[2,2.6],[6,-2.6]],"alt":"A velocity graph. It rises from 0 to a high point at t = 2, falls to 0 at t = 4, falls on to a low point at t = 6 and rises back to 0 at t = 8."}
++ from $t=4$ to $t=6$
+- from $t=2$ to $t=4$
+- from $t=6$ to $t=8$
+- from $t=2$ to $t=6$
+* Backward means below the axis. Speeding up means away from the axis.
+= Below the axis is from $4$ to $8$. From $4$ to $6$ the curve moves away from the axis: speeding up. After $6$ it comes back: slowing down.
+? Total distance
+$x(t)=t^2-6t$ in meters. What is the total distance from $t=0$ to $t=5$ seconds?
+A 13
+* When is $v=0$? Find the position at the start, at the turn and at the end.
+= $v=2t-6=0$ at $t=3$. Positions: $0$, $-9$, $-5$. Distance: $9+4=13$ meters. The displacement is $-5$ meters.
+! f=x**2-6*x; eq(f.subs(x,3),-9); eq(f.subs(x,5),-5)
+? A draining pool
+$V(t)=500(1-0.02t)^2$ liters after $t$ minutes. What is the instantaneous rate of change after $25$ minutes?
++ $-10$ liters per minute
+- $125$ liters per minute
+- $-10$ minutes per liter
+- $500$ liters per minute
+* $V'(t)=500\cdot2(1-0.02t)\cdot(-0.02)$.
+= $V'(25)=-20\cdot0.5=-10$. The $125$ is the amount $V(25)$.
+! V=500*(1-x/50)**2; eq(diff(V,x).subs(x,25),-10); eq(V.subs(x,25),125)
+? Marginal cost
+$C(q)=800+6q+0.05q^2$ dollars for $q$ units. What is the marginal cost at $q=40$?
++ $10$ dollars per unit
+- $1120$ dollars
+- $28$ dollars per unit
+- $6$ dollars per unit
+* The marginal cost is $C'(q)$.
+= $C'(q)=6+0.1q$, at $40$: $10$. $\frac{C(40)}{40}=28$ is the average cost.
+! C=800+6*x+x**2/20; eq(diff(C,x).subs(x,40),10); eq(C.subs(x,40)/40,28)
+=== quiz2 | Practice quiz 2 (lessons 4 and 5) | Related rates: set up and solve | c4-5 | c4-4 c4-5
+> Eight questions on lessons 4 and 5. Paper and pencil: draw, name, connect, differentiate, put in, answer.
+? Sort it
+“The radius of a balloon grows at $2$ cm per second. At a moment $t_0$ the radius is $15$ cm. How fast does the volume grow?” Choose all correct statements.
++ $r'(t_0)=2$
++ $r(t_0)=15$
++ $V'(t_0)$ is asked, in cm³ per second.
+- $r'(t_0)=15$
+- $V(t_0)=2$
+* With “per second” it is a rate, without it a length.
+= $2$ cm per second is the rate of $r$, $15$ cm is $r$ itself. The question asks for the rate of the volume.
+? Which equation?
+A ladder of $8$ m slides. $x$ is the distance of its foot from the wall and $θ$ is its angle with the ground. You know the rate of $x$ and want the rate of $θ$. Which equation helps?
++ $\cos\theta=\frac x8$
+- $\sin\theta=\frac x8$
+- $\tan\theta=\frac x8$
+- $x^2+\theta^2=64$
+* From the angle at the ground: is $x$ opposite or next to it?
+= $x$ lies next to the angle, and $8$ is the hypotenuse: cosine.
+? Differentiate
+$V=\pi r^2h$, and both $r$ and $h$ change with time. What is $\frac{dV}{dt}$?
++ $2\pi rh\frac{dr}{dt}+\pi r^2\frac{dh}{dt}$
+- $2\pi r\frac{dr}{dt}\cdot\frac{dh}{dt}$
+- $2\pi rh\frac{dr}{dt}$
+- $2\pi rh+\pi r^2$
+* A product of two changing things: product rule. Every letter gets its own rate.
+= Derivative of $\pi r^2$ times $h$, plus $\pi r^2$ times the derivative of $h$.
+? No story
+$x^2-y^2=9$ and $\frac{dy}{dt}=5$. Find $\frac{dx}{dt}$ when $x=5$ and $y=4$.
+A 4
+* $2x\frac{dx}{dt}-2y\frac{dy}{dt}=0$.
+= $10\frac{dx}{dt}-8\cdot5=0$, so $\frac{dx}{dt}=4$.
+! eq(25-16,9); eq(Rational(2*4*5,10),4)
+? A rectangle
+The length of a rectangle grows at $4$ cm/s, the width shrinks at $3$ cm/s. Now the length is $10$ cm and the width $6$ cm. How fast does the area change?
++ $-6$ cm² per second
+- $54$ cm² per second
+- $-12$ cm² per second
+- $6$ cm² per second
+* $\frac{dA}{dt}=\frac{dl}{dt}w+l\frac{dw}{dt}$ with a negative rate for the width.
+= $4\cdot6+10\cdot(-3)=24-30=-6$.
+! eq(4*6-30,-6)
+? The ladder
+A $10$ m ladder slides. Its foot is $8$ m from the wall and moves away at $3$ m per minute. How fast does the height of the top change?
++ $-4$ m per minute
+- $-3$ m per minute
+- $4$ m per minute
+- $-\frac{9}{4}$ m per minute
+* First find the height from $x^2+y^2=100$.
+= $y=6$. $2\cdot8\cdot3+2\cdot6\frac{dy}{dt}=0$, so $\frac{dy}{dt}=-4$.
+! eq(64+36,100); eq(-Rational(8*3,6),-4)
+? Two ships
+At noon ship A is $5$ km east of a lighthouse and sails east at $12$ km/h. Ship B is $12$ km north of it and sails south, toward the lighthouse, at $10$ km/h. How fast does the distance between them change at noon?
++ $-\frac{60}{13}$ km/h
+- $\frac{180}{13}$ km/h
+- $\sqrt{244}$ km/h
+- $2$ km/h
+* A moves away (positive), B comes closer (negative). The distance now is $13$.
+= $5\cdot12+12\cdot(-10)=13\cdot\frac{dd}{dt}$: $\frac{60-120}{13}=-\frac{60}{13}\approx-4.6$.
+! eq(25+144,169); eq(Rational(5*12-12*10,13),-Rational(60,13))
+? A hidden quantity
+The area of a circle grows at $12\pi$ m² per hour and is $36\pi$ m² now. How fast does the circumference grow?
++ $2\pi$ m per hour
+- $12\pi$ m per hour
+- $\pi$ m per hour
+- $24\pi$ m per hour
+* First find $r$, then $\frac{dr}{dt}$.
+= $r=6$. $12\pi=2\pi\cdot6\cdot\frac{dr}{dt}$, so $\frac{dr}{dt}=1$. $\frac{dC}{dt}=2\pi\cdot1$.
+! eq(12*pi/(2*pi*6),1)
+=== test | Unit 4 practice test (all 8 lessons) | Meaning, motion, related rates, tangent line approximation and L’Hôpital’s rule | c4-8 | c4-1 c4-2 c4-3 c4-4 c4-5 c4-6 c4-7 c4-8
+> Sixteen questions on the whole unit, about 45 minutes. For the related rates questions, always make a small drawing.
+? One sentence
+$T(h)$ is the temperature in °C of an oven $h$ minutes after it was switched on. What does $T'(4)=25$ mean?
++ $4$ minutes after it was switched on, the temperature is rising at $25$ °C per minute.
+- After $4$ minutes the oven is $25$ °C hot.
+- In the first $4$ minutes it got $25$ °C hotter.
+- In the first $4$ minutes the temperature rose at $25$ °C per minute.
+* A derivative is about one moment, and its unit has “per”.
+= $T'(4)$ is the rate at the moment $h=4$. $T(4)$ would be the temperature.
+? Position
+$x(t)=2t^3-15t^2+24t$. At which times is the particle at rest?
++ $t=1$ and $t=4$
+- $t=0$ only
+- $t=2.5$ only
+- $t=1$ only
+* $v(t)=0$. Divide by $6$ and factor.
+= $v(t)=6t^2-30t+24=6(t-1)(t-4)$. At $2.5$ the acceleration is $0$, not the velocity.
+! root(diff(2*x**3-15*x**2+24*x,x),1,4)
+? Which are true?
+$v(3)=-5$ and $a(3)=-2$. Choose all that are true at $t=3$.
++ The particle moves left.
++ Its speed is $5$.
++ It is speeding up.
+- It is slowing down, because the acceleration is negative.
+- It is to the left of $0$.
+* The sign of $v$ gives the direction, both signs together tell you about the speed.
+= Same signs: speeding up. The velocity says nothing about the position.
+? Average or not
+$N(t)=t^2+4t$ is the number of orders after $t$ hours. What is $N'(5)$, and what is the average rate over the first $5$ hours?
++ $14$ and $9$ orders per hour
+- $9$ and $14$ orders per hour
+- $45$ and $9$ orders per hour
+- $14$ and $45$ orders per hour
+* $N'(t)=2t+4$. Average: $\frac{N(5)-N(0)}{5}$.
+= $N'(5)=14$, $\frac{45-0}{5}=9$.
+! eq(2*5+4,14); eq(Rational(45,5),9)
+? A search
+A program needs $S(n)=8\ln(3n)$ steps for a list with $n$ entries. What is $S'(40)$?
++ $0.2$ steps per entry
+- $0.2$ steps per second
+- $\frac{1}{15}$ steps per entry
+- $38.3$ steps per entry
+* $\frac{d}{dn}\ln(3n)=\frac{3}{3n}$.
+= $S'(n)=\frac8n$, at $40$: $0.2$. The input is a number of entries, so the unit is per entry.
+! eq(diff(8*log(3*x),x).subs(x,40),Rational(1,5)); near(8*log(120),38.3)
+? A square
+The diagonal of a square is $d=s\sqrt2$. The side grows at $3$ cm per second. How fast does the diagonal grow?
++ $3\sqrt2$ cm per second
+- $3$ cm per second
+- $6$ cm per second
+- $\frac{3}{\sqrt2}$ cm per second
+* Differentiate both sides. $\sqrt2$ is a constant factor.
+= $\frac{dd}{dt}=\sqrt2\cdot\frac{ds}{dt}=3\sqrt2$, at every size.
+? Triangle
+The base of a triangle is $8$ cm and grows at $1$ cm/min. The height is $5$ cm and shrinks at $2$ cm/min. How fast does the area change (in cm² per minute)?
+A -5.5
+* $\frac{dA}{dt}=\frac12\left(\frac{db}{dt}h+b\frac{dh}{dt}\right)$.
+= $\frac12(1\cdot5+8\cdot(-2))=\frac12\cdot(-11)=-5.5$.
+! eq(Rational(1,2)*(5-16),-Rational(11,2))
+? A bike and a person
+You stand $24$ m west of a crossing. A bike rides south, away from the crossing, at $5$ m/s and is $7$ m from it. How fast does its distance from you grow?
++ $\frac75$ m/s
+- $5$ m/s
+- $\frac{24}{5}$ m/s
+- $\frac{25}{7}$ m/s
+* The $24$ m stay the same. The distance now is $25$ m.
+= $2\cdot7\cdot5=2\cdot25\cdot\frac{dd}{dt}$, so $\frac{35}{25}=\frac75$.
+! eq(24**2+49,625); eq(Rational(35,25),Rational(7,5))
+? A cone
+Sand falls on a pile in the shape of a cone whose height is always twice its radius: $V=\frac13\pi r^2h$. Which formula contains only $V$ and $h$?
++ $V=\frac{\pi}{12}h^3$
+- $V=\frac{\pi}{3}h^3$
+- $V=\frac{2\pi}{3}h^3$
+- $V=\frac{\pi}{6}h^3$
+* $h=2r$, so $r=\frac h2$.
+= $\frac13\pi\left(\frac h2\right)^2h=\frac13\cdot\frac14\pi h^3=\frac\pi{12}h^3$.
+! eq(pi/3*(x/2)**2*x,pi*x**3/12)
+? Approximate
+$f(4)=7$ and $f'(4)=-2$. What is the local linear approximation of $f(3.8)$?
++ $7.4$
+- $6.6$
+- $7.2$
+- $-0.6$
+* The step is $3.8-4$.
+= $7+(-2)\cdot(-0.2)=7.4$.
+! eq(7+2*Rational(1,5),Rational(37,5))
+? The line is given
+The local linear approximation of $g$ at $x=3$ is $y=4x-10$. What is $g(3)+g'(3)$?
+A 6
+* The line and the curve meet at $x=3$, and the slope is the same.
+= $g(3)=4\cdot3-10=2$, $g'(3)=4$. Sum $6$.
+? Too large or too small
+You approximate $\sqrt{17}$ with the tangent line at $16$ and get $4.125$. Which is right?
++ The result is a little too large, because the curve bends downward.
+- The result is a little too small, because the curve bends downward.
+- The result is a little too large, because the curve bends upward.
+- The result is exact.
+* Where does the tangent line lie, above or below the curve?
+= $f''(x)=-\frac14x^{-3/2}<0$: the curve bends downward and lies below its tangent line. $\sqrt{17}\approx4.1231$.
+! near(sqrt(17),4.1231); eq(4+Rational(1,8),Rational(33,8))
+? L’Hôpital
+$\lim_{x\to0}\frac{e^{4x}-1}{\sin(2x)}=\ ?$
++ $2$
+- $1$
+- $4$
+- $\frac12$
+* The form is $\frac00$. Differentiate the top and the bottom, each with its inner derivative.
+= $\frac{4e^{4x}}{2\cos2x}\to\frac42=2$.
+! lim((exp(4*x)-1)/sin(2*x),0,2)
+? May you use it?
+Choose all limits for which L’Hôpital’s rule may be used directly.
++ $\lim_{x\to0}\frac{1-\cos x}{x}$
++ $\lim_{x\to\infty}\frac{\ln x}{x^2}$
++ $\lim_{x\to2}\frac{x^3-8}{x^2-4}$
+- $\lim_{x\to0}\frac{\cos x}{x}$
+- $\lim_{x\to1}\frac{x^2-1}{x+1}$
+* Put the number in. Is it $\frac00$ or $\frac\infty\infty$?
+= The fourth is $\frac10$, the fifth $\frac02=0$. The others are $\frac00$, $\frac\infty\infty$ and $\frac00$.
+? At infinity
+$\lim_{x\to\infty}\frac{6x^2+1}{e^{2x}}=\ ?$
++ $0$
+- $3$
+- $6$
+- $\infty$
+* Two rounds. What is left on the top?
+= $\frac{12x}{2e^{2x}}\to\frac{12}{4e^{2x}}\to0$.
+! lim((6*x**2+1)/exp(2*x),oo,0)
+? In the exponent
+$\lim_{x\to0}(1+6x)^{1/(2x)}=\ ?$
++ $e^3$
+- $3$
+- $1$
+- $e^6$
+* $\ln y=\frac{\ln(1+6x)}{2x}$. And don’t forget the last move.
+= $\frac{6/(1+6x)}{2}\to3$, so $y\to e^3$.
+! lim((1+6*x)**(1/(2*x)),0,exp(3))

@@ -59,3 +59,60 @@ A('uc4l4_pick', 330, [
   'Known: the rate of $θ$. Asked: the rate of $h$. The function with opposite and adjacent is the tangent.',
 ], L => { const A0 = [60, L.Y0 + 236], B0 = [330, L.Y0 + 236];
   return p => { const y = L.Y0 + 236 - 90 - 60 * Math.min(1, p / 3); return [L.ln([30, A0[1]], [370, A0[1]], L.T2, 2), L.dot(A0, L.TX, 6), h('circle', { key: 'b', cx: B0[0], cy: y - 18, r: 18, fill: L.RED + '55', stroke: L.RED, strokeWidth: 2 }), L.show(p, 1, L.ln(A0, B0, L.GREEN, 3.4), L.t(195, A0[1] + 24, '500 m, fixed', { a: 'middle', size: 18, c: L.GREEN }), L.ln(B0, [B0[0], y], L.RED, 3.4), L.t(B0[0] + 12, (A0[1] + y) / 2 + 6, '$h$', { size: 22, c: L.RED })), L.show(p, 2, L.ln(A0, [B0[0], y], L.BLUE, 2), h('path', { d: `M ${A0[0] + 56} ${A0[1]} A 56 56 0 0 0 ${A0[0] + 56 * Math.cos(Math.atan2(A0[1] - y, 270))} ${A0[1] - 56 * Math.sin(Math.atan2(A0[1] - y, 270))}`, fill: 'none', stroke: L.BLUE, strokeWidth: 2.4 }), L.t(A0[0] + 70, A0[1] - 12, '$θ$', { size: 20, c: L.BLUE })), L.show(p, 3, L.t(420, L.Y0 + 100, 'tan $θ$ =', { size: 23 }), L.frac(546, L.Y0 + 93, '$h$', '500', { w: 46, size: 22 }))]; }; });
+// ---------- 4.5 related rates ----------
+A('uc4l5_ladder', 350, [
+  'A 25 m ladder. The foot slides away from the wall at 3 m per minute. Now it is 7 m from the wall.',
+  'At $x = 15$ the top falls at 2.25 m per minute.',
+  'At $x = 20$ it falls at 4 m per minute.',
+  'At $x = 24$ the top is 7 m high and falls at about 10.3 m per minute.',
+], L => { const S = 9.2, X0 = 70, gy = () => L.Y0 + 262, W = [7, 15, 20, 24];
+  return p => { const i = Math.min(2, Math.floor(p)), x = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), y = Math.sqrt(625 - x * x), v = -3 * x / y; return [L.ln([X0, L.Y0 + 16], [X0, gy()], L.T2, 3), L.ln([X0 - 30, gy()], [X0 + 270, gy()], L.T2, 3), L.ln([X0, gy() - y * S], [X0 + x * S, gy()], L.ORANGE, 6), L.ln([X0, gy()], [X0 + x * S, gy()], L.BLUE, 3), L.ln([X0, gy()], [X0, gy() - y * S], L.RED, 3), L.arr([X0 + x * S, gy() - 12], [X0 + x * S + 34, gy() - 12], L.BLUE, 3), L.arr([X0 - 14, gy() - y * S], [X0 - 14, gy() - y * S + Math.min(110, 9 * -v)], L.RED, 3), L.t(X0 + x * S / 2, gy() - 8, '$x$', { a: 'middle', size: 18, c: L.BLUE }), L.t(X0 + 8, gy() - y * S / 2, '$y$', { size: 18, c: L.RED }), L.t(390, L.Y0 + 60, '$x$ = ' + L.num(x, 1) + ' m', { size: 20, c: L.BLUE }), L.t(390, L.Y0 + 94, '$dx/dt$ = 3 m per minute', { size: 20, c: L.BLUE }), L.t(390, L.Y0 + 142, '$y$ = ' + L.num(y, 1) + ' m', { size: 20, c: L.RED }), L.t(390, L.Y0 + 176, '$dy/dt$ = ' + L.num(v, 2) + ' m per minute', { size: 20, c: L.RED, b: 1 })]; }; });
+A('uc4l5_cone', 340, [
+  'Water runs in at 2 cm³ per second, always the same. At a depth of 1 cm the level rises at 2.55 cm per second.',
+  'At 2 cm: 0.64 cm per second. The surface is wider now.',
+  'At 3 cm: only 0.28 cm per second.',
+], L => { const cx = 180, S = 54, yb = () => L.Y0 + 248;
+  return p => { const hh = 1 + Math.min(2, p), r = hh / 2, v = 8 / (Math.PI * hh * hh); return [L.poly([[cx - r * S, yb() - hh * S], [cx + r * S, yb() - hh * S], [cx, yb()]], L.BLUE + '55', L.BLUE), L.ln([cx - 2 * S, yb() - 4 * S], [cx, yb()], L.TX, 3), L.ln([cx + 2 * S, yb() - 4 * S], [cx, yb()], L.TX, 3), L.ln([cx, L.Y0 + 2], [cx, yb() - hh * S], L.BLUE, 3), L.arr([cx + r * S + 14, yb() - hh * S], [cx + r * S + 14, yb() - hh * S - Math.max(9, 26 * v)], L.RED, 3), L.t(370, L.Y0 + 70, 'inflow: 2 cm³ per second', { size: 20, c: L.BLUE }), L.t(370, L.Y0 + 116, 'depth $h$ = ' + L.num(hh, 2) + ' cm', { size: 20 }), L.t(370, L.Y0 + 162, '$dh/dt$ = ' + L.num(v, 2) + ' cm per second', { size: 20, c: L.RED, b: 1 })]; }; });
+// ---------- 4.6 local linearity ----------
+A('uc4l6_zoom', 330, [
+  'Left: $y = x^2$ at the point (1, 1). Right: a corner at (1, 0).',
+  'Zoom in, 4 times larger. The parabola gets straighter. The corner is still a corner.',
+  '16 times: the parabola looks like a line with slope 2. The corner has not changed.',
+], L => { const bx = [30, 350], w = 270, hh = 230, cy = () => L.Y0 + 22 + hh / 2;
+  return p => { const z = Math.pow(4, Math.min(2, p)), R = 1.1 / z, sc = (w / 2) / R, one = (k, f, y0, c) => { const cx = bx[k] + w / 2, pts = []; for (let i = 0; i <= 120; i++) { const x = 1 - R + 2 * R * i / 120, y = cy() - (f(x) - y0) * sc; pts.push([cx + (x - 1) * sc, y]); } let d = ''; pts.forEach((q, i) => { const ok = q[1] > L.Y0 + 22 && q[1] < L.Y0 + 22 + hh; d += ok ? (d && pts[i - 1] && pts[i - 1].ok ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ' : ''; q.ok = ok; }); return h('g', { key: k }, h('rect', { x: bx[k], y: L.Y0 + 22, width: w, height: hh, fill: 'none', stroke: L.T2, strokeWidth: 1.4 }), h('path', { d, fill: 'none', stroke: c, strokeWidth: 3.2 }), L.dot([cx, cy()], L.TX, 5)); }; return [one(0, x => x * x, 1, L.BLUE), one(1, x => Math.abs(x - 1), 0, L.RED), L.t(bx[0] + 10, L.Y0 + 14, 'parabola', { size: 17, c: L.BLUE, b: 1 }), L.t(bx[1] + 10, L.Y0 + 14, 'corner', { size: 17, c: L.RED, b: 1 }), L.t(bx[1] + w, L.Y0 + 14, L.num(z, 0) + ' times larger', { a: 'end', size: 16, c: L.T2 })]; }; });
+A('uc4l6_step', 340, [
+  'Wanted: the root of 9.3. Known: at 9 the height is 3.',
+  'The step: $9.3 − 9 = 0.3$ to the right.',
+  'The tangent line has slope $1/6$. On this step it rises $1/6 · 0.3 = 0.05$.',
+  'Start plus rise: $3 + 0.05 = 3.05$. The curve is at 3.0496, a tiny bit lower.',
+], L => { const G = L.graph({ x: [8.85, 9.5], y: [2.96, 3.1], at: [60, L.Y0 + 6, 340, 230], sx: 0.1, sy: 0.05, nox: 1, noy: 1 });
+  return p => [G.axes(), G.f(Math.sqrt, L.BLUE, { w: 3 }), G.pt(9, 3, L.TX), G.t(9, 2.985, '(9, 3)', { size: 17, a: 'middle' }), L.show(p, 1, G.seg([9, 3], [9.3, 3], L.ORANGE, 4), G.t(9.15, 2.985, 'step 0.3', { size: 17, a: 'middle', c: L.ORANGE })), L.show(p, 2, G.line(9, 3, 1 / 6, L.RED, 2), G.seg([9.3, 3], [9.3, 3.05], L.GREEN, 4), G.t(9.31, 3.02, 'rise 0.05', { size: 17, c: L.GREEN })), L.show(p, 3, G.pt(9.3, 3.05, L.RED), L.t(440, L.Y0 + 90, '3 + 0.05 = 3.05', { size: 23, b: 1, c: L.RED }), L.t(440, L.Y0 + 126, 'calculator: 3.0496', { size: 18, c: L.T2 }))]; });
+// ---------- 4.7 L'Hopital ----------
+A('uc4l7_ratio', 340, [
+  'Two functions: sin $3x$ and $x$. Both are 0 at $x = 0$. At $x = 0.9$ the ratio of the heights is 0.47.',
+  'At $x = 0.5$ the ratio is 1.99.',
+  'At $x = 0.3$ it is 2.61.',
+  'Close to 0 it goes to 3. That is the ratio of the slopes, 3 and 1.',
+], L => { const G = L.graph({ x: [-0.1, 1.15], y: [-0.15, 1.25], at: [36, L.Y0 + 6, 340, 246], sx: 0.5, sy: 0.5 }), f = x => Math.sin(3 * x), W = [0.9, 0.5, 0.3, 0.02];
+  return p => { const i = Math.min(2, Math.floor(p)), x = L.lerp(W[i], W[i + 1], Math.min(1, p - i)); return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 1.05, w: 3 }), G.f(u => u, L.GREEN, { a: 0, b: 1.1, w: 3 }), G.line(0, 0, 3, L.BLUE, 1), G.seg([x - 0.006, 0], [x - 0.006, f(x)], L.BLUE, 4), G.seg([x + 0.006, 0], [x + 0.006, x], L.GREEN, 4), L.t(430, L.Y0 + 56, '$x$ = ' + L.num(x, 2), { size: 20 }), L.t(430, L.Y0 + 100, 'sin $3x$ = ' + L.num(f(x), 3), { size: 20, c: L.BLUE }), L.t(430, L.Y0 + 134, '$x$ = ' + L.num(x, 3), { size: 20, c: L.GREEN }), L.t(430, L.Y0 + 184, 'ratio: ' + L.num(f(x) / x, 2), { size: 24, b: 1, c: L.RED })]; }; });
+A('uc4l7_rounds', 330, [
+  'Put 0 in: $e^0 − 1 − 0 = 0$, and below 0. The form is 0/0: the rule may be used.',
+  'Differentiate the top and the bottom. Put 0 in again: 0/0 again.',
+  'Once more. Now 0 gives $1/2$. That is a number: stop.',
+], L => { const y = i => L.Y0 + 44 + i * 82, F = (i, a, b, w) => [L.t(40, y(i) + 6, i ? '= lim' : 'lim', { size: 20 }), L.frac(180, y(i), a, b, { w, size: 22 })], C = (i, t, c) => L.t(330, y(i) + 6, t, { size: 20, c, b: 1 });
+  return p => [...F(0, '$e^x − 1 − x$', '$x^2$', 130), C(0, '0/0  →  differentiate', L.ORANGE), L.show(p, 1, ...F(1, '$e^x − 1$', '$2x$', 100), C(1, '0/0  →  once more', L.ORANGE)), L.show(p, 2, ...F(2, '$e^x$', '$2$', 50), C(2, 'gives 1/2, done', L.GREEN))]; });
+// ---------- 4.8 composite exponentials ----------
+A('uc4l8_moves', 330, [
+  '$y = (1 + 3x)^{1/x}$ for $x → 0$. The form is "1 to the power infinity": open.',
+  'Take ln. The exponent becomes a factor, and the product becomes a quotient.',
+  'The quotient has the form 0/0. L\'Hôpital: the limit of ln $y$ is 3.',
+  'Go back: if ln $y$ goes to 3, then $y$ goes to $e^3$.',
+], L => { const bx = (x, y, w, c, k) => h('rect', { key: k, x, y, width: w, height: 66, rx: 8, fill: c + '1c', stroke: c, strokeWidth: 1.8 }), a = L.Y0 + 14, b = L.Y0 + 172;
+  return p => [bx(40, a, 220, L.BLUE, 'a'), L.t(150, a + 42, '$y = (1 + 3x)^{1/x}$', { a: 'middle', size: 21 }), L.show(p, 1, L.arr([150, a + 72], [150, b - 6], L.TX, 3), L.t(162, (a + b) / 2 + 40, 'ln', { size: 21, b: 1 }), bx(40, b, 220, L.ORANGE, 'b'), L.t(64, b + 42, 'ln $y$ =', { size: 21 }), L.frac(192, b + 34, 'ln($1 + 3x$)', '$x$', { w: 96, size: 19 })), L.show(p, 2, L.arr([268, b + 33], [392, b + 33], L.TX, 3), L.t(330, b + 22, 'limit', { a: 'middle', size: 18 }), bx(400, b, 200, L.ORANGE, 'c'), L.t(500, b + 42, 'ln $y$ → 3', { a: 'middle', size: 23 })), L.show(p, 3, L.arr([500, b - 6], [500, a + 72], L.TX, 3), L.t(512, (a + b) / 2 + 40, '$e$ to the power', { size: 19, b: 1 }), bx(400, a, 200, L.GREEN, 'd'), L.t(500, a + 42, '$y → e^3$', { a: 'middle', size: 25, b: 1, c: L.GREEN }))]; });
+A('uc4l8_interest', 330, [
+  'One dollar with 100 % interest. Paid once a year: 2 dollars.',
+  'Twice a year 50 %: 2.25. Four times 25 %: 2.44.',
+  'Every month: 2.61. Every day: 2.71.',
+  'More often does not help much more. The limit is $e$, about 2.718.',
+], L => { const D = [['1', 2, 0], ['2', 2.25, 1], ['4', 2.4414, 1], ['12', 2.613, 2], ['365', 2.7146, 2]], yb = L.Y0 + 224, S = 74;
+  return p => [L.ln([40, yb], [600, yb], L.T2, 2), ...D.map((d, i) => { const m = d[2] ? L.seg(p, d[2]) : 1, x = 60 + i * 96; return m > 0.02 ? h('g', { key: i }, h('rect', { x, y: yb - d[1] * S * m, width: 60, height: d[1] * S * m, fill: L.BLUE + '55', stroke: L.BLUE, strokeWidth: 1.6 }), m > 0.9 ? L.t(x + 30, yb - d[1] * S + 22, L.num(d[1], 2), { a: 'middle', size: 17, b: 1 }) : null, L.t(x + 30, yb + 22, d[0] + '×', { a: 'middle', size: 17, c: L.T2 })) : null; }), L.show(p, 3, L.ln([40, yb - 2.71828 * S], [600, yb - 2.71828 * S], L.RED, 2.4, '7 5'), L.t(560, yb - 2.71828 * S - 8, '$e$', { size: 22, c: L.RED, b: 1 }))]; });

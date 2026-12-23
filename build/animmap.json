@@ -661,5 +661,21 @@
 "c4-4": [
 "uc4l4_ring",
 "uc4l4_pick"
+],
+"c4-5": [
+"uc4l5_ladder",
+"uc4l5_cone"
+],
+"c4-6": [
+"uc4l6_zoom",
+"uc4l6_step"
+],
+"c4-7": [
+"uc4l7_ratio",
+"uc4l7_rounds"
+],
+"c4-8": [
+"uc4l8_moves",
+"uc4l8_interest"
 ]
 }
