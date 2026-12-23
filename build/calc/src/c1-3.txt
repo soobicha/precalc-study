@@ -1,0 +1,186 @@
+Calculus 1, unit 1, lesson 3 from scratch: reading limits from a table
+Often you have no graph and no trick, only a rule and a calculator. Then you make a table: put in inputs that close in on the target, and watch the outputs. This lesson shows how to choose the inputs, how to read a table that someone else made, and when a table can fool you.
+
+The one idea behind the whole lesson: **choose inputs that close in on the target from both sides, ten times closer each time, and look at which digits of the output stop changing.**
+
+**Where you will use this.** Measurements come as tables. A computer finds slopes and limits by trying numbers very close to the target, and it also runs into the trap that you will see in Step 6.
+
+{zoom} shows a table and what it means. The function $f(x)=\frac{\sqrt{x+5}-3}{x-4}$ is $\frac00$ at $x=4$. The table comes closer and closer, and the outputs settle on 0.1666…, which looks like $\frac16$.
+
+@fig zoom | Left: a table with x = 3.9, 3.99, 3.999 and outputs 0.16713, 0.16671, 0.16667, and x = 4.001, 4.01, 4.1 with outputs 0.16666, 0.16662, 0.16621. Right: the graph near x = 4 with a hole at height 1/6 and the six table points closing in on it.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Which is closer to 2: 1.99 or 2.1?
+
+(b) Which list closes in on −3 from the left: −3.1, −3.01, −3.001 or −2.9, −2.99, −2.999?
+
+(c) Write $\frac16$, $\frac23$ and $\frac18$ as decimals.
+
+(d) A curve heads for 5 from the left and 7 from the right at $x=1$. What is the limit at 1?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 1.99. It is 0.01 away, and 2.1 is 0.1 away. See Step 1.
+=> (b) −3.1, −3.01, −3.001. Left means smaller. With negative numbers the smaller one has the larger digits. See Step 1.
+=> (c) 0.1666…, 0.6666…, 0.125. See Step 2.
+=> (d) It does not exist, since the sides differ. See Step 4.
+
+## Step 1. Choosing good inputs
+
+For a limit at 4, good inputs are 3.9, 3.99, 3.999 from the left and 4.001, 4.01, 4.1 from the right. Three things make them good:
+
+- They come from **both sides**.
+- They get **closer each time**, here ten times closer. The distances to 4 are 0.1, 0.01, 0.001.
+- They **never are the target** itself. At 4 the rule may give nothing, or something that has nothing to do with the limit.
+
+The practice set **Creating tables for approximating limits** shows several tables and asks which one is best. Typical bad tables are: 1, 2, 3, 5, 6, 7 (steps of 1, never close), 3.9, 3.99, 3.999 only (one side), and 4.1, 4.2, 4.3 (walking away).
+
+@fig choose | Three number lines around 4. Top, marked good: dots at 3.9, 3.99, 4.01, 4.1 crowd toward 4 from both sides. Middle, marked too coarse: dots at 1, 2, 3, 5, 6, 7. Bottom, marked one side only: dots at 3.9 and 3.99.
+
+For a negative target take care: for −2 from the left use −2.1, −2.01, −2.001, and from the right −1.9, −1.99, −1.999.
+
+?? You want $\lim_{x\to 0}$ of some function. Write three inputs from the left and three from the right.
+=> From the left −0.1, −0.01, −0.001. From the right 0.1, 0.01, 0.001.
+
+## Step 2. Reading the digits that stay
+
+Here is the table again:
+
+| $x$ | 3.9 | 3.99 | 3.999 | 4 | 4.001 | 4.01 | 4.1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $f(x)$ | 0.16713 | 0.16671 | 0.16667 | undefined | 0.16666 | 0.16662 | 0.16621 |
+
+Read inward from both ends. The first digits 0.166 no longer change. The two innermost outputs, 0.16667 and 0.16666, squeeze the limit between them. $\frac16=0.166666\ldots$ fits. So a good estimate is 0.1667, or $\frac16$ if a fraction is offered.
+
+How to put this into a calculator: $\sqrt{x+5}-3$ needs parentheses around it before you divide by $(x-4)$. Type `(√(3.99+5)−3)/(3.99−4)`. Without the outer parentheses only the 3 is divided.
+
+@anim uc1l3_table | **Watch it move: the table fills in.** Every new input is ten times closer. | Inputs 3.9, 3.99, 3.999 and 4.1, 4.01, 4.001 appear one after the other with their outputs, and a zoomed graph shows the points closing in on the hole at height 1/6
+
+?? For $g(x)=\frac{x^3-8}{x-2}$ the outputs at 1.99, 1.999, 2.001, 2.01 are 11.9401, 11.994, 12.006, 12.0601. Estimate the limit at 2.
+=> The innermost outputs are 11.994 and 12.006, on both sides of 12. The limit is about 12.
+
+## Step 3. A limit you could not have guessed
+
+Take $k(x)=\frac{2^x-1}{x}$ at $x=0$. It is $\frac00$ there, and no factoring helps.
+
+| $x$ | −0.1 | −0.01 | −0.001 | 0.001 | 0.01 | 0.1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| $k(x)$ | 0.66967 | 0.69075 | 0.69291 | 0.69339 | 0.69556 | 0.71773 |
+
+The limit lies between 0.69291 and 0.69339, so it is about 0.693. This number is $\ln 2$, the natural logarithm of 2. In unit 2 you will see why. For now the table gives you a correct number before you have any theory.
+
+@fig k | The graph of k(x) = (2^x − 1)/x near 0. It rises smoothly through a hole at (0, 0.693). Dashed lines mark the outputs 0.66967 at −0.1 and 0.71773 at 0.1.
+
+?? For $s(x)=\frac{\sin(5x)}{x}$ (angle in radians) a table gives $s(0.1)=4.794$, $s(0.01)=4.998$, $s(0.001)=4.99998$, and the same values at the negative inputs. Estimate the limit at 0.
+=> The outputs climb toward 5 from both sides, so the limit is about 5.
+
+## Step 4. Tables in the practice sets
+
+The set **Estimating limits from tables** gives a finished table, sometimes with the target itself in it:
+
+| $x$ | 2.9 | 2.99 | 2.999 | 3 | 3.001 | 3.01 | 3.1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $h(x)$ | 6.71 | 6.97 | 6.997 | 4 | 7.003 | 7.03 | 7.31 |
+
+The output 4 at $x=3$ is the value $h(3)$. It is not on the way. The outputs close in on 7 from both sides, so the limit is 7.
+
+!! the middle of the table is not the limit. | Cover the middle column. It answers “what is $h(3)$?”, and the question is where its neighbors head.
+
+The set **One-sided limits from tables** asks for one side only. There are three endings:
+
+| From the left | From the right | One-sided limits | Two-sided limit |
+| --- | --- | --- | --- |
+| 1.9, 1.99, 1.999 | 2.1, 2.01, 2.001 | 2 and 2 | 2 |
+| 1.9, 1.99, 1.999 | 5.1, 5.01, 5.001 | 2 and 5 | does not exist |
+| 1.9, 1.99, 1.999 | 50, 500, 5000 | 2 and none (unbounded) | does not exist |
+
+In the last row the outputs on the right grow ten times larger each time. They close in on nothing.
+
+@fig ends | Three small graphs that match the three rows: both sides head for 2; left heads for 2 and right for 5; left heads for 2 and the right side runs up along a dashed line.
+
+@anim uc1l3_ends | **Watch it move: three endings.** The left column stays the same, the right column decides. | Three tables fill in; the left outputs always go 1.9, 1.99, 1.999; the right outputs go to 2, to 5, or grow without bound, and the verdict appears
+
+?? $r(-1.1)=-40$, $r(-1.01)=-400$, $r(-1.001)=-4000$ and $r(-0.9)=0.31$, $r(-0.99)=0.301$, $r(-0.999)=0.3001$. Find both one-sided limits at −1.
+=> −1.1, −1.01, −1.001 are smaller than −1, so they are the left side: unbounded, no limit. The right side closes in on 0.3.
+
+## Step 5. A table is evidence, not proof
+
+Remember $\sin(\pi/x)$ from lesson 1.2. At $x=0.1,\ 0.01,\ 0.001$ its outputs are $\sin(10\pi)$, $\sin(100\pi)$, $\sin(1000\pi)$, which are all 0. A table with these inputs says “the limit is 0”. But at $x=0.3,\ 0.03,\ 0.003$ the outputs are all −0.866. The table was fooled, because its inputs all landed on the zeros of the wave.
+
+So a table can suggest a limit but cannot prove one. When a rule contains a sine or cosine with a fraction inside, try inputs that are not round numbers.
+
+## Step 6. When the calculator is wrong
+
+Take $q(x)=\frac{\sqrt{x^2+16}-4}{x^2}$ at 0. Its true limit is $\frac18=0.125$. Here is what a computer gives:
+
+| $x$ | 0.1 | 0.01 | 0.000001 | 0.0000001 | 0.00000001 |
+| --- | --- | --- | --- | --- | --- |
+| $q(x)$ on a computer | 0.12498 | 0.1249998 | 0.1243450 | 0.0888178 | 0 |
+
+First the outputs settle on 0.125, and then they go wrong and end at 0. The reason: a computer keeps about 16 digits. For tiny $x$, $\sqrt{x^2+16}$ is so close to 4 that the digits that matter are cut off, and $4-4=0$.
+
+@fig round | The outputs of q on a computer against the distance from 0, from 0.1 down to 0.00000001. The dots lie on the dashed line 0.125 at first, then scatter, and drop to 0 at the end.
+
+So “closer is better” is true in mathematics, but on a machine it stops being true at some point. Programs that train neural networks must deal with exactly this. For your own tables, inputs that are 0.1, 0.01, 0.001 away are close enough.
+
+@anim uc1l3_round | **Watch it move: too close for the calculator.** The distance shrinks from 0.1 to 0.00000001. | Dots for q(x) appear at smaller and smaller x; the first six lie on 0.125, then the dots drift and the last one is 0
+
+## Summary
+
+| Task | What to do | Common slip |
+| --- | --- | --- |
+| make a table | both sides, distances 0.1, 0.01, 0.001, never the target | steps of 1, or one side only |
+| read a table | read inward from both ends, compare the two innermost outputs | reading the middle column |
+| one-sided limit | use only that side of the target | with negative targets, mixing up left and right |
+| outputs 5, 50, 500 | unbounded, no limit | writing a big number as the limit |
+
+A table gives an estimate. The exact limit comes from algebra (lessons 1.6 to 1.9).
+
+## Check yourself
+
+1. Which inputs would you use for $\lim_{x\to 7}f(x)$?
+=> For example 6.9, 6.99, 6.999 and 7.1, 7.01, 7.001.
+
+2. A table for a limit at 5 uses 4.9, 4.99, 4.999, 5.1, 5.2, 5.3. What is wrong with it?
+=> The right side walks away from 5: 5.1, 5.2, 5.3. It should be 5.1, 5.01, 5.001.
+
+3. Order these from left to right on a number line: −6.01, −5.99, −6.1, −6, −5.9. Which ones approach −6 from the right?
+=> −6.1, −6.01, −6, −5.99, −5.9. From the right: −5.9 and −5.99.
+
+4. Outputs near 1: $f(0.99)=-2.98$, $f(0.999)=-2.998$, $f(1)=-2$, $f(1.001)=-3.002$, $f(1.01)=-3.02$. Find the limit at 1 and the value.
+=> The neighbors close in on −3, so the limit is about −3. The value is −2.
+
+5. Make a table for $\frac{x^2+x-6}{x-2}$ at 2 with the inputs 1.99, 1.999, 2.001, 2.01, and estimate the limit.
+=> The outputs are 4.99, 4.999, 5.001, 5.01. The limit is about 5. (Factoring gives $x+3$, so it is exactly 5.)
+
+6. From the left near 8: 12, 120, 1200. From the right: 3.1, 3.01, 3.001. What do you say about the three limits?
+=> From the left the outputs are unbounded, so there is no limit. From the right the limit is 3. The two-sided limit does not exist.
+
+7. Outputs close in on 0.333 from both sides. Which fraction is a good guess? And for 0.8333?
+=> $\frac13$, and $\frac56$.
+
+8. On a calculator, a student types √(3.99+5)−3/(3.99−4) for {zoom}’s function and gets about 303. What went wrong?
+=> The numerator needs parentheses. As typed, only 3 is divided by −0.01, which gives −300, and $\sqrt{8.99}+300\approx 303$.
+
+9. The table for $\left(1+x\right)^{1/x}$ gives 2.59374 at 0.1, 2.70481 at 0.01, 2.71692 at 0.001 and 2.71827 at 0.00001. What number do you think it closes in on?
+=> About 2.718. This is $e=2.71828\ldots$ from precalculus unit 7.
+
+10. Why does a table with $x=0.1, 0.01, 0.001$ say nothing certain about $\cos(2\pi/x)$ at 0?
+=> Those inputs give $\cos(20\pi)$, $\cos(200\pi)$, …, all equal to 1. Other inputs, such as 0.4, 0.04, 0.004, give $\cos(5\pi)=-1$, $\cos(50\pi)=1$, …, so the outputs do not settle. There is no limit.
+
+11. Choose every table that is fit for estimating a limit at −1. (a) −1.1, −1.01, −1.001, −0.999, −0.99, −0.9. (b) 0.9, 0.99, 0.999, 1.001, 1.01, 1.1. (c) −3, −2, −1, 0, 1. (d) −0.9, −0.99, −0.999, −1.001, −1.01, −1.1.
+=> (a) and (d). They hold the same inputs in the opposite order. (b) is for the target 1, and (c) has steps of 1 and uses the target.
+
+12. Find the mistake. A table shows 2.4, 2.49, 2.499, then “undefined”, then 2.501, 2.51, 2.6. A student writes “the limit is undefined”.
+=> Undefined is the value at the target. The neighbors close in on 2.5, so the limit is about 2.5.
+
+13. Find the mistake. A student computes $q(0.00000001)=0$ for the function in Step 6 and writes that the limit is 0.
+=> The calculator ran out of digits. The outputs at 0.1, 0.01, 0.001 settle on 0.125, which is the limit.
+
+14. A lab measures the concentration of a drug as time goes to 6 hours. At 5.9, 5.99, 5.999 hours the readings are 3.42, 3.402, 3.4002 mg/L. At 6 hours a new dose is given, and at 6.001, 6.01, 6.1 hours the readings are 8.3998, 8.398, 8.38. Give the one-sided limits. What do they mean?
+=> From the left 3.4 mg/L: the level just before the dose. From the right 8.4 mg/L: the level just after it. The difference, 5 mg/L, is what the dose added.
+
+15. **Mixed review (unit 1, lesson 2).** On a graph there is an open circle at (3, 2) that the curve reaches from the left, and the curve to the right of 3 starts at a filled dot at (3, −1). Find both one-sided limits, the two-sided limit and the value at 3.
+=> From the left 2, from the right −1, no two-sided limit, value −1.
+
+**Ready for the practice sets?** The exercises are **Creating tables for approximating limits**, **Estimating limits from tables** and **One-sided limits from tables**. If questions 2, 4 and 6 were easy, go ahead.

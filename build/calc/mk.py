@@ -20,7 +20,7 @@ def build(key):
         def f(m):
             if m[1] in num: return f'Figure {num[m[1]]}'
             raise SystemExit(f'{key}: unknown figure {{{m[1]}}}')
-        return re.sub(r'\{([a-z][\w-]*)\}',f,t)
+        return ''.join(s if s.startswith('$') else re.sub(r'\{([a-z][\w-]*)\}',f,s) for s in re.split(r'((?<!\\)\$[^$]+\$)',t))
     out=[f'# {L[0]}','','']; i=1
     def formula(i):
         t=[]
@@ -55,7 +55,7 @@ def build(key):
         else: out+=[refs(ln),'']; i+=1
     t=re.sub(r'\n{3,}','\n\n','\n'.join(out)).rstrip('\n')+'\n'; t=t.replace(f'# {L[0]}\n\n',f'# {L[0]}\n\n\n',1)
     open(f'{B}/md/{key}.md','w',encoding='utf8').write(t)
-    qs=[int(x) for x in re.findall(r'^(\d+)\. ',t[t.find('## Check yourself'):],re.M)]; pl=re.sub(r'(?<!\\)\$[^$\n]+\$','M',re.sub(r'```.*?```','',t,flags=re.S)); bad=re.findall(r'—|(?<!\\)\$|\b(?:TODO|XXX)\b|\\(?!\]|\$)[a-z]+|[²³⁴₀₁√∞→′]',pl)
+    qs=[int(x) for x in re.findall(r'^(\d+)\. ',t[t.find('## Check yourself'):],re.M)]; pl=re.sub(r'(?<!\\)\$[^$\n]+\$|`[^`\n]+`','M',re.sub(r'```.*?```','',t,flags=re.S)); pl=re.sub(r'^(?:&#91;image|\*Diagram:).*$','',pl,flags=re.M); bad=re.findall(r'—|(?<!\\)\$|\b(?:TODO|XXX)\b|\\(?!\]|\$)[a-z]+|[²³⁴₀₁√∞→′]',pl)
     w=len(re.findall(r'\w+',pl)); print(key,'words',w,'figs',len(names),'anims',len(anims),'quick',t.count('**Quick check.**'),'watch',t.count('Watch out:'),'questions',len(qs),'' if qs==list(range(1,len(qs)+1)) else f'ORDER {qs}','BAD '+str(bad) if bad else '', '' if t.count('- Answer')==t.count('**Quick check.**')+len(qs)+1 else f"ANSWERS {t.count('- Answer')}")
     return anims
 if __name__=='__main__':

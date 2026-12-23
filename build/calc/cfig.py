@@ -7,6 +7,13 @@ Style: STIX type, black lines, light gray fill; red and blue for the two things 
 import os,re,sys
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, numpy as np
+import matplotlib.mathtext as _mt
+_par=_mt.MathTextParser.parse
+def _tex(s):  # \frac34, \frac\pi2, \sqrt2 as TeX allows them
+    a=r'(\{(?:[^{}]|\{[^{}]*\})*\}|\\[a-zA-Z]+|[^\\{}\s])'
+    s=re.sub(r'\\[dt]frac','\\\\frac',s); s=re.sub(r'\\sqrt\s*([^\s{\[\\])',r'\\sqrt{\1}',s)
+    return re.sub(r'\\frac\s*'+a+r'\s*'+a,lambda m:'\\frac'+''.join(x if x[0]=='{' else '{'+x+'}' for x in m.groups()),s)
+_mt.MathTextParser.parse=lambda self,s,*a,**k:_par(self,_tex(s),*a,**k)
 from matplotlib.patches import Polygon,Rectangle
 plt.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix','font.size':13,'axes.linewidth':1.0})
 R='#c0392b';B='#1f5fa8';G='#2e7d32';O='#d9730d';V='#6a1b9a';K='#111111';D='#555555';L='#e6e6e6'
@@ -91,10 +98,15 @@ class P:
                 return [t for t in v if abs(t-o)>1e-9 and t>rng[0]+(rng[1]-rng[0])*.02 and t<rng[1]-(rng[1]-rng[0])*.02]
             for axis,rng,given,st,o,no in((ax.xaxis,s.x,s.xt,s.step,x0,s.nox),(ax.yaxis,s.y,s.yt,s.ystep,y0,s.noy)):
                 v=[] if no else ticks(rng,given,st,o,0); pos=[t[0] if isinstance(t,tuple) else t for t in v]; axis.set_ticks(pos); axis.set_ticklabels([t[1] if isinstance(t,tuple) else num(round(t,8)) for t in v],fontsize=11.5)
-            for lab in ax.get_xticklabels()+ax.get_yticklabels(): lab.set_bbox(dict(fc='white',ec='none',pad=.6,alpha=.85)); lab.set_zorder(2.5)
-            if s.grid: ax.grid(True,color='#dddddd',lw=.8,zorder=0); ax.set_axisbelow(True)
+            for lab in ax.get_xticklabels()+ax.get_yticklabels(): lab.set_bbox(dict(fc='white',ec='none',pad=.6,alpha=.85)); lab.set_zorder(5)
+            if s.grid:
+                for v in ax.get_xticks(): ax.axvline(v,color='#dddddd',lw=.8,zorder=.5)
+                for v in ax.get_yticks(): ax.axhline(v,color='#dddddd',lw=.8,zorder=.5)
+            ax.set_axisbelow(False); ax.xaxis.set_zorder(5); ax.yaxis.set_zorder(5)  # numbers on the axes stay readable where a curve crosses them
         for o in s.ops: o(ax)
-        if s.title: ax.set_title(s.title,fontsize=13.5,pad=16 if s.axes else 6)
+        if s.title:
+            fr=(max(s.x[0],min(0,s.x[1]))-s.x[0])/(s.x[1]-s.x[0]) if s.x[0]<=0<=s.x[1] else 0
+            ax.set_title(s.title,fontsize=13.5,pad=6 if not s.axes else 30 if .12<fr<.88 else 16)  # above the name of the y-axis when that stands in the middle
 def fig(n,name,cap,panels,w=None,h=None,cols=None,wr=None,ws=.28,hs=.42):
     """n: figure number, name: file name, cap: caption, panels: list of P (one row unless cols says less)"""
     k=len(panels); cols=cols or k; rows=-(-k//cols); w=w or {1:6.6,2:10.6,3:13}.get(cols,13); h=h or 4.1*rows

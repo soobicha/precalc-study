@@ -1,0 +1,183 @@
+Calculus 1, unit 1, lesson 8 from scratch: which method for which limit
+You now have four tools: substitution, factoring, conjugates and trigonometric identities. This lesson is about choosing. It has one flow chart, and Khan Academy has three practice sets about using it.
+
+The one idea behind the whole lesson: **substitute first, and let the result decide. A number: done. A nonzero number over 0: no limit. $\frac00$: look at the form of the expression, pick the tool, and substitute again.**
+
+**Where you will use this.** On a test nobody tells you which tool to use. The habit of substituting first saves more time than any trick.
+
+{flow} is the whole lesson in one picture. The letters A to H are the ones that Khan Academy uses.
+
+@fig flow | A flow chart. A, direct substitution, leads to three boxes: B, a number b over 0, asymptote, no limit; C, a real number, limit found; D, 0 over 0, indeterminate. From D three arrows lead to the tools E factoring, F conjugates and G trig identities, and these lead back to A. A last arrow leads to H, approximation by table or graph.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What does $\frac70$ tell you about a limit? And $\frac07$?
+
+(b) Factor $x^2-9x+20$.
+
+(c) What is the conjugate of $\sqrt{5x-6}-2$?
+
+(d) Write $\cos(2x)$ as a product of two brackets.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac70$: no limit. $\frac07=0$: the limit is 0. See Step 1.
+=> (b) $(x-4)(x-5)$. See Step 2.
+=> (c) $\sqrt{5x-6}+2$. See Step 3.
+=> (d) $\cos^2x-\sin^2x=(\cos x-\sin x)(\cos x+\sin x)$. See Step 4.
+
+## Step 1. Reading the result of substitution
+
+| Result | Box | What you know |
+| --- | --- | --- |
+| a real number, also $\frac0b=0$ | C | the limit, finished |
+| $\frac b0$ with $b\neq0$ | B | unbounded, no limit, finished |
+| $\frac00$ | D | nothing yet |
+
+The practice set **Conclusions from direct substitution** asks only for this row. You do not have to find the limit.
+
+Three examples:
+
+- $\lim_{x\to1}\frac{x^2-x-6}{x+4}$: $\frac{1-1-6}{5}=-\frac65$. Box C. Factoring the top is possible and useless.
+- $\lim_{x\to3}\frac{2x+5}{x^2+x-12}$: $\frac{11}{9+3-12}=\frac{11}{0}$. Box B, no limit.
+- $\lim_{x\to5}\frac{x^2-9x+20}{x^2-3x-10}$: $\frac{25-45+20}{25-15-10}=\frac00$. Box D.
+
+Calculate top and bottom **separately and to the end** before you decide. Most mistakes are arithmetic: $25-15-10$ is 0, not 10.
+
+?? Which box: $\lim_{x\to-1}\frac{\sqrt{x+5}-2}{x+4}$?
+=> Top: $\sqrt4-2=0$. Bottom: 3. $\frac03=0$: box C, the limit is 0.
+
+## Step 2. D to E: polynomials, so factor
+
+$$ \lim_{x\to5}\frac{x^2-9x+20}{x^2-3x-10}=\lim_{x\to5}\frac{(x-4)(x-5)}{(x-5)(x+2)}=\lim_{x\to5}\frac{x-4}{x+2}=\frac17
+
+After the cancelling you are back at box A: substitute again. It ended in C. It can also end in B:
+
+$$ \lim_{x\to4}\frac{x^2-16}{x^2-8x+16}=\lim_{x\to4}\frac{(x-4)(x+4)}{(x-4)^2}=\lim_{x\to4}\frac{x+4}{x-4}\ \to\ \frac80,\quad\text{no limit}
+
+In the order-the-cards questions the paths are A, D, E, C and A, D, E, B.
+
+?? Which path does $\lim_{x\to0}\frac{x^2+6x}{x^3-2x^2+3x}$ take?
+=> $\frac00$, so A, D. Both have the factor $x$: E. $\frac{x+6}{x^2-2x+3}\to\frac63=2$: C.
+
+## Step 3. D to F: a root, so take the conjugate
+
+$$ \lim_{x\to2}\frac{\sqrt{5x-6}-2}{x-2}=\lim_{x\to2}\frac{(5x-6)-4}{(x-2)(\sqrt{5x-6}+2)}=\lim_{x\to2}\frac{5(x-2)}{(x-2)(\sqrt{5x-6}+2)}=\frac54
+
+The sign to look for: a square root **plus or minus a number**. A root alone, as in $\frac{\sqrt x}{x+1}$, needs nothing.
+
+?? Which tool for $\lim_{x\to0}\frac{x}{3-\sqrt{9-x}}$? Find the limit.
+=> Conjugate, $3+\sqrt{9-x}$. The bottom becomes $9-(9-x)=x$. What is left is $3+\sqrt{9-x}\to6$.
+
+## Step 4. D to G: trigonometry, so use an identity
+
+$$ \lim_{x\to\frac\pi4}\frac{\cos(2x)}{\sin x-\cos x}=\lim_{x\to\frac\pi4}\frac{(\cos x-\sin x)(\cos x+\sin x)}{-(\cos x-\sin x)}=\lim_{x\to\frac\pi4}-(\cos x+\sin x)=-\sqrt2
+
+The bottom is the opposite of $\cos x-\sin x$, so a factor −1 stays.
+
+?? Which identity helps for $\lim_{x\to0}\frac{\sin(2x)}{\tan x}$?
+=> $\sin(2x)=2\sin x\cos x$ and $\tan x=\frac{\sin x}{\cos x}$. The quotient is $2\cos^2x\to2$.
+
+!! the tool follows the form, not the topic. | $\frac{\sin^2x-\sin x}{\sin x}$ contains a sine, but it needs only factoring: $\frac{\sin x(\sin x-1)}{\sin x}=\sin x-1$.
+
+@anim uc1l8_path | **Watch it move: four limits on the chart.** A marker takes each one from box to box. | On the flow chart a marker moves A to C for the first limit, A to B for the second, A, D, E, back to A and C for the third, and A, D, F, A, C for the fourth
+
+## Step 5. D to H: nothing works, so approximate
+
+$$ \lim_{x\to0}\frac{e^{2x}-1}{x}
+
+It is $\frac00$, there is nothing to factor, no root and no trigonometry. Then make a table (lesson 1.3):
+
+| $x$ | −0.01 | −0.001 | 0.001 | 0.01 |
+| --- | --- | --- | --- | --- |
+| $\frac{e^{2x}-1}{x}$ | 1.9801 | 1.9980 | 2.0020 | 2.0201 |
+
+The limit is about 2. In unit 4 you will get a rule (L’Hôpital’s rule) that finds this exactly.
+
+@fig approx | The graph of y = (e^(2x) − 1)/x near 0 with a hole at (0, 2) and the four table points on it.
+
+?? You see $\lim_{x\to0}\frac{\ln(1+x)}{x}$ and a table with 0.99503 at 0.01 and 1.00503 at −0.01. What is your estimate?
+=> About 1.
+
+## Step 6. A checklist for the forms
+
+@fig tools | A table with four rows. Polynomials over polynomials: factor. Square root plus or minus a number: conjugate. Sine and cosine with squares or double angles: identity. Exponential or logarithm mixed with x: table or graph.
+
+If the expression has fractions inside fractions, first bring them together. That is factoring too:
+
+$$ \lim_{x\to3}\frac{\frac1x-\frac13}{x-3}=\lim_{x\to3}\frac{\frac{3-x}{3x}}{x-3}=\lim_{x\to3}\frac{-(x-3)}{3x(x-3)}=\lim_{x\to3}\frac{-1}{3x}=-\frac19
+
+?? Find $\lim_{x\to2}\frac{\frac4x-2}{x-2}$.
+=> $\frac4x-2=\frac{4-2x}{x}=\frac{-2(x-2)}{x}$. Divided by $x-2$: $-\frac2x\to-1$.
+
+@anim uc1l8_sort | **Watch it move: sort by form.** Six expressions find their tool. | Six cards with 0/0 limits move one by one into the boxes factor, conjugate, identity and table
+
+## Step 7. The practice sets
+
+- **Conclusions from direct substitution:** three choices, “the limit exists, and we found it”, “doesn’t exist (probably an asymptote)”, “indeterminate”. Calculate top and bottom, then choose.
+- **Next steps after indeterminate form:** the result is always $\frac00$. Look only at the form and name the tool.
+- **Strategy in finding limits:** drag the cards A to H into the right order. After E, F or G you go through A again, and the last card is B or C. H is the end of the road when no tool fits.
+
+## Summary
+
+| First result | Form | Path |
+| --- | --- | --- |
+| number | any | A, C |
+| $\frac b0$ | any | A, B |
+| $\frac00$ | polynomials | A, D, E, then C or B |
+| $\frac00$ | root $\pm$ number | A, D, F, then C or B |
+| $\frac00$ | trigonometric | A, D, G, then C or B |
+| $\frac00$ | none of these | A, D, H |
+
+## Check yourself
+
+For questions 1 to 6, name the box after the first substitution, and then find the limit or say that there is none.
+
+1. $\lim_{x\to2}\frac{x^2+3}{x+5}$
+=> C. $\frac77=1$.
+
+2. $\lim_{x\to-3}\frac{x-1}{x+3}$
+=> B. $\frac{-4}{0}$, no limit.
+
+3. $\lim_{x\to-3}\frac{x^2-2x-15}{x+3}$
+=> D. $\frac{(x+3)(x-5)}{x+3}=x-5\to-8$.
+
+4. $\lim_{x\to6}\frac{\sqrt{x+3}-3}{x-6}$
+=> D. Conjugate: $\frac{x+3-9}{(x-6)(\sqrt{x+3}+3)}=\frac{1}{\sqrt{x+3}+3}\to\frac16$.
+
+5. $\lim_{x\to\pi}\frac{\sin^2x}{1+\cos x}$
+=> D, since $\cos\pi=-1$. $\frac{(1-\cos x)(1+\cos x)}{1+\cos x}=1-\cos x\to2$.
+
+6. $\lim_{x\to0}\frac{x^2-x}{x^2+x^3}$
+=> D. $\frac{x(x-1)}{x^2(1+x)}=\frac{x-1}{x(1+x)}$. Now $\frac{-1}{0}$: no limit (path A, D, E, B).
+
+7. Which tool: $\lim_{x\to1}\frac{x^3-x}{x-1}$? Find it.
+=> Factoring: $\frac{x(x-1)(x+1)}{x-1}=x(x+1)\to2$.
+
+8. Which tool: $\lim_{x\to0}\frac{\tan x}{\sin(2x)}$? Find it.
+=> Identities: $\frac{\sin x}{\cos x}\cdot\frac{1}{2\sin x\cos x}=\frac{1}{2\cos^2x}\to\frac12$.
+
+9. Which tool: $\lim_{x\to0}\frac{3^x-1}{x}$?
+=> None of E, F, G fits. Approximate with a table. (The limit is $\ln3\approx1.0986$.)
+
+10. Find $\lim_{x\to5}\frac{\frac1x-\frac15}{x-5}$.
+=> $\frac{5-x}{5x(x-5)}=-\frac{1}{5x}\to-\frac{1}{25}$.
+
+11. Find $\lim_{x\to9}\frac{x-9}{\sqrt x-3}$ in two ways.
+=> Conjugate: $\frac{(x-9)(\sqrt x+3)}{x-9}=\sqrt x+3\to6$. Factoring: $x-9=(\sqrt x-3)(\sqrt x+3)$, the same result.
+
+12. Choose all expressions that need more than substitution. (a) $\lim_{x\to4}\frac{x^2-16}{x+4}$. (b) $\lim_{x\to-4}\frac{x^2-16}{x+4}$. (c) $\lim_{x\to4}\frac{x+4}{x^2-16}$. (d) $\lim_{x\to0}\frac{\cos x-1}{\sin x}$.
+=> (b) and (d) are $\frac00$. (a) is $\frac08=0$, finished. (c) is $\frac80$, finished: no limit.
+
+13. Find the mistake. A student gets $\frac00$ for $\lim_{x\to2}\frac{x^2-4}{x-2}$ and writes “asymptote, no limit”.
+=> That conclusion belongs to $\frac b0$ with $b\neq0$. Here $x+2\to4$.
+
+14. Find the mistake. For $\lim_{x\to3}\frac{x^2-9}{x+1}$ a student factors and cancels nothing, and gives up.
+=> No factoring was needed: substitution gives $\frac04=0$.
+
+15. A model’s average cost for $n$ extra units is $\frac{(20+n)^2-400}{n}$. What does it head for as $n\to0$? Name the path.
+=> $\frac00$, then factoring: $\frac{40n+n^2}{n}=40+n\to40$. A, D, E, C.
+
+16. **Mixed review (unit 1, lesson 5).** $\lim_{x\to2}k(x)=7$ and $h(u)=\sqrt{u+2}$. Find $\lim_{x\to2}h(k(x))$.
+=> $h(7)=\sqrt9=3$, since the root is continuous there.
+
+**Ready for the practice sets?** The exercises are **Conclusions from direct substitution**, **Next steps after indeterminate form** and **Strategy in finding limits**. If you can place questions 1 to 6 without looking at the chart, go ahead.

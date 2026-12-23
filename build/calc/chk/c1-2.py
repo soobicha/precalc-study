@@ -1,0 +1,6 @@
+q=2.5+1.5/(5-x)
+near(q.subs(x,3),3.25); near(q.subs(x,2.5),3.1); near(q.subs(x,2.1),3.017,.002); near(q.subs(x,2),3); near(q.subs(x,4),4); near(q.subs(x,4.5),5.5); near(q.subs(x,4.9),17.5)
+lim(q,2,3); lim(q,5,oo,'-'); lim(x-6,5,-1); lim(3-x,2,1); lim(x+5,-1,4)
+lim(Abs(x-4)/(x-4),4,-1,'-'); lim(Abs(x-4)/(x-4),4,1,'+')
+for v in (1,Rational(1,2),Rational(1,3),Rational(1,4)): eq(sin(pi/v),0)
+for v in (2,Rational(2,5),Rational(2,9)): eq(sin(pi/v),1)

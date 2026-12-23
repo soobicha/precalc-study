@@ -1,0 +1,186 @@
+Calculus 1, unit 1, lesson 11 from scratch: continuity at a point
+You know the three types of breaks. Now you prove that there is **no** break, from a graph and from a formula. The typical question is a function made of two pieces: do they fit together at the border?
+
+The one idea behind the whole lesson: **$f$ is continuous at $a$ if three things are the same number: the limit from the left, the limit from the right, and the value $f(a)$.**
+
+**Where you will use this.** Models that change their rule at a border, such as a tax formula, a dose rule or a ReLU unit in a neural network, are only safe to use if the pieces fit.
+
+{fit} shows the test: left piece, right piece, dot. In (a) all three meet, in (b), (c) and (d) one of them is somewhere else.
+
+@fig fit | Four small graphs at x = 2. (a) Both pieces and the dot meet at height 3: continuous. (b) Both pieces meet at 3 but the dot is at 1. (c) Both meet at an open circle and there is no dot. (d) The left piece ends at 3, the right piece starts at 1 with the dot.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f(x)=x^2$ for $x\le2$ and $f(x)=x+5$ for $x>2$. What is $f(2)$? Which rule did you use?
+
+(b) What is $\ln1$? And $e^0$?
+
+(c) Which rule do you use for $\lim_{x\to2^+}f(x)$ in (a)?
+
+(d) Name the type: left limit 4, right limit 7.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 4, from $x^2$, because $\le$ includes 2. See Step 3.
+=> (b) 0 and 1. See Step 4.
+=> (c) $x+5$, which gives 7. See Step 3.
+=> (d) Jump. See lesson 1.10.
+
+## Step 1. The definition as a list
+
+$$ f\text{ is continuous at }a\quad\Longleftrightarrow\quad\lim_{x\to a}f(x)=f(a)
+
+This short line contains three demands:
+
+1. $f(a)$ exists.
+2. $\lim_{x\to a}f(x)$ exists, which means that the left and the right limit are the same number.
+3. The two numbers are equal.
+
+If one demand fails, $f$ is not continuous at $a$.
+
+?? $\lim_{x\to5}f(x)=2$ and $f(5)=2.01$. Is $f$ continuous at 5?
+=> No. Demands 1 and 2 hold, but $2\neq2.01$. It is a removable discontinuity.
+
+## Step 2. From a graph: which statements are true?
+
+The first practice set shows a graph with a point $x=a$ and four statements. You choose **all** that are true:
+
+- Both one-sided limits exist.
+- The two-sided limit exists.
+- $f$ is defined at $a$.
+- $f$ is continuous at $a$.
+
+The statements build a staircase. Here is what every kind of point fulfills:
+
+@fig stairs | A table. Rows: continuous point, hole without dot, hole with dot elsewhere, jump with dot, jump without dot, asymptote without dot. Columns: both one-sided limits exist, the limit exists, defined, continuous, with check marks and crosses.
+
+“Continuous” needs all the others. “The limit exists” needs the one-sided limits. “Defined” stands alone: it has nothing to do with the limits.
+
+@anim uc1l11_stairs | **Watch it move: four statements, one graph at a time.** Each statement is checked in order. | Five graphs appear one after the other; for each one, the statements one-sided limits, two-sided limit, defined, continuous get a check mark or a cross
+
+?? At $x=a$ there is a hole with a dot above it. Which of the four are true?
+=> The first three. The one-sided limits exist, the two-sided limit exists, and $f$ is defined. It is not continuous. Three of four: keep checking after the first one.
+
+## Step 3. From a formula: the two rules at the border
+
+$$ f(x)=x^2-1\ \text{ for }x\le3,\qquad f(x)=2x+2\ \text{ for }x>3
+
+Is $f$ continuous at 3? Both rules are polynomials, so inside their own part there is no problem. Only the border is in question.
+
+- From the left, rule 1: $3^2-1=8$.
+- From the right, rule 2: $2\cdot3+2=8$.
+- The value: $\le$ belongs to rule 1, so $f(3)=8$.
+
+8, 8, 8: continuous.
+
+@fig pieces | (a) f(x) = x² − 1 for x ≤ 3 and 2x + 2 for x > 3: the parabola and the line meet at (3, 8). (b) With 2x + 4 instead, the line starts at an open circle (3, 10) and the parabola ends at (3, 8).
+
+If the second rule were $2x+4$, the right side would give 10. Then 8 and 10 differ, the limit does not exist, and $f$ is not continuous. That is panel (b).
+
+**In short:** if both rules are continuous where they are used, put the border into both rules and compare.
+
+?? $g(x)=5-x$ for $x<1$ and $g(x)=4x$ for $x\ge1$. Is $g$ continuous at 1?
+=> Left: 4. Right: 4. Value: $4\cdot1=4$. Yes.
+
+## Step 4. Borders with ln, $e^x$ and sine
+
+The second practice set mixes function types. The values you need most:
+
+| Expression | At the border | Value |
+| --- | --- | --- |
+| $\ln x$ | $x=1$ | 0 |
+| $e^{x-2}$ | $x=2$ | $e^0=1$ |
+| $\sin x$ | $x=\pi$ | 0 |
+| $\cos x$ | $x=\pi$ | −1 |
+| $2^{x}$ | $x=-1$ | $\frac12$ |
+
+**Example 1.** $h(x)=\ln x$ for $0<x\le e$ and $h(x)=\frac xe$ for $x>e$. Left: $\ln e=1$. Right: $\frac ee=1$. Continuous at $e$.
+
+**Example 2.** $k(x)=\sin x$ for $x<\pi$ and $k(x)=(x-\pi)^2+1$ for $x\ge\pi$. Left: $\sin\pi=0$. Right: 1. Not continuous.
+
+**Example 3.** A border where a rule is not defined: $m(x)=\frac{x^2-4}{x-2}$ for $x\neq2$ and $m(2)=4$. The limit needs work: factor, $x+2\to4$. The value is 4. Continuous.
+
+@anim uc1l11_slide | **Watch it move: a sliding piece.** The right piece moves up and down until it fits. | The right piece 2x + c moves; the readout compares the left end 8 with the right start 6 + c; at c = 2 they agree and the word continuous appears
+
+?? $f(x)=e^{x-2}$ for $x<2$ and $f(x)=\frac{x}{2}$ for $x\ge2$. Continuous at 2?
+=> Left: $e^0=1$. Right and value: $\frac22=1$. Yes.
+
+!! put the border into both rules, not only into the one with the equals sign. | Rule 1 gives $f(a)$, but the other side can still end somewhere else. You need both numbers before you say “continuous”.
+
+## Step 5. When you cannot tell
+
+If the rule for the other side is missing, or only the value is known, there is no answer. $f(3)=8$ alone says nothing about the limit, and $\lim_{x\to3}f(x)=8$ alone says nothing about $f(3)$ (lesson 1.1).
+
+But if you **know** that $f$ is continuous at 3, then one gives the other: $\lim_{x\to3}f(x)=f(3)$. That is why direct substitution works.
+
+?? $f$ is continuous at 4 and $\lim_{x\to4}f(x)=-6$. What is $f(4)$?
+=> −6.
+
+## Step 6. The practice sets
+
+- **Continuity at a point (graphical):** “Select all statements that are true.” Go down the staircase of Step 2, and give each statement its own look.
+- **Continuity at a point (algebraic):** a function with two rules, “Is $f$ continuous at the border?” Put the border into both rules. Write down both numbers before you answer.
+
+## Summary
+
+| Question | What to compare |
+| --- | --- |
+| Do the one-sided limits exist? | each side has a finite height |
+| Does the limit exist? | left height = right height |
+| Is $f$ defined at $a$? | is there a closed dot above or below $a$? |
+| Is $f$ continuous at $a$? | left = right = dot |
+| Two rules, border $a$ | rule 1 at $a$ = rule 2 at $a$ = $f(a)$ |
+
+## Check yourself
+
+1. Left limit 3, right limit 3, $f(1)=3$. Continuous at 1?
+=> Yes.
+
+2. Left limit 3, right limit 3, $f(1)$ undefined. Which demand fails?
+=> The first: $f(1)$ must exist.
+
+3. Left limit 3, right limit −3, $f(1)=3$. Which demand fails?
+=> The second: the limit does not exist.
+
+4. $f(x)=x+4$ for $x<2$ and $f(x)=3x$ for $x\ge2$. Continuous at 2?
+=> 6 and 6, $f(2)=6$: yes.
+
+5. $f(x)=x^2$ for $x\le-1$ and $f(x)=2x+1$ for $x>-1$. Continuous at −1?
+=> $(-1)^2=1$ and $-2+1=-1$: no, a jump of size 2.
+
+6. $f(x)=\ln x$ for $0<x<1$ and $f(x)=x-1$ for $x\ge1$. Continuous at 1?
+=> 0 and 0: yes.
+
+7. $f(x)=\cos x$ for $x\le\pi$ and $f(x)=\frac{x}{\pi}-2$ for $x>\pi$. Continuous at $\pi$?
+=> $-1$ and $1-2=-1$: yes.
+
+8. $f(x)=2^x$ for $x<3$ and $f(x)=x^2$ for $x\ge3$. Continuous at 3?
+=> 8 and 9: no.
+
+9. $f(x)=\frac{x^2-9}{x-3}$ for $x\neq3$ and $f(3)=5$. Continuous at 3?
+=> The limit is 6, the value 5: no. It is removable.
+
+10. $f(x)=\sqrt{x+5}$ for $-5\le x<4$ and $f(x)=x-1$ for $x\ge4$. Continuous at 4?
+=> $\sqrt9=3$ and $3$: yes.
+
+11. $f(x)=|x|$. Continuous at 0?
+=> Yes: left 0, right 0, value 0. A corner is no break.
+
+12. Choose all that are true at a jump with a closed dot on the left end. (a) Both one-sided limits exist. (b) The two-sided limit exists. (c) $f$ is defined. (d) $f$ is continuous. (e) $f$ is continuous from the left.
+=> (a), (c) and (e). From the left, the limit agrees with the dot.
+
+13. Find the mistake. $f(x)=x^2$ for $x\le3$ and $f(x)=4x-1$ for $x>3$. A student writes “$f(3)=9$ exists and the left limit is 9, so $f$ is continuous.”
+=> The right side is missing: $4\cdot3-1=11$. Not continuous.
+
+14. Find the mistake. “$f(x)=\frac1x$ for $x>0$ and $f(x)=x$ for $x\le0$. At 0 both rules give 0.”
+=> $\frac1x$ is unbounded near 0 on the right. You can put the border only into a rule that is defined there.
+
+15. In a dosing rule the dose is $2w$ mg for a weight $w<40$ kg and $60+0.5w$ mg from 40 kg on. Is the rule continuous at 40 kg?
+=> $80$ and $60+20=80$: yes. No patient’s dose jumps at the border.
+
+16. A ReLU unit is $r(x)=0$ for $x<0$ and $r(x)=x$ for $x\ge0$. Continuous at 0?
+=> 0 and 0, value 0: yes.
+
+17. **Mixed review (unit 1, lesson 9).** $f(x)=\frac{\sin x}{x}$ for $x\neq0$. Which value $f(0)$ makes $f$ continuous at 0?
+=> $1$, the limit.
+
+**Ready for the practice sets?** The exercises are **Continuity at a point (graphical)** and **Continuity at a point (algebraic)**. If you gave three answers in question 12, go ahead.

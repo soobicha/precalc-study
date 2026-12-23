@@ -1,0 +1,202 @@
+Calculus 1, unit 1, lesson 4 from scratch: the exact definition of a limit (epsilon and delta)
+“The outputs close in on 6” is a picture, not a proof. This lesson turns the picture into a statement that can be checked with inequalities. It is the most abstract lesson of the unit, and Khan Academy has four videos and no practice set for it. Take it slowly. You can go on to lesson 1.5 even if the proofs in Steps 6 and 7 do not feel natural yet.
+
+The one idea behind the whole lesson: **a limit is a game that you can always win. Someone names how close the outputs must be. You answer with how close the inputs must be. If you have an answer to every demand, however strict, the limit is proved.**
+
+**Where you will use this.** Definitions of this form (“for every … there is …”) are everywhere in proofs, also in papers on machine learning: “for every $\varepsilon>0$ there is a number of training steps after which the error is below $\varepsilon$.”
+
+{game} shows one round for $f(x)=2x-1$ and the claim $\lim_{x\to 3}f(x)=5$. The demand: outputs within 1 of 5 (green band). The answer: inputs within 0.5 of 3 (gray band). Inside the gray band the line never leaves the green band, so this round is won.
+
+@fig game | The line y = 2x − 1 near (3, 5). A green horizontal band runs from 4 to 6. A gray vertical band runs from 2.5 to 3.5. Inside the gray band the line stays inside the green band.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) How far apart are the numbers 7 and 3 on the number line? And −2 and 4?
+
+(b) Find $|4-9|$ and $|9-4|$.
+
+(c) Which numbers $x$ satisfy $2.5<x<3.5$? Give two of them.
+
+(d) Factor $6x-12$, and factor $x^2-9$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 4 and 6. Distance is the difference, taken positive. See Step 1.
+=> (b) Both are 5. The bars make the difference positive, so the order does not matter. See Step 1.
+=> (c) All numbers between 2.5 and 3.5, for example 2.9 and 3.2. See Step 2.
+=> (d) $6(x-2)$ and $(x-3)(x+3)$. See Steps 5 and 7.
+
+## Step 1. Background: distance is an absolute value
+
+$|x-3|$ is the distance between $x$ and 3 on the number line. For $x=3.2$ it is 0.2, and for $x=2.8$ it is also 0.2.
+
+To see it as a distance there must be a **minus** inside the bars. $|x+4|$ is $|x-(-4)|$, the distance between $x$ and −4.
+
+@fig dist | A number line from 2 to 4. A blue bracket from 2.8 to 3 and a red bracket from 3 to 3.2, both labelled 0.2: the distance from 3 does not depend on the side.
+
+A sentence and a formula that say the same thing:
+
+| In words | As a formula |
+| --- | --- |
+| the output is within 1 of 5 | $\lvert f(x)-5\rvert<1$ |
+| the input is within 0.5 of 3 | $\lvert x-3\rvert<0.5$ |
+| the input is not 3 itself | $0<\lvert x-3\rvert$ |
+
+?? Write as a formula: “$x$ is within 0.1 of −2”.
+=> $|x-(-2)|<0.1$, which is $|x+2|<0.1$.
+
+## Step 2. From a distance to an interval
+
+$|x-3|<0.5$ holds for the inputs less than 0.5 away from 3, on both sides:
+
+$$ |x-3|<0.5\qquad\text{means the same as}\qquad 3-0.5<x<3+0.5,\ \text{ that is }\ 2.5<x<3.5
+
+So such an inequality is a band around 3. In the same way $|f(x)-5|<1$ is a band around the height 5: the outputs from 4 to 6.
+
+?? Which outputs satisfy $|f(x)-10|<0.2$?
+=> The ones between 9.8 and 10.2.
+
+## Step 3. The two Greek letters
+
+Mathematicians use the same two letters every time:
+
+- **$\varepsilon$ (epsilon)** is the demand: how close the **outputs** must be to the limit $L$. It is an error that somebody is willing to accept.
+- **$\delta$ (delta)** is your answer: how close the **inputs** must be to $c$. It is a distance.
+
+Both are positive numbers. $\varepsilon$ comes first, $\delta$ depends on it. Epsilon goes with the error in $y$, delta with the distance in $x$.
+
+@anim uc1l4_game | **Watch it move: the game, three rounds.** The demand gets stricter, and the answer gets stricter with it. | On the line y = 2x − 1 the green band around 5 shrinks from half-width 1 to 0.5 to 0.2; each time a gray band around 3 with half-width 0.5, 0.25, 0.1 keeps the line inside
+
+## Step 4. The definition
+
+$$ \lim_{x\to c}f(x)=L\quad\text{means: for every }\varepsilon>0\text{ there is a }\delta>0\text{ such that}
+
+$$ \text{if }\ 0<|x-c|<\delta\ \text{ then }\ |f(x)-L|<\varepsilon
+
+Read it in pieces:
+
+- **For every $\varepsilon>0$:** whatever demand is made. One won round is not enough.
+- **There is a $\delta>0$:** you must find an answer. A smaller $\delta$ than needed is also a good answer.
+- **If $0<|x-c|<\delta$:** take any input in the band, but not $c$ itself. This little “$0<$” is the reason why the value at $c$ does not matter.
+- **Then $|f(x)-L|<\varepsilon$:** the output is as close as demanded.
+
+!! delta answers epsilon, not the other way around. | You do not choose $\varepsilon$. It is given to you, and it can be any positive number. If you pick a $\delta$ first and see which $\varepsilon$ you get, you have not proved a limit.
+
+?? For $f(x)=2x-1$, $c=3$, $L=5$: the demand is $\varepsilon=0.4$. Does $\delta=0.3$ win? Does $\delta=0.2$?
+=> With $\delta=0.3$ the input 3.25 is allowed, and $f(3.25)=5.5$ is 0.5 away from 5. That is too far, so 0.3 loses. With $\delta=0.2$ the inputs are between 2.8 and 3.2 and the outputs between 4.6 and 5.4, all within 0.4. So 0.2 wins.
+
+## Step 5. Finding delta for a line
+
+For a straight line you can find $\delta$ for all demands at once. Start with what you want, and turn it into something about $|x-c|$. For $f(x)=2x-1$:
+
+$$ |f(x)-5|=|(2x-1)-5|=|2x-6|=2\,|x-3|
+
+The output is always exactly twice as far from 5 as the input is from 3. You want $2|x-3|<\varepsilon$, so you need $|x-3|<\frac{\varepsilon}{2}$. The answer is $\delta=\frac{\varepsilon}{2}$.
+
+| Demand $\varepsilon$ | 1 | 0.5 | 0.2 | 0.01 |
+| --- | --- | --- | --- | --- |
+| Answer $\delta=\varepsilon/2$ | 0.5 | 0.25 | 0.1 | 0.005 |
+
+@fig slope | The lines y = 2x − 1 and y = 5x − 10 through (3, 5), each with the green band from 4 to 6. For slope 2 the gray band has half-width 0.5. For slope 5 it has half-width 0.2.
+
+The steeper the line, the smaller $\delta$ must be. For a line with slope $m\neq0$, $\delta=\frac{\varepsilon}{|m|}$ always works. {slope} compares slope 2 with slope 5.
+
+?? Find $\delta$ in terms of $\varepsilon$ for $\lim_{x\to 1}(4x+3)=7$.
+=> $|(4x+3)-7|=|4x-4|=4|x-1|$. You need $4|x-1|<\varepsilon$, so $\delta=\frac{\varepsilon}{4}$.
+
+## Step 6. Writing the proof
+
+Finding $\delta$ is scratch work. The proof runs in the other direction: it starts with $\delta$ and ends with $\varepsilon$. Here it is for $\lim_{x\to 3}(2x-1)=5$.
+
+- Let $\varepsilon>0$ be given. Choose $\delta=\frac{\varepsilon}{2}$.
+- Take any $x$ with $0<|x-3|<\delta$.
+- Then $|(2x-1)-5|=2|x-3|<2\delta=2\cdot\frac{\varepsilon}{2}=\varepsilon$.
+- So for every $\varepsilon$ there is a $\delta$. The limit is 5.
+
+What if one point is moved? In Khan Academy’s fourth video the function is $2x$ everywhere except at $x=5$, where it is 5. Let us use $p(x)=3x$ for $x\neq2$ and $p(2)=1$. The claim is $\lim_{x\to 2}p(x)=6$. For $x\neq 2$: $|3x-6|=3|x-2|$, so $\delta=\frac{\varepsilon}{3}$ works. The strange value $p(2)=1$ never comes up, because the definition only looks at $0<|x-2|$.
+
+@fig moved | The line y = 3x with an open circle at (2, 6) and a filled dot at (2, 1). The green band around 6 and the gray band around 2 are drawn. The dot at (2, 1) lies outside the green band, which does not matter.
+
+?? A student says: “$p(2)=1$ is not within 0.5 of 6, so the limit is not 6.” What is the answer?
+=> The definition tests only inputs with $0<|x-2|$, that is $x\neq2$. The value at 2 is not tested.
+
+## Step 7. A curve needs one more thought
+
+For $f(x)=x^2$ and $\lim_{x\to 3}x^2=9$:
+
+$$ |x^2-9|=|x-3|\cdot|x+3|
+
+Now the factor $|x+3|$ is not a fixed number. But $x$ is near 3. **First agree to stay within 1 of 3.** Then $2<x<4$, so $5<x+3<7$, and $|x+3|<7$. That gives $|x^2-9|<7\,|x-3|$, and you need $|x-3|<\frac{\varepsilon}{7}$.
+
+So the answer is: $\delta$ is the smaller one of 1 and $\frac{\varepsilon}{7}$. Test it with $\varepsilon=0.7$: $\delta=0.1$, the inputs lie between 2.9 and 3.1, and the outputs between 8.41 and 9.61, all within 0.7 of 9.
+
+@fig curve | The curve y = x² near (3, 9) with the green band from 8.3 to 9.7 and the gray band from 2.9 to 3.1. The curve leaves the gray band inside the green band.
+
+@anim uc1l4_curve | **Watch it move: the same game on a curve.** The band for $x^2$ with $\delta=\varepsilon/7$. | On the curve y = x² the green band around 9 shrinks from 2.8 to 1.4 to 0.7 and the gray band around 3 from 0.4 to 0.2 to 0.1
+
+## Step 8. When you lose: no limit
+
+A jump cannot win. Take a function that is 1 for $x<0$ and 3 for $x>0$. Suppose someone claims a limit $L$ at 0. Demand $\varepsilon=0.5$. Every band around 0 contains inputs with output 1 and inputs with output 3. No number $L$ is within 0.5 of both, since they are 2 apart. So for $\varepsilon=0.5$ there is no $\delta$, and the limit does not exist.
+
+@anim uc1l4_lose | **Watch it move: a round that cannot be won.** The gray band shrinks and shrinks, and both heights stay inside it. | A step graph with heights 1 and 3; the green band of half-width 0.5 around a claimed limit 1; the gray band shrinks around 0, but points of height 3 always remain inside it and outside the green band
+
+Note the logic. To prove a limit you must answer **every** $\varepsilon$. To disprove it, **one** $\varepsilon$ without an answer is enough.
+
+## Summary
+
+| Piece | Meaning | Where |
+| --- | --- | --- |
+| $\varepsilon$ | allowed error of the output, given to you | $y$-axis, band around $L$ |
+| $\delta$ | allowed distance of the input, found by you | $x$-axis, band around $c$ |
+| $0<\lvert x-c\rvert$ | the input is not $c$ | the value at $c$ is ignored |
+| slope $m$ | $\delta=\varepsilon/\lvert m\rvert$ | straight lines |
+
+Finding $\delta$: start from $|f(x)-L|$, factor out $|x-c|$, and bound the rest by a number.
+
+## Check yourself
+
+1. Write as a formula: “the output is within 0.01 of −3”.
+=> $|f(x)-(-3)|<0.01$, which is $|f(x)+3|<0.01$.
+
+2. Which inputs satisfy $|x-6|<0.25$?
+=> $5.75<x<6.25$.
+
+3. Which inputs satisfy $0<|x-6|<0.25$?
+=> The same interval without 6 itself.
+
+4. Which letter is chosen first, and which axis does it belong to?
+=> $\varepsilon$ is given first. It belongs to the outputs, on the $y$-axis. $\delta$ answers it on the $x$-axis.
+
+5. For $\lim_{x\to 2}(5x-4)=6$, find $\delta$ for $\varepsilon=1$, for $\varepsilon=0.1$, and in general.
+=> $|(5x-4)-6|=|5x-10|=5|x-2|$. So $\delta=0.2$, $\delta=0.02$, and in general $\delta=\frac{\varepsilon}{5}$.
+
+6. For $\lim_{x\to 4}(10-3x)=-2$, find $\delta$ in terms of $\varepsilon$. Watch the sign.
+=> $|(10-3x)-(-2)|=|12-3x|=|-3(x-4)|=3|x-4|$. So $\delta=\frac{\varepsilon}{3}$. The minus sign disappears in the absolute value.
+
+7. A friend answers $\varepsilon=1$ with $\delta=0.2$ in question 5. You answer with $\delta=0.05$. Who is right?
+=> Both. A smaller $\delta$ also keeps the outputs within 1. You do not have to find the largest one.
+
+8. Write the proof that $\lim_{x\to 1}(6x+2)=8$.
+=> Let $\varepsilon>0$. Choose $\delta=\frac{\varepsilon}{6}$. If $0<|x-1|<\delta$, then $|(6x+2)-8|=6|x-1|<6\delta=\varepsilon$. So the limit is 8.
+
+9. In the definition, what would go wrong if “$0<|x-c|$” were left out?
+=> Then the value at $c$ would be tested too. A function with a hole, or with a moved dot, would lose its limit.
+
+10. For $\lim_{x\to 5}x^2=25$, stay within 1 of 5. What is the largest that $|x+5|$ can be? Give a $\delta$.
+=> $4<x<6$ gives $9<x+5<11$, so $|x+5|<11$. $\delta$ is the smaller one of 1 and $\frac{\varepsilon}{11}$.
+
+11. Check your answer to question 10 for $\varepsilon=1.1$.
+=> $\delta=0.1$. The inputs lie between 4.9 and 5.1, the outputs between 24.01 and 26.01. The largest distance from 25 is 1.01, which is less than 1.1.
+
+12. Choose all correct statements. (a) For every $\delta$ there is an $\varepsilon$: that is the definition of a limit. (b) One $\varepsilon$ without a $\delta$ is enough to show that $L$ is not the limit. (c) $\delta$ may depend on $\varepsilon$. (d) $\varepsilon$ can be 0.
+=> (b) and (c). (a) has the order reversed. (d) is wrong because $\varepsilon$ must be positive: “within 0” would mean equal.
+
+13. Find the mistake. “$|(2x+1)-9|=2|x-4|$, so I need $2|x-4|<\varepsilon$, so $\delta=2\varepsilon$.”
+=> Divide by 2, not multiply: $|x-4|<\frac{\varepsilon}{2}$. With $\delta=2\varepsilon$ the outputs could be up to $4\varepsilon$ away.
+
+14. A scale must show a dose within 0.02 mg of 5 mg. The dose is $D(x)=0.4x$, where $x$ is the number of drops, close to 12.5. How exact must the count be?
+=> $|0.4x-5|=0.4|x-12.5|<0.02$ gives $|x-12.5|<0.05$. So $\varepsilon=0.02$ mg needs $\delta=0.05$ drops.
+
+15. **Mixed review (unit 1, lesson 3).** The outputs at 1.9, 1.99, 1.999 are 0.52, 0.502, 0.5002 and at 2.001, 2.01, 2.1 they are 0.4998, 0.498, 0.48. Estimate the limit at 2. For $\varepsilon=0.01$, which of the inputs in the table are already close enough?
+=> The limit is about 0.5. Within 0.01 of 0.5 are the outputs 0.502, 0.5002, 0.4998 and 0.498, so the inputs 1.99, 1.999, 2.001 and 2.01.
+
+**Ready for the next lesson?** There is no practice set here. If you can do questions 5 and 6 and explain question 9 in your own words, you have what you need. The proofs come back in university courses on real analysis, not on Khan Academy’s tests.

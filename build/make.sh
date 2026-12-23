@@ -3,7 +3,7 @@
 # app/ = the website (offline-capable); p/ = the claude.ai copy.
 set -euo pipefail
 cd "$(dirname "$0")"
-if [ $# -gt 0 ]; then python3 calc/figs.py "$@" && python3 calc/mk.py "$@"; fi  # Calculus 1: figures (calc/fig) and guide text (calc/src -> md)
+if [ $# -gt 0 ]; then { [ -n "${NOFIG:-}" ] || python3 calc/figs.py "$@"; } && python3 calc/mk.py "$@"; fi  # Calculus 1: figures (calc/fig) and guide text (calc/src -> md)
 python3 prep.py                      # md/ -> pre/ (figures, animation slots, answer toggles)
 node build.js                        # pre/ -> app/guides/*.html + app/data/course.json
 python3 plans/mkplans.py             # plans/u<N>.txt -> app/data/plans.json (lesson plans)

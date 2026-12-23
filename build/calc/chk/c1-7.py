@@ -1,0 +1,5 @@
+lim((x**2+x-6)/(x**2-2*x),2,Rational(5,2)); lim((25-x**2)/(x-5),5,-10); lim((x**4-3*x**3+2*x**2)/(5*x**2),0,Rational(2,5)); lim((x**2+x-6)/(x**2+3*x),-3,Rational(5,3)); eq((x-4)*(x+7),x**2+3*x-28)
+lim((sqrt(x+5)-3)/(x-4),4,Rational(1,6)); lim((x+2)/(sqrt(x+11)-3),-2,6); lim((sqrt(3*x+1)-2)/(x-1),1,Rational(3,4))
+lim(sin(x)**2/(1-cos(x)),0,2); lim(sin(2*x)/cos(x),pi/2,2); lim(cos(2*x)/(cos(x)-sin(x)),pi/4,sqrt(2)); lim(sin(2*x)/sin(x),0,2); eq((x**2-9)/(x**2-6*x+9),(x+3)/(x-3))
+lim((x**2-49)/(x-7),7,14); lim((x**2+7*x+10)/(x+2),-2,3); lim((2*x**2-18)/(x**2-3*x),3,4); lim((x**3+6*x**2)/(3*x**2-x**3),0,2); lim((4-x)/(x**2-16),4,-Rational(1,8)); lim((sqrt(x)-3)/(x-9),9,Rational(1,6)); lim((x+1)/(sqrt(x+5)-2),-1,4); lim((sqrt(4*x+1)-3)/(x-2),2,Rational(2,3))
+lim((1-cos(x))/(3*sin(x)**2),0,Rational(1,6)); lim(cos(x)**2/(1-sin(x)),pi/2,2); lim(sin(2*x)/sin(x),pi,-2); lim(((4+h)**2-16)/h,0,8); lim((x-1)**2/(x**2-1),1,0); lim((x**2-1)/(x-1),1,2); lim((sqrt(x-1)-2)/(x-5),5,Rational(1,4)); lim((x**2+x-6)/(x**2-2*x),3,2); near(6.001/.001,6001)
