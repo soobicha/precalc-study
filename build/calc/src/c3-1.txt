@@ -1,0 +1,192 @@
+Calculus 1, unit 3, lesson 1 from scratch: the chain rule
+Most functions in real life are built in layers: a function inside another function. The chain rule is the rule for them. It is the most important rule of the whole course, and training a neural network is one long use of it.
+
+The one idea behind the whole lesson: **differentiate the outer function and leave the inside alone. Then multiply by the derivative of the inside.**
+
+$$ \frac{d}{dx}f\bigl(g(x)\bigr)=f'\bigl(g(x)\bigr)\cdot g'(x)
+
+**Where you will use this.** Everywhere from here on. In machine learning, “backpropagation” is the chain rule applied layer by layer, from the output back to the input.
+
+@fig idea | Two machines in a row. The input x goes into g, which doubles small changes to 6 times their size; the result u goes into f, which makes changes 4 times as large. Together a small change in x becomes 24 times as large.
+
+In {idea} a small change passes through two machines. The first makes it 6 times as large, the second 4 times. Together: $4\cdot6=24$ times. **Rates of machines in a row are multiplied.** That is the whole reason for the “times $g'(x)$”.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f(x)=x^2$ and $g(x)=\cos x$. Write down $f(g(x))$ and $g(f(x))$.
+
+(b) Find the derivatives of $x^5$, $\sin x$ and $\sqrt x$.
+
+(c) Is $\sin x\cdot x^2$ a function inside a function?
+
+(d) $g(4)=-2$ and $f'(-2)=1$. What is $f'(g(4))$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\cos^2x$ and $\cos(x^2)$. See Step 1.
+=> (b) $5x^4$, $\cos x$, $\frac{1}{2\sqrt x}$. See Step 2.
+=> (c) No, it is a product. See Step 1.
+=> (d) 1. First the inside, −2, then $f'$ there. See Step 4.
+
+## Step 1. Find the inner and the outer function
+
+A **composite function** is a function inside a function, $f(g(x))$. Ask: *if I calculate this with a calculator, what do I do first?* That is the inner function. What you do **last** is the outer one.
+
+| Function | first: inner $u$ | last: outer |
+| --- | --- | --- |
+| $(2x+1)^4$ | $u=2x+1$ | $u^4$ |
+| $\cos(x^2)$ | $u=x^2$ | $\cos u$ |
+| $\cos^2x=(\cos x)^2$ | $u=\cos x$ | $u^2$ |
+| $\sqrt{3x^2-x}$ | $u=3x^2-x$ | $\sqrt u$ |
+| $\ln(\sin x)$ | $u=\sin x$ | $\ln u$ |
+
+Not composite: $x^2\cos x$ and $\ln x\cdot\sin x$. Those are **products**. The parentheses in $\cos(x^2)$ don't mean “times”. They say what goes in.
+
+!! $\cos^2x$ and $\cos(x^2)$ are different. | In $\cos^2x$ the cosine comes first, so it is **inside**. Rewrite it as $(\cos x)^2$ and you will see it.
+
+?? Inner and outer function of $e^{5x-2}$?
+=> Inner $u=5x-2$, outer $e^u$.
+
+## Step 2. The rule in four lines
+
+$$ y=(3x^2+1)^5
+
+1. Inner: $u=3x^2+1$. Outer: $u^5$.
+2. Derivative of the outer: $5u^4$. Put the inside back **unchanged**: $5(3x^2+1)^4$.
+3. Derivative of the inside: $6x$.
+4. Multiply: $y'=5(3x^2+1)^4\cdot6x=30x(3x^2+1)^4$.
+
+With $\frac{dy}{dx}$ it looks like a fraction rule, and it is easy to remember:
+
+$$ \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}
+
+@anim uc3l1_layers | **Watch it move: peel the layers.** The outside first, the inside stays. | For (3x² + 1)⁵ the outer power is differentiated while the inside stays the same, then the factor 6x is added
+
+@anim uc3l1_gears | **Watch it move: two rates in a row.** | Two linked number lines: when x moves by a little, u moves 6 times as far and y moves 4 times as far as u
+
+?? Find $\frac{d}{dx}(4x-7)^3$.
+=> $3(4x-7)^2\cdot4=12(4x-7)^2$.
+
+## Step 3. With every kind of outer function
+
+| $y$ | outer part | times inside | result |
+| --- | --- | --- | --- |
+| $\cos^3x$ | $3(\cos x)^2$ | $-\sin x$ | $-3\cos^2x\sin x$ |
+| $\sin(8-9x)$ | $\cos(8-9x)$ | $-9$ | $-9\cos(8-9x)$ |
+| $\sqrt{3x^2-x}$ | $\frac{1}{2\sqrt{3x^2-x}}$ | $6x-1$ | $\frac{6x-1}{2\sqrt{3x^2-x}}$ |
+| $\ln(\sin x)$ | $\frac{1}{\sin x}$ | $\cos x$ | $\frac{\cos x}{\sin x}=\cot x$ |
+| $e^{x^2}$ | $e^{x^2}$ | $2x$ | $2x\,e^{x^2}$ |
+
+Sometimes an algebra rule is quicker: $\ln\sqrt x=\frac12\ln x$, with derivative $\frac{1}{2x}$. The chain rule gives the same: $\frac{1}{\sqrt x}\cdot\frac{1}{2\sqrt x}=\frac{1}{2x}$.
+
+@fig scale | The curves of sin x and sin 3x. The second is squeezed by a factor 3, so its slope at 0 is 3 instead of 1.
+
+{scale} shows the factor in a picture. $\sin(3x)$ runs through its values three times as fast, so all slopes are three times as steep.
+
+?? Find $\frac{d}{dx}\cos(5x)$.
+=> $-\sin(5x)\cdot5=-5\sin(5x)$.
+
+## Step 4. Values from a table
+
+| $x$ | $f(x)$ | $g(x)$ | $f'(x)$ | $g'(x)$ |
+| --- | --- | --- | --- | --- |
+| −1 | 5 | 3 | 4 | 6 |
+| 3 | −1 | 2 | −2 | 7 |
+
+Let $F(x)=f(g(x))$. Find $F'(-1)$.
+
+$$ F'(-1)=f'\bigl(g(-1)\bigr)\cdot g'(-1)=f'(3)\cdot6=-2\cdot6=-12
+
+You need **two rows**: $g(-1)=3$ sends you to the row of 3 for $f'$. The number $f'(-1)=4$ is a trap.
+
+@fig table | The table with the path marked: start in row −1 at g = 3, go to row 3 and read f′ = −2, and take g′ = 6 from row −1.
+
+!! look up $f'$ at the inside, not at $x$. | Write $f'(g(-1))$ first and replace $g(-1)$ by its number. Input and output again: the output of $g$ is the input of $f'$.
+
+?? From the same table: $G(x)=g(f(x))$. Find $G'(3)$.
+=> $g'(f(3))\cdot f'(3)=g'(-1)\cdot(-2)=6\cdot(-2)=-12$.
+
+## Step 5. Three mistakes that the exam loves
+
+For $y=\ln(\sin x)$ the right answer is $\frac{1}{\sin x}\cdot\cos x$.
+
+| Wrong | What happened |
+| --- | --- |
+| $\frac1x\cdot\sin x+\ln x\cdot\cos x$ | product rule, but it isn't a product |
+| $\frac{1}{\sin x}$ | the factor of the inside was forgotten |
+| $\frac{1}{\cos x}$ | the inside was changed: $f'(g'(x))$ |
+
+!! the inside stays unchanged in the first factor. | $f'(g(x))$, never $f'(g'(x))$. The derivative of the inside comes only once, as a **factor**.
+
+?? What is wrong with “$\frac{d}{dx}(x^2+1)^6=6(2x)^5$”?
+=> The inside was differentiated inside the power. Correct: $6(x^2+1)^5\cdot2x$.
+
+## Step 6. The practice sets
+
+- **Identify composite functions:** ask what the calculator does last. If the last step is a multiplication of two functions of $x$, it isn't composite.
+- **Chain rule intro:** in multiple choice, the wrong options are the three mistakes of Step 5.
+- **Chain rule with tables:** write the rule with letters, then jump to the second row.
+
+## Summary
+
+| | |
+| --- | --- |
+| Rule | $f'(g(x))\cdot g'(x)$ |
+| In words | outer derivative at the unchanged inside, times inner derivative |
+| Inner | what is calculated first |
+| $\cos^2x$ | $(\cos x)^2$: cosine is inside |
+| Table | $f'$ in the row of $g(x)$ |
+
+## Check yourself
+
+1. Find $\frac{d}{dx}(x^3+2)^4$.
+=> $4(x^3+2)^3\cdot3x^2=12x^2(x^3+2)^3$.
+
+2. Find $\frac{d}{dx}\sin^5x$.
+=> $5\sin^4x\cos x$.
+
+3. Find $\frac{d}{dx}\sin(x^5)$.
+=> $\cos(x^5)\cdot5x^4$.
+
+4. Find $\frac{d}{dx}\sqrt{2x+9}$.
+=> $\frac{2}{2\sqrt{2x+9}}=\frac{1}{\sqrt{2x+9}}$.
+
+5. Find $\frac{d}{dx}e^{-3x}$.
+=> $-3e^{-3x}$.
+
+6. Find $\frac{d}{dx}\ln(x^2+1)$.
+=> $\frac{2x}{x^2+1}$.
+
+7. Find $\frac{d}{dx}\frac{1}{(x+4)^2}$.
+=> $(x+4)^{-2}$, so $-2(x+4)^{-3}\cdot1=-\frac{2}{(x+4)^3}$.
+
+8. Find $\frac{d}{dx}\tan(2x)$.
+=> $2\sec^2(2x)$.
+
+9. Find the slope of $y=(x^2-3)^3$ at $x=2$.
+=> $3(x^2-3)^2\cdot2x$, at 2: $3\cdot1\cdot4=12$.
+
+10. Find the tangent line to $y=\sqrt{x^2+5}$ at $x=2$.
+=> Height 3, slope $\frac{x}{\sqrt{x^2+5}}=\frac23$: $y=3+\frac23(x-2)$.
+
+11. $g(5)=2$, $g'(5)=-4$, $f'(2)=3$, $f'(5)=9$. Find the derivative of $f(g(x))$ at 5.
+=> $f'(2)\cdot(-4)=-12$.
+
+12. $h(1)=9$, $h'(1)=6$. Find the derivative of $\sqrt{h(x)}$ at 1.
+=> $\frac{1}{2\sqrt{h(1)}}\cdot h'(1)=\frac{6}{6}=1$.
+
+13. A virus load is $V(t)=800e^{-0.5t}$ after $t$ days. Find $V'(2)$ and say what it means.
+=> $V'(t)=-400e^{-0.5t}$, $V'(2)=-400e^{-1}\approx-147$. After two days the load falls by about 147 units per day.
+
+14. A tiny model predicts $p=wx$ with error $E=(wx-y)^2$, where $x=3$ and $y=5$ are data. Find $\frac{dE}{dw}$ at $w=2$. Should $w$ go up or down?
+=> $2(wx-y)\cdot x=2\cdot1\cdot3=6$. The error grows with $w$, so $w$ should go down. This is one step of training a model.
+
+15. Choose all composite functions. (a) $\cos(3x)$. (b) $3x\cos x$. (c) $\cos^3x$. (d) $\frac{1}{x^2+1}$. (e) $x^3+\cos x$.
+=> (a), (c) and (d). In (d) the inner function is $x^2+1$ and the outer $\frac1u$.
+
+16. Find the mistake. “$\frac{d}{dx}\sin(4x)=\cos(4)$.”
+=> The inside must stay: $\cos(4x)\cdot4$.
+
+17. **Mixed review (unit 2, lesson 12).** Find $\frac{d}{dx}\sec x$ with the chain rule, from $(\cos x)^{-1}$.
+=> $-1(\cos x)^{-2}\cdot(-\sin x)=\frac{\sin x}{\cos^2x}=\sec x\tan x$.
+
+**Ready for the practice sets?** The exercises are **Identify composite functions**, **Chain rule intro** and **Chain rule with tables**. If questions 2, 3 and 11 went well, go ahead.

@@ -1,0 +1,195 @@
+Calculus 1, unit 2, lesson 9 from scratch: derivatives of sin x, cos x, eˣ and ln x
+Four functions that are not powers get their own derivatives here. You will see where each formula comes from by reading slopes off the graph. The proofs are in lesson 2.13.
+
+The one idea behind the whole lesson: **sine and cosine turn into each other, $e^x$ stays as it is, and $\ln x$ becomes $\frac1x$.**
+
+$$ \frac{d}{dx}\sin x=\cos x\qquad\frac{d}{dx}\cos x=-\sin x\qquad\frac{d}{dx}e^x=e^x\qquad\frac{d}{dx}\ln x=\frac1x
+
+**Where you will use this.** Waves, growth and decay. In machine learning, probabilities go through $\ln$ and $e^x$ all the time, because their derivatives are so simple.
+
+@fig idea | Top: the sine curve with short tangent lines at 0, π/2, π, 3π/2 and 2π with slopes 1, 0, −1, 0 and 1. Bottom: the cosine curve, which has exactly these heights at the same places.
+
+{idea}: read the slopes of the upper curve from left to right: 1, 0, −1, 0, 1. Those are the heights of the lower curve.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Find $\sin\frac\pi6$, $\cos\frac\pi3$ and $\cos\pi$.
+
+(b) How many radians is a quarter turn, as a plain number?
+
+(c) Find $e^0$, $\ln1$ and $\ln e$.
+
+(d) Find $\frac{d}{dx}\left(3x^2-\frac{1}{x}\right)$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac12$, $\frac12$, −1. See Step 5.
+=> (b) $\frac\pi2\approx1.57$. See Step 1.
+=> (c) 1, 0, 1. See Steps 3 and 4.
+=> (d) $6x+\frac1{x^2}$. See lesson 2.8.
+
+## Step 1. The slope of the sine is the cosine
+
+Walk along $y=\sin x$ from 0 (angles in radians):
+
+| $x$ | 0 | $\frac\pi2\approx1.57$ | $\pi\approx3.14$ | $\frac{3\pi}2\approx4.71$ | $2\pi\approx6.28$ |
+| --- | --- | --- | --- | --- | --- |
+| slope of $\sin x$ | 1 | 0 | −1 | 0 | 1 |
+| $\cos x$ | 1 | 0 | −1 | 0 | 1 |
+
+Between these places the two agree as well. At 0 the sine climbs with slope 1, then it gets flatter, and on top it is level.
+
+On the unit circle you can see why. The point moves with speed 1 along the circle, and its direction is at a right angle to the radius. So the **upward** part of its motion is exactly the horizontal coordinate, the cosine.
+
+@fig circle | The unit circle with a point at 40 degrees. The radius points to it. An arrow of length 1 along the circle shows its motion. The arrow is split into an upward part of length cos x and a leftward part of length sin x.
+
+@anim uc2l9_sin | **Watch it move: slopes draw the cosine.** The tangent runs along the sine curve. | Two graphs one below the other; a tangent line moves along sin x from 0 to 2π while its slope is plotted below and draws cos x
+
+!! radians only. | The formulas are true only when $x$ is in radians. In degrees the sine curve would be stretched over 360 units, and its slope at 0 would be only about 0.017. Set the calculator to radians for the whole of calculus.
+
+?? What is the slope of $y=\sin x$ at $x=\frac\pi3$?
+=> $\cos\frac\pi3=\frac12$.
+
+## Step 2. The slope of the cosine is minus the sine
+
+The cosine starts at its top, level, and then **falls**. So its slope starts at 0 and becomes negative, while the sine becomes positive. That is where the minus comes from:
+
+$$ \frac{d}{dx}\cos x=-\sin x
+
+In {circle}: when the angle grows, the horizontal coordinate shrinks. The arrow points to the left, by the amount $\sin x$.
+
+@fig cosine | Top: the cosine curve with slopes 0, −1, 0, 1 at 0, π/2, π and 3π/2. Bottom: the curve y = −sin x with these heights.
+
+| Function | $\sin x$ | $\cos x$ | $-\sin x$ | $-\cos x$ |
+| --- | --- | --- | --- | --- |
+| Derivative | $\cos x$ | $-\sin x$ | $-\cos x$ | $\sin x$ |
+
+Each derivative is the next function in the row, and after four steps you are back at the start.
+
+!! only the cosine brings a new minus. | $\frac{d}{dx}(3\cos x)=-3\sin x$. $\frac{d}{dx}(-3\cos x)=+3\sin x$. $\frac{d}{dx}(-3\sin x)=-3\cos x$, where the minus is only the old one.
+
+?? Find $\frac{d}{dx}(5\sin x-2\cos x)$.
+=> $5\cos x+2\sin x$.
+
+## Step 3. $e^x$ is its own derivative
+
+For every exponential function, the slope is proportional to the height. For $2^x$ the slope is about 0.69 times the height, and for $3^x$ about 1.10 times. Between 2 and 3 there is one base where the factor is exactly 1. That base is $e\approx2.718$:
+
+$$ \frac{d}{dx}e^x=e^x
+
+At height 1 the slope is 1. At height 2 the slope is 2. At height 5 it is 5.
+
+@fig expo | The curve y = eˣ with tangent lines at heights 0.5, 1 and 3. Their slopes are 0.5, 1 and 3.
+
+@anim uc2l9_exp | **Watch it move: height equals slope.** Two bars grow together. | A point moves up the curve y = eˣ; one bar shows its height, another the slope of the tangent line, and they are always equally long
+
+!! $e^x$ is not a power of $x$. | $\frac{d}{dx}e^x$ is not $x\,e^{x-1}$. And $e^2$ or $e$ alone is a constant with derivative 0.
+
+?? Find $\frac{d}{dx}(4e^x-x^3)$ and its value at 0.
+=> $4e^x-3x^2$, at 0: 4.
+
+## Step 4. The derivative of $\ln x$ is $\frac1x$
+
+Read slopes on the graph of $\ln x$: at 1 the slope is 1, at 2 it is $\frac12$, at 4 it is $\frac14$. The farther out, the flatter:
+
+$$ \frac{d}{dx}\ln x=\frac1x\qquad(x>0)
+
+@fig ln | The curve y = ln x with tangent lines at x = 1, 2 and 4 with slopes 1, 1/2 and 1/4.
+
+This closes a gap. The power rule gives $x^2,\ x,\ 1$ (times a number) and then $x^{-2},x^{-3}$ as derivatives, but never $x^{-1}$. The function with slope $\frac1x$ is the logarithm.
+
+?? Find $\frac{d}{dx}(6\ln x+2x)$ and its value at 3.
+=> $\frac6x+2$, at 3: 4.
+
+## Step 5. Mixed sums and values
+
+$$ f(x)=3\cos x-4\ln x+e^x-7\sqrt x+2
+
+$$ f'(x)=-3\sin x-\frac4x+e^x-\frac{7}{2\sqrt x}
+
+Each term has its own rule, and the 2 disappears.
+
+**Values.** $g(x)=2\sin x+\cos x$. Find $g'\!\left(\frac\pi6\right)$:
+
+- $g'(x)=2\cos x-\sin x$.
+- At $\frac\pi6$ (that is 30°): $2\cdot\frac{\sqrt3}2-\frac12=\sqrt3-\frac12\approx1.23$.
+
+| $x$ | 0 | $\frac\pi6$ | $\frac\pi4$ | $\frac\pi3$ | $\frac\pi2$ |
+| --- | --- | --- | --- | --- | --- |
+| $\sin x$ | 0 | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | 1 |
+| $\cos x$ | 1 | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | 0 |
+
+Some terms need tidying first: $\left(\frac{3}{\sqrt x}\right)^2=\frac9x=9x^{-1}$, with derivative $-\frac{9}{x^2}$.
+
+?? $h(x)=x-2\cos x$. Find $h'\!\left(\frac\pi2\right)$.
+=> $h'(x)=1+2\sin x$, at $\frac\pi2$: 3.
+
+## Step 6. The practice sets
+
+- **Derivatives of sin(x) and cos(x):** decide the sign term by term. Only the cosine turns it.
+- **Derivatives of 𝑒ˣ and ln(x):** $e^x$ stays, $\ln x$ becomes $\frac1x$, a constant becomes 0.
+
+## Summary
+
+| $f(x)$ | $f'(x)$ | Remember |
+| --- | --- | --- |
+| $\sin x$ | $\cos x$ | starts by climbing: slope 1 at 0 |
+| $\cos x$ | $-\sin x$ | starts by falling: minus |
+| $e^x$ | $e^x$ | slope = height |
+| $\ln x$ | $\frac1x$ | flatter and flatter |
+
+Angles are in radians.
+
+## Check yourself
+
+1. Find $\frac{d}{dx}(7\sin x)$.
+=> $7\cos x$.
+
+2. Find $\frac{d}{dx}(-4\cos x)$.
+=> $4\sin x$.
+
+3. Find $f'(x)$ for $f(x)=x^2+3\cos x$.
+=> $2x-3\sin x$.
+
+4. Find $f'(x)$ for $f(x)=5e^x-\sin x+8$.
+=> $5e^x-\cos x$.
+
+5. Find $f'(x)$ for $f(x)=\frac{\ln x}{4}-e^3$.
+=> $\frac{1}{4x}$. $e^3$ is a constant.
+
+6. Find the slope of $y=\cos x$ at $x=\frac{3\pi}2$.
+=> $-\sin\frac{3\pi}2=-(-1)=1$.
+
+7. Find $f'\!\left(\frac\pi4\right)$ for $f(x)=\sin x+\cos x$.
+=> $\cos x-\sin x=\frac{\sqrt2}2-\frac{\sqrt2}2=0$. The curve is level there.
+
+8. Find the tangent line to $y=e^x$ at $x=0$.
+=> Point $(0,1)$, slope 1: $y=x+1$.
+
+9. Find the tangent line to $y=\ln x$ at $x=1$.
+=> Point $(1,0)$, slope 1: $y=x-1$.
+
+10. At which height does $y=e^x$ have slope 7?
+=> At height 7, because slope and height are equal. That is at $x=\ln7$.
+
+11. Where on $y=\ln x$ is the slope $\frac{1}{10}$?
+=> At $x=10$.
+
+12. Find $f'(x)$ for $f(x)=\sqrt x\left(\sqrt x+\frac{2}{\sqrt x}\right)+2\sin x$.
+=> Multiply out: $x+2+2\sin x$. Derivative: $1+2\cos x$.
+
+13. The number of bacteria is $N(t)=500e^t$ after $t$ hours. Find $N'(2)$ and compare it with $N(2)$.
+=> Both are $500e^2\approx3695$. At that moment the culture grows by about 3695 bacteria per hour, as many as there are.
+
+14. For a model that gives the true answer the probability $p$, a common error measure is $E(p)=-\ln p$. Find $E'(p)$ at $p=0.5$ and at $p=0.01$. Which is steeper?
+=> $E'(p)=-\frac1p$: −2 and −100. At 0.01 the error falls much faster when $p$ grows. Confident wrong answers are pushed hardest.
+
+15. Choose all that are correct. (a) $\frac{d}{dx}\sin x=-\cos x$. (b) $\frac{d}{dx}(-\sin x)=-\cos x$. (c) $\frac{d}{dx}e^x=x\,e^{x-1}$. (d) $\frac{d}{dx}(3\ln x)=\frac{3}{x}$. (e) $\frac{d}{dx}\ln5=\frac15$.
+=> (b) and (d). (e) is a constant, so 0.
+
+16. Find the mistake. “$\frac{d}{dx}(2-5\cos x)=-5\sin x$.”
+=> $-5\cdot(-\sin x)=+5\sin x$. Two minus signs make plus.
+
+17. **Mixed review (unit 2, lesson 8).** Find $f'(1)$ for $f(x)=\frac{2}{x^3}+4\ln x$.
+=> $-6x^{-4}+\frac4x$, at 1: −2.
+
+**Ready for the practice sets?** The exercises are **Derivatives of sin(x) and cos(x)** and **Derivatives of 𝑒ˣ and ln(x)**. If questions 3, 5 and 16 went well, go ahead.

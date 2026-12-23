@@ -24,6 +24,12 @@ for u in $(ls app/anims | sed -E 's/^u(c?[0-9]+)l.*/\1/' | sort -un); do
 done
 rm -rf app/anims
 (cd anim && node buildcal.js)        # Calculus 1: calc/anim/<unit>.js -> app/animpack/u<unit>.js
+[ -n "${PART:-}" ] || python3 - <<'PY'      # leave nothing behind of a calculus unit that is not finished (its figures: calc/figs.py again)
+import json,glob,os,re
+have={str(u['n']) for u in json.load(open('app/data/course.json'))['units']}
+for f in glob.glob('app/guidepack/u*')+glob.glob('app/animpack/u*')+glob.glob('app/figs/uc*'):
+    if re.match(r'u(c?\d+)',os.path.basename(f)).group(1) not in have: os.remove(f)
+PY
 python3 mkfiles.py                   # app/files.json: what "Save everything for offline" downloads
 # claude.ai copy: no service worker, no file list, no API client; adds the private learner profile
 rm -rf p && mkdir p && cp -r app/. p/ && rm -f p/sw.js p/files.json p/vendor/claude-sdk.js  # app/. : app may be a link (to ../docs)

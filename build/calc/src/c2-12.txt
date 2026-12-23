@@ -1,0 +1,174 @@
+Calculus 1, unit 2, lesson 12 from scratch: derivatives of tan x, cot x, sec x and csc x
+The last four trigonometric functions are all fractions made of sine and cosine. So the quotient rule gives their derivatives. You will derive all four, and then learn the pattern that makes them easy to remember.
+
+The one idea behind the whole lesson: **write the function with sine and cosine and use the quotient rule. The three functions that start with “co” get a minus.**
+
+| $f(x)$ | $\tan x$ | $\cot x$ | $\sec x$ | $\csc x$ |
+| --- | --- | --- | --- | --- |
+| with sin, cos | $\frac{\sin x}{\cos x}$ | $\frac{\cos x}{\sin x}$ | $\frac{1}{\cos x}$ | $\frac{1}{\sin x}$ |
+| $f'(x)$ | $\sec^2x$ | $-\csc^2x$ | $\sec x\tan x$ | $-\csc x\cot x$ |
+
+**Where you will use this.** Slopes of steep ramps and sight lines, and later many integrals. In this course they are a good test of the quotient rule.
+
+@fig idea | The curve y = tan x between its asymptotes with tangent lines at 0 and π/4. The slopes are 1 and 2. The curve climbs everywhere.
+
+In {idea} the tangent function climbs on every branch. So its derivative must be positive everywhere. A square, $\sec^2x$, is.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Write $\sec x$ with sine or cosine.
+
+(b) What is $\sin^2x+\cos^2x$?
+
+(c) Write down the quotient rule.
+
+(d) Find $\sin\frac{3\pi}4$ and $\cos\frac{3\pi}4$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac{1}{\cos x}$. The **co**sine goes with the **s**ecant. See Step 2.
+=> (b) 1. See Step 1.
+=> (c) $\frac{f'g-fg'}{g^2}$. See lesson 2.11.
+=> (d) $\frac{\sqrt2}2$ and $-\frac{\sqrt2}2$. See Step 4.
+
+## Step 1. Tangent and cotangent
+
+$$ \frac{d}{dx}\tan x=\frac{d}{dx}\frac{\sin x}{\cos x}=\frac{\cos x\cdot\cos x-\sin x\cdot(-\sin x)}{\cos^2x}=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac{1}{\cos^2x}
+
+The two minus signs make a plus, and the top is 1. Since $\frac{1}{\cos x}=\sec x$, this is $\sec^2x$.
+
+$$ \frac{d}{dx}\cot x=\frac{-\sin x\cdot\sin x-\cos x\cdot\cos x}{\sin^2x}=-\frac{1}{\sin^2x}=-\csc^2x
+
+@anim uc2l12_tan | **Watch it move: from the fraction to $\frac{1}{\cos^2x}$.** Line by line. | The quotient rule for sin x over cos x is written line by line; cosine squared plus sine squared turns into 1
+
+!! what $\sec^2x$ means. | $\sec^2x=(\sec x)^2=\frac{1}{(\cos x)^2}$. First the cosine of the angle, then square, then one over it. On a calculator: `1/(cos(x))^2`.
+
+?? What is the slope of $y=\tan x$ at $x=0$?
+=> $\frac{1}{\cos^20}=1$.
+
+## Step 2. Secant and cosecant
+
+$$ \frac{d}{dx}\sec x=\frac{d}{dx}\frac{1}{\cos x}=\frac{0\cdot\cos x-1\cdot(-\sin x)}{\cos^2x}=\frac{\sin x}{\cos^2x}
+
+Split the fraction: $\frac{1}{\cos x}\cdot\frac{\sin x}{\cos x}=\sec x\tan x$.
+
+$$ \frac{d}{dx}\csc x=\frac{d}{dx}\frac{1}{\sin x}=\frac{0\cdot\sin x-1\cdot\cos x}{\sin^2x}=-\frac{\cos x}{\sin^2x}=-\csc x\cot x
+
+@fig sec | Two graphs. Left: sec x has its lowest point at x = 0, falls before it and climbs after it. Right: csc x has its lowest point at π/2; before it the curve falls, so the slope is negative there.
+
+{sec} checks the signs. Right of 0 the secant climbs, and there $\sec x\tan x$ is positive. Between 0 and $\frac\pi2$ the cosecant falls, and $-\csc x\cot x$ is negative.
+
+!! which one goes with which. | $\sec x=\frac{1}{\cos x}$ and $\csc x=\frac{1}{\sin x}$. Exactly one “co” in each pair.
+
+?? Find $\frac{d}{dx}\csc x$ at $x=\frac\pi2$.
+=> $-\frac{\cos\frac\pi2}{\sin^2\frac\pi2}=0$. The curve has its lowest point there.
+
+## Step 3. The pattern
+
+@fig pairs | A table with two columns: tan and sec without minus, cot and csc with minus. Changing tan to cot and sec to csc in a formula turns one into the other, with a minus in front.
+
+- **“co” means minus.** cos, cot and csc have a minus. sin, tan and sec don't.
+- **Swap partners.** In $\frac{d}{dx}\tan x=\sec^2x$ replace tan by cot and sec by csc, and put a minus. In $\frac{d}{dx}\sec x=\sec x\tan x$ the same.
+- If you forget them, go back to sine and cosine. That always works.
+
+?? Find $\frac{d}{dx}(3\tan x-2\cot x)$.
+=> $3\sec^2x+2\csc^2x$.
+
+## Step 4. Values at special angles
+
+Find the slope of $y=\tan x$ at $\frac{3\pi}4$ (that is 135°):
+
+- $\cos\frac{3\pi}4=-\frac{\sqrt2}2$. Squared: $\frac12$. One over it: **2**.
+
+Find the slope of $y=\sec x$ at $\frac\pi6$:
+
+- $\frac{\sin x}{\cos^2x}=\frac{\frac12}{\frac34}=\frac12\cdot\frac43=\frac23$.
+
+Find the slope of $y=\cot x$ at $\frac{5\pi}3$ (300°):
+
+- $\sin\frac{5\pi}3=-\frac{\sqrt3}2$. Squared $\frac34$. So $-\frac43$.
+
+@anim uc2l12_slope | **Watch it move: the slope of tan.** The curve gets steeper toward the asymptote. | A tangent line moves along y = tan x from 0 to 1.1; the cosine, its square and one over the square are shown
+
+!! turn everything into sine and cosine before you put in the angle. | $\csc x\cot x$ is two steps in your head. $\frac{\cos x}{\sin^2x}$ is one fraction with two table values.
+
+?? Find the slope of $y=\csc x$ at $\frac\pi6$.
+=> $-\frac{\cos\frac\pi6}{\sin^2\frac\pi6}=-\frac{\frac{\sqrt3}2}{\frac14}=-2\sqrt3\approx-3.46$.
+
+## Step 5. Together with the other rules
+
+$$ \frac{d}{dx}(x^2\tan x)=2x\tan x+x^2\sec^2x
+
+$$ \frac{d}{dx}\frac{\tan x}{x}=\frac{x\sec^2x-\tan x}{x^2}
+
+$$ \frac{d}{dx}(e^x\sec x)=e^x\sec x+e^x\sec x\tan x=e^x\sec x(1+\tan x)
+
+?? Find $\frac{d}{dx}(x\cot x)$.
+=> $\cot x-x\csc^2x$.
+
+## Step 6. The practice set
+
+- **Derivatives of tan(x), cot(x), sec(x), and csc(x):** some questions ask for a number at a special angle. Write the derivative with sine and cosine, put in the angle, and watch the sign.
+
+## Summary
+
+| $f$ | $f'$ | with sine and cosine |
+| --- | --- | --- |
+| $\tan x$ | $\sec^2x$ | $\frac{1}{\cos^2x}$ |
+| $\cot x$ | $-\csc^2x$ | $-\frac{1}{\sin^2x}$ |
+| $\sec x$ | $\sec x\tan x$ | $\frac{\sin x}{\cos^2x}$ |
+| $\csc x$ | $-\csc x\cot x$ | $-\frac{\cos x}{\sin^2x}$ |
+
+## Check yourself
+
+1. Find $\frac{d}{dx}(5\tan x+x)$.
+=> $5\sec^2x+1$.
+
+2. Find $\frac{d}{dx}(\sec x-\csc x)$.
+=> $\sec x\tan x+\csc x\cot x$.
+
+3. Find $\frac{d}{dx}(-4\cot x)$.
+=> $4\csc^2x$.
+
+4. Find the slope of $y=\tan x$ at $\frac\pi3$.
+=> $\frac{1}{(1/2)^2}=4$.
+
+5. Find the slope of $y=\cot x$ at $\frac\pi4$.
+=> $-\frac{1}{1/2}=-2$.
+
+6. Find the slope of $y=\sec x$ at $\pi$.
+=> $\frac{\sin\pi}{\cos^2\pi}=0$.
+
+7. Find the slope of $y=\csc x$ at $\frac{2\pi}3$.
+=> $-\frac{-1/2}{3/4}=\frac23$.
+
+8. Find $\frac{d}{dx}(\sin x\tan x)$.
+=> $\cos x\tan x+\sin x\sec^2x=\sin x+\sin x\sec^2x$.
+
+9. Find $\frac{d}{dx}(x^3\sec x)$.
+=> $3x^2\sec x+x^3\sec x\tan x$.
+
+10. Find the tangent line to $y=\tan x$ at $x=\frac\pi4$.
+=> Point $\left(\frac\pi4,1\right)$, slope 2: $y=1+2\left(x-\frac\pi4\right)$.
+
+11. Where between $-\frac\pi2$ and $\frac\pi2$ has $y=\tan x$ its smallest slope?
+=> At 0, where $\cos x$ is largest. The slope is 1.
+
+12. Simplify $\cos^2x\cdot\frac{d}{dx}\tan x$.
+=> $\cos^2x\cdot\frac{1}{\cos^2x}=1$.
+
+13. A lamp stands 5 m from a wall. Turned by the angle $\theta$ from the nearest point, its spot on the wall is at $s=5\tan\theta$. How many meters per radian does the spot move at $\theta=0$ and at $\theta=\frac\pi3$?
+=> $\frac{ds}{d\theta}=\frac{5}{\cos^2\theta}$: 5 and 20 m per radian. The farther out, the faster.
+
+14. A CT scanner's beam makes the angle $\theta$ with the straight way through a flat layer 2 cm thick. Its path in the layer is $L=2\sec\theta$ cm. Find $L$ and $L'(\theta)$ at $\frac\pi6$.
+=> $L=\frac{2}{\sqrt3/2}\approx2.31$ cm. $L'=2\cdot\frac23=\frac43\approx1.33$ cm per radian.
+
+15. Choose all that have a minus in the derivative. (a) $\tan x$. (b) $\cos x$. (c) $\sec x$. (d) $\csc x$. (e) $\cot x$.
+=> (b), (d) and (e): all with “co”.
+
+16. Find the mistake. “$\frac{d}{dx}\sec x=\sec^2x$.”
+=> That is the derivative of the tangent. For the secant it is $\sec x\tan x$.
+
+17. **Mixed review (unit 2, lesson 11).** Find $\frac{d}{dx}\frac{x}{\cos x}$.
+=> $\frac{\cos x+x\sin x}{\cos^2x}$, the same as $\sec x+x\sec x\tan x$.
+
+**Ready for the practice set?** The exercise is **Derivatives of tan(x), cot(x), sec(x), and csc(x)**. If questions 4, 7 and 15 went well, go ahead.

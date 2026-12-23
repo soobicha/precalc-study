@@ -1,0 +1,23 @@
+p=P((0,13),(0,6.2),axes=False)
+def bx(x,y,w,t,c,f): p.rect(x-w/2,y-.55,w,1.1,f,c).txt(x,y,t,c=c,fs=13.5)
+bx(3,5.4,5.2,"definition of $f'(x)$",K,'#ececec'); bx(10,5.4,5.2,'$\\frac{\\sin h}{h}\\to1$ and $\\frac{1-\\cos h}{h}\\to0$',O,'#fdf0de')
+bx(1.7,3,2.9,'power rule',B,'#e3edf8'); bx(5.2,3,2.9,'product rule',B,'#e3edf8'); bx(8.9,3,3.2,"$(\\sin x)'=\\cos x$",G,'#e4f2e4'); bx(8.9,.8,3.5,"$(\\cos x)'=-\\sin x$",G,'#e4f2e4'); bx(2.9,.8,5.2,'differentiable $\\Rightarrow$ continuous',R,'#fbe6e2')
+for a,b,c in(((2.4,4.8),(1.8,3.6),K),((3.8,4.8),(4.9,3.6),K),((5,4.8),(8.1,3.6),K),((10,4.8),(9.2,3.6),O),((8.9,2.4),(8.9,1.4),G),((3.9,1.4),(4.7,2.4),R)): p.arr(a,b,c,1.8)
+fig(1,'idea','What each proof uses.',[p],w=8.6,h=4.3)
+import math
+def iso(x,y,z): return (x*.94+z*.5, y+z*.42-x*.0)
+q=P((-.6,6.6),(-.9,5.9),axes=False,eq=True)
+def face(o,u,v,fc,ec): q.poly([iso(*o),iso(*[a+b for a,b in zip(o,u)]),iso(*[a+b+c for a,b,c in zip(o,u,v)]),iso(*[a+b for a,b in zip(o,v)])],fc,ec,1.3)
+s=3;t=.45;g=.75
+face((0,0,0),(s,0,0),(0,s,0),'#ececec',K);face((0,s,0),(s,0,0),(0,0,s),'#dddddd',K);face((s,0,0),(0,s,0),(0,0,s),'#d2d2d2',K)
+o=s+g; face((o,0,0),(t,0,0),(0,s,0),'#d6e4f5',B);face((o+t,0,0),(0,s,0),(0,0,s),'#c2d6ee',B);face((o,s,0),(t,0,0),(0,0,s),'#e6effa',B)
+face((0,o,0),(s,0,0),(0,t,0),'#dcefdc',G);face((0,o+t,0),(s,0,0),(0,0,s),'#e9f5e9',G);face((s,o,0),(0,t,0),(0,0,s),'#c9e4c9',G)
+q.txt(1.4,1.5,'$x^3$',fs=18).txt(1.6,3.98,'$x^2h$',c=G,fs=13).txt(4.98,1.95,'$x^2h$',c=B,fs=13).txt(3.75,-.35,'$h$',c=B).txt(1.4,-.35,'$x$').txt(-.3,1.5,'$x$').txt(-.3,3.95,'$h$',c=G).txt(5.9,4.9,'and a third $x^2h$\non the front side',c=O,fs=12)
+fig(2,'cube','$(x+h)^3=x^3+3x^2h+\\cdots$: three slabs with volume $x^2h$ each. The edges and the corner have $h^2$ or $h^3$.',[q],w=6.2,h=4.6)
+h=.62;c,s_=np.cos(h),np.sin(h);T=np.tan(h)
+r=P((-.15,1.45),(-.16,.98),axes=False,eq=True)
+r.poly([(0,0),(1,0),(1,T)],'#fdf0de',O,1.8).poly([(0,0)]+[(np.cos(u),np.sin(u)) for u in np.linspace(0,h,40)],'#dcefdc',G,1.8).poly([(0,0),(1,0),(c,s_)],'#d6e4f5',B,1.8).par(np.cos,np.sin,-.1,1.15,D,1.2).seg((c,0),(c,s_),R,2).seg((1,0),(1,T),O,2.6).txt(.5,-.06,'1').txt(c-.02,.2,'$\\sin h$',c=R,ha='right').txt(1.03,.36,'$\\tan h$',c=O,ha='left').par(lambda u:.17*np.cos(u),lambda u:.17*np.sin(u),0,h,K,1.2).txt(.23,.07,'$h$').pt(c,s_).pt(1,0).pt(1,T)
+fig(3,'squeeze','Small triangle (blue, $\\frac{1}{2}\\sin h$) $\\leq$ sector (blue and green, $\\frac{1}{2}h$) $\\leq$ big triangle (all, $\\frac{1}{2}\\tan h$).',[r],w=7,h=4.6)
+H=np.pi/2
+w=P((-2.2,6.6),(-1.6,1.9),xt=[(-H,'$-\\frac{\\pi}{2}$'),(H,'$\\frac{\\pi}{2}$'),(np.pi,'$\\pi$'),(3*H,'$\\frac{3\\pi}{2}$')],ystep=1).f(np.sin,B,a=-2,b=6.4).f(np.cos,G,a=-2,b=6.4).tan(np.sin,np.pi,R,half=.7).tan(np.cos,H,R,half=.7).arr((np.pi-.12,0),(H+.12,0),O,2.4).txt(2.36,.26,'$\\frac{\\pi}{2}$ left',c=O,fs=13).txt(5.1,-1.35,'$\\sin x$',c=B,ha='left').txt(5.55,1.0,'$\\cos x$',c=G,ha='right')
+fig(4,'shift','Moving the sine curve left by $\\frac{\\pi}{2}$ gives the cosine curve. Its slopes move along.',[w],w=7.4,h=3.4)

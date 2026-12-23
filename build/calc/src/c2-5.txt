@@ -1,0 +1,205 @@
+Calculus 1, unit 2, lesson 5 from scratch: differentiability
+A derivative is a limit, and limits can fail to exist. A function is called **differentiable** at a place if the derivative exists there. This lesson shows what goes wrong when it does not, first in a graph, then in a formula with two rules.
+
+The one idea behind the whole lesson: **$f$ is differentiable at $a$ if the slopes from the left and from the right close in on the same number. That needs a graph without a break, without a corner, and without a vertical tangent at $a$.**
+
+**Where you will use this.** Many theorems in unit 5 begin with “if $f$ is differentiable”. The most popular building block of neural networks, $\max(0,x)$, has a corner at 0, and programs must decide what to do there.
+
+@fig fail | Four graphs near x = 2. (a) Smooth: differentiable. (b) A jump: not continuous. (c) A corner: slope −1 on the left and 1 on the right. (d) A vertical tangent: the curve goes straight up at x = 2.
+
+{fail} is the lesson in one row. Only (a) has a derivative at 2.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What three things does “continuous at $a$” require?
+
+(b) Find $\lim_{x\to3}\frac{x^2-9}{x-3}$.
+
+(c) What is the slope of a vertical line?
+
+(d) $f(x)=x^2$ for $x<3$ and $f(x)=2x+3$ for $x\ge3$. Find $f(3)$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $f(a)$ exists, the limit exists, and they are equal. See unit 1, lesson 11.
+=> (b) $x+3\to6$. See Step 5.
+=> (c) It has none: the run is 0. See Step 2.
+=> (d) 9. Use the rule with the $\ge$ sign: $2\cdot3+3$. See Step 5.
+
+## Step 1. What the word means
+
+$$ f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}
+
+$f$ is **differentiable at $a$** if this limit exists as a real number. The limit has two sides, so two numbers must agree:
+
+- the slopes of the secants from the left,
+- the slopes of the secants from the right.
+
+There is a visual test. Zoom in on the point. If the graph is differentiable there, it looks more and more like one straight line that is not vertical. A corner stays a corner at every zoom.
+
+@fig zoom | Two rows of three pictures each, zoom 1, 10 and 100. First row: the curve y = x² at (1, 1) turns into a straight line with slope 2. Second row: a corner at (1, 1) looks the same at every zoom.
+
+@anim uc2l5_zoom | **Watch it move: the microscope.** A smooth curve straightens out. A corner never does. | Two windows zoom in at the same time, from width 4 to width 0.04: the parabola becomes a straight line, the graph of |x − 1| + 1 keeps its V shape
+
+?? $f(x)=|x-3|$. What is the slope from the left of 3 and from the right? Is $f$ differentiable at 3?
+=> −1 and 1. They differ, so $f$ is not differentiable at 3.
+
+## Step 2. The three ways to fail
+
+| Failure | What the secant slopes do | Example at $a=2$ |
+| --- | --- | --- |
+| not continuous (hole, jump, asymptote) | at least one side runs to $\pm\infty$ or has no value | a jump |
+| corner (sharp turn) | settle on two different numbers | $\lvert x-2\rvert$ |
+| vertical tangent | grow without bound | $\sqrt[3]{x-2}$ |
+
+About the vertical tangent: for $f(x)=\sqrt[3]{x}$ at 0 the secant slope is
+
+$$ \frac{\sqrt[3]h-0}{h}=\frac{h^{1/3}}{h^{1}}=h^{-2/3}=\frac{1}{h^{2/3}}
+
+For $h=0.001$ that is $\frac{1}{0.01}=100$. It has no bound, so there is no limit. The curve is continuous and has a tangent line, but the tangent is vertical and has no slope.
+
+!! a level tangent is fine. | On a hilltop or in a valley the derivative is 0. Zero is a number, so the function **is** differentiable there. Only a vertical tangent is a problem.
+
+?? Name the failure at $x=0$ for $\frac1x$, for $|x|$ and for $\sqrt[3]x$.
+=> Not continuous (asymptote), corner, vertical tangent.
+
+## Step 3. Differentiable means continuous, but not the other way round
+
+**If $f$ is differentiable at $a$, then $f$ is continuous at $a$.** Reason: $f(x)-f(a)$ is the secant slope times $(x-a)$. The slope heads for a number and $(x-a)$ heads for 0, so $f(x)-f(a)$ heads for 0. That says $f(x)\to f(a)$. (Lesson 2.13 writes this out.)
+
+The other direction is false: $|x|$ is continuous at 0 and has a corner.
+
+| At $x=a$ | Possible? |
+| --- | --- |
+| continuous and differentiable | yes, for example $x^2$ |
+| continuous, not differentiable | yes, for example a corner |
+| not continuous, not differentiable | yes, for example a jump |
+| differentiable, not continuous | **never** |
+
+The practice set offers the last one as a choice every time. It is never right.
+
+?? “$f$ is not continuous at 4.” What follows for $f'(4)$?
+=> $f'(4)$ does not exist.
+
+## Step 4. Find the places in a graph
+
+Go through the graph from left to right and ask three questions at each candidate: is there a break? Is there a sharp turn? Is the curve vertical?
+
+@fig graph | The graph of g from x = −7 to 8 with a hole and a separate dot at x = −5, a level top at x = −3, a corner at x = −1, a level moment at x = 1 on the way up, a vertical tangent at x = 3 and a jump at x = 6.
+
+| $x$ | What you see | Differentiable? |
+| --- | --- | --- |
+| −5 | hole, the dot is elsewhere | no |
+| −3 | level top | yes, $g'(-3)=0$ |
+| −1 | corner | no |
+| 1 | level for a moment | yes, $g'(1)=0$ |
+| 3 | vertical tangent | no |
+| 6 | jump | no |
+
+A vertical **asymptote** is a break too, so the function is not differentiable there. A horizontal asymptote is a height that the curve approaches far out. It is not a place on the $x$-axis and takes nothing away. Do not pick its number.
+
+!! check every candidate. | “Select all” questions mix breaks, corners and vertical tangents. After you find one place, go on to the end of the graph.
+
+?? A graph has a vertical asymptote $x=-2$, a horizontal asymptote $y=3$ and a sharp turn at $x=5$. Where is the function not differentiable?
+=> At $x=-2$ and $x=5$. The 3 is a height.
+
+## Step 5. Two rules that meet: calculate
+
+$$ f(x)=\begin{cases}x^2+1,&x<2\\4x-3,&x\ge2\end{cases}
+
+Is $f$ continuous at 2? Is it differentiable at 2? Always in this order.
+
+**First: continuous?** Left rule at 2: $4+1=5$. Right rule at 2: $8-3=5$. They meet, so $f$ is continuous. (If they did not meet, you would be finished: neither.)
+
+**Then: same slope?** Use the limit from each side, with $f(2)=5$:
+
+$$ \lim_{x\to2^-}\frac{(x^2+1)-5}{x-2}=\lim_{x\to2^-}\frac{(x-2)(x+2)}{x-2}=4
+
+$$ \lim_{x\to2^+}\frac{(4x-3)-5}{x-2}=\lim_{x\to2^+}\frac{4(x-2)}{x-2}=4
+
+Both are 4. So $f$ is differentiable at 2, and $f'(2)=4$.
+
+@fig three | Three pairs of rules meeting at a place. (a) They meet with the same slope. (b) They meet with different slopes and make a corner. (c) They do not meet; the slopes on both sides are equal.
+
+Shortcut, once the pieces meet: compare the derivatives of the two rules at that place. The slope of $x^2+1$ at 2 is $2\cdot2=4$, and the line $4x-3$ has slope 4. (More derivative rules come in lessons 2.6 and 2.7.)
+
+**A corner.** $g(x)=x^2-1$ for $x<1$ and $g(x)=3x-3$ for $x\ge1$. Both give 0 at 1: continuous. Slopes: $2\cdot1=2$ and 3. Different: not differentiable.
+
+!! equal slopes are not enough. | $k(x)=x^2$ for $x<3$ and $k(x)=6x-8$ for $x\ge3$. The slopes at 3 are 6 and 6. But the heights are 9 and 10, so there is a jump, and $k$ is neither. That is why continuity comes first.
+
+@anim uc2l5_sides | **Watch it move: slopes from both sides.** The two secants of a corner settle on 2 and on 3. | The graph of g with a corner at (1, 0); a secant from the left closes in on slope 2 and a secant from the right stays at slope 3
+
+?? $f(x)=x^2+3x$ for $x\le0$ and $f(x)=3x$ for $x>0$. What happens at 0?
+=> Both rules give 0: continuous. Left: $\frac{x^2+3x}{x}=x+3\to3$. Right: 3. Same slope: differentiable, $f'(0)=3$.
+
+## Step 6. The practice sets
+
+- **Differentiability at a point: graphical:** mark breaks, sharp turns and vertical tangents. The text of the question tells you where the tangent is vertical.
+- **Differentiability at a point: algebraic:** heights first. Equal? Then slopes. Equal again? Then both.
+
+| Heights meet? | Slopes agree? | Answer |
+| --- | --- | --- |
+| no | (do not check) | neither |
+| yes | no | continuous but not differentiable |
+| yes | yes | both |
+
+## Summary
+
+| Question at $x=a$ | Test |
+| --- | --- |
+| differentiable? | both one-sided limits of $\frac{f(x)-f(a)}{x-a}$ exist and are equal |
+| in a graph | no break, no corner, no vertical tangent |
+| two rules | first heights, then slopes |
+
+Differentiable implies continuous. Continuous does not imply differentiable.
+
+## Check yourself
+
+1. Is a function differentiable at a place where its tangent line is level?
+=> Yes. The derivative is 0 there.
+
+2. Where is $|x+4|$ not differentiable?
+=> At $x=-4$. There is a corner.
+
+3. Where is $\frac{1}{x-7}$ not differentiable?
+=> At $x=7$. It is not continuous there.
+
+4. $f$ is differentiable at 5. What do you know about $\lim_{x\to5}f(x)$?
+=> It exists and equals $f(5)$, because $f$ is continuous at 5.
+
+5. $f$ is continuous at 5. What do you know about $f'(5)$?
+=> Nothing certain. It may exist or not.
+
+6. $f(x)=x^2$ for $x<1$ and $f(x)=2x-1$ for $x\ge1$. Decide.
+=> Heights: 1 and 1. Slopes: $2\cdot1=2$ and 2. Continuous and differentiable.
+
+7. $f(x)=x^2+2$ for $x\le3$ and $f(x)=5x-4$ for $x>3$. Decide.
+=> Heights: 11 and 11. Slopes: 6 and 5. Continuous but not differentiable.
+
+8. $f(x)=2x^2$ for $x<-1$ and $f(x)=x+4$ for $x\ge-1$. Decide.
+=> Heights: 2 and 3. Neither.
+
+9. $f(x)=x^2-4x$ for $x<2$ and $f(x)=-4$ for $x\ge2$. Decide with the limit of the secant slopes.
+=> $f(2)=-4$, and both rules give −4. Left: $\frac{x^2-4x+4}{x-2}=\frac{(x-2)^2}{x-2}=x-2\to0$. Right: 0. Both.
+
+10. For which $k$ is $f(x)=x^2$ for $x\le4$, $f(x)=8x+k$ for $x>4$ differentiable at 4?
+=> Heights: $16=32+k$, so $k=-16$. Slopes: $2\cdot4=8$ and 8. With $k=-16$ it is differentiable.
+
+11. Show that $\sqrt[3]{x-2}$ has no derivative at 2.
+=> The slope between 2 and $2+h$ is $\frac{\sqrt[3]h}{h}=\frac{1}{h^{2/3}}$, which grows without bound.
+
+12. The function $\max(0,x)$ is 0 for $x\le0$ and $x$ for $x>0$. Is it continuous at 0? Differentiable at 0?
+=> Continuous: both rules give 0. Not differentiable: slopes 0 and 1.
+
+13. A parking garage charges 3 dollars up to one hour, and 5 dollars for more than one hour. Is the price differentiable at one hour? Name the reason.
+=> No. The price jumps from 3 to 5, so it is not continuous there.
+
+14. Choose all places where $h$ is not differentiable. $h$ has a hole at −4, a level tangent at −1, a vertical tangent at 0, a sharp turn at 2, and a horizontal asymptote $y=5$. (a) −4. (b) −1. (c) 0. (d) 2. (e) 5.
+=> (a), (c) and (d).
+
+15. Find the mistake. “$x^2$ for $x<3$, $6x-8$ for $x\ge3$. Slopes $2\cdot3=6$ and 6. So it is differentiable at 3.”
+=> The heights were not checked: 9 and 10. There is a jump.
+
+16. **Mixed review (unit 1, lesson 13).** For which $k$ is $f(x)=\frac{x^2-9}{x-3}$ for $x\ne3$, $f(3)=k$ continuous at 3? Is it then differentiable there?
+=> $x+3\to6$, so $k=6$. Then $f$ is the line $x+3$ everywhere, and $f'(3)=1$.
+
+**Ready for the practice sets?** The exercises are **Differentiability at a point: graphical** and **Differentiability at a point: algebraic**. If questions 7, 8 and 14 went well, go ahead.

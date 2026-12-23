@@ -1,0 +1,8 @@
+p=P((-6.6,8),(-6.9,7),axes=True,xt=[(5,'5')],yt=[(5,'5')],eq=True).par(lambda t:5*np.cos(t),lambda t:5*np.sin(t),0,2*np.pi,B)
+p.seg((-.6,6.7),(6.9,1.075),R,2.2).seg((-.6,-6.7),(6.9,-1.075),O,2.2).seg((0,0),(3,4),D,1.6).seg((0,0),(3,-4),D,1.6).pt(3,4,'(3, 4)',dx=8,dy=8).pt(3,-4,'(3, $-$4)',dx=8,dy=-18).txt(5.9,2.3,'slope $-\\frac{3}{4}$',c=R,ha='left').txt(5.9,-2.5,'slope $\\frac{3}{4}$',c=O,ha='left')
+fig(1,'idea','Same $x$, two points, two slopes. $\\frac{dy}{dx}=-\\frac{x}{y}$ needs both coordinates.',[p],w=5.8,h=5)
+q=P((-6.4,7),(-3.4,3.6),step=2,ystep=1)
+XX,YY=np.meshgrid(np.linspace(-6,7,900),np.linspace(-3.3,2.6,900))
+q.op(lambda ax:ax.contour(XX,YY,XX**2+XX*YY+YY**3-11,[0],colors=[B],linewidths=2.4,zorder=3))
+m=-4/13; q.seg((-2.6,2-3.6*m),(5.4,2+4.4*m),R,2.2).pt(1,2,'(1, 2)',dx=6,dy=9).txt(3.6,1.6,'slope $-\\frac{4}{13}$',c=R,ha='left').txt(-2.2,-2.7,'$x^2+xy+y^3=11$',c=B)
+fig(2,'curve','The curve $x^2+xy+y^3=11$. Nobody solves this for $y$, and still the slope at $(1,2)$ is easy.',[q],w=7,h=4)

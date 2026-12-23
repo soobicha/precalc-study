@@ -1,0 +1,392 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 5) | Rates, secant lines, the definition, estimates and differentiability | c2-5 | c2-1 c2-2 c2-3 c2-4 c2-5
+> Nine questions on lessons 1 to 5. Keep two things apart all the time: a **height** $f(a)$ and a **slope** $f'(a)$.
+? Average rate of change
+$f(x)=x^2-3x$. What is the average rate of change over the interval $[1,5]$?
++ $3$
+- $12$
+- $4$
+- $\frac13$
+* It is the slope between two points: change in height divided by change in $x$.
+= $f(1)=-2$ and $f(5)=10$. The slope is $\frac{10-(-2)}{5-1}=\frac{12}{4}=3$. The $12$ is only the change in height.
+! F=lambda u:u**2-3*u; eq((F(5)-F(1))/4,3)
+? What the notation says
+$g(4)=-1$ and $g'(4)=6$. Choose all that are true.
++ The point $(4,-1)$ is on the graph of $g$.
++ The tangent line at $x=4$ has slope $6$.
++ The curve is rising at $x=4$.
+- The point $(4,6)$ is on the graph of $g$.
+- The tangent line at $x=4$ has slope $-1$.
+* Without the prime: a height. With the prime: a slope.
+= $g(4)=-1$ is a height, so the point is $(4,-1)$. $g'(4)=6$ is the slope of the tangent line. It is positive, so the curve rises there.
+? The tangent line
+$g(4)=-1$ and $g'(4)=6$. What is the equation of the tangent line at $x=4$?
++ $y+1=6(x-4)$
+- $y-6=-1(x-4)$
+- $y-1=6(x-4)$
+- $y+1=6(x+4)$
+* Point and slope: $y-y_1=m(x-x_1)$ with $y_1=-1$.
+= $y-(-1)=6(x-4)$, so $y+1=6(x-4)$.
+? A slope with h
+$f(x)=x^2+4x$. Which expression is the slope of the secant line through $x=2$ and $x=2+h$, simplified ($h\neq0$)?
++ $8+h$
+- $8h+h^2$
+- $4+h$
+- $\frac{h^2+4h}{h}$
+* $f(2+h)=(2+h)^2+4(2+h)$. Subtract $f(2)=12$, then divide by $h$.
+= $f(2+h)=4+4h+h^2+8+4h=12+8h+h^2$. Minus $12$: $8h+h^2$. Divided by $h$: $8+h$.
+! F=lambda u:u**2+4*u; eq(simplify((F(2+h)-F(2))/h),8+h)
+? Derivative as a limit
+Which limit is $f'(3)$ for $f(x)=\sqrt x$?
++ $\lim_{h\to0}\frac{\sqrt{3+h}-\sqrt3}{h}$
+- $\lim_{h\to3}\frac{\sqrt{3+h}-\sqrt3}{h}$
+- $\lim_{h\to0}\frac{\sqrt{3+h}-3}{h}$
+- $\lim_{h\to0}\frac{\sqrt h-\sqrt3}{h-3}$
+* The second point is at $3+h$ and moves to $3$. So $h$ goes to $0$.
+= The height at $3+h$ minus the height at $3$, divided by $h$, for $h\to0$.
+? Recognize it
+$\lim_{x\to2}\frac{x^5-32}{x-2}$ is the derivative of which function, and where?
++ $f(x)=x^5$ at $x=2$
+- $f(x)=x^5-32$ at $x=0$
+- $f(x)=x^5$ at $x=32$
+- $f(x)=x^4$ at $x=2$
+* The form is $\frac{f(x)-f(a)}{x-a}$. What is $a$?
+= $a=2$ and $f(2)=2^5=32$. So it is $f'(2)$ for $f(x)=x^5$. (Its value is $80$.)
+! lim((x**5-32)/(x-2),2,80)
+? Estimate from a table
+A river's height $H(t)$ in centimeters at the hour $t$: $H(0)=120$, $H(3)=126$, $H(5)=140$, $H(9)=148$. What is the best estimate of $H'(4)$, and in which unit?
++ $7$ centimeters per hour
+- $7$ centimeters
+- $3.1$ centimeters per hour
+- $14$ centimeters per hour
+* Take the two closest times around $4$.
+= $\frac{140-126}{5-3}=\frac{14}{2}=7$, in centimeters per hour. $\frac{148-120}{9}\approx3.1$ uses times that are too far away.
+! eq(Rational(140-126,2),7); near(28/9,3.11)
+? Where is it not differentiable?
+Use the graph of $f$. Choose all values of $x$ where $f$ is not differentiable.
+::graph {"x":[-6,7],"y":[-3,6],"w":440,"curves":[{"f":"x+5","on":[-6,-2]},{"f":"-1.5*x","on":[-2,1]},{"f":"0.5*(x-3)*(x-3)-2.0","on":[1,4]},{"f":"x-5","on":[4,7]}],"pts":[[1,-1.5],[1,0,"","o"]],"alt":"Graph of f. A line rises to a peak with a corner at (-2, 3). From there a line falls to a solid dot at (1, -1.5). A second piece starts at an open circle at (1, 0), falls to a smooth lowest point at (3, -2), climbs to (4, -1.5) and jumps to a line that starts at height -1."}
++ $-2$
++ $1$
+- $0$
+- $3$
+- $-4$
+* Look for corners, jumps and vertical tangents. A smooth lowest point is fine.
+= At $-2$ there is a corner: slope $1$ on the left, slope $-1.5$ on the right. At $1$ the graph jumps. At $3$ the curve is smooth with slope $0$, and that is a perfectly good derivative.
+? Two pieces
+$f(x)=x^2$ for $x\le3$ and $f(x)=6x-9$ for $x>3$. Is $f$ differentiable at $3$?
++ Yes, $f'(3)=6$.
+- No, the pieces don't meet.
+- No, the pieces meet but there is a corner.
+- Yes, $f'(3)=9$.
+* First: do both rules give the same height at $3$? Then: do they have the same slope there?
+= Heights: $9$ and $18-9=9$. Slopes: $2\cdot3=6$ and $6$. Both agree, so $f$ is differentiable with $f'(3)=6$.
+! eq(6*3-9,9); eq(diff(x**2,x).subs(x,3),6)
+=== quiz2 | Practice quiz 2 (lessons 6 to 8) | The power rule, constants, sums and tangent lines | c2-8 | c2-6 c2-7 c2-8
+> Nine questions on lessons 6 to 8. Rewrite first, then differentiate, then put numbers in.
+? One power
+What is the derivative of $x^{-4}$?
++ $-4x^{-5}$
+- $-4x^{-3}$
+- $4x^{-5}$
+- $-\frac14x^{-3}$
+* The exponent comes down as a factor. The new exponent is one less.
+= One less than $-4$ is $-5$: $-4x^{-5}=-\frac{4}{x^5}$.
+! D(x**-4,-4*x**-5)
+? A root
+What is the derivative of $\sqrt[3]{x^2}$?
++ $\frac{2}{3\sqrt[3]{x}}$
+- $\frac{3}{2}\sqrt x$
+- $\frac{2}{3}\sqrt[3]{x}$
+- $\frac{1}{3\sqrt[3]{x^2}}$
+* Write it as $x^{2/3}$ first.
+= $\frac23x^{2/3-1}=\frac23x^{-1/3}=\frac{2}{3\sqrt[3]x}$.
+? Rewrite first
+$f(x)=\frac{x^4+6x}{x^2}$. What is $f'(x)$?
++ $2x-\frac{6}{x^2}$
+- $\frac{4x^3+6}{2x}$
+- $2x+6$
+- $2x-\frac{12}{x^3}$
+* Divide each term by $x^2$. The derivative of a quotient is not the quotient of the derivatives.
+= $f(x)=x^2+6x^{-1}$, so $f'(x)=2x-6x^{-2}$.
+! D((x**4+6*x)/x**2,2*x-6/x**2)
+? A polynomial
+$p(x)=2x^5-\frac{x^4}{2}+7x-9$. What is $p'(x)$?
++ $10x^4-2x^3+7$
+- $10x^4-2x^3+7x$
+- $10x^4-2x^3-2$
+- $2x^4-\frac{x^3}{2}+7$
+* Term by term. $7x$ has slope $7$, and $-9$ has slope $0$.
+= $2\cdot5x^4-\frac12\cdot4x^3+7+0$.
+! D(2*x**5-x**4/2+7*x-9,10*x**4-2*x**3+7)
+? Values from a table
+$f(2)=5$, $f'(2)=-1$, $g(2)=3$, $g'(2)=4$. Let $h(x)=3f(x)-2g(x)+6$. What is $h'(2)$?
++ $-11$
+- $-5$
+- $15$
+- $9$
+* Only the slopes count here. What is the derivative of $6$?
+= $3\cdot(-1)-2\cdot4+0=-11$. With the heights you would get $15$, and that is $h(2)$.
+! eq(3*(-1)-2*4,-11); eq(15-6+6,15)
+? Find the mistake
+Someone writes: "$f(x)=4x^3+\pi^2$, so $f'(x)=12x^2+2\pi$." What is wrong?
++ $\pi^2$ is a constant, so its derivative is $0$.
+- The first term must be $4x^2$.
+- The derivative of $\pi^2$ is $\pi$.
+-. Nothing is wrong.
+* Is there an $x$ in $\pi^2$?
+= $\pi^2\approx9.87$ is a number. A constant has slope $0$, so $f'(x)=12x^2$.
+? Tangent to a polynomial
+What is the tangent line to $y=x^3-4x+1$ at $x=2$?
++ $y=8x-15$
+- $y=8x+1$
+- $y=x+6$
+- $y=8x-14$
+* Height from $y$, slope from $y'$.
+= $y(2)=8-8+1=1$. $y'=3x^2-4$, so the slope is $8$. $y=1+8(x-2)=8x-15$.
+! F=lambda u:u**3-4*u+1; eq(F(2),1); eq(diff(F(x),x).subs(x,2),8); eq(8*2-15,1)
+? Where is it level?
+$f(x)=x^3-3x^2-9x$. Choose all $x$ where the tangent line is horizontal.
++ $-1$
++ $3$
+- $0$
+- $-3$
+- $1$
+* Horizontal means slope $0$. Solve $f'(x)=0$.
+= $f'(x)=3x^2-6x-9=3(x-3)(x+1)$. It is $0$ at $3$ and at $-1$.
+! root(diff(x**3-3*x**2-9*x,x),-1,3)
+? Your turn
+Find $f'(4)$ for $f(x)=6\sqrt x-\frac{8}{x}$. Work on paper, then compare.
+A $2$
+* $\sqrt x=x^{1/2}$ and $\frac8x=8x^{-1}$.
+= $f'(x)=3x^{-1/2}+8x^{-2}=\frac{3}{\sqrt x}+\frac{8}{x^2}$. At $4$: $\frac32+\frac{8}{16}=1.5+0.5=2$.
+! eq(diff(6*sqrt(x)-8/x,x).subs(x,4),2)
+=== quiz3 | Practice quiz 3 (lessons 9 to 12) | Sine, cosine, eˣ, ln x, products, quotients and the other trig functions | c2-12 | c2-9 c2-10 c2-11 c2-12
+> Ten questions on lessons 9 to 12. Before you start each one, ask: is it a sum, a product or a quotient?
+? Signs
+$f(x)=4\cos x-3\sin x$. What is $f'(x)$?
++ $-4\sin x-3\cos x$
+- $4\sin x-3\cos x$
+- $-4\sin x+3\cos x$
+- $4\sin x+3\cos x$
+* The cosine turns into minus sine. The sine turns into plus cosine.
+= $4\cdot(-\sin x)-3\cdot\cos x$.
+! D(4*cos(x)-3*sin(x),-4*sin(x)-3*cos(x))
+? Two special functions
+$f(x)=5e^x+2\ln x-e^2$. What is $f'(x)$?
++ $5e^x+\frac2x$
+- $5xe^{x-1}+\frac2x$
+- $5e^x+\frac2x-2e$
+- $5e^x+\frac{1}{2x}$
+* $e^x$ stays as it is. $e^2$ is a number.
+= $5e^x+2\cdot\frac1x-0$.
+! D(5*exp(x)+2*log(x)-exp(2),5*exp(x)+2/x)
+? A slope at a special angle
+What is the slope of $y=x+2\cos x$ at $x=\frac{\pi}{6}$?
++ $0$
+- $1+\sqrt3$
+- $1-\sqrt3$
+- $2$
+* $y'=1-2\sin x$, and $\frac\pi6$ is $30°$.
+= $1-2\cdot\frac12=0$.
+! eq(diff(x+2*cos(x),x).subs(x,pi/6),0)
+? A product
+What is the derivative of $x^3\ln x$?
++ $3x^2\ln x+x^2$
+- $3x^2\cdot\frac1x$
+- $3x^2\ln x+x^3$
+- $3x\ln x+x^2$
+* Derivative of the first times the second, plus the first times the derivative of the second.
+= $3x^2\ln x+x^3\cdot\frac1x=3x^2\ln x+x^2$.
+! D(x**3*log(x),3*x**2*log(x)+x**2)
+? A product from a table
+$f(1)=2$, $f'(1)=-3$, $g(1)=4$, $g'(1)=5$. What is $(f\cdot g)'(1)$?
++ $-2$
+- $-15$
+- $8$
+- $22$
+* You need all four numbers: $f'g+fg'$.
+= $-3\cdot4+2\cdot5=-12+10=-2$.
+! eq(-3*4+2*5,-2)
+? A quotient
+What is the derivative of $\frac{x}{x^2+9}$?
++ $\frac{9-x^2}{(x^2+9)^2}$
+- $\frac{x^2-9}{(x^2+9)^2}$
+- $\frac{1}{2x}$
+- $\frac{9-x^2}{x^2+9}$
+* Bottom times derivative of the top, minus top times derivative of the bottom, over the bottom squared.
+= $\frac{1\cdot(x^2+9)-x\cdot2x}{(x^2+9)^2}=\frac{9-x^2}{(x^2+9)^2}$.
+! D(x/(x**2+9),(9-x**2)/(x**2+9)**2)
+? A quotient from a table
+$f(3)=6$, $f'(3)=1$, $g(3)=2$, $g'(3)=-4$. What is $\left(\frac fg\right)'(3)$?
++ $6.5$
+- $-6.5$
+- $-5.5$
+- $13$
+* $\frac{f'g-fg'}{g^2}$. Put brackets around negative numbers.
+= $\frac{1\cdot2-6\cdot(-4)}{2^2}=\frac{26}{4}=6.5$.
+! eq(Rational(2+24,4),Rational(13,2))
+? Which ones have a minus?
+Choose all functions whose derivative has a minus sign in front.
++ $\cot x$
++ $\csc x$
++ $\cos x$
+- $\sec x$
+- $\tan x$
+- $\sin x$
+* Look at the first letters.
+= The three with "co": $-\sin x$, $-\csc^2x$ and $-\csc x\cot x$.
+? The slope of the tangent function
+What is the slope of $y=\tan x$ at $x=\frac{\pi}{6}$?
++ $\frac43$
+- $\frac34$
+- $\frac{2}{\sqrt3}$
+- $4$
+* $\frac{1}{\cos^2x}$. Find the cosine, square it, then turn it over.
+= $\cos\frac\pi6=\frac{\sqrt3}2$, squared $\frac34$, turned over $\frac43$.
+! eq(diff(tan(x),x).subs(x,pi/6),Rational(4,3))
+? Your turn
+Find $f'(x)$ for $f(x)=x^2e^x-2xe^x+2e^x$ and simplify it completely.
+A $x^2e^x$
+* Factor first if you like: $f(x)=e^x(x^2-2x+2)$.
+= $e^x(x^2-2x+2)+e^x(2x-2)=e^x(x^2-2x+2+2x-2)=x^2e^x$.
+! D(x**2*exp(x)-2*x*exp(x)+2*exp(x),x**2*exp(x))
+=== test | Unit 2 practice test (all 13 lessons) | Meaning, definition and all rules of the unit | c2-13 | c2-1 c2-2 c2-3 c2-4 c2-5 c2-6 c2-7 c2-8 c2-9 c2-10 c2-11 c2-12 c2-13
+> Sixteen questions on the whole unit. Write down the rule you use before you start. With 13 or more right, you are ready for unit 3.
+? Average rate
+A model car has rolled $s(t)=t^3$ centimeters after $t$ seconds. What is its average speed between $t=1$ and $t=3$?
++ $13$ cm per second
+- $27$ cm per second
+- $26$ cm per second
+- $12$ cm per second
+* Distance rolled in this time, divided by the time.
+= $\frac{27-1}{3-1}=13$. ($12$ is the speed at the moment $t=2$.)
+! eq(Rational(26,2),13)
+? Read the slope
+The line in the graph is tangent to $f$ at $x=1$. What is $f'(1)$?
+::graph {"x":[-4,6],"y":[-2,7],"w":420,"curves":[{"f":"0.25*(x+1)*(x+1)+1"},{"f":"x+1"}],"pts":[[1,2]],"alt":"A parabola that opens upward and its tangent line at the point (1, 2). The line goes through (-3, -2) and (5, 6)."}
++ $1$
+- $2$
+- $-1$
+- $4$
+* Take two points on the line, for example $(1,2)$ and $(5,6)$.
+= $\frac{6-2}{5-1}=1$. The $2$ is the height $f(1)$.
+! eq(diff((x+1)**2/4+1,x).subs(x,1),1)
+? The definition
+$f(x)=3x^2$. Which expression is equal to $\frac{f(x+h)-f(x)}{h}$ for $h\neq0$?
++ $6x+3h$
+- $6x$
+- $3h$
+- $6xh+3h^2$
+* $3(x+h)^2=3x^2+6xh+3h^2$.
+= The difference is $6xh+3h^2$. Divided by $h$: $6x+3h$. Only in the limit $h\to0$ it becomes $6x$.
+! eq(simplify((3*(x+h)**2-3*x**2)/h),6*x+3*h)
+? A limit in disguise
+What is $\lim_{h\to0}\frac{\cos(\frac{\pi}{2}+h)-\cos\frac{\pi}{2}}{h}$?
++ $-1$
+- $0$
+- $1$
+-. It does not exist.
+* It is a derivative: of which function, and where?
+= It is the derivative of $\cos x$ at $\frac\pi2$: $-\sin\frac\pi2=-1$.
+! lim((cos(pi/2+h)-cos(pi/2))/h,0,-1)
+? Meaning
+$D(m)$ is the number of infections that a clinic saw up to day $m$. What does $D'(20)=35$ mean?
++ Around day $20$ the number grows by about $35$ infections per day.
+- The clinic saw $35$ infections in $20$ days.
+- The clinic will see $35$ more infections in the next $20$ days.
+- Every day the clinic sees $35$ infections.
+* A derivative is a rate at one moment, with the unit "outputs per input".
+= It is the rate at day $20$: about $35$ infections per day. It says nothing about other days.
+? Differentiable or not
+Which function is continuous at $x=2$ but not differentiable there?
++ $\lvert x-2\rvert$
+- $\frac{1}{x-2}$
+- $(x-2)^2$
+- $\sqrt{x+2}$
+* Look for a corner without a break.
+= $\lvert x-2\rvert$ has a corner at $2$. $\frac1{x-2}$ is not even defined there, and the other two are smooth at $2$.
+? Powers
+What is the derivative of $\frac{3}{\sqrt x}$?
++ $-\frac{3}{2\sqrt{x^3}}$
+- $\frac{3}{2\sqrt x}$
+- $-\frac{3}{2\sqrt x}$
+- $6\sqrt x$
+* Write it as $3x^{-1/2}$.
+= $3\cdot\left(-\frac12\right)x^{-3/2}=-\frac{3}{2\sqrt{x^3}}$.
+! x=symbols('x',positive=True); D(3/sqrt(x),-3/(2*sqrt(x**3)))
+? A sum of everything
+$f(x)=x^4-2\cos x+\ln x+7$. What is $f'(x)$?
++ $4x^3+2\sin x+\frac1x$
+- $4x^3-2\sin x+\frac1x$
+- $4x^3+2\sin x+\frac1x+7$
+- $4x^3-2\sin x+e^x$
+* Minus times minus.
+= $4x^3-2(-\sin x)+\frac1x+0$.
+! D(x**4-2*cos(x)+log(x)+7,4*x**3+2*sin(x)+1/x)
+? A product
+What is the derivative of $e^x\cos x$?
++ $e^x(\cos x-\sin x)$
+- $-e^x\sin x$
+- $e^x(\cos x+\sin x)$
+- $e^x\cos x-\sin x$
+* Two terms, each with one derivative.
+= $e^x\cos x+e^x(-\sin x)=e^x(\cos x-\sin x)$.
+! D(exp(x)*cos(x),exp(x)*(cos(x)-sin(x)))
+? A quotient
+What is the derivative of $\frac{2x-1}{x+3}$?
++ $\frac{7}{(x+3)^2}$
+- $\frac{5}{(x+3)^2}$
+- $\frac{-7}{(x+3)^2}$
+- $2$
+* $2(x+3)-(2x-1)\cdot1$. The minus is for the whole bracket.
+= $2x+6-2x+1=7$, over $(x+3)^2$. With a sign slip you get $5$.
+! D((2*x-1)/(x+3),7/(x+3)**2)
+? A table with a formula
+$h(2)=-3$ and $h'(2)=4$. What is the derivative of $x^2h(x)$ at $x=2$?
++ $4$
+- $16$
+- $28$
+- $-8$
+* Product rule: $2x\cdot h(x)+x^2\cdot h'(x)$.
+= $4\cdot(-3)+4\cdot4=-12+16=4$.
+! eq(4*(-3)+4*4,4)
+? Secant
+What is the slope of $y=\sec x$ at $x=\frac\pi3$?
++ $2\sqrt3$
+- $4$
+- $\frac{\sqrt3}{2}$
+- $-2\sqrt3$
+* $\sec x\tan x=\frac{\sin x}{\cos^2x}$.
+= $\frac{\sqrt3/2}{1/4}=2\sqrt3\approx3.46$.
+! eq(simplify(diff(sec(x),x).subs(x,pi/3)),2*sqrt(3))
+? The normal line
+The tangent line to a curve at $(1,5)$ has slope $-4$. Which line is the normal line at this point?
++ $y-5=\frac14(x-1)$
+- $y-5=4(x-1)$
+- $y-5=-\frac14(x-1)$
+- $y-5=-4(x-1)$
+* At a right angle: turn the fraction over and change the sign.
+= $-\frac{1}{-4}=\frac14$.
+? Two level points
+Where does $y=\frac{x}{x^2+4}$ have a horizontal tangent line? Choose all that apply.
++ $x=2$
++ $x=-2$
+- $x=0$
+- $x=4$
+- $x=-4$
+* A fraction is $0$ when its top is $0$. Find the top of the derivative.
+= $y'=\frac{(x^2+4)-2x^2}{(x^2+4)^2}=\frac{4-x^2}{(x^2+4)^2}$. The top is $0$ for $x=\pm2$.
+! root(4-x**2,-2,2); D(x/(x**2+4),(4-x**2)/(x**2+4)**2)
+? Which trick?
+The proof of the product rule adds and subtracts the same term $f(x+h)g(x)$ in the numerator. Why is that allowed?
++ Because the value of the numerator does not change.
+- Because $f(x+h)g(x)$ goes to $0$ for $h\to0$.
+- Because $f$ and $g$ are equal.
+- Because $h$ is never $0$.
+* What do you get when you add something and take it away again?
+= $+A-A=0$. The numerator has the same value as before, and now it can be factored.
+? Your turn
+Find the equation of the tangent line to $y=x\sin x$ at $x=\frac\pi2$.
+A $y=x$
+* Point: $\left(\frac\pi2,\frac\pi2\right)$. For the slope use the product rule.
+= $y'=\sin x+x\cos x$. At $\frac\pi2$: $1+0=1$. The line through $\left(\frac\pi2,\frac\pi2\right)$ with slope $1$ is $y=x$.
+! eq(diff(x*sin(x),x).subs(x,pi/2),1); eq((x*sin(x)).subs(x,pi/2),pi/2)

@@ -1,0 +1,171 @@
+Calculus 1, unit 3, lesson 6 from scratch: derivatives of arcsin, arccos and arctan
+The inverse trigonometric functions turn a ratio back into an angle. Their derivatives are a surprise: no sine and no cosine is left, only a root or a square. The proof is the trick of the last two lessons, plus one right triangle.
+
+The one idea behind the whole lesson: **turn the function around, differentiate, and use a right triangle to get back to $x$.**
+
+$$ \frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}\qquad\frac{d}{dx}\arccos x=-\frac{1}{\sqrt{1-x^2}}\qquad\frac{d}{dx}\arctan x=\frac{1}{1+x^2}
+
+**Where you will use this.** They come back as integrals in unit 6. In machine learning, $\arctan$ is one of the S-shaped functions that squash any number into a fixed range.
+
+@fig idea | Left: arcsin x and arccos x between −1 and 1, mirror images of each other in a horizontal line, with slopes 1 and −1 at x = 0. Right: arctan x, which climbs from −π/2 to π/2 and is steepest at 0 with slope 1.
+
+{idea} already tells the signs. $\arcsin$ climbs, $\arccos$ falls by exactly the same amount, $\arctan$ climbs.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What are $\arcsin\frac12$ and $\arctan1$, in radians?
+
+(b) In a right triangle the hypotenuse is 1 and the side opposite the angle $y$ is $x$. How long is the third side?
+
+(c) Which inputs does $\arcsin$ accept?
+
+(d) Find $\frac{d}{dx}\sqrt{1-x^2}$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac\pi6$ and $\frac\pi4$. An inverse trig function takes a **ratio** and gives an **angle**. See Step 1.
+=> (b) $\sqrt{1-x^2}$. See Step 1.
+=> (c) From −1 to 1, because a sine is never larger. See Step 1.
+=> (d) $\frac{-2x}{2\sqrt{1-x^2}}=-\frac{x}{\sqrt{1-x^2}}$. See Step 4.
+
+## Step 1. arcsin
+
+$y=\arcsin x$ means $\sin y=x$. Here $x$ is a ratio (no unit), and $y$ is an angle in radians. Differentiate:
+
+$$ \cos y\cdot y'=1\quad\Longrightarrow\quad y'=\frac{1}{\cos y}
+
+Correct, but we want an answer with $x$. Draw the triangle for “$\sin y=x$”: hypotenuse 1, opposite side $x$. By Pythagoras the side next to $y$ is $\sqrt{1-x^2}$. That is $\cos y$:
+
+$$ \frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}
+
+@fig triangle | Left: a right triangle with hypotenuse 1, opposite side x and adjacent side √(1 − x²) for sin y = x. Right: a right triangle with opposite side x, adjacent side 1 and hypotenuse √(1 + x²) for tan y = x.
+
+At $x=0$ the slope is 1. Near $x=1$ the root gets close to 0 and the slope grows without bound: the curve ends vertically.
+
+@anim uc3l6_arcsin | **Watch it move: from the triangle to the slope.** | The angle y opens, the triangle with hypotenuse 1 changes; the opposite side is x, the adjacent side is the square root, and the slope of arcsin is one over it
+
+?? Find the slope of $y=\arcsin x$ at $x=\frac35$.
+=> $\frac{1}{\sqrt{1-\frac{9}{25}}}=\frac{1}{4/5}=\frac54$.
+
+## Step 2. arccos
+
+The same steps with $\cos y=x$: $-\sin y\cdot y'=1$, so $y'=-\frac{1}{\sin y}=-\frac{1}{\sqrt{1-x^2}}$.
+
+Another way to see it: $\arcsin x+\arccos x=\frac\pi2$ for every $x$. (In a right triangle the two sharp angles add up to 90°.) A constant sum means that the slopes cancel: one is the negative of the other.
+
+!! “co” means minus, again. | $\arccos$ has the minus, just as $\cos$, $\cot$ and $\csc$.
+
+?? Find $\frac{d}{dx}(\arcsin x+3\arccos x)$.
+=> $\frac{1-3}{\sqrt{1-x^2}}=-\frac{2}{\sqrt{1-x^2}}$.
+
+## Step 3. arctan
+
+$\tan y=x$. Differentiate: $\frac{1}{\cos^2y}\cdot y'=1$, so $y'=\cos^2y$.
+
+The triangle for $\tan y=x$: opposite $x$, adjacent 1, hypotenuse $\sqrt{1+x^2}$. So $\cos y=\frac{1}{\sqrt{1+x^2}}$ and
+
+$$ \frac{d}{dx}\arctan x=\frac{1}{1+x^2}
+
+No root here, because the cosine is squared. And every $x$ is allowed. At 0 the slope is 1. Far out it is nearly 0, and the curve goes flat toward $\frac\pi2$.
+
+!! plus for arctan, minus under the root for arcsin. | $1+x^2$ comes from a hypotenuse, $1-x^2$ from a shorter side. If you mix them up, draw the triangle.
+
+?? Find the slope of $y=\arctan x$ at $x=-3$.
+=> $\frac{1}{1+9}=\frac{1}{10}$.
+
+## Step 4. With an inside: the chain rule
+
+In all practice questions there is something inside. For $f(x)=\arcsin\left(\frac x3\right)$:
+
+$$ f'(x)=\frac{1}{\sqrt{1-\left(\frac x3\right)^2}}\cdot\frac13
+
+Put in $x=1$: $\ \frac{1}{\sqrt{\frac89}}\cdot\frac13=\frac{3}{\sqrt8}\cdot\frac13=\frac{1}{\sqrt8}=\frac{1}{2\sqrt2}$.
+
+$$ \frac{d}{dx}\arctan(2x)=\frac{1}{1+(2x)^2}\cdot2=\frac{2}{1+4x^2}
+
+$$ \frac{d}{dx}\arccos(3x)=-\frac{1}{\sqrt{1-9x^2}}\cdot3=-\frac{3}{\sqrt{1-9x^2}}
+
+!! square the whole inside. | $(3x)^2=9x^2$, not $3x^2$. And don't forget the factor of the inside.
+
+@anim uc3l6_chain | **Watch it move: arctan(2x) at a point.** Three small jobs. | For arctan(2x) at x = −2 the inside −4 is squared to 16, one over 17 is formed, and the factor 2 is added
+
+?? Find the derivative of $\arctan\left(-\frac x2\right)$ at $x=4$.
+=> $\frac{1}{1+4}\cdot\left(-\frac12\right)=-\frac{1}{10}$.
+
+## Step 5. The other notation
+
+$\arcsin x$ and $\sin^{-1}x$ mean the same. $\sin^{-1}x$ is **not** $\frac{1}{\sin x}$, which is $\csc x$.
+
+| | is | derivative |
+| --- | --- | --- |
+| $\sin^{-1}x$ | an angle | $\frac{1}{\sqrt{1-x^2}}$ |
+| $(\sin x)^{-1}=\csc x$ | a ratio | $-\csc x\cot x$ |
+
+?? Which of the two has only inputs between −1 and 1?
+=> $\sin^{-1}x$.
+
+## Step 6. The practice set
+
+- **Derivatives of inverse trigonometric functions:** the answer is an exact number. Do it in this order: inside as a number, square it, 1 minus or 1 plus, root (if any), one over it, times the inner derivative.
+
+## Summary
+
+| $f$ | $f'$ | Triangle |
+| --- | --- | --- |
+| $\arcsin x$ | $\frac{1}{\sqrt{1-x^2}}$ | hypotenuse 1, opposite $x$ |
+| $\arccos x$ | $-\frac{1}{\sqrt{1-x^2}}$ | hypotenuse 1, adjacent $x$ |
+| $\arctan x$ | $\frac{1}{1+x^2}$ | adjacent 1, opposite $x$ |
+
+## Check yourself
+
+1. Find the slope of $\arcsin x$ at 0.
+=> 1.
+
+2. Find the slope of $\arccos x$ at $\frac{5}{13}$.
+=> $-\frac{1}{12/13}=-\frac{13}{12}$.
+
+3. Find $\frac{d}{dx}(6\arctan x)$ at $x=1$.
+=> $\frac62=3$.
+
+4. Find $\frac{d}{dx}\arcsin(4x)$.
+=> $\frac{4}{\sqrt{1-16x^2}}$.
+
+5. Find $\frac{d}{dx}\arctan\left(\frac x5\right)$.
+=> $\frac{1}{1+\frac{x^2}{25}}\cdot\frac15=\frac{5}{25+x^2}$.
+
+6. $f(x)=\arcsin\left(\frac x6\right)$. Find $f'(3)$.
+=> $\frac{1}{\sqrt{1-\frac14}}\cdot\frac16=\frac{2}{\sqrt3}\cdot\frac16=\frac{1}{3\sqrt3}$.
+
+7. $f(x)=\arccos(2x)$. Find $f'\!\left(\frac14\right)$.
+=> $-\frac{2}{\sqrt{1-\frac14}}=-\frac{4}{\sqrt3}$.
+
+8. $f(x)=\arctan(-3x)$. Find $f'(1)$.
+=> $\frac{-3}{1+9}=-\frac{3}{10}$.
+
+9. Find $\frac{d}{dx}(x\arctan x)$.
+=> $\arctan x+\frac{x}{1+x^2}$.
+
+10. Find $\frac{d}{dx}\arcsin(e^x)$.
+=> $\frac{e^x}{\sqrt{1-e^{2x}}}$.
+
+11. Find the tangent line to $y=\arctan x$ at $x=1$.
+=> $y=\frac\pi4+\frac12(x-1)$.
+
+12. Where is the slope of $\arctan x$ equal to $\frac15$?
+=> $1+x^2=5$, so $x=\pm2$.
+
+13. A camera stands 50 m from a rising balloon. The angle of view is $\theta=\arctan\frac{h}{50}$. How fast does the angle change per meter of height at $h=50$?
+=> $\frac{1}{1+1}\cdot\frac{1}{50}=0.01$ radians per meter (about 0.57°).
+
+14. A squashing function is $\sigma(x)=\frac12+\frac1\pi\arctan x$. Find $\sigma'(0)$ and $\sigma'(10)$. Why do trainers call the second case a problem?
+=> $\frac1\pi\approx0.318$ and $\frac{1}{101\pi}\approx0.0032$. For large inputs the slope is nearly 0, so learning almost stops there.
+
+15. Choose all that are correct. (a) $\sin^{-1}x=\frac{1}{\sin x}$. (b) The slope of $\arccos$ is never positive. (c) $\frac{d}{dx}\arctan x=\frac{1}{1-x^2}$. (d) $\arctan$ accepts every number. (e) $\frac{d}{dx}\arcsin(3x)=\frac{3}{\sqrt{1-9x^2}}$.
+=> (b), (d) and (e).
+
+16. Find the mistake. “$\frac{d}{dx}\arctan(5x)=\frac{5}{1+5x^2}$.”
+=> The whole inside is squared: $(5x)^2=25x^2$.
+
+17. **Mixed review (unit 3, lesson 5).** $f(x)=\tan x$ and $g=\arctan$. Find $g'(1)$ with the inverse formula.
+=> $g(1)=\frac\pi4$, $f'\!\left(\frac\pi4\right)=2$, so $\frac12$.
+
+**Ready for the practice set?** The exercise is **Derivatives of inverse trigonometric functions**. If questions 6, 8 and 16 went well, go ahead.

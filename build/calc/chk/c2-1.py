@@ -1,0 +1,4 @@
+S=lambda t:t**2/2; eq((S(6)-S(2))/4,4); near((S(6)-S(5.9))/.1,5.95); near((S(6)-S(5.99))/.01,5.995); eq((S(6)-S(5)),Rational(11,2)); eq(diff(S(x),x).subs(x,6),6); near((S(6.1)-S(6))/.1,6.05); eq((S(6)-S(4))/2,5); near((S(6)-S(5.5))/.5,5.75)
+F=lambda f,a,b:(f.subs(x,b)-f.subs(x,a))/(b-a); eq(F(12/x,2,6),-1); eq(F(x**2+4*x,1,3),8); eq(F(sqrt(2*x+1),0,12),Rational(1,3)); eq(F(2**x,-1,3),Rational(15,8)); eq(F(x**2,1,5),6); eq((x**2-3*x).subs(x,-2),10)
+eq(Rational(-5-3,6-2),-2); eq(4*(x-1)+7,4*x+3); eq(-3*(x+1)+4,-3*x+1); eq(5*(x-3)-2,5*x-17); eq(4*(x-2)-1,4*x-9); eq(7*5-20,15); eq(Rational(0-6,3),-2); eq(Rational(520-340,6),30); near((.5-.8)/10,-.03); lim((x**2/2-18)/(x-6),6,6)
+near((9.61-9)/.1,6.1); W=lambda t:4+8/pi*sin(pi*t/4); eq(diff(W(x),x).subs(x,0),2); eq(diff(W(x),x).subs(x,4),-2); eq(diff(W(x),x).subs(x,2),0); eq(diff(W(x),x).subs(x,3),-sqrt(2))

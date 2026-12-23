@@ -1,0 +1,5 @@
+f=lambda x:3*x**2-1; eq(expand(f(2+h)),11+12*h+3*h**2); eq((f(2+h)-f(2))/h,12+3*h); eq(f(3),26)
+eq(expand((2+h)**2-3*(2+h)),h**2+h-2); eq((t-5)*(t+3),t**2-2*t-15); eq(expand((-3+h)**2+5),14-6*h+h**2)
+g=lambda x:x**2+5*x; eq((g(-1+h)-g(-1))/h,h+3); k=lambda x:x**2-2*x; eq((k(t)-k(5))/(t-5),t+3); m=lambda x:4*x**2+1; eq((m(t)-m(3))/(t-3),4*t+12); q=lambda x:x**2+x; eq((q(t)-q(4))/(t-4),t+5); near((5.4-6)/6,-.1)
+a4=lambda x:2*x**2+3; eq((a4(1+h)-a4(1))/h,4+2*h); a5=lambda x:x**2-7*x+1; eq((a5(3+h)-a5(3))/h,h-1); eq(a5(3),-11); a6=lambda x:x**2+3*x; eq((a6(t)-a6(2))/(t-2),t+5); a7=lambda x:5*x**2-2; eq((a7(t)-a7(1))/(t-1),5*t+5); eq((a7(3)-a7(1))/2,20)
+eq(200*2**3,1600); eq(((3+h)**2-9)/h,6+h); eq(log(10)-log(6),log(Rational(10,6))); eq((sqrt(9+h)-3)/h,1/(sqrt(9+h)+3)); eq(expand((4+h)**2-6),10+8*h+h**2); eq((3-6)/2,-1.5); near((3.8-6)/4,-.55); near((2.8-6)/8,-.4)

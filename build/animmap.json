@@ -546,5 +546,88 @@
 "c1-16": [
 "uc1l16_table",
 "uc1l16_half"
+],
+"c2-1": [
+"uc2l1_slide",
+"uc2l1_read"
+],
+"c2-2": [
+"uc2l2_expand",
+"uc2l2_h"
+],
+"c2-3": [
+"uc2l3_two",
+"uc2l3_func"
+],
+"c2-4": [
+"uc2l4_step"
+],
+"c2-5": [
+"uc2l5_zoom",
+"uc2l5_sides"
+],
+"c2-6": [
+"uc2l6_square",
+"uc2l6_moves"
+],
+"c2-7": [
+"uc2l7_term",
+"uc2l7_sum"
+],
+"c2-8": [
+"uc2l8_poly",
+"uc2l8_tangent"
+],
+"c2-9": [
+"uc2l9_sin",
+"uc2l9_exp"
+],
+"c2-10": [
+"uc2l10_rect",
+"uc2l10_table"
+],
+"c2-11": [
+"uc2l11_build",
+"uc2l11_normal"
+],
+"c2-12": [
+"uc2l12_tan",
+"uc2l12_slope"
+],
+"c2-13": [
+"uc2l13_power",
+"uc2l13_squeeze"
+],
+"c3-1": [
+"uc3l1_layers",
+"uc3l1_gears"
+],
+"c3-2": [
+"uc3l2_base",
+"uc3l2_eval"
+],
+"c3-3": [
+"uc3l3_solve",
+"uc3l3_circle"
+],
+"c3-4": [
+"uc3l4_name",
+"uc3l4_ln"
+],
+"c3-5": [
+"uc3l5_mirror",
+"uc3l5_table"
+],
+"c3-6": [
+"uc3l6_arcsin",
+"uc3l6_chain"
+],
+"c3-7": [
+"uc3l7_sort",
+"uc3l7_short"
+],
+"c3-8": [
+"uc3l8_onion",
+"uc3l8_plan"
 ]
 }

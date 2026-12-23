@@ -1,0 +1,8 @@
+p=P((-.35,10.9),(-.6,4),axes=False)
+for x,y,t,c in((2.4,3,'$\\sin x$',R),(6,3,'$\\cos x$',B),(2.4,1,'$x^2$',B),(6,1,'$2x$',R)): p.rect(x-.95,y-.5,1.9,1,'white',c).txt(x,y,t,c=c,fs=17)
+p.txt(-.3,3,'top',c=D,ha='left',fs=13).txt(-.3,1,'bottom',c=D,ha='left',fs=13).txt(2.4,3.8,'function',c=D,fs=12).txt(6,3.8,'derivative',c=D,fs=12).seg((3.4,1.3),(5,2.7),B,2).seg((3.4,2.7),(5,1.3),R,2).txt(9,2.0,'$\\frac{x^2\\cos x-2x\\sin x}{x^4}$',fs=20).txt(4.9,1.75,'$-$',c=R,fs=18).txt(3.55,1.8,'$+$',c=B,fs=16)
+fig(1,'idea','Blue pair first (it has the derivative of the top), then minus the red pair. Everything over the bottom squared.',[p],w=8,h=3.2)
+f=lambda x:3*x/(x*x+1)
+fig(2,'rational','$y=\\frac{3x}{x^2+1}$ is level at $x=-1$ and $x=1$, where $3-3x^2=0$.',[P((-5,5),(-2,2.1),step=1,ystep=1).f(f,B).tan(f,-1,R,half=1.1).tan(f,1,R,half=1.1).pt(-1,-1.5).pt(1,1.5).dash((1,0),(1,1.5)).dash((-1,0),(-1,-1.5))],w=7,h=3.3)
+g=lambda x:np.exp(x)/(x*x+1)
+fig(3,'normal','Tangent (red, slope 1) and normal (green, slope $-1$) at $(0,1)$.',[P((-2.6,2.6),(-.8,2.9),step=1,ystep=1,eq=True).f(g,B).seg((-1.6,-.6),(1.7,2.7),R,2.2).seg((-1.7,2.7),(1.6,-.6),G,2.2).seg((.17,1.17),(0,1.34),K,1.2).seg((0,1.34),(-.17,1.17),K,1.2).pt(0,1).txt(1.75,2.55,'tangent $y=x+1$',c=R,ha='left',fs=13).txt(-1.8,2.55,'normal $y=-x+1$',c=G,ha='right',fs=13)],w=6.4,h=4.4)

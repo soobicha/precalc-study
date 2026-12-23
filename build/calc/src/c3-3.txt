@@ -1,0 +1,177 @@
+Calculus 1, unit 3, lesson 3 from scratch: implicit differentiation
+A circle is not a function: most $x$ have two heights. And still it has a tangent line at every point. This lesson finds the slope without solving for $y$ first.
+
+The one idea behind the whole lesson: **differentiate both sides with respect to $x$. Treat $y$ as a function of $x$, so every time you differentiate a piece with $y$, the factor $\frac{dy}{dx}$ appears. Then solve for $\frac{dy}{dx}$.**
+
+$$ x^2+y^2=25\quad\Longrightarrow\quad2x+2y\cdot\frac{dy}{dx}=0\quad\Longrightarrow\quad\frac{dy}{dx}=-\frac xy
+
+**Where you will use this.** Related rates and optimization later in this course. In statistics, many models are given by an equation that cannot be solved for the unknown.
+
+@fig idea | The circle x² + y² = 25 with tangent lines at (3, 4) with slope −3/4 and at (3, −4) with slope 3/4. The radius to each point is at a right angle to the tangent.
+
+In {idea} two points have the same $x=3$ and different slopes. That is why the answer contains $y$ as well: you need the whole point.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Find $\frac{d}{dx}(\sin x)^2$ and $\frac{d}{dx}(g(x))^2$.
+
+(b) Find $\frac{d}{dx}\bigl(x\cdot g(x)\bigr)$.
+
+(c) Solve $3m+2=5-4m$ for $m$.
+
+(d) Is the point $(3,-4)$ on the circle $x^2+y^2=25$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2\sin x\cos x$ and $2g(x)\cdot g'(x)$. See Step 1.
+=> (b) $g(x)+x\,g'(x)$. See Step 2.
+=> (c) $7m=3$, $m=\frac37$. See Step 3.
+=> (d) Yes: $9+16=25$. See Step 4.
+
+## Step 1. Why $\frac{dy}{dx}$ appears
+
+**Explicit** means solved for $y$: $y=3x+1$. **Implicit** means that $x$ and $y$ are tangled up in one equation: $x^2+y^2=25$. Near one point of the curve, $y$ is still a function of $x$. We just don't write down which.
+
+So $y^2$ is really $\bigl(y(x)\bigr)^2$: a function inside a function. The chain rule says:
+
+$$ \frac{d}{dx}\,y^2=2y\cdot\frac{dy}{dx}
+
+Compare: $\frac{d}{dx}x^2=2x\cdot\frac{dx}{dx}=2x\cdot1$. The factor is there too, but it is 1.
+
+| Piece | $x^3$ | $y^3$ | $\sin y$ | $e^y$ | 25 |
+| --- | --- | --- | --- | --- | --- |
+| $\frac{d}{dx}$ | $3x^2$ | $3y^2\frac{dy}{dx}$ | $\cos y\frac{dy}{dx}$ | $e^y\frac{dy}{dx}$ | 0 |
+
+?? Find $\frac{d}{dx}(5y^4)$.
+=> $20y^3\frac{dy}{dx}$.
+
+## Step 2. Products of $x$ and $y$
+
+$xy$ is a product of two functions of $x$. Product rule:
+
+$$ \frac{d}{dx}(xy)=1\cdot y+x\cdot\frac{dy}{dx}\qquad\frac{d}{dx}(x^2y^3)=2x\cdot y^3+x^2\cdot3y^2\frac{dy}{dx}
+
+!! two rules at the same time. | In $x^2y^3$ the product rule makes two terms, and the chain rule puts $\frac{dy}{dx}$ into the second one. Both are needed.
+
+?? Find $\frac{d}{dx}(x^3y)$.
+=> $3x^2y+x^3\frac{dy}{dx}$.
+
+## Step 3. The full recipe
+
+$$ x^2+xy+y^3=11
+
+1. **Both sides:** $\ 2x+\left(y+x\frac{dy}{dx}\right)+3y^2\frac{dy}{dx}=0$. The right side is a constant, so 0.
+2. **Collect** the terms with $\frac{dy}{dx}$ on the left, everything else on the right: $\ x\frac{dy}{dx}+3y^2\frac{dy}{dx}=-2x-y$.
+3. **Factor out** $\frac{dy}{dx}$: $\ (x+3y^2)\frac{dy}{dx}=-2x-y$.
+4. **Divide:** $\ \frac{dy}{dx}=-\frac{2x+y}{x+3y^2}$.
+
+From step 2 on it is only algebra: $\frac{dy}{dx}$ is an unknown like $m$ in the warm-up.
+
+@anim uc3l3_solve | **Watch it move: collect, factor, divide.** The green terms travel to one side. | The equation 2x + y + x·y′ + 3y²·y′ = 0 is solved for y′ step by step
+
+@fig curve | The curve x² + xy + y³ = 11 with the tangent line at the point (1, 2), slope −4/13.
+
+!! the right side is differentiated too. | The derivative of 11 is 0. Leaving the 11 there is a common slip.
+
+?? Find $\frac{dy}{dx}$ for $x^2-y^2=7$.
+=> $2x-2y\frac{dy}{dx}=0$, so $\frac{dy}{dx}=\frac xy$.
+
+## Step 4. The slope at a point
+
+The point $(1,2)$ is on the curve of Step 3: $1+2+8=11$. Put both coordinates in:
+
+$$ \frac{dy}{dx}=-\frac{2\cdot1+2}{1+3\cdot4}=-\frac{4}{13}
+
+**A shortcut:** put in the numbers right after differentiating, before solving. $2+2+m+12m=0$ gives $13m=-4$.
+
+**If $y$ isn't given**, find it first from the original equation. $x^2+(y-x)^3=28$ at $x=1$: $(y-1)^3=27$, so $y=4$. Then $2x+3(y-x)^2(m-1)=0$ becomes $2+27(m-1)=0$, so $m=\frac{25}{27}$.
+
+@anim uc3l3_circle | **Watch it move: slope around the circle.** $-\frac xy$ at every point. | A point goes around the circle of radius 5; the tangent line turns and the value −x/y is shown; at the left and right end the tangent is vertical
+
+?? Find the slope of the circle $x^2+y^2=25$ at $(-4,3)$.
+=> $-\frac{-4}{3}=\frac43$.
+
+## Step 5. Where the tangent is level or vertical
+
+- Level: the numerator is 0 (and the denominator is not). On the circle: $x=0$, at the top and bottom.
+- Vertical: the denominator is 0. On the circle: $y=0$, at the left and right end.
+
+?? $\frac{dy}{dx}=\frac{x-1}{y+2}$. At which $x$ is the tangent level?
+=> At $x=1$, for points with $y\neq-2$.
+
+## Step 6. Does it agree with the old way?
+
+$x\sqrt y=1$ can be solved: $y=\frac{1}{x^2}$, so $\frac{dy}{dx}=-\frac{2}{x^3}$.
+
+Implicitly: $\sqrt y+x\cdot\frac{1}{2\sqrt y}\cdot\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\frac{2y}{x}$. With $y=\frac1{x^2}$ this is $-\frac{2}{x^3}$. The same.
+
+?? $xy=6$. Find $\frac{dy}{dx}$ both ways.
+=> Implicit: $y+x\frac{dy}{dx}=0$, so $-\frac yx$. Explicit: $y=\frac6x$, so $-\frac{6}{x^2}$, which is $-\frac yx$ with $y=\frac6x$.
+
+## Step 7. The practice set
+
+- **Implicit differentiation:** half of the questions ask for the formula, half for a number at a point. For a number, use the shortcut of Step 4.
+
+## Summary
+
+| Step | What |
+| --- | --- |
+| 1 | $\frac{d}{dx}$ on both sides; every $y$-piece gets $\frac{dy}{dx}$ |
+| 2 | products like $xy$: product rule |
+| 3 | collect $\frac{dy}{dx}$ on one side |
+| 4 | factor, divide |
+| 5 | for a number: put in $x$ **and** $y$ |
+
+## Check yourself
+
+1. Find $\frac{d}{dx}(y^5)$.
+=> $5y^4\frac{dy}{dx}$.
+
+2. Find $\frac{d}{dx}(xy^2)$.
+=> $y^2+2xy\frac{dy}{dx}$.
+
+3. Find $\frac{dy}{dx}$ for $x^3+y^3=9$.
+=> $3x^2+3y^2\frac{dy}{dx}=0$, so $-\frac{x^2}{y^2}$.
+
+4. Find the slope of $x^3+y^3=9$ at $(1,2)$.
+=> $-\frac14$.
+
+5. Find $\frac{dy}{dx}$ for $4x^2+9y^2=36$.
+=> $8x+18y\frac{dy}{dx}=0$, so $-\frac{4x}{9y}$.
+
+6. Find $\frac{dy}{dx}$ for $x^2y+y=10$.
+=> $2xy+x^2\frac{dy}{dx}+\frac{dy}{dx}=0$, so $-\frac{2xy}{x^2+1}$.
+
+7. Find the slope of $x^2y+y=10$ at $(2,2)$.
+=> $-\frac{8}{5}$.
+
+8. Find the slope of $y^2-3xy+x^2=-1$ at $(1,1)$.
+=> $2ym-3y-3xm+2x=0$: $2m-3-3m+2=0$, so $m=-1$.
+
+9. Find the tangent line to $x^2+y^2=25$ at $(3,4)$.
+=> $y=4-\frac34(x-3)$.
+
+10. Find $\frac{dy}{dx}$ for $\sin y=x$.
+=> $\cos y\frac{dy}{dx}=1$, so $\frac{1}{\cos y}$.
+
+11. Find $\frac{dy}{dx}$ for $e^y=x^2$.
+=> $\frac{2x}{e^y}=\frac{2x}{x^2}=\frac2x$.
+
+12. Where is the tangent of $x^2+4y^2=16$ vertical?
+=> $\frac{dy}{dx}=-\frac{x}{4y}$, vertical at $y=0$: $(4,0)$ and $(-4,0)$.
+
+13. A body mass index of exactly 25 means $w=25h^2$ ($w$ in kg, $h$ in m). Use implicit differentiation with respect to $w$ to find $\frac{dh}{dw}$ at $h=1.8$.
+=> $1=50h\frac{dh}{dw}$, so $\frac{1}{90}\approx0.011$ m per kg: one more kg belongs to about 1.1 cm more height.
+
+14. A model's error is the same for all pairs of weights on the curve $u^2+2v^2=9$. At $(1,2)$: how must $v$ change when $u$ goes up a little, to keep the error the same?
+=> $2u+4v\frac{dv}{du}=0$, $\frac{dv}{du}=-\frac{u}{2v}=-\frac14$. For each small step up in $u$, $v$ goes down by a quarter of it.
+
+15. Choose all that are correct. (a) $\frac{d}{dx}y^2=2y$. (b) $\frac{d}{dx}y^2=2y\frac{dy}{dx}$. (c) $\frac{d}{dx}(xy)=\frac{dy}{dx}$. (d) $\frac{d}{dx}(7)=0$. (e) $\frac{d}{dx}(xy)=y+x\frac{dy}{dx}$.
+=> (b), (d) and (e).
+
+16. Find the mistake. “$x^2+y^2=25$, so $2x+2y\frac{dy}{dx}=25$.”
+=> The derivative of 25 is 0.
+
+17. **Mixed review (unit 3, lesson 2).** Find $\frac{d}{dx}\log_2(x^2+4)$.
+=> $\frac{2x}{(x^2+4)\ln2}$.
+
+**Ready for the practice set?** The exercise is **Implicit differentiation**. If questions 6, 8 and 16 went well, go ahead.
