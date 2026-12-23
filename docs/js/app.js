@@ -160,6 +160,8 @@
     if (App.lesson !== l) return;
     body.innerHTML = '';
     const g = el('article', { class: 'guide' }); g.innerHTML = html; body.append(g);
+    await bundledFigs(l, g);
+    if (App.lesson !== l) return;
     if (l.guideDoc) body.append(el('p', { class: 'crumb' }, 'Online copy of this guide: ', el('a', { href: l.guideDoc, target: '_blank', rel: 'noopener' }, 'open in Claude Docs')));
     if (window.Media && Media.has(l.unit.n)) body.append(el('div', { class: 'notice next', 'data-noink': '' }, 'Finished reading? ',
       el('a', { class: 'btn small primary', href: `#/lesson/${l.key}/videos` }, `Watch the ${l.items.filter(i => i.kind === 'video').length} videos (saved offline)`), ' ',
@@ -173,6 +175,18 @@
     if (y && !location.hash.endsWith('/guide')) window.scrollTo(0, y);
     else window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent('pagechange'));
+  }
+
+  // claude.ai copy only (build/bundlefigs.py): it may hold 512 files, so from unit 7 on the figures of a lesson
+  // come in one file, figpack/u<N>l<L>.json = { "figs/u7l1-f1.webp": base64, ... }. The website has them one by one.
+  const figpacks = {};
+  async function bundledFigs(l, g) {
+    const imgs = [...g.querySelectorAll('img[data-fig]')];
+    if (!imgs.length) return;
+    const src = `figpack/u${l.unit.n}l${l.n}.json`;
+    if (!figpacks[src]) figpacks[src] = fetch(src).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(() => { delete figpacks[src]; return {}; });
+    const d = await figpacks[src];
+    imgs.forEach(i => { if (d[i.dataset.fig]) i.src = 'data:image/webp;base64,' + d[i.dataset.fig]; });
   }
 
   // Animations: React components, one file per unit (animpack/u<N>.js).

@@ -24,6 +24,7 @@ rm -rf app/anims
 python3 mkfiles.py                   # app/files.json: what "Save everything for offline" downloads
 # claude.ai copy: no service worker, no file list, no API client; adds the private learner profile
 rm -rf p && mkdir p && cp -r app/. p/ && rm -f p/sw.js p/files.json p/vendor/claude-sdk.js  # app/. : app may be a link (to ../docs)
+python3 bundlefigs.py                # its figures of units 7 to 10: one file per lesson
 if [ -f private/profile.js ]; then
   cp private/profile.js p/js/profile.js
   sed -i 's#<script src="js/app.js"></script>#<script src="js/profile.js"></script>\n<script src="js/app.js"></script>#' p/index.html

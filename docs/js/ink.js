@@ -41,7 +41,7 @@
   function textKey(n) {
     if (n.classList.contains('anim')) return 'anim:' + n.dataset.id;
     const img = n.tagName === 'FIGURE' && n.querySelector('img');
-    return img ? 'fig:' + img.getAttribute('src') : n.tagName + ':' + clip(n.textContent);
+    return img ? 'fig:' + (img.dataset.fig || img.getAttribute('src')) : n.tagName + ':' + clip(n.textContent);
   }
   function getBlocks() {
     if (blocks) return blocks;
