@@ -90,6 +90,7 @@ def lesson(l, src, quizzes, err):
     if sorted(seenV) != list(range(1, len(vids) + 1)): err.append(f'{key}: videos {sorted(seenV)} of {len(vids)}')
     if sorted(seenP) != list(range(1, len(prac) + 1)): err.append(f'{key}: practice {sorted(seenP)} of {len(prac)}')
     if not any(i.get('id') == 'c' for i in items): err.append(f'{key}: no C')
+    if len(src['can'].split('|')) < 3: err.append(f'{key}: fewer than three “can” lines')
     for it in items:
         if 'st' in it:
             r = it['st']; it['id'] = f's{r[0]}'; tt = [re.sub(r'^Background: *', '', steps[n][0]) for n in r]
