@@ -9,6 +9,7 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^[a-z]\d+\
     out.push(`ANIM[${JSON.stringify(id)}]=CAL(${JSON.stringify(c.map(cal.wrap))},${body},${min('__m=' + make).replace(/^__m=/, '')})`); };
   // H('name', function): a helper that the animations of this unit share
   const H = (name, fn) => out.push(`const ${name}=${min('__m=' + fn).replace(/^__m=/, '')}`);
+  if (u[0] === 'm') new Function('A', 'H', fs.readFileSync(__dirname + '/cal3.js', 'utf8'))(A, H);  // Calculus 3: surfaces, level curves, vector fields
   new Function('A', 'H', fs.readFileSync(path.join(dir, f), 'utf8'))(A, H);
   fs.mkdirSync(__dirname + '/../app/animpack', { recursive: true }); fs.writeFileSync(`${__dirname}/../app/animpack/u${u}.js`, out.join(';\n') + '})();\n');
 }
