@@ -117,6 +117,8 @@ def lesson(l, src, quizzes, err):
         need.append({'k': [b[1], b[2]], 't': cap(b[3])} if b else {'k': [a[1]], 't': cap(a[2])} if a else {'k': [], 't': cap(x)})
     qs = [{'id': 'q-' + f, 'k': 'quiz', 't': t, 's': f'{c} questions, in the unit pack', 'm': round(c * QQ), 'res': f} for f, t, a, c in quizzes if a == l['n']]
     full = sum(i['m'] for i in items); short = sum(i['m'] for i in items if not i.get('x'))
+    for x in need:
+        if re.search(r'\b[a-z]?\d+-\d+\b', x['t']): err.append(f"{key}: lesson code left in the need line: {x['t']}")
     return {'can': [cap(x.strip()) for x in src['can'].split('|')], 'need': need, 'sit': sit, 'quiz': qs, 'slip': dot(src['slip']), 'done': src['done'].rstrip('.') + '.',
             'later': round(check / 2), 'nq': nq, 'm': full, 'short': short}
 

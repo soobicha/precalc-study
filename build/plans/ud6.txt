@@ -3,7 +3,7 @@ use: Discounted rewards in reinforcement learning, drug levels, how a chip calcu
 care: Say for each statement if it is about the terms or about the sums. And ask for every test what it can not say.
 @d6-1
 can: find the limit of a sequence | read a sum of the first terms from a formula | get one term from two partial sums | find the sum of a series as a limit
-need: limits at infinity | sigma notation from d1-4
+need: limits at infinity | d1-4: sigma notation
 go: O S1 V1 S2 V2 P1 / S3 V3 S4 V4 V5 P2 / S5 V6 S6 P3 C
 slip: The terms and the sums are two different lists.
 done: you can say for a given formula if it describes the terms or the partial sums, and what follows.
@@ -105,7 +105,7 @@ slip: Write out four pairs before you cancel.
 done: you find the sum of a series with a gap of 2 and test it with a few terms.
 @d6-18
 can: say what a limit means with epsilon and M | prove a simple limit | derive both geometric formulas | explain the p-series rule
-need: d6-1, d6-2 and d6-5
+need: d6-1: sums as limits | d6-2: the geometric formula | d6-5: the p-series rule
 go: O S1 V1 S2 V2 S3 V3 / V4 V5 S4 V6 S5 C
 slip: First epsilon is given, then you choose M.
 done: you prove one limit in three lines and explain each line.
