@@ -5,9 +5,9 @@ long fraction formulas at the end of a line get a displayed line of their own (f
 import re,sys,os,json,glob
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); APP='https://soobicha.github.io/precalc-study/'
 # ---------- TeX -> tree ----------
-SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β'}
+SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β','Phi':'Φ','varphi':'φ','Sigma':'Σ','rho':'ρ','gamma':'γ','omega':'ω','tau':'τ'}
 BIN={'cdot':'·','pm':'±','mp':'∓','times':'×','div':'÷','cup':'∪','cap':'∩'}
-REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','longrightarrow':'→'}
+REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','longrightarrow':'→','ll':'≪','gg':'≫'}
 FN='sin cos tan sec csc cot arcsin arccos arctan ln log max min'.split()
 def tok(s): return re.findall(r'\\(?:[a-zA-Z]+|.)|\{,\}|\d+(?:(?:\.|\{,\})\d+)*|\.\d+|\s+|.',s)
 class P:
@@ -52,6 +52,10 @@ class P:
                 return N('sqrt',a=s.group(),r=r)
             if c in('text','mathrm'): return N('text',s.raw())
             if c in('hat','dot','bar'): g=s.group(); return N('ord',g[0]['t']+{'hat':'\u0302','dot':'\u0307','bar':'\u0304'}[c],it=1)
+            if c=='mathbf': return N('ord',s.group()[0]['t'],it=2)  # a vector: bold
+            if c=='overline': return N('grp',b=[N('num',''.join(x+'\u0305' for x in plain(runs(s.group()))))])
+            if c=='langle': return N('open','⟨')
+            if c=='rangle': return N('close','⟩')
             if c in FN: return N('fn',c)
             if c=='lim': return N('big','lim')
             if c=='int': return N('big','∫')
@@ -121,7 +125,7 @@ def outer(ns):  # what stands outside brackets
         if d==0: o.append(n)
         d+=n['k']=='open'
     return o
-def diff(ns): return bool(re.fullmatch(r'd[²³ⁿ]?[a-zA-Z]?[²³ⁿ]?',''.join(n['t']+('²' if n.get('sup') else '') for n in ns))) and ns[0]['t']=='d'
+def diff(ns): return bool(re.fullmatch(r'd[²³ⁿ]?[a-zA-Zθ]?[²³ⁿ]?',''.join(n['t']+('²' if n.get('sup') else '') for n in ns))) and ns[0]['t']=='d'
 def runs(ns,lv=0):
     o=[]; prev=None; ns=[n for n in ns if n['k']!='ws']
     def put(t,it=0,sh=None): o.append((t,it,sh))
@@ -202,7 +206,7 @@ def runs(ns,lv=0):
         if k=='grp': o.extend(runs(n['b'],lv)); script(n,o,lv); prev='grp' if n['b'] else prev; continue
         if k=='num' and op and prev in('ord','close','frac') and not lv: put('\u2009')
         if n['t']=='d' and op and nk=='ord' and nx.get('it') and prev in('close','ord','num') and not lv: sp()
-        put(n['t'],1 if n.get('it') else 0)
+        put(n['t'],2 if n.get('it')==2 else 1 if n.get('it') else 0)
         if n.get('pr'): put('′'*n['pr'])
         script(n,o,lv); prev=k
     return o
@@ -238,7 +242,7 @@ def inline(s,bold=False,ital=False):
         if x[0]=='`' and len(x)>2: o.append(T(x[1:-1],[{'type':'code'}]))
         elif x[0]=='$' and len(x)>2 and x[-1]=='$':
             for t,it,sh in trim(runs(math(x[1:-1]))):
-                if t: o.append(T(t,([M['b']] if bold else [])+([M['i']] if ital else [])+([{'type':'baseline','shift':sh}] if sh else [])))
+                if t: o.append(T(t,([M['b']] if bold or it==2 else [])+([M['i']] if ital else [])+([{'type':'baseline','shift':sh}] if sh else [])))
         elif x.startswith('**') and x.endswith('**') and len(x)>4: o+=inline(x[2:-2],True,ital)
         elif x[0]=='*' and x[-1]=='*' and len(x)>2: o+=inline(x[1:-1],bold,True)
         elif re.fullmatch(r'\[[^\]]+\]\([^)\s]+\)',x):
@@ -316,7 +320,7 @@ def clean(x):  # without the working marks
 def check(k,x,incode=False):  # nothing of the source's own signs may be left in the text
     if isinstance(x,list): [check(k,y,incode) for y in x]
     elif isinstance(x,dict):
-        if x.get('type')=='text' and not incode and {'type':'code'} not in x.get('marks',[]): assert not re.search(r'\\|\*\*|&#|\{|\}|(?<!\w)\*\w|\$(?!\d)',x['text']),(k,x['text'])
+        if x.get('type')=='text' and not incode and {'type':'code'} not in x.get('marks',[]): assert not re.search(r'\\|\*\*|&#|\{|\}|(?<!\w)\*\w|\$(?!\d)',re.sub(r'\{[\d−, …]+\}','',x['text'])),(k,x['text'])  # {−2, 3} is a set of numbers
         for y in x.values(): check(k,y,x.get('type')=='codeBlock')
 if __name__=='__main__':
     out=sys.argv[1]; keys=sys.argv[2:] or [os.path.basename(f)[:-3] for f in glob.glob(f'{B}/md/[a-z]*.md')]; keys.sort(key=lambda k:[int(x) for x in re.findall(r'\d+',os.path.basename(k))])
