@@ -201,4 +201,4 @@ One table explains everything: direction, length, and why the contour line is pe
 17. **Mixed review (unit 2, lesson 1).** Find $f_{xy}$ for $f(x,y)=x^2e^y$.
 => $f_x=2x\,e^y$, then by $y$: $2x\,e^y$.
 
-**Ready for the practice sets?** Three sets: **Finding gradients**, **Visual gradient** and **Finding directional derivatives**. For the second one, look first whether the point is on level ground. After this lesson comes the first quiz.
+**Ready for the practice sets?** Three sets: **Finding gradients**, **Visual gradient** and **Finding directional derivatives**. For the second one, look first whether the point is on level ground. The next quiz comes after lesson 2.3.

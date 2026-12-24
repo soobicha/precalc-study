@@ -1,0 +1,151 @@
+Calculus 3, unit 2, lesson 8 from scratch: vector derivatives, second pass
+Four articles close this part of the unit: moving points, curvature, the chain rule and tangent arrows on a surface. You know all four. This guide uses them together, on longer examples, and shows a few points where people often go wrong.
+
+The one idea behind the whole lesson: **a derivative of a vector is an arrow that says where the output goes next. Ask of each arrow: where does it start, what does its length mean, and what is it perpendicular to?**
+
+**Where you will use this.** Everything here is a tool for unit 4. There you integrate along curves and over surfaces, and the arrows of this lesson are the measure for “a tiny piece of curve” and “a tiny piece of surface”.
+
+@fig wiggle | The curve (2 sin t, 2t cos(t/3)) with the point at t = 2 and its velocity arrow, up to the left.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\vec r(t)=(t^2,\,e^{3t})$. Find $\vec r^{\,\prime}(t)$.
+
+(b) What is the chain rule for $h(t)=f(\vec g(t))$?
+
+(c) What is the curvature of a circle with radius 5?
+
+(d) $\vec v(u,h)=(\cos u,\,\sin u,\,h)$. Find $\frac{\partial\vec v}{\partial u}$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $(2t,\,3e^{3t})$. See lesson 2.4.
+=> (b) $h'(t)=\nabla f(\vec g(t))\cdot\vec g^{\,\prime}(t)$. See lesson 2.5.
+=> (c) $\frac15$. See lesson 2.6.
+=> (d) $(-\sin u,\,\cos u,\,0)$. See lesson 2.7.
+
+## Step 1. A velocity with a product rule
+
+$\vec s(t)=\left(2\sin t,\;2t\cos\frac t3\right)$. In the second component $t$ appears in both factors. So you need the product rule and the chain rule:
+
+$$ \vec s^{\,\prime}(t)=\begin{pmatrix}2\cos t\\2\cos\frac t3-\frac{2t}{3}\sin\frac t3\end{pmatrix}
+
+At $t=2$ the point is at $(1.82,\;3.14)$, and the velocity is $(-0.83,\;0.75)$. So it goes to the left and up. In {wiggle} the arrow says the same.
+
+**Speed at this moment:** $\sqrt{0.83^2+0.75^2}\approx1.12$.
+
+!! Two pictures, two starting points. | You can draw all velocity arrows from the origin. Then their tips draw a **new** curve, and it has nothing to do with the road. To see the movement, attach each arrow to its point.
+
+?? $\vec r(t)=(t\sin t,\,t^2)$. Find the velocity at $t=\pi$.
+=> $(\sin t+t\cos t,\,2t)=(-\pi,\,2\pi)$.
+
+## Step 2. Curvature as a recipe
+
+The article does it in five steps. Try them with $\vec v(t)=(2\cos t,\,2\sin t,\,t)$ and cover the right side:
+
+| Step | Result |
+| --- | --- |
+| 1. derivative | $(-2\sin t,\,2\cos t,\,1)$ |
+| 2. its length | $\sqrt{4+1}=\sqrt5$ |
+| 3. unit tangent $\vec T$ | $\frac{1}{\sqrt5}(-2\sin t,\,2\cos t,\,1)$ |
+| 4. length of $\vec T^{\,\prime}$ | $\frac{1}{\sqrt5}\Vert(-2\cos t,-2\sin t,0)\Vert=\frac{2}{\sqrt5}$ |
+| 5. divide by the speed | $\kappa=\frac{2/\sqrt5}{\sqrt5}=\frac25$ |
+
+**Test with the cross product:** $\vec v^{\,\prime\prime}=(-2\cos t,-2\sin t,0)$. The cross product $\vec v^{\,\prime}\times\vec v^{\,\prime\prime}=(2\sin t,\,-2\cos t,\,4)$ has the length $\sqrt{4+16}=2\sqrt5$. Divide by $(\sqrt5)^3=5\sqrt5$: $\frac25$ again.
+
+?? What is the radius of the best circle for this helix?
+=> $R=\frac1\kappa=\frac52$. It is larger than 2, because the helix also climbs.
+
+## Step 3. The chain rule, compared with putting in
+
+$f(x,y)=x^2y$ and $\vec v(t)=(\cos t,\,\sin t)$.
+
+**Way 1, put in first:** $\cos^2t\sin t$. Product rule: $\cos^3t-2\cos t\sin^2t$.
+
+**Way 2, chain rule:** $\nabla f=(2xy,\,x^2)$, velocity $(-\sin t,\,\cos t)$:
+
+$$ 2\cos t\sin t\cdot(-\sin t)+\cos^2t\cdot\cos t=\cos^3t-2\cos t\sin^2t
+
+The two terms of the product rule are the two terms of the chain rule. **The product rule is a chain rule** for $f(u,v)=uv$: $\nabla f=(v,u)$, so $(uv)'=v\,u'+u\,v'$.
+
+@anim um2l8_two | **Watch it move: two influences.** | A point runs around the unit circle over the function x²y. Two bars show the influence through x and the influence through y, a third bar their sum
+
+?? Get the quotient rule in the same way: $f(u,v)=\frac uv$. Find $\nabla f$ and the derivative of $\frac{u(t)}{v(t)}$.
+=> $\nabla f=\left(\frac1v,\,-\frac{u}{v^2}\right)$. So $\frac{u'}{v}-\frac{u\,v'}{v^2}=\frac{u'v-uv'}{v^2}$.
+
+## Step 4. A path without change
+
+A thermometer moves on the path $x=30\cos2t$, $y=40\sin3t$, and the temperature on it never changes. What do you know about $T$? The chain rule gives
+
+$$ 0=\frac{dT}{dt}=-60\sin(2t)\,\frac{\partial T}{\partial x}+120\cos(3t)\,\frac{\partial T}{\partial y}
+
+You **don't** know that both partial derivatives are zero. The two influences may cancel. At $t=0$ the velocity is $(0,120)$, and there you know: $\frac{\partial T}{\partial y}=0$. In $x$-direction the temperature may still change.
+
+@fig cancel | A contour line through a point. The velocity runs along it, the gradient is perpendicular to it.
+
+?? A path has the velocity $(2,-1)$ at a point, and $f$ doesn't change there. $f_x=3$. Find $f_y$.
+=> $2\cdot3-f_y=0$, so $f_y=6$.
+
+## Step 5. Tangent arrows on the doughnut
+
+$\vec v(t,s)=\left((3+\cos s)\cos t,\,(3+\cos s)\sin t,\,\sin s\right)$ at $t=\frac{\pi}{2}$, $s=\frac{\pi}{2}$. The point is $(0,3,1)$, on top of the tube.
+
+$$ \frac{\partial\vec v}{\partial t}=\begin{pmatrix}-(3+\cos s)\sin t\\(3+\cos s)\cos t\\0\end{pmatrix}=\begin{pmatrix}-3\\0\\0\end{pmatrix}\qquad\frac{\partial\vec v}{\partial s}=\begin{pmatrix}-\sin s\cos t\\-\sin s\sin t\\\cos s\end{pmatrix}=\begin{pmatrix}0\\-1\\0\end{pmatrix}
+
+@fig torus | The torus with the point (0, 3, 1) on top. The long red arrow (−3, 0, 0) runs around the ring, the short green arrow (0, −1, 0) runs across the tube.
+
+**Read it.** $t$ carries you around the ring, along a circle with radius 3. So the arrow has length 3. $s$ carries you around the tube, a circle with radius 1, so it has length 1. The two are perpendicular. Their cross product, $(-3,0,0)\times(0,-1,0)=(0,0,3)$, points straight up, away from the surface. You will need exactly this in unit 4: its length 3 says how much a small rectangle in $(t,s)$ is enlarged on the surface.
+
+?? At which points of the doughnut is $\frac{\partial\vec v}{\partial t}$ shortest? How long is it there?
+=> Where $3+\cos s$ is smallest: $s=\pi$, the inner rim. Length 2.
+
+## Summary
+
+| Arrow | Starts at | Length means |
+| --- | --- | --- |
+| velocity $\vec r^{\,\prime}$ | the point on the curve | speed |
+| unit tangent $\vec T$ | the point on the curve | always 1 |
+| $\frac{\partial\vec v}{\partial t}$ | the point on the surface | how fast the point moves when $t$ grows |
+| cross product of two tangent arrows | the point on the surface | how much area is enlarged |
+
+## Check yourself
+
+1. $\vec r(t)=(t\,e^t,\,\sin4t)$. Find the velocity at $t=0$.
+=> $(e^t+t\,e^t,\,4\cos4t)=(1,4)$.
+
+2. $\vec s(t)=\left(2\sin t,\,2t\cos\frac t3\right)$. Find the velocity at $t=0$.
+=> $(2,\,2)$.
+
+3. Which statement is wrong? (a) $\vec r(t)$ and $\vec r^{\,\prime}(t)$ can have different directions. (b) $\vec r^{\,\prime}(t)$ is always perpendicular to $\vec r(t)$. (c) $\Vert\vec r^{\,\prime}\Vert$ is the speed.
+=> (b). It is true for circles around the origin, not in general.
+
+4. Find $\kappa$ for $\vec v(t)=(\cos t,\,\sin t,\,2t)$.
+=> Speed $\sqrt5$, $\Vert\vec T^{\,\prime}\Vert=\frac{1}{\sqrt5}$, $\kappa=\frac15$.
+
+5. $f(x,y)=xy^2$, $\vec v(t)=(t,\,\cos t)$. Find $\frac{d}{dt}f(\vec v(t))$.
+=> $(y^2,2xy)\cdot(1,-\sin t)=\cos^2t-2t\cos t\sin t$.
+
+6. Use $f(u,v)=u^v$ to find the derivative of $t^t$, $t>0$.
+=> $\nabla f=(v\,u^{v-1},\,u^v\ln u)$, $u'=v'=1$. So $t\cdot t^{t-1}+t^t\ln t=t^t(1+\ln t)$.
+
+7. On a path $f$ is constant. The gradient at a point is $(4,-1)$ and the velocity is $(1,k)$. Find $k$.
+=> $4-k=0$, $k=4$.
+
+8. $\vec v(t,s)=(t\cos s,\,t\sin s,\,t^2)$, a bowl. Find both tangent arrows at $t=1$, $s=0$.
+=> $\frac{\partial\vec v}{\partial t}=(\cos s,\sin s,2t)=(1,0,2)$, $\frac{\partial\vec v}{\partial s}=(-t\sin s,t\cos s,0)=(0,1,0)$.
+
+9. Find the cross product of the two arrows in question 8, and test it.
+=> $(1,0,2)\times(0,1,0)=(0\cdot0-2\cdot1,\;2\cdot0-1\cdot0,\;1)=(-2,0,1)$. Dot products: $-2+2=0$ and 0.
+
+10. Why is the third component of $\frac{\partial\vec v}{\partial t}$ zero on the doughnut?
+=> The height is $\sin s$. It doesn't depend on $t$.
+
+11. Find the mistake. “$T$ doesn't change along my path, so $\nabla T=\vec0$.”
+=> Only $\nabla T\cdot\vec v=0$. The gradient can be perpendicular to the path.
+
+12. $\vec r(t)=(2\cos t,\,2\sin t)$ and $f(x,y)=x$. Where on the circle does $f$ grow fastest with $t$?
+=> $h'=-2\sin t$, largest at $t=\frac{3\pi}{2}$, at the bottom point $(0,-2)$. There the movement goes straight to the right.
+
+13. **Mixed review (Calculus 1, unit 2, lesson 11).** Find the derivative of $\frac{\sin t}{t}$.
+=> $\frac{t\cos t-\sin t}{t^2}$.
+
+**Ready for the articles?** Read **Multivariable chain rule, simple version** and **Partial derivatives of parametric surfaces** completely. The curvature article you can use as an exercise: do each step before you open the answer.
