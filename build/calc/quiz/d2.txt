@@ -1,0 +1,278 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 3) | Substitution, fractions, trig powers | d2-3 | d2-1 d2-2 d2-3
+> Eight questions on lessons 1 to 3. For each one say first which tool you take.
+? Name u
+Which $u$ fits $\displaystyle\int\frac{e^{\sqrt x}}{\sqrt x}\,dx$?
++ $u=\sqrt x$
+- $u=e^{\sqrt x}\sqrt x$
+- $u=\dfrac{1}{\sqrt x}$
+- $u=x$
+* The inside of $e$. Is its derivative there, up to a number?
+= $du=\frac{1}{2\sqrt x}\,dx$. So the integral is $2\int e^u\,du=2e^{\sqrt x}+C$.
+! X=Symbol('X',positive=True); D(2*exp(sqrt(X)),exp(sqrt(X))/sqrt(X),X)
+? A missing number
+$\displaystyle\int x\,(5-x^2)^4\,dx$
++ $-\dfrac{(5-x^2)^5}{10}+C$
+- $\dfrac{(5-x^2)^5}{5}+C$
+- $\dfrac{(5-x^2)^5}{10}+C$
+- $-\dfrac{2(5-x^2)^5}{5}+C$
+* $u=5-x^2$, $du=-2x\,dx$.
+= $-\frac12\int u^4\,du=-\frac{u^5}{10}$. Both the minus and the 2 come from $du$.
+! D(-(5-x**2)**5/10,x*(5-x**2)**4)
+? With new bounds
+$\displaystyle\int_0^{2}\frac{3x^2}{x^3+1}\,dx$
++ $\ln9$
+- $\ln2$
+- $\ln\left(\dfrac73\right)$
+- $\dfrac89$
+* If $x$ goes from $0$ to $2$, where does $u=x^3+1$ go?
+= $\int_1^9\frac1u\,du=\ln9-\ln1=\ln9$.
+! I(3*x**2/(x**3+1),0,2,log(9))
+? Divide first
+$\displaystyle\int\frac{6x+1}{x+2}\,dx$
++ $6x-11\ln|x+2|+C$
+- $6x+\ln|x+2|+C$
+- $6x+11\ln|x+2|+C$
+- $6\ln|x+2|+C$
+* $6(x+2)=6x+12$. What is missing to $6x+1$?
+= $\frac{6x+1}{x+2}=6-\frac{11}{x+2}$.
+! D(6*x-11*log(x+2),(6*x+1)/(x+2))
+? Complete the square
+$\displaystyle\int\frac{1}{x^2+2x+17}\,dx$
++ $\dfrac14\arctan\left(\dfrac{x+1}{4}\right)+C$
+- $\dfrac{1}{16}\arctan\left(\dfrac{x+1}{16}\right)+C$
+- $\arctan\left(\dfrac{x+1}{4}\right)+C$
+- $\ln(x^2+2x+17)+C$
+* $(x+1)^2+16$
+= $a=4$: $\frac14\arctan\frac{x+1}{4}$.
+! D(atan((x+1)/4)/4,1/(x**2+2*x+17))
+? Which way?
+For which fractions is the integral a logarithm only (one step, no arctangent, no division)? Choose all.
++ $\dfrac{x}{x^2+4}$
++ $\dfrac{2x+3}{x^2+3x+8}$
+- $\dfrac{1}{x^2+4}$
+- $\dfrac{x^2}{x^2+4}$
+* Compare the top with the derivative of the bottom.
+= The first is $\frac12\ln(x^2+4)$, the second $\ln(x^2+3x+8)$. The third is an arctangent. The last must be divided first.
+! D(log(x**2+4)/2,x/(x**2+4)); D(log(x**2+3*x+8),(2*x+3)/(x**2+3*x+8))
+? An odd power
+$\displaystyle\int\sin^2x\cos^3x\,dx$
++ $\dfrac{\sin^3x}{3}-\dfrac{\sin^5x}{5}+C$
+- $\dfrac{\cos^3x}{3}-\dfrac{\cos^5x}{5}+C$
+- $\dfrac{\sin^3x}{3}+C$
+- $\dfrac{\sin^3x\cos^4x}{12}+C$
+* The cosine is odd. Split one cosine off.
+= $\int u^2(1-u^2)\,du$ with $u=\sin x$.
+! D(sin(x)**3/3-sin(x)**5/5,sin(x)**2*cos(x)**3)
+? The mean of a square
+$\displaystyle\int_0^{2\pi}6\sin^2x\,dx$
++ $6\pi$
+- $12\pi$
+- $0$
+- $3\pi$
+* What is the mean of $\sin^2x$ over a full wave?
+= The mean is $\frac12$, so $6\cdot\frac12\cdot2\pi=6\pi$.
+! I(6*sin(x)**2,0,2*pi,6*pi)
+=== quiz2 | Practice quiz 2 (lessons 4 to 7) | Trig substitution, parts, partial fractions, improper integrals | d2-7 | d2-4 d2-5 d2-6 d2-7
+> Ten questions on lessons 4 to 7. All of these tools were new.
+? Which substitution?
+$\displaystyle\int\frac{dx}{x^2\sqrt{x^2+36}}$
++ $x=6\tan\theta$
+- $x=6\sin\theta$
+- $x=6\sec\theta$
+- $x=36\tan\theta$
+* Which side of the triangle is the root?
+= In $x^2+36$ the root is the hypotenuse. $36+36\tan^2\theta=36\sec^2\theta$.
+? Read the triangle
+A student puts $x=5\sin\theta$ with $0<\theta<\frac\pi2$. Which equations are true? Choose all.
++ $\cos\theta=\dfrac{\sqrt{25-x^2}}{5}$
++ $\tan\theta=\dfrac{x}{\sqrt{25-x^2}}$
+- $\cot\theta=\dfrac{x}{\sqrt{25-x^2}}$
+- $\cos\theta=\dfrac{5}{\sqrt{25-x^2}}$
+* Finger on the angle: opposite $x$, hypotenuse $5$.
+= The adjacent side is $\sqrt{25-x^2}$. Tangent is opposite over adjacent. The last answer is larger than 1, so it can't be a cosine.
+! t_=asin(Rational(3,5)); eq(cos(t_),Rational(4,5)); eq(tan(t_),Rational(3,4))
+? The new integral
+With $x=2\sin\theta$, what does $\displaystyle\int_0^{1}\sqrt{4-x^2}\,dx$ become?
++ $\displaystyle\int_0^{\pi/6}4\cos^2\theta\,d\theta$
+- $\displaystyle\int_0^{1}4\cos^2\theta\,d\theta$
+- $\displaystyle\int_0^{\pi/6}2\cos\theta\,d\theta$
+- $\displaystyle\int_0^{\pi/3}4\cos^2\theta\,d\theta$
+* Three replacements: root, $dx$, bounds.
+= Root $2\cos\theta$, $dx=2\cos\theta\,d\theta$. At $x=1$: $\sin\theta=\frac12$, $\theta=\frac\pi6$.
+! eq(integrate(4*cos(u)**2,(u,0,pi/6)),sqrt(3)/2+pi/3); near(Integral(sqrt(4-x**2),(x,0,1)).evalf(),sqrt(3)/2+pi/3,1e-9)
+? One round
+$\displaystyle\int x\,e^{3x}\,dx$
++ $\dfrac x3e^{3x}-\dfrac19e^{3x}+C$
+- $\dfrac x3e^{3x}-\dfrac13e^{3x}+C$
+- $\dfrac{x^2}{6}e^{3x}+C$
+- $\dfrac x3e^{3x}+\dfrac19e^{3x}+C$
+* $u=x$, $v=\frac13e^{3x}$.
+= $\frac x3e^{3x}-\int\frac13e^{3x}\,dx$. The factor $\frac13$ comes twice.
+! D(x*exp(3*x)/3-exp(3*x)/9,x*exp(3*x))
+? With a logarithm
+$\displaystyle\int_1^{e}4x\ln x\,dx$
++ $e^2+1$
+- $e^2-1$
+- $2e^2$
+- $2e^2-e$
+* $u=\ln x$, $v=2x^2$.
+= $\left[2x^2\ln x\right]_1^e-\int_1^e2x\,dx=2e^2-(e^2-1)=e^2+1$.
+! X=Symbol('X',positive=True); I(4*X*log(X),1,E,E**2+1,X)
+? A table for f
+$f(0)=3$, $f(2)=7$ and $\displaystyle\int_0^2f(x)\,dx=8$. What is $\displaystyle\int_0^2x\,f'(x)\,dx$?
+A 6
+* $u=x$, $dv=f'(x)\,dx$.
+= $\left[x\,f(x)\right]_0^2-8=14-8=6$.
+? Two numbers
+$\displaystyle\int\frac{8x-1}{(x-2)(x+3)}\,dx=P\ln|x-2|+Q\ln|x+3|+C$. What is $P+Q$?
+A 8
+* Cover up: put in $x=2$ and $x=-3$.
+= $P=\frac{15}{5}=3$ and $Q=\frac{-25}{-5}=5$. (The sum must be the number in front of $x$ on top: 8.)
+! eq(3/(x-2)+5/(x+3),(8*x-1)/((x-2)*(x+3)))
+? A single logarithm
+$\displaystyle\int_1^3\frac{3}{x(x+3)}\,dx$
++ $\ln2$
+- $\ln\left(\dfrac12\right)$
+- $\ln8$
+- $3\ln2$
+* $\frac{3}{x(x+3)}=\frac1x-\frac{1}{x+3}$
+= $\left[\ln\frac{x}{x+3}\right]_1^3=\ln\frac12-\ln\frac14=\ln2$.
+! I(3/(x*(x+3)),1,3,log(2))
+? Without an end
+$\displaystyle\int_0^\infty\frac{4}{(x+2)^2}\,dx$
++ $2$
+- $4$
+- $0$
+- It diverges.
+* $\left[-\frac{4}{x+2}\right]_0^b$, then $b\to\infty$.
+= $0-(-2)=2$.
+! I(4/(x+2)**2,0,oo,2)
+? Converge or diverge
+Which integrals converge? Choose all.
++ $\displaystyle\int_1^\infty\frac{1}{x^3}\,dx$
++ $\displaystyle\int_0^1\frac{1}{\sqrt x}\,dx$
++ $\displaystyle\int_0^\infty e^{-x/4}\,dx$
+- $\displaystyle\int_1^\infty\frac{1}{\sqrt x}\,dx$
+- $\displaystyle\int_{-1}^{2}\frac{1}{x^2}\,dx$
+* At infinity a power needs $p>1$, at $0$ it needs $p<1$.
+= The values are $\frac12$, $2$ and $4$. The fourth grows like $2\sqrt b$. The last has a spike at $0$ inside the interval.
+! I(1/x**3,1,oo,Rational(1,2)); I(exp(-x/4),0,oo,4)
+=== test | Unit 2 practice test (all 7 lessons) | Integration techniques | d2-7 | d2-1 d2-2 d2-3 d2-4 d2-5 d2-6 d2-7
+> Fourteen questions. Take about 50 minutes. The tools are mixed: choosing is half of the work.
+? Choose the tool
+Which tool fits $\displaystyle\int x^2\ln x\,dx$ best?
++ Integration by parts with $u=\ln x$
+- Substitution with $u=\ln x$
+- Integration by parts with $u=x^2$
+- Partial fractions
+* Is it a product of two different types?
+= L stands before A in LIATE. For a substitution with $u=\ln x$ you would need $\frac1x$ outside.
+? A square in e
+$\displaystyle\int\frac{e^{2x}}{e^{2x}+5}\,dx$
++ $\dfrac12\ln(e^{2x}+5)+C$
+- $\ln(e^{2x}+5)+C$
+- $2\ln(e^{2x}+5)+C$
+- $\arctan(e^x)+C$
+* What is the derivative of the bottom?
+= $u=e^{2x}+5$, $du=2e^{2x}\,dx$.
+! D(log(exp(2*x)+5)/2,exp(2*x)/(exp(2*x)+5))
+? Bounds with e and ln
+$\displaystyle\int_1^{e^2}\frac{\ln x}{x}\,dx$
+A 2
+* $u=\ln x$ goes from $0$ to $2$.
+= $\left[\frac{u^2}{2}\right]_0^2=2$.
+! X=Symbol('X',positive=True); I(log(X)/X,1,E**2,2,X)
+? A cubic on top
+$\displaystyle\int\frac{x^3-2x}{x-1}\,dx$
++ $\dfrac{x^3}{3}+\dfrac{x^2}{2}-x-\ln|x-1|+C$
+- $\dfrac{x^3}{3}+\dfrac{x^2}{2}-x+\ln|x-1|+C$
+- $\dfrac{x^3}{3}-\dfrac{x^2}{2}-x-\ln|x-1|+C$
+- $\dfrac{x^3}{3}-2\ln|x-1|+C$
+* Write $x^3+0x^2-2x+0$ and divide.
+= The quotient is $x^2+x-1$, the rest $-1$. Test with $x=2$: $4=4+2-1-1$.
+! D(x**3/3+x**2/2-x-log(x-1),(x**3-2*x)/(x-1))
+? Arcsine
+$\displaystyle\int\frac{1}{\sqrt{5+4x-x^2}}\,dx$
++ $\arcsin\left(\dfrac{x-2}{3}\right)+C$
+- $\dfrac13\arcsin\left(\dfrac{x-2}{3}\right)+C$
+- $\arcsin\left(\dfrac{x+2}{3}\right)+C$
+- $\dfrac13\arctan\left(\dfrac{x-2}{3}\right)+C$
+* $9-(x-2)^2$
+= $5+4x-x^2=9-(x-2)^2$. The arcsine has no factor in front.
+! eq(9-(x-2)**2,5+4*x-x**2)
+? Tangent
+$\displaystyle\int_0^{\pi/4}\tan^2x\,dx$
++ $1-\dfrac\pi4$
+- $1$
+- $\dfrac13$
+- $\dfrac\pi4-1$
+* $\tan^2x=\sec^2x-1$
+= $\left[\tan x-x\right]_0^{\pi/4}=1-\frac\pi4\approx0.215$.
+! I(tan(x)**2,0,pi/4,1-pi/4)
+? Back to x
+After a substitution $x=3\tan\theta$ the result is $\dfrac19\sin\theta+C$. What is it in terms of $x$?
++ $\dfrac{x}{9\sqrt{x^2+9}}+C$
+- $\dfrac{\sqrt{x^2+9}}{9x}+C$
+- $\dfrac{3}{9\sqrt{x^2+9}}+C$
+- $\dfrac{x}{27}+C$
+* Opposite $x$, adjacent $3$. Which side is missing?
+= The hypotenuse is $\sqrt{x^2+9}$. The third answer has the cosine.
+! D(x/(9*sqrt(x**2+9)),1/(x**2+9)**Rational(3,2))
+? A quarter of a circle
+$\displaystyle\int_0^{6}\sqrt{36-x^2}\,dx$
++ $9\pi$
+- $36\pi$
+- $18\pi$
+- $6\pi$
+* What does the graph look like?
+= A quarter circle with radius $6$: $\frac14\pi\cdot36=9\pi$.
+? Two rounds
+$\displaystyle\int x^2\sin x\,dx$
++ $-x^2\cos x+2x\sin x+2\cos x+C$
+- $-x^2\cos x-2x\sin x+2\cos x+C$
+- $x^2\cos x+2x\sin x-2\cos x+C$
+- $-\dfrac{x^3}{3}\cos x+C$
+* Table: $x^2,2x,2,0$ and $\sin x,-\cos x,-\sin x,\cos x$.
+= $+x^2(-\cos x)-2x(-\sin x)+2\cos x$.
+! D(-x**2*cos(x)+2*x*sin(x)+2*cos(x),x**2*sin(x))
+? It comes back
+$\displaystyle I=\int e^x\cos x\,dx$. After two rounds you have $I=e^x\cos x+e^x\sin x-I$. What is $I$?
++ $\dfrac{e^x(\sin x+\cos x)}{2}+C$
+- $e^x(\sin x+\cos x)+C$
+- $\dfrac{e^x(\sin x-\cos x)}{2}+C$
+- $0$
+* Add $I$ on both sides.
+= $2I=e^x(\cos x+\sin x)$.
+! D(exp(x)*(sin(x)+cos(x))/2,exp(x)*cos(x))
+? A number in front of x
+$\displaystyle\int\frac{7}{(x+1)(3x-4)}\,dx$
++ $-\ln|x+1|+\ln|3x-4|+C$
+- $-\ln|x+1|+3\ln|3x-4|+C$
+- $\ln|x+1|-\ln|3x-4|+C$
+- $7\ln|x+1|+7\ln|3x-4|+C$
+* Zeros: $-1$ and $\frac43$. Then divide by the $3$.
+= $A=\frac{7}{-7}=-1$, $B=\frac{7}{7/3}=3$. And $\int\frac{3}{3x-4}\,dx=\ln|3x-4|$.
+! D(-log(x+1)+log(3*x-4),7/((x+1)*(3*x-4)))
+? The mean waiting time
+A waiting time has the density $f(t)=\frac12e^{-t/2}$ for $t\ge0$ (in hours). What is the mean $\displaystyle\int_0^\infty t\,f(t)\,dt$?
+A 2
+* Parts with $u=t$, $v=-e^{-t/2}$.
+= $\left[-te^{-t/2}\right]_0^\infty+\int_0^\infty e^{-t/2}\,dt=0+2$.
+! I(x*exp(-x/2)/2,0,oo,2)
+? A spike
+$\displaystyle\int_2^{11}\frac{1}{\sqrt{x-2}}\,dx$
++ $6$
+- $3$
+- $\dfrac13$
+- It diverges.
+* $\left[2\sqrt{x-2}\right]_a^{11}$ with $a\to2^+$.
+= $2\cdot3-0=6$. The function goes to infinity at $2$, but the area is finite.
+! X=Symbol('X',positive=True); I(1/sqrt(X),0,9,6,X)
+? Find the mistake
+“$\displaystyle\int_0^3\frac{1}{(x-1)^2}\,dx=\left[-\frac{1}{x-1}\right]_0^3=-\frac12-1=-\frac32$.” What is wrong?
++ The function has a spike at $x=1$ inside the interval. The integral diverges.
+- The antiderivative is wrong.
+- The lower value must be $+1$, so the result is $-\frac12+1=\frac12$.
+- Nothing is wrong.
+* Can a positive function have a negative area?
+= At $x=1$ the bottom is $0$. You must cut there, and both parts are infinite.

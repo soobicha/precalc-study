@@ -1,0 +1,534 @@
+<p>When a graph shoots up without bound near a point, the limit there is called “unbounded”, and it does not exist. This lesson gives that behavior its own notation, using the symbols ∞ and −∞, connects it to vertical asymptotes, and shows how to find which way a function blows up from its formula without graphing it.</p>
+<p>The one idea behind the whole lesson: <strong>near a nonzero number divided by something approaching 0, the values grow without bound, and the signs of the top and bottom on each side decide whether they head to ∞ or −∞.</strong></p>
+<p><strong>Where you will use this.</strong> Lesson 14 uses the same two symbols for the far ends of a graph. In unit 4 you sketched rational functions, and the signs in this lesson tell you which way each branch goes. In machine learning, the loss −ln p heads for ∞ as the probability p given to the right answer heads for 0 from the right, so a model that is confident and wrong pays a huge price.</p>
+<p>Figure 1 shows the idea on f(x) = (x − 6)/(x − 4) near x = 4. The top stays near −2 while the bottom shrinks to 0, so the size of f(x) explodes, and the sign of the bottom on each side decides the direction.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l13-f1.webp" width="1600" height="890" alt="Figure 1. Left: substituting 4 into f(x) = (x − 6)/(x − 4) gives −2 over 0. A table at x = 3.9, 3.99 (blue) and 4.01, 4.1 (red) lists the top x − 6 as −2.1, −2.01, −1.99, −1.9, the bottom x − 4 as −0.1, −0.01, 0.01, 0.1, and f(x) as 21, 201, −199, −19. Two gray cards: just left of 4, negative over tiny negative is a huge positive number, heading to infinity; just right of 4, negative over tiny positive is a huge negative number, heading to minus infinity. Right: the graph of f with a dashed vertical asymptote at x = 4; the blue left branch climbs to the top along the line and the red right branch plunges to the bottom."></figure>
+
+<p><strong>Watch it move: walk toward 4 from each side.</strong> The top stays near −2 while the bottom shrinks to 0, so the values explode, and the sign of the bottom picks the direction.</p>
+<div class="anim" data-id="u10l13_blow" data-title="(x − 6)/(x − 4): left of 4 heads to ∞, right of 4 heads to −∞."></div>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) What is 5/0.01?</p>
+<p>(b) What is (2 − 5)/(−0.1)?</p>
+<p>(c) Which input is just to the left of 4: 3.99 or 4.01?</p>
+<p>(d) What are sin 90° and cos 90°?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For (a), 500 (Step 1).</p>
+<p>For (b), −3/(−0.1) = 30. Same signs give a positive answer (Step 1).</p>
+<p>For (c), 3.99, since left means smaller (Step 2).</p>
+<p>For (d), 1 and 0 (Step 5).</p>
+</details>
+
+<h2>Step 1. Dividing by tiny numbers, and keeping signs straight</h2>
+<p>The smaller the bottom, the bigger the quotient:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>0.1</mn></mfrac><mo>=</mo><mn>10</mn><mo separator="true">,</mo><mspace width="2em"/><mfrac><mn>1</mn><mn>0.01</mn></mfrac><mo>=</mo><mn>100</mn><mo separator="true">,</mo><mspace width="2em"/><mfrac><mn>1</mn><mn>0.0001</mn></mfrac><mo>=</mo><mn>10</mn><mo separator="true" lspace="0em" rspace="0em">,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">\frac{1}{0.1}=10,\qquad \frac{1}{0.01}=100,\qquad \frac{1}{0.0001}=10{,}000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">10</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.01</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">100</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.0001</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">10</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span></span></span></span></span></div>
+<p>So a fixed top divided by a bottom that shrinks toward 0 grows without limit. The sign of the result follows the usual rule: same signs give a positive quotient, opposite signs give a negative one. For example, 3/(−0.01) = −300.</p>
+<p>Two sign facts come up constantly here:</p>
+<ul>
+<li>A square is never negative: (−0.1)² = (−0.1)(−0.1) = +0.01.</li>
+<li>Parentheses matter: −0.1² means −(0.1²) = −0.01. When you substitute a negative number, put it in parentheses first.</li>
+</ul>
+<p>And recall: a nonzero number over 0 is undefined and signals blow-up, while 0/0 is undefined but says nothing yet. For 0/0, simplify first, for example by factoring and cancelling: near x = 2, (x² − 4)/(x − 2) equals x + 2, so it heads for 4.</p>
+<p><strong>Quick check.</strong> What is 4/(−0.001)? What is (−0.3)²?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>−4000, and +0.09.</p>
+</details>
+
+<h2>Step 2. One-sided limits, briefly</h2>
+<p>The notation x → a⁻ means x approaches a from the left, through inputs less than a, such as a − 0.1, a − 0.01. The notation x → a⁺ means from the right, through inputs greater than a. Functions such as 1/x² near 0 have values that grow without bound: at x = 0.1 it is 1/0.01 = 100, and at x = 0.01 it is 1/0.0001 = 10,000. Such limits are called unbounded. That is the behavior this lesson names.</p>
+<blockquote>
+<p><strong>Watch out: just left of −2 is −2.01, not −1.99.</strong> On the number line −2.01 lies further to the left. To get an input on the left side, always subtract a little: −2 − 0.01 = −2.01. To get one on the right side, add a little: −2 + 0.01 = −1.99.</p>
+</blockquote>
+<p><strong>Quick check.</strong> Name an input just to the left of 5. Is x − 5 positive or negative there? Then do the same just to the right of −3 with x + 3.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>4.99, and 4.99 − 5 = −0.01 is negative. For the second, −2.99, and −2.99 + 3 = 0.01 is positive.</p>
+</details>
+
+<h2>Step 3. The notation ∞ and −∞</h2>
+<p>Write</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>=</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to 0}\frac{1}{x^2}=\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0385em;vertical-align:-0.7171em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3829em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight">0</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7171em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></span></div>
+<p>to mean: as x approaches 0 from either side, 1/x² eventually passes any number you name, whether 100 or a billion, and stays above it. Similarly, a limit of −∞ means the values eventually drop below any negative number you name.</p>
+<p>Infinity is not a number, so this limit still does not exist in the strict sense of approaching a number. Writing ∞ says more precisely how it fails: it grows without bound in the positive direction. Some books write “unbounded” or “does not exist” for the same situation; all three describe the same behavior.</p>
+<p>The two sides must agree for a two-sided statement. For 1/x near 0:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>−</mo></msup></mrow></munder><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>=</mo><mo>−</mo><mi mathvariant="normal">∞</mi><mspace width="2em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>=</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to 0^-}\frac{1}{x}=-\infty\qquad \lim_{x\to 0^+}\frac{1}{x}=\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0793em;vertical-align:-0.7579em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0793em;vertical-align:-0.7579em;"></span><span class="mord">−</span><span class="mord">∞</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></span></div>
+<p>From the left, x is a tiny negative number, so 1/x is a huge negative number; from the right it is huge and positive. The sides head opposite ways, so you cannot write that the two-sided limit equals ∞ or −∞. It simply does not exist, and the one-sided statements are the best description.</p>
+<p><strong>Quick check.</strong> From the left of 6 a function heads for −∞, and from the right it heads for ∞. May you write that the two-sided limit at 6 is ∞?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Both sides must go the same way. Write the two one-sided limits, and say that the two-sided limit does not exist.</p>
+</details>
+
+<h2>Step 4. Reading infinite limits from a graph</h2>
+<p>Figure 2 shows three functions that all have trouble at x = 2.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l13-f2.webp" width="1600" height="717" alt="Figure 2. Three graphs, each with a dashed vertical line at x = 2. In graph A the curve rises to the top on the left of the line and comes up from the bottom on the right. In graph B the curve rises to the top on both sides. In graph C the curve drops to the bottom on the left and comes down from the top on the right."></figure>
+
+<p>Follow each curve toward the dashed line, once from each side:</p>
+<table>
+<thead>
+<tr>
+<th>Graph</th>
+<th>From the left of 2</th>
+<th>From the right of 2</th>
+<th>Two-sided limit at 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>∞</td>
+<td>−∞</td>
+<td>does not exist</td>
+</tr>
+<tr>
+<td>B</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>C</td>
+<td>−∞</td>
+<td>∞</td>
+<td>does not exist</td>
+</tr>
+</tbody></table>
+<p>So only graph B satisfies “the limit as x approaches 2 equals ∞”. But both B and C satisfy “the limit as x approaches 2 from the right equals ∞”, because that statement only looks at the right side.</p>
+<p><strong>Watch it move: trace graphs A, B and C toward x = 2.</strong> Each side gets its own answer, and the two-sided limit is ∞ only when both sides run off the top.</p>
+<div class="anim" data-id="u10l13_sides" data-title="A: ∞ and −∞, does not exist. B: ∞ on both sides, so ∞. C: −∞ and ∞, does not exist."></div>
+
+<p><strong>Quick check.</strong> Which graphs in Figure 2 fit the statement “the limit as x approaches 2 from the left equals ∞”?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A and B. Look only at the left side of the dashed line: both curves run off the top there. C runs off the bottom.</p>
+</details>
+
+<h2>Step 5. Vertical asymptotes</h2>
+<p>The dashed lines in Figure 2 are vertical asymptotes. The definition uses infinite limits:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mtext> is a vertical asymptote of </mtext><mi>f</mi><mspace width="1em"/><mtext>if</mtext><mspace width="1em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo>−</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>±</mo><mi mathvariant="normal">∞</mi><mtext>  or  </mtext><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo>+</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>±</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x=a\text{ is a vertical asymptote of }f\quad\text{if}\quad \lim_{x\to a^-}f(x)=\pm\infty\ \text{ or }\ \lim_{x\to a^+}f(x)=\pm\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mord mathnormal">a</span><span class="mord text"><span class="mord"> is a vertical asymptote of </span></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">if</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mord">±</span><span class="mord">∞</span><span class="mspace"> </span><span class="mord text"><span class="mord"> or </span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">±</span><span class="mord">∞</span></span></span></span></span></div>
+<p>One side is enough. The natural log is the standard example: ln x is not defined for x ≤ 0, but as x approaches 0 from the right, ln x drops toward −∞. So the y-axis is a vertical asymptote of ln x, approached from one side only. And tan x = sin x / cos x has a vertical asymptote wherever cos x = 0 while sin x is ±1: at π/2 (90°), 3π/2 (270°), −π/2, and every half-turn after. Figure 3 shows both.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l13-f3.webp" width="1600" height="786" alt="Figure 3. Two graphs. (a) The curve y = ln x rises slowly to the right through (1, 0) and plunges down along the y-axis as x approaches 0 from the right; nothing is drawn to the left of the y-axis. (b) The curve y = tan x repeats in S-shaped branches, each climbing from the bottom to the top between dashed vertical lines at −π/2, π/2 and 3π/2."></figure>
+
+<p>The quickest clue in a formula is a nonzero number over 0. At such an input the function is undefined, and near it the values blow up. A 0/0 is different: it usually means a hole (a single missing point, which factoring and cancelling reveals), not an asymptote, so simplify before deciding.</p>
+<p>A graph cannot weave back and forth across a vertical asymptote, because a function has only one output for each input, so its graph meets the line x = a at most once. Lesson 14 shows that horizontal asymptotes behave differently: a graph can cross them many times.</p>
+<p><strong>Quick check.</strong> Which of these have a vertical asymptote at x = 4: (x + 1)/(x − 4), (x² − 16)/(x − 4), ln(x − 4)?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The first and the third. The first is 5/0. The log drops toward −∞ from the right side of 4. The second is 0/0 and equals x + 4 for x ≠ 4, so it only has a hole at height 8.</p>
+</details>
+
+<h2>Step 6. Finding infinite limits with a table</h2>
+<p><strong>Example 1.</strong> f(x) = 3/(x − 2) as x approaches 2 from the left. Substituting 2 gives 3/0, so expect blow-up. Inputs just left of 2:</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>1</th>
+<th>1.5</th>
+<th>1.9</th>
+<th>1.99</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>f(x)</td>
+<td>−3</td>
+<td>−6</td>
+<td>−30</td>
+<td>−300</td>
+</tr>
+</tbody></table>
+<p>Each step closer multiplies the size by about ten, always negative. So the limit from the left is −∞.</p>
+<p><strong>Example 2.</strong> g(x) = −2/(x + 3)² as x approaches −3. Work one entry by hand to watch the signs. At x = −3.1, the inside is −3.1 + 3 = −0.1, its square is +0.01, and −2/0.01 = −200.</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>−3.1</th>
+<th>−3.01</th>
+<th>−2.99</th>
+<th>−2.9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g(x)</td>
+<td>−200</td>
+<td>−20,000</td>
+<td>−20,000</td>
+<td>−200</td>
+</tr>
+</tbody></table>
+<p>Both sides head to −∞, so the two-sided limit is −∞. The square makes the bottom positive on both sides, and the minus sign in front makes everything negative.</p>
+<p><strong>Quick check.</strong> Work out 1/(x − 5) at x = 4.9 and x = 4.99. What is the limit as x approaches 5 from the left?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>1/(−0.1) = −10 and 1/(−0.01) = −100. The size grows and the sign stays negative, so the limit is −∞.</p>
+</details>
+
+<h2>Step 7. Finding infinite limits from signs, without a calculator</h2>
+<p>A table tells you the direction, but the signs alone already do. The routine:</p>
+<ol>
+<li>Substitute a. Nonzero over 0 means infinite one-sided limits. (If you get 0/0, simplify first.)</li>
+<li>Factor the bottom. For each side, imagine an input just beside a, such as a − 0.01 and a + 0.01, and note the sign of each piece.</li>
+<li>Combine the signs. Positive means ∞, negative means −∞.</li>
+</ol>
+<p><strong>Example 3.</strong> h(x) = (x − 3)/(x² − x − 2) at x = 2. The top is 2 − 3 = −1 and the bottom is 4 − 2 − 2 = 0. Factor the bottom: x² − x − 2 = (x − 2)(x + 1).</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Just left of 2 (x = 1.99)</th>
+<th>Just right of 2 (x = 2.01)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>x − 3</td>
+<td>negative (near −1)</td>
+<td>negative (near −1)</td>
+</tr>
+<tr>
+<td>x − 2</td>
+<td>negative (tiny)</td>
+<td>positive (tiny)</td>
+</tr>
+<tr>
+<td>x + 1</td>
+<td>positive (near 3)</td>
+<td>positive (near 3)</td>
+</tr>
+<tr>
+<td>whole fraction</td>
+<td>negative over negative: positive</td>
+<td>negative over positive: negative</td>
+</tr>
+<tr>
+<td>one-sided limit</td>
+<td>∞</td>
+<td>−∞</td>
+</tr>
+</tbody></table>
+<p>So the limit from the left is ∞ and from the right is −∞; the two-sided limit does not exist. Figure 4 confirms it.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l13-f4.webp" width="1600" height="1032" alt="Figure 4. Graph of h with dashed vertical lines at x = −1 and x = 2. Between them the curve is a U shape opening upward, rising to the top at both lines. Right of x = 2 the curve comes up from the bottom, crosses the x-axis at 3 and levels off just above it. Left of x = −1 the curve drops to the bottom as it nears the line."></figure>
+
+<p>The same check at x = −1: the top is −4 and x − 2 is near −3, so the bottom (x − 2)(x + 1) has the opposite sign of x + 1. Left of −1, x + 1 is negative, the bottom is positive, and the fraction is negative: −∞. Right of −1 the fraction is positive: ∞.</p>
+<p><strong>Watch it move: the sign table for Example 3.</strong> One sign per piece on each side of 2, then the same check at −1.</p>
+<div class="anim" data-id="u10l13_signs" data-title="(x − 3)/((x − 2)(x + 1)): four ends, two vertical asymptotes at x = −1 and x = 2."></div>
+
+<p>A squared factor such as (x − 2)² is positive on both sides, so it sends both sides the same way, as in graph B of Figure 2.</p>
+<p><strong>Example 4, with cosine.</strong> k(x) = (x + 3)/(1 − cos(x − 1)) at x = 1. The top approaches 4. The bottom is 1 − cos 0 = 1 − 1 = 0. Since cosine is never more than 1, the bottom 1 − cos(x − 1) is never negative, and near x = 1 (but not at it) it is a tiny positive number. Positive over tiny positive gives ∞ from both sides. A calculator agrees (≈ means “approximately equal to”): k(0.99) ≈ 79,800 and k(1.01) ≈ 80,200.</p>
+<p><strong>Example 5, tan x at π/2.</strong> Read π/2 as 90°, not 1.57°. There sin x = 1 and cos x = 0. Just below 90°, cos x is a tiny positive number, so tan x = sin x / cos x heads to ∞. Just above 90° (into the second quadrant), cos x is a tiny negative number, so tan x heads to −∞. That matches the branches in Figure 3(b).</p>
+<p><strong>Watch it move: tan x as the ray turns past 90°.</strong> The red height stays near 1 while the blue width shrinks to 0 and then turns negative.</p>
+<div class="anim" data-id="u10l13_tan" data-title="tan x = sin x / cos x: ∞ just below π/2 (90°), −∞ just above it."></div>
+
+<p><strong>Quick check.</strong> Find both one-sided limits of (x + 1)/(x(x − 2)) at x = 0.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Near 0 the top is near 1 (positive) and x − 2 is near −2 (negative). Just left of 0, x is negative, so the bottom is negative times negative, positive: ∞. Just right of 0, x is positive, so the bottom is negative: −∞.</p>
+</details>
+
+<h2>Step 8. The practice sets</h2>
+<p><strong>Infinite limits: graphical</strong> shows graphs with dashed asymptotes and a limit statement.</p>
+<ol>
+<li>Find the input in the statement, then trace the curve toward the dashed line from the side the statement names, or from both sides if it names neither.</li>
+<li>Running off the top means ∞; off the bottom means −∞.</li>
+<li>A two-sided statement with ∞ or −∞ needs both sides to agree.</li>
+</ol>
+<p><strong>Infinite limits: algebraic</strong> gives a formula and asks for the one-sided limits at an input.</p>
+<ol>
+<li>Substitute to confirm nonzero over 0.</li>
+<li>Factor the bottom and find each piece’s sign just left and just right of the input. Squares are positive on both sides.</li>
+<li>Combine the signs, including any minus sign in front. For trig pieces, use where cosine and sine are positive or negative, and the fact that both stay between −1 and 1.</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. Two of them use Figure 5, and the third uses formulas.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l13-f5.webp" width="1600" height="577" alt="Figure 5. Four graphs with dashed vertical asymptotes. Left: the graph of f rises to the top on the left of x = −2, comes up from the bottom on its right, and runs off the bottom on both sides of x = 3. A: runs off the bottom on the left of x = 1 and off the top on its right. B: runs off the bottom on both sides of x = 1. C: runs off the top on the left of x = 1 and off the bottom on its right."></figure>
+
+<p><strong>8a. Which graphs fit?</strong> Which of A, B and C agree with this statement?</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>−</mo></msup></mrow></munder><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x\to 1^-}h(x)=-\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">∞</span></span></span></span></span></div>
+<p>The small minus sign says “from the left”, so cover the right side of each dashed line with your hand. On the left side A and B run off the bottom and C runs off the top. So A and B fit. It does not matter that A does something else on the right.</p>
+<p><strong>8b. Which statements fit?</strong> Use the graph of f in Figure 5.</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Look at</th>
+<th>True?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>As x approaches −2 from the left, the limit is ∞</td>
+<td>left side of −2: off the top</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>As x approaches −2 from the right, the limit is −∞</td>
+<td>right side of −2: off the bottom</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>As x approaches −2, the limit is ∞</td>
+<td>both sides: they go opposite ways</td>
+<td>no</td>
+</tr>
+<tr>
+<td>As x approaches 3, the limit is −∞</td>
+<td>both sides of 3: off the bottom</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>As x approaches 3 from the right, the limit is ∞</td>
+<td>right side of 3: off the bottom</td>
+<td>no</td>
+</tr>
+</tbody></table>
+<p><strong>8c. From a formula.</strong> Find both one-sided limits of (x + 3)/(x² + x − 2) at x = −2, and the limit of 1/tan²x at x = 0.</p>
+<p>At −2 the top is 1 and the bottom is 4 − 2 − 2 = 0. Factor the bottom: x² + x − 2 = (x + 2)(x − 1).</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Just left of −2 (x = −2.01)</th>
+<th>Just right of −2 (x = −1.99)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>x + 3</td>
+<td>positive (near 1)</td>
+<td>positive (near 1)</td>
+</tr>
+<tr>
+<td>x + 2</td>
+<td>negative (tiny)</td>
+<td>positive (tiny)</td>
+</tr>
+<tr>
+<td>x − 1</td>
+<td>negative (near −3)</td>
+<td>negative (near −3)</td>
+</tr>
+<tr>
+<td>whole fraction</td>
+<td>positive over positive: positive</td>
+<td>positive over negative: negative</td>
+</tr>
+<tr>
+<td>one-sided limit</td>
+<td>∞</td>
+<td>−∞</td>
+</tr>
+</tbody></table>
+<p>For 1/tan²x at 0: tan 0 = 0, so this is 1/0. On both sides tan x is a tiny number, negative on the left and positive on the right, but its square is positive either way. So the limit is ∞ from both sides.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Limit equals ∞</td>
+<td>values eventually exceed any number you name</td>
+</tr>
+<tr>
+<td>Limit equals −∞</td>
+<td>values eventually drop below any negative number you name</td>
+</tr>
+<tr>
+<td>Two-sided ∞ or −∞</td>
+<td>both one-sided limits must head the same way</td>
+</tr>
+<tr>
+<td>Sides head opposite ways</td>
+<td>write the one-sided limits; the two-sided limit does not exist</td>
+</tr>
+<tr>
+<td>Vertical asymptote x = a</td>
+<td>at least one one-sided limit at a is ∞ or −∞</td>
+</tr>
+<tr>
+<td>Nonzero over 0 at a</td>
+<td>expect a vertical asymptote at a</td>
+</tr>
+<tr>
+<td>0/0 at a</td>
+<td>simplify first; often a hole, not an asymptote</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>signs of the pieces just left and just right of a</td>
+</tr>
+</tbody></table>
+<h2>Check yourself</h2>
+<ol>
+<li>What is −3/(−0.01)? What is (−0.2)²?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The quotient is 300: a negative over a negative is positive, and dividing by 0.01 multiplies by 100. The square is +0.04, since (−0.2)(−0.2) is positive.</p>
+</details>
+
+<ol start="2">
+<li>In Figure 2, graph A, give both one-sided limits at x = 2. Is it true that the limit as x approaches 2 equals ∞?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the left the curve runs off the top, ∞; from the right it comes up from the bottom, −∞. The sides disagree, so the statement is false; the two-sided limit does not exist.</p>
+</details>
+
+<ol start="3">
+<li>If the limit of f(x) as x approaches 4 is ∞, does that limit exist?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Not as a number. Writing ∞ records how it fails to exist: the values grow without bound in the positive direction.</p>
+</details>
+
+<ol start="4">
+<li>Find both one-sided limits of 5/(x − 1) at x = 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the left, x − 1 is a tiny negative number, so the fraction heads to −∞. From the right it heads to ∞. The two-sided limit does not exist.</p>
+</details>
+
+<ol start="5">
+<li>Find the limit of (x + 2)/(x − 3)² as x approaches 3.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The limit is ∞. The top approaches 5, a positive number, and the squared bottom is a tiny positive number on both sides.</p>
+</details>
+
+<ol start="6">
+<li>Find both one-sided limits of −4/(x + 2) at x = −2.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the left, x + 2 is tiny and negative, so −4 over a negative is positive: ∞. From the right, x + 2 is tiny and positive, so the fraction is negative: −∞.</p>
+</details>
+
+<ol start="7">
+<li>Find both one-sided limits of (1 − x)/(x − 5) at x = 5.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The top approaches 1 − 5 = −4. From the left the bottom is negative, so the fraction is positive: ∞. From the right the bottom is positive, so the fraction is negative: −∞. The order 1 − x is the trap: it is negative near 5.</p>
+</details>
+
+<ol start="8">
+<li>Find both one-sided limits of (x + 4)/(x² − 9) at x = 3.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The bottom factors as (x − 3)(x + 3). Near 3 the top is about 7 and x + 3 is about 6, both positive, so the sign comes from x − 3. From the left: −∞. From the right: ∞.</p>
+</details>
+
+<ol start="9">
+<li>Does (x − 1)/(x² − 1) have a vertical asymptote at x = 1?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Substituting gives 0/0, so simplify: (x − 1)/((x − 1)(x + 1)) = 1/(x + 1) for x ≠ 1, which approaches ½. That is a hole at x = 1. The vertical asymptote is at x = −1, where the simplified bottom is 0.</p>
+</details>
+
+<ol start="10">
+<li>Find both one-sided limits of 1/(x² + 2x) at x = 0.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The bottom factors as x(x + 2), and x + 2 is about 2 near 0. From the left x is negative, so the bottom is negative: −∞. From the right the bottom is positive: ∞.</p>
+</details>
+
+<ol start="11">
+<li>What is the limit of ln(x − 2) as x approaches 2 from the right? What about from the left?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the right, x − 2 is a tiny positive number, and the log of a tiny positive number is a large negative number: −∞. From the left, x − 2 is negative, where ln is not defined, so there is no left-hand limit. The line x = 2 is still a vertical asymptote, since one side is enough.</p>
+</details>
+
+<ol start="12">
+<li>Find both one-sided limits of tan x at x = 3π/2.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The input 3π/2 is 270°, where sin x = −1 and cos x = 0. Just below 270° (third quadrant) cos x is a tiny negative number, so −1 over it is positive: ∞. Just above 270° (fourth quadrant) cos x is tiny and positive, so tan x heads to −∞.</p>
+</details>
+
+<ol start="13">
+<li>As x approaches 4 from the left, g(x) heads for ∞. As x approaches 4 from the right, g(x) heads for −∞. Choose all the true statements. (A) The line x = 4 is a vertical asymptote. (B) The two-sided limit at 4 is ∞. (C) The two-sided limit at 4 does not exist. (D) Just to the right of 4 the graph runs off the bottom.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A, C and D. B is false because the two sides go opposite ways.</p>
+</details>
+
+<ol start="14">
+<li>Find both one-sided limits of 6/(5 − x) at x = 5.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Mind the order in the bottom. At x = 4.99 it is 5 − 4.99 = 0.01, positive, so the left limit is ∞. At x = 5.01 it is −0.01, so the right limit is −∞.</p>
+</details>
+
+<ol start="15">
+<li>Find both one-sided limits of (x − 4)/(x − 1)² at x = 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The top is near −3 on both sides, and the square is positive on both sides. Negative over tiny positive is −∞, from the left and from the right. So the two-sided limit is −∞ too.</p>
+</details>
+
+<ol start="16">
+<li><strong>Find the mistake.</strong> A student looks at (x − 6)/(x² − 4x) as x approaches 4 from the right: “The bottom is x(x − 4). At x = 4.01 both factors are positive, so the limit is ∞.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The student forgot the top. At x = 4.01 the top is 4.01 − 6, about −2. Negative over tiny positive is a huge negative number, so the limit is −∞.</p>
+</details>
+
+<ol start="17">
+<li><strong>Find the mistake.</strong> A clinic can see 20 patients an hour, and a patients arrive each hour, with a below 20. A standard model gives the average time a patient spends there as 1/(20 − a) hours. A planner says: “If a gets close to 20, the bottom gets close to 0, so the waiting time gets close to 0.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A tiny bottom makes a huge fraction. At a = 19 the time is 1/1 = 1 hour, at a = 19.9 it is 10 hours, and at a = 19.99 it is 100 hours. As a approaches 20 from the left, the limit is ∞. A clinic that runs close to its capacity gets very long waits.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (unit 2, lesson 8).</strong> Find the maximum, the minimum and the period of f(t) = 5 + 3 cos(πt/6).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The cosine runs from −1 to 1, so the maximum is 5 + 3 = 8 and the minimum is 5 − 3 = 2. One full turn is 2π, so πt/6 = 2π, which gives t = 12. The period is 12.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercises for this lesson are <strong>Infinite limits: graphical</strong> and <strong>Infinite limits: algebraic</strong>. If you can do questions 2, 7, 8, 13, 14 and 15 without looking back, you are ready.</p>
+<p>Next: lesson 14, limits at infinity and horizontal asymptotes.</p>

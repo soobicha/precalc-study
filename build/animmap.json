@@ -925,5 +925,33 @@
 "d1-13": [
 "ud1l13_squeeze",
 "ud1l13_two"
+],
+"d2-1": [
+"ud2l1_strips",
+"ud2l1_two"
+],
+"d2-2": [
+"ud2l2_div",
+"ud2l2_square"
+],
+"d2-3": [
+"ud2l3_split",
+"ud2l3_half"
+],
+"d2-4": [
+"ud2l4_tri",
+"ud2l4_sector"
+],
+"d2-5": [
+"ud2l5_rect",
+"ud2l5_tab"
+],
+"d2-6": [
+"ud2l6_cover",
+"ud2l6_logit"
+],
+"d2-7": [
+"ud2l7_run",
+"ud2l7_mean"
 ]
 }

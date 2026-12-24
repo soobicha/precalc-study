@@ -1,0 +1,518 @@
+<p>Lesson 1 described a vector by its magnitude and its direction. This lesson gives a second description that is often easier to work with: how far the vector goes across, and how far it goes up or down. These two numbers are the vector’s <strong>components</strong>. The lesson shows how to read them from a drawing, how to find them from a vector’s start and end points, and how they lead back to the magnitude and direction.</p>
+<p>The one idea behind the whole lesson: <strong>a vector’s components are its change in x and its change in y from tail to head, each found as end minus start.</strong></p>
+<p><strong>Where you will use this.</strong> Lessons 3 to 9 all work with components, and in unit 7 a matrix changes them. In calculus, “end minus start” becomes the top of a slope. In machine learning a vector is nothing but its list of components: one patient can be the vector (age, blood pressure, tumor size), and the change between two visits is end minus start, one component at a time.</p>
+<p>Figure 1 shows this for two vectors. Going from (−2, −1) to (3, 2), x changes by 3 − (−2) = 5 and y changes by 2 − (−1) = 3, so the components are (5, 3). Going from (3, 4) to (−1, 1), the changes are −1 − 3 = −4 and 1 − 4 = −3. Both are negative because that vector goes left and down.</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f1.webp" width="1600" height="733" alt="Figure 1. Two coordinate grids. (a) A black arrow from start (−2, −1) to end (3, 2), with a blue arrow 5 units right labeled change in x: 3 − (−2) = 5 and a red arrow 3 units up labeled change in y: 2 − (−1) = 3; a box reads components (5, 3). (b) A black arrow from start (3, 4) to end (−1, 1), with a blue arrow 4 units left labeled change in x: −1 − 3 = −4 and a red arrow 3 units down labeled change in y: 1 − 4 = −3; a box reads components (−4, −3)."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) What is 4 − (−6)?</p>
+<p>(b) What are sin 30° and cos 30°?</p>
+<p>(c) What is (3√3/2)²?</p>
+<p>(d) Two arrows have the same length and the same direction but start at different points. Are they equal vectors?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For (a), 4 + 6 = 10 (Step 1).</p>
+<p>For (b), sin 30° = 1/2 and cos 30° = √3/2 (Step 2).</p>
+<p>For (c), square every piece: 9 · 3 / 4 = 27/4 (Step 3).</p>
+<p>For (d), yes (lesson 1, and Step 5 here).</p>
+</details>
+
+<h2>Step 1. Background: “change in”, and subtracting negative numbers</h2>
+<p>The Greek capital letter Δ (delta) means “change in”. So Δx is the change in x: where x ends minus where it starts.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi><mo>=</mo><msub><mi>x</mi><mtext>end</mtext></msub><mo>−</mo><msub><mi>x</mi><mtext>start</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta x = x_{\text{end}} - x_{\text{start}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">end</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">start</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>Example.</strong> Going from x = 4 to x = −7, the change is Δx = −7 − 4 = −11. The minus sign means x went down, so the move was to the left. Check by counting: from 4 down to 0 is 4 steps, and from 0 down to −7 is 7 more, so 11 steps to the left.</p>
+<p><strong>Subtracting a negative.</strong> Going from x = −2 to x = 3, the change is 3 − (−2). Subtracting −2 is the same as adding 2, so Δx = 3 + 2 = 5. Writing the bracket around a negative starting value keeps the two minus signs from blurring together.</p>
+<p>The order matters. Start minus end gives the same number with the opposite sign, which describes the trip in reverse.</p>
+<p><strong>Quick check.</strong> Find Δx when x goes from 6 to −3, and when x goes from −8 to −2.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From 6 to −3: −3 − 6 = −9, so 9 to the left. From −8 to −2: −2 − (−8) = −2 + 8 = 6, so 6 to the right. A change can be positive even when both numbers are negative.</p>
+</details>
+
+<h2>Step 2. Background: two special right triangles</h2>
+<p>Two right triangles come up again and again (unit 2 used them for the unit circle).</p>
+<p><strong>The 30-60-90 triangle.</strong> The side opposite the 30° angle is half the hypotenuse, and the side next to the 30° angle is √3 times that. With a hypotenuse of 3:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>opposite </mtext><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mspace width="2em"/><mtext>next to </mtext><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>⋅</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow><mn>2</mn></mfrac><mo>≈</mo><mn>2.60</mn></mrow><annotation encoding="application/x-tex">\text{opposite } 30^\circ = \frac{3}{2} \qquad \text{next to } 30^\circ = \sqrt{3}\cdot\frac{3}{2} = \frac{3\sqrt{3}}{2} \approx 2.60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9186em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">opposite </span></span><span class="mord">3</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">next to </span></span><span class="mord">3</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.0839em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2702em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.60</span></span></span></span></span></div>
+<p>These match sin 30° = 1/2 and cos 30° = √3/2. The side <strong>opposite</strong> the angle goes with sine (SOH) and the side <strong>next to</strong> it, the adjacent side, goes with cosine (CAH). In this unit’s figures the adjacent side is usually horizontal and drawn in blue; the opposite side is usually vertical and drawn in red.</p>
+<blockquote>
+<p><strong>Watch out: SOH and CAH get swapped.</strong> Put your finger on the angle before you write a fraction. The leg that touches it is adjacent and goes with cosine; the leg across from it is opposite and goes with sine. When the angle is measured from the positive x-axis, that makes the x-component magnitude × cos θ and the y-component magnitude × sin θ (cos with x, sin with y: alphabetical order). The ratios do not depend on how long the vector is: a vector of length 3 at 30° has the same cos 30° = √3/2 as one of length 1.</p>
+</blockquote>
+<p><strong>The 45-45-90 triangle.</strong> The two legs are equal, and the hypotenuse is a leg times √2. With legs of √2, the hypotenuse is √2 · √2 = 2.</p>
+<p><strong>Quick check.</strong> A right triangle has hypotenuse 8 and an angle of 30°. How long is the leg across from the 30° angle, and how long is the leg that touches it?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Across from 30° is half the hypotenuse: 4. The leg that touches the angle is √3 times that: 4√3 ≈ 6.93.</p>
+</details>
+
+<h2>Step 3. Background: the Pythagorean theorem and squaring square roots</h2>
+<p>In a right triangle with legs a and b and hypotenuse c:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>Squaring a square root undoes it: (√2)² = 2 and (√3)² = 3. To square a product or a fraction, square every piece of it:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>⋅</mo><mo stretchy="false">(</mo><msqrt><mn>3</mn></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><msup><mn>2</mn><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>9</mn><mo>⋅</mo><mn>3</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>27</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\left(\frac{3\sqrt{3}}{2}\right)^2 = \frac{3^2\cdot(\sqrt{3})^2}{2^2} = \frac{9\cdot 3}{4} = \frac{27}{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.204em;vertical-align:-1.25em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.954em;"><span style="top:-4.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2702em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">27</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>The usual slip is to square only the 3 on top and forget the √3 or the 2 underneath.</p>
+<p><strong>Quick check.</strong> What is (5√2/2)²?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Square the 5, the √2 and the 2: 25 · 2 / 4 = 50/4 = 12.5.</p>
+</details>
+
+<h2>Step 4. Components: the change in x and the change in y</h2>
+<p>Take the vector <strong>a</strong> with magnitude 3 that points 30° counterclockwise from east (Figure 2). Travel from its tail to its head in two moves: first straight across, then straight up. The across move is the change in x, Δx. The up move is the change in y, Δy. Together with the vector they make a right triangle, with the vector as the hypotenuse.</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f2.webp" width="1192" height="826" alt="Figure 2. A black arrow of length 3 rising at 30° from its tail, with a blue horizontal segment labeled Δx = 3√3/2 ≈ 2.60 along the bottom and a red vertical segment labeled Δy = 3/2 up to the head, forming a right triangle."></figure>
+
+<p>This is the 30-60-90 triangle from Step 2 with hypotenuse 3. The up move is opposite the 30° angle, so Δy = 3/2. The across move is next to it, so Δx = 3√3/2 ≈ 2.60.</p>
+<p><strong>Watch it move: across with cosine, up with sine.</strong> The 30° vector splits into a blue across move and a red up move; the short leg is the one opposite 30°.</p>
+<div class="anim" data-id="u6l2_split" data-title="Components of a vector of length 3 at 30°"></div>
+
+<p>These two numbers are the <strong>components</strong> of <strong>a</strong>. The first is the <strong>x component</strong> and the second is the <strong>y component</strong>, written together as</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mo>=</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow><mn>2</mn></mfrac><mo separator="true">,</mo><mtext> </mtext><mfrac><mn>3</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mspace width="2em"/><mtext>in general</mtext><mspace width="2em"/><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>x</mi><mo separator="true">,</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\vec{a} = \left(\frac{3\sqrt{3}}{2},\ \frac{3}{2}\right) \qquad\text{in general}\qquad \vec{v} = (\Delta x,\ \Delta y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.714em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">in general</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2077em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">Δ</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span></span></span></span></span></div>
+<p>Many books write angle brackets instead, ⟨Δx, Δy⟩, as a reminder that this is a vector and not a point. Both mean the same thing.</p>
+<p>The signs carry the direction:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Positive</th>
+<th>Negative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>x component</td>
+<td>moves right</td>
+<td>moves left</td>
+</tr>
+<tr>
+<td>y component</td>
+<td>moves up</td>
+<td>moves down</td>
+</tr>
+</tbody></table>
+<p>If someone gives you the components, you can redraw the vector: start anywhere, move Δx across, then Δy up or down, and put the head there.</p>
+<p><strong>Quick check.</strong> Which way does (−4, 7) move? Which way does (0, −2) move?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The vector (−4, 7) moves 4 left and 7 up. The vector (0, −2) moves straight down 2, with no move across.</p>
+</details>
+
+<h2>Step 5. Components describe a change, not a place</h2>
+<p>The notation (3, 2) looks just like the point (3, 2), and it is easy to mix them up. As a vector, (3, 2) means “3 right and 2 up”, starting from wherever the tail happens to be (Figure 3).</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f3.webp" width="1159" height="1077" alt="Figure 3. Coordinate axes with three arrows, each going 3 right and 2 up: a blue one from the origin to the point (3, 2), and two black ones starting at (−6, 1) and (2, −4)."></figure>
+
+<ul>
+<li>With the tail at the origin, the head lands on the point (3, 2). This is the only copy where the components and the head’s coordinates agree.</li>
+<li>With the tail at (−6, 1), the head is at (−6 + 3, 1 + 2) = (−3, 3).</li>
+<li>With the tail at (2, −4), the head is at (2 + 3, −4 + 2) = (5, −2).</li>
+</ul>
+<p>In general, head = tail + components. All three arrows are the same vector, because they have the same components. This matches lesson 1: equal vectors have the same magnitude and direction, and so the same components.</p>
+<p>The rule works in both directions. If you know the head and want the tail, undo the move:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>head</mtext><mo>=</mo><mtext>tail</mtext><mo>+</mo><mtext>components</mtext><mspace width="2em"/><mtext>so</mtext><mspace width="2em"/><mtext>tail</mtext><mo>=</mo><mtext>head</mtext><mo>−</mo><mtext>components</mtext></mrow><annotation encoding="application/x-tex">\text{head} = \text{tail} + \text{components} \qquad\text{so}\qquad \text{tail} = \text{head} - \text{components}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">head</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">tail</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">components</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">so</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">tail</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">head</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">components</span></span></span></span></span></span></div>
+<blockquote>
+<p><strong>Watch out: read which end you are given.</strong> “Initial point” is the tail (start). “Terminal point” is the head (end). From the start, add the components. From the end, subtract them. If you add when you should subtract, you walk the same distance again instead of going back.</p>
+</blockquote>
+<p><strong>Quick check.</strong> The vector (4, −1) ends at (3, 3). Where does it start?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Subtract from the end: (3 − 4, 3 − (−1)) = (−1, 4). Check by adding: −1 + 4 = 3 and 4 + (−1) = 3.</p>
+</details>
+
+<h2>Step 6. From components back to magnitude and direction</h2>
+<p>Components and “magnitude plus direction” are two descriptions of the same vector, and you can go either way. Step 4 went from magnitude and direction to components. Now go back.</p>
+<p><strong>Example.</strong> The vector <strong>b</strong> = (√2, √2) goes √2 across and √2 up (Figure 4). Its components are the legs of a right triangle and the vector is the hypotenuse, so by the Pythagorean theorem (Step 3):</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∥</mo><mover accent="true"><mi>b</mi><mo>⃗</mo></mover><mo stretchy="false">∥</mo><mo>=</mo><msqrt><mrow><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>2</mn><mo>+</mo><mn>2</mn></mrow></msqrt><mo>=</mo><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lVert \vec{b} \rVert = \sqrt{(\sqrt{2})^2 + (\sqrt{2})^2} = \sqrt{2 + 2} = \sqrt{4} = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2274em;vertical-align:-0.25em;"></span><span class="mopen">∥</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9774em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mclose">∥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.84em;vertical-align:-0.4531em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3869em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.3469em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4531em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1256em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9144em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span></span></span><span style="top:-2.8744em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1256em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.0839em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">4</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></div>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f4.webp" width="1195" height="855" alt="Figure 4. A black arrow of length 2 rising at 45°, with a blue horizontal leg and a red vertical leg, each labeled √2, forming a right triangle."></figure>
+
+<p>The two legs are equal, so this is the 45-45-90 triangle: the angle at the tail is 45°, and <strong>b</strong> points 45° counterclockwise from east.</p>
+<p>The same check works for <strong>a</strong> from Step 4: (3√3/2)² + (3/2)² = 27/4 + 9/4 = 36/4 = 9, and √9 = 3, the magnitude we started with. Lessons 3 and 6 turn these two moves (Pythagorean theorem for the magnitude, triangle angles for the direction) into general methods.</p>
+<p><strong>Quick check.</strong> A vector goes 5 right and 5 down. What angle does it make with the horizontal, and what is its magnitude?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The legs are equal, so the angle is 45°, below the horizontal. The magnitude is √(25 + 25) = √50 = 5√2 ≈ 7.07.</p>
+</details>
+
+<h2>Step 7. Components from the start and end points</h2>
+<p>Often a vector is given by its start point and end point. The arrow over two letters names it: the vector from A to B is written</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mrow><mi>A</mi><mi>B</mi></mrow><mo stretchy="true">→</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>B</mi></msub><mo>−</mo><msub><mi>x</mi><mi>A</mi></msub><mo separator="true">,</mo><mtext>  </mtext><msub><mi>y</mi><mi>B</mi></msub><mo>−</mo><msub><mi>y</mi><mi>A</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\overrightarrow{AB} = (x_B - x_A,\ \ y_B - y_A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2053em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.2053em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span><span class="svg-align" style="top:-3.6833em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="height:0.522em;min-width:0.888em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05017em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05017em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p>Each component is <strong>end minus start</strong> (Step 1), worked out separately for x and for y.</p>
+<p><strong>Example.</strong> Find the components of the vector from A = (4, 4) to B = (−7, −8) (Figure 5).</p>
+<ul>
+<li>x component: −7 − 4 = −11. Negative, so 11 to the left.</li>
+<li>y component: −8 − 4 = −12. Negative, so 12 down.</li>
+</ul>
+<p>So the vector from A to B is (−11, −12).</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f5.webp" width="1314" height="1313" alt="Figure 5. Coordinate axes with A = (4, 4) and B = (−7, −8) and a black arrow from A to B. A blue dashed segment goes 11 units left from A, labeled Δx = −7 − 4 = −11, and a red dashed segment goes 12 units down to B, labeled Δy = −8 − 4 = −12."></figure>
+
+<p>Check by counting on the grid. From x = 4 to x = 0 is 4 steps left and from 0 to −7 is 7 more, 11 in all. From y = 4 to 0 is 4 steps down and from 0 to −8 is 8 more, 12 in all.</p>
+<p><strong>Watch it move: end minus start, one coordinate at a time.</strong> Then see what happens if you subtract the other way.</p>
+<div class="anim" data-id="u6l2_endminus" data-title="The vector from A = (4, 4) to B = (−7, −8)"></div>
+
+<p>If you subtract the other way, start minus end, you get (11, 12). That is the vector from B to A: the same length, pointing the opposite way.</p>
+<p>The dashed paths in Figure 5 are vectors too: (−11, 0) goes straight across and (0, −12) goes straight down. Following one and then the other gets you from A to B, the same as following the vector from A to B. That is the idea behind adding vectors, which comes in lesson 5.</p>
+<p><strong>Quick check.</strong> Find the components of the vector from C = (−2, 6) to D = (5, −1). Then say what the vector from D to C is, without a new calculation.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From C to D: (5 − (−2), −1 − 6) = (7, −7). From D to C, both signs flip: (−7, 7).</p>
+</details>
+
+<h2>Step 8. Comparing components</h2>
+<p><strong>Example.</strong> In Figure 6, which vectors have the same x component as <strong>a</strong>?</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f6.webp" width="1270" height="1100" alt="Figure 6. Coordinate axes with four black arrows a, b, c and d. Below or above each one, a blue arrow shows its change in x: −3 for a, b and d (pointing left), and +3 for c (pointing right)."></figure>
+
+<p>Only the x component matters here, so find each vector’s change in x, end minus start:</p>
+<table>
+<thead>
+<tr>
+<th>Vector</th>
+<th>Starts at x =</th>
+<th>Ends at x =</th>
+<th>x component</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>a</strong></td>
+<td>−2</td>
+<td>−5</td>
+<td>−5 − (−2) = −3</td>
+</tr>
+<tr>
+<td><strong>b</strong></td>
+<td>4</td>
+<td>1</td>
+<td>1 − 4 = −3</td>
+</tr>
+<tr>
+<td><strong>c</strong></td>
+<td>−4</td>
+<td>−1</td>
+<td>−1 − (−4) = +3</td>
+</tr>
+<tr>
+<td><strong>d</strong></td>
+<td>−6</td>
+<td>−9</td>
+<td>−9 − (−6) = −3</td>
+</tr>
+</tbody></table>
+<p>So <strong>b</strong> and <strong>d</strong> have the same x component as <strong>a</strong>. The tempting wrong answer is <strong>c</strong>: it also moves 3 units across, but to the right instead of the left. The sign is part of the component, so +3 and −3 are different.</p>
+<p>The y components do not matter for this question. Here <strong>a</strong> moves up 1, <strong>b</strong> up 2 and <strong>d</strong> down 2, so their y components all differ, but the question only asked about x.</p>
+<p><strong>Quick check.</strong> Look at <strong>a</strong>, <strong>b</strong> and <strong>d</strong> in the table again. Their y components are 1, 2 and −2. Which of them have the same y component?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>None. The numbers 2 and −2 have the same size, but one goes up and the other goes down. “None of the above” is sometimes the right choice in the practice set.</p>
+</details>
+
+<h2>Step 9. The practice set</h2>
+<p>This lesson has one practice set, <strong>Components of vectors from endpoints</strong>. It shows a vector on a grid, or gives its start and end points, and asks for its components.</p>
+<p>Tips:</p>
+<ul>
+<li>Write down the coordinates of the start and the end before you subtract.</li>
+<li>Each component is end minus start. Do x and y separately.</li>
+<li>Put brackets around a negative number you subtract: −5 − (−2), not −5 − −2.</li>
+<li>Check the signs against the picture: left or down should come out negative.</li>
+</ul>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. The wording is close to the wording in the practice set.</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l2-f7.webp" width="1600" height="928" alt="Figure 7. Left: a grid with four arrows. Arrow a goes from (1, 1) to (4, 3), arrow b from (−5, 2) to (−2, 5), arrow c from (−1, −2) to (−4, −4), and arrow d from (2, −2) to (5, −5). A dashed line under each shows its change in x: +3, +3, −3 and +3. Right: an arrow ends at B (−2, 4) and has components (−5, 9). Dashed lines go back from B, 5 to the right and 9 down, to the tail A."></figure>
+
+<p><strong>9a. Which vectors match?</strong> In Figure 7(a), which vectors have the same x component as <strong>a</strong>? Choose all that apply.</p>
+<p>Find the change in x of each one, end minus start:</p>
+<ul>
+<li><strong>a</strong> goes from x = 1 to x = 4, so +3.</li>
+<li><strong>b</strong> goes from x = −5 to x = −2, so −2 − (−5) = +3. It matches.</li>
+<li><strong>c</strong> goes from x = −1 to x = −4, so −4 − (−1) = −3. It does not match.</li>
+<li><strong>d</strong> goes from x = 2 to x = 5, so +3. It matches.</li>
+</ul>
+<p>The answer is <strong>b</strong> and <strong>d</strong>. It does not matter that <strong>d</strong> goes down, because the question is only about x.</p>
+<p><strong>9b. Read the components from a graph.</strong> What are the components of <strong>c</strong> in Figure 7(a)?</p>
+<p>It starts at (−1, −2) and ends at (−4, −4). The x component is −3, and the y component is −4 − (−2) = −2. So <strong>c</strong> = (−3, −2): left and down, as the picture shows.</p>
+<p><strong>9c. Find the missing point.</strong> The vector from A to B has components (−5, 9), and B is (−2, 4). Find A.</p>
+<p>B is the end, so go back from it (Figure 7(b)). Subtract the components:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo>−</mo><mn>2</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo>−</mo><mn>9</mn><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A = \big(-2-(-5),\ 4-9\big) = (3,\ -5)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">5</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord">9</span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">5</span><span class="mclose">)</span></span></span></span></span></div>
+<p>Check by going forward: 3 + (−5) = −2 and −5 + 9 = 4. That is B.</p>
+<h2>Summary</h2>
+<ul>
+<li>A vector’s components are its change in x and its change in y from tail to head, written (Δx, Δy) or ⟨Δx, Δy⟩.</li>
+<li>Positive x means right and negative x means left; positive y means up and negative y means down.</li>
+<li>Components describe a move, not a place. Only when the tail is at the origin does the head sit at the point with the same numbers. In general, head = tail + components.</li>
+<li>For the vector from A to B, each component is end minus start: (B’s x − A’s x, B’s y − A’s y). Start minus end gives the opposite vector.</li>
+<li>The components are the legs of a right triangle whose hypotenuse is the vector, so the magnitude is √(Δx² + Δy²).</li>
+<li>Two vectors have the same x component only if they move the same amount across <strong>and</strong> in the same direction.</li>
+</ul>
+<h2>Check yourself</h2>
+<ol>
+<li>Find the components of the vector from P = (1, 2) to Q = (6, 5).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>End minus start: (6 − 1, 5 − 2) = (5, 3).</p>
+</details>
+
+<ol start="2">
+<li>Find the components of the vector from R = (−3, 4) to S = (2, −1).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The x component is 2 − (−3) = 2 + 3 = 5 and the y component is −1 − 4 = −5, so the vector is (5, −5): 5 right and 5 down.</p>
+</details>
+
+<ol start="3">
+<li>Find the components of the vector from T = (5, −2) to U = (−1, −6).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The x component is −1 − 5 = −6 and the y component is −6 − (−2) = −6 + 2 = −4, so the vector is (−6, −4).</p>
+</details>
+
+<ol start="4">
+<li>A classmate says the vector from (2, 7) to (−1, 3) is (3, 4). What went wrong?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>They subtracted start minus end. End minus start gives (−1 − 2, 3 − 7) = (−3, −4). Their answer points the opposite way: from (−1, 3) back to (2, 7).</p>
+</details>
+
+<ol start="5">
+<li>The vector (5, −4) is drawn with its tail at (2, −3). Where is its head?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Head = tail + components = (2 + 5, −3 + (−4)) = (7, −7).</p>
+</details>
+
+<ol start="6">
+<li>The vector (−3, 4) is drawn with its head at (1, 1). Where is its tail?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Go backwards: tail = head − components = (1 − (−3), 1 − 4) = (4, −3). Check: from (4, −3), moving 3 left and 4 up lands on (1, 1).</p>
+</details>
+
+<ol start="7">
+<li>A vector has magnitude 10 and points 30° counterclockwise from east. Find its components.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is a 30-60-90 triangle with hypotenuse 10. The y component is opposite the 30° angle, so it is half of 10, which is 5. The x component is √3 times that: 5√3 ≈ 8.66. The vector is (5√3, 5).</p>
+</details>
+
+<ol start="8">
+<li>What is the magnitude of the vector (6, 8)?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The components are the legs of a right triangle, so the magnitude is √(6² + 8²) = √(36 + 64) = √100 = 10.</p>
+</details>
+
+<ol start="9">
+<li>Are the vectors (3, −2) and (−3, 2) equal?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Both have magnitude √13, but their components have opposite signs, so they point in opposite directions. Equal vectors need equal components.</p>
+</details>
+
+<ol start="10">
+<li>Vector <strong>k</strong> goes from (−6, 1) to (−2, −4). Vector <strong>m</strong> goes from (3, 0) to (7, 5). Vector <strong>n</strong> goes from (2, 2) to (6, −3). Choose all the vectors that are equal to <strong>k</strong>.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only <strong>n</strong>. The components are <strong>k</strong> = (4, −5), <strong>m</strong> = (4, 5) and <strong>n</strong> = (4, −5). Equal vectors need both components to match.</p>
+</details>
+
+<ol start="11">
+<li>A vector has components (6, −2) and its initial point is (−4, 5). Find its terminal point.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The initial point is the start, so add: (−4 + 6, 5 + (−2)) = (2, 3).</p>
+</details>
+
+<ol start="12">
+<li>A vector has components (−3, 8) and its terminal point is (1, 2). Find its initial point.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The terminal point is the end, so subtract: (1 − (−3), 2 − 8) = (4, −6). Check: 4 + (−3) = 1 and −6 + 8 = 2.</p>
+</details>
+
+<ol start="13">
+<li>Find the mistake. “From (−1, 4) to (−7, 9), the x component is −7 − 1 = −8.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The start value is −1, not 1, so its minus sign was lost. The x component is −7 − (−1) = −7 + 1 = −6. Brackets around −1 prevent this slip.</p>
+</details>
+
+<ol start="14">
+<li>Three visits of one patient are recorded as (weight in kg, systolic blood pressure): (82, 141), then (79, 133), then (76, 134). Which visit-to-visit change has a positive component?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The first change is (79 − 82, 133 − 141) = (−3, −8). The second is (76 − 79, 134 − 133) = (−3, 1). The second change has a positive component: the blood pressure went up by 1.</p>
+</details>
+
+<ol start="15">
+<li><strong>Mixed review (unit 2, lesson 1).</strong> A vector has magnitude 6 and points 60° counterclockwise from east. Find its components from the 30-60-90 triangle.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The leg that touches the 60° angle is the short one, half the hypotenuse, so Δx = 3. The leg across from it is Δy = 3√3 ≈ 5.20. In sines and cosines, that is 6 cos 60° = 3 and 6 sin 60° = 3√3.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercise for this lesson is <strong>Components of vectors from endpoints</strong>. If you can do questions 10 to 13 without looking back, you are ready.</p>
+<p><strong>Next:</strong> the following lesson finds the magnitude of any vector from its components, from a graph, or from its start and end points.</p>

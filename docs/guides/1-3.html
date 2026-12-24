@@ -1,0 +1,668 @@
+<p>A function takes an input to an output. Sometimes you want to go the other way: given the output, which input produced it? This guide explains when that question has a single answer, which is what it means for a function to be <strong>invertible</strong>. It shows how to decide from a mapping diagram, a table or a graph, and how to cut a function down to a piece that is invertible when the whole thing is not. It starts with the background: domain and range, interval notation, and the notation for an inverse.</p>
+<p>The one idea behind the whole lesson: <strong>a function can be reversed only if no two inputs share an output. On a graph, that means no horizontal line crosses it twice.</strong></p>
+<p><strong>Where you will use this.</strong> Lessons 4 and 5 read and check inverses. In unit 2, sine, cosine and tangent get inverses only after their domains are cut down, exactly as in Step 7. In unit 7, a matrix has an inverse only when no two inputs land on the same output. In health data, a patient ID works only if no two patients share one, because otherwise the ID cannot be turned back into a person.</p>
+<p><strong>A good place to stop.</strong> This is a long lesson. Steps 1 to 5 make one session, and Steps 6 to 8 a second one.</p>
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<ul>
+<li>(a) Let f(x) = x² − 1. Find f(3) and f(−3).</li>
+<li>(b) Write −1 ≤ x &lt; 4 in interval notation.</li>
+<li>(c) Which is bigger, π/2 or 1.5?</li>
+<li>(d) Solve 2x + 3 = 13.</li>
+</ul>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Here are all four:</p>
+<ul>
+<li>(a) Both are 8. Two inputs share one output (Steps 1 and 6).</li>
+<li>(b) [−1, 4), with a square bracket at −1 because it is included (Step 2).</li>
+<li>(c) π/2, which is about 1.57 (Step 2).</li>
+<li>(d) x = 5: subtract 3, then halve (Step 3).</li>
+</ul>
+</details>
+
+<h2>Step 1. Functions, domain and range</h2>
+<p>A <strong>function</strong> pairs each input with <strong>exactly one</strong> output. Two rules follow from that, and the difference between them is the heart of this lesson.</p>
+<ul>
+<li><strong>One input, two outputs: not allowed.</strong> If 3 went to both 5 and 8, the rule would not be a function.</li>
+<li><strong>Two inputs, one output: allowed.</strong> A function may send both 2 and −2 to 4, as squaring does.</li>
+</ul>
+<p>The <strong>domain</strong> is the set of allowed inputs. The <strong>range</strong> is the set of outputs the function actually produces. Curly braces list the members of a set.</p>
+<p>For example, let k be given by this table.</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>k(x)</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+<td>−2</td>
+</tr>
+</tbody></table>
+<p>The domain is {1, 2, 3, 4}. The range is {−2, 0, 6}: list each output once, even though 6 appears twice. And k is a function, because each input has one output. Two inputs sharing the output 6 is fine for a function. It will matter when you try to reverse k.</p>
+<p><strong>The vertical line test.</strong> A graph is the graph of a function when no vertical line crosses it more than once, because a vertical line is a single input, and a single input may have only one output. Keep this test in mind; Step 6 introduces its partner, the horizontal line test.</p>
+<p><strong>Quick check.</strong> A table sends 1 to 5, 2 to 5 and 3 to 8. Is it a function? What is its range?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes, it is a function, because each input has one output. The range is {5, 8}. List 5 only once.</p>
+</details>
+
+<h2>Step 2. Interval notation, and π on an axis</h2>
+<p>When the domain is a stretch of the number line, it is written as an <strong>interval</strong>. A square bracket means the endpoint is included; a round bracket means it is left out.</p>
+<table>
+<thead>
+<tr>
+<th>Inequality</th>
+<th>Interval</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>−2 ≤ x ≤ 5</td>
+<td>[−2, 5]</td>
+<td>both included</td>
+</tr>
+<tr>
+<td>−2 &lt; x &lt; 5</td>
+<td>(−2, 5)</td>
+<td>both left out</td>
+</tr>
+<tr>
+<td>−2 ≤ x &lt; 5</td>
+<td>[−2, 5)</td>
+<td>−2 included, 5 left out</td>
+</tr>
+<tr>
+<td>x ≥ 1</td>
+<td>[1, ∞)</td>
+<td>1 included; no right end</td>
+</tr>
+<tr>
+<td>x ≤ 1</td>
+<td>(−∞, 1]</td>
+<td>no left end; 1 included</td>
+</tr>
+</tbody></table>
+<p>Infinity is not a number you can reach, so ∞ and −∞ always get round brackets.</p>
+<blockquote>
+<p><strong>A way to remember the brackets.</strong> A square bracket [ ] has corners, like a wall you can stand against: you touch the endpoint, so it is included. A round bracket ( ) curves away before it gets there: you come as close as you like but never touch, so the endpoint is left out. Books sometimes call an interval with square brackets on both ends <strong>closed</strong> and one with round brackets on both ends <strong>open</strong>: [−2, 5] is closed, (−2, 5) is open.</p>
+</blockquote>
+<p><strong>Reading π along an axis.</strong> Graphs of trigonometric functions mark the x-axis in multiples of π. Here π is a position on the number line, about 3.14 units from 0. It equals 180° only when you are talking about the size of an angle. To place or compare these values, use decimals or a common denominator:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>≈</mo><mn>0.79</mn><mspace width="2em"/><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>≈</mo><mn>1.57</mn><mspace width="2em"/><mi>π</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>≈</mo><mn>3.14</mn><mspace width="2em"/><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>4</mn></mfrac><mo>≈</mo><mn>3.93</mn></mrow><annotation encoding="application/x-tex">\frac{\pi}{4} \approx 0.79 \qquad \frac{\pi}{2} = \frac{2\pi}{4} \approx 1.57 \qquad \pi = \frac{4\pi}{4} \approx 3.14 \qquad \frac{5\pi}{4} \approx 3.93</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord">0.79</span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.57</span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">3.14</span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3.93</span></span></span></span></span></div>
+<p>So, for example, π/4 lies inside the interval (0, π), and 5π/4 lies just past π.</p>
+<p><strong>Quick check.</strong> Write in interval notation: all x from −3 to 2, with −3 left out and 2 included.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is (−3, 2]. The round bracket leaves −3 out, and the square bracket keeps 2.</p>
+</details>
+
+<h2>Step 3. What an inverse is, and how it is written</h2>
+<p>If a function f sends a to b, its <strong>inverse</strong> sends b back to a. The inverse of f is written f⁻¹ and read “f inverse”.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>b</mi><mspace width="1em"/><mtext>exactly when</mtext><mspace width="1em"/><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">f(a) = b \quad\text{exactly when}\quad f^{-1}(b) = a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">exactly when</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span></div>
+<p>For example, f(x) = 2x + 3 doubles and then adds 3. Its inverse undoes those steps in reverse order: subtract 3, then halve. Since f(5) = 13, the inverse gives f⁻¹(13) = 5.</p>
+<p><strong>The −1 is not an exponent here.</strong> For a number, 5⁻¹ means 1/5. For a function, f⁻¹ means the reverse function, which is a different thing. Suppose f(1) = 4 and f(4) = 2. Then f⁻¹(4) = 1, because f sent 1 to 4. But 1/f(4) = ½. The two are not the same.</p>
+<p><strong>Inputs and outputs swap.</strong> The outputs of f are the inputs of f⁻¹, and the other way round:</p>
+<ul>
+<li>the domain of f⁻¹ is the range of f;</li>
+<li>the range of f⁻¹ is the domain of f.</li>
+</ul>
+<p>The big question of this lesson is: <strong>when does f⁻¹ exist?</strong> An inverse must itself be a function, and that is where things can go wrong.</p>
+<blockquote>
+<p><strong>Watch out: two phrases that sound alike.</strong></p>
+<ul>
+<li><strong>“f is invertible”</strong> is about one function: f has an inverse at all, because no output came from two inputs. Example: f(x) = 2x + 3 is invertible; x² on all real numbers is not, since f(−2) = f(2) = 4.</li>
+<li><strong>“f and g are inverses of each other”</strong> is about a pair: g undoes f and f undoes g. Example: f(x) = 2x + 3 and g(x) = (x − 3)/2. Then f(5) = 13 and g(13) = 5.</li>
+</ul>
+<p>Inverses do not “have the same answers.” They swap inputs and outputs: f takes 5 to 13, so f⁻¹ takes 13 back to 5.</p>
+</blockquote>
+<p><strong>Quick check.</strong> You know that f(−2) = 9 and that f is invertible. What is f⁻¹(9)? Do you know f⁻¹(−2)?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The first is f⁻¹(9) = −2. The second is not known. It asks which input has the <strong>output</strong> −2, and here −2 is an input.</p>
+</details>
+
+<h2>Step 4. Reversing a mapping diagram</h2>
+<p>A mapping diagram shows every arrow of a function, so it is the clearest place to see when reversing works. Figure 1 shows two functions with the same five inputs, the letters p, q, r, s and t.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f1.webp" width="1600" height="656" alt="Figure 1. Three mapping diagrams. Panel a: f sends p, r and t to 4, q to -1 and s to 7. Panel b: g sends p to -3, q to 8, r to 0, s to 2 and t to 5. Panel c: g inverse sends -3 to p, 8 to q, 0 to r, 2 to s and 5 to t."></figure>
+
+<p><strong>The function f (Figure 1a).</strong> Three arrows arrive at 4: f(p) = f(r) = f(t) = 4. Try to reverse f. What should f⁻¹(4) be? It would have to be p, r and t at the same time. A function cannot give three outputs for one input, so the reverse of f is not a function. We say f is <strong>not invertible</strong> (or non-invertible).</p>
+<p><strong>The function g (Figure 1b).</strong> Every output has exactly one arrow arriving. Reverse every arrow and you get Figure 1c, which is a perfectly good function: g⁻¹(−3) = p, g⁻¹(8) = q, and so on. So g is <strong>invertible</strong>.</p>
+<p>A function like g, where different inputs always give different outputs, is called <strong>one-to-one</strong>. A function is invertible exactly when it is one-to-one.</p>
+<p><strong>The test for a mapping diagram:</strong> look at the output side and count the arrows arriving at each value. If any value receives two or more arrows, the function is not invertible. If every value receives at most one, it is invertible.</p>
+<p><strong>Watch it move: reverse the arrows.</strong> Press Play to flip every arrow of f and of g, and see which reverse is still a function.</p>
+<div class="anim" data-id="u1l3_reverse" data-title="f is not invertible; g is."></div>
+
+<p>Notice that f is still a perfectly good function. Several inputs sharing an output never stops something from being a function; it only stops it from having an inverse.</p>
+<p><strong>Quick check.</strong> A function sends a to 1, b to 2 and c to 1. Change one arrow so that the function becomes invertible.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Move the arrow of a or of c to a new output, for example c to 3. Then 1, 2 and 3 each receive one arrow. Moving c to 2 does not help, because then 2 receives two arrows.</p>
+</details>
+
+<h2>Step 5. Tables</h2>
+<p>A table is a mapping diagram written in rows, so the test is the same: <strong>look for a repeated value in the output row.</strong></p>
+<p>The table for k in Step 1 has 6 twice in its output row, so k is not invertible: k⁻¹(6) would have to be both 1 and 3.</p>
+<p>Here is a table with no repeated output.</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>−2</th>
+<th>−1</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>m(x)</td>
+<td>9</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p>The outputs 9, 4, 1, 0, 3 are all different, so m is invertible. To get the table for m⁻¹, swap the two rows:</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>9</th>
+<th>4</th>
+<th>1</th>
+<th>0</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>m⁻¹(x)</td>
+<td>−2</td>
+<td>−1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p>For example, m⁻¹(4) = −1, because m(−1) = 4. Note that repeated <strong>inputs</strong> are never the issue here; a table of a function never has them. The only thing to check is the output row.</p>
+<p><strong>Quick check.</strong> The inputs 0, 1, 2, 3 have the outputs 4, −4, 1, 0. Is the function invertible?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. All four outputs are different. Note that 4 and −4 are two different numbers.</p>
+</details>
+
+<h2>Step 6. Graphs: the horizontal line test</h2>
+<p>On a graph, the outputs are heights. A horizontal line y = c gathers every point at height c, which means every input whose output is c. So:</p>
+<ul>
+<li>if some horizontal line crosses the graph <strong>twice or more</strong>, that output comes from two or more inputs, and the function is not invertible;</li>
+<li>if <strong>every</strong> horizontal line crosses the graph at most once, the function is invertible.</li>
+</ul>
+<p>This is the <strong>horizontal line test</strong>.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f2.webp" width="1600" height="798" alt="Figure 2. Two graphs. Left: the parabola y = x squared minus 2 with the dashed line y = 2 crossing it at (-2, 2) and (2, 2). Right: the curve y = one quarter x cubed with three dashed horizontal lines, each crossing it once."></figure>
+
+<p>In Figure 2a, the line y = 2 crosses y = x² − 2 at x = −2 and x = 2. Both inputs give the output 2, since (−2)² − 2 = 2 and 2² − 2 = 2. The function is not invertible. The same thing happens for every height above −2, because x and −x always have the same square.</p>
+<p>In Figure 2b, y = (1/4)x³ keeps rising, so each horizontal line meets it exactly once. The function is invertible.</p>
+<p><strong>Watch it move: the horizontal line test.</strong> Press Play to slide a horizontal line up each graph and count the crossings.</p>
+<div class="anim" data-id="u1l3_hline" data-title="Two crossings on the parabola, one on the cubic."></div>
+
+<p>Keep the two line tests apart:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Lines used</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vertical line test</td>
+<td>x = a number</td>
+<td>Is the graph a function?</td>
+</tr>
+<tr>
+<td>Horizontal line test</td>
+<td>y = a number</td>
+<td>Is the function invertible?</td>
+</tr>
+</tbody></table>
+<p><strong>A useful shortcut.</strong> A graph that only rises, or only falls, across its whole domain passes the horizontal line test. A graph that turns around (has a peak or a valley) fails, because the heights near the turn appear on both sides of it. A straight line that is not horizontal, such as y = 5 − 2x, always passes. A horizontal line itself, such as the constant function f(x) = 3, fails as badly as possible: the line y = 3 meets it everywhere.</p>
+<p><strong>Quick check.</strong> Which of these is invertible on all real numbers: y = x² + 3 or y = 1 − 2x?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only y = 1 − 2x. Its graph is a line that always falls. For y = x² + 3 the line y = 7 crosses twice, at x = −2 and x = 2.</p>
+</details>
+
+<h2>Step 7. Restricting the domain to make a function invertible</h2>
+<p>Many useful functions fail the horizontal line test over their whole domain. You can still get an inverse by keeping only a <strong>piece</strong> of the domain on which the function passes. This is called <strong>restricting the domain</strong>.</p>
+<h3>The rule for choosing a piece</h3>
+<p>On the interval you keep, the graph must <strong>only rise or only fall</strong>. In practice:</p>
+<ol>
+<li><strong>Mark the turning points</strong> (peaks and valleys) and any <strong>breaks</strong>, such as vertical asymptotes.</li>
+<li><strong>A turning point strictly inside the interval rules it out.</strong> Heights just before the turn appear again just after it.</li>
+<li><strong>A turning point at an endpoint is fine.</strong> The graph can start or stop at a peak or a valley.</li>
+<li><strong>A break inside the interval needs a check.</strong> The graph may come back to heights it already used on the other side (see the asymptote example at the end of this step).</li>
+<li><strong>When unsure, run the horizontal line test on the kept piece only.</strong></li>
+</ol>
+<h3>A parabola</h3>
+<p>Let f(x) = (x − 1)² + 2. Its graph is a parabola with its lowest point, the turning point, at x = 1. Over all real numbers it fails the test: for example, f(0) = 3 and f(2) = 3.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f3.webp" width="1600" height="797" alt="Figure 3. Two copies of the parabola y = (x - 1) squared + 2 with lowest point (1, 2). In panel a the right half is drawn solid and labeled keep, the left half dashed gray and labeled drop. In panel b the left half is kept and the right half dropped."></figure>
+
+<p>Figure 3 shows the two natural choices. On [1, ∞) the graph only rises; on (−∞, 1] it only falls. Either one makes f invertible. The turning point x = 1 is an endpoint in both, which is allowed.</p>
+<p><strong>Watch it move: choose a piece.</strong> Press Play to keep different intervals of f(x) = (x − 1)² + 2 and test each with the line y = 3.</p>
+<div class="anim" data-id="u1l3_restrict" data-title="[1, ∞) and (−∞, 1] work; [0, 2] does not."></div>
+
+<p>Smaller intervals work too, as long as 1 is not strictly inside them:</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Is x = 1 strictly inside?</th>
+<th>Invertible there?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[1, 4]</td>
+<td>No, it is an endpoint</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>(−∞, 0]</td>
+<td>No, it is outside</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>[−2, 3]</td>
+<td>Yes</td>
+<td>No: f(0) = f(2) = 3</td>
+</tr>
+<tr>
+<td>[0, 2)</td>
+<td>Yes</td>
+<td>No: f(0.5) = f(1.5) = 2.25</td>
+</tr>
+</tbody></table>
+<h3>A wave</h3>
+<p>Wave-shaped graphs turn again and again, so the kept piece must fit between two neighboring turning points. Figure 4 shows y = sin(x + π/4), drawn in red as in the trigonometry units.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f4.webp" width="1600" height="748" alt="Figure 4. A sine wave y = sin(x + pi/4) drawn in red from about -pi to 2 pi. Dots mark a valley at x = -3 pi/4, a peak at x = pi/4 and a valley at x = 5 pi/4. The strip from pi/4 to 5 pi/4 is shaded gray."></figure>
+
+<p>The turning points are at x = −3π/4 (a valley, height −1), x = π/4 (a peak, height 1) and x = 5π/4 (a valley, height −1). Between neighbors the graph moves one way only. Check some candidate intervals by asking whether a turning point sits strictly inside. The decimals from Step 2 help: −3π/4 ≈ −2.36, π/4 ≈ 0.79, 5π/4 ≈ 3.93.</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Turning point strictly inside?</th>
+<th>Invertible there?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[π/4, 5π/4]</td>
+<td>No; both ends are turning points</td>
+<td>Yes: falls from 1 to −1</td>
+</tr>
+<tr>
+<td>[−3π/4, π/4]</td>
+<td>No; both ends are turning points</td>
+<td>Yes: rises from −1 to 1</td>
+</tr>
+<tr>
+<td>(−π, 0)</td>
+<td>Yes, −3π/4</td>
+<td>No</td>
+</tr>
+<tr>
+<td>[−π/2, π/2]</td>
+<td>Yes, π/4</td>
+<td>No</td>
+</tr>
+<tr>
+<td>(0, π)</td>
+<td>Yes, π/4</td>
+<td>No</td>
+</tr>
+</tbody></table>
+<p>The last row is the easiest to get wrong: (0, π) looks like a tidy interval, but the peak at π/4 is inside it, so the graph rises and then falls. Any interval that fits inside one of the two good rows also works, such as (π/2, π).</p>
+<p><strong>Watch it move: pieces of a wave.</strong> Press Play to try three intervals on y = sin(x + π/4).</p>
+<div class="anim" data-id="u1l3_wave" data-title="Peak to valley or valley to peak works; (0, π) does not."></div>
+
+<h3>Vertical asymptotes</h3>
+<p>A vertical asymptote is a break in the graph, and the two sides can reach the same heights.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f5.webp" width="1600" height="805" alt="Figure 5. Two graphs. Left: y = 1 over (x - 2) squared, with a dashed vertical asymptote at x = 2 and the dashed line y = 4 crossing both branches, at x = 1.5 and x = 2.5. Right: y = 1 over x, with three dashed horizontal lines each crossing only one branch once."></figure>
+
+<p>In Figure 5a, y = 1/(x − 2)² rises toward the asymptote from the left and falls away from it on the right. Both sides use every positive height, so y = 4 crosses at x = 1.5 and at x = 2.5. Any interval with x = 2 inside it, such as (1, 3) with 2 left out, fails. On (2, ∞) alone the graph only falls, so that piece is invertible.</p>
+<p>An asymptote does not always cause a failure. In Figure 5b, y = 1/x has only negative heights on the left of x = 0 and only positive heights on the right, so no horizontal line meets it twice. That is why rule 4 says “needs a check” rather than “always fails”: let the horizontal line test decide.</p>
+<h3>Putting it together on one graph</h3>
+<p>Practice questions show one graph and several intervals, and ask you to choose all that apply. Figure 6 works one such question with the test lines drawn on the graph itself. The routine:</p>
+<ol>
+<li><strong>Mark first.</strong> Before reading any choice, mark every turning point and every break on the graph (here a peak at x = −2 and an asymptote at x = 1).</li>
+<li><strong>Shade one choice at a time.</strong> Look only at the part of the graph above that interval.</li>
+<li><strong>Turning point strictly inside?</strong> Then it fails (choice C).</li>
+<li><strong>Break inside?</strong> Compare the heights on its two sides. If they overlap, a horizontal line meets the piece twice and it fails (choice D). If they do not overlap, it can still pass (choice E: the left bit stays below 1, the right bit stays above 1.25).</li>
+<li><strong>Keep going until every choice is checked.</strong> Stopping at the first one that works is the most common way to lose the point. Here three choices pass.</li>
+</ol>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f6.webp" width="1600" height="1279" alt="Figure 6. One graph, five answer choices. Each panel keeps one interval and draws horizontal test lines on the graph: A [−5, −2] passes, B [−2, 0] passes, C [−4, −1] fails because the peak at −2 is inside, D [−1, 5] fails because heights repeat across the asymptote x = 1, E [−0.5, 5] passes because no height repeats."></figure>
+
+<p><strong>Quick check.</strong> Let f(x) = (x + 4)². Is f invertible on [−4, 0]? On [−6, −3]?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The turning point is at x = −4. On [−4, 0] it is an endpoint, so yes. On [−6, −3] it is strictly inside, so no: f(−5) = f(−3) = 1.</p>
+</details>
+
+<h2>Step 8. Routines for the practice sets</h2>
+<p><strong>Determine if a function is invertible.</strong></p>
+<ol>
+<li><strong>Mapping diagram:</strong> count the arrows arriving at each output. Two or more at any output means not invertible.</li>
+<li><strong>Table:</strong> scan the output row for a repeated value. Any repeat means not invertible.</li>
+<li><strong>Graph:</strong> slide a horizontal line from bottom to top. If it ever crosses twice, not invertible.</li>
+<li><strong>Formula:</strong> try to find two different inputs with the same output (for example x and −x in a square). If you can, not invertible.</li>
+<li>If you are asked to build the mapping diagram first, drag each arrow from its input to the output in the table, and check each one before you answer; one misplaced arrow changes the verdict.</li>
+</ol>
+<p><strong>Restrict a domain to make a function invertible.</strong></p>
+<ol>
+<li>Mark every turning point and every vertical asymptote or break on the graph, and write their x-values as decimals if they involve π.</li>
+<li>For each choice, check its endpoints: is a square or round bracket used, and where exactly do they fall?</li>
+<li>Rule out any interval with a turning point strictly inside it.</li>
+<li>If an asymptote lies inside, compare the heights on its two sides with a horizontal line.</li>
+<li>Questions often say “choose all that apply”. Check <strong>every</strong> choice before answering; more than one can be right, and the right ones may not be next to each other.</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p><strong>8a. Build the diagram, then decide.</strong> The practice set gives a table and asks you to drag the arrows. Here are two tables with the inputs a to e.</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>d</th>
+<th>e</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>h(x)</td>
+<td>12</td>
+<td>−5</td>
+<td>3</td>
+<td>20</td>
+<td>−9</td>
+</tr>
+<tr>
+<td>k(x)</td>
+<td>2</td>
+<td>7</td>
+<td>2</td>
+<td>−1</td>
+<td>7</td>
+</tr>
+</tbody></table>
+<p>The outputs in the diagram are listed from smallest to largest, not in the order of the table. So the arrows cross. Take one input at a time: a goes to 12, b goes to −5, and so on. Figure 7 shows both.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l3-f7.webp" width="1600" height="849" alt="Figure 7. Two mapping diagrams with inputs a to e. (a) h sends a to 12, b to -5, c to 3, d to 20 and e to -9; every output has one arrow. (b) k sends a and c to 2, b and e to 7, and d to -1."></figure>
+
+<p>h is invertible: five outputs, one arrow each. k is not: 2 comes from a and c, and 7 comes from b and e. Crossing arrows mean nothing. Only the number of arrows at each output counts.</p>
+<p><strong>A quick count.</strong> k has five inputs but only three different outputs, so some output must receive two arrows. When the list of outputs is shorter than the list of inputs, the function is never invertible.</p>
+<p><strong>8b. Which intervals make f(x) = (x + 2)² − 1 invertible? Choose all that apply.</strong> The turning point is at x = −2. Check every choice against it.</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Where is x = −2?</th>
+<th>Invertible there?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>[−2, 3]</td>
+<td>an endpoint</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>(−∞, 0]</td>
+<td>strictly inside</td>
+<td>No: f(−3) = f(−1) = 0</td>
+</tr>
+<tr>
+<td>[−6, −2)</td>
+<td>an endpoint, left out</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<p><strong>8c. A wave.</strong> The graph of y = 3cos(2x) has a peak at x = 0, a valley at x = π/2 and a peak at x = π. So [0, π/2] works, and so does (π/2, π). The interval [π/4, 3π/4] does not, because the valley at π/2 is strictly inside: the graph falls and then rises.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Function</td>
+<td>Each input has exactly one output; inputs may share an output</td>
+</tr>
+<tr>
+<td>Inverse</td>
+<td>f⁻¹ sends each output of f back to its input; f(a) = b means f⁻¹(b) = a</td>
+</tr>
+<tr>
+<td>Notation</td>
+<td>f⁻¹ is the reverse function, not 1/f</td>
+</tr>
+<tr>
+<td>Domain and range</td>
+<td>The domain of f⁻¹ is the range of f, and the other way round</td>
+</tr>
+<tr>
+<td>Invertible</td>
+<td>No two inputs share an output (one-to-one)</td>
+</tr>
+<tr>
+<td>Mapping diagram</td>
+<td>Not invertible if two arrows arrive at the same output</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Not invertible if a value repeats in the output row</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Horizontal line test: no horizontal line may cross twice</td>
+</tr>
+<tr>
+<td>Restricting a domain</td>
+<td>Keep a piece that only rises or only falls; no turning point strictly inside</td>
+</tr>
+<tr>
+<td>Endpoints</td>
+<td>A turning point may be an endpoint of the kept interval</td>
+</tr>
+<tr>
+<td>Asymptotes</td>
+<td>Check both sides; the heights may or may not repeat</td>
+</tr>
+</tbody></table>
+<h2>Check yourself</h2>
+<p>Try each one before you open the answer.</p>
+<ol>
+<li>A table pairs the inputs 1, 2, 3, 4 with the outputs 7, 7, 9, 2. Is it a function? Is it invertible?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is a function, because each input has one output. It is not invertible, because the output 7 comes from both 1 and 2, so the reverse would send 7 to two places.</p>
+</details>
+
+<ol start="2">
+<li>Write in interval notation: all x greater than 3, and all x with 0 ≤ x ≤ π.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>They are (3, ∞) and [0, π]. The 3 is left out, so it gets a round bracket; ∞ always gets a round bracket; 0 and π are both included.</p>
+</details>
+
+<ol start="3">
+<li>If f(3) = 10, what is f⁻¹(10)?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is 3. The inverse sends the output 10 back to the input that produced it.</p>
+</details>
+
+<ol start="4">
+<li>Suppose f(2) = 5 and f(5) = 8. Find f⁻¹(5) and 1/f(5).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The inverse gives f⁻¹(5) = 2, because f sent 2 to 5. The reciprocal is 1/f(5) = 1/8. They are different, which shows that f⁻¹ is not 1/f.</p>
+</details>
+
+<ol start="5">
+<li>Using Figure 1c, find g⁻¹(0) and g⁻¹(5).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>They are r and t. In Figure 1b, g sends r to 0 and t to 5, so the inverse sends them back.</p>
+</details>
+
+<ol start="6">
+<li>What are the domain and range of g⁻¹ in Figure 1?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The domain of g⁻¹ is {−3, 8, 0, 2, 5}, which is the range of g. The range of g⁻¹ is {p, q, r, s, t}, which is the domain of g.</p>
+</details>
+
+<ol start="7">
+<li>Is f(x) = 5 − 2x invertible?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Its graph is a straight line that falls steadily and is not horizontal, so every horizontal line meets it exactly once. Different inputs always give different outputs.</p>
+</details>
+
+<ol start="8">
+<li>Is h(x) = x² + 1 invertible on all real numbers? If not, find two inputs that share an output.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. For example, h(3) = 10 and h(−3) = 10. Any number and its negative give the same output.</p>
+</details>
+
+<ol start="9">
+<li>For f(x) = (x − 1)² + 2, which of these intervals make f invertible: [2, 6], (−3, 1], (−1, 2), [−5, 0]?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Three of them: [2, 6], (−3, 1] and [−5, 0]. The turning point x = 1 is outside [2, 6] and [−5, 0], and it is only an endpoint of (−3, 1]. In (−1, 2) it is strictly inside, so that one fails: for example, f(0.5) = f(1.5) = 2.25, and both 0.5 and 1.5 lie in the interval.</p>
+</details>
+
+<ol start="10">
+<li>For y = sin(x + π/4) in Figure 4, is the function invertible on [−π/2, 0]? On (π, 3π/2)?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>On [−π/2, 0], yes. In decimals that is about [−1.57, 0], and the nearest turning points, −3π/4 ≈ −2.36 and π/4 ≈ 0.79, are both outside it, so the graph only rises there. On (π, 3π/2), no. That is about (3.14, 4.71), and the valley at 5π/4 ≈ 3.93 is strictly inside, so the graph falls and then rises.</p>
+</details>
+
+<ol start="11">
+<li>For y = 1/(x − 2)² in Figure 5a, is the function invertible on (2, 5)? On the interval from 0 to 3 with x = 2 left out?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>On (2, 5), yes: the graph only falls there. On 0 to 3 without 2, no: the asymptote is inside, and the two sides share heights. For example, x = 1.5 and x = 2.5 both give 4.</p>
+</details>
+
+<ol start="12">
+<li>Why is a turning point allowed as an endpoint of the kept interval? Use f(x) = (x − 1)² + 2 on [1, 4] to explain.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From x = 1 to x = 4 the graph only rises, from f(1) = 2 to f(4) = 11, so each height between 2 and 11 appears once. Heights repeat only when the graph continues past the turn on the other side, and the interval stops before that happens.</p>
+</details>
+
+<ol start="13">
+<li>In Figure 6, is the function invertible on [−3, −2]? On [−2, 4]?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>On [−3, −2], yes: the graph only rises, and the peak is an endpoint. On [−2, 4], no. The left bit goes from height 2 down to 0, the right bit (from just past 1 to 4) uses every height from 4/3 upward, so heights between 4/3 and 2 appear on both sides. For example, the height 1.5 is reached at x = −1 and at x = 3.</p>
+</details>
+
+<ol start="14">
+<li>True or false: if f is invertible, then f and f⁻¹ give the same answer for the same input.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>False. They undo each other. If f(5) = 13, then f⁻¹(13) = 5, while f⁻¹(5) is usually some other number. For f(x) = 2x + 3, f⁻¹(5) = (5 − 3)/2 = 1.</p>
+</details>
+
+<ol start="15">
+<li>A function n is given by n(a) = 4, n(b) = −2, n(c) = 0, n(d) = −2 and n(e) = 9. Draw the mapping diagram with the outputs in order. Is n invertible?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. The outputs in order are −2, 0, 4, 9. That is four outputs for five inputs, so two arrows must meet. They meet at −2, which comes from b and from d.</p>
+</details>
+
+<ol start="16">
+<li>Find the mistake. “The function f(x) = (x − 3)² is invertible on [1, 3] and on [3, 6], so it is invertible on [1, 6].”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The two pieces are fine one at a time, because 3 is an endpoint of each. Joined together, 3 is strictly inside. Heights repeat: f(2) = 1 and f(4) = 1. So f is not invertible on [1, 6].</p>
+</details>
+
+<ol start="17">
+<li>A graph without breaks has a peak at x = −1 and a valley at x = 2, and no other turns. On which intervals is the function invertible? Choose all that apply.</li>
+</ol>
+<ul>
+<li>(a) [−1, 2]</li>
+<li>(b) [0, 3]</li>
+<li>(c) [2, 5]</li>
+<li>(d) (−4, −1)</li>
+<li>(e) [−2, 1]</li>
+</ul>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The answers are (a), (c) and (d). In (a) both turning points are endpoints. In (c) and (d) one is an endpoint. In (b) the valley at 2 is strictly inside, and in (e) the peak at −1 is strictly inside.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (lesson 2).</strong> N(d) is the number of visits to a clinic on day d, and C(n) is the cost, in dollars, of n visits. What does C(N(3)) = 400 mean?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>On day 3, the visits cost 400 dollars. The number of visits, N(3), is used up inside and does not appear in the sentence.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercises for this lesson are “Determine if a function is invertible” and “Restrict domains of functions to make them invertible”. In the second one, mark the turning points first, and check every choice.</p>
+<p><strong>Next:</strong> lesson 4, inverse functions in graphs and tables, where you read values of an inverse from a table or a graph and see how the graph of f⁻¹ relates to the graph of f.</p>

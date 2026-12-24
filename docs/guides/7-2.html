@@ -1,0 +1,387 @@
+<p>Lesson 1 showed what a matrix is. This lesson puts matrices to work recording real situations. There are two kinds of example: a network of travel routes between cities, where each entry counts routes, and a game, where each entry records the points one player wins or loses. Once the information is in a matrix, questions such as “which city has the most incoming routes?” or “which move is best?” become sums and averages of rows and columns.</p>
+<p>The one idea behind the whole lesson: <strong>decide what the rows stand for, what the columns stand for and what an entry measures; then fill the matrix one entry at a time, asking “this row, this column: how many?”</strong></p>
+<p><strong>Where you will use this.</strong> Lesson 6 adds, subtracts and scales matrices like these, so the rule of a matrix has to be clear first. Unit 8 comes back to expected value. The same kind of table is used in health research: a matrix that says how many patients moved from one ward to another reads exactly like the route matrix in Step 5.</p>
+<p>Figure 1 shows the idea on a small example. Two bags hold some shapes. Before writing any numbers, state the rule: rows are the bags, columns are the shapes (circles, squares, triangles), and an entry counts how many of that shape are in that bag. Then fill the matrix one entry at a time. For row 2, column 2, ask: how many squares are in bag 2? There are 4, so that entry is 4. Asking the same kind of question for all six entries gives a first row of 3, 1, 2 and a second row of 0, 4, 1.</p>
+<figure class="fig"><img loading="lazy" src="figs/u7l2-f1.webp" width="1600" height="679" alt="Figure 1. Left: two bags, bag 1 holding three circles, one square and two triangles, bag 2 holding four squares and one triangle. Middle: a box stating the rule: rows are bag 1 and bag 2, columns are circles, squares and triangles, an entry counts how many of that shape are in that bag. Right: the 2 by 3 matrix with rows 3, 1, 2 and 0, 4, 1; row 2 and column 2 are shaded and cross at the boxed entry 4."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) What is 5 + (−2) + (−6)?</p>
+<p>(b) What is the average of 4, 0 and −1?</p>
+<p>(c) A matrix has 3 rows and 2 columns. How many entries does it have, and what are its dimensions?</p>
+<p>(d) In a matrix A, which entry is a₂,₃?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For (a), 5 − 2 − 6 = −3 (Step 2).</p>
+<p>For (b), the sum is 3 and there are three numbers, so the average is 1 (Step 3).</p>
+<p>For (c), it has 6 entries and is 3 × 2 (lesson 1).</p>
+<p>For (d), the entry in row 2, column 3 (lesson 1).</p>
+</details>
+
+<h2>Step 1. Background: reading a network diagram</h2>
+<p>A <strong>network diagram</strong> shows connections. Each place is drawn as a circle (a <strong>node</strong>), and each connection is drawn as an arrow between two nodes.</p>
+<ul>
+<li>An arrow with one head is a connection in one direction only. An arrow from city 1 to city 2 is a route you can take from 1 to 2, not from 2 to 1.</li>
+<li>An arrow with a head at each end runs both ways. It stands for two routes: one from 1 to 2 and one from 2 to 1.</li>
+<li>An arrow that leaves a node and curls back into the same node is a <strong>loop</strong>: a route that starts and ends at the same place (a scenic round trip, say).</li>
+<li>Two cities can be joined by several arrows. Each arrow is a separate route.</li>
+</ul>
+<p>In this lesson a <strong>direct route</strong> is a single arrow. A trip from 1 to 3 that changes at city 2 uses two routes, not one.</p>
+<p><strong>Quick check.</strong> A diagram has one two-headed arrow between A and B, two one-headed arrows from A to C, and one loop at C. How many routes is that?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The two-headed arrow is 2 routes, the one-headed arrows are 2, and the loop is 1. That makes 5 routes.</p>
+</details>
+
+<h2>Step 2. Background: a score kept from one player’s side</h2>
+<p>In a two-player game you can record every result as a single signed number, from one player’s point of view. +3 means that player won 3 points. −4 means the other player won 4 points. 0 means nobody scored.</p>
+<p>Adding such scores needs care with signs:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mspace width="2em"/><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0 + (-4) + 3 = -1, \qquad (-1) + 3 + 0 = 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></div>
+<p>Adding a negative number is the same as subtracting: 0 + (−4) + 3 = 0 − 4 + 3 = −1.</p>
+<p><strong>Quick check.</strong> Over four rounds a player’s results are +5, −2, −6 and +1. Is the player ahead at the end?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. 5 − 2 − 6 + 1 = −2, so the player is 2 points behind.</p>
+</details>
+
+<h2>Step 3. Background: averages and expected value</h2>
+<p>The <strong>average</strong> of some numbers is their sum divided by how many there are. The average of 6, −3 and 0 is</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mn>6</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>3</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{6 + (-3) + 0}{3} = \frac{3}{3} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<p>Suppose a game has three outcomes that are equally likely, so each happens with probability 1/3, and they pay 6, −3 and 0 points. The <strong>expected value</strong> is what you win per round on average over many rounds. Weight each payoff by its probability and add:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⋅</mo><mn>6</mn><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⋅</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⋅</mo><mn>0</mn><mo>=</mo><mfrac><mrow><mn>6</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tfrac13\cdot 6 + \tfrac13\cdot(-3) + \tfrac13\cdot 0 = \frac{6 + (-3) + 0}{3} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<p>When the outcomes are equally likely, the expected value is just the plain average. Over 30 rounds you would expect to be about 30 · 1 = 30 points ahead, even though no single round pays exactly 1.</p>
+<p><strong>Quick check.</strong> Three equally likely outcomes pay 8, −1 and 2 points. What is the expected value, and about how much do you win in 20 rounds?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The average is (8 − 1 + 2)/3 = 9/3 = 3. Over 20 rounds that is about 60 points.</p>
+</details>
+
+<h2>Step 4. A matrix needs a rule</h2>
+<p>A matrix is only a grid of numbers. To make it describe something, you need a rule with three parts:</p>
+<ol>
+<li>what each <strong>row</strong> stands for,</li>
+<li>what each <strong>column</strong> stands for,</li>
+<li>what each <strong>entry</strong> measures, including what a negative number means if there can be one.</li>
+</ol>
+<p>In lesson 1, a table of patient counts became a matrix. Its rule was “rows are clinics, columns are days, an entry is the number of patients”. Here are the table and the matrix again:</p>
+<table>
+<thead>
+<tr>
+<th>Clinic</th>
+<th>Monday</th>
+<th>Tuesday</th>
+<th>Wednesday</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Clinic A</td>
+<td>12</td>
+<td>15</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Clinic B</td>
+<td>7</td>
+<td>11</td>
+<td>14</td>
+</tr>
+</tbody></table>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>12</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>15</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>9</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>11</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>14</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mspace width="2em"/><mtext>rows: Clinic A, Clinic B</mtext><mo separator="true">;</mo><mspace width="1em"/><mtext>columns: Monday, Tuesday, Wednesday</mtext></mrow><annotation encoding="application/x-tex">\begin{bmatrix} 12 &amp; 15 &amp; 9 \\ 7 &amp; 11 &amp; 14 \end{bmatrix} \qquad \text{rows: Clinic A, Clinic B}; \quad \text{columns: Monday, Tuesday, Wednesday}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">12</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">15</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">11</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">9</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">14</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">rows: Clinic A, Clinic B</span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">columns: Monday, Tuesday, Wednesday</span></span></span></span></span></span></div>
+<p>The same grid of numbers with a different rule would describe something else entirely. So whenever you build or read a matrix that stands for data, start by stating its rule. Then each entry answers one question: “for this row and this column, how many (or how much)?”</p>
+<p><strong>Quick check.</strong> Use the clinic matrix above. What question does the entry 14 answer?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is in row 2 (Clinic B) and column 3 (Wednesday). It answers: how many patients did Clinic B see on Wednesday?</p>
+</details>
+
+<h2>Step 5. From a network to a matrix</h2>
+<p>Figure 2 shows the direct routes between three cities.</p>
+<figure class="fig"><img loading="lazy" src="figs/u7l2-f2.webp" width="1083" height="984" alt="Figure 2. Three cities drawn as circles. Between cities 1 and 2: two arrows from 1 to 2 and one arrow from 2 to 1. Between cities 1 and 3: a one-way arrow from 1 to 3 and a two-headed arrow. Between cities 2 and 3: one two-headed arrow. A loop at city 2."></figure>
+
+<p><strong>The rule:</strong> rows are starting cities, columns are ending cities, and each entry is the number of direct routes from the row’s city to the column’s city. So the entry in row 1, column 3 answers “how many routes start at city 1 and end at city 3?”</p>
+<p>Go one row at a time.</p>
+<p><strong>Row 1 (routes starting at city 1).</strong></p>
+<ul>
+<li>To city 1: no arrow leaves city 1 and comes back to it. Entry 0.</li>
+<li>To city 2: three arrows join 1 and 2, but only two point from 1 to 2 (the straight one and the upper curve). The lower curve points from 2 to 1, so it does not count here. Entry 2.</li>
+<li>To city 3: the one-way arrow points from 1 to 3, and the two-headed arrow also runs from 1 to 3. Entry 2.</li>
+</ul>
+<p><strong>Row 2 (routes starting at city 2).</strong></p>
+<ul>
+<li>To city 1: the lower curve. Entry 1.</li>
+<li>To city 2: the loop. Entry 1.</li>
+<li>To city 3: the two-headed arrow between 2 and 3. Entry 1.</li>
+</ul>
+<p><strong>Row 3 (routes starting at city 3).</strong></p>
+<ul>
+<li>To city 1: only the two-headed arrow; the one-way arrow points the other way. Entry 1.</li>
+<li>To city 2: the two-headed arrow. Entry 1.</li>
+<li>To city 3: no loop at city 3. Entry 0.</li>
+</ul>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mspace width="2em"/><mtext>rows: from city </mtext><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">;</mo><mspace width="1em"/><mtext>columns: to city </mtext><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\begin{bmatrix} 0 &amp; 2 &amp; 2 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix} \qquad \text{rows: from city } 1, 2, 3; \quad \text{columns: to city } 1, 2, 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.600em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.600em" viewBox="0 0 667 3600"><path d="M403 1759 V84 H666 V0 H319 V1759 v0 v1759 h347 v-84
+H403z M403 1759 V0 H319 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.600em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.600em" viewBox="0 0 667 3600"><path d="M347 1759 V0 H0 V84 H263 V1759 v0 v1759 H0 v84 H347z
+M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">rows: from city </span></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">;</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">columns: to city </span></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span></span></span></span></span></div>
+<p><strong>A check on the count.</strong> The diagram has 7 arrows, and 2 of them are two-headed. Each two-headed arrow is two routes, so there are 7 + 2 = 9 routes. The entries add to 0 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 0 = 9. They agree.</p>
+<p><strong>Watch it move: filling the route matrix one row at a time.</strong> The arrows that leave each city light up as its row is filled.</p>
+<div class="anim" data-id="u7l2_routes" data-title="Rows are starting cities, columns are ending cities: rows 0, 2, 2 and 1, 1, 1 and 1, 1, 0, which add to 9 routes"></div>
+
+<p>Two patterns help while you fill a route matrix:</p>
+<ul>
+<li>A two-headed arrow between cities i and j adds 1 to two entries: row i, column j and row j, column i. These sit in mirror positions across the diagonal that runs from the top left to the bottom right.</li>
+<li>A loop at city i adds 1 to the entry in row i, column i, on that diagonal.</li>
+</ul>
+<blockquote>
+<p><strong>Watch out: read the rule before you count.</strong> Here the row is where a route <strong>starts</strong> and the column is where it <strong>ends</strong>. Some questions use other words, such as “rows are followers, columns are followed”. Say one entry aloud before you fill the rest: “from city 1 to city 3, how many?”</p>
+</blockquote>
+<p><strong>Quick check.</strong> Suppose one more one-headed arrow is drawn in Figure 2, from city 3 to city 1. Which entry changes, and what is the new total of all entries?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The route starts at 3 and ends at 1, so row 3, column 1 goes from 1 to 2. The total goes from 9 to 10.</p>
+</details>
+
+<h2>Step 6. Reading answers from the matrix</h2>
+<p>With the routes in a matrix, questions about the network turn into sums.</p>
+<p><strong>Routes leaving a city.</strong> Every route that starts at city 1 is counted somewhere in row 1, so add along the row: 0 + 2 + 2 = 4. The other rows give 3 and 2. City 1 has the most routes leaving it.</p>
+<p><strong>Routes arriving at a city.</strong> Every route that ends at city 2 is counted in column 2, so add down the column: 2 + 1 + 1 = 4. The other columns give 2 (city 1) and 3 (city 3). City 2 has the most routes arriving (Figure 3).</p>
+<figure class="fig"><img loading="lazy" src="figs/u7l2-f3.webp" width="1114" height="809" alt="Figure 3. The route matrix with rows labeled from 1, from 2, from 3 and columns labeled to 1, to 2, to 3. The row sums 4, 3, 2 are routes leaving each city; the column sums 2, 4, 3 are routes arriving at each city."></figure>
+
+<p>Notice that a loop counts as both leaving and arriving: the loop at city 2 adds 1 to row 2 and 1 to column 2.</p>
+<p><strong>Watch it move: row sums and column sums.</strong> Add across for routes leaving, down for routes arriving.</p>
+<div class="anim" data-id="u7l2_sums" data-title="Row sums 4, 3, 2 count routes leaving; column sums 2, 4, 3 count routes arriving"></div>
+
+<p><strong>Comparing directions.</strong> Row 1, column 2 holds 2, but row 2, column 1 holds 1: there are two ways to go from 1 to 2 and only one way back. If every route in a network were two-way, each entry would equal its mirror entry across the diagonal.</p>
+<p><strong>Going backwards.</strong> A matrix with a stated rule also lets you draw the network. With the same rule (rows are starting cities, columns are ending cities), the matrix</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix} 0 &amp; 1 \\ 2 &amp; 0 \end{bmatrix}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></span></div>
+<p>describes two cities with one route from 1 to 2, two routes from 2 to 1, and no loops.</p>
+<p><strong>Quick check.</strong> In the small matrix above (first row 0, 1 and second row 2, 0), how many routes leave city 2, and how many arrive at city 2?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Leaving is the sum of row 2: 2 + 0 = 2. Arriving is the sum of column 2: 1 + 0 = 1.</p>
+</details>
+
+<h2>Step 7. A payoff matrix for a game</h2>
+<p>Ana and Ben play rock, paper, scissors. Each picks a shape at the same moment. Rock beats scissors, scissors beats paper, and paper beats rock. If they pick the same shape, it is a tie and nobody scores. This version has uneven scoring:</p>
+<ul>
+<li>When Ana wins, with any shape, Ana gets 3 points.</li>
+<li>When Ben wins with rock, Ben gets 1 point; with paper, 4 points; with scissors, 2 points.</li>
+</ul>
+<p><strong>The rule:</strong> rows are Ana’s shape, columns are Ben’s shape, and each entry is the number of points Ana gets. A negative entry means Ben gets the points (Step 2). A matrix like this, holding one player’s gains and losses, is called a <strong>payoff matrix</strong>.</p>
+<p>Fill it one entry at a time, always asking two questions: who wins, and with which shape?</p>
+<ul>
+<li>The diagonal (same shape) is all ties: 0, 0, 0.</li>
+<li>Ana rock, Ben paper: paper beats rock, so Ben wins with paper and gets 4. Ana’s entry is −4.</li>
+<li>Ana rock, Ben scissors: rock beats scissors, so Ana wins: +3.</li>
+<li>Ana paper, Ben rock: Ana wins: +3.</li>
+<li>Ana paper, Ben scissors: scissors beats paper, so Ben wins with scissors: −2.</li>
+<li>Ana scissors, Ben rock: rock beats scissors, so Ben wins with rock: −1.</li>
+<li>Ana scissors, Ben paper: Ana wins: +3.</li>
+</ul>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>4</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>2</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mspace width="2em"/><mtext>rows: Ana plays rock, paper, scissors</mtext><mo separator="true">;</mo><mspace width="1em"/><mtext>columns: Ben plays rock, paper, scissors</mtext></mrow><annotation encoding="application/x-tex">\begin{bmatrix} 0 &amp; -4 &amp; 3 \\ 3 &amp; 0 &amp; -2 \\ -1 &amp; 3 &amp; 0 \end{bmatrix} \qquad \text{rows: Ana plays rock, paper, scissors}; \quad \text{columns: Ben plays rock, paper, scissors}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.600em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.600em" viewBox="0 0 667 3600"><path d="M403 1759 V84 H666 V0 H319 V1759 v0 v1759 h347 v-84
+H403z M403 1759 V0 H319 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">4</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">2</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.600em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.600em" viewBox="0 0 667 3600"><path d="M347 1759 V0 H0 V84 H263 V1759 v0 v1759 H0 v84 H347z
+M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">rows: Ana plays rock, paper, scissors</span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">columns: Ben plays rock, paper, scissors</span></span></span></span></span></span></div>
+<p>The most common slip is the sign. When Ben wins with paper, 4 points are scored, and it is tempting to write 4. But this matrix records Ana’s points, and Ana scored nothing, so the entry is −4. Another slip is giving the points to the wrong shape: in “Ana scissors, Ben rock” the winning shape is Ben’s rock, so the payout is rock’s 1 point.</p>
+<p><strong>Watch it move: building the payoff matrix.</strong> Watch the signs: the matrix records Ana’s points only.</p>
+<div class="anim" data-id="u7l2_payoff" data-title="Ana’s points: ties on the diagonal, +3 for each Ana win, −4, −2, −1 for Ben’s wins; row averages −1/3, 1/3, 2/3"></div>
+
+<p><strong>Quick check.</strong> Cover the matrix. Ana plays paper and Ben plays rock. Who wins, with which shape, and what is the entry?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Paper beats rock, so Ana wins, and Ana gets 3 points for any win. The entry is +3.</p>
+</details>
+
+<h2>Step 8. Using the payoff matrix to choose a move</h2>
+<p>Suppose Ben picks a shape completely at random, so each column is equally likely, with probability 1/3. If Ana always plays rock, Ana’s result is one of the numbers in the rock row, each with probability 1/3. By Step 3, Ana’s expected points per round is the <strong>average of that row</strong>:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>rock: </mtext><mfrac><mrow><mn>0</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><mtext>paper: </mtext><mfrac><mrow><mn>3</mn><mo>+</mo><mn>0</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><mtext>scissors: </mtext><mfrac><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo>+</mo><mn>0</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\text{rock: } \frac{0 + (-4) + 3}{3} = -\frac13, \qquad \text{paper: } \frac{3 + 0 + (-2)}{3} = \frac13, \qquad \text{scissors: } \frac{(-1) + 3 + 0}{3} = \frac23</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord text"><span class="mord">rock: </span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">4</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">paper: </span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">2</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">scissors: </span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>Scissors has the largest average, so against a random opponent Ana should play scissors (Figure 4). Over 30 rounds that is worth about 30 · 2/3 = 20 points. Rock is a bad choice: on average Ana loses a third of a point per round with it.</p>
+<figure class="fig"><img loading="lazy" src="figs/u7l2-f4.webp" width="1248" height="748" alt="Figure 4. The payoff matrix with rows labeled rock, paper, scissors for Ana and columns labeled rock, paper, scissors for Ben. Row averages are −1/3, 1/3 and 2/3; the scissors row is shaded as the best."></figure>
+
+<p>This answer depends on Ben picking at random. If Ben notices that Ana always plays scissors, Ben will switch to rock and win 1 point every round. Choosing the best strategy against an opponent who adapts is a deeper subject (game theory); the row average answers only the question asked here.</p>
+<p>The same matrix can be read down the columns. If Ana picks at random, the average of a column is Ana’s expected points when Ben plays that column’s shape, and Ben wants that number to be as small as possible. You will try this in Check yourself.</p>
+<p><strong>Quick check.</strong> Suppose paper won only against rock as before, but Ben’s scissors paid 6 points instead of 2. What would the average of Ana’s paper row be?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The row would be 3, 0, −6, with the average −3/3 = −1. Paper would then lose one point per round on average.</p>
+</details>
+
+<h2>Step 9. The practice set</h2>
+<p>The exercise for this lesson is “Use matrices to represent data”. Each question describes a situation, often with a network diagram or a list of rules, and asks you to complete a matrix and then answer a question with it. A routine that works:</p>
+<ol>
+<li>Read the rule: what the rows stand for, what the columns stand for, what an entry counts, and what a negative entry means.</li>
+<li>Fill one row at a time. For each entry ask: “starting at this row’s item and ending at this column’s item, how many?” or “with this row’s choice against this column’s choice, who wins and how much?”</li>
+<li>Count a two-headed arrow in both directions, and put loops on the diagonal.</li>
+<li>Check a total if you can: the entries of a route matrix should add to the number of routes, with two-headed arrows counted twice.</li>
+<li>Answer with row sums (leaving), column sums (arriving), or row averages (expected value against a random opponent).</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. The practice set asks you to complete a matrix, to put one entry into words, and to answer a question with row or column sums.</p>
+<figure class="fig"><img loading="lazy" src="figs/u7l2-f5.webp" width="1600" height="625" alt="Figure 5. Left: a network with the people P, Q and R. Two blue arrows go from P to Q, a two-headed arrow joins Q and R, one arrow goes from R to P, and R has a loop. Middle: the matrix with the rows 0, 2, 0 and 0, 0, 1 and 1, 1, 1, with rows from P, Q, R and columns to P, Q, R. Right: a points matrix with rows easy, medium, hard and columns right, wrong, holding 2, −1 and 4, −2 and 9, −6. The last entry is boxed."></figure>
+
+<p><strong>9a. Complete the matrix.</strong> Figure 5(a) shows how three people send messages. Rows are senders and columns are receivers. Fill in the matrix.</p>
+<p>Start with P. Both blue arrows end at Q, so the row of P is 0, 2, 0. From Q, only the two-headed arrow leaves, and it ends at R: 0, 0, 1. From R, one arrow goes to P, the two-headed arrow goes to Q, and the loop stays at R: 1, 1, 1. Check: there are 5 arrows, and one has two heads, so there are 6 messages. The entries add up to 2 + 1 + 3 = 6.</p>
+<p><strong>9b. Put an entry into words.</strong> Figure 5(c) holds the points of a quiz game. What does the boxed entry say?</p>
+<p>It is in the row “hard” and the column “wrong”, and it is −6. When a player answers a hard question wrong, the player loses 6 points. Say all three parts: the row, the column, and the meaning of the sign.</p>
+<p><strong>9c. Answer a question with a sum.</strong> In Figure 5(b), who receives the most messages, and who sends the most?</p>
+<p>Receiving is a column sum: P gets 1, Q gets 3 and R gets 2, so Q receives the most. Sending is a row sum: 2, 1 and 3, so R sends the most.</p>
+<h2>Summary</h2>
+<ul>
+<li>To use a matrix for data, first state the rule: what rows mean, what columns mean, and what an entry measures.</li>
+<li><strong>Route matrix:</strong> rows are starting points, columns are ending points, entries count direct routes. A two-headed arrow counts once in each direction; a loop sits on the diagonal.</li>
+<li>Row sums count routes leaving a place; column sums count routes arriving.</li>
+<li><strong>Payoff matrix:</strong> entries record one player’s points, with a negative entry meaning the other player scored.</li>
+<li>If the opponent picks at random, each row’s average is the expected points for that choice. Pick the row with the largest average.</li>
+</ul>
+<h2>Check yourself</h2>
+<ol>
+<li>In Figure 2, why is the entry for “from city 3 to city 1” equal to 1 and not 2?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Two arrows join cities 1 and 3, but only the two-headed one runs from 3 to 1. The one-way arrow points from 1 to 3, so it counts only in row 1, column 3.</p>
+</details>
+
+<ol start="2">
+<li>Three cities A, B and C have a two-way route between A and B, a one-way route from B to C, and a loop at C. Write the route matrix with rows as starting cities and columns as ending cities, both in the order A, B, C.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Row A is 0, 1, 0. Row B is 1, 0, 1. Row C is 0, 0, 1. Check: 3 arrows, one of them two-headed, make 4 routes, and the entries add to 4.</p>
+</details>
+
+<ol start="3">
+<li>In the matrix from question 2, which city has the most routes arriving?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Add down the columns: A gets 0 + 1 + 0 = 1, B gets 1 + 0 + 0 = 1, and C gets 0 + 1 + 1 = 2. City C has the most.</p>
+</details>
+
+<ol start="4">
+<li>A route matrix (rows are starting cities, columns are ending cities) has a 3 in row 2, column 1. What does that mean?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>There are three direct routes that start at city 2 and end at city 1.</p>
+</details>
+
+<ol start="5">
+<li>Every entry on the diagonal of a route matrix is 0. What does that tell you about the network?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>There are no loops: no route starts and ends at the same city.</p>
+</details>
+
+<ol start="6">
+<li>A student builds the matrix for Figure 2 but uses columns for starting cities and rows for ending cities. How does that matrix compare with Figure 3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Every entry moves to its mirror position across the diagonal, so the student’s rows are the columns of Figure 3: row 1 reads 0, 1, 1; row 2 reads 2, 1, 1; row 3 reads 2, 1, 0. In that matrix the row sums (2, 4, 3) count arriving routes. Neither matrix is wrong, as long as the rule is stated.</p>
+</details>
+
+<ol start="7">
+<li>In the game of Step 7, what entry goes in the row “Ana paper” and column “Ben scissors”, and why is it negative?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is −2. Scissors beats paper, so Ben wins with scissors and gets 2 points. The matrix records Ana’s points, so Ben’s 2 points are written as −2.</p>
+</details>
+
+<ol start="8">
+<li>Ana plays scissors for 30 rounds while Ben picks at random. About how many points should Ana expect to be ahead?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The scissors row averages 2/3 of a point per round, so about 30 · 2/3 = 20 points.</p>
+</details>
+
+<ol start="9">
+<li>Change the rules so that Ana gets 5 points for any win (Ben’s points stay the same). If Ben picks at random, which shape is best for Ana now?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Every +3 becomes +5. The row averages are rock (0 − 4 + 5)/3 = 1/3, paper (5 + 0 − 2)/3 = 1, and scissors (−1 + 5 + 0)/3 = 4/3. Scissors is still best.</p>
+</details>
+
+<ol start="10">
+<li>Back to the original game (Figure 4). If Ana picks at random, which shape should Ben play?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Average each column of Ana’s points: rock (0 + 3 − 1)/3 = 2/3, paper (−4 + 0 + 3)/3 = −1/3, scissors (3 − 2 + 0)/3 = 1/3. Ben wants Ana’s points as low as possible, so Ben should play paper, where Ana expects −1/3: Ben gains a third of a point per round on average.</p>
+</details>
+
+<p><strong>Ready for the practice set?</strong> The exercise for this lesson is “Use matrices to represent data.”</p>
+<ol start="11">
+<li>A bakery sells rolls and buns in two shops. Shop 1 sells 80 rolls and 45 buns a day. Shop 2 sells 60 of each. Rows are the items (rolls, buns) and columns are the shops. Write the matrix.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The first row is rolls: 80, 60. The second row is buns: 45, 60. If you wrote 80, 45 in the first row, you used the shops as rows.</p>
+</details>
+
+<ol start="12">
+<li>In Figure 5(c), a player has a chance of 1/2 to answer a medium question correctly. What is the expected number of points for one medium question?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The two outcomes are equally likely, so take the average of the row: (4 + (−2))/2 = 1 point.</p>
+</details>
+
+<ol start="13">
+<li>A route matrix has the rows 0, 3, 1 and 2, 0, 4 and 1, 5, 0 (rows are starts, columns are ends). Choose all true statements. (a) City 2 has the most routes arriving. (b) City 3 has 5 routes arriving. (c) Six routes leave city 1. (d) There are more routes from 3 to 2 than from 2 to 3.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Choose (a), (b) and (d). The column sums are 3, 8 and 5. The row sums are 4, 6 and 6, so (c) is false: 4 routes leave city 1. For (d), row 3, column 2 is 5 and row 2, column 3 is 4.</p>
+</details>
+
+<ol start="14">
+<li>Find the mistake. In a matrix with followers as rows and followed people as columns, a student sees a 3 in row Ada, column Ben and says: “Ben follows Ada on 3 networks.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The direction is wrong. The row is the follower. Ada follows Ben on 3 networks.</p>
+</details>
+
+<ol start="15">
+<li>A hospital counts how patients move between two wards and home in one week. Rows are where they came from, columns are where they went, both in the order ward A, ward B, home. The matrix has the rows 0, 6, 11 and 2, 0, 9 and 14, 5, 0. How many patients went home, and from which ward did more of them come?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Going home is the third column: 11 + 9 + 0 = 20 patients. More came from ward A (11) than from ward B (9).</p>
+</details>
+
+<ol start="16">
+<li><strong>Mixed review (unit 7, lesson 1).</strong> A route matrix covers 5 cities. What are its dimensions, how many entries does it have, and where are the loops counted?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is 5 × 5 and has 25 entries. The loops are the entries with equal row and column numbers, such as row 3, column 3.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercise for this lesson is <strong>Use matrices to represent data</strong>. If you can do questions 2, 11, 13 and 14 without looking back, you are ready.</p>

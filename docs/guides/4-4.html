@@ -1,0 +1,291 @@
+<p>Lessons 2 and 3 gave you the separate pieces: horizontal asymptotes from the leading terms, and holes, vertical asymptotes and zeros from the factored form. This lesson puts them together to sketch a rational function, and to work like a detective: given only part of a formula, decide which of several graphs could belong to it.</p>
+<p>The one idea behind the whole lesson: <strong>every feature of the graph can be read from the formula. Find the skeleton (asymptotes, zeros, intercept, holes), then join the dots, and any graph that contradicts one feature is ruled out.</strong></p>
+<p><strong>Where you will use this.</strong> Unit 10 reads limits from graphs like these, one feature at a time. In medicine, a dose and effect curve such as E = 100d/(d + 5) is a rational function. People read two features from its graph: the height where it levels off (100, the largest effect) and the dose that gives half of that height (d = 5).</p>
+<p>Figure 1 does all three parts for one function: read the features, draw the skeleton and the curve, and rule out a graph that gets one feature wrong.</p>
+<figure class="fig"><img loading="lazy" src="figs/u4l4-f1.webp" width="1600" height="788" alt="Figure 1. (a) For f(x) = (2x² − 2x − 4)/(x² − 3x − 4): leading terms give y = 2, constant terms give f(0) = 1, and the factored form 2(x − 2)(x + 1)/((x + 1)(x − 4)) gives a hole at x = −1, a vertical asymptote x = 4 and a zero at x = 2. (b) The skeleton and the curve through it. (c) A gray graph with the right asymptotes but y-intercept −1 instead of 1, so it is ruled out."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<ul>
+<li>(a) What is the horizontal asymptote of (6x² + 1)/(2x² − x)?</li>
+<li>(b) What is (4x + 10)/(x² − 5) at x = 0?</li>
+<li>(c) Is (x − 2)/(x + 1) positive or negative at x = 0?</li>
+<li>(d) Factor 2x² − 8.</li>
+</ul>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Here are all four:</p>
+<ul>
+<li>(a) y = 6/2 = 3 (Step 1).</li>
+<li>(b) 10/(−5) = −2 (Step 2).</li>
+<li>(c) −2/1 = −2, so negative (Step 3).</li>
+<li>(d) 2(x + 2)(x − 2) (Step 4 factors the same way: common factor first).</li>
+</ul>
+</details>
+
+<h2>Step 1. Background: the features you already know how to find</h2>
+<p>A quick review of lessons 2 and 3, since this lesson uses all of it.</p>
+<ul>
+<li><strong>Horizontal asymptote:</strong> compare the leading terms of the top and bottom. Equal degrees give y = (ratio of leading coefficients); a bigger bottom gives y = 0; a bigger top gives none.</li>
+<li><strong>Holes:</strong> factor and cancel. A factor that cancels completely from the bottom gives a hole.</li>
+<li><strong>Vertical asymptotes:</strong> factors still on the bottom after cancelling.</li>
+<li><strong>Zeros:</strong> factors still on the top after cancelling.</li>
+</ul>
+<p><strong>Quick check.</strong> Which feature needs only the leading terms? Which ones need the factored form?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The horizontal asymptote needs only the leading terms. Holes, vertical asymptotes and zeros need the factored form.</p>
+</details>
+
+<h2>Step 2. Background: the y-intercept</h2>
+<p>The <strong>y-intercept</strong> is where the graph crosses the y-axis, which is where x = 0. To find it, evaluate f(0). Every term with an x in it becomes 0, so only the constant terms survive:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mtext>constant term of top</mtext><mtext>constant term of bottom</mtext></mfrac></mrow><annotation encoding="application/x-tex">f(0) = \frac{\text{constant term of top}}{\text{constant term of bottom}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">constant term of bottom</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">constant term of top</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>If the bottom’s constant is 0, then f(0) is undefined and the graph has no y-intercept.</p>
+<p><strong>Quick check.</strong> Find the y-intercept of (x² + 3x − 8)/(5x − 2).</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>At x = 0 only the constants are left: −8/(−2) = 4. The graph crosses the y-axis at (0, 4).</p>
+</details>
+
+<h2>Step 3. Background: test points and sign charts</h2>
+<p>Between its zeros and vertical asymptotes, a rational function cannot change sign: to go from positive to negative it would have to pass through 0 (a zero) or jump across a break (an asymptote). So the zeros and asymptotes split the x-axis into intervals, and <strong>one test value in each interval</strong> tells you whether the graph is above or below the axis there. A diagram of this is called a <strong>sign chart</strong> (Figure 3 below shows one).</p>
+<p>Plugging in test values is also how you tell which way a branch goes next to a vertical asymptote: up toward +∞ or down toward −∞.</p>
+<p><strong>Quick check.</strong> A function has one zero, at x = 1, and one vertical asymptote, at x = 4. How many test points do you need for its signs?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Three: one to the left of 1, one between 1 and 4, and one to the right of 4.</p>
+</details>
+
+<h2>Step 4. Worked example: sketching from the formula</h2>
+<p>Sketch</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn><mi>x</mi><mo>−</mo><mn>81</mn></mrow><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>54</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{3x^2 - 18x - 81}{6x^2 - 54}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2604em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">54</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">18</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">81</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><strong>Horizontal asymptote.</strong> Both top and bottom have degree 2. The ratio of leading coefficients is 3/6 = 1/2, so <strong>y = 1/2</strong>. (Dividing every term by x² confirms it: (3 − 18/x − 81/x²)/(6 − 54/x²) → 3/6.)</p>
+<p><strong>Factor.</strong> Take out the common factors first, then factor what is left:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>27</mn><mo stretchy="false">)</mo></mrow><mrow><mn>6</mn><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>9</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mrow><mn>6</mn><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{3(x^2 - 6x - 27)}{6(x^2 - 9)} = \frac{3(x-9)(x+3)}{6(x-3)(x+3)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4271em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">9</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">6</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">27</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">9</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>(For x² − 6x − 27 you want two numbers multiplying to −27 and adding to −6: −9 and 3. The bottom is a difference of squares.)</p>
+<p><strong>Cancel.</strong> (x + 3) cancels and 3/6 = 1/2:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>9</mn></mrow><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>x</mi><mo mathvariant="normal">≠</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(x) = \frac{x - 9}{2(x - 3)}, \quad x \neq -3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">3</span></span></span></span></span></div>
+<p><strong>Read off the features.</strong></p>
+<ul>
+<li><strong>Hole</strong> at x = −3. Height: (−3 − 9)/(2(−3 − 3)) = −12/(−12) = 1. So the hole is at (−3, 1).</li>
+<li><strong>Vertical asymptote</strong> x = 3, from the leftover (x − 3) on the bottom.</li>
+<li><strong>Zero</strong> at x = 9.</li>
+<li><strong>y-intercept:</strong> f(0) = (−81)/(−54) = 3/2. (The reduced form agrees: (−9)/(2·(−3)) = 3/2.)</li>
+</ul>
+<p>Plot these to get the skeleton (Figure 2a). The finished sketch in Figure 2b comes from the sign check below.</p>
+<figure class="fig"><img loading="lazy" src="figs/u4l4-f2.webp" width="1600" height="917" alt="Figure 2. Two panels. (a) The skeleton for f(x) = (x − 9)/(2(x − 3)): dashed asymptotes x = 3 and y = 1/2, the zero (9, 0), the y-intercept (0, 3/2) and the hole (−3, 1). (b) The finished graph through those points."></figure>
+
+<p><strong>Signs.</strong> The zero (9) and the asymptote (3) cut the line into three intervals. Test one value in each (Figure 3):</p>
+<ul>
+<li>x = 0: f = 3/2, positive.</li>
+<li>x = 5: (5 − 9)/(2·2) = −4/4 = −1, negative.</li>
+<li>x = 11: (11 − 9)/(2·8) = 2/16 = 1/8, positive.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="figs/u4l4-f3.webp" width="1204" height="473" alt="Figure 3. Sign chart for (x − 9)/(2(x − 3)): positive left of 3, negative between 3 and 9, positive right of 9."></figure>
+
+<p>So just left of 3 the graph is positive and must shoot <strong>up</strong>; just right of 3 it is negative and must plunge <strong>down</strong>. Far left it is above the x-axis approaching 1/2; between 3 and 9 it is below; after 9 it rises back toward 1/2 from below. Join everything with smooth curves, leaving a gap at the hole (Figure 2b).</p>
+<p><strong>Watch it move: build the sketch.</strong> Asymptotes first, then the points, then the signs, and only then the curve.</p>
+<div class="anim" data-id="u4l4_build" data-title="Sketching (x − 9)/(2(x − 3)) with a hole at (−3, 1), step by step"></div>
+
+<p><strong>Quick check.</strong> Does the graph in this example ever cross its horizontal asymptote y = 1/2? Set (x − 9)/(2(x − 3)) equal to 1/2 and see.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Multiplying both sides by 2(x − 3) gives x − 9 = x − 3, so −9 = −3. That is never true, so this graph never crosses y = 1/2.</p>
+</details>
+
+<h2>Step 5. Matching graphs to partial formulas</h2>
+<p>Many questions in this lesson hide most of the formula and show you four graphs. The trick is to find the <strong>one feature you can compute</strong> from what is given, then rule out every graph that gets it wrong.</p>
+<p><strong>Watch it move: rule graphs out.</strong> Each clue from the formula crosses off any graph that disagrees with it.</p>
+<div class="anim" data-id="u4l4_elim" data-title="Matching (2x² − 2x − 4)/(x² − 3x − 4) to one of four graphs"></div>
+
+<p><strong>Clue type 1: the constant terms give the y-intercept.</strong></p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><msup><mi>x</mi><mi>n</mi></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mn>12</mn></mrow><mrow><mi>c</mi><msup><mi>x</mi><mi>m</mi></msup><mo>+</mo><mi>d</mi><mi>x</mi><mo>+</mo><mn>12</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{a x^n + bx + 12}{c x^m + dx + 12}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5904em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">12</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">12</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>You know nothing about a, b, c, d, n or m. But at x = 0 every term with x vanishes, so f(0) = 12/12 = 1. The correct graph must cross the y-axis at 1. A graph crossing at 2, at −1, or not at all (an asymptote along the y-axis) is ruled out.</p>
+<p><strong>Clue type 2: the leading terms give the horizontal asymptote.</strong></p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>c</mi><mi>x</mi><mo>+</mo><mi>d</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{-x^2 + ax + b}{x^2 + cx + d}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2604em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">c</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">d</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>The leading terms are −x² and x², so f(x) → −x²/x² = −1 at both ends. The correct graph must level off at <strong>y = −1</strong>. Graphs leveling off at y = 2 or y = 0 are out. Watch the sign: the leading coefficient on top is −1, not 1.</p>
+<p><strong>Clue type 3: the denominator gives the breaks.</strong></p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{g(x)}{x^2 - x - 6} = \frac{g(x)}{(x-3)(x+2)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>where g is some unknown polynomial. f is undefined at x = 3 and x = −2. So the correct graph must show <strong>a break at both</strong>: each is either a vertical asymptote or a hole (a hole if g happens to share that factor). Rule out any graph that is defined at x = 3 or at x = −2, and any graph with an asymptote somewhere else, like x = 4 or x = 6. The graph with an asymptote at x = −2 and a hole at x = 3 fits; it just means g contains a factor of (x − 3).</p>
+<p><strong>Clue type 4: the numerator gives candidate zeros, but only candidates.</strong></p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>18</mn></mrow><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{2x^2 - 18}{g(x)} = \frac{2(x+3)(x-3)}{g(x)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4271em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">18</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>The top is zero at x = 3 and x = −3. It is tempting to demand zeros at both. But depending on g, each of these could turn out to be a zero, a hole, or even a vertical asymptote (Figure 4):</p>
+<ul>
+<li>if g has neither factor, both are zeros;</li>
+<li>if g has one copy of (x + 3), that cancels and x = −3 becomes a hole;</li>
+<li>if g has (x + 3)², one copy survives on the bottom and x = −3 becomes a vertical asymptote.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="figs/u4l4-f4.webp" width="1600" height="813" alt="Figure 4. Three graphs with the same numerator 2(x + 3)(x − 3): with zeros at −3 and 3; with a zero at 3 and a hole at −3; with a zero at 3 and a vertical asymptote at −3."></figure>
+
+<p>What the numerator does guarantee is that <strong>something</strong> special happens at each of x = 3 and x = −3. A graph with no zero, hole or asymptote at x = −3 (one that passes smoothly through some nonzero height there), or one whose zeros are at ±6 instead, is ruled out. The graph with a zero at 3 and a vertical asymptote at −3 fits the third pattern.</p>
+<p><strong>Quick check.</strong> f(x) = (−4x² + ax + 10)/(2x² + bx − 5). You do not know a and b. Which two features can you still find?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The leading terms give the horizontal asymptote y = −4/2 = −2. The constants give the y-intercept, 10/(−5) = −2.</p>
+</details>
+
+<blockquote>
+<p><strong>Watch out: a break can be a hole.</strong> If the bottom is zero at x = 3, the graph must break there, but the break can be a vertical asymptote or a hole. Do not rule out a graph because it shows a hole.</p>
+</blockquote>
+<h2>Step 6. The practice set: Graphs of rational functions</h2>
+<p>The exercise shows a rational function, often only partly specified, and asks which graph could be its graph (dashed lines mark asymptotes). Work through the clues in this order, stopping when only one graph is left:</p>
+<ol>
+<li><strong>y-intercept:</strong> evaluate f(0) from the constant terms.</li>
+<li><strong>Horizontal asymptote:</strong> compare leading terms (keep their signs).</li>
+<li><strong>Breaks:</strong> factor the denominator; the graph must break at each root, with an asymptote or a hole.</li>
+<li><strong>Zeros:</strong> factor the numerator; remember each root is only a candidate zero.</li>
+<li>If you still need to decide between graphs, test the sign of f at a convenient x.</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p>Each question hides part of the formula and shows four graphs. Compute what you can, then cross out graphs. These examples have their own numbers.</p>
+<p><strong>6a. Leading terms and constants.</strong> Which graph in Figure 5 could be the graph of this function? The numbers a and b are unknown.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>x</mi><mo>−</mo><mn>12</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>−</mo><mn>6</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{3x^2 + ax - 12}{x^2 + bx - 6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2604em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">12</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>The leading terms give 3x²/x² = 3, so the graph must level off at y = 3. That crosses out C (height 1) and D (height −3). The constants give f(0) = −12/(−6) = 2. That crosses out B, which crosses the y-axis at −2. Only A is left.</p>
+<figure class="fig"><img loading="lazy" src="figs/u4l4-f5.webp" width="1600" height="717" alt="Figure 5. Four graphs for f(x) = (3x² + ax − 12)/(x² + bx − 6). A levels off at 3 and crosses the y-axis at 2. B levels off at 3 and crosses at −2. C levels off at 1 and crosses at 2. D levels off at −3 and crosses at 2. Dashed orange lines show the heights and red dots show the crossings."></figure>
+
+<p><strong>6b. Only the top is known.</strong> f(x) = (x² − 16)/g(x), and g is an unknown polynomial. Which description could fit?</p>
+<ul>
+<li>(A) The graph passes smoothly through (4, 3).</li>
+<li>(B) There is a hole at x = 4 and a zero at x = −4.</li>
+<li>(C) The only zeros are x = 2 and x = −2.</li>
+</ul>
+<p>The top is (x + 4)(x − 4), so something special must happen at 4 and at −4: a zero, a hole or a vertical asymptote. In (A) nothing special happens at 4. In (C) nothing happens at 4 or −4. Only (B) fits. It means that g has a factor (x − 4).</p>
+<p><strong>6c. Only the bottom is known.</strong> f(x) = g(x)/(x² + x − 12), and g is an unknown polynomial. Which description could fit?</p>
+<ul>
+<li>(A) A vertical asymptote at x = −4 and a hole at x = 3.</li>
+<li>(B) Vertical asymptotes at x = 4 and x = −3.</li>
+<li>(C) A vertical asymptote at x = 3, and a smooth curve through x = −4.</li>
+</ul>
+<p>The bottom is (x + 4)(x − 3), so the graph must break at −4 and at 3, and nowhere else. (B) has the signs turned around, and (C) has no break at −4. Only (A) fits.</p>
+<h2>Summary</h2>
+<ul>
+<li>To sketch: find the horizontal asymptote, factor and cancel, mark holes, vertical asymptotes, zeros and the y-intercept, then use test points between the zeros and asymptotes to decide where the graph is above or below the axis.</li>
+<li>f(0) = (constant on top)/(constant on bottom) gives the y-intercept.</li>
+<li>Every root of the denominator is a break in the graph: an asymptote or a hole.</li>
+<li>Every root of the numerator is a candidate zero, but can become a hole or an asymptote if the bottom shares that factor.</li>
+<li>With partial formulas, compute whatever feature you can and eliminate graphs that contradict it.</li>
+</ul>
+<h2>Check yourself</h2>
+<ol>
+<li>List the asymptotes, zero and y-intercept of (2x − 4)/(x + 1).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Vertical asymptote x = −1. Horizontal asymptote y = 2/1 = 2. Zero at x = 2. y-intercept f(0) = −4/1 = −4.</p>
+</details>
+
+<ol start="2">
+<li>f(x) = (ax³ + bx + 6)/(cx² + dx + 3). What is the y-intercept?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>f(0) = 6/3 = 2.</p>
+</details>
+
+<ol start="3">
+<li>f(x) = (4x² + ax + b)/(2x² + cx + d). At what height must the graph level off?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>y = 4/2 = 2.</p>
+</details>
+
+<ol start="4">
+<li>f(x) = g(x)/(x² − 4) for some polynomial g. Could its graph pass smoothly through the point (2, 5)?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. x² − 4 = (x − 2)(x + 2) is zero at x = 2, so f is undefined there. The graph must have a hole or a vertical asymptote at x = 2.</p>
+</details>
+
+<ol start="5">
+<li>f(x) = (x² − 1)/g(x). Must x = 1 be a zero of f?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. If g has a factor of (x − 1), it could be a hole, or a vertical asymptote if g has (x − 1) more than once.</p>
+</details>
+
+<ol start="6">
+<li>For (x + 2)/(x − 1), is the graph above or below the x-axis between x = −2 and x = 1?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Test x = 0: 2/(−1) = −2. Below.</p>
+</details>
+
+<ol start="7">
+<li>Find the hole of (x² − 4)/(x² − x − 2).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>(x − 2)(x + 2)/((x − 2)(x + 1)) = (x + 2)/(x + 1) for x ≠ 2. The hole is at x = 2, height 4/3: the point (2, 4/3).</p>
+</details>
+
+<ol start="8">
+<li>f(x) = (x² − x − 2)/g(x) for an unknown polynomial g. At which of these must something special happen: −2, −1, 1, 2? Choose all that apply.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>At −1 and 2. The top is (x − 2)(x + 1), so each of these is a zero, a hole or a vertical asymptote.</p>
+</details>
+
+<ol start="9">
+<li>At what height does (5 − 2x²)/(x² + 4x + 1) level off, and where does it cross the y-axis?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It levels off at −2/1 = −2, because the leading term on top is −2x². It crosses the y-axis at 5/1 = 5.</p>
+</details>
+
+<ol start="10">
+<li>Find the hole, the vertical asymptote, the zero, the y-intercept and the horizontal asymptote of (x² − x − 6)/(x² − 4).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Factored, it is (x − 3)(x + 2)/((x − 2)(x + 2)) = (x − 3)/(x − 2), x ≠ −2. The hole is at (−2, 5/4), the vertical asymptote is x = 2, the zero is x = 3, the y-intercept is −6/(−4) = 3/2, and the horizontal asymptote is y = 1.</p>
+</details>
+
+<ol start="11">
+<li>In question 10, does the graph go up or down just to the right of x = 2, and just to the left?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Test one point on each side. At x = 2.5 the value is −0.5/0.5 = −1, so just right of 2 the graph plunges down. At x = 1 the value is −2/(−1) = 2, so just left of 2 it shoots up.</p>
+</details>
+
+<ol start="12">
+<li>Find the mistake. “f(x) = g(x)/(x² − 9), so the graph must have vertical asymptotes at both 3 and −3. A graph with a hole at 3 is wrong.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The graph must break at 3 and −3, but a hole is a break too. If g has a factor (x − 3), it cancels and x = 3 is a hole.</p>
+</details>
+
+<ol start="13">
+<li><strong>Mixed review (lesson 3).</strong> Is x = 1 a zero, a hole or a vertical asymptote of (x² − 1)/(x² − 2x + 1)?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A vertical asymptote. Factored, it is (x + 1)(x − 1)/((x − 1)(x − 1)) = (x + 1)/(x − 1). One copy of (x − 1) is left on the bottom.</p>
+</details>
+
+<p><strong>Ready for the practice set?</strong> The exercise for this lesson is “Graphs of rational functions.”</p>

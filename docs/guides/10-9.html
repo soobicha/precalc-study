@@ -1,0 +1,406 @@
+<p>A function is continuous at a point when its graph passes through that point without a break: you could trace it without lifting your pencil. This lesson looks at the ways a graph can break, sorts them into three main types, and explains each type with one-sided limits. That connection is what makes the types more than pictures: it lets you classify a break from a formula as well as from a graph.</p>
+<p>The one idea behind the whole lesson: <strong>look at the two one-sided limits. Unbounded means asymptotic; two different numbers means a jump; the same number but the wrong value (or no value) at the point means removable.</strong></p>
+<p><strong>Where you will use this.</strong> Lesson 12 repairs the removable kind, and lesson 13 studies the kind with an asymptote. In calculus, a break of any kind means that the graph has no slope at that point. Breaks also carry meaning in real data. A jump in a graph over time often means that something changed at that moment, such as a new rule or a new way of counting, while a single missing or odd value is usually just one bad reading.</p>
+<p>Figure 1 shows the three answers side by side, all at x = 3. In each graph the blue part of the curve comes in from the left and the red part from the right, with arrows pointing toward 3. Read what each colour heads for, then look for the solid dot, and the type follows.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l9-f1.webp" width="1600" height="916" alt="Figure 1. Three small graphs, each breaking at x = 3, with the curve left of 3 in blue and right of 3 in red. (a) Asymptotic: beside a dashed vertical line at x = 3, the blue part falls without bound and the red part rises without bound. (b) Jump: the blue part heads for an open circle at height 3.5 and the red part heads for a solid dot at height 1. (c) Removable: both parts head for an open circle at height 2, while a solid dot sits at (3, 4). A gray card under each graph states the two one-sided limits and the type."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step or lesson that covers it.</p>
+<p>(a) As x approaches 2, f(x) heads for 4 from the left and for 4 from the right, and f(2) = 7. What is the limit at 2?</p>
+<p>(b) At x = 5 a graph has only an open circle. What is f(5)?</p>
+<p>(c) Find the limit of (x² − 4)/(x − 2) as x approaches 2.</p>
+<p>(d) Substituting x = 1 into a fraction gives 3/0. What does the graph do near x = 1?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>All four answers, with the place to read if one was hard:</p>
+<p>(a) The limit is 4, because both sides agree. The value 7 plays no part. See Step 1.</p>
+<p>(b) It is undefined. An open circle marks a missing point. See Step 2.</p>
+<p>(c) (x − 2)(x + 2)/(x − 2) = x + 2 for x ≠ 2, so the limit is 4. See lesson 6.</p>
+<p>(d) It shoots up or down along a vertical asymptote at x = 1. See lesson 5, Step 5.</p>
+</details>
+
+<h2>Step 1. One-sided limits, again</h2>
+<p>The limit from the left uses only inputs below c, and the limit from the right only inputs above c. They are written with a small minus or plus sign after the c:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mi>c</mi><mo>−</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>  (from the left)</mtext><mspace width="2em"/><mspace width="2em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mi>c</mi><mo>+</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>  (from the right)</mtext></mrow><annotation encoding="application/x-tex">\lim_{x\to c^-}f(x)\ \ \text{(from the left)}\qquad\qquad \lim_{x\to c^+}f(x)\ \ \text{(from the right)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord text"><span class="mord">(from the left)</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace"> </span><span class="mspace"> </span><span class="mord text"><span class="mord">(from the right)</span></span></span></span></span></span></div>
+<p>The two-sided limit exists exactly when both one-sided limits exist and are the same number. Each one-sided limit can fail in its own way: the values may head to a number, or grow without bound, upward or downward. Growing without bound is called <strong>unbounded</strong>. An unbounded limit does not exist, because the values approach no number. You will sometimes see it written with the symbol ∞ as shorthand; lesson 13 makes that precise.</p>
+<h2>Step 2. Reading the marks on a graph</h2>
+<p>Graphs in this lesson use three marks.</p>
+<ul>
+<li>An <strong>open circle</strong> is a point that is missing from the graph: the curve comes right up to it, but the function does not take that value there.</li>
+<li>A <strong>solid dot</strong> is an actual value of the function. If a solid dot sits at x = c, its height is f(c), even when it floats away from the rest of the curve.</li>
+<li>A <strong>dashed vertical line</strong> marks a vertical asymptote, which the curve approaches but never reaches.</li>
+</ul>
+<p>To read f(c), look for the solid dot above or below x = c. If there is only an open circle, or nothing at all, then f(c) is undefined. To read a one-sided limit, follow the curve toward x = c from that side and note the height it approaches, open circle or not.</p>
+<h2>Step 3. What continuous at a point means</h2>
+<p>The informal test: a function is continuous at x = c if you can trace its graph through x = c without lifting your pencil. The precise version, which lesson 10 develops, uses limits:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mtext> is continuous at </mtext><mi>c</mi><mspace width="1em"/><mtext>means</mtext><mspace width="1em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>c</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f\text{ is continuous at }c\quad\text{means}\quad \lim_{x\to c}f(x)=f(c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.45em;vertical-align:-0.7em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord text"><span class="mord"> is continuous at </span></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">means</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mathnormal mtight">c</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span></div>
+<p>This one equation packs in three requirements:</p>
+<ol>
+<li>f(c) is defined (there is a solid dot);</li>
+<li>the two-sided limit exists (both sides approach the same number);</li>
+<li>the two are equal (the dot sits exactly where the curve is heading).</li>
+</ol>
+<p>A <strong>discontinuity</strong> at c is any failure of these. The three types below are three different ways to fail.</p>
+<p><strong>Quick check.</strong> Is each function continuous at 2? (a) The limit at 2 is 5 and f(2) = 5. (b) The limit at 2 is 5 and f(2) = 0. (c) The limit at 2 is 5 and f(2) is undefined.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only (a). In (b) the value is in the wrong place, and in (c) there is no value. Each function has a limit, but continuity needs the limit and the value to match.</p>
+</details>
+
+<h2>Step 4. Removable (point) discontinuities</h2>
+<p>Figure 2 shows one example of each type, this time with formulas. Start with graph (a).</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l9-f2.webp" width="1600" height="717" alt="Figure 2. Three graphs. (a) The line y = x + 1 with an open circle at (1, 2), the graph of (x squared minus 1) over (x minus 1). (b) A line rising to a solid dot at (1, 2), and a parabola starting at an open circle at (1, −2) and rising to the right. (c) The curve y = 1 over (x minus 2) squared, rising without bound on both sides of a dashed vertical line at x = 2."></figure>
+
+<p>Graph (a) is y = (x² − 1)/(x − 1). For x ≠ 1 it equals x + 1, because x² − 1 = (x − 1)(x + 1). So the graph is the line y = x + 1 with a single point missing. From both sides the values approach 2, so the two-sided limit is 2. But f(1) is undefined (0/0), so requirement 1 of Step 3 fails.</p>
+<p>The second way to get this type: the hole is there, but the function has a value somewhere else. Take g(x) = x + 1 for x ≠ 1 and g(1) = 5. The limit at 1 is still 2, but the value is 5, so requirement 3 fails. On a graph you see an open circle on the curve and a solid dot floating above it.</p>
+<p>Both cases share the same signature: <strong>the two-sided limit exists, but the function value is missing or different.</strong> This is called a <strong>removable</strong> discontinuity (also a point discontinuity), because changing a single value, to make f(1) = 2, would repair it. Lesson 12 does exactly that.</p>
+<p><strong>Watch it move: a hole, then a floating dot, then the repair.</strong> Both sides head for 2; moving one value fixes the graph.</p>
+<div class="anim" data-id="u10l9_remov" data-title="(x² − 1)/(x − 1) has a hole at (1, 2); g(1) = 5 floats above; moving it to 2 repairs the graph."></div>
+
+<p><strong>Quick check.</strong> What type of discontinuity does (x² − x − 6)/(x − 3) have at x = 3? Which value at 3 would repair it?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The top is (x − 3)(x + 2), so near 3 the function equals x + 2 and its limit is 5. At 3 itself it is undefined. The discontinuity is removable, and setting the value at 3 to 5 repairs it.</p>
+</details>
+
+<h2>Step 5. Jump discontinuities</h2>
+<p>Graph (b) of Figure 2 is a function in two pieces: f(x) = x + 1 for x ≤ 1, and f(x) = x² − 3 for x &gt; 1.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>−</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn><mspace width="2em"/><mspace width="2em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>+</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to1^-}f(x)=1+1=2\qquad\qquad \lim_{x\to1^+}f(x)=1-3=-2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">1</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span></span></div>
+<p>Both one-sided limits are numbers, but different numbers, so the two-sided limit does not exist. To trace the graph you must lift your pencil and jump from height 2 down to −2. This is a <strong>jump</strong> discontinuity: <strong>both one-sided limits exist, but they disagree.</strong></p>
+<p>The solid dot at (1, 2) does not change anything. Wherever the value f(1) is placed, on the left piece, on the right piece, or somewhere else, the two sides still disagree, so it is still a jump. That is also why a jump cannot be removed by changing one value.</p>
+<p><strong>Watch it move: a jump that no dot can fix.</strong> The sides head for 2 and −2, wherever f(1) sits.</p>
+<div class="anim" data-id="u10l9_jump" data-title="Left limit 2, right limit −2, and the value f(1) moved around: still a jump."></div>
+
+<p>Jumps also come from formulas with absolute values. For |x − 2|/(x − 2): when x &gt; 2, the top equals the bottom and the expression is 1; when x &lt; 2, the top is −(x − 2) and the expression is −1. The one-sided limits are −1 and 1, a jump at x = 2.</p>
+<p><strong>Quick check.</strong> A function p has the rule x + 3 for x &lt; 0 and the rule 2 to the power x for x ≥ 0. What happens at x = 0?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the left the limit is 3. From the right it is 2⁰ = 1. Two different numbers mean a jump, down by 2.</p>
+</details>
+
+<h2>Step 6. Asymptotic (infinite) discontinuities</h2>
+<p>Graph (c) of Figure 2 is y = 1/(x − 2)². Near x = 2 the bottom is a tiny positive number, so the values grow without bound on both sides, and the graph runs up along the vertical asymptote x = 2. Neither one-sided limit exists as a number. This is an <strong>asymptotic</strong> (or infinite) discontinuity: <strong>at least one one-sided limit is unbounded.</strong></p>
+<p>The two sides need not go the same way. For 1/(x − 2), the left side falls without bound and the right side rises. It also only takes one side. If f(x) = x + 2 for x ≤ 0 and f(x) = 1/x for x &gt; 0, the left limit at 0 is 2, a perfectly good number, but the right side is unbounded, so the discontinuity at 0 is asymptotic.</p>
+<p>For fractions, the usual source is a bottom that is 0 while the top is not. Near such an input the top stays close to a fixed number other than 0 while the bottom shrinks toward 0, and dividing by smaller and smaller numbers makes the size grow without bound: 3/0.01 = 300 and 3/0.0001 = 30,000. This is called the nonzero over 0 case.</p>
+<p><strong>Watch it move: three asymptotic breaks.</strong> Both sides climbing, sides going opposite ways, and one good side with one unbounded side.</p>
+<div class="anim" data-id="u10l9_asym" data-title="1/(x − 2)², 1/(x − 2), and x + 2 joined to 1/x at 0."></div>
+
+<blockquote>
+<p><strong>Watch out: one unbounded side is enough.</strong> If one side heads for a number and the other side shoots off, the discontinuity is asymptotic, not a jump. A jump needs a number on both sides. Practice questions often call this type an <strong>infinite</strong> discontinuity. It is the same thing.</p>
+</blockquote>
+<p><strong>Quick check.</strong> What type of discontinuity does (x + 1)/(x − 5) have at x = 5?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Substituting gives 6/0, a nonzero number over 0. The values grow without bound near 5, so the discontinuity is asymptotic (infinite).</p>
+</details>
+
+<h2>Step 7. Classifying from a graph</h2>
+<p>Figure 3 shows one function with a break at three inputs. Go through each one with the one-sided limits.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l9-f3.webp" width="1600" height="1051" alt="Figure 3. Graph of a function f. A line rises from the lower left to a solid dot at (−2, 2). From an open circle at about (−2, −1.6) a curve rises slowly through an open circle at (1, −1), with a separate solid dot at (1, 1), and then shoots upward next to a dashed vertical line at x = 3. To the right of the dashed line, a curve comes up from far below and levels off just under y = 1."></figure>
+
+<ul>
+<li><strong>At x = −2.</strong> From the left the line approaches 2, and the solid dot says f(−2) = 2. From the right the curve starts at the open circle, at a height of about −1.6. Two different numbers: a <strong>jump</strong>.</li>
+<li><strong>At x = 1.</strong> From both sides the curve approaches the open circle at height −1, so the two-sided limit is −1. But the solid dot says f(1) = 1. The limit exists and the value is wrong: <strong>removable</strong>.</li>
+<li><strong>At x = 3.</strong> From the left the curve rises without bound; from the right it falls without bound. At least one side is unbounded (here both): <strong>asymptotic</strong>.</li>
+</ul>
+<p>Everywhere else the graph is unbroken, so f is continuous there.</p>
+<p>Figure 4 turns this reasoning into a fixed order of questions. Asking about unboundedness first, and the value f(c) last, avoids the most common mix-ups.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l9-f4.webp" width="1600" height="1042" alt="Figure 4. A flowchart. Start: find both one-sided limits at x = c. Question 1: is either one unbounded? Yes leads to asymptotic discontinuity. No leads to question 2: are they the same number? No leads to jump discontinuity. Yes leads to question 3: is f(c) defined and equal to that number? Yes leads to continuous at c; no leads to removable discontinuity."></figure>
+
+<p><strong>Quick check.</strong> At some input the left side of a graph heads for height 4, the right side heads for height 4, and there is a solid dot at height 4. What type of discontinuity is it?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>None. Both sides and the value agree, so the function is continuous there. A sharp corner at that point would not change this.</p>
+</details>
+
+<h2>Step 8. Classifying from a formula</h2>
+<p>With a formula you find the one-sided limits with three familiar moves: substitute when the expression has a value at the point; factor and cancel when substituting gives 0/0; and read nonzero over 0 as unbounded.</p>
+<p><strong>Fractions.</strong> Take (x² − x − 2)/(x² − 4). The bottom is 0 at x = 2 and at x = −2, so those are the only candidates. Factor:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^2-x-2}{x^2-4}=\frac{(x-2)(x+1)}{(x-2)(x+2)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.2604em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<ul>
+<li>At x = 2, the factor (x − 2) cancels, leaving (x + 1)/(x + 2), which approaches 3/4. The limit exists, but the original fraction is undefined at 2: <strong>removable</strong>.</li>
+<li>At x = −2, the bottom is still 0 after cancelling, and the top is −2 + 1 = −1, not 0. Nonzero over 0 means unbounded: <strong>asymptotic</strong>.</li>
+</ul>
+<p>The rule of thumb for fractions: a factor that cancels leaves a removable discontinuity; a zero of the bottom that survives cancelling gives an asymptotic one.</p>
+<p><strong>Watch it move: classifying from the formula.</strong> The cancelled factor leaves a hole; the surviving zero of the bottom leaves an asymptote.</p>
+<div class="anim" data-id="u10l9_formula" data-title="(x² − x − 2)/(x² − 4): removable at 2, asymptotic at −2."></div>
+
+<p><strong>Functions in pieces.</strong> Find each side’s limit from its own piece. For p(x) = 2x − 1 when x &lt; 3 and p(x) = x + 2 when x ≥ 3, the left limit is 2(3) − 1 = 5 and the right limit is 3 + 2 = 5, and p(3) = 5. Everything agrees, so p is continuous at 3, even though it is built from two pieces. For q(x) = x² when x &lt; 2 and q(x) = 3x − 1 when x ≥ 2, the left limit is 4 and the right limit is 5: a jump.</p>
+<p><strong>Beyond the three types.</strong> A few functions break in a way that fits none of them. Near 0, 1/x grows without bound, so sin(1/x) runs through whole waves faster and faster, swinging between −1 and 1. Neither one-sided limit exists, yet the values stay bounded. This is sometimes called an oscillating discontinuity. The practice set sticks to the three main types.</p>
+<p><strong>Quick check.</strong> Classify both discontinuities of (x − 1)/(x² − 3x + 2).</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The bottom factors as (x − 1)(x − 2). At x = 1 the factor cancels, and 1/(x − 2) heads for −1, so that one is removable. At x = 2 the factor stays on the bottom and the top is 1, so that one is asymptotic.</p>
+</details>
+
+<h2>Step 9. The practice set</h2>
+<p>The practice set for this lesson is called classify discontinuities. Most problems show a graph and ask for the type at a given input, or ask which of several inputs has a given type. A routine:</p>
+<ol>
+<li>Put a finger on the graph just left of the input and slide toward it; note the height approached, or that it runs off the screen. Repeat from the right.</li>
+<li>Follow Figure 4: unbounded on either side means asymptotic; two different heights means jump; the same height means look at the solid dot.</li>
+<li>With the same height on both sides: a solid dot exactly there means continuous; no dot, or a dot at another height, means removable.</li>
+<li>Ignore how the graph looks far from the input. Only the immediate neighborhood counts.</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l9-f5.webp" width="1600" height="854" alt="Figure 5. A graph g for x from −8 to 8 with four breaks. At x = −4 there is an open circle on the curve at height 2 and a filled dot at height 5. At x = −1 the curve ends at an open circle near height 1.9 and starts again at a filled dot at height −2. At x = 3 there is a dashed vertical asymptote; the curve rises along it on the left and comes from far below on the right. At x = 6 there is an open circle on the curve and no dot."></figure>
+
+<p><strong>9a. Sort the breaks of a graph.</strong> In Figure 5, select the x-values at which g has a removable discontinuity, then those with a jump, then those with an infinite discontinuity.</p>
+<ul>
+<li>At −4 both sides head for the open circle at height 2, and the dot sits at height 5. Removable.</li>
+<li>At −1 the left side heads for about 1.9 and the right side for −2. Jump.</li>
+<li>At 3 both sides are unbounded. Infinite.</li>
+<li>At 6 both sides head for the open circle, and there is no dot. Removable.</li>
+</ul>
+<p>So the answers are −4 and 6, then −1, then 3. In questions like this more than one box can be right, so test every x-value in the list.</p>
+<p><strong>9b. Sort the breaks of a fraction.</strong> Classify the discontinuities of (x² + x − 6)/(x² − 9).</p>
+<p>Factor: (x + 3)(x − 2) over (x + 3)(x − 3). At x = −3 the factor cancels, and (x − 2)/(x − 3) heads for −5/(−6) = 5/6. The limit exists and the value is missing: removable. At x = 3 the top is 1 and the bottom is 0 after cancelling: infinite.</p>
+<p><strong>9c. Sort a function in pieces.</strong> A function m has the rule 2x − 1 for x &lt; 2 and the rule 5 − x² for x &gt; 2, and m(2) = 3. What happens at x = 2?</p>
+<p>From the left the limit is 3, and from the right it is 5 − 4 = 1. These are two different numbers, so it is a jump. The value m(2) = 3 matches the left side, but that does not repair anything.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>One-sided limits</th>
+<th>Function value</th>
+<th>On the graph</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Continuous</td>
+<td>Both exist and are equal</td>
+<td>Equals that limit</td>
+<td>Unbroken</td>
+</tr>
+<tr>
+<td>Removable (point)</td>
+<td>Both exist and are equal</td>
+<td>Missing or different</td>
+<td>A hole, maybe with a dot elsewhere</td>
+</tr>
+<tr>
+<td>Jump</td>
+<td>Both exist, but differ</td>
+<td>Does not matter</td>
+<td>The graph jumps between two heights</td>
+</tr>
+<tr>
+<td>Asymptotic (infinite)</td>
+<td>At least one is unbounded</td>
+<td>Does not matter</td>
+<td>A vertical asymptote</td>
+</tr>
+</tbody></table>
+<p>For fractions: a factor that cancels gives a removable discontinuity, and a zero of the bottom that survives gives an asymptotic one. For pieces: compare the two pieces’ limits at the break, then the value.</p>
+<h2>Check yourself</h2>
+<ol>
+<li>A graph is unbroken near x = 4 except for an open circle at (4, 1) and a solid dot at (4, 3). What type of discontinuity is at x = 4?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Removable. Both sides approach 1, so the limit is 1, but f(4) = 3. Moving that one value to 1 would repair the graph.</p>
+</details>
+
+<ol start="2">
+<li>At x = c, the limit from the left is 5, the limit from the right is 2, and f(c) = 5. What type?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Jump. The one-sided limits are both numbers but differ, so the two-sided limit does not exist. That f(c) matches the left side does not help.</p>
+</details>
+
+<ol start="3">
+<li>At x = c, the limit from the left is 3, and from the right the values grow without bound. What type?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Asymptotic. One unbounded side is enough, even though the left side behaves well.</p>
+</details>
+
+<ol start="4">
+<li>Classify the discontinuity of (x² − 9)/(x − 3) at x = 3.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Removable. Factoring gives (x − 3)(x + 3)/(x − 3) = x + 3 for x ≠ 3, so the limit is 6, but the function is undefined at 3.</p>
+</details>
+
+<ol start="5">
+<li>Classify the discontinuities of (x + 1)/(x² − 1) at x = −1 and at x = 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Factor the bottom: x² − 1 = (x − 1)(x + 1). The factor x + 1 cancels, leaving 1/(x − 1). At x = −1 that approaches 1/(−2) = −½, so the break there is removable. At x = 1 the bottom is still 0 and the top is 1: asymptotic.</p>
+</details>
+
+<ol start="6">
+<li>Classify the discontinuity of (x − 4)/|x − 4| at x = 4.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Jump. For x &gt; 4 the expression is 1; for x &lt; 4 the bottom is −(x − 4) and the expression is −1. The one-sided limits are −1 and 1.</p>
+</details>
+
+<ol start="7">
+<li>A function p equals x² for x &lt; 2 and 3x − 1 for x ≥ 2. Is p continuous at 2? If not, what type of discontinuity?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Not continuous: a jump. From the left, x² approaches 4. From the right, 3x − 1 approaches 3(2) − 1 = 5. Two different numbers.</p>
+</details>
+
+<ol start="8">
+<li>A function m equals 2x + 1 for x &lt; 1, equals 5 at x = 1, and equals x² + 2 for x &gt; 1. Classify what happens at x = 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Removable. From the left, 2(1) + 1 = 3; from the right, 1 + 2 = 3. The limit is 3, but m(1) = 5.</p>
+</details>
+
+<ol start="9">
+<li>A function n equals x + 2 for x ≤ 0 and 1/x for x &gt; 0. Classify what happens at x = 0.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Asymptotic. The left limit is 0 + 2 = 2, but from the right 1/x grows without bound. One unbounded side is enough.</p>
+</details>
+
+<ol start="10">
+<li>What type of discontinuity does tan x have at x = π/2?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Asymptotic. tan x = sin x/cos x, and at π/2 (that is, 90°) sin = 1 while cos = 0. Nonzero over 0: the values grow without bound, upward from the left and downward from the right.</p>
+</details>
+
+<ol start="11">
+<li>True or false: if f(c) is undefined, the discontinuity at c must be removable.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>False. A missing value can come with any type. For example, 1/(x − 2) is undefined at 2, and the discontinuity there is asymptotic. The type is decided by the one-sided limits first, and only then by the value.</p>
+</details>
+
+<ol start="12">
+<li>Why can a jump discontinuity never be removed by changing or adding one function value?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Changing one value does not change the limits from the left and the right, which only use nearby inputs. In a jump those two limits are different numbers, so the two-sided limit still fails to exist, and no single value can equal a limit that does not exist.</p>
+</details>
+
+<ol start="13">
+<li>Here is what happens to five functions at x = 1. Choose all that have a removable discontinuity there.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>From the left</th>
+<th>From the right</th>
+<th>Value at 1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>b</td>
+<td>2</td>
+<td>2</td>
+<td>undefined</td>
+</tr>
+<tr>
+<td>c</td>
+<td>2</td>
+<td>−2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>d</td>
+<td>2</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr>
+<td>e</td>
+<td>unbounded</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Functions b and d. In both, the two sides agree and the value is missing or different. Function a is continuous, c has a jump, and e has an infinite discontinuity.</p>
+</details>
+
+<ol start="14">
+<li>Classify the discontinuities of (x² − 5x)/(x² − 25) at x = 5 and at x = −5.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Factor: x(x − 5) over (x − 5)(x + 5). At 5 the factor cancels, and x/(x + 5) heads for 5/10 = ½: removable. At −5 the top is −5 and the bottom is 0: infinite (asymptotic).</p>
+</details>
+
+<ol start="15">
+<li>Find the mistake. At x = 4 the left-hand limit is 3 and the right side is unbounded. A student calls this a jump discontinuity, because the two sides are different.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A jump needs a number on both sides. Here the right side heads for no number at all, so the discontinuity is infinite. Always ask first whether a side is unbounded.</p>
+</details>
+
+<ol start="16">
+<li>Find the mistake. A student says that a function cannot have a discontinuity at 2, because f(2) is defined.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A value is only one of the three requirements. The limit must exist too, and it must equal the value. A jump with a solid dot on one side and a hole with a dot somewhere else both have a value and are both discontinuities.</p>
+</details>
+
+<ol start="17">
+<li>Two graphs are drawn for one morning in a clinic. The first shows the number of patients in the waiting room: 12 before 10:00, and 16 from 10:00 on, when a group of four arrives. The second shows the room temperature, which changes smoothly, but the sensor failed at exactly 10:00 and recorded nothing. What type of discontinuity does each graph have at 10:00, and which one can be repaired with a single value?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The patient count has a jump: 12 from the left and 16 from the right. No single value can close it. The temperature graph has a removable discontinuity: both sides head for the same temperature, and only the reading at 10:00 is missing. Filling in that one value repairs it.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (unit 6, lesson 6).</strong> Find the magnitude and the direction angle of the vector (−5, 12), to one decimal.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The magnitude is √(25 + 144) = √169 = 13. The vector points up and to the left. Its angle to the negative x-axis is tan⁻¹(12/5) ≈ 67.4°, so the direction angle is 180° − 67.4° = 112.6°.</p>
+</details>
+
+<p><strong>Ready for the practice set?</strong> The exercise for this lesson is <strong>Classify discontinuities</strong>. If you can do questions 2, 3, 13 and 14 without looking back, you are ready.</p>
+<p>Next: lesson 10, defining continuity at a point.</p>

@@ -1,0 +1,443 @@
+<p>A graph can break at a point in three main ways: a removable break (a hole), a jump, and an asymptotic break (a vertical asymptote). This lesson turns the everyday idea of an unbroken graph into a precise test that you can run on a graph or on a formula. The test is one equation, and checking it means checking three separate things. Most practice problems either ask which of several statements about a graph are true, or ask whether a function defined in pieces is continuous where the pieces meet.</p>
+<p>The one idea behind the whole lesson: <strong>f is continuous at c exactly when the limit of f(x) as x approaches c equals f(c), which needs a value, a limit, and the two to match.</strong></p>
+<p><strong>Where you will use this.</strong> Lesson 11 runs this test along a whole interval, lesson 12 uses it to repair holes, and the intermediate value theorem in lesson 15 only works for functions that pass it. In machine learning, the ReLU function, which is 0 for negative inputs and x for the rest, has a sharp corner at 0 and is still continuous there. A yes-or-no cutoff, which jumps from 0 to 1, is not continuous, and that is one reason models are trained with smooth scores instead of cutoffs.</p>
+<p>Figure 1 runs the three checks on one function in two pieces, at x = −1. Each check uses a line of the formula: the value comes from the line whose condition includes −1, and each side’s limit from that side’s line. Only when all three numbers agree is the function continuous there.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l10-f1.webp" width="1600" height="887" alt="Figure 1. Left: the graph of f, made of the blue line y = x + 4 for x less than −1 and the red curve y = 2x squared + 1 for x at least −1. Arrows on both pieces point toward the solid dot at (−1, 3), where the pieces meet. Right: three gray cards. 1, a value: f(−1) = 2(−1) squared + 1 = 2 + 1 = 3. 2, a limit: from the left (−1) + 4 = 3, from the right 2(−1) squared + 1 = 3. 3, a match: limit 3 and value 3 are the same number. Below: all three pass, so the limit of f(x) as x approaches −1 equals f(−1) = 3, and f is continuous at −1."></figure>
+
+<p><strong>Watch it move: the three checks at x = −1.</strong> A value from the line that includes −1, a limit from each side, then a match.</p>
+<div class="anim" data-id="u10l10_checks" data-title="f(x) = x + 4 for x &lt; −1 and 2x² + 1 for x ≥ −1: value 3, both sides 3, continuous."></div>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) What is log 1000? What is ln e²?</p>
+<p>(b) g(x) = x + 1 for x ≤ 2 and g(x) = 5 for x &gt; 2. What is g(2)?</p>
+<p>(c) The limit from the left at 4 is 3, and the limit from the right at 4 is 3. What is the two-sided limit at 4?</p>
+<p>(d) Near x = 1 a graph heads for height 2 on the left side and height 5 on the right side. What kind of break is this?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For (a), 3 and 2, because 10³ = 1000 and a natural log undoes a power of e (Step 1).</p>
+<p>For (b), 2 + 1 = 3. The first line includes x = 2 (Step 2).</p>
+<p>For (c), 3, since both sides agree (Step 3).</p>
+<p>For (d), a jump (Step 4).</p>
+</details>
+
+<h2>Step 1. Logarithms you will meet</h2>
+<p>The algebraic practice problems often build their pieces from logarithms, so here is what you need.</p>
+<ul>
+<li><strong>log x</strong> with no base written means base 10: log x is the power of 10 that gives x. So log 100 = 2, because 10² = 100, and log 9 is a number a little under 1 (about 0.954).</li>
+<li><strong>ln x</strong> means base e, where e ≈ 2.718 (the symbol ≈ means “approximately equal to”). So ln e = 1 and ln 1 = 0.</li>
+<li>Both are defined only for x &gt; 0, and both are continuous wherever they are defined: for x &gt; 0 their graphs are unbroken curves.</li>
+</ul>
+<p>Two rules let you tidy log answers. They come straight from the exponent rules, since adding powers of e corresponds to multiplying the numbers:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mi>a</mi><mo>+</mo><mi>ln</mi><mo>⁡</mo><mi>b</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mi>b</mi><mo stretchy="false">)</mo><mspace width="2em"/><mspace width="2em"/><mi>k</mi><mi>ln</mi><mo>⁡</mo><mi>a</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><msup><mi>a</mi><mi>k</mi></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln a+\ln b=\ln(ab)\qquad\qquad k\ln a=\ln\left(a^k\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord mathnormal">ab</span><span class="mclose">)</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2491em;vertical-align:-0.35em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span></span></span></span></span></div>
+<p>So 2 ln 3 = ln(3²) = ln 9, and ln(2x) = ln 2 + ln x. Notice that ln(2x) is not 2 ln x: the 2 inside the log is a factor, and it comes out as an added ln 2, not as a multiplier.</p>
+<p>Last, a log of a specific number is just a number. In (3 − x) ln 4, the ln 4 is a constant (about 1.386), so (3 − x) ln 4 is simply a line with slope −ln 4. Do not let it look more complicated than it is.</p>
+<p><strong>Quick check.</strong> Write 3 ln 2 as one log. Then: is ln(5x) the same as 5 ln x?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The 3 goes up as a power: 3 ln 2 = ln(2³) = ln 8. And no: ln(5x) = ln 5 + ln x, while 5 ln x = ln(x⁵).</p>
+</details>
+
+<h2>Step 2. Reading a function defined in pieces</h2>
+<p>A function in pieces is written with a brace, each line giving a rule and the inputs it covers:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>2</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mi>ln</mi><mo>⁡</mo><mn>4</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>x</mi><mo>≥</mo><mn>2</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">g(x)=\begin{cases}\ln(2x) &amp; \text{if } 0&lt;x&lt;2\\ (3-x)\ln 4 &amp; \text{if } x\geq 2\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mop">ln</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>Three different questions use different lines.</p>
+<ul>
+<li><strong>The value at the boundary, g(2).</strong> Find the line whose condition includes 2. Here that is x ≥ 2, so g(2) = (3 − 2) ln 4 = ln 4. The signs &lt; and ≤ decide this, so read them carefully.</li>
+<li><strong>The limit from the left at 2.</strong> Inputs just below 2 use the first line, whatever happens at 2 itself.</li>
+<li><strong>The limit from the right at 2.</strong> Inputs just above 2 use the second line.</li>
+</ul>
+<p>Each line is usually a continuous expression on its own, so its one-sided limit is found by substituting the boundary value into that line.</p>
+<p><strong>Quick check.</strong> h(x) = 4x for x ≤ 1 and h(x) = x² + 2 for x &gt; 1. Find h(1), the limit from the left at 1, and the limit from the right at 1.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The value is h(1) = 4, because the first line includes 1. The limit from the left uses the first line too: 4. The limit from the right uses the second line: 1 + 2 = 3.</p>
+</details>
+
+<h2>Step 3. The definition of continuity at a point</h2>
+<p>The informal idea: f is continuous at c if you can draw its graph through x = c without lifting your pencil. The precise definition:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mtext> is continuous at </mtext><mi>x</mi><mo>=</mo><mi>c</mi><mspace width="1em"/><mtext>if and only if</mtext><mspace width="1em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><mi>c</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f\text{ is continuous at }x=c\quad\text{if and only if}\quad \lim_{x\to c}f(x)=f(c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord text"><span class="mord"> is continuous at </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.45em;vertical-align:-0.7em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">if and only if</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mathnormal mtight">c</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span></div>
+<p>“If and only if” means the two statements always go together: whenever the equation holds, f is continuous at c, and whenever f is continuous at c, the equation holds.</p>
+<p>An equation between two numbers can only hold if both numbers exist. So the definition quietly demands three things:</p>
+<ol>
+<li><strong>f(c) is defined.</strong> There is a value at c.</li>
+<li><strong>The two-sided limit exists.</strong> The limits from the left and the right are the same number.</li>
+<li><strong>They are equal.</strong> The value is exactly where the graph is heading.</li>
+</ol>
+<p><strong>Quick check.</strong> The two-sided limit of f at 2 is 7. Is f continuous at 2 if f(2) = 7? If f(2) = 0? If f(2) is undefined?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes, no, no. Only f(2) = 7 matches the limit. With f(2) = 0 there is a value in the wrong place, and with f(2) undefined there is nothing to compare.</p>
+</details>
+
+<h2>Step 4. Four pictures of the definition</h2>
+<p>Figure 2 shows the definition at work. Graph (a) passes all three conditions. Each other graph fails exactly one.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l10-f2.webp" width="1600" height="1352" alt="Figure 2. Four graphs of the same wavy curve near an input c. (a) The curve passes through a solid dot at c. (b) The curve has an open circle at c and no dot. (c) The curve breaks at c: the left part ends at a solid dot and the right part starts lower at an open circle. (d) The curve has an open circle at c and a solid dot higher up at c."></figure>
+
+<ul>
+<li><strong>(a)</strong> The value f(c) is the dot on the curve, and both sides approach it. Continuous.</li>
+<li><strong>(b)</strong> The limit exists, but there is no value at c. Condition 1 fails.</li>
+<li><strong>(c)</strong> There is a value, but the two sides approach different heights, so there is no two-sided limit. Condition 2 fails. That the dot sits at the end of the left part does not rescue it.</li>
+<li><strong>(d)</strong> There is a value and a limit, but they differ. Condition 3 fails.</li>
+</ul>
+<p>In the language of types of breaks, (b) and (d) are removable discontinuities (the two-sided limit exists, but the value is missing or in the wrong place) and (c) is a jump (the one-sided limits are two different numbers).</p>
+<p><strong>Watch it move: one curve, four ways to pass or fail.</strong> The scorecard shows which of the three checks breaks in each picture.</p>
+<div class="anim" data-id="u10l10_four" data-title="Pictures (a) to (d): continuous, no value, a jump, a value off the curve."></div>
+
+<h2>Step 5. Checking statements about a graph</h2>
+<p>A common practice problem shows a graph and a list of statements about one input, and asks you to tick every true one. Usually the statements are:</p>
+<ul>
+<li>both one-sided limits exist;</li>
+<li>the two-sided limit exists;</li>
+<li>the function is defined there;</li>
+<li>the function is continuous there;</li>
+<li>none of the above.</li>
+</ul>
+<p>Check them in that order, because each builds on the one before. Try it on the graph of g in Figure 3.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l10-f3.webp" width="1600" height="982" alt="Figure 3. Graph of g. A line falls from the upper left to a corner at (−2, 1), then a line rises gently through an open circle at (1, 2), with a separate solid dot at (1, −1), up to a solid dot at (4, 3). From an open circle at (4, 1) a line falls to the right."></figure>
+
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>At x = −2</th>
+<th>At x = 1</th>
+<th>At x = 4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Both one-sided limits exist</td>
+<td>Yes: 1 and 1</td>
+<td>Yes: 2 and 2</td>
+<td>Yes: 3 and 1</td>
+</tr>
+<tr>
+<td>The two-sided limit exists</td>
+<td>Yes: 1</td>
+<td>Yes: 2</td>
+<td>No: 3 and 1 differ</td>
+</tr>
+<tr>
+<td>g is defined there</td>
+<td>Yes: g(−2) = 1</td>
+<td>Yes: g(1) = −1</td>
+<td>Yes: g(4) = 3</td>
+</tr>
+<tr>
+<td>g is continuous there</td>
+<td>Yes</td>
+<td>No: 2 is not −1</td>
+<td>No: no limit</td>
+</tr>
+</tbody></table>
+<p>Three things to notice.</p>
+<ul>
+<li>At x = −2 the graph has a sharp corner, but nothing is broken. Both sides reach the point, so g is continuous there. Corners are allowed; gaps are not.</li>
+<li>At x = 1, three statements are true and only continuity fails. A limit and a value are not enough; they must agree.</li>
+<li>At x = 4, “both one-sided limits exist” is true even though the two-sided limit is not. Read each statement literally.</li>
+</ul>
+<p>Tick “none of the above” only when every other statement is false, for instance at a vertical asymptote where neither one-sided limit exists and the function has no value.</p>
+<p><strong>Watch it move: the statements at −2, 1 and 4.</strong> Dots walk in from each side and the four statements are marked yes or no.</p>
+<div class="anim" data-id="u10l10_graph" data-title="The graph of g: a corner at −2 (continuous), a moved dot at 1, a jump at 4."></div>
+
+<blockquote>
+<p><strong>Watch out: the list goes on after the first true statement.</strong> These questions say “choose all that apply”. Go down all the statements, and write yes or no next to each one, even after you have found one that fits. At x = 1 in Figure 3, three of them are true at once.</p>
+</blockquote>
+<p><strong>Quick check.</strong> At x = 0 a graph heads for height 2 from both sides, and it has a solid dot at (0, 5). Which of the first four statements are true?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The first three: both one-sided limits exist (2 and 2), the two-sided limit exists (2), and the function is defined (its value is 5). It is not continuous, because 2 is not 5.</p>
+</details>
+
+<h2>Step 6. Checking continuity from a formula</h2>
+<p>For a function in pieces, the only inputs that need checking are the boundaries between pieces, plus any input where a piece itself breaks (such as a 0 in a denominator). At a boundary, compute three numbers: the left limit, the right limit, and the value.</p>
+<p><strong>Example A (Figure 4a).</strong> The function g from Step 2, at x = 2.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>−</mo></msup></mrow></munder><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo>⁡</mo><mn>4</mn><mspace width="2em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>+</mo></msup></mrow></munder><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi>ln</mi><mo>⁡</mo><mn>4</mn><mo>=</mo><mi>ln</mi><mo>⁡</mo><mn>4</mn><mspace width="2em"/><mi>g</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo>⁡</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to2^-}g(x)=\ln(2\cdot2)=\ln 4\qquad \lim_{x\to2^+}g(x)=(3-2)\ln 4=\ln 4\qquad g(2)=\ln 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span></span></div>
+<p>All three agree, so g is continuous at 2. In the second piece, (3 − 2) ln 4 is 1 · ln 4; multiplying out first and writing 3 ln 4 − 2 would be a distribution slip, since the x multiplies ln 4 too.</p>
+<p><strong>Example B (Figure 4b).</strong> A function k equal to ln x for 0 &lt; x ≤ 3 and to (x − 1) ln x for x &gt; 3, at x = 3.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>3</mn><mo>−</mo></msup></mrow></munder><mi>k</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo>⁡</mo><mn>3</mn><mspace width="2em"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>→</mo><msup><mn>3</mn><mo>+</mo></msup></mrow></munder><mi>k</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>ln</mi><mo>⁡</mo><mn>3</mn><mo>=</mo><mn>2</mn><mi>ln</mi><mo>⁡</mo><mn>3</mn><mo>=</mo><mi>ln</mi><mo>⁡</mo><mn>9</mn><mspace width="2em"/><mi>k</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo>⁡</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\lim_{x\to3^-}k(x)=\ln 3\qquad \lim_{x\to3^+}k(x)=(3-1)\ln 3=2\ln 3=\ln 9\qquad k(3)=\ln 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">−</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5079em;vertical-align:-0.7579em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.3421em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mrel mtight">→</span><span class="mord mtight"><span class="mord mtight">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mbin mtight">+</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7579em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mopen">(</span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span></span></span></span></span></div>
+<p>The one-sided limits differ, about 1.10 and 2.20, so there is no limit and k is not continuous at 3. The value k(3) matching the left side does not help.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l10-f4.webp" width="1600" height="823" alt="Figure 4. Two graphs. (a) The curve y = ln(2x) rises to a solid dot at (2, ln 4) and then the line y = (3 minus x) ln 4 falls from the same point. (b) The curve y = ln x rises to a solid dot at (3, ln 3); the curve y = (x minus 1) ln x starts higher, at an open circle at (3, ln 9), and rises steeply."></figure>
+
+<p><strong>Watch it move: Examples A and B.</strong> Each side uses its own line; the value uses the line whose condition includes the boundary.</p>
+<div class="anim" data-id="u10l10_logs" data-title="g at 2: ln 4 from both sides and as the value. k at 3: ln 3 against ln 9, so no limit."></div>
+
+<p><strong>Example C, a value set by hand.</strong> Let h(x) = (x² − 4)/(x − 2) for x ≠ 2 (≠ means “is not equal to”), and h(2) = 4. For x ≠ 2, h(x) = x + 2, so the limit at 2 is 4, which equals h(2). So h is continuous at 2. If instead h(2) were 5, condition 3 would fail.</p>
+<p><strong>Quick check.</strong> r(x) = x² − 1 for x &lt; 3 and r(x) = 2x + 2 for x ≥ 3. Is r continuous at 3?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. The left limit is 9 − 1 = 8, the right limit is 6 + 2 = 8, and the value is r(3) = 8. All three agree.</p>
+</details>
+
+<h2>Step 7. Traps to avoid</h2>
+<ul>
+<li><strong>Using the boundary’s line for both sides.</strong> The line that contains c gives the value f(c) and one of the one-sided limits. The other side always uses the other line.</li>
+<li><strong>Stopping after the limit.</strong> Matching one-sided limits give a limit, not continuity. Still compare with the value.</li>
+<li><strong>Stopping after the value.</strong> A defined value says nothing about continuity on its own.</li>
+<li><strong>Mistaking a corner for a break.</strong> Continuity is about gaps, not smoothness.</li>
+<li><strong>Mixing up log and ln.</strong> log means base 10 and ln means base e; log 100 = 2 but ln 100 ≈ 4.6.</li>
+</ul>
+<h2>Step 8. The practice sets</h2>
+<p>This lesson has two practice sets: continuity at a point (graphical) and continuity at a point (algebraic).</p>
+<ol>
+<li><strong>Graphical.</strong> For each statement, run Step 5 in order: one-sided limits, two-sided limit, value, continuity. Tick every true statement, and “none of the above” only if nothing else is true.</li>
+<li><strong>Algebraic.</strong> Usually a function in pieces and a question about the limit or continuity at the boundary. Find the left limit with the left line, the right limit with the right line, then the value with the line whose condition includes the boundary.</li>
+<li>Simplify log answers with the rules in Step 1 before comparing them; ln 9 and 2 ln 3 are the same number in two disguises.</li>
+<li>If the two one-sided limits differ, the answer to “find the limit” is that it does not exist.</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. The graph problem asks you to tick every true statement, and the formula problems ask about the boundary between two pieces.</p>
+<figure class="fig"><img loading="lazy" src="figs/u10l10-f5.webp" width="1600" height="651" alt="Figure 5. Two panels. (a) Graph of g. A curve rises to an open circle at (−5, 3); a line starts at an open circle at (−5, −1) and rises to an open circle at (−1, 2); from there a curve rises steeply along a dashed vertical line at x = 3, and on the other side of that line another curve comes down from the top and levels off. (b) The curve cos x for x below 0 and the line 1 − x for x above 0 meet at a solid dot at (0, 1)."></figure>
+
+<p><strong>8a. Tick every true statement.</strong> Use the graph of g in Figure 5(a), at x = −5, x = −1 and x = 3.</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>At x = −5</th>
+<th>At x = −1</th>
+<th>At x = 3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Both one-sided limits exist</td>
+<td>Yes: 3 and −1</td>
+<td>Yes: 2 and 2</td>
+<td>No: both sides grow without bound</td>
+</tr>
+<tr>
+<td>The two-sided limit exists</td>
+<td>No: 3 and −1 differ</td>
+<td>Yes: 2</td>
+<td>No</td>
+</tr>
+<tr>
+<td>g is defined there</td>
+<td>No: two open circles</td>
+<td>No: an open circle, no dot</td>
+<td>No</td>
+</tr>
+<tr>
+<td>g is continuous there</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>None of the above</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<p>So you tick one statement at −5, two statements at −1, and “none of the above” at 3.</p>
+<p><strong>8b. Two formulas, yes or no.</strong> Which of these are continuous at the boundary between their pieces?</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>cos</mi><mo>⁡</mo><mi>x</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow><mspace width="2em"/><mspace width="2em"/><mi>q</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>log</mi><mo>⁡</mo><mi>x</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>10</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>3</mn><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>x</mi><mn>10</mn></mfrac></mstyle></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>x</mi><mo>&gt;</mo><mn>10</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">p(x)=\begin{cases}\cos x &amp; \text{if } x&lt;0\\ 1-x &amp; \text{if } x\ge 0\end{cases}\qquad\qquad q(x)=\begin{cases}\log x &amp; \text{if } 0&lt;x\le 10\\ 3-\dfrac{x}{10} &amp; \text{if } x&gt;10\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.2336em;vertical-align:-1.3668em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8668em;"><span style="top:-3.9663em;"><span class="pstrut" style="height:3.1076em;"></span><span class="mord"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span></span></span><span style="top:-2.4268em;"><span class="pstrut" style="height:3.1076em;"></span><span class="mord"><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3668em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8668em;"><span style="top:-3.9663em;"><span class="pstrut" style="height:3.1076em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">10</span></span></span><span style="top:-2.4268em;"><span class="pstrut" style="height:3.1076em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">10</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3668em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>For p the boundary is 0. The left limit is cos 0 = 1, the right limit is 1 − 0 = 1, and the value is p(0) = 1. All three agree, so p is continuous at 0. Figure 5(b) shows the two pieces meeting.</p>
+<p>For q the boundary is 10. The left limit is log 10 = 1, and the right limit is 3 − 1 = 2. They differ, so there is no limit and q is not continuous at 10. The value q(10) = 1 cannot change that.</p>
+<p><strong>8c. Find the missing number.</strong> Which k makes this function continuous at 2?</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>k</mi><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>x</mi><mo>&lt;</mo><mn>2</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>x</mi><mo>≥</mo><mn>2</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">f(x)=\begin{cases}kx+1 &amp; \text{if } x&lt;2\\ x^2+3 &amp; \text{if } x\ge 2\end{cases}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>The right limit and the value are both 2² + 3 = 7. The left limit is 2k + 1. Continuity needs them to be equal:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn><mspace width="2em"/><mn>2</mn><mi>k</mi><mo>=</mo><mn>6</mn><mspace width="2em"/><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2k+1=7\qquad 2k=6\qquad k=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:2em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span></div>
+<p>Check: with k = 3 the left piece is 3x + 1, and at 2 it gives 7.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Question to ask</th>
+<th>If it fails</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Value</td>
+<td>Is f(c) defined?</td>
+<td>Not continuous (hole or asymptote)</td>
+</tr>
+<tr>
+<td>2. Limit</td>
+<td>Do the left and right limits exist and agree?</td>
+<td>Not continuous (jump or asymptote)</td>
+</tr>
+<tr>
+<td>3. Match</td>
+<td>Does the limit equal f(c)?</td>
+<td>Not continuous (removable)</td>
+</tr>
+<tr>
+<td>All three pass</td>
+<td>Then the limit of f(x) as x approaches c equals f(c)</td>
+<td>Continuous at c</td>
+</tr>
+</tbody></table>
+<p>For functions in pieces: left limit from the left line, right limit from the right line, value from the line whose condition includes c. Simplify logs with ln a + ln b = ln(ab) and k ln a = ln(a to the power k) before comparing.</p>
+<h2>Check yourself</h2>
+<ol>
+<li>f(3) = 5, and the limits from the left and from the right at 3 are both 5. Is f continuous at 3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. The value exists, the two-sided limit exists and is 5, and they are equal. All three conditions hold.</p>
+</details>
+
+<ol start="2">
+<li>f(3) = 5, and the two-sided limit at 3 is 4. Is f continuous at 3? Which condition fails?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Conditions 1 and 2 hold, but condition 3 fails: the limit 4 does not equal the value 5.</p>
+</details>
+
+<ol start="3">
+<li>f(3) is undefined, and the two-sided limit at 3 is 4. Is f continuous at 3? Which condition fails?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Condition 1 fails, because there is no value to compare the limit with.</p>
+</details>
+
+<ol start="4">
+<li>The limit from the left at 3 is 4, the limit from the right is 6, and f(3) = 4. Is f continuous at 3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Condition 2 fails: the one-sided limits differ, so there is no two-sided limit. The value matching the left side is irrelevant.</p>
+</details>
+
+<ol start="5">
+<li>A graph has a vertical asymptote at x = 5, rising without bound on both sides, and no dot at x = 5. Which of the five usual statements are true there?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only “none of the above”. Neither one-sided limit exists (both are unbounded), so the two-sided limit does not exist, the function has no value at 5, and it is not continuous there.</p>
+</details>
+
+<ol start="6">
+<li>Is f continuous at 2, where f(x) = 3x − 2 for x &lt; 2 and f(x) = x² for x ≥ 2?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Left limit: 3(2) − 2 = 4. Right limit: 2² = 4. Value: f(2) = 2² = 4, from the second line. All three agree.</p>
+</details>
+
+<ol start="7">
+<li>Is g continuous at 100, where g(x) = log x for 0 &lt; x &lt; 100 and g(x) = x/50 for x ≥ 100?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Left limit: log 100 = 2, since log means base 10 and 10² = 100. Right limit: 100/50 = 2. Value: g(100) = 2, from the second line. All agree.</p>
+</details>
+
+<ol start="8">
+<li>Is h continuous at 3, where h(x) = 2 ln x for 0 &lt; x &lt; 3 and h(x) = ln(x + 6) for x ≥ 3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Left limit: 2 ln 3 = ln(3²) = ln 9. Right limit: ln(3 + 6) = ln 9. Value: h(3) = ln 9. They only look different until the power rule is applied.</p>
+</details>
+
+<ol start="9">
+<li>A function m equals √(x + 1) for −1 ≤ x &lt; 3, equals 3 at x = 3, and equals x − 1 for x &gt; 3. Is m continuous at 3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Left limit: √4 = 2. Right limit: 3 − 1 = 2. So the limit is 2, but m(3) = 3. Condition 3 fails.</p>
+</details>
+
+<ol start="10">
+<li>Find the limit as x approaches 1 of q(x), where q(x) = ln x for 0 &lt; x &lt; 1 and q(x) = x − 2 for x ≥ 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It does not exist. From the left, ln x approaches ln 1 = 0. From the right, x − 2 approaches −1. The one-sided limits differ.</p>
+</details>
+
+<ol start="11">
+<li>Is f(x) = |x| continuous at 0, even though its graph has a sharp corner there?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. From both sides the values approach 0, and f(0) = 0. Continuity only asks for no gaps; a corner is not a gap.</p>
+</details>
+
+<ol start="12">
+<li>The definition is a single equation: the limit of f(x) as x approaches c equals f(c). Why does that one equation already require f(c) to be defined and the limit to exist?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>An equation compares two numbers. If f(c) is undefined, or the limit does not exist, then one side of the equation is not a number at all, and the equation cannot be true. So both must exist before they can be equal.</p>
+</details>
+
+<ol start="13">
+<li>At x = 2 the values of g head for 4 from the left and for −1 from the right, and there is a solid dot at (2, 4). Choose all that apply. (A) Both one-sided limits exist. (B) The two-sided limit exists. (C) g is defined at 2. (D) g is continuous at 2. (E) None of the above.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A and C. The one-sided limits are 4 and −1, so both exist, and g(2) = 4 is a value. They differ, so B is false, and then D is false too.</p>
+</details>
+
+<ol start="14">
+<li>s(x) = 2 to the power x for x &lt; 3, and s(x) = x² − 1 for x ≥ 3. What is the limit of s(x) as x approaches 3, and is s continuous at 3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the left, 2³ = 8. From the right, 9 − 1 = 8. So the limit is 8. The value is s(3) = 9 − 1 = 8 as well, so s is continuous at 3.</p>
+</details>
+
+<ol start="15">
+<li>f(x) = x² + k for x ≤ 1 and f(x) = 5x − 2 for x &gt; 1. Which k makes f continuous at 1?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The left limit and the value are 1 + k. The right limit is 5 − 2 = 3. So 1 + k = 3 and k = 2.</p>
+</details>
+
+<ol start="16">
+<li><strong>Find the mistake.</strong> m(x) = ln x for 0 &lt; x &lt; e, m(e) = 2, and m(x) = x/e for x &gt; e. A student writes: “From the left I get ln e = 1. From the right I get e/e = 1. Both sides agree, so m is continuous at e.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The student stopped after the limit. The limit is 1, but the value is m(e) = 2, and 1 is not 2. So m is not continuous at e. It is a removable break: changing the value to 1 would fix it.</p>
+</details>
+
+<ol start="17">
+<li><strong>Find the mistake.</strong> A clinic’s dose rule, in milligrams, is 2w for a weight w below 40 kilograms, and 80 + (w − 40) for 40 kilograms or more. A colleague says: “The formula changes at 40, so the dose must jump there.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A change of formula is not a jump. The left limit is 2 · 40 = 80, the right limit is 80 + 0 = 80, and the value is 80. The dose is continuous at 40 kilograms. Only the slope changes, from 2 to 1 milligram per kilogram, which makes a corner.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (unit 7, lesson 14).</strong> Find the inverse of the 2 × 2 matrix with first row 2, 1 and second row 5, 3.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The determinant is 2 · 3 − 1 · 5 = 1. Swap the 2 and the 3, change the signs of the 1 and the 5, and divide by 1. The inverse has first row 3, −1 and second row −5, 2. Check the first row of the product: 2 · 3 + 1 · (−5) = 1 and 2 · (−1) + 1 · 2 = 0.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercises for this lesson are <strong>Continuity at a point (graphical)</strong> and <strong>Continuity at a point (algebraic)</strong>. If you can do questions 6, 10, 13, 14 and 15 without looking back, you are ready.</p>
+<p>Next: lesson 11, confirming continuity over an interval.</p>

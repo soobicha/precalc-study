@@ -1,0 +1,505 @@
+<p>Lesson 3 decided when a function has an inverse. This guide is about using one: reading values of f⁻¹ from a table or a graph, and sketching the graph of f⁻¹ from the graph of f. No formula for the inverse is needed. Everything comes from one fact about swapping inputs and outputs, which the guide builds up from points on a graph.</p>
+<p>The one idea behind the whole lesson: <strong>to find f⁻¹(b), look for b among the outputs of f and read off the input. On a graph, the point (a, b) on f becomes the point (b, a) on f⁻¹.</strong></p>
+<p><strong>Where you will use this.</strong> Lesson 5 turns the round trip into a test for formulas. In unit 2, the graph of arcsine is a piece of the sine graph reflected across y = x. In health research, a standard curve is read backward: the machine gives a signal, and you look up the concentration that made it. In machine learning, turning a score back into the original units uses an inverse too.</p>
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<ul>
+<li>(a) The point (3, 7) is on the graph of f. What is f(3)?</li>
+<li>(b) If f(4) = 10, what is f⁻¹(10)?</li>
+<li>(c) Is f⁻¹(10) the same as 1/f(10)?</li>
+<li>(d) On a graph, which axis shows the inputs of f?</li>
+</ul>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Here are all four:</p>
+<ul>
+<li>(a) f(3) = 7 (Step 1).</li>
+<li>(b) It is 4 (Step 3).</li>
+<li>(c) No. The −1 in f⁻¹ means “reverse”, not “one over” (Step 3, and lesson 3).</li>
+<li>(d) The horizontal axis (Step 1).</li>
+</ul>
+</details>
+
+<h2>Step 1. A point on a graph is an input and an output</h2>
+<p>The graph of y = f(x) is the set of all points (x, f(x)). So a point tells you a full fact about the function:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mtext> is on the graph of </mtext><mi>f</mi><mspace width="1em"/><mtext>exactly when</mtext><mspace width="1em"/><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">(a, b) \text{ is on the graph of } f \quad\text{exactly when}\quad f(a) = b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mord text"><span class="mord"> is on the graph of </span></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">exactly when</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span></div>
+<p>The first coordinate is the input and the second is the output. If (6, −1) is on the graph of f, then f(6) = −1.</p>
+<p>There are two ways to read a graph, and this lesson needs both.</p>
+<ul>
+<li><strong>Forward (input to output).</strong> To find f(a): start at x = a on the horizontal axis, go up or down to the graph, and read the height.</li>
+<li><strong>Backward (output to input).</strong> To find which input gives the output b: start at height b on the vertical axis, go across to the graph, and read the x-value below or above that point.</li>
+</ul>
+<p>When a value falls between grid lines, estimate it. If the point sits about halfway between 1 and 2, say about 1.5; a sensible estimate is all a graph can give.</p>
+<p><strong>Quick check.</strong> You look for the input that gives the output 5. On which axis do you start?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Start on the vertical axis, at height 5. An output is a height. Then go across to the graph and down to the input.</p>
+</details>
+
+<h2>Step 2. Swapping coordinates reflects a point across y = x</h2>
+<p>The line y = x passes through every point whose two coordinates are equal, such as (−3, −3), (0, 0) and (5, 5). It makes a 45° angle with both axes.</p>
+<p>Swapping the coordinates of a point, (a, b) to (b, a), moves it to its <strong>mirror image across the line y = x</strong>.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l4-f1.webp" width="1018" height="1111" alt="Figure 1. Points (1, 4), (-4, 2) and (3, -2) drawn as filled dots and their swaps (4, 1), (2, -4) and (-2, 3) drawn as open dots, each pair joined by a dotted segment that crosses the dashed line y = x at a right angle. The point (5, 5) sits on the line."></figure>
+
+<p>In Figure 1, each dotted segment joins a point to its swap. Every segment crosses y = x at a right angle, and the line cuts it exactly in half. That is what a mirror image is. A point already on the line, such as (5, 5), is its own swap and does not move.</p>
+<p>Three sign slips to avoid when swapping:</p>
+<ul>
+<li>(3, −2) becomes (−2, 3). The minus sign travels <strong>with</strong> its number.</li>
+<li>It does not become (3, 2), which is a reflection across the x-axis.</li>
+<li>It does not become (−3, 2) or (−3, −2) either. Swapping changes the order, never the signs.</li>
+</ul>
+<p><strong>Watch it move: swapping is a mirror.</strong> Press Play to swap three points across y = x, then see the sign trap.</p>
+<div class="anim" data-id="u1l4_swap" data-title="(a, b) swaps to (b, a); the signs stay with their numbers."></div>
+
+<p><strong>Quick check.</strong> Reflect (−6, 1) across the line y = x.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It becomes (1, −6). The order changes, and the minus sign stays with the 6.</p>
+</details>
+
+<h2>Step 3. The inverse, as a round trip</h2>
+<p>From lesson 3: if f sends a to b, then f⁻¹ sends b back to a.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>b</mi><mspace width="1em"/><mtext>exactly when</mtext><mspace width="1em"/><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">f(a) = b \quad\text{exactly when}\quad f^{-1}(b) = a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">exactly when</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span></div>
+<p>Put the two together and you get a round trip. Apply f, then f⁻¹, and you are back where you started:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mtext>  </mtext><mover><mo stretchy="true" minsize="3.0em">→</mo><mpadded width="+0.6em" lspace="0.3em"><mrow><mtext>  </mtext><mi>f</mi><mtext>  </mtext></mrow></mpadded></mover><mtext>  </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>  </mtext><mover><mo stretchy="true" minsize="3.0em">→</mo><mpadded width="+0.6em" lspace="0.3em"><mrow><mtext>  </mtext><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext>  </mtext></mrow></mpadded></mover><mtext>  </mtext><mi>x</mi><mspace width="2em"/><mtext>so</mtext><mspace width="2em"/><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x \;\xrightarrow{\;f\;}\; f(x) \;\xrightarrow{\;f^{-1}\;}\; x \qquad\text{so}\qquad f^{-1}(f(x)) = x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1191em;vertical-align:-0.011em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1081em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mspace mtight" style="margin-right:0.3253em;"></span><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span><span class="mspace mtight" style="margin-right:0.3253em;"></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4959em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2459em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mspace mtight" style="margin-right:0.3253em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.3253em;"></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">so</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span></div>
+<p>The question “what is f⁻¹(b)?” always means the same thing: <strong>which input did f send to b?</strong> Keep that sentence in mind; every problem in this lesson is that question asked about a table or a graph.</p>
+<p>Two reminders from lesson 3. f⁻¹ is the reverse function, not 1/f. And the inputs of f⁻¹ are the outputs of f: the domain of f⁻¹ is the range of f, and the range of f⁻¹ is the domain of f.</p>
+<p><strong>Quick check.</strong> Say in words what f⁻¹(12) asks.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It asks which input f sends to 12. The 12 is an output of f, and the answer is an input of f.</p>
+</details>
+
+<h2>Step 4. Reading inverse values from a table</h2>
+<p>This table gives a function g at six inputs. Its outputs are all different, so g is invertible (lesson 3).</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>8</th>
+<th>15</th>
+<th>23</th>
+<th>31</th>
+<th>40</th>
+<th>52</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g(x)</td>
+<td>31</td>
+<td>66</td>
+<td>8</td>
+<td>40</td>
+<td>52</td>
+<td>15</td>
+</tr>
+</tbody></table>
+<p><strong>Find g⁻¹(31).</strong> Ask: which input did g send to 31? Look for 31 in the <strong>g(x) row</strong>. It sits under 8, so g(8) = 31 and therefore g⁻¹(31) = 8.</p>
+<p><strong>The trap.</strong> The number 31 also appears in the x row. Reading down from there gives g(31) = 40, which answers a different question. In this table almost every number appears in both rows, so you must decide which row to search before you look:</p>
+<p><strong>Watch it move: which row to search.</strong> Press Play to find g⁻¹(31), fall into the x-row trap, and try g⁻¹(23) and a round trip.</p>
+<div class="anim" data-id="u1l4_table" data-title="g⁻¹(31) = 8, but g(31) = 40."></div>
+
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Search for the number in</th>
+<th>Then read</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g(b)</td>
+<td>the x row</td>
+<td>the g(x) entry below it</td>
+</tr>
+<tr>
+<td>g⁻¹(b)</td>
+<td>the g(x) row</td>
+<td>the x entry above it</td>
+</tr>
+</tbody></table>
+<p>A few more, using the same table:</p>
+<ul>
+<li>g⁻¹(66) = 15, because g(15) = 66.</li>
+<li>g⁻¹(40) = 31, while g(40) = 52. Same number, different questions, different answers.</li>
+<li>g⁻¹(23) cannot be found: 23 is in the x row but not in the g(x) row, so the table does not say which input gives 23.</li>
+</ul>
+<p><strong>The round trip in a table.</strong> g⁻¹(g(23)): first g(23) = 8, then g⁻¹(8) = 23. You end where you started, exactly as Step 3 promised.</p>
+<blockquote>
+<p><strong>Watch out: say the direction out loud.</strong> Each column of the table is one sentence: “g sends 8 to 31.” The inverse is the same sentence read backwards: “g⁻¹ sends 31 back to 8.” When you describe a column, always start with the top number for g and with the bottom number for g⁻¹. Mixing them up (saying g sends 31 to 8) is the slip that turns a right answer into a wrong one.</p>
+<p>The same rule on a graph: for f⁻¹(b), the number b belongs on the output axis. Start on the vertical axis at height b, go across to the curve, then down to read x.</p>
+</blockquote>
+<p><strong>The table of g⁻¹.</strong> Swap the two rows. It often helps to sort the new top row:</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>8</th>
+<th>15</th>
+<th>31</th>
+<th>40</th>
+<th>52</th>
+<th>66</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g⁻¹(x)</td>
+<td>23</td>
+<td>52</td>
+<td>8</td>
+<td>31</td>
+<td>40</td>
+<td>15</td>
+</tr>
+</tbody></table>
+<p><strong>Quick check.</strong> Use the table for g above. Find g⁻¹(8) and g(8).</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For g⁻¹(8), look for 8 in the g(x) row. It sits under 23, so g⁻¹(8) = 23. For g(8), look for 8 in the x row: g(8) = 31.</p>
+</details>
+
+<h2>Step 5. Reading inverse values from a graph</h2>
+<p>Figure 2 shows the graph of a function f that starts at (−4, −1) and rises slowly to the right. It passes through grid points at (−3, 0), (0, 1), (5, 2) and (12, 3).</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l4-f2.webp" width="1600" height="677" alt="Figure 2. Two copies of a rising curve y = f(x) starting at (-4, -1). Left: an arrow goes up from x = 2 to the curve and a dashed arrow goes left to a height of about 1.4. Right: an arrow goes across from height 2 to the curve at (5, 2) and a dashed arrow goes down to x = 5."></figure>
+
+<p>Compare the two questions side by side.</p>
+<ul>
+<li><strong>f(2)</strong> (Figure 2a). Start at x = 2 on the horizontal axis, go up to the curve, read the height. It is a little below 1.5; about 1.4.</li>
+<li><strong>f⁻¹(2)</strong> (Figure 2b). The 2 is now an <strong>output</strong> of f, so start at height 2 on the vertical axis. Go across to the curve, which you meet at the point (5, 2). Then go down and read x = 5. So f(5) = 2, and f⁻¹(2) = 5.</li>
+</ul>
+<p>The same number 2 gave two different answers, about 1.4 and exactly 5, depending on whether it was treated as an input or an output. Before you touch the graph, decide which axis the given number belongs on.</p>
+<p><strong>Watch it move: forward and backward on a graph.</strong> Press Play to read f(2) from the horizontal axis and f⁻¹(2) from the vertical axis.</p>
+<div class="anim" data-id="u1l4_read" data-title="f(2) ≈ 1.4, but f⁻¹(2) = 5."></div>
+
+<p>More values from the same graph, all read backwards:</p>
+<ul>
+<li>f⁻¹(0) = −3, because the curve crosses height 0 at x = −3.</li>
+<li>f⁻¹(1) = 0, because the curve is at height 1 when x = 0.</li>
+<li>f⁻¹(3) = 12.</li>
+<li>f⁻¹(−2) does not exist: the graph never goes below height −1, so no input gives −2. The range of f, which is the domain of f⁻¹, is all heights from −1 up.</li>
+</ul>
+<p><strong>Quick check.</strong> Use Figure 2. Find f(5) and f⁻¹(2), and estimate f(−2).</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the graph, f(5) = 2 and f(−2) ≈ 0.4. For f⁻¹(2) you need the input whose height is 2, and that is 5.</p>
+</details>
+
+<h2>Step 6. Sketching the graph of the inverse</h2>
+<p>If (a, b) is on the graph of f, then f(a) = b, so f⁻¹(b) = a, so (b, a) is on the graph of f⁻¹. Every point of f, swapped, is a point of f⁻¹. That gives a method:</p>
+<ol>
+<li>Pick several points on the graph of f that are easy to read, including any endpoint.</li>
+<li>Swap the coordinates of each one.</li>
+<li>Plot the swapped points and join them with a smooth curve of the same character.</li>
+</ol>
+<p>For the f in Figure 2, the easy points are (−4, −1), (−3, 0), (0, 1), (5, 2) and (12, 3). Swapped, they become (−1, −4), (0, −3), (1, 0), (2, 5) and (3, 12).</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l4-f3.webp" width="1600" height="930" alt="Figure 3. Left: the curve f drawn solid with filled dots at (-4, -1), (-3, 0), (0, 1), (5, 2) and (12, 3), and the inverse drawn dashed through open dots at the swapped points, with the dotted line y = x between them. Right: the parabola y = x squared minus 2 and its dashed sideways reflection, with the vertical line x = 2 meeting the reflection at (2, 2) and (2, -2)."></figure>
+
+<p>Figure 3a shows the result. The dashed curve, f⁻¹, is the mirror image of the solid curve, f, across the dotted line y = x, exactly as in Figure 1 but for every point at once. Two things to notice:</p>
+<ul>
+<li>f starts at (−4, −1) and heads right; f⁻¹ starts at (−1, −4) and heads up. The domain of f, x ≥ −4, has become the range of f⁻¹, and the range of f, y ≥ −1, has become the domain of f⁻¹.</li>
+<li>f rises slowly and f⁻¹ rises steeply. A gentle slope on one becomes a steep slope on the other, because swapping x and y swaps “across” and “up”.</li>
+</ul>
+<p><strong>A check that uses lesson 3.</strong> Figure 3b reflects y = x² − 2, which fails the horizontal line test, across y = x. The mirror image is a parabola lying on its side, and the vertical line x = 2 meets it twice, at (2, 2) and (2, −2). So the mirror image is not the graph of a function. This is the picture behind lesson 3: <strong>a horizontal line that hits f twice becomes a vertical line that hits the mirror image twice.</strong> A function has an inverse function exactly when its mirror image passes the vertical line test.</p>
+<p><strong>Watch it move: reflect a whole graph.</strong> Press Play to swap five points of f, join them into f⁻¹, and then reflect y = x² − 2.</p>
+<div class="anim" data-id="u1l4_reflect" data-title="Each point (a, b) of f lands at (b, a) on f⁻¹."></div>
+
+<p><strong>Quick check.</strong> The graph of f passes through (0, 4) and (6, 0). Name two points on the graph of f⁻¹.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>They are (4, 0) and (0, 6). A point on one axis moves to the other axis.</p>
+</details>
+
+<h2>Step 7. Routine for the practice set</h2>
+<p>The practice set on inverse functions in graphs and tables asks you to read values of f⁻¹ and to sketch it.</p>
+<ol>
+<li><strong>Rewrite the question in words.</strong> f⁻¹(b) means “which input did f send to b?”</li>
+<li><strong>Table:</strong> search for b in the <strong>output</strong> row, then read the input. Never start in the input row.</li>
+<li><strong>Graph:</strong> put b on the <strong>vertical</strong> axis, go across to the curve, then read the x-value. Estimate if it falls between grid lines.</li>
+<li><strong>Not there?</strong> If b is not among the outputs, or the graph never reaches height b, then f⁻¹(b) does not exist from the information given.</li>
+<li><strong>Sketching f⁻¹:</strong> swap the coordinates of four or five clear points (endpoints included), plot them, and join them. Check that your sketch looks like a mirror image of f in the line y = x.</li>
+<li><strong>Quick check of any answer:</strong> if you found f⁻¹(b) = a, then f(a) should be b. Look it up forwards to confirm.</li>
+</ol>
+<h3>Three problems like the ones you will meet</h3>
+<p><strong>7a. A table with a trap.</strong> Find h⁻¹(9).</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>−6</th>
+<th>−2</th>
+<th>3</th>
+<th>7</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>h(x)</td>
+<td>3</td>
+<td>9</td>
+<td>−2</td>
+<td>−6</td>
+<td>14</td>
+</tr>
+</tbody></table>
+<p>The number 9 is in both rows. For an inverse, search the h(x) row: 9 sits under −2, so h⁻¹(9) = −2. The trap is 14, which is h(9).</p>
+<p><strong>7b. A graph, rounded.</strong> Use Figure 2 to find f⁻¹(2.5), rounded to the nearest integer. Start at height 2.5 on the vertical axis, between the points (5, 2) and (12, 3). Go across to the curve and down: the input is a little more than 8. So f⁻¹(2.5) ≈ 8.</p>
+<p><strong>7c. Which graph is the inverse?</strong> Figure 4 shows a graph of f and four choices. Do not try to picture the whole reflection. Swap two clear points and look for them.</p>
+<figure class="fig"><img loading="lazy" src="figs/u1l4-f4.webp" width="1600" height="924" alt="Figure 4. Left: a rising blue curve through (0, -2), (4, 1) and (6, 5). Right: four small graphs. A falls and drops steeply on the right. B falls steeply and levels off near -3. C rises steeply and then slowly, through (-2, 0) and (5, 6). D rises and levels off near 3."></figure>
+
+<p>The point (0, −2) becomes (−2, 0), and (6, 5) becomes (5, 6). Only C passes through both. The other three are common wrong pictures: A flips f across the x-axis, B flips it across the y-axis, and D turns it halfway around the origin.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Point on a graph</td>
+<td>(a, b) on the graph of f means f(a) = b</td>
+</tr>
+<tr>
+<td>Inverse value</td>
+<td>f⁻¹(b) is the input that f sends to b</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Find b in the output row and read the input above it</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Start at height b, go across to the curve, read x</td>
+</tr>
+<tr>
+<td>The trap</td>
+<td>The same number can be an input and an output; f(b) and f⁻¹(b) are different questions</td>
+</tr>
+<tr>
+<td>Round trip</td>
+<td>f⁻¹(f(x)) = x</td>
+</tr>
+<tr>
+<td>Graph of f⁻¹</td>
+<td>Swap the coordinates of points on f; it is the mirror image of f in the line y = x</td>
+</tr>
+<tr>
+<td>Domain and range</td>
+<td>They swap between f and f⁻¹</td>
+</tr>
+<tr>
+<td>No inverse function</td>
+<td>If f fails the horizontal line test, its mirror image fails the vertical line test</td>
+</tr>
+</tbody></table>
+<h2>Check yourself</h2>
+<p>Try each one before you open the answer. Questions 3 to 6 use the table for g in Step 4, and questions 7, 8 and 10 use the graph of f in Figure 2.</p>
+<ol>
+<li>The point (6, −1) is on the graph of f. What is f(6)? Name a point on the graph of f⁻¹, and give f⁻¹(−1).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>From the point, f(6) = −1. Swapping gives (−1, 6) on the graph of f⁻¹, so f⁻¹(−1) = 6.</p>
+</details>
+
+<ol start="2">
+<li>Reflect the point (−2, 5) across the line y = x.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The reflection is (5, −2). Swap the order and keep each sign with its number.</p>
+</details>
+
+<ol start="3">
+<li>Find g⁻¹(66).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is 15. Find 66 in the g(x) row; the input above it is 15, because g(15) = 66.</p>
+</details>
+
+<ol start="4">
+<li>Find g(40) and g⁻¹(40).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For g(40), find 40 in the x row: g(40) = 52. For g⁻¹(40), find 40 in the g(x) row: it sits under 31, so g⁻¹(40) = 31.</p>
+</details>
+
+<ol start="5">
+<li>Can you find g⁻¹(23) from the table?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. The number 23 appears only in the x row. No listed input has the output 23, so the table cannot say which input gives 23.</p>
+</details>
+
+<ol start="6">
+<li>Find g⁻¹(g(52)).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is 52. First g(52) = 15, then g⁻¹(15) = 52. A round trip always returns the starting input.</p>
+</details>
+
+<ol start="7">
+<li>Find f⁻¹(−1), and estimate f⁻¹(1.5).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The curve has height −1 only at its starting point, so f⁻¹(−1) = −4. Height 1.5 is reached a little to the right of x = 2, so f⁻¹(1.5) is about 2.2. (The exact value is 2.25, but a graph only supports an estimate.)</p>
+</details>
+
+<ol start="8">
+<li>Find f(0) and f⁻¹(0).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For f(0), start at x = 0 and read the height: f(0) = 1. For f⁻¹(0), start at height 0 and read the input: the curve crosses the x-axis at x = −3, so f⁻¹(0) = −3.</p>
+</details>
+
+<ol start="9">
+<li>The point (7, −3) is on the graph of h⁻¹. Name a point on the graph of h, and give h(−3).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Swapping gives (−3, 7) on the graph of h, so h(−3) = 7. Swapping works in both directions.</p>
+</details>
+
+<ol start="10">
+<li>What are the domain and range of f⁻¹?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The domain of f⁻¹ is [−1, ∞), the range of f. The range of f⁻¹ is [−4, ∞), the domain of f.</p>
+</details>
+
+<ol start="11">
+<li>The graph of an invertible function passes through (2, 2). Where is this point on the graph of its inverse?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>In the same place. Swapping 2 and 2 changes nothing, because the point lies on the line y = x.</p>
+</details>
+
+<ol start="12">
+<li>Why is there no inverse function for y = x² − 2 on all real numbers? Explain with the mirror image.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The points (2, 2) and (−2, 2) are both on the graph. Their swaps, (2, 2) and (2, −2), give the input 2 two different outputs, so the mirror image fails the vertical line test and is not a function.</p>
+</details>
+
+<ol start="13">
+<li>A table for a function h has a column with x = 51 on top and h(x) = 54 below. Write the sentence for h and the sentence for h⁻¹.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>h sends 51 to 54, so h(51) = 54. The inverse sends 54 back to 51, so h⁻¹(54) = 51.</p>
+</details>
+
+<ol start="14">
+<li>Using Figure 2, a student reads f⁻¹(3) by starting at x = 3 on the horizontal axis. What should they do instead?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The 3 is an output of f, so start at height 3 on the vertical axis, go across to the curve (at the point (12, 3)) and read down: f⁻¹(3) = 12.</p>
+</details>
+
+<ol start="15">
+<li>Use the table for h below. Find h⁻¹(3) and h⁻¹(−6).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>−6</th>
+<th>−2</th>
+<th>3</th>
+<th>7</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>h(x)</td>
+<td>3</td>
+<td>9</td>
+<td>−2</td>
+<td>−6</td>
+<td>14</td>
+</tr>
+</tbody></table>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Search the h(x) row both times. The 3 sits under −6, so h⁻¹(3) = −6. The −6 sits under 7, so h⁻¹(−6) = 7. The traps are h(3) = −2 and h(−6) = 3.</p>
+</details>
+
+<ol start="16">
+<li>Find the mistake. The graph of f passes through (2, −5). A student says that the graph of f⁻¹ passes through (2, 5).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The student changed a sign instead of the order. That is a flip across the x-axis. Swapping the coordinates gives (−5, 2).</p>
+</details>
+
+<ol start="17">
+<li>The graph of an invertible function f passes through (−1, 4) and (3, 0). Which statements must be true? Choose all that apply.</li>
+</ol>
+<ul>
+<li>(a) f⁻¹(4) = −1</li>
+<li>(b) f⁻¹(3) = 0</li>
+<li>(c) The graph of f⁻¹ passes through (0, 3)</li>
+<li>(d) f⁻¹(−1) = 4</li>
+<li>(e) f⁻¹(f(3)) = 3</li>
+</ul>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The answers are (a), (c) and (e). The points give f(−1) = 4 and f(3) = 0, so f⁻¹(4) = −1 and f⁻¹(0) = 3. A round trip always returns the start, so (e) is true. Choices (b) and (d) keep the input and the output in the old order.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (lesson 3).</strong> On which of these intervals is f(x) = (x − 5)² invertible: [0, 5] or [4, 8]?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only on [0, 5]. The turning point x = 5 is an endpoint there. In [4, 8] it is strictly inside, and f(4) = f(6) = 1.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercise for this lesson is “Inverse functions: graphs and tables”. Before each problem, say whether the given number is an input or an output of f.</p>
+<p><strong>Next:</strong> lesson 5, verifying inverse functions by composition, where the round trip f⁻¹(f(x)) = x becomes a test for whether two formulas are inverses.</p>

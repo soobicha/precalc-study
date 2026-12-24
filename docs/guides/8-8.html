@@ -1,0 +1,384 @@
+<p>People often settle things by chance: who does a chore, who goes first, who gets the last slice. This short lesson uses the counting and probability tools from lessons 5 to 7 to answer one question about such a method: is it fair? You will list the equally likely outcomes, count how many favour each side, and fix rules that turn out to be lopsided.</p>
+<p>The one idea behind the whole lesson: <strong>a chance method is fair when every person has the same probability of the result; to check, count the equally likely outcomes that send the result to each person, and outcomes that only cause a do-over do not affect the comparison.</strong></p>
+<p><strong>Where you will use this.</strong> A randomized trial needs a fair chance method to decide who gets which treatment, so that neither group has a head start. Questions about fair algorithms begin the same way: list the cases and compare the chances of each group.</p>
+<p>Figure 1 shows this with a bag of 10 tiles numbered 1 to 10, one drawn without looking. Each tile is equally likely, so each person’s chance depends only on how many tiles the rule gives them. Rule A gives the first person tiles 1 to 3 and the second person tiles 4 to 7, and tiles 8 to 10 mean draw again. That is 3 tiles against 4, so it is not fair, and the draw-again tiles cannot fix it: counting only the 7 tiles that decide, the chances are 3/7 against 4/7. Rule B gives each person 4 tiles (1 to 4 and 5 to 8), so it is fair, even though tiles 9 and 10 still mean draw again.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l8-f1.webp" width="1600" height="1133" alt="Figure 1. A bag of 10 tiles numbered 1 to 10. (a) Rule A: tiles 1 to 3 light (first person), 4 to 7 dark (second person), 8 to 10 dashed white (draw again); braces read 3 tiles, 4 tiles, do-over. Below: 3 tiles against 4, not fair; overall, ignoring do-overs, 3/7 against 4/7. (b) Rule B: tiles 1 to 4 light, 5 to 8 dark, 9 and 10 dashed white; braces read 4 tiles, 4 tiles, do-over. Below: 4 tiles each, fair, ½ each; the do-over tiles change nothing. A legend shows light for first person, dark for second person, dashed white for draw again."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) Two dice are rolled. How many of the 36 outcomes have the sum 8?</p>
+<p>(b) Which is larger, 3/8 or 5/12?</p>
+<p>(c) One die is rolled. What is the probability of a 1 or a 6?</p>
+<p>(d) Two dice are rolled. What is the probability that the sum is 2 or 8?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The answers are: (a) 5, namely (2, 6), (3, 5), (4, 4), (5, 3) and (6, 2) (Step 1). (b) 5/12, because 9/24 is less than 10/24 (Step 2). (c) 2/6 = 1/3 (Step 3). (d) 1/36 + 5/36 = 6/36 = 1/6 (Step 3).</p>
+</details>
+
+<h2>Step 1. Background: the 36 rolls of two dice</h2>
+<p>Two fair six-sided dice give 6 · 6 = 36 equally likely ordered outcomes. As in lesson 7, list them in a grid: one die across the top, the other down the side. A roll of 1 then 6 and a roll of 6 then 1 are <strong>different cells</strong>.</p>
+<p>If each cell shows the <strong>sum</strong> of the two dice, equal sums line up along diagonals running from lower left to upper right. Counting cells gives how many ways each sum can happen:</p>
+<table>
+<thead>
+<tr>
+<th>Sum</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cells</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>The counts rise by 1 up to the sum of 7, the most common sum, then fall by 1. They add to 36. It is worth knowing this row by heart, because many dice questions reduce to it.</p>
+<h2>Step 2. Background: comparing probabilities</h2>
+<p>With the same denominator, compare the numerators: 6/36 is larger than 5/36. With different denominators, rewrite them over a common denominator first. For example, 1/6 against 5/36: since 1/6 = 6/36, the comparison is 6/36 against 5/36, and 1/6 is larger.</p>
+<p>Two probabilities are equal exactly when, over a common denominator, their numerators are equal. So when the outcomes are equally likely, comparing probabilities is the same as <strong>comparing counts of outcomes</strong>.</p>
+<h2>Step 3. Background: adding probabilities for “or”</h2>
+<p>A sum of 10 and a sum of 11 cannot happen on the same roll, so (lesson 1) the probability of one or the other is the sum:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>sum is 10 or 11</mtext><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mn>10</mn><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mn>11</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>36</mn></mfrac><mo>+</mo><mfrac><mn>2</mn><mn>36</mn></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>36</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{sum is 10 or 11}) = P(10) + P(11) = \frac{3}{36} + \frac{2}{36} = \frac{5}{36}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">sum is 10 or 11</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord">10</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord">11</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">36</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">36</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">36</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>In counting terms: just add the cells, 3 + 2 = 5. If two results <strong>could</strong> happen together, adding would count the shared outcomes twice, and you would subtract the overlap once, P(A or B) = P(A) + P(B) − P(A and B), as in lesson 1. In this lesson the results being compared never overlap.</p>
+<h2>Step 4. What makes a chance method fair</h2>
+<p>A method of deciding by chance is <strong>fair</strong> when every person has the <strong>same probability</strong> of the result (being chosen, winning, or getting the chore).</p>
+<ul>
+<li>Flip a fair coin: heads, the first person; tails, the second. Each has probability ½. Fair.</li>
+<li>Roll a fair die: 1 or 2, the first person; 3, 4, 5 or 6, the second. The probabilities are 2/6 and 4/6. Not fair, even though every outcome of the die is equally likely: the outcomes are <strong>shared out unequally</strong>.</li>
+</ul>
+<p>The second example shows the key point. Fairness is not about the dice or coin being fair; it is about how the rule shares the equally likely outcomes between the people. With equally likely outcomes, a rule is fair exactly when each person is assigned <strong>the same number of outcomes</strong>.</p>
+<p><strong>Quick check.</strong> One die decides. 1 or 2: the first person. 3 or 6: the second person. 4 or 5: roll again. Is this fair?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Each person has 2 of the 6 equally likely faces.</p>
+</details>
+
+<h2>Step 5. Worked example: who does the chore?</h2>
+<p>Two roommates roll a pair of fair six-sided dice to decide who dusts the apartment. If the sum is 7, the first roommate dusts. If the sum is 10 or 11, the second roommate dusts. Any other sum means they roll again. Is this a fair way to decide?</p>
+<p><strong>List the outcomes.</strong> Draw the 36-cell grid of sums (Figure 2). Every cell is equally likely.</p>
+<p><strong>Count the cells for each person.</strong> Sum 7 fills one diagonal: 6 cells, (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1). Sum 10 has 3 cells and sum 11 has 2, so the second roommate gets 3 + 2 = 5 cells.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l8-f2.webp" width="982" height="1160" alt="Figure 2. A 6 by 6 grid of dice sums, die 1 across the top in red and die 2 down the side in blue. The six cells with sum 7 are light gray; the five cells with sum 10 or 11 are dark gray; the rest are white, meaning roll again."></figure>
+
+<p><strong>Compare.</strong> On any one roll,</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>first roommate dusts</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>6</mn><mn>36</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>P</mi><mo stretchy="false">(</mo><mtext>second roommate dusts</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>5</mn><mn>36</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{first roommate dusts}) = \frac{6}{36} = \frac{1}{6}, \qquad P(\text{second roommate dusts}) = \frac{5}{36}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">first roommate dusts</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">36</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">second roommate dusts</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">36</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>The first is larger, so the rule is <strong>not fair</strong>: it leans against the first roommate. The rule may look balanced because it names one sum for one person and two sums for the other, but what matters is the number of equally likely cells behind each sum, not the number of sums.</p>
+<p><strong>Watch it move: count cells, not sums.</strong> The sum 7 diagonal lights up for one roommate, sums 10 and 11 for the other.</p>
+<div class="anim" data-id="u8l8_chore" data-title="Sum 7 fills 6 cells; sums 10 and 11 fill 3 + 2 = 5 cells; 6/36 against 5/36, so the rule is not fair"></div>
+
+<blockquote>
+<p><strong>Watch out: count cells, not sums.</strong> Two sums against one sum says nothing. The sums 2 and 12 together have only 2 cells, and the sum 7 alone has 6.</p>
+</blockquote>
+<p><strong>Quick check.</strong> Two dice. Sum 4: the first person. Sum 11 or 12: the second person. Anything else: roll again. Is this fair?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Sum 4 has 3 cells. Sums 11 and 12 have 2 + 1 = 3 cells.</p>
+</details>
+
+<h2>Step 6. Do the do-overs change anything?</h2>
+<p>Most rolls (25 of the 36 cells) decide nothing, and the roommates roll again. Could that even things out? No. Every roll is a fresh start with the same 6 cells for the first roommate and 5 for the second, so every roll leans the same way.</p>
+<p>To get the overall chances, ignore the do-over cells and look only at the 11 cells that end the game (Figure 3). Whichever roll finally decides, it is one of those 11 equally likely cells, and 6 of them send the chore to the first roommate.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l8-f3.webp" width="1600" height="577" alt="Figure 3. Top: a strip of 36 cells, 6 light (first person), 5 dark (second), 25 white (roll again). An arrow labelled keep only the 11 deciding cells points to a lower strip of 11 cells: 6 light (6/11) and 5 dark (5/11)."></figure>
+
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>first roommate ends up dusting</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>6</mn><mn>11</mn></mfrac><mo>≈</mo><mn>0.55</mn><mo separator="true">,</mo><mspace width="2em"/><mi>P</mi><mo stretchy="false">(</mo><mtext>second</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>5</mn><mn>11</mn></mfrac><mo>≈</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">P(\text{first roommate ends up dusting}) = \frac{6}{11} \approx 0.55, \qquad P(\text{second}) = \frac{5}{11} \approx 0.45</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">first roommate ends up dusting</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">11</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.55</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">second</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">11</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.45</span></span></span></span></span></div>
+<p>The do-overs make the game longer but do not change the balance. (The same 6/11 also comes from adding the chances of finishing on the first roll, the second roll, the third roll and so on. Those chances form a geometric series, the subject of unit 9; adding infinitely many of them uses the limits of unit 10.)</p>
+<p><strong>Watch it move: drop the do-overs.</strong> The 25 roll-again cells fall away and the 11 deciding cells line up.</p>
+<div class="anim" data-id="u8l8_doover" data-title="Keep only the 11 deciding cells: 6 for the first roommate and 5 for the second, so 6/11 ≈ 0.55 against 5/11 ≈ 0.45"></div>
+
+<p><strong>Quick check.</strong> A rule gives 4 of 36 cells to the first person and 6 to the second. All other rolls are repeated. What are the overall chances?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only the 10 deciding cells matter: 4/10 = 0.4 and 6/10 = 0.6.</p>
+</details>
+
+<h2>Step 7. Making the rule fair</h2>
+<p>To fix a rule, change which outcomes go to whom until both people have the same number of equally likely cells. Two fixes for the chore rule are shown in Figure 4.</p>
+<ul>
+<li><strong>Fix 1:</strong> keep sum 7 for the first roommate (6 cells) and give the second roommate 10, 11 <strong>or 12</strong> (3 + 2 + 1 = 6 cells). Now each has 6 cells, and do-overs still do not matter.</li>
+<li><strong>Fix 2:</strong> a sum of 6 or less sends the chore to the first roommate (1 + 2 + 3 + 4 + 5 = 15 cells), a sum of 8 or more to the second (5 + 4 + 3 + 2 + 1 = 15 cells), and a 7 means roll again. The grid is symmetric about the 7 diagonal, so the two sides match.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="figs/u8l8-f4.webp" width="1600" height="971" alt="Figure 4. Two 6 by 6 sum grids. Left, Fix 1: sum 7 cells light and sums 10, 11, 12 dark, 6 cells each. Right, Fix 2: sums 2 to 6 light and sums 8 to 12 dark, 15 cells each; the sum 7 diagonal is white."></figure>
+
+<p>An even simpler fair rule: an even sum sends the chore to one roommate and an odd sum to the other. There are 18 cells of each, and no do-overs are needed.</p>
+<p><strong>Watch it move: two ways to even it out.</strong> Add one cell to the short side, or split the grid along its mirror line.</p>
+<div class="anim" data-id="u8l8_fix" data-title="Fix 1 adds the single sum 12 cell for 6 against 6; Fix 2 splits sums 2 to 6 from 8 to 12, 15 cells against 15"></div>
+
+<h2>Step 8. Other ways to decide fairly</h2>
+<p>The same counting test works for any chance method.</p>
+<ul>
+<li><strong>Three people, one die.</strong> 1 or 2, the first person; 3 or 4, the second; 5 or 6, the third. Each gets 2 of the 6 faces, so each has probability 1/3. Fair.</li>
+<li><strong>Three people, two coins.</strong> Two heads, the first person; two tails, the second; one of each, the third. The four equally likely outcomes are HH, HT, TH, TT, so the probabilities are 1/4, 1/4 and 2/4. Not fair: “one of each” has two outcomes.</li>
+<li><strong>A spinner.</strong> On a spinner, equally likely outcomes are equal angles. A spinner with a 90° section for one person, a 180° section for the other and a 90° “spin again” section gives probabilities 90/360 = 1/4 and 180/360 = 1/2 per spin. Not fair.</li>
+<li><strong>A coin that might be biased.</strong> Flip it twice. HT, the first person; TH, the second; HH or TT, flip twice again. If heads has probability p, then HT has probability p(1 − p) and TH has probability (1 − p)p, which are equal by the commutative property of multiplication. So this rule is fair <strong>even if the coin is not</strong>. For instance, with p = 0.6, both are 0.6 · 0.4 = 0.24.</li>
+</ul>
+<p><strong>Watch it move: a biased coin made fair.</strong> Heads has chance 0.6, so the square is split unevenly, yet HT and TH come out the same.</p>
+<div class="anim" data-id="u8l8_coin" data-title="With heads 0.6, HT is a 0.6 by 0.4 rectangle and TH a 0.4 by 0.6 one: both 0.24, so HT against TH is fair"></div>
+
+<p><strong>Quick check.</strong> A spinner has a 120° section for the first person, a 120° section for the second, and a 120° section for “spin again”. Is it fair?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Equal angles mean equal chances, 1/3 each per spin. The spins that are repeated change nothing.</p>
+</details>
+
+<h2>Step 9. Practice set: use probabilities to make fair decisions</h2>
+<p>The practice set describes a chance method and asks whether it is fair and why, or which change would make it fair. A routine:</p>
+<ol>
+<li><strong>List the equally likely outcomes</strong>: a grid for two dice, a list for coins, angles for a spinner, items for a bag.</li>
+<li><strong>Mark which outcomes send the result to each person.</strong> Outcomes that cause a do-over get no mark.</li>
+<li><strong>Count each person’s outcomes</strong> (or add their probabilities).</li>
+<li><strong>Fair means equal counts.</strong> If the counts differ, the person with more outcomes is more likely to get the result, on every attempt and overall.</li>
+</ol>
+<p><strong>Worked example.</strong> A bag holds 5 red, 3 blue and 2 green marbles. One is drawn without looking. Rule A: red, the first person; blue, the second person; green, put it back and draw again. Rule B: red, the first person; blue or green, the second.</p>
+<ul>
+<li>Rule A: the first person has 5 marbles and the second has 3. Not fair; the first person is chosen with probability 5/8 overall.</li>
+<li>Rule B: the first person has 5 marbles and the second has 3 + 2 = 5. Fair, each with probability 5/10 = ½.</li>
+</ul>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. The practice set uses dice, cards and coins. The answers always say who has the higher probability, or that it is equal.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l8-f5.webp" width="1600" height="552" alt="Figure 5. Panel (a): 36 squares stacked above the sums 2 to 12 with the heights 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. The sums 4 and 5 are blue: A has 3 + 4 = 7. The sums 9 and 10 are red: B has 4 + 3 = 7. Panel (b): a tree for two of five marked cards. Marked first, 2/5 = 4/10, is A. Not marked, 3/5, and then marked, 2/4, is B with 3/10. Not marked twice means start again. Panel (c): three boxes. 0 or 3 heads, A: TTT and HHH, 2 of 8. 1 head, B: HTT, THT, TTH, 3 of 8. 2 heads, C: HHT, HTH, THH, 3 of 8."></figure>
+
+<p><strong>9a. Two dice.</strong> Ada and Ben roll two dice. If the sum is 4 or 5, Ada cooks. If the sum is 9 or 10, Ben cooks. Otherwise they roll again. Is this fair?</p>
+<p>Count the squares in Figure 5(a). Ada has 3 + 4 = 7, and Ben has 4 + 3 = 7. It is fair: both have the probability 7/36 on every roll.</p>
+<p><strong>9b. Cards that are not put back.</strong> Two of five cards are marked. Ada draws a card. If it is marked, Ada chooses the film. If not, Ben draws from the four cards that are left. If that one is marked, Ben chooses. If not, they shuffle all five cards and start again. Is this fair?</p>
+<p>This time the second draw depends on the first, so multiply along the tree in Figure 5(b):</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>Ada</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>10</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>P</mi><mo stretchy="false">(</mo><mtext>Ben</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>5</mn></mfrac><mo>⋅</mo><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>10</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{Ada}) = \frac{2}{5} = \frac{4}{10}, \qquad P(\text{Ben}) = \frac{3}{5}\cdot\frac{2}{4} = \frac{3}{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">Ada</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">Ben</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>It is not fair. Ada has the higher probability. Going first helps, because Ben gets a turn only if Ada fails.</p>
+<p><strong>9c. Three coins, three people.</strong> Three fair coins are flipped. With 0 or 3 heads, Ada wins. With exactly 1 head, Ben wins. With exactly 2 heads, Cam wins. Is this fair?</p>
+<p>List the 8 equally likely results, as in Figure 5(c). Ada has 2 of them, Ben has 3 and Cam has 3. It is not fair: Ada has the lowest chance.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>What it means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fair method</td>
+<td>every person has the same probability of the result</td>
+<td>coin flip: ½ each</td>
+</tr>
+<tr>
+<td>Counting test</td>
+<td>with equally likely outcomes, fair means equal numbers of outcomes per person</td>
+<td>sum 7 (6 cells) against 10 or 11 (5 cells): not fair</td>
+</tr>
+<tr>
+<td>Dice sums</td>
+<td>1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 cells for sums 2 to 12</td>
+<td>36 cells in all</td>
+</tr>
+<tr>
+<td>“Or” for separate results</td>
+<td>add the cells</td>
+<td>10 or 11: 3 + 2 = 5 cells</td>
+</tr>
+<tr>
+<td>Do-overs</td>
+<td>do not change who is favoured; use only the deciding outcomes</td>
+<td>overall 6/11 against 5/11</td>
+</tr>
+<tr>
+<td>Fixing a rule</td>
+<td>reassign outcomes until the counts match</td>
+<td>7 against 10, 11 or 12: 6 cells each</td>
+</tr>
+<tr>
+<td>Spinners</td>
+<td>equal angles are equally likely</td>
+<td>90° of 360° is 1/4</td>
+</tr>
+<tr>
+<td>Biased coin trick</td>
+<td>HT against TH, otherwise flip again</td>
+<td>both p(1 − p), fair for any coin</td>
+</tr>
+</tbody></table>
+<h2>Check yourself</h2>
+<p>Try each one before opening the answer.</p>
+<ol>
+<li>A fair coin is flipped: heads, the first person; tails, the second. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Each person has 1 of the 2 equally likely outcomes, probability ½ each.</p>
+</details>
+
+<ol start="2">
+<li>A fair die is rolled: 1 or 2, the first person; 3, 4, 5 or 6, the second. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. The first person has 2 of the 6 faces (probability 1/3) and the second has 4 (probability 2/3).</p>
+</details>
+
+<ol start="3">
+<li>Two fair dice are rolled: an even sum, the first person; an odd sum, the second. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. In the 36-cell grid, 18 cells have an even sum and 18 an odd sum, so each has probability ½.</p>
+</details>
+
+<ol start="4">
+<li>Two fair dice: a sum of 6 or 8, the first person; a sum of 7, the second; anything else, roll again. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Sums 6 and 8 have 5 cells each, 10 in all, while sum 7 has 6 cells. The first person is more likely to be chosen, 10/16 = 5/8 overall.</p>
+</details>
+
+<ol start="5">
+<li>Two fair dice: doubles, the first person; a sum of 7, the second; anything else, roll again. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. There are 6 doubles, (1, 1) to (6, 6), and 6 ways to roll a 7. Equal counts, so each has the same chance on every roll.</p>
+</details>
+
+<ol start="6">
+<li>Two fair dice: an even product, the first person; an odd product, the second. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. A product is odd only when both dice are odd: 3 · 3 = 9 cells. The other 27 cells give an even product. So the probabilities are 27/36 = 3/4 and 9/36 = 1/4.</p>
+</details>
+
+<ol start="7">
+<li>In the chore rule of Step 5, which single extra sum could be added to the second roommate’s list to make the rule fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The second roommate needs 1 more cell to match the first roommate’s 6. Only the sums 2 and 12 have exactly 1 cell, so add either 12 or 2.</p>
+</details>
+
+<ol start="8">
+<li>With the original chore rule and its do-overs, what is the probability that the second roommate ends up dusting?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only the 11 deciding cells matter, and 5 of them belong to the second roommate, so the probability is 5/11, about 0.45.</p>
+</details>
+
+<ol start="9">
+<li>Three fair coins are flipped: if most are heads, the first person; if most are tails, the second. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Of the 8 outcomes, 4 have at least 2 heads (HHH, HHT, HTH, THH) and 4 have at least 2 tails. With three coins there is always a majority, so no do-overs are needed.</p>
+</details>
+
+<ol start="10">
+<li>Two fair coins are flipped: if they match, the first person; if they differ, the second. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. Matching is HH or TT and differing is HT or TH: 2 outcomes each out of 4.</p>
+</details>
+
+<ol start="11">
+<li>The spinner from Step 8 has a 90° section for the first person, a 180° section for the second and a 90° spin-again section. Counting the re-spins, what is each person’s overall probability?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Ignore the spin-again section; only the 270° of deciding sections matter. The first person has 90 of those 270 degrees, so 1/3, and the second has 180 of 270, so 2/3.</p>
+</details>
+
+<ol start="12">
+<li>A coin lands heads with probability 0.6. It is flipped twice: HT, the first person; TH, the second; HH or TT, flip twice again. Fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. P(HT) = 0.6 · 0.4 = 0.24 and P(TH) = 0.4 · 0.6 = 0.24. The order of the factors does not change the product, so the two chances are equal even though the coin is biased.</p>
+</details>
+
+<ol start="13">
+<li>Two dice are rolled. Sum 3, 4 or 5: Ada. Sum 6 or 7: Ben. Anything else: roll again. Is this fair? If not, who has the higher probability?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Ada has 2 + 3 + 4 = 9 cells, and Ben has 5 + 6 = 11 cells. It is not fair. Ben has the higher probability, although Ada has more sums.</p>
+</details>
+
+<ol start="14">
+<li>One card is drawn from a deck of 52. A face card (Jack, Queen, King): Ada. An Ace, a 2 or a 3: Ben. Anything else: put it back, shuffle and draw again. Is this fair?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. There are 3 · 4 = 12 face cards, and 3 · 4 = 12 cards that are an Ace, a 2 or a 3.</p>
+</details>
+
+<ol start="15">
+<li>Which of these rules are fair for two people? Choose all that apply. (a) one coin: heads or tails (b) one die: 1 or 2 for one person, 5 or 6 for the other, else roll again (c) two coins: two heads for one, two tails for the other, else flip again (d) two coins: at least one head for one, no head for the other (e) two dice: sums 2 to 6 for one, sums 8 to 12 for the other, 7 means roll again</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Choose (a), (b), (c) and (e). In (e) both sides have 15 cells. (d) is not fair: at least one head has 3 of the 4 results.</p>
+</details>
+
+<ol start="16">
+<li>Find the mistake. Two coins are flipped. Two heads: Ada. One head and one tail: Ben. Two tails: flip again. A student says: “There are three results, so Ada and Ben both have 1/3. It is fair.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The three results are not equally likely. Two heads is one outcome, HH. One of each is two outcomes, HT and TH. So Ben is twice as likely to win.</p>
+</details>
+
+<ol start="17">
+<li>A trial rolls a die for each new patient. 1, 2, 3 or 4 means the new drug, 5 or 6 means the old drug. Do both treatments have the same chance? About how many of 90 patients will get the new drug?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No: 4/6 = 2/3 against 1/3. About 2/3 · 90 = 60 patients get the new drug. Real trials sometimes do this on purpose, to learn more about the new drug. It is still random, so the two groups can be compared.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (unit 5, lesson 2).</strong> Find the center and the two radii of the ellipse (x − 2)²/36 + (y + 1)²/4 = 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The center is (2, −1). The horizontal radius is √36 = 6, and the vertical radius is √4 = 2.</p>
+</details>
+
+<p><strong>Ready for the practice set?</strong> The exercise for this lesson is <strong>Use probabilities to make fair decisions</strong>. If you can do questions 4, 5, 9, 13 and 14 without looking back, you are ready.</p>
+<p>Next: lesson 9, expected value.</p>

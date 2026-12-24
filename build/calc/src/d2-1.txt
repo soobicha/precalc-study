@@ -1,0 +1,165 @@
+Calculus 2, unit 2, lesson 1 from scratch: substitution, now as a habit
+Substitution is the chain rule backward. You know it from Calculus 1. In this pass you train three things that decide in practice: seeing the $u$ quickly, integrals where an $x$ is left over, and the picture behind the change of bounds.
+
+The one idea behind the whole lesson: **look for an inside function whose derivative also stands there, up to a number. Call the inside $u$. The derivative and $dx$ together become $du$.**
+
+**Where you will use this.** If a model transforms a random variable, its density gets the factor $\frac{du}{dx}$, so that the area stays 1. Models called normalizing flows do nothing else, layer after layer. {strips} shows why.
+
+@fig strips | Left the curve 2x times e to the −x²/2 from 0 to 2 with four strips. Right the curve e to the −u/2 from 0 to 4 with four strips of growing width. Strips of the same color have the same area.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\frac{d}{dx}(x^3+4)^6$?
+
+(b) $\int u^5\,du$?
+
+(c) $\int\frac{1}{1+u^2}\,du$?
+
+(d) $u=x^2$. If $x$ goes from 0 to 3, where does $u$ go?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $6(x^3+4)^5\cdot3x^2$. The chain rule.
+=> (b) $\frac{u^6}{6}+C$
+=> (c) $\arctan u+C$. Calculus 1, lesson 3.6.
+=> (d) From 0 to 9
+
+## Step 1. Find u
+
+| Integral | $u$ | why |
+| --- | --- | --- |
+| $\int8x^3\cos(2x^4-1)\,dx$ | $2x^4-1$ | derivative $8x^3$ stands there |
+| $\int\frac{(\ln x)^3}{x}\,dx$ | $\ln x$ | $\frac1x$ stands there |
+| $\int e^x\sqrt{e^x+2}\,dx$ | $e^x+2$ | $e^x$ stands there |
+| $\int\frac{\sin x}{\cos^4x}\,dx$ | $\cos x$ | $\sin x$ stands there, sign missing |
+
+In the first practice set the wrong answers are the outside function ($\cos(2x^4-1)$) or the derivative ($8x^3$). $u$ is the **inside**.
+
+?? $\int(6x+5)\,e^{3x^2+5x}\,dx$. What is $u$?
+=> $u=3x^2+5x$, and $du=(6x+5)\,dx$.
+
+## Step 2. Five lines, and a missing number
+
+$$ \int x^2(x^3+4)^5\,dx
+
+1. $u=x^3+4$
+2. $du=3x^2\,dx$, so $x^2\,dx=\frac13\,du$
+3. $\int u^5\cdot\frac13\,du$
+4. $\frac13\cdot\frac{u^6}{6}=\frac{u^6}{18}$
+5. $\frac{(x^3+4)^6}{18}+C$
+
+**A number may be missing, a letter may not.** You can repair a missing 3. You can never repair a missing $x$: $\int(x^3+4)^5\,dx$ does not work with this $u$.
+
+!! put x back in. | The answer to an indefinite integral has the same letter as the question.
+
+?? $\int\frac{4x}{(1+x^2)^3}\,dx$?
+=> $u=1+x^2$, $4x\,dx=2\,du$: $\int2u^{-3}du=-u^{-2}=-\frac{1}{(1+x^2)^2}+C$
+
+## Step 3. The short way for straight lines
+
+If the inside is $ax+b$, the only effect is a division by $a$:
+
+$$ \int f(ax+b)\,dx=\frac1aF(ax+b)+C
+
+So $\int(2x-5)^7\,dx=\frac12\cdot\frac{(2x-5)^8}{8}=\frac{(2x-5)^8}{16}+C$, and $\int\cos(3x)\,dx=\frac13\sin(3x)+C$.
+
+@fig squeeze | The arch of cos x from 0 to π/2 with area 1 and the arch of cos 3x from 0 to π/6 with area one third. The second is three times narrower.
+
+The picture tells you why: $\cos3x$ is the same curve, pressed together to a third of its width.
+
+?? $\int\frac{1}{4x+9}\,dx$?
+=> $\frac14\ln|4x+9|+C$
+
+## Step 4. An x is left over
+
+$$ \int x\sqrt{x+2}\,dx
+
+Take $u=x+2$. Then $dx=du$, but one $x$ is left. **Solve for it:** $x=u-2$.
+
+$$ \int(u-2)\sqrt u\,du=\int\left(u^{3/2}-2u^{1/2}\right)du=\frac25u^{5/2}-\frac43u^{3/2}
+
+With $u=x+2$ and $+C$ at the end.
+
+**A hidden square.** $\int\frac{e^x}{1+e^{2x}}\,dx$: here $u=e^x$, because $e^{2x}=u^2$. It becomes $\int\frac{1}{1+u^2}\,du=\arctan(e^x)+C$. The tempting $u=1+e^{2x}$ fails: its derivative is $2e^{2x}$, not $e^x$.
+
+?? $\int\frac{x}{\sqrt{1-x^4}}\,dx$?
+=> $u=x^2$: $\frac12\int\frac{1}{\sqrt{1-u^2}}du=\frac12\arcsin(x^2)+C$
+
+## Step 5. With bounds
+
+Bounds are $x$-values. Translate them into $u$-values. Then you never go back to $x$.
+
+$$ \int_0^{1}\frac{8x}{(1+x^2)^3}\,dx=\int_1^{2}4u^{-3}\,du=\left[-\frac{2}{u^2}\right]_1^2=-\frac12+2=\frac32
+
+@anim ud2l1_strips | **Watch it move: equal strips become unequal strips.** | Four strips under 2x·e^(−x²/2) move one by one to the u-axis; they get wider and lower but keep their area, together 1.73
+
+In {strips} $u=x^2$. A strip at $x$ is stretched by the factor $2x$ and gets lower by the same factor. So each area stays, and also the total.
+
+!! the old bounds with the new letter. | $\int_0^1\ldots$ with $u$ inside is wrong here. At $x=0$ is $u=1$, at $x=1$ is $u=2$. Write the two small lines down every time.
+
+?? $\int_0^2xe^{x^2}\,dx$?
+=> $\frac12\int_0^4e^u\,du=\frac{e^4-1}{2}\approx26.8$
+
+## Step 6. Twice in a row
+
+$\int\frac{\cos(5x)}{e^{\sin(5x)}}\,dx$. You may go in small steps: first $u=5x$, then $w=\sin u$. Or in one: $u=\sin(5x)$, $du=5\cos(5x)\,dx$.
+
+$$ \frac15\int e^{-u}\,du=-\frac15e^{-\sin(5x)}+C
+
+@anim ud2l1_two | **Watch it move: two substitutions peel the function.** | cos(5x)/e^(sin 5x) turns into cos u over e^(sin u) and then into e^(−w), a table integral
+
+?? $\int\sin^2(3x)\cos(3x)\,dx$?
+=> $u=\sin(3x)$: $\frac13\cdot\frac{u^3}{3}=\frac{\sin^3(3x)}{9}+C$
+
+## Step 7. The practice sets
+
+**Defining $u$**: only name the inside. **Indefinite integrals**: one part is multiple choice (differentiate the answers), in the other you type. **Definite integrals**: translate the bounds and give a number.
+
+## Summary
+
+| Sign | $u$ |
+| --- | --- |
+| power, root, $e$, sine of something | the something |
+| $\frac{f'}{f}$ | the bottom |
+| $\frac1x$ next to $\ln x$ | $\ln x$ |
+| $e^x$ next to $e^{2x}$ | $e^x$ |
+| $x$ left over | solve $u=\ldots$ for $x$ |
+
+## Check yourself
+
+1. $\int10x^4\sin(2x^5+3)\,dx$?
+=> $-\cos(2x^5+3)+C$
+
+2. $\int(3x+1)^9\,dx$?
+=> $\frac{(3x+1)^{10}}{30}+C$
+
+3. $\int x\,e^{-x^2}\,dx$?
+=> $-\frac12e^{-x^2}+C$
+
+4. $\int\frac{\ln x}{x}\,dx$?
+=> $\frac{(\ln x)^2}{2}+C$
+
+5. $\int\frac{x^2}{x^3-7}\,dx$?
+=> $\frac13\ln|x^3-7|+C$
+
+6. $\int\tan x\,dx$? Write it as a fraction.
+=> $u=\cos x$: $-\ln|\cos x|+C$
+
+7. $\int\frac{x}{x+3}\,dx$ with $u=x+3$?
+=> $\int\left(1-\frac3u\right)du$, so $x-3\ln|x+3|+C$
+
+8. $\int_0^{2}\frac{x}{\sqrt{1+2x^2}}\,dx$?
+=> $u$ from 1 to 9: $\frac14\left[2\sqrt u\right]_1^9=1$
+
+9. $\int_1^{e}\frac{(\ln x)^2}{x}\,dx$?
+=> $u$ from 0 to 1: $\frac13$
+
+10. For which does $u=x^2+1$ work at once? Choose all. (a) $\int x\cos(x^2+1)dx$ (b) $\int\cos(x^2+1)dx$ (c) $\int\frac{5x}{x^2+1}dx$ (d) $\int x^2(x^2+1)^3dx$
+=> (a) and (c). In (b) the $x$ is missing, in (d) one $x$ is too many. (d) is done by opening the bracket.
+
+11. Find the mistake. “$\int_0^3 2x(x^2+1)^2dx=\int_0^3u^2du=9$.”
+=> The bounds are not translated: $\int_1^{10}u^2du=333$.
+
+12. **Mixed review (unit 1, lesson 12).** $\int_0^{\pi/6}\cos(3x)\,dx$?
+=> $\left[\frac13\sin3x\right]_0^{\pi/6}=\frac13$
+
+**Ready for the practice sets?** There are three on substitution. If questions 3, 7 and 8 went well, go ahead.

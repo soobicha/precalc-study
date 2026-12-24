@@ -1,0 +1,5 @@
+a=lambda x:2/(x-1); b=lambda x:3/(x+2)
+q=P((0,8.8),(0,3.6),step=1,ystep=1).dash((1,0),(1,3.4),D).f(lambda x:a(x)+b(x),B,1.7,8.4,lw=3.2).f(a,O,1.6,8.4,lw=2.4).f(b,G,1,8.4,lw=2.4).seg((4,0),(4,.5),G,5).seg((4,.5),(4,a(4)+b(4)),O,5).pt(4,a(4)+b(4),None,c=B,ms=8).txt(4.6,2.5,'$\\frac{5x+1}{(x-1)(x+2)}$',c=B,fs=19).txt(8.45,b(8.4)+.03,'$\\frac{3}{x+2}$',c=G,ha='left',fs=16).txt(1.36,2.95,'$\\frac{2}{x-1}$',c=O,fs=16)
+fig(1,'sum','At $x=4$: $\\frac{2}{3}+\\frac{1}{2}=\\frac{7}{6}$. The blue curve is the sum of the two others.',[q],w=7.4,h=4)
+l=lambda p:log(p/(1-p))
+fig(2,'logit','The logit turns a share between 0 and 1 into any number.',[P((0,1.12),(-4.4,4.6),xt=[.1,.5,.9,1],ystep=2,xl='p').dash((1,-4.2),(1,4.3),D).f(l,B,.014,.986,lw=3).pt(.5,0,None,c=R).pt(.9,l(.9),'2.2',c=R,dx=-10,dy=4,ha='right').pt(.1,l(.1),'$-2.2$',c=R,dx=10,dy=-8)],w=6,h=3.9)

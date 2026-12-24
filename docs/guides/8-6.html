@@ -1,0 +1,531 @@
+<p>Up to now each question asked for the probability of one event. This lesson steps back and looks at all the possible results of an experiment at once. A random variable turns each outcome into a number, and its probability distribution lists every value the number can take together with that value’s probability. You will build distributions from equally likely outcomes and from counts, check whether a table is a valid distribution, draw distributions as bar graphs, and read probabilities such as P(X ≥ 2) off them.</p>
+<p>The one idea behind the whole lesson: <strong>a probability distribution gives every possible value its probability; the probabilities are never negative and always add up to exactly 1, so any missing piece or any “at least” question can be answered by adding or by subtracting from 1.</strong></p>
+<p><strong>Where you will use this.</strong> A language model ends every step with such a distribution: one probability for each word it could say next, and all of them add up to 1. In health data, the number of hospital stays per patient in a year is a random variable, just like the ones here. Lesson 9 finds its average.</p>
+<p>Figure 1 shows this with a new example. Let X be the number of goals a team scores in a game, and suppose a model allows 0 to 4 goals with probabilities 0.15, 0.35, ?, 0.15 and 0.05, one of them unknown. Think of the five probabilities as pieces of a strip whose total length is exactly 1. The known pieces add to 0.15 + 0.35 + 0.15 + 0.05 = 0.70, so the missing piece is 1 − 0.70 = 0.30. And “at least 1 goal” is every piece except the X = 0 piece, so its probability is 1 − 0.15 = 0.85, with no need to add four numbers. (Step 4 explains the letter X, and Step 2 explains the sign ≥, read “at least”.)</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f1.webp" width="1600" height="1018" alt="Figure 1. X is the number of goals a team scores in a game, 0 to 4. (a) A strip from 0 to 1 cut into five pieces labelled X = 0 to X = 4: 0.15, 0.35, a dashed piece marked ?, 0.15 and 0.05. Below: ? = 1 − (0.15 + 0.35 + 0.15 + 0.05) = 1 − 0.70 = 0.30. (b) The same strip with the X = 2 piece filled in as 0.30; the pieces for X = 1 to 4 are dark and bracketed as X ≥ 1. Below: P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.15 = 0.85."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) Add 0.12 + 0.3 + 0.05.</p>
+<p>(b) What is 1 − (0.25 + 0.4)?</p>
+<p>(c) X can be 0, 1, 2, 3, 4 or 5. Which values belong to “at most 3”?</p>
+<p>(d) It rains on any day with probability 0.3, independently. What is the probability of two days without rain?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The answers are: (a) 0.47 (Step 1). (b) 0.35 (Step 1). (c) 0, 1, 2 and 3 (Step 2). (d) 0.7 · 0.7 = 0.49 (Step 3).</p>
+</details>
+
+<h2>Step 1. Background: adding probabilities and subtracting from 1</h2>
+<p>Most of the arithmetic in this lesson is adding a few probabilities, or subtracting several of them from 1.</p>
+<p><strong>Decimals: line up the places.</strong> Write every number to the same number of decimal places before adding. For example 0.2 + 0.16 + 0.128 becomes 0.200 + 0.160 + 0.128 = 0.488.</p>
+<p><strong>Fractions: use a common denominator.</strong> When all the denominators match, add the numerators and keep the denominator.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>97</mn><mn>221</mn></mfrac><mo>+</mo><mfrac><mn>47</mn><mn>221</mn></mfrac><mo>+</mo><mfrac><mn>77</mn><mn>221</mn></mfrac><mo>=</mo><mfrac><mrow><mn>97</mn><mo>+</mo><mn>47</mn><mo>+</mo><mn>77</mn></mrow><mn>221</mn></mfrac><mo>=</mo><mfrac><mn>221</mn><mn>221</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{97}{221} + \frac{47}{221} + \frac{77}{221} = \frac{97 + 47 + 77}{221} = \frac{221}{221} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">221</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">97</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">221</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">47</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">221</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">77</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">221</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">97</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">47</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">77</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">221</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">221</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<p><strong>Subtracting several numbers from 1.</strong> Subtracting each number in turn is the same as subtracting their sum, because the minus sign in front of the bracket applies to every term inside it:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.2</mn><mo>−</mo><mn>0.16</mn><mo>−</mo><mn>0.128</mn><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>0.2</mn><mo>+</mo><mn>0.16</mn><mo>+</mo><mn>0.128</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.488</mn><mo>=</mo><mn>0.512</mn></mrow><annotation encoding="application/x-tex">1 - 0.2 - 0.16 - 0.128 = 1 - (0.2 + 0.16 + 0.128) = 1 - 0.488 = 0.512</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.128</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.128</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.488</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.512</span></span></span></span></span></div>
+<p>The common slip is to write 1 − (0.2 + 0.16 + 0.128) as 1 − 0.2 + 0.16 + 0.128. The minus has to reach every term in the bracket, so the signs inside all become minus when the bracket is removed.</p>
+<h2>Step 2. Background: “at least”, “at most” and the inequality signs</h2>
+<p>Probability questions about counts use inequality words. When the possible values are whole numbers, each phrase picks out a definite list of values. Suppose the values are 1, 2, 3 and 4.</p>
+<ul>
+<li><strong>At least 2</strong>, written X ≥ 2: the values 2, 3, 4. The 2 is included.</li>
+<li><strong>More than 2</strong>, written X &gt; 2: the values 3, 4. The 2 is left out.</li>
+<li><strong>At most 2</strong>, written X ≤ 2: the values 1, 2.</li>
+<li><strong>Fewer than 2</strong> (or less than 2), written X &lt; 2: only the value 1.</li>
+<li><strong>From 2 to 3</strong>, written 2 ≤ X ≤ 3: the values 2, 3.</li>
+</ul>
+<p>The line under ≥ and ≤ means “or equal”, so the end value is included. Most mistakes here are about that end value, so write out the list of included values before adding anything.</p>
+<h2>Step 3. Background: complements and the multiplication rule</h2>
+<p>Two rules from lessons 1 and 2 return.</p>
+<p><strong>The complement rule.</strong> An event and its opposite (its complement) together cover every outcome, so their probabilities add to 1:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>not </mtext><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{not } A) = 1 - P(A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">not </span></span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span></span></div>
+<p><strong>The multiplication rule for independent events.</strong> When one event has no effect on another, the probability that both happen is the product of their probabilities. If each pack of trading cards has a 0.2 chance of holding a particular card, independently of the other packs, then the chance that the first pack misses (0.8) and the second pack hits (0.2) is 0.8 · 0.2 = 0.16.</p>
+<p>Repeated misses give powers. Three misses in a row have probability 0.8 · 0.8 · 0.8 = 0.8³. A quick way to multiply decimals: multiply the digits (8 · 8 · 8 = 512), then count decimal places (one place in each of three factors gives three places), so 0.8³ = 0.512. Note that 0.8³ means 0.8 multiplied by itself three times, not 0.8 · 3 = 2.4.</p>
+<h2>Step 4. Random variables</h2>
+<p>A <strong>random variable</strong> is a rule that gives a number to each outcome of a random experiment. Random variables are usually named with capital letters such as X. For example:</p>
+<ul>
+<li>Flip a coin three times and let X be the number of heads. The outcome HTH gives X = 2.</li>
+<li>Buy packs of cards until a wanted card appears (stopping after at most 4 packs), and let X be the number of packs bought.</li>
+<li>Roll a die and let X be the number showing.</li>
+</ul>
+<p>A capital X names the random variable; a small x stands for one particular value it might take. So P(X = x) means “the probability that the random variable comes out equal to the value x”, and P(X = 2) means the probability that X comes out equal to 2.</p>
+<p>This guide deals with <strong>discrete</strong> random variables: their possible values are separate points that can be listed, such as 0, 1, 2, 3. The number of heads cannot be 1.5 or π. A <strong>continuous</strong> random variable, such as the exact time until the next bus, can take any value in an interval; those need different tools and come later.</p>
+<p>The <strong>probability distribution</strong> of a discrete random variable lists every possible value together with its probability. It can be given as a table, as a formula, or as a bar graph.</p>
+<p><strong>Quick check.</strong> Two coins are flipped, and X is the number of tails. Which values can X take? Say in words what P(X = 1) means.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>X can be 0, 1 or 2. P(X = 1) is the probability that exactly one of the two coins shows tails.</p>
+</details>
+
+<h2>Step 5. Building a distribution from equally likely outcomes</h2>
+<p>Let X be the number of heads in three flips of a fair coin. The possible values of X are 0, 1, 2 and 3. To find their probabilities, list the outcomes and sort them by their value of X.</p>
+<p>Three flips have 2³ = 8 equally likely outcomes: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Figure 2 sorts them into four bins.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f2.webp" width="1270" height="792" alt="Figure 2. Four boxes labelled X = 0 to X = 3. X = 0 holds TTT; X = 1 holds HTT, THT, TTH; X = 2 holds HHT, HTH, THH; X = 3 holds HHH. Below them: 1, 3, 3 and 1 of 8 outcomes, so probabilities 1/8, 3/8, 3/8, 1/8."></figure>
+
+<p>Each probability is the share of the 8 outcomes in that bin. As a table:</p>
+<table>
+<thead>
+<tr>
+<th>Value x</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Outcomes with that many heads</td>
+<td>TTT</td>
+<td>HTT, THT, TTH</td>
+<td>HHT, HTH, THH</td>
+<td>HHH</td>
+</tr>
+<tr>
+<td>P(X = x)</td>
+<td>1/8</td>
+<td>3/8</td>
+<td>3/8</td>
+<td>1/8</td>
+</tr>
+</tbody></table>
+<p>The counts 1, 3, 3, 1 are exactly the combinations from lesson 5: choosing which k of the 3 flips are heads gives C(3, k) outcomes, so</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>3</mn><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mn>2</mn><mn>3</mn></msup></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>k</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">P(X = k) = \frac{\binom{3}{k}}{2^3}, \qquad k = 0, 1, 2, 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3211em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6351em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.74em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8951em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span></span></span></span></span></div>
+<p>The same distribution drawn as a <strong>bar graph</strong> has one bar for each possible value of X, and each bar’s height is that value’s probability (Figure 3).</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f3.webp" width="999" height="902" alt="Figure 3. Bar graph of P(X = x) for x = 0, 1, 2, 3 with heights 1/8, 3/8, 3/8, 1/8; the vertical axis is marked in eighths."></figure>
+
+<p>The bars sit only at 0, 1, 2 and 3, with gaps between them, because X can take only those values. That is what “discrete” looks like on a graph.</p>
+<p><strong>Watch it move: from outcomes to bars.</strong> The 8 outcomes drop into bins by number of heads, and the stacks become the bar graph.</p>
+<div class="anim" data-id="u8l6_bins" data-title="The 8 outcomes of three flips sorted by number of heads: stacks of 1, 3, 3, 1 become bars 1/8, 3/8, 3/8, 1/8 that add to 1"></div>
+
+<p><strong>Quick check.</strong> One die is rolled. X is 1 if it shows a 6, and 0 if it does not. What is the distribution of X?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>P(X = 0) = 5/6 and P(X = 1) = 1/6. Five faces lead to 0 and one face leads to 1.</p>
+</details>
+
+<h2>Step 6. What makes a distribution valid</h2>
+<p>Not every table of numbers can be a probability distribution. A list of values and probabilities is a <strong>valid</strong> distribution exactly when both of these hold:</p>
+<ol>
+<li><strong>No probability is negative.</strong> Each probability is between 0 and 1. A probability of 0 is allowed; it means that value never happens.</li>
+<li><strong>The probabilities add up to exactly 1.</strong> Every outcome gives some value, so together the values must account for 100% of the probability.</li>
+</ol>
+<p><strong>Example.</strong> A basketball player is about to take two free throws. A proposed model for the results is:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Miss both</th>
+<th>Make exactly one</th>
+<th>Make both</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Probability</td>
+<td>0.2</td>
+<td>0.5</td>
+<td>0.1</td>
+</tr>
+</tbody></table>
+<p>None of these is negative, so rule 1 holds. But 0.2 + 0.5 + 0.1 = 0.8, not 1, so rule 2 fails and the model is <strong>not valid</strong>. Some 0.2 of probability is missing: these three results cover every possibility, so they must add to 1. A table whose probabilities add to 1.1 would fail for the same reason, and so would one that adds to 1 but contains a negative number, such as 0.5, 0.6 and −0.1.</p>
+<p><strong>Watch it move: does the model fill the strip?</strong> Lay each model’s probabilities end to end on a strip of length 1.</p>
+<div class="anim" data-id="u8l6_valid" data-title="A valid model fills the strip from 0 to 1 exactly: a gap (total 0.8), an overflow (total 1.1) or a negative piece each make it invalid"></div>
+
+<p><strong>Quick check.</strong> Three results have the probabilities 0.4, 0.35 and 0.3. Is this a valid distribution?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. None is negative, but they add up to 1.05.</p>
+</details>
+
+<h2>Step 7. Building a model from counts</h2>
+<p>When one item is picked at random from a collection, each item is equally likely, so the probability of each kind is the fraction of the collection that is that kind.</p>
+<p><strong>Example.</strong> A collection holds 97 chickens, 47 cows and 77 humans, and one creature is picked at random, each with the same chance. What is the probability model for the kind of creature picked?</p>
+<p>First the total: 97 + 47 + 77 = 221 creatures. Then each kind’s share:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Chicken</th>
+<th>Cow</th>
+<th>Human</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Probability as a fraction</td>
+<td>97/221</td>
+<td>47/221</td>
+<td>77/221</td>
+</tr>
+<tr>
+<td>Rounded to hundredths</td>
+<td>0.44</td>
+<td>0.21</td>
+<td>0.35</td>
+</tr>
+</tbody></table>
+<p>The check from Step 6 holds: no probability is negative, and the fractions add to 221/221 = 1 (shown in Step 1). The rounded decimals also add to 1.00 here. After rounding they can sometimes add to 0.99 or 1.01; that comes from the rounding, not from a mistake, and the exact fractions still add to 1.</p>
+<p>This model is for a <strong>kind</strong> (chicken, cow, human) rather than a number, so strictly it is a probability model rather than the distribution of a random variable. The two rules for validity are the same either way.</p>
+<p><strong>Quick check.</strong> A jar has 6 red, 9 white and 5 blue buttons. One is taken at random. Write the probability model.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>There are 20 buttons: red 6/20 = 0.3, white 9/20 = 0.45, blue 5/20 = 0.25. The sum is 1.</p>
+</details>
+
+<h2>Step 8. Practice set: graph probability distributions</h2>
+<p>The first practice set asks you to draw a distribution as a bar graph, or to pick the bar graph that matches a table or a situation. Three checks settle almost every question.</p>
+<ol>
+<li><strong>One bar per possible value</strong>, at the right place on the horizontal axis, and no bars at values that cannot happen.</li>
+<li><strong>Each bar’s height equals that value’s probability.</strong> Read heights against the grid lines on the vertical axis.</li>
+<li><strong>The heights add to 1.</strong> A graph whose heights add to more or less than 1 cannot be a distribution, whatever the table says.</li>
+</ol>
+<p><strong>Worked example 1.</strong> A random variable has P(X = 0) = 0.1, P(X = 1) = 0.3, P(X = 2) = 0.4 and P(X = 3) = 0.2. Which graph in Figure 4 shows this distribution?</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f4.webp" width="1600" height="658" alt="Figure 4. Three bar graphs side by side. Graph A has heights 0.1, 0.4, 0.3, 0.2; Graph B has heights 0.1, 0.3, 0.4, 0.2; Graph C has heights 0.2, 0.3, 0.4, 0.2."></figure>
+
+<p>Go value by value. At x = 0 the bar should reach 0.1, which rules out Graph C (its bar there reaches 0.2, and its heights add to 1.1). At x = 1 the bar should reach 0.3, which rules out Graph A (it has 0.4 there; it has the bars for 1 and 2 swapped). Graph B matches at every value.</p>
+<p><strong>Worked example 2.</strong> A spinner has four equal sections labelled 1, 1, 2 and 3. Let X be the number it lands on. What does the bar graph of X look like?</p>
+<p>The four sections are equally likely. Two of them show 1, so P(X = 1) = 2/4 = 0.5. One shows 2 and one shows 3, so P(X = 2) = P(X = 3) = 1/4 = 0.25. The graph has three bars, at 1, 2 and 3, with heights 0.5, 0.25 and 0.25, which add to 1. There is no bar at 4, because 4 is not a possible value.</p>
+<blockquote>
+<p><strong>Watch out: read the numbers on the side first.</strong> On one graph the lines go up by 0.1, on another by 0.05. A bar that ends between two lines has a value between them.</p>
+</blockquote>
+<p><strong>Quick check.</strong> The bars of a graph have the heights 0.2, 0.45 and 0.3. Can this be a complete distribution?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No, the heights add up to 0.95. A bar of height 0.05 is missing, or one height is wrong.</p>
+</details>
+
+<h2>Step 9. Reading probabilities off a distribution</h2>
+<p>A collector buys packs of trading cards, one at a time, until a pack holds the one card the collector wants. Each pack has probability 0.2 of holding that card, independently of the others. The budget covers at most 4 packs, so the collector stops after the fourth pack whether or not the card has turned up. Let X be the number of packs bought. The distribution, with one entry left blank, is:</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P(X = x)</td>
+<td>0.2</td>
+<td>0.16</td>
+<td>0.128</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p><strong>Where the numbers come from.</strong> Figure 5 follows the purchases. X = 1 means the first pack hits: 0.2. X = 2 means a miss and then a hit: 0.8 · 0.2 = 0.16 (Step 3). X = 3 means two misses and then a hit: 0.8² · 0.2 = 0.128.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f5.webp" width="1600" height="757" alt="Figure 5. A chain of four boxes, pack 1 to pack 4, joined by arrows labelled no card 0.8. From each of packs 1 to 3 an arrow labelled card 0.2 leads down to X = 1, 2, 3; from pack 4 an arrow labelled card or not, stop anyway leads to X = 4. Below: 0.2, 0.8 times 0.2 = 0.16, 0.8 squared times 0.2 = 0.128, 0.8 cubed = 0.512."></figure>
+
+<p><strong>The missing entry.</strong> Since the probabilities of a distribution add to 1 (Step 6),</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>0.2</mn><mo>+</mo><mn>0.16</mn><mo>+</mo><mn>0.128</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.488</mn><mo>=</mo><mn>0.512</mn></mrow><annotation encoding="application/x-tex">P(X = 4) = 1 - (0.2 + 0.16 + 0.128) = 1 - 0.488 = 0.512</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.128</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.488</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.512</span></span></span></span></span></div>
+<p>Figure 5 confirms it another way: the collector buys a fourth pack exactly when the first three all miss, and that has probability 0.8³ = 0.512. Getting the same answer two ways is a good check.</p>
+<p>The value 0.512 can look surprisingly large: more than half the time, the collector buys all four packs. That is because X = 4 collects two different stories, finding the card in the fourth pack and never finding it, and both end with 4 packs bought.</p>
+<p><strong>The probability of buying at least 2 packs.</strong> “At least 2” means X = 2, 3 or 4 (Step 2), the dark bars in Figure 6. Adding them gives 0.16 + 0.128 + 0.512 = 0.8. Faster: the only value not included is X = 1, so by the complement rule</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≥</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.2</mn><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">P(X \geq 2) = 1 - P(X = 1) = 1 - 0.2 = 0.8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.8</span></span></span></span></span></div>
+<p>This shortcut does not even need the missing entry.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f6.webp" width="1047" height="900" alt="Figure 6. Bar graph of the packs distribution: 0.2 at x = 1 (light), and dark bars 0.16, 0.128, 0.512 at x = 2, 3, 4, labelled dark bars: X at least 2."></figure>
+
+<p><strong>Watch it move: follow the packs.</strong> Only the misses move on, so the chance of reaching each pack shrinks by 0.8 each time.</p>
+<div class="anim" data-id="u8l6_packs" data-title="Packs distribution 0.2, 0.16, 0.128, 0.512; at least 2 packs is 1 − P(X = 1) = 1 − 0.2 = 0.8"></div>
+
+<p><strong>Quick check.</strong> X is 1, 2, 3 or 4 with the probabilities 0.3, 0.25, 0.2 and 0.25. Find P(X ≥ 3) and P(X &lt; 3).</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>X ≥ 3 means 3 or 4: 0.2 + 0.25 = 0.45. X &lt; 3 is everything else: 1 − 0.45 = 0.55.</p>
+</details>
+
+<h2>Step 10. Practice set: probability with discrete random variables</h2>
+<p>The second practice set gives a distribution as a table and asks for probabilities of events like X ≥ 2 or X &lt; 3, or asks for a missing entry. A routine:</p>
+<ol>
+<li><strong>Write out the values the event includes</strong>, paying attention to whether the end value is in (Step 2).</li>
+<li><strong>Add their probabilities.</strong> If the complement has fewer values, add those instead and subtract from 1.</li>
+<li><strong>For a missing entry</strong>, subtract the sum of the others from 1.</li>
+<li><strong>Check</strong> that your answer is between 0 and 1.</li>
+</ol>
+<p><strong>Worked example.</strong> Let X be the number of cars owned by a randomly chosen household in some town, with this distribution:</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P(X = x)</td>
+<td>0.10</td>
+<td>0.35</td>
+<td>0.40</td>
+<td>0.15</td>
+</tr>
+</tbody></table>
+<p>The table is valid: no negatives, and 0.10 + 0.35 + 0.40 + 0.15 = 1.</p>
+<ul>
+<li>P(X ≥ 2): the values 2 and 3, so 0.40 + 0.15 = 0.55.</li>
+<li>P(X &gt; 2): only the value 3, so 0.15. Compare with the line above; the one end value makes a big difference.</li>
+<li>P(X &lt; 2): the values 0 and 1, so 0.10 + 0.35 = 0.45. Check: X &lt; 2 is the complement of X ≥ 2, and 1 − 0.55 = 0.45.</li>
+<li>P(1 ≤ X ≤ 2): the values 1 and 2, so 0.35 + 0.40 = 0.75.</li>
+<li>P(X &gt; 3): no listed value is bigger than 3, so the probability is 0.</li>
+</ul>
+<blockquote>
+<p><strong>Watch out: “more than 2” leaves out the 2.</strong> “At least 2” keeps it. Before you add, write down the list of values that count.</p>
+</blockquote>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. The first practice set asks for the right graph. The second one asks for a missing entry or for the probability of several values together.</p>
+<figure class="fig"><img loading="lazy" src="figs/u8l6-f7.webp" width="1600" height="488" alt="Figure 7. Panel (a): a spinner with 8 equal sections, 4 for walk, 3 for swim and 1 for rest. Next to it is its bar graph with the heights 0.5 for walk, 0.375 for swim and 0.125 for rest. Panel (b): three bar graphs with bars at 1, 2, 3 and 4. Graph A has the heights 0.15, 0.35, 0.3 and 0.2. In Graph B all four heights are 0.25. Graph C has the heights 0.3, 0.2, 0.4 and 0.2."></figure>
+
+<p><strong>10a. A missing entry, then “more than”.</strong> M is the number of missed appointments in a clinic on one day.</p>
+<table>
+<thead>
+<tr>
+<th>M</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P(M)</td>
+<td>0.28</td>
+<td>?</td>
+<td>0.21</td>
+<td>0.12</td>
+<td>0.05</td>
+<td>0.02</td>
+</tr>
+</tbody></table>
+<p>Find P(M = 1) and the probability of more than 2 missed appointments.</p>
+<p>The known entries add up to 0.68, so P(M = 1) = 1 − 0.68 = 0.32. More than 2 means 3, 4 or 5: 0.12 + 0.05 + 0.02 = 0.19.</p>
+<p><strong>10b. A spinner with names instead of numbers.</strong> The spinner in Figure 7(a) decides what you do today. It has 8 equal sections: 4 say walk, 3 say swim and 1 says rest. What does the bar graph look like?</p>
+<p>There is one bar for each kind, not one for each section. Walk: 4/8 = 0.5. Swim: 3/8 = 0.375. Rest: 1/8 = 0.125. The order of the bars does not matter, because the kinds are not numbers.</p>
+<p><strong>10c. Which graph is not a distribution?</strong> Look at the three graphs in Figure 7(b).</p>
+<p>Add the heights. Graph A: 0.15 + 0.35 + 0.3 + 0.2 = 1. Graph B: 4 · 0.25 = 1. Graph C: 0.3 + 0.2 + 0.4 + 0.2 = 1.1. So Graph C is not a valid distribution. The shape does not matter: bars of equal height are fine if they add up to 1.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>What it means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Random variable</td>
+<td>a number attached to each outcome</td>
+<td>X = number of heads in 3 flips</td>
+</tr>
+<tr>
+<td>Discrete</td>
+<td>the values can be listed, with gaps between them</td>
+<td>0, 1, 2 or 3 heads</td>
+</tr>
+<tr>
+<td>Probability distribution</td>
+<td>every possible value with its probability</td>
+<td>1/8, 3/8, 3/8, 1/8</td>
+</tr>
+<tr>
+<td>Valid distribution</td>
+<td>no negative probabilities, and a total of exactly 1</td>
+<td>0.2, 0.5, 0.1 fails (total 0.8)</td>
+</tr>
+<tr>
+<td>Model from counts</td>
+<td>each kind’s share of the whole collection</td>
+<td>chickens: 97/221</td>
+</tr>
+<tr>
+<td>Bar graph</td>
+<td>one bar per value; height = probability</td>
+<td>Figure 3</td>
+</tr>
+<tr>
+<td>Missing entry</td>
+<td>1 minus the sum of the other entries</td>
+<td>1 − 0.488 = 0.512</td>
+</tr>
+<tr>
+<td>At least, more than</td>
+<td>≥ includes the end value, &gt; leaves it out</td>
+<td>X ≥ 2 means 2, 3, 4</td>
+</tr>
+<tr>
+<td>Complement shortcut</td>
+<td>1 minus the probability of the values left out</td>
+<td>P(X ≥ 2) = 1 − 0.2 = 0.8</td>
+</tr>
+</tbody></table>
+<h2>Check yourself</h2>
+<p>Try each one before opening the answer.</p>
+<ol>
+<li>Three results have probabilities 0.3, 0.3 and 0.3. Is this a valid distribution?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. None is negative, but they add to 0.9, not 1.</p>
+</details>
+
+<ol start="2">
+<li>Three results have probabilities 0.5, 0.6 and −0.1. Is this a valid distribution?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. They do add to 1, but −0.1 is negative, and no probability can be negative.</p>
+</details>
+
+<ol start="3">
+<li>A random variable takes the values 0, 1, 2, 3 with probabilities 0.25, 0.4, ? and 0.1. Find the missing probability.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The four must add to 1, so the missing one is 1 − (0.25 + 0.4 + 0.1) = 1 − 0.75 = 0.25.</p>
+</details>
+
+<ol start="4">
+<li>Let X be the number of heads in two flips of a fair coin. Write its distribution.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The 4 equally likely outcomes are HH, HT, TH, TT. So P(X = 0) = 1/4 (TT), P(X = 1) = 2/4 = ½ (HT, TH) and P(X = 2) = 1/4 (HH). They add to 1.</p>
+</details>
+
+<ol start="5">
+<li>Let X be the number of heads in four flips of a fair coin. Find P(X ≥ 3).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>There are 2⁴ = 16 outcomes. X ≥ 3 means 3 or 4 heads: C(4, 3) = 4 outcomes with 3 heads and C(4, 4) = 1 with 4 heads. So P(X ≥ 3) = 5/16.</p>
+</details>
+
+<ol start="6">
+<li>A fair die is rolled and X is the number showing. Find P(X &gt; 4) and P(X ≥ 4).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Each value 1 to 6 has probability 1/6. X &gt; 4 means 5 or 6, so 2/6 = 1/3. X ≥ 4 means 4, 5 or 6, so 3/6 = ½. The end value 4 makes the difference.</p>
+</details>
+
+<ol start="7">
+<li>Two fair dice are rolled and X is the sum. Find P(X = 7) and P(X = 4).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>There are 6 · 6 = 36 equally likely ordered pairs. A sum of 7 comes from (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 pairs, so 6/36 = 1/6. A sum of 4 comes from (1,3), (2,2), (3,1): 3 pairs, so 3/36 = 1/12.</p>
+</details>
+
+<ol start="8">
+<li>A bag holds 5 red, 3 blue and 2 green marbles, and one is drawn at random. Write the probability model for its colour.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>There are 10 marbles, so red 5/10 = 0.5, blue 3/10 = 0.3, green 2/10 = 0.2. No negatives, and the total is 1.</p>
+</details>
+
+<ol start="9">
+<li>Change the collector’s story: each pack now has probability 0.5 of holding the card, and the collector stops after at most 3 packs. Find the distribution of X, the number of packs bought.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>P(X = 1) = 0.5. P(X = 2) = 0.5 · 0.5 = 0.25 (miss, then hit). X = 3 happens whenever the first two packs miss: 0.5² = 0.25. Check: 0.5 + 0.25 + 0.25 = 1.</p>
+</details>
+
+<ol start="10">
+<li>In the original collector’s distribution (0.2, 0.16, 0.128, 0.512), find P(X ≤ 3).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Adding directly: 0.2 + 0.16 + 0.128 = 0.488. By the complement: 1 − P(X = 4) = 1 − 0.512 = 0.488. Both agree.</p>
+</details>
+
+<ol start="11">
+<li>Which of these random variables are discrete and which are continuous? (a) the number of emails received tomorrow, (b) the exact weight of an apple, (c) the number on a rolled die, (d) the time a runner takes to finish a race.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Discrete: (a) and (c), whose values can be listed (0, 1, 2, … and 1 to 6). Continuous: (b) and (d), which can take any value in a range, such as 152.37 grams or 4 minutes 31.6 seconds.</p>
+</details>
+
+<ol start="12">
+<li>In the cars example of Step 10, what is the probability that a household owns at least one car?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>At least one means 1, 2 or 3 cars. The only value left out is 0, so the probability is 1 − 0.10 = 0.90. Adding directly gives 0.35 + 0.40 + 0.15 = 0.90 too.</p>
+</details>
+
+<ol start="13">
+<li>Y is the number of high cards in a two-card hand. P(Y = 0) = 0.46 and P(Y = 2) = 0.12. Find P(Y = 1).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only 0, 1 and 2 are possible, so P(Y = 1) = 1 − 0.46 − 0.12 = 0.42.</p>
+</details>
+
+<ol start="14">
+<li>X can be 2, 4, 6 or 8 with the probabilities 0.15, 0.25, 0.4 and 0.2. Find P(X &lt; 6) and P(X ≥ 4).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>X &lt; 6 means 2 or 4: 0.15 + 0.25 = 0.4. X ≥ 4 is everything except 2: 1 − 0.15 = 0.85.</p>
+</details>
+
+<ol start="15">
+<li>Which of these lists can be all the probabilities of a distribution? Choose all that apply. (a) 1/2, 1/3, 1/6 (b) 0.2, 0.2, 0.2, 0.2 (c) 0.9, 0.05, 0.05, 0 (d) 0.7, 0.5, −0.2 (e) 5/12, 4/12, 3/12</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Choose (a), (c) and (e). They add up to 1 and have no negative entry. A 0 is allowed. (b) adds up to only 0.8. (d) adds up to 1 but has a negative entry.</p>
+</details>
+
+<ol start="16">
+<li>Find the mistake. X can be 0, 1, 2, 3 or 4. For “at least 2”, a student writes 1 − P(X = 0) − P(X = 1) − P(X = 2).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The 2 belongs to “at least 2”, so P(X = 2) must not be taken away. The right answer is 1 − P(X = 0) − P(X = 1). What the student wrote is the probability of “more than 2”.</p>
+</details>
+
+<ol start="17">
+<li>A language model gives the next word these probabilities: “the” 0.42, “a” 0.23, “my” 0.11. All other words share the rest. How much is the rest? What is the probability that the next word is not “the”?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The three words have 0.42 + 0.23 + 0.11 = 0.76, so 0.24 is left for all the others. Not “the”: 1 − 0.42 = 0.58.</p>
+</details>
+
+<ol start="18">
+<li><strong>Mixed review (unit 3, lesson 5).</strong> Find the modulus of z = 0.6 − 0.8i.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is √(0.6² + (−0.8)²) = √(0.36 + 0.64) = √1 = 1. The two squares 0.36 and 0.64 are not negative and add up to 1, so they could even be a distribution.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercises for this lesson are <strong>Graph probability distributions</strong> and <strong>Probability with discrete random variables</strong>. If you can do questions 3, 6, 13, 14 and 15 without looking back, you are ready.</p>
+<p>Next: lesson 7, theoretical and empirical probability distributions.</p>

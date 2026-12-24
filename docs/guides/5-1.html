@@ -1,0 +1,303 @@
+<p>This unit is about four curves: the circle, the ellipse, the parabola and the hyperbola. You have met some of them before. This first lesson is a picture lesson. It shows what the four curves look like and why they share the name conic sections. There are no new formulas to learn yet; the equations come in the next lessons.</p>
+<p>The one idea behind the whole lesson: <strong>every conic section is the curve you get when a flat plane cuts through a cone, and the tilt of the plane decides which curve you get.</strong></p>
+<p><strong>Where you will use this.</strong> Lessons 2 to 6 give the ellipse and the hyperbola their equations and their special points. In statistics and machine learning, a cloud of data points in two dimensions is often summarized by an ellipse drawn around it: wide in the direction where the data are spread out, narrow in the other.</p>
+<p>Figure 1 pictures this idea. On the left, one flat plane cuts one cone, and the curve where they meet is the conic section. The point where the two halves of the cone meet tip to tip is the vertex, and the dashed line straight through the middle is the axis (Step 4 explains these words). On the right, the cone is seen from the side, and the only thing that changes from picture to picture is the tilt of the plane. That tilt alone decides whether the cut is a circle, an ellipse, a parabola or a hyperbola.</p>
+<figure class="fig"><img loading="lazy" src="figs/u5l1-f1.webp" width="1600" height="759" alt="Figure 1. Left: a gray double cone cut by a light blue tilted plane, with the dark blue ellipse where they meet, and labels for the flat plane, the cut, the vertex, the axis and the double cone. Right: four side views, the cone drawn as an X and the plane as a blue line that is level, tilted a little, exactly as steep as the side, and steeper than the side, with an arrow down to the curve each one makes: circle, ellipse, parabola, hyperbola. An arrow underneath reads: tilt the plane more."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<ul>
+<li>(a) How far is (5, 12) from (0, 0)?</li>
+<li>(b) Is (0, 3) on x² + y² = 9?</li>
+<li>(c) What is (−4)²?</li>
+<li>(d) For y = x², what is y when x = −3?</li>
+</ul>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Here are all four:</p>
+<ul>
+<li>(a) √(25 + 144) = √169 = 13 (Step 1).</li>
+<li>(b) Yes, because 0 + 9 = 9 (Step 2).</li>
+<li>(c) 16, with a plus sign (Step 2).</li>
+<li>(d) y = 9 (Step 3).</li>
+</ul>
+</details>
+
+<h2>Step 1. Background: the distance between two points</h2>
+<p>The distance between two points comes from the Pythagorean theorem. The horizontal gap and the vertical gap are the legs of a right triangle, and the distance is its hypotenuse:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.2561em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9839em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9439em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2561em;"><span></span></span></span></span></span></span></span></span></span></div>
+<p>For example, from (0, 0) to (3, 4) the distance is √(3² + 4²) = √(9 + 16) = √25 = 5. You used the same formula for complex numbers in unit 3, lesson 2.</p>
+<p><strong>Quick check.</strong> Find the distance from (1, 2) to (7, 10).</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The gaps are 6 across and 8 up, so the distance is √(36 + 64) = √100 = 10.</p>
+</details>
+
+<h2>Step 2. Background: the circle as a set of points</h2>
+<p>A <strong>circle</strong> is all the points that are the same distance r, the <strong>radius</strong>, from a fixed point, the <strong>center</strong>. If the center is the origin, a point (x, y) is on the circle when its distance from (0, 0) is r, that is, √(x² + y²) = r. Squaring both sides gives the circle’s equation:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2 + y^2 = r^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>For example, (3, 4) is on x² + y² = 25 because 9 + 16 = 25. So are (5, 0), (0, −5) and (−3, 4). For the last one, (−3)² = (−3)(−3) = +9: squaring removes the minus sign.</p>
+<p><strong>Quick check.</strong> What is the radius of the circle x² + y² = 49? Name one point on it.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The radius is √49 = 7. One point on it is (7, 0). Others are (0, 7), (−7, 0) and (0, −7).</p>
+</details>
+
+<blockquote>
+<p><strong>Watch out: the right side is r², not r.</strong> For x² + y² = 49 the radius is 7, not 49.</p>
+</blockquote>
+<h2>Step 3. Background: parabolas, swapping x and y, and asymptotes</h2>
+<p>The graph of y = x² is a U-shaped <strong>parabola</strong>. The inputs x = −2, −1, 0, 1, 2 give y = 4, 1, 0, 1, 4.</p>
+<p>Swapping the roles of x and y gives x = y². Now the inputs y = −2, −1, 0, 1, 2 give x = 4, 1, 0, 1, 4, and the U opens to the right instead of up. Swapping x and y reflects a graph across the line y = x, just as with inverse functions in unit 1.</p>
+<p>From unit 4, recall that an <strong>asymptote</strong> is a line that a graph gets closer and closer to as it heads off toward infinity.</p>
+<p><strong>Quick check.</strong> For x = y², find x when y = 5 and when y = −5.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Both give x = 25. The points (25, 5) and (25, −5) are mirror images across the x-axis.</p>
+</details>
+
+<h2>Step 4. Background: cones and planes</h2>
+<p>This lesson needs a few words for shapes in three dimensions.</p>
+<ul>
+<li>A <strong>plane</strong> is a perfectly flat surface that goes on forever in every direction, like an endless sheet of paper.</li>
+<li>Picture a vertical line, the <strong>axis</strong>, and a second line that crosses it at one point, the <strong>vertex</strong>, at a slant. Spin the slanted line around the axis. It sweeps out a <strong>double cone</strong>: two cones that meet tip to tip at the vertex, one opening upward and one downward, each going on forever. In this topic, “cone” always means this double cone.</li>
+<li>A plane <strong>perpendicular</strong> to the axis meets it at a right angle. For a vertical axis, that is a level (horizontal) plane.</li>
+<li>Two flat things are <strong>parallel</strong> when they have the same tilt and never meet.</li>
+</ul>
+<p><strong>Quick check.</strong> The axis of a cone is vertical. How does a plane lie when it is perpendicular to the axis?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Level, like a tabletop.</p>
+</details>
+
+<h2>Step 5. The four conic sections</h2>
+<p>Here are the four curves (Figure 2).</p>
+<ul>
+<li><strong>Circle:</strong> all the points at one distance r from a center.</li>
+<li><strong>Ellipse:</strong> a stretched or squished circle, an oval. It can be wider than it is tall, taller than it is wide, or even tilted. A circle is the special ellipse that is stretched the same amount in every direction.</li>
+<li><strong>Parabola:</strong> a single U-shaped curve, such as y = x² (opening up) or x = y² (opening to the right). A parabola can open in any direction.</li>
+<li><strong>Hyperbola:</strong> two separate, mirror-image pieces called <strong>branches</strong>. Each branch looks a little like a parabola, but far from the center it straightens out and runs alongside two crossing straight lines, the hyperbola’s asymptotes. A hyperbola can open left and right (like x² − y² = 1) or up and down (like y² − x² = 1).</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="figs/u5l1-f2.webp" width="1600" height="758" alt="Figure 2. Four panels: a circle of radius r; a wide ellipse; the parabola y = x² with the sideways parabola x = y² dashed; the hyperbola x² − y² = 1 opening left and right, with y² − x² = 1 dashed opening up and down, and the dotted asymptotes y = x and y = −x."></figure>
+
+<p><strong>Quick check.</strong> Which of the four curves close up on themselves, and which go on forever?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The circle and the ellipse close up. The parabola and the hyperbola go on forever.</p>
+</details>
+
+<h2>Step 6. Why they are called conic sections</h2>
+<p>A section is a cut. Each conic section is the curve where a plane cuts a double cone. Start with a level plane and tilt it more and more (Figure 3):</p>
+<ol>
+<li><strong>Level, perpendicular to the axis:</strong> the cut is a circle.</li>
+<li><strong>Tilted a little:</strong> the cut is a closed oval, an ellipse. The more you tilt, the longer and thinner the ellipse gets.</li>
+<li><strong>Tilted until the plane is exactly parallel to the side of the cone:</strong> the ellipse can no longer close up. One end runs off forever, and the curve becomes a parabola.</li>
+<li><strong>Tilted even more, steeper than the side:</strong> the plane now cuts both halves of the double cone, so the curve has two separate pieces. That is a hyperbola, and its two branches come from the two halves of the cone.</li>
+</ol>
+<figure class="fig"><img loading="lazy" src="figs/u5l1-f3.webp" width="1600" height="660" alt="Figure 3. Four 3D pictures of a double cone cut by a plane: (a) a level plane gives a circle; (b) a slightly tilted plane gives an ellipse; (c) a plane parallel to the side of the cone gives a parabola; (d) a vertical plane cuts both halves and gives the two branches of a hyperbola."></figure>
+
+<p>A side view makes the rule easy to see (Figure 4). From the side, the cone looks like the letter X and the plane looks like a straight line. Compare how steep the plane is with how steep the side of the cone is: level gives a circle, less steep than the side gives an ellipse, exactly as steep gives a parabola, and steeper gives a hyperbola.</p>
+<figure class="fig"><img loading="lazy" src="figs/u5l1-f4.webp" width="1600" height="637" alt="Figure 4. Side views: the double cone drawn as an X with a dashed vertical axis, and the plane as a blue line that is level (circle), less steep than the side (ellipse), parallel to one side (parabola), and steeper than the side, here vertical (hyperbola)."></figure>
+
+<p><strong>Watch it move: tilt the plane.</strong> On the left the cone is seen from the side; on the right is the curve the plane cuts. Watch the curve change as the tilt passes the steepness of the cone’s side.</p>
+<div class="anim" data-id="u5l1_tilt" data-title="Tilting the plane: circle, ellipse, parabola, hyperbola"></div>
+
+<p>This also shows how the four curves are related. A circle is a special ellipse. A parabola is the in-between case: the moment an ellipse opens up, just before the cut turns into a hyperbola.</p>
+<p><em>Side note:</em> if the plane passes exactly through the vertex, the cut is just a single point, a single line, or two crossing lines. These are called <strong>degenerate</strong> conics. They rarely come up.</p>
+<p><strong>Quick check.</strong> A plane is steeper than the side of the cone. Which curve does it cut, and in how many pieces?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A hyperbola, in two pieces: one on each half of the double cone.</p>
+</details>
+
+<h2>Step 7. Telling a parabola from a branch of a hyperbola</h2>
+<p>A parabola and one branch of a hyperbola look alike near the bottom of the U, but far away they behave differently. Compare the parabola y = x² with y = √(1 + x²), which is the upper branch of the hyperbola y² − x² = 1:</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>parabola y = x²</th>
+<th>hyperbola branch y = √(1 + x²)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1</td>
+<td>√2 ≈ 1.41</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>√10 ≈ 3.16</td>
+</tr>
+<tr>
+<td>10</td>
+<td>100</td>
+<td>√101 ≈ 10.05</td>
+</tr>
+</tbody></table>
+<p>The parabola gets steeper and steeper. The hyperbola’s value is always just a little more than the size of x, so its branch runs alongside the lines y = x and y = −x, its asymptotes (Figure 5). A parabola has no asymptotes. And a hyperbola always has a second branch, while a parabola is one piece.</p>
+<figure class="fig"><img loading="lazy" src="figs/u5l1-f5.webp" width="1152" height="997" alt="Figure 5. The parabola y = x² (dashed) rising steeply, and the hyperbola branch y = √(1 + x²) (solid) flattening out along the dotted asymptotes y = x and y = −x."></figure>
+
+<p><strong>Watch it move: the hyperbola hugs its asymptote.</strong> The red bar shows how far the hyperbola branch sits above the line y = x as x grows.</p>
+<div class="anim" data-id="u5l1_hug" data-title="y = x² against y = √(1 + x²), with the gap above y = x"></div>
+
+<p><strong>Quick check.</strong> Which one has asymptotes: y = x² or y² − x² = 1?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The hyperbola y² − x² = 1. Its branches run along the lines y = x and y = −x. A parabola has no asymptotes.</p>
+</details>
+
+<h2>Step 8. A preview of the equations</h2>
+<p>The next lessons give each curve an equation. When the curve is centered at the origin, the equations look like this:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>circle:</mtext><mspace width="1em"/><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{circle:}\quad x^2 + y^2 = r^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9474em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">circle:</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>ellipse:</mtext><mspace width="1em"/><mfrac><msup><mi>x</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><msup><mi>y</mi><mn>2</mn></msup><msup><mi>b</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{ellipse:}\quad \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord text"><span class="mord">ellipse:</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>hyperbola:</mtext><mspace width="1em"/><mfrac><msup><mi>x</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><msup><mi>y</mi><mn>2</mn></msup><msup><mi>b</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>1</mn><mspace width="1em"/><mtext>or</mtext><mspace width="1em"/><mfrac><msup><mi>y</mi><mn>2</mn></msup><msup><mi>b</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><msup><mi>a</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{hyperbola:}\quad \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \quad\text{or}\quad \frac{y^2}{b^2} - \frac{x^2}{a^2} = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord text"><span class="mord">hyperbola:</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">or</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>parabola:</mtext><mspace width="1em"/><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mspace width="1em"/><mtext>or</mtext><mspace width="1em"/><mi>x</mi><mo>=</mo><mi>a</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{parabola:}\quad y = ax^2 \quad\text{or}\quad x = ay^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">parabola:</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">or</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p>Notice the pattern. The circle and the ellipse <strong>add</strong> the two squared terms, the hyperbola <strong>subtracts</strong> them, and the parabola squares only <strong>one</strong> of the variables. If a = b, the ellipse equation becomes x²/a² + y²/a² = 1, which is the circle x² + y² = a² after multiplying both sides by a². In Figure 2, x²/9 + y²/4 = 1 has a = 3 and b = 2, so the ellipse reaches 3 units left and right of the center and 2 units up and down.</p>
+<h3>Four examples: name the curve from its equation</h3>
+<p>Two questions are enough (Figure 6). Are both letters squared? If only one is, the curve is a parabola. If both are, look at the sign between the squared terms.</p>
+<figure class="fig"><img loading="lazy" src="figs/u5l1-f6.webp" width="1600" height="684" alt="Figure 6. Four graphs with their equations. x²/16 + y²/16 = 1: both squared, added, same numbers, a circle of radius 4. x²/25 + y²/4 = 1: both squared, added, different numbers, an ellipse 5 across and 2 up. x²/4 − y²/9 = 1: both squared, subtracted, a hyperbola opening left and right. x = y²/2: only one is squared, a parabola opening to the right."></figure>
+
+<p><strong>8a.</strong> x²/25 + y²/4 = 1. Both letters are squared, with a plus sign and different numbers. It is an ellipse. It reaches √25 = 5 left and right and √4 = 2 up and down.</p>
+<p><strong>8b.</strong> 4x² + 4y² = 36. Both are squared, with a plus sign and the same number in front. Dividing by 4 gives x² + y² = 9, a circle of radius 3.</p>
+<p><strong>8c.</strong> y² = 4 + x². Both are squared, but on different sides. Subtract x² from both sides first: y² − x² = 4. Now there is a minus sign, so it is a hyperbola.</p>
+<p><strong>8d.</strong> x + y² = 1. Only y is squared, so it is a parabola. Written as x = 1 − y², you can see that x gets smaller as y moves away from 0, so it opens to the left.</p>
+<blockquote>
+<p><strong>Watch out: bring both squared terms to one side first.</strong> In 8c the two terms look added. The minus sign shows only after you move x² across.</p>
+</blockquote>
+<p><strong>Quick check.</strong> Name the curves x²/9 + y²/9 = 1 and x²/9 − y²/9 = 1.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The first is a circle of radius 3. The second is a hyperbola, because of the minus sign.</p>
+</details>
+
+<h2>Step 9. What comes next</h2>
+<p>This lesson has no practice set. It sets up the pictures and the vocabulary. The next lesson, on the center and radii of an ellipse, starts working with the ellipse equation.</p>
+<h2>Summary</h2>
+<ul>
+<li>The four conic sections are the circle, the ellipse, the parabola and the hyperbola.</li>
+<li>Each is the curve where a plane cuts a double cone. Level plane: circle. Tilted less steeply than the side of the cone: ellipse. Exactly as steep as the side: parabola. Steeper than the side: hyperbola, with one branch on each half of the cone.</li>
+<li>A circle is a special ellipse. A parabola is the in-between case where an ellipse opens up.</li>
+<li>A hyperbola has two branches and two asymptotes; a parabola has one piece and no asymptotes.</li>
+<li>Squaring removes a minus sign: (−3)² = +9.</li>
+</ul>
+<h2>Check yourself</h2>
+<ol>
+<li>A plane cuts a double cone at a right angle to its axis. What curve do you get?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A circle.</p>
+</details>
+
+<ol start="2">
+<li>Start from that level plane and tilt it a little. What happens to the curve? What happens when the plane becomes exactly parallel to the side of the cone?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It becomes an ellipse, which gets longer as you tilt more. When the plane is parallel to the side, the ellipse can no longer close, and the curve becomes a parabola.</p>
+</details>
+
+<ol start="3">
+<li>Why does a hyperbola have two separate pieces?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The plane is steeper than the side of the cone, so it cuts both halves of the double cone. Each half gives one branch.</p>
+</details>
+
+<ol start="4">
+<li>Is (−3, 4) on the circle x² + y² = 25? What about (−3, −4)?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Both are on it. (−3)² + 4² = 9 + 16 = 25, and (−3)² + (−4)² = 9 + 16 = 25. Squaring removes the minus signs.</p>
+</details>
+
+<ol start="5">
+<li>Is every circle an ellipse? Is every ellipse a circle?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Every circle is an ellipse: the one stretched equally in every direction. But not every ellipse is a circle, because most ellipses are longer one way than the other.</p>
+</details>
+
+<ol start="6">
+<li>Which way does the parabola x = y² open, and what is x when y = −3?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It opens to the right. When y = −3, x = (−3)² = 9.</p>
+</details>
+
+<ol start="7">
+<li>At x = 100, how far is the hyperbola branch y = √(1 + x²) from the line y = x? How big is the parabola y = x² there?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The hyperbola gives √10001 ≈ 100.005, only about 0.005 above the line y = x = 100. The parabola gives 100² = 10,000, far away. The hyperbola hugs its asymptote; the parabola does not have one.</p>
+</details>
+
+<ol start="8">
+<li>Name each curve: x²/4 + y²/36 = 1, then x² − y² = 9, then y = 3x², then x² + y² = 1.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>In order: an ellipse, a hyperbola, a parabola and a circle.</p>
+</details>
+
+<ol start="9">
+<li>Choose all the points that are on x² + y² = 100: (6, 8), (−6, 8), (5, 5), (0, −10).</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The points (6, 8), (−6, 8) and (0, −10). The sums are 36 + 64 = 100, 36 + 64 = 100 and 0 + 100 = 100. For (5, 5) the sum is only 25 + 25 = 50.</p>
+</details>
+
+<ol start="10">
+<li>Find the mistake. “The circle x² + y² = 16 has radius 16.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The right side is the radius squared. The radius is √16 = 4.</p>
+</details>
+
+<ol start="11">
+<li><strong>Mixed review (unit 4, lesson 2).</strong> On the hyperbola y² − x² = 1, y²/x² equals (x² + 1)/x². What does this fraction approach as x → ∞, and what does that say about the branch?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The leading terms give x²/x² = 1. So y²/x² gets close to 1, which means that y gets close to x or to −x. Those are the two asymptotes.</p>
+</details>
+
+<p><strong>Next:</strong> the following lesson is about the center and radii of an ellipse.</p>

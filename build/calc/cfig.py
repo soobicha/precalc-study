@@ -69,8 +69,8 @@ class P:
                     h=fn(q); ax.add_patch(Rectangle((x0,min(0,h)),w,abs(h),fc=c,alpha=al,zorder=1)); ax.add_patch(Rectangle((x0,min(0,h)),w,abs(h),fc='none',ec=c,lw=1.2,zorder=2))
         return s.op(go)
     def rect(s,x,y,w,h,fc=L,ec=K,lw=1.4,al=1,z=1):
-        return s.op(lambda ax:ax.add_patch(Rectangle((x,y),w,h,fc=fc,ec=ec,lw=lw,alpha=al,zorder=z)))
-    def poly(s,ps,fc=L,ec=K,lw=1.5,al=1,z=1): return s.op(lambda ax:ax.add_patch(Polygon(ps,closed=True,fc=fc,ec=ec or 'none',lw=lw,alpha=al,zorder=z)))
+        return s.op(lambda ax:ax.add_patch(Rectangle((x,y),w,h,fc=fc or "none",ec=ec,lw=lw,alpha=al,zorder=z)))
+    def poly(s,ps,fc=L,ec=K,lw=1.5,al=1,z=1): return s.op(lambda ax:ax.add_patch(Polygon(ps,closed=True,fc=fc or "none",ec=ec or 'none',lw=lw,alpha=al,zorder=z)))
     def band(s,a,b,c='#e9e9e9',al=1): return s.op(lambda ax:ax.axvspan(a,b,color=c,alpha=al,zorder=0,lw=0))
     def hband(s,a,b,c='#e9e9e9',al=1): return s.op(lambda ax:ax.axhspan(a,b,color=c,alpha=al,zorder=0,lw=0))
     def ell(s,x,y,rx,ry,fc=None,ec=K,lw=1.6,al=1,z=3,ls='-',a=0,b=360):  # ellipse or arc (degrees): the round edge of a solid seen from the side

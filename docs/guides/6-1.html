@@ -1,0 +1,454 @@
+<p>This lesson starts the unit on vectors. A vector is a quantity with both a size and a direction, such as “5 meters to the right” or “a pull of 15 newtons toward the southeast”. The lesson separates vectors from plain amounts (scalars), shows how a vector is drawn as an arrow, introduces the symbols used for vectors, and explains what it means for two vectors to be equal.</p>
+<p>The one idea behind the whole lesson: <strong>a vector is a size together with a direction, and two vectors are equal when both match, wherever they are drawn.</strong></p>
+<p><strong>Where you will use this.</strong> Every lesson in this unit starts from the arrow and its two parts, size and direction. In unit 7, a matrix moves a whole plane of arrows at once. In machine learning, each patient, image or word is stored as a vector, and “these two patients are alike” means that their vectors are close to each other. The double bars from Step 6 appear in almost every paper that measures such a distance.</p>
+<p>Figure 1 pictures this idea with one arrow that is 4 units long and points 40° up from east. Copies of that arrow drawn in other places are the same vector. An arrow that differs in size or in direction is a different vector.</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f1.webp" width="1600" height="585" alt="Figure 1. Three panels. (a) A blue arrow 4 units long, with a tick-marked ruler beside it labeled size: 4 units, making a 40° angle with a dashed line pointing east. (b) Three identical blue arrows u, v and w, each 4 units long and 40° up from east, drawn in different places. (c) Two black arrows that do not equal u: one is 4 units long but points 110° from east, the other points 40° up from east but is only 2 units long."></figure>
+
+<p><strong>Warm-up: four questions from earlier work.</strong> Answer them before Step 1. If one is hard, its answer names the step that covers it.</p>
+<p>(a) A car covers 90 km in 2 hours. What is its speed?</p>
+<p>(b) You face north and turn 90° clockwise. Which way do you face now?</p>
+<p>(c) A map has a scale of 1 cm for 5 km. How long is a road that is 4 cm on the map?</p>
+<p>(d) What is the absolute value of −7, and what does it leave out?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For (a), 90 ÷ 2 = 45 km/h (Step 1).</p>
+<p>For (b), east (Step 2).</p>
+<p>For (c), 4 × 5 = 20 km (Step 3).</p>
+<p>For (d), it is 7. It keeps the size and leaves out the sign (Step 6 uses the same idea for arrows).</p>
+</details>
+
+<h2>Step 1. Background: units, and rates such as meters per second</h2>
+<p>A measurement is a number with a unit: 5 m (meters), 2 s (seconds), 3 kg (kilograms). This unit also uses the <strong>newton</strong>, written N, the standard unit of force. A pull of 10 N is about the force of gravity on a 1 kg bag of sugar.</p>
+<p>A <strong>rate</strong> divides one measurement by another. If something moves 5 meters in 2 seconds, it moves 5 ÷ 2 = 2.5 meters in each second:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mn>5</mn><mtext> m</mtext></mrow><mrow><mn>2</mn><mtext> s</mtext></mrow></mfrac><mo>=</mo><mn>2.5</mn><mtext> m/s</mtext></mrow><annotation encoding="application/x-tex">\frac{5\ \text{m}}{2\ \text{s}} = 2.5\ \text{m/s}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace"> </span><span class="mord text"><span class="mord">s</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span><span class="mspace"> </span><span class="mord text"><span class="mord">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2.5</span><span class="mspace"> </span><span class="mord text"><span class="mord">m/s</span></span></span></span></span></span></div>
+<p>The unit m/s is read “meters per second”. In the same way, 150 km in 3 hours is 50 km/h.</p>
+<p><strong>Quick check.</strong> A drone flies 84 meters in 6 seconds. What is its speed?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Divide the distance by the time: 84 ÷ 6 = 14 m/s.</p>
+</details>
+
+<h2>Step 2. Background: directions in degrees</h2>
+<p>On a map, north (N) is up, east (E) is right, south (S) is down and west (W) is left. Neighboring compass directions are 90° apart, and a full turn is 360°.</p>
+<p>This unit gives directions in <strong>degrees</strong>. If radians come up, remember that π radians is 180°, so π/2 is 90°, a quarter turn. Unit 2 had the full story.</p>
+<p>When an angle is measured from a direction, the turn can go either way. So a direction always needs two pieces of information: how many degrees, and which way to turn. Step 7 shows the wording that carries both.</p>
+<p><strong>Quick check.</strong> You face south and turn 90° toward the west. Which way do you face? How far would you turn, from south, to face north?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>You face west. North is the opposite of south, so that is a turn of 180°.</p>
+</details>
+
+<h2>Step 3. Background: scale drawings</h2>
+<p>A map or diagram often uses a <strong>scale</strong>: one unit of length on the page stands for some amount in real life. With a scale of 1 cm for every 5 N, an arrow 3 cm long stands for 3 × 5 = 15 N. On a grid, a horizontal or vertical length can be read by counting squares. A slanted length needs the Pythagorean theorem, which comes in lesson 3.</p>
+<p><strong>Quick check.</strong> The scale is 1 cm for 8 N. How long is the arrow for a force of 28 N?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>This time you know the real amount and want the length, so divide: 28 ÷ 8 = 3.5 cm.</p>
+</details>
+
+<h2>Step 4. Scalars and vectors</h2>
+<p>A <strong>scalar</strong> is an amount with a size only: a number and a unit. A <strong>vector</strong> has a size <strong>and</strong> a direction. The size of a vector is called its <strong>magnitude</strong>.</p>
+<p>Picture a brick on the ground that is picked up and moved 5 meters to the right (Figure 2).</p>
+<ul>
+<li>“The brick moved 5 m” gives only a size. It could have moved left, right, up or down. This is the <strong>distance</strong> moved, a scalar.</li>
+<li>“The brick moved 5 m to the right” gives a size and a direction. This is the brick’s <strong>displacement</strong>, a vector. Its magnitude is 5 m and its direction is to the right.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f2.webp" width="1082" height="712" alt="Figure 2. A brick on the ground, shown with a dashed outline where it started and filled in where it ended, 5 m to the right. A plain black bar below is labeled distance: 5 m. A blue arrow above is labeled displacement: 5 m to the right."></figure>
+
+<p>Suppose the move took 2 seconds. Then the brick moved 2.5 meters each second (Step 1).</p>
+<ul>
+<li>“2.5 m/s” says how fast, with no direction. This is the brick’s <strong>speed</strong>, a scalar.</li>
+<li>“2.5 m/s to the right” says how fast and which way. This is the brick’s <strong>velocity</strong>, a vector. Its magnitude is the speed.</li>
+</ul>
+<p>Some quantities come in a scalar and vector pair; others are only scalars:</p>
+<table>
+<thead>
+<tr>
+<th>Scalar (size only)</th>
+<th>Vector (size and direction)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>distance: 5 m</td>
+<td>displacement: 5 m to the right</td>
+</tr>
+<tr>
+<td>speed: 2.5 m/s</td>
+<td>velocity: 2.5 m/s to the right</td>
+</tr>
+<tr>
+<td>strength of a push: 15 N</td>
+<td>force: 15 N toward the southeast</td>
+</tr>
+<tr>
+<td>time: 2 s</td>
+<td>(none)</td>
+</tr>
+<tr>
+<td>mass: 3 kg; temperature: 20 °C</td>
+<td>(none)</td>
+</tr>
+</tbody></table>
+<p>A quick test: ask “which way?” If the question makes sense and the quantity answers it, it is a vector.</p>
+<p>One caution: distance counts every meter traveled, while displacement only compares the start with the end. For a trip in a straight line without turning back, like the brick’s, the distance equals the magnitude of the displacement. Check yourself question 3 shows a trip where they differ.</p>
+<blockquote>
+<p><strong>Watch out: a scalar can come with a minus sign.</strong> A temperature of −5 °C is still a scalar. The minus sign says “below zero”. It does not point in a direction on a map or on a page.</p>
+</blockquote>
+<p><strong>Quick check.</strong> Which of these are vectors? Choose all that apply. (a) wind of 30 km/h from the west (b) a waiting time of 12 minutes (c) a drop of 6 m straight down (d) a blood pressure of 120</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Choose (a) and (c). Each has a size and a direction. “From the west” means that the air moves toward the east. The others are numbers with units, and “which way?” makes no sense for them.</p>
+</details>
+
+<h2>Step 5. Drawing a vector as an arrow</h2>
+<p>A vector is drawn as an arrow (Figure 3). The arrow starts at its <strong>tail</strong> and ends at its <strong>head</strong>, the end with the arrowhead.</p>
+<ul>
+<li>The arrow’s <strong>length</strong> shows the magnitude, using a scale if needed (Step 3).</li>
+<li>The way the arrow <strong>points</strong> shows the direction. A direction is often given as an angle from a reference direction, such as east.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f3.webp" width="1098" height="912" alt="Figure 3. A blue arrow on a grid, starting at a dot labeled tail (start) and ending at an arrowhead labeled head (end). It is 5 units long, labeled length 5 = magnitude, and makes a 30° angle with a dashed line pointing east."></figure>
+
+<p>An arrow is a good picture of a displacement: it shows the move from where something started to where it ended. For other vectors, such as a velocity or a force, the arrow is a picture of the size and direction only.</p>
+<p><strong>Quick check.</strong> An arrow is turned halfway around, so that its head and tail trade places. Which part of the vector stays the same, and which part changes?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The length stays the same, so the magnitude is the same. The direction becomes the opposite one, so it is a different vector.</p>
+</details>
+
+<h2>Step 6. Symbols for vectors</h2>
+<p>To tell a vector apart from an ordinary number, its letter gets a mark. These all name vectors:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mspace width="2em"/><mi mathvariant="bold">a</mi><mspace width="2em"/><mover accent="true"><mrow><mi>P</mi><mi>Q</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec{a} \qquad \mathbf{a} \qquad \overrightarrow{PQ}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.3998em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathbf">a</span><span class="mspace" style="margin-right:2em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2053em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">PQ</span></span></span><span class="svg-align" style="top:-3.6833em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="height:0.522em;min-width:0.888em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span></span></div>
+<ul>
+<li>A small arrow over the letter, read “vector a”. This is the usual handwritten form, and the form you will see in practice questions.</li>
+<li>A <strong>bold</strong> letter, the usual printed form in textbooks.</li>
+<li>Two capital letters with an arrow over them name the vector that goes from the point P to the point Q.</li>
+</ul>
+<p>The <strong>magnitude</strong> of a vector is written with double bars:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∥</mo><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mo stretchy="false">∥</mo></mrow><annotation encoding="application/x-tex">\lVert \vec{a} \rVert</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">∥</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mclose">∥</span></span></span></span></span></div>
+<p>Read it as “the magnitude of vector a” or “the length of a”. Some books use single bars, |a|, which matches the absolute value: in both cases the bars keep the size and throw away the direction (or the sign). A magnitude is a scalar, and it is never negative.</p>
+<p>In this guide’s running text, a vector is written as a bold letter, such as <strong>a</strong>, and its magnitude as ‖<strong>a</strong>‖. So ‖<strong>a</strong>‖ = 15 N says that vector <strong>a</strong> has magnitude 15 newtons, and says nothing about its direction.</p>
+<p><strong>Quick check.</strong> Someone writes ‖<strong>p</strong>‖ = −6 N. How do you know that there is a mistake?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>A magnitude is a length, and a length is never negative. A push of 6 N to the left has magnitude 6 N. “To the left” belongs to the direction.</p>
+</details>
+
+<h2>Step 7. Describing a direction in words</h2>
+<p>Directions between the compass points are described from one compass point toward another. To read “20° south of east”:</p>
+<ol>
+<li>Face the <strong>second</strong> direction named: east.</li>
+<li>Turn 20° toward the <strong>first</strong> direction named: south.</li>
+</ol>
+<p>The order of the words matters. “20° east of south” means face south and turn 20° toward east, which is a different direction (Figure 4). It is 90° − 20° = 70° away from east, so it could also be called 70° south of east.</p>
+<p><strong>Watch it move: face the second word, turn toward the first.</strong> The same two words in a different order give a different direction.</p>
+<div class="anim" data-id="u6l1_compass" data-title="20° south of east versus 20° east of south"></div>
+
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f4.webp" width="1064" height="1097" alt="Figure 4. A compass with N, E, S and W. A black arrow points 20° below east, labeled 20° south of east. A blue arrow points 20° to the east of straight down, labeled 20° east of south."></figure>
+
+<p><strong>Example.</strong> A powerful magnet pulls a metal ball across a flat surface with a force of 15 N. From the ball, the magnet is 20° south of east. Which of the vectors in Figure 5 can show the magnet’s pull on the ball?</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f5.webp" width="1600" height="527" alt="Figure 5. Four blue arrows, each starting at a dot with a dashed eastward line. (A) points 20° below east, magnitude 15 N. (B) points 15° below east, magnitude 20 N. (C) points 20° above east, magnitude 15 N. (D) points 15° above east, magnitude 20 N."></figure>
+
+<p>The magnet pulls the ball <strong>toward</strong> the magnet, so the force points from the ball in the direction 20° south of east, and its magnitude is 15 N. Now check each choice for both parts:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Magnitude</th>
+<th>Direction</th>
+<th>Fits?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>15 N, right</td>
+<td>20° south of east, right</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>B</td>
+<td>20 N, wrong</td>
+<td>15° south of east, wrong</td>
+<td>no</td>
+</tr>
+<tr>
+<td>C</td>
+<td>15 N, right</td>
+<td>20° north of east, wrong</td>
+<td>no</td>
+</tr>
+<tr>
+<td>D</td>
+<td>20 N, wrong</td>
+<td>15° north of east, wrong</td>
+<td>no</td>
+</tr>
+</tbody></table>
+<p>Only A has both the right magnitude and the right direction. Choice C is the tempting one: its size is right, but a vector with the right size pointing the wrong way is a different vector.</p>
+<p>A vector is fixed by its magnitude and direction only, not by where it is drawn. An arrow with magnitude 15 N pointing 20° south of east would show the same pull even if it were drawn somewhere else on the page. Step 8 makes this precise.</p>
+<p>Practice questions also use a longer wording that says where to start: “30° to the west <strong>from</strong> the northward direction”. Start at north and turn 30° toward the west. That is the same direction as “30° west of north”.</p>
+<blockquote>
+<p><strong>Watch out: find the start line first.</strong> An angle means nothing until you know where it starts. Put your finger on the compass point after “of” or “from”. Turn from there, toward the other one. Unit 2 always started at the positive x-axis. Compass wordings start wherever they say.</p>
+</blockquote>
+<p><strong>Quick check.</strong> Describe “25° to the east from the southward direction” in the short form, and say how far it is from east.</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The short form is 25° east of south. East and south are 90° apart, so it is 90° − 25° = 65° from east. It is also 65° south of east.</p>
+</details>
+
+<h2>Step 8. Equal vectors</h2>
+<p>Two vectors are <strong>equal</strong> when they have the same magnitude <strong>and</strong> the same direction. Where they start does not matter: sliding an arrow to a new place, without turning it or stretching it, gives the same vector.</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>a</mi><mo>⃗</mo></mover><mo>=</mo><mover accent="true"><mi>b</mi><mo>⃗</mo></mover><mspace width="1em"/><mtext>means</mtext><mspace width="1em"/><mtext>same magnitude and same direction</mtext></mrow><annotation encoding="application/x-tex">\vec{a} = \vec{b} \quad\text{means}\quad \text{same magnitude and same direction}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.714em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1719em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9774em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">means</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">same magnitude and same direction</span></span></span></span></span></span></div>
+<p>In Figure 6, the blue vectors <strong>a</strong>, <strong>b</strong> and <strong>c</strong> each go 3 squares right and 2 squares up. They start in different places, but they have the same length and point the same way, so <strong>a</strong> = <strong>b</strong> = <strong>c</strong>.</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f6.webp" width="1255" height="1080" alt="Figure 6. Six arrows on a grid. Three blue arrows labeled a, b and c each go 3 right and 2 up from different starting points. Black arrows: d goes 3 right and 2 down; e goes 6 right and 4 up; f goes 3 left and 2 down."></figure>
+
+<p>The black vectors each match <strong>a</strong> in one way only, so none of them equals <strong>a</strong>:</p>
+<ul>
+<li><strong>d</strong> goes 3 right and 2 down. It has the same length as <strong>a</strong> but a different direction.</li>
+<li><strong>e</strong> goes 6 right and 4 up. It points the same way as <strong>a</strong> but is twice as long.</li>
+<li><strong>f</strong> goes 3 left and 2 down. It has the same length as <strong>a</strong> but points the opposite way.</li>
+</ul>
+<p>Describing a vector by how far it goes across and up, as in “3 right and 2 up”, is the idea behind the next lesson.</p>
+<p><strong>Watch it move: slide, stretch, turn, flip.</strong> Sliding keeps a vector the same; stretching, turning or flipping makes a different one.</p>
+<div class="anim" data-id="u6l1_equal" data-title="Which arrows equal a = 3 right, 2 up"></div>
+
+<p><strong>Quick check.</strong> Vector <strong>g</strong> goes 2 right and 3 up. Is it equal to <strong>a</strong>, which goes 3 right and 2 up?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. Both have the same length, because both slant across a 2 by 3 rectangle. But <strong>g</strong> is steeper, so the directions differ.</p>
+</details>
+
+<h2>Step 9. Reading statements about vectors</h2>
+<p>Practice questions often give a statement in symbols and ask what it means. Suppose two particles move across a flat surface, and their velocities are the vectors <strong>a</strong> and <strong>b</strong>. The magnitude of a velocity is the speed (Step 4).</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>‖<strong>a</strong>‖ = ‖<strong>b</strong>‖</td>
+<td>same speed; the directions may or may not match</td>
+</tr>
+<tr>
+<td><strong>a</strong> = <strong>b</strong></td>
+<td>same speed <strong>and</strong> same direction</td>
+</tr>
+<tr>
+<td><strong>a</strong> and <strong>b</strong> point the same way</td>
+<td>same direction; the speeds may or may not match</td>
+</tr>
+</tbody></table>
+<p>The usual trap is to read ‖<strong>a</strong>‖ = ‖<strong>b</strong>‖ as “<strong>a</strong> = <strong>b</strong>”. The double bars throw away the direction, so the statement compares sizes only. One particle could be heading north while the other heads east at the same speed.</p>
+<p>The statement can also use “greater than”. If <strong>a</strong> and <strong>b</strong> are velocities, ‖<strong>a</strong>‖ &gt; ‖<strong>b</strong>‖ says that the first particle is faster. If <strong>a</strong> and <strong>b</strong> are displacements, it says that the first one ended farther from its own start. First ask what the magnitude measures in the story, and then compare.</p>
+<p><strong>Quick check.</strong> Two boats have displacements <strong>m</strong> and <strong>n</strong>, and ‖<strong>m</strong>‖ = ‖<strong>n</strong>‖. Must they end at the same place if they start at the same place?</p>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. They end at the same distance from the start, but maybe in different directions. They end at the same place only if <strong>m</strong> = <strong>n</strong>.</p>
+</details>
+
+<h2>Step 10. The practice set</h2>
+<p>This lesson has one practice set, <strong>Vectors intro</strong>. It asks whether quantities are scalars or vectors, which arrow matches a description, and what a statement in symbols means.</p>
+<p>Tips:</p>
+<ul>
+<li>To sort scalars from vectors, ask “which way?”. A vector answers it.</li>
+<li>For a phrase such as “20° south of east”, face the second direction and turn toward the first.</li>
+<li>When matching a description to an arrow, check the magnitude and the direction separately. Both must fit.</li>
+<li>Arrows in different places can still be the same vector. Keep checking after the first match, because “choose all” questions often have two.</li>
+<li>Double bars mean magnitude only.</li>
+</ul>
+<h3>Three problems like the ones you will meet</h3>
+<p>These examples have their own numbers. The wording is close to the wording in the practice set.</p>
+<p><strong>10a. Which arrows can show it?</strong> A kite pulls on its string with a force of 18 N, 50° to the west from the northward direction. Choose all the arrows in Figure 7 that can show this force.</p>
+<figure class="fig"><img loading="lazy" src="figs/u6l1-f7.webp" width="1557" height="1122" alt="Figure 7. Four arrows with a dashed line pointing north from each tail. Arrows a and b both have magnitude 18 N and lean 50 degrees to the west of north, drawn in different places. Arrow c has the same direction but magnitude 50 N. Arrow d has magnitude 18 N but leans 50 degrees to the east of north."></figure>
+
+<p>Check two things for each arrow: 18 N, and a 50° turn from north toward the west (left).</p>
+<ul>
+<li><strong>a</strong> and <strong>b</strong> pass both tests. They are drawn in different places, and that does not matter.</li>
+<li><strong>c</strong> has the right direction, but 50 is its size in newtons. The number 50 in the question is an angle.</li>
+<li><strong>d</strong> has the right size, but it turns toward the east.</li>
+</ul>
+<p>So the answer is <strong>a</strong> and <strong>b</strong>. If you stopped after <strong>a</strong>, you would miss one.</p>
+<p><strong>10b. What does the statement say?</strong> Two drones fly with velocities <strong>p</strong> and <strong>q</strong>, and ‖<strong>p</strong>‖ &lt; ‖<strong>q</strong>‖. What do you know?</p>
+<p>The magnitude of a velocity is the speed. So the first drone is slower than the second. You know nothing about where they are heading. “The first drone flew a shorter distance” is not certain either, because the flights may have lasted different times.</p>
+<p><strong>10c. What does the equal sign say?</strong> Two hikers have displacements <strong>r</strong> and <strong>s</strong>, and <strong>r</strong> = <strong>s</strong>. What do you know?</p>
+<p>Each hiker ended the same distance from their own start, in the same direction. You do not know that they walked the same path, because one of them may have made a detour. You also do not know that they started at the same place.</p>
+<h2>Summary</h2>
+<ul>
+<li>A scalar has a size only. A vector has a size, called its magnitude, and a direction.</li>
+<li>Distance and speed are scalars. Displacement and velocity are their vector partners. Force is a vector.</li>
+<li>A vector is drawn as an arrow from its tail to its head. The length shows the magnitude; the way it points shows the direction.</li>
+<li>Vectors are written with an arrow over the letter or in bold. The magnitude is written with double bars, ‖<strong>a</strong>‖, and is never negative.</li>
+<li>“20° south of east” means face east and turn 20° toward south. Swapping the words gives a different direction.</li>
+<li>Two vectors are equal when they have the same magnitude and the same direction, wherever they are drawn.</li>
+<li>‖<strong>a</strong>‖ = ‖<strong>b</strong>‖ says only that the magnitudes match; <strong>a</strong> = <strong>b</strong> says the directions match too.</li>
+</ul>
+<h2>Check yourself</h2>
+<ol>
+<li>Scalar or vector? (a) 3 kg (b) 40 km/h north (c) 12 m (d) a 50 N push to the left (e) 20 °C</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Scalars: (a), (c) and (e), because none of them has a direction. Vectors: (b) and (d), because each gives a size and a direction.</p>
+</details>
+
+<ol start="2">
+<li>A runner covers 400 m in 80 s along a straight road heading north. What are the runner’s speed and velocity?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The speed is 400 ÷ 80 = 5 m/s. The velocity adds the direction: 5 m/s north.</p>
+</details>
+
+<ol start="3">
+<li>You walk 3 m east and then 3 m back west. What distance did you walk, and what is your displacement?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The distance is 3 + 3 = 6 m. The displacement compares where you ended with where you started, and you are back at the start, so the displacement is 0 m. This is why distance and displacement are different ideas.</p>
+</details>
+
+<ol start="4">
+<li>Face west, then turn 30° toward north. Describe this direction in words, two ways.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>It is 30° north of west. It is also 90° − 30° = 60° away from north, toward west, so it is 60° west of north.</p>
+</details>
+
+<ol start="5">
+<li>Is 20° south of east the same direction as 20° east of south?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>No. For 20° south of east you face east and turn 20° toward south. For 20° east of south you face south and turn 20° toward east, which is 70° south of east.</p>
+</details>
+
+<ol start="6">
+<li>A force is drawn at a scale of 1 cm for 5 N, and its arrow is 3 cm long. What is its magnitude, and what else do you need to know to describe the force fully?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The magnitude is 3 × 5 = 15 N. To describe the force fully you also need its direction, which you read from the way the arrow points.</p>
+</details>
+
+<ol start="7">
+<li>Two particles have velocities <strong>u</strong> and <strong>v</strong>, and ‖<strong>u</strong>‖ = ‖<strong>v</strong>‖ = 4 m/s. What does this tell you?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Both particles move at 4 m/s. It says nothing about their directions, which may or may not be the same.</p>
+</details>
+
+<ol start="8">
+<li>One force is 10 N north and another is 10 N south. Are their magnitudes equal? Are the forces equal?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The magnitudes are equal, both 10 N. The forces are not equal, because they point in opposite directions.</p>
+</details>
+
+<ol start="9">
+<li>Vector <strong>u</strong> goes 3 right and 2 up starting at the point (0, 0). Vector <strong>v</strong> goes 3 right and 2 up starting at (5, 5). Are they equal?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Yes. They have the same length and the same direction. Starting at different points does not matter.</p>
+</details>
+
+<ol start="10">
+<li>A tugboat pulls with a force of 35 kN (kilonewtons), 60° to the east from the southward direction. Choose all the arrows that can show it. (a) 35 kN, 60° east of south (b) 60 kN, 35° east of south (c) 35 kN, 30° south of east (d) 35 kN, 60° south of east</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Choose (a) and (c). East and south are 90° apart, so 60° east of south is the same direction as 30° south of east. Choice (b) mixes up the size and the angle. Choice (d) starts from east and turns too far.</p>
+</details>
+
+<ol start="11">
+<li>Two runners have velocities <strong>a</strong> and <strong>b</strong>, and ‖<strong>a</strong>‖ &gt; ‖<strong>b</strong>‖. Which of these must be true? (a) The first runner is faster. (b) They run in different directions. (c) The first runner has run farther.</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>Only (a). The bars keep the size, and the size of a velocity is a speed. They say nothing about the directions or about how long each person has been running.</p>
+</details>
+
+<ol start="12">
+<li>Find the mistake. “Vectors <strong>u</strong> and <strong>v</strong> start at different points, so they cannot be equal.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The start does not matter. If they have the same length and point the same way, then <strong>u</strong> = <strong>v</strong>. Slide one onto the other to check.</p>
+</details>
+
+<ol start="13">
+<li>Find the mistake. “40° north of west: I faced north and turned 40° toward the west.”</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>The start line is the second direction, the one after “of”. Face west, and then turn 40° toward the north. The description in the mistake is 40° west of north, which is 50° north of west.</p>
+</details>
+
+<ol start="14">
+<li><strong>Mixed review (unit 2, lesson 2).</strong> Unit 2 measured angles from the positive x-axis, counterclockwise. Put east on the positive x-axis and north on the positive y-axis. What is the unit 2 angle for 30° north of east? What is it for 30° east of north?</li>
+</ol>
+<details class="ans"><summary>Answer</summary>
+
+
+<p>For 30° north of east, it is 30°. For 30° east of north, start at north, which is 90°, and turn back toward the east: 90° − 30° = 60°.</p>
+</details>
+
+<p><strong>Ready for the practice sets?</strong> The exercise for this lesson is <strong>Vectors intro</strong>. If you can do questions 10 to 13 without looking back, you are ready.</p>
+<p><strong>Next:</strong> the following lesson describes a vector by how far it goes across and how far it goes up or down: its components.</p>
