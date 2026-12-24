@@ -7,8 +7,9 @@ marked.use({renderer:{code(tok){const lang=tok.lang||'';const text=tok.text;
 // Calculus guides: $...$ in the text is typeset too (a real dollar sign is written \\$)
 function withMath(md,key){const M=[];const body=md.split(/(```[\s\S]*?```)/).map((s,i)=>i%2?s:s.replace(/\\\$/g,'\uE002').replace(/\$([^$\n]+)\$/g,(_,x)=>{let h;try{h=katex.renderToString(x,{throwOnError:true,strict:false})}catch(e){errs.push(key+' '+e.message.slice(0,140));h=katex.renderToString(x,{throwOnError:false,strict:false})}M.push(h);return '\uE000'+(M.length-1)+'\uE001'})).join('');
   return marked.parse(body).replace(/\uE000(\d+)\uE001/g,(_,n)=>M[n]).replace(/\uE002/g,'$$')}
-// Precalculus has the unit ids 1 to 10, Calculus 1 has c1 to c8. A calculus unit is shown once all its guides exist.
-const COURSES=[['precalc','','ka-course.json'],['calc1','c','ka-calc1.json']];const links=JSON.parse(fs.readFileSync('links.json','utf8'));
+// The courses are in courses.json: Precalculus has the unit ids 1 to 10, Calculus 1 has c1 to c8, Calculus 2 d1 ..., Calculus 3 m1 ...
+// A course is left out while its lesson list is missing; a calculus unit is shown once all its guides exist.
+const COURSES=JSON.parse(fs.readFileSync('courses.json','utf8')).filter(c=>fs.existsSync(c.file)).map(c=>[c.id,c.pre,c.file]);const links=JSON.parse(fs.readFileSync('links.json','utf8'));
 fs.mkdirSync('app/guides',{recursive:true});fs.mkdirSync('app/data',{recursive:true});
 const out={units:[]};
 for(const [course,pre,file] of COURSES)JSON.parse(fs.readFileSync(file,'utf8')).forEach((u,ui)=>{const U=pre?pre+(ui+1):ui+1;const uo={n:U,course,no:ui+1,title:u.title,url:u.url,lessons:[]};

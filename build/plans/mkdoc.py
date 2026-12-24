@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""The lesson plans as Markdown, one file for each unit and one overview, for the Claude Docs copy: mkdoc.py <folder> [precalc|calc1]."""
+"""The lesson plans as Markdown, one file for each unit and one overview, for the Claude Docs copy: mkdoc.py <folder> [precalc|calc1|calc2|calc3]."""
 import json, os, re, sys
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = json.load(open(f'{B}/app/data/plans.json')); C = json.load(open(f'{B}/app/data/course.json')); O = sys.argv[1]
-course = sys.argv[2] if len(sys.argv) > 2 else 'precalc'; US = [U for U in C['units'] if U['course'] == course]; NAME = {'precalc': 'Precalculus', 'calc1': 'Calculus 1'}[course]
+course = sys.argv[2] if len(sys.argv) > 2 else 'precalc'; US = [U for U in C['units'] if U['course'] == course]; NAMES = {c['pre']: c['name'] for c in json.load(open(f'{B}/courses.json'))}; NAME = {c['id']: c['name'] for c in json.load(open(f'{B}/courses.json'))}[course]
 KA = 'https://www.khanacademy.org'; APP = 'https://soobicha.github.io/precalc-study/'
 dur = lambda m: f'{m} min' if m < 60 else f'{m // 60} h' + (f' {m % 60} min' if m % 60 else '')
 hrs = lambda m: f'{m / 60:.1f}'.replace('.0', '') + ' hours'
 esc = lambda s: re.sub(r'\$[^$]+\$|[|*_]', lambda m: m[0] if len(m[0]) > 1 else '\\' + m[0], s)  # formulas stay as they are
-nl = lambda k: k.lstrip('c').replace('-', '.')
+pre = lambda k: re.match('[a-z]?', k)[0]  # the course letter of a lesson
+nl = lambda k: k[len(pre(k)):].replace('-', '.')
 by = {l['key']: l for U in C['units'] for l in U['lessons']}
 def line(l, i):
     t = esc(i['t']); n = {'video': f"Video {i.get('n')}: ", 'practice': 'Practice: ', 'article': 'Article: '}.get(i['k'], '')
@@ -20,7 +21,7 @@ def lesson(l):
     p = D['lessons'][l['key']]; n = len(p['sit']); o = [f"## {nl(l['key'])} {l['title']}", '']
     o += [f"{n} sitting{'s' if n > 1 else ''}, about {dur(p['m'])}" + (f" ({dur(p['short'])} without the extras)" if p['short'] < p['m'] else '') + f". [Guide]({l['guideDoc']}) · [In the app]({APP}#/lesson/{l['key']}/plan)", '']
     o += ['**After this lesson you can**', ''] + [f'- {esc(c)}.' for c in p['can']] + ['']
-    if p['need']: o += ['**What you need before:** ' + '; '.join(esc(x['t']) + (f" ({'precalculus ' if x['k'][0][0] != 'c' and l['key'][0] == 'c' else ''}lesson {' and '.join(nl(k) for k in x['k'])})" if x['k'] else '') for x in p['need']) + '.', '']
+    if p['need']: o += ['**What you need before:** ' + '; '.join(esc(x['t']) + (f" ({'' if pre(x['k'][0]) == pre(l['key']) else NAMES[pre(x['k'][0])].replace('Prec', 'prec') + ' '}lesson {' and '.join(nl(k) for k in x['k'])})" if x['k'] else '') for x in p['need']) + '.', '']
     o += ['| Sitting | What to do | Minutes |', '| --- | ------------------ | -: |']
     for k, s in enumerate(p['sit']):
         for j, i in enumerate(s): o.append(f"| {k + 1 if j == 0 else ''} | {line(l, i)} | {i['m']} |")

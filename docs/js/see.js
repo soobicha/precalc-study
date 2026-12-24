@@ -34,20 +34,20 @@
 
   // ---------- where in the app ----------
   function place() {
-    const l = App.lesson, h = location.hash, both = 'Khan Academy Precalculus and Calculus 1', base = u => App.courseOf(u).ka;
+    const l = App.lesson, h = location.hash, both = App.course ? App.courseNames('ka') : 'Khan Academy math', base = u => App.courseOf(u).ka;
     if (l) {
       const tab = /\/plan$/.test(h) ? 'plan' : /\/videos(\/|$)/.test(h) ? 'videos' : /\/practice(\/|$)/.test(h) ? 'practice' : 'guide';
       return { key: l.key, tab, label: `${App.unitName(l.unit)} · Lesson ${l.n}: ${l.title}`,
         short: `I'm studying ${base(l.unit)}, unit ${l.unit.no} (${l.unit.title}), lesson ${l.n} (${l.title}). I have ${{ plan: 'its lesson plan', guide: 'my from-scratch study guide for it', videos: 'its Videos tab', practice: 'its Practice tab' }[tab]} open.` };
     }
-    const m = h.match(/^#\/(res|unit)\/(c?\d+)(?:\/([\w-]+))?/), u = m && App.course && App.unit(m[2]), h1 = pageEl.querySelector('h1');
+    const m = h.match(/^#\/(res|unit)\/([a-z]?\d+)(?:\/([\w-]+))?/), u = m && App.course && App.unit(m[2]), h1 = pageEl.querySelector('h1');
     if (u && m[1] === 'res' && h1) {
       const quiz = !!pageEl.querySelector('.scorebar'), t = h1.textContent.trim();
       return { key: `res/${m[2]}/${m[3]}`, tab: quiz ? 'quiz' : 'review', label: `${App.unitName(u)} · ${t}`, short: `I'm studying ${base(u)}, unit ${u.no} (${u.title}). I have the ${quiz ? 'practice quiz' : 'review article'} "${t}" open.` };
     }
     if (u) return { key: `unit/${u.n}`, tab: 'unit', label: `${App.unitName(u)}: ${u.title}`, short: `I'm studying ${base(u)}. I have the overview page of unit ${u.no} (${u.title}) open.` };
     if (/^#\/plan/.test(h) && h1) return { key: h.slice(2), tab: 'plan', label: h1.textContent.trim() + ' · plan', short: `I'm studying ${both}. I have the plan “${h1.textContent.trim()}” open.` };
-    return { key: 'home', tab: 'home', label: 'Precalculus and Calculus 1', short: `I'm studying ${both}. I have the course map open.` };
+    return { key: 'home', tab: 'home', label: App.course ? App.courseNames() : 'Math', short: `I'm studying ${both}. I have the course map open.` };
   }
 
   // ---------- the page in words ----------

@@ -21,7 +21,7 @@ def S(f,pts,signs,v=x):
     """the signs of f at the test points: S(f,[-1,2],'+-')"""
     got=''.join('+' if q>0 else '-' if q<0 else '0' for q in (float(sp.N(sp.sympify(f).subs(v,p))) for p in pts)); _c(got==signs,'signs',f,'are',got,'not',signs)
 bad=0
-for key in sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(H+'/chk/c*.py')):
+for key in sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(H+'/chk/*.py')):
     N0[0]=0; g={n:v for n,v in globals().items() if not n.startswith('_')}
     for i,ln in enumerate(open(f'{H}/chk/{key}.py',encoding='utf8').read().split('\n'),1):
         for st in (ln.split(';') if not ln.startswith((' ','def','for','assert')) else [ln]):

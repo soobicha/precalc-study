@@ -319,7 +319,7 @@ def check(k,x,incode=False):  # nothing of the source's own signs may be left in
         if x.get('type')=='text' and not incode and {'type':'code'} not in x.get('marks',[]): assert not re.search(r'\\|\*\*|&#|\{|\}|(?<!\w)\*\w|\$(?!\d)',x['text']),(k,x['text'])
         for y in x.values(): check(k,y,x.get('type')=='codeBlock')
 if __name__=='__main__':
-    out=sys.argv[1]; keys=sys.argv[2:] or [os.path.basename(f)[:-3] for f in glob.glob(f'{B}/md/c*.md')]; keys.sort(key=lambda k:[int(x) for x in re.findall(r'\d+',os.path.basename(k))])
+    out=sys.argv[1]; keys=sys.argv[2:] or [os.path.basename(f)[:-3] for f in glob.glob(f'{B}/md/[a-z]*.md')]; keys.sort(key=lambda k:[int(x) for x in re.findall(r'\d+',os.path.basename(k))])
     f=f'{out}/blobs.txt'; blobs=dict(l.split() for l in open(f) if l.strip()) if os.path.exists(f) else {}
     class D(dict):
         def __missing__(s,k):

@@ -5,8 +5,8 @@
   const { el, store } = App, KA = 'https://www.khanacademy.org';
   const Plan = window.Plan = { data: null };
   const get = key => Plan.data && Plan.data.lessons[key];
-  // “Lesson 2.3” for a lesson of the same course, “Precalculus lesson 2.3” for one of the other course
-  const nl = (key, from) => (key[0] === 'c') === (from[0] === 'c') ? 'Lesson ' + key.replace(/^c/, '').replace('-', '.') : App.lessonName(key);
+  // “Lesson 2.3” for a lesson of the same course, “Precalculus lesson 2.3” for one of another course
+  const nl = (key, from) => App.pre(key) === App.pre(from) ? 'Lesson ' + key.replace(/^[a-z]/, '').replace('-', '.') : App.lessonName(key);
   const link = (key, sub) => `#/lesson/${key}/${sub}`;
   const ICON = { guide: '📖', video: '▶', practice: '✎', article: '📄', check: '✓?', quiz: '★', later: '↻' };
   const dur = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
@@ -161,12 +161,13 @@
       const y = window.scrollY; page.innerHTML = ''; const box = el('div', { class: 'plan', 'data-noink': '' }); page.append(box);
       box.append(el('h1', {}, `Lesson plans: ${C.name}`), el('div', { class: 'jump' }, ...App.courses.filter(c => App.unitsOf(c.id).length).map(c => el('a', { class: 'btn small' + (c === C ? ' on' : ''), href: '#/plan/' + c.id }, c.name))));
       if (!Plan.data) { box.append(el('p', { class: 'crumb' }, 'The plans are not saved on this device yet. Open the app once with internet.')); return; }
-      // Calculus 1 comes after what is left of Precalculus
-      const wait = C.id === 'precalc' ? 0 : weeks(queue(App.unitsOf('precalc'))).length;
+      // a course comes after what is left of the courses before it
+      const before = App.courses.slice(0, App.courses.indexOf(C)).filter(c => App.unitsOf(c.id).some(u => u.lessons.some(l => left(l.key))));
+      const wait = before.reduce((a, c) => a + weeks(queue(App.unitsOf(c.id))).length, 0);
       const us = App.unitsOf(C.id), W = weeks(queue(us)), lt = us.reduce((a, u) => a + u.lessons.reduce((b, l) => b + left(l.key), 0), 0);
       const ends = {}; W.forEach((w, i) => w.s.forEach(s => { ends[s.u.n] = i + wait; }));
       box.append(el('p', { class: 'subtitle' }, `A plan for each of the ${us.reduce((a, u) => a + u.lessons.length, 0)} lessons: what to do in which order, how long it takes, and how you know that you have it.`), controls(draw), el('p', { class: 'crumb' }, routeNote()),
-        el('p', { class: 'psum' }, lt ? [el('b', {}, `${hours(lt)} left.`), ` At ${count(pace(), 'hour')} a week that is ${count(W.length, 'week')}, ${wait ? `from about ${fmt(day(wait * 7), true)} (when what is left of Precalculus is done) ` : ''}until about ${fmt(day((wait + W.length) * 7 - 1), true)}.`] : 'All done ✓'));
+        el('p', { class: 'psum' }, lt ? [el('b', {}, `${hours(lt)} left.`), ` At ${count(pace(), 'hour')} a week that is ${count(W.length, 'week')}, ${wait ? `from about ${fmt(day(wait * 7), true)} (when what is left of ${before.map(c => c.name).join(', ').replace(/, (?=[^,]*$)/, ' and ')} is done) ` : ''}until about ${fmt(day((wait + W.length) * 7 - 1), true)}.`] : 'All done ✓'));
       us.forEach(u => {
         const t = u.lessons.reduce((a, l) => a + total(l.key), 0), r = u.lessons.reduce((a, l) => a + left(l.key), 0), d = u.lessons.filter(l => !open(l.key).length).length;
         box.append(el('div', { class: 'prow' + (r ? '' : ' done'), 'data-unit': u.n }, el('span', { class: 'ptxt' }, el('a', { href: `#/plan/${u.n}` }, `Unit ${u.no}: ${u.title}`), el('small', {}, `${d} of ${u.lessons.length} lessons done · about ${hours(t)}`), el('span', { class: 'pbar' }, el('i', { style: `width:${Math.round(100 * (1 - r / t))}%` }))),

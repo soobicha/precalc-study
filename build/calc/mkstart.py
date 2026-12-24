@@ -1,11 +1,11 @@
-"""python3 calc/mkstart.py OUT PLANS_LINK: the "Start here" tab of each unit document in Claude Docs, as OUT/startN.md (then: mkdocs.py OUT2 OUT/startN.md)."""
+"""python3 calc/mkstart.py OUT PLANS_LINK [calc1|calc2|calc3]: the "Start here" tab of each unit document in Claude Docs, as OUT/startN.md (then: mkdocs.py OUT2 OUT/startN.md)."""
 import json,os,re,sys
-B=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); O,PLANS=sys.argv[1:3]; APP='https://soobicha.github.io/precalc-study/'
-C=json.load(open(f'{B}/app/data/course.json')); D=json.load(open(f'{B}/app/data/plans.json')); US=[U for U in C['units'] if U['course']=='calc1']
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); O,PLANS=sys.argv[1:3]; CO=(sys.argv[3:] or ['calc1'])[0]; NAME={c['id']:c['name'] for c in json.load(open(f'{B}/courses.json'))}[CO]; APP='https://soobicha.github.io/precalc-study/'
+C=json.load(open(f'{B}/app/data/course.json')); D=json.load(open(f'{B}/app/data/plans.json')); US=[U for U in C['units'] if U['course']==CO]
 hrs=lambda m:f'{m/60:.1f}'.replace('.0','')
 dur=lambda m:f'{m} min' if m<60 else f'{m//60} h'+(f' {m%60} min' if m%60 else '')
 for U in US:
-    u=D['units'][U['n']]; o=[f"# Calculus 1, unit {U['no']}: {U['title'][0].lower()+U['title'][1:]}",'',u['about'],'',f"**Where you will use it.** {u['use']}",'',f"**How to go about it.** {u['care']}",'']
+    u=D['units'][U['n']]; o=[f"# {NAME}, unit {U['no']}: {U['title'][0].lower()+U['title'][1:]}",'',u['about'],'',f"**Where you will use it.** {u['use']}",'',f"**How to go about it.** {u['care']}",'']
     o+=['## The lessons','',f"Each lesson has its own tab. All {len(U['lessons'])} together take about {hrs(u['m'])} hours with the videos, the practice sets and the quizzes, or {hrs(u['short'])} hours on the short route.",'','| Lesson | After it you can | Time |','| - | - | - |']
     for l in U['lessons']:
         P=D['lessons'][l['key']]; t='; '.join([P['can'][0]]+[x[0].lower()*(x[1]!=' ' and x[1:2].islower())+x[0]*(not(x[1]!=' ' and x[1:2].islower()))+x[1:] for x in P['can'][1:]]); o.append(f"| [{l['key'][1:]} {l['title']}](file/{l['guideDoc'].split('#')[1]}) | {t} | {dur(P['m'])} |")

@@ -19,7 +19,8 @@ This is a personal study project and is not affiliated with Khan Academy.
 ## Layout
 
 - `docs/` is the site that GitHub Pages serves (Settings → Pages → branch `main`, folder `/docs`).
-- `build/calc/` holds the sources of the Calculus 1 guides: text (`src/`), figures (`fig/`), animations (`anim/`), number checks (`chk/`) and practice questions (`quiz/`). Units are called `c1` to `c8` there and in the app's addresses.
+- `build/courses.json` lists the courses. Each has a letter for its units, used in file names and in the app's addresses: none for Precalculus (`1` to `10`), `c` for Calculus 1 (`c1` to `c8`), `d` for Calculus 2, `m` for Calculus 3. A course shows up once its lesson list (`ka-calc2.json`, ...) and all guides of a unit exist.
+- `build/calc/` holds the sources of the calculus guides: text (`src/`), figures (`fig/`), animations (`anim/`), number checks (`chk/`) and practice questions (`quiz/`).
 - `build/` holds the scripts that make `docs/` from the guide text (`build/md/`) and the animation sources (`build/anim/`). `build/app` is a link to `docs/`.
 
 ## Unit packs
@@ -67,6 +68,7 @@ node tests/ask.test.js        # Ask Claude: request settings and safe rendering 
 node tests/update.test.js     # offline copy, and picking up a new version
 node tests/media.test.js      # unit packs: make one from generated videos, import, play offline, quizzes, search
 xvfb-run -a python3 tests/webkit_media.py   # the same in WebKit (after media.test.js; apt: gstreamer1.0-libav)
+node tests/courses.test.js    # units of further courses keep their names and addresses apart
 node test2.js                 # every lesson, figure and animation loads
 xvfb-run -a python3 tests/webkit_test.py   # the main flows in WebKit (apt: webkit2gtk-driver xvfb)
 ```
