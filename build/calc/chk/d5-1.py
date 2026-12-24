@@ -1,0 +1,4 @@
+P=lambda x_,y_:simplify(diff(y_,x)/diff(x_,x)); C=lambda p,q_:near((p-q_).subs(x,.7)+1,1,1e-9)
+C(P(2*x,4*x-x**2),2-x); eq((2*x-x**2/4).subs(x,2*y),4*y-y**2); C(P(x**4,3*exp(2*x)),3*exp(2*x)/(2*x**3)); C(P(5*cos(2*x),-4*sin(3*x)),6*cos(3*x)/(5*sin(2*x))); near(P(5*cos(2*x),-4*sin(3*x)).subs(x,pi/4),-3*sqrt(2)/5); near(3*sqrt(2)/5,.85,3e-3); near(P(sqrt(2*x+1),x**3-x).subs(x,4),141)
+C(P(x**2,x**3-3*x),(3*x**2-3)/(2*x)); near(P(x**2,x**3-3*x).subs(x,sqrt(3)),sqrt(3)); near((x**3-3*x).subs(x,sqrt(3))+1,1); near((x**3-12*x).subs(x,2),-16); near((x**3-12*x).subs(x,-2),16)
+C(P(x**3+x,5*x**2),10*x/(3*x**2+1)); C(P(4*exp(x),exp(3*x)),3*exp(2*x)/4); near(P(sin(x),cos(2*x)).subs(x,pi/6),-2); near(P(log(x),x**2).subs(x,3),18); near(P(3*cos(x),3*sin(x)).subs(x,pi/3),-1/sqrt(3)); C(P(x**2,x**5),5*x**3/2); C(P(3*sin(2*x),x),1/(6*cos(2*x)))

@@ -1,0 +1,165 @@
+Calculus 2, unit 5, lesson 9 from scratch: how long is a polar curve?
+The third length formula, and the last one. It looks like the others: a square root with two squares. You see why it is so short, although the product rule makes a lot of terms on the way.
+
+The one idea behind the whole lesson: **while the ray turns by $d\theta$, the pen moves $dr$ outward and $r\,d\theta$ sideways. Pythagoras.**
+
+$$ L=\int_\alpha^\beta\sqrt{r^2+\left(\frac{dr}{d\theta}\right)^2}\,d\theta
+
+**Where you will use this.** The groove of a record or the coil of a tube is a spiral. How long is it? That's this integral.
+
+@fig tiny | A tiny piece of a polar curve: dr along the ray, r dθ across the ray, ds as the hypotenuse.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) The length of an arc with the radius 5 and the angle $0.2$?
+
+(b) $(-3\sin\theta)^2+(3\cos\theta)^2$?
+
+(c) $\left(e^{-\theta}\right)^2$ and $\left(e^{-\theta}\right)'$?
+
+(d) $2+2\cos\theta$ with the half angle?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $5\cdot0.2=1$. Radius times angle in radians.
+=> (b) $9\sin^2\theta+9\cos^2\theta=9$
+=> (c) $e^{-2\theta}$ and $-e^{-\theta}$
+=> (d) $4\cos^2\frac\theta2$, because $\cos^2\frac\theta2=\frac{1+\cos\theta}{2}$
+
+## Step 1. Where the formula comes from
+
+**With the picture:** turning by $d\theta$ at the distance $r$ moves the pen sideways by $r\,d\theta$ (warm-up a). At the same time it moves outward by $dr=r'\,d\theta$. Both directions are perpendicular:
+
+$$ ds=\sqrt{(r\,d\theta)^2+(r'\,d\theta)^2}=\sqrt{r^2+(r')^2}\;d\theta
+
+**With the formulas of lesson 6:** $\frac{dx}{d\theta}=r'\cos\theta-r\sin\theta$ and $\frac{dy}{d\theta}=r'\sin\theta+r\cos\theta$. Square both and add. The middle terms $-2rr'\sin\theta\cos\theta$ and $+2rr'\sin\theta\cos\theta$ cancel, and $\sin^2+\cos^2=1$ does the rest: $(r')^2+r^2$.
+
+!! two squares with a plus. | Not only $\int r\,d\theta$ (that forgets the outward motion), and not $\frac12r^2$ (that is the area).
+
+?? $r=4$, a full turn. The length?
+=> $r'=0$: $\int_0^{2\pi}4\,d\theta=8\pi$. The circumference.
+
+## Step 2. Exact lengths
+
+**A circle through the origin:** $r=6\cos\theta$ from 0 to $\pi$. $r'=-6\sin\theta$. Under the root $36\cos^2\theta+36\sin^2\theta=36$. $L=6\pi$, the circumference of a circle with the diameter 6.
+
+**A spiral:** $r=\theta^2$ from 0 to $\sqrt5$. $r'=2\theta$. Under the root $\theta^4+4\theta^2=\theta^2(\theta^2+4)$:
+
+$$ L=\int_0^{\sqrt5}\theta\sqrt{\theta^2+4}\,d\theta=\left[\frac13(\theta^2+4)^{3/2}\right]_0^{\sqrt5}=\frac{27-8}{3}=\frac{19}{3}\approx6.33
+
+**An endless spiral:** $r=e^{-\theta}$ from 0 to infinity. Under the root $e^{-2\theta}+e^{-2\theta}=2e^{-2\theta}$.
+
+$$ L=\int_0^\infty\sqrt2\,e^{-\theta}\,d\theta=\sqrt2
+
+It goes around the origin infinitely many times, and is only $1.41$ long.
+
+@fig spirals | Left: the spiral r = θ² from 0 to √5 with the length 6.33. Right: the spiral r = e^(−θ/5), which winds around the origin without end.
+
+!! $e^{-\theta}\cdot e^{-\theta}$. | Add the exponents: $e^{-2\theta}$. Not $e^{\theta^2}$. And $\sqrt{2e^{-2\theta}}=\sqrt2\,e^{-\theta}$: half of the exponent.
+
+?? $r=e^{3\theta}$ from 0 to $\pi$. The integral?
+=> $r'=3e^{3\theta}$, $\int_0^\pi\sqrt{e^{6\theta}+9e^{6\theta}}\,d\theta=\int_0^\pi\sqrt{10e^{6\theta}}\,d\theta$
+
+## Step 3. The heart curve
+
+$r=1+\cos\theta$, $r'=-\sin\theta$.
+
+$$ r^2+(r')^2=1+2\cos\theta+\cos^2\theta+\sin^2\theta=2+2\cos\theta
+
+So $L=\int_0^{2\pi}\sqrt{2+2\cos\theta}\,d\theta$. That is enough for the practice set. For the value use warm-up (d) on the upper half, 0 to $\pi$, and double it:
+
+$$ L=2\int_0^\pi2\cos\frac\theta2\,d\theta=\left[8\sin\frac\theta2\right]_0^\pi=8
+
+!! why only half? | $\sqrt{4\cos^2\frac\theta2}=\left\lvert2\cos\frac\theta2\right\rvert$. After $\pi$ the cosine is negative. Without the absolute value you would get 0 for the whole curve.
+
+@anim ud5l9_heart | **Watch it move: the thread on the heart.** | A pen draws r = 1 + cos θ; the length grows to 4 at θ = π and to 8 at 2π
+
+?? $r=3-3\sin\theta$. What stands under the root, simplified?
+=> $9-18\sin\theta+9\sin^2\theta+9\cos^2\theta=18-18\sin\theta$
+
+## Step 4. Once around
+
+The same question as with areas: for which angles is the curve drawn exactly once?
+
+| Curve | once around |
+| --- | --- |
+| $r=a\cos\theta$, $r=a\sin\theta$ | $0$ to $\pi$ |
+| heart curve | $0$ to $2\pi$ |
+| one petal of $r=a\sin(2\theta)$ | $0$ to $\frac\pi2$ |
+| one petal of $r=a\cos(2\theta)$ | $-\frac\pi4$ to $\frac\pi4$ |
+
+**One petal of $r=3\cos(2\theta)$:** $r'=-6\sin(2\theta)$,
+
+$$ L=\int_{-\pi/4}^{\pi/4}\sqrt{9\cos^2(2\theta)+36\sin^2(2\theta)}\,d\theta\approx7.27
+
+There is no antiderivative, the calculator does it. **Test:** out 3 and back 3 is 6, the curve must be longer.
+
+@anim ud5l9_step | **Watch it move: sideways and outward.** | A tiny step on the spiral r = θ/2: the sideways part r dθ grows with every turn, the outward part dr stays the same
+
+?? Why isn't it $36\sin^2(2\theta)+36\cos^2(2\theta)$?
+=> $r$ has the 3, $r'$ has the 6 (chain rule times 2). Only without the factor 2 inside would they be equal.
+
+## Step 5. A border made of two curves
+
+The region inside $r=2\sin\theta$ **and** inside $r=2\sqrt3\cos\theta$. They meet at $\tan\theta=\sqrt3$, $\theta=\frac\pi3$, and in the origin.
+
+- From 0 to $\frac\pi3$ the edge is $2\sin\theta$: the root is 2, length $2\cdot\frac\pi3=\frac{2\pi}{3}$.
+- From $\frac\pi3$ to $\frac\pi2$ the edge is $2\sqrt3\cos\theta$: the root is $2\sqrt3$, length $2\sqrt3\cdot\frac\pi6=\frac{\pi}{\sqrt3}$.
+
+Together $\frac{2\pi}{3}+\frac{\pi}{\sqrt3}\approx3.91$.
+
+@fig border | The common region of the circles r = 2 sin θ and r = 2√3 cos θ; its border is one arc of each circle.
+
+?? Why is the length for circles so simple?
+=> The root is a constant. Length = diameter times angle.
+
+## Step 6. The practice set
+
+**Arc length of polar curves** has four types: an exact length, the integral with a graph, the integral without a graph, and a perimeter. For the integrals: $r$, $r'$, both squared, add, simplify. Then check the bounds with the graph.
+
+## Summary
+
+| Form | Under the root |
+| --- | --- |
+| $y=f(x)$ | $1+(y')^2$ |
+| path with $t$ | $(x')^2+(y')^2$ |
+| polar | $r^2+(r')^2$ |
+
+## Check yourself
+
+1. $r=10\sin\theta$, the whole curve. The length?
+=> $\int_0^\pi10\,d\theta=10\pi$
+
+2. $r=\theta$ from 0 to $2\pi$. The integral?
+=> $\int_0^{2\pi}\sqrt{\theta^2+1}\,d\theta$ (about $21.3$)
+
+3. $r=e^{\theta/2}$ from 0 to 2. The length?
+=> $r'=\frac12e^{\theta/2}$, root $\frac{\sqrt5}{2}e^{\theta/2}$, $L=\sqrt5(e-1)\approx3.84$
+
+4. $r=2+\cos\theta$, the whole curve. The integral?
+=> $\int_0^{2\pi}\sqrt{5+4\cos\theta}\,d\theta$
+
+5. $r=5\sin(3\theta)$, one petal. The integral?
+=> $\int_0^{\pi/3}\sqrt{25\sin^2(3\theta)+225\cos^2(3\theta)}\,d\theta$
+
+6. $r=4-4\cos\theta$, the whole curve?
+=> Like the heart curve, 4 times as large: 32
+
+7. $r=\frac{1}{\cos\theta}$ from 0 to $\frac\pi4$? What is the curve?
+=> $x=r\cos\theta=1$, a vertical line from $(1,0)$ to $(1,1)$. Length 1.
+
+8. $r=8\cos\theta$ from 0 to $\frac\pi6$?
+=> $8\cdot\frac\pi6=\frac{4\pi}{3}$
+
+9. $r=\cos^2\frac\theta2$ from 0 to $\pi$. ($r=\frac{1+\cos\theta}{2}$.)
+=> Half as large as the heart curve, upper half: 2
+
+10. Which integrals give the circumference of $r=2\cos\theta$? Choose all. (a) $\int_0^\pi2\,d\theta$ (b) $\int_0^{2\pi}2\,d\theta$ (c) $\int_{-\pi/2}^{\pi/2}2\,d\theta$ (d) $\frac12\int_0^\pi4\cos^2\theta\,d\theta$
+=> (a) and (c). (b) goes around twice, (d) is the area.
+
+11. Find the mistake. “$r=1+\sin\theta$: $\sqrt{1+\sin^2\theta+\cos^2\theta}=\sqrt2$.”
+=> $(1+\sin\theta)^2$ has the middle term $2\sin\theta$: $\sqrt{2+2\sin\theta}$
+
+12. **Mixed review (unit 5, lesson 3).** The way of $x=6\cos t$, $y=6\sin t$ from 0 to $\frac\pi2$?
+=> $3\pi$
+
+**Ready for the practice set?** The exercise is **Arc length of polar curves**. If questions 1 to 6 went well, go ahead.

@@ -1,0 +1,3 @@
+X_=lambda r:diff(r*cos(x),x); Y_=lambda r:diff(r*sin(x),x); M=lambda r,t:(Y_(r)/X_(r)).subs(x,t); C=lambda p,q_:near((p-q_).subs(x,.7)+1,1,1e-9)
+near(3*sin(pi/3),2.60,1e-3); near(Y_(2*x+1).subs(x,pi/2),2); C(X_(4*cos(x)),-4*sin(2*x)); near(X_(x**2/2).subs(x,pi),-pi); near(Y_(x**2/2).subs(x,3*pi/2),-3*pi/2); near(M(1+cos(x),pi/2),1); near(M(6*sin(x),pi/6),sqrt(3)); C(Y_(1+cos(x)),(2*cos(x)-1)*(cos(x)+1)); C(X_(1+cos(x)),-sin(x)*(1+2*cos(x))); C(X_(2*sin(x)),2*cos(2*x))
+C(Y_(5*cos(x)),5*cos(2*x)); near(X_(3*x+2).subs(x,pi),-3); near(Y_(exp(x)).subs(x,0),1); near(M(sin(3*x),pi/2)+1,1); near(M(2*cos(3*x),pi/6),1/sqrt(3)); near(M(3+0*x,pi/4),-1); near(X_(x).subs(x,pi/2),-pi/2); C(Y_(8*cos(x)),8*cos(2*x)); near(-2*cos(4*pi/3),1)

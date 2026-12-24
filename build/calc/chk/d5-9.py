@@ -1,0 +1,3 @@
+L=lambda r,a,b:Integral(sqrt(r**2+diff(r,x)**2),(x,a,b)).evalf()
+near(L(6*cos(x),0,pi),6*pi,1e-9); near(L(x**2,0,sqrt(5)),19/3,1e-9); near(L(exp(-x),0,40),sqrt(2),1e-9); near(L(1+cos(x),0,pi),4,1e-9); near(L(3*cos(2*x),-pi/4,pi/4),7.27,1e-3); near(L(2*sin(x),0,pi/3)+L(2*sqrt(3)*cos(x),pi/3,pi/2),2*pi/3+pi/sqrt(3),1e-9); near(2*pi/3+pi/sqrt(3),3.91,2e-3); near(2*sin(pi/3),2*sqrt(3)*cos(pi/3)); eq(simplify((3-3*sin(x))**2+9*cos(x)**2),18-18*sin(x))
+near(L(x,0,2*pi),21.3,3e-3); near(L(exp(x/2),0,2),sqrt(5)*(E-1),1e-9); near(sqrt(5)*(E-1),3.84,2e-3); eq(simplify((2+cos(x))**2+sin(x)**2),5+4*cos(x)); near(L(4-4*cos(x),0.0001,pi)*2,32,1e-4); near(L(1/cos(x),0,pi/4),1,1e-9); near(L((1+cos(x))/2,0,pi),2,1e-9); near(L(8*cos(x),0,pi/6),4*pi/3,1e-9)

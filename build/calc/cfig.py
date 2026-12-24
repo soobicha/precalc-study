@@ -35,6 +35,17 @@ class P:
         return s.op(go)
     def par(s,fx,fy,a,b,c=K,lw=2,ls='-'):
         t=np.linspace(a,b,600); return s.op(lambda ax:ax.plot([fx(i) for i in t],[fy(i) for i in t],color=c,lw=lw,ls=ls,zorder=3))
+    def pol(s,r,a,b,c=K,lw=2.8,ls='-'): return s.par(lambda t:r(t)*np.cos(t),lambda t:r(t)*np.sin(t),a,b,c,lw,ls)  # polar curve
+    def sec(s,r,a,b,c=B,al=.2,g=None):  # polar area between the angles a and b, from g (or the origin) out to r
+        t=np.linspace(a,b,160); P1=[(r(u)*np.cos(u),r(u)*np.sin(u)) for u in t]; P2=[(g(u)*np.cos(u),g(u)*np.sin(u)) for u in t[::-1]] if g else [(0,0)]
+        return s.op(lambda ax:ax.add_patch(Polygon(P1+P2,closed=True,fc=c,ec='none',alpha=al,zorder=1)))
+    def pgrid(s,rs,n=12,lab=True,m=None):  # circles with the radii rs, n rays; labels on the x-axis
+        m=m or max(rs)
+        def go(ax):
+            w=np.linspace(0,2*np.pi,181)
+            for q in rs: ax.plot(q*np.cos(w),q*np.sin(w),color='#c9d2da',lw=.9,zorder=.5); lab and ax.text(q,0,f'{q:g}',fontsize=11,color=D,ha='left',va='top',zorder=.6)
+            for i in range(n): u=2*np.pi*i/n; ax.plot([0,m*np.cos(u)],[0,m*np.sin(u)],color='#c9d2da',lw=.9,zorder=.5)
+        return s.op(go)
     def pt(s,x,y,t=None,c=K,dx=8,dy=8,ha=None,ms=7,fs=12.5):
         def go(ax):
             ax.plot([x],[y],'o',color=c,ms=ms,zorder=6)

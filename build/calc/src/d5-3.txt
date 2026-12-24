@@ -1,0 +1,156 @@
+Calculus 2, unit 5, lesson 3 from scratch: how far did the point travel?
+In unit 4 you found the length of a curve $y=f(x)$. With a clock it gets easier: you know how fast the point moves to the right and how fast up. Pythagoras makes one speed out of these two, and the integral of the speed is the way.
+
+The one idea behind the whole lesson: **way = integral of the speed, and the speed is the hypotenuse of $\frac{dx}{dt}$ and $\frac{dy}{dt}$.**
+
+$$ L=\int_a^b\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt
+
+**Where you will use this.** A phone that counts your running distance does this sum: small steps in two directions from the satellites, Pythagoras, add.
+
+@fig speed | A path with a small step: dx = x'(t) dt to the right, dy = y'(t) dt up, and ds as the hypotenuse.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $(6t)^2$ and $(-2\sin t)^2$?
+
+(b) $\sin^2(5t)+\cos^2(5t)$?
+
+(c) $\sqrt{36t^2+36t^4}$ for $t\ge0$, simplified?
+
+(d) $\int6t\sqrt{1+t^2}\,dt$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $36t^2$ and $4\sin^2t$. The minus disappears.
+=> (b) 1, for every angle
+=> (c) $\sqrt{36t^2(1+t^2)}=6t\sqrt{1+t^2}$
+=> (d) $2(1+t^2)^{3/2}+C$. Substitution, unit 1, lesson 13.
+
+## Step 1. From one minute to the formula
+
+In a tiny time $dt$ the point moves by $dx=\frac{dx}{dt}\,dt$ and $dy=\frac{dy}{dt}\,dt$. The way is the hypotenuse:
+
+$$ ds=\sqrt{(dx)^2+(dy)^2}=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\;dt
+
+The root is the **speed**. All tiny ways together: the integral.
+
+**A test you can do in your head.** $x=3t$, $y=4t$ from 0 to 2. Speed $\sqrt{9+16}=5$, time 2, way 10. The path goes straight from $(0,0)$ to $(6,8)$: distance 10. Correct.
+
+!! derivatives, squared, plus. | Three things go wrong here: taking $x$ and $y$ instead of their derivatives, forgetting the squares, and writing a minus because one derivative is negative. The square of a negative number is positive: always **plus**.
+
+?? $x=5t$, $y=12t+1$ from 0 to 3?
+=> Speed 13, way 39
+
+## Step 2. Set it up
+
+$x=\cos(4t)$, $y=t^5$ from $t=1$ to $t=2$.
+
+| | derivative | squared |
+| --- | --- | --- |
+| $x=\cos(4t)$ | $-4\sin(4t)$ | $16\sin^2(4t)$ |
+| $y=t^5$ | $5t^4$ | $25t^8$ |
+
+$$ L=\int_1^2\sqrt{16\sin^2(4t)+25t^8}\,dt
+
+That's the whole answer in the practice set.
+
+!! squares of products. | $(5t^4)^2=25t^8$: the number is squared, the exponent doubled. $(3e^{2t})^2=9e^{4t}$. And $\sin^2(4t)$ is not $\sin(16t^2)$.
+
+?? $x=3t^2$, $y=2e^{-t}$ from 0 to 1. The integral?
+=> $\int_0^1\sqrt{36t^2+4e^{-2t}}\,dt$
+
+## Step 3. A length that works out
+
+$x=3t^2$, $y=2t^3$ from 0 to 1. Derivatives $6t$ and $6t^2$:
+
+$$ L=\int_0^1\sqrt{36t^2+36t^4}\,dt=\int_0^16t\sqrt{1+t^2}\,dt=\left[2(1+t^2)^{3/2}\right]_0^1=2\left(2\sqrt2-1\right)\approx3.66
+
+Is it possible? Straight from $(0,0)$ to $(3,2)$: $\sqrt{13}\approx3.61$. A little longer, good.
+
+@fig two | Left: the path x = 3t², y = 2t³ from 0 to 1 with its chord; right: one arch of the wheel curve x = t − sin t, y = 1 − cos t with the length 8.
+
+?? $x=t^3$, $y=\frac32t^2$ from 0 to 1?
+=> $\sqrt{9t^4+9t^2}=3t\sqrt{t^2+1}$, $\left[(1+t^2)^{3/2}\right]_0^1=2\sqrt2-1\approx1.83$
+
+## Step 4. Circles, and going around twice
+
+$x=3\cos t$, $y=3\sin t$: $\sqrt{9\sin^2t+9\cos^2t}=3$. The speed is always 3. From 0 to $2\pi$: $6\pi$, the circumference.
+
+With $x=3\cos(2t)$, $y=3\sin(2t)$ the speed is 6, and from 0 to $2\pi$ you get $12\pi$. The **circle** is still $6\pi$ long, but the point went around **twice**. The integral measures the way, not the curve.
+
+@anim ud5l3_twice | **Watch it move: the odometer.** | Two points start on the same circle, one with t and one with 2t; at the end the slow one has traveled 6π and the fast one 12π
+
+!! once around? | If the question asks for the length of the curve, choose the bounds so that you go through it exactly once.
+
+?? The way of $x=2\sin(5t)$, $y=2\cos(5t)$ from 0 to $\pi$? How many turns?
+=> Speed 10, way $10\pi$. One turn is $4\pi$: 2.5 turns.
+
+## Step 5. The wheel
+
+A light sits on a wheel with the radius 1 that rolls on the floor. Its path is $x=t-\sin t$, $y=1-\cos t$. One turn: $t$ from 0 to $2\pi$.
+
+1. Derivatives: $1-\cos t$ and $\sin t$
+2. Squares together: $1-2\cos t+\cos^2t+\sin^2t=2-2\cos t$
+3. The half-angle formula $1-\cos t=2\sin^2\frac t2$: $2-2\cos t=4\sin^2\frac t2$
+4. $L=\int_0^{2\pi}2\sin\frac t2\,dt=\left[-4\cos\frac t2\right]_0^{2\pi}=4+4=8$
+
+The wheel itself moves $2\pi\approx6.28$ forward, the light travels exactly 8.
+
+@anim ud5l3_wheel | **Watch it move: the light on the wheel.** | A wheel rolls to the right; the light draws an arch, fast at the top and standing still for a moment at the bottom, and the way grows to 8
+
+**An ellipse** is harder than a circle: $x=4\cos t$, $y=2\sin t$ gives $\int_0^{2\pi}\sqrt{16\sin^2t+4\cos^2t}\,dt$. No antiderivative. The calculator says $\approx19.38$.
+
+?? How fast is the light at the top ($t=\pi$) and at the bottom ($t=0$)?
+=> $2\sin\frac\pi2=2$ and 0. On the floor it stands still for a moment.
+
+## Step 6. The practice set
+
+**Parametric curve arc length** has one type: which integral? Write the small table of Step 2 each time. Then compare: plus sign, squares, bounds.
+
+## Summary
+
+| | |
+| --- | --- |
+| speed | $\sqrt{(x')^2+(y')^2}$ |
+| way | $\int_a^b$ speed $dt$ |
+| length of the curve | the same, if you go through it once |
+| test | at least the straight distance |
+
+## Check yourself
+
+1. $x=2t^3$, $y=\sin(3t)$ from 0 to 1. The integral?
+=> $\int_0^1\sqrt{36t^4+9\cos^2(3t)}\,dt$
+
+2. $x=e^{5t}$, $y=7t$ from $-1$ to 1?
+=> $\int_{-1}^1\sqrt{25e^{10t}+49}\,dt$
+
+3. $x=\ln t$, $y=\sqrt t$ from 1 to 4?
+=> $\int_1^4\sqrt{\frac{1}{t^2}+\frac{1}{4t}}\,dt$
+
+4. $x=1-6t$, $y=8t$ from 0 to 5. The length?
+=> Speed $\sqrt{36+64}=10$, way 50
+
+5. $x=5\cos t$, $y=5\sin t$ from 0 to $\frac\pi3$?
+=> $5\cdot\frac\pi3=\frac{5\pi}{3}$
+
+6. $x=t^2$, $y=\frac{t^3}{3}-t$ from 0 to 3?
+=> $4t^2+(t^2-1)^2=(t^2+1)^2$. $\int_0^3(t^2+1)dt=12$
+
+7. $x=e^t\cos t$, $y=e^t\sin t$ from 0 to $\pi$? (The squares together are $2e^{2t}$.)
+=> $\sqrt2\int_0^\pi e^tdt=\sqrt2(e^\pi-1)\approx31.3$
+
+8. The speed is $2t$ from $t=0$ to $t=5$. The way?
+=> 25
+
+9. How is $L=\int_a^b\sqrt{1+(f')^2}\,dx$ a special case?
+=> Take $x=t$ as the clock: $\frac{dx}{dt}=1$.
+
+10. For which paths is the way from 0 to $2\pi$ equal to $4\pi$? Choose all. (a) $(2\cos t,2\sin t)$ (b) $(\cos2t,\sin2t)$ (c) $(4\cos t,4\sin t)$ (d) $(2\sin t,-2\cos t)$
+=> (a), (b), (d). The speed must be 2.
+
+11. Find the mistake. “$x=\cos t$: $\left(\frac{dx}{dt}\right)^2=-\sin^2t$.”
+=> $(-\sin t)^2=+\sin^2t$
+
+12. **Mixed review (unit 1, lesson 13).** $\int_0^1t\sqrt{4t^2+1}\,dt$?
+=> $\left[\frac{1}{12}(4t^2+1)^{3/2}\right]_0^1=\frac{5\sqrt5-1}{12}\approx0.85$
+
+**Ready for the practice set?** The exercise is **Parametric curve arc length**. If questions 1 to 4 went well, go ahead.

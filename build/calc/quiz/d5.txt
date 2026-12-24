@@ -1,0 +1,371 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 3) | Paths with a clock | d5-3 | d5-1 d5-2 d5-3
+> Eight questions on lessons 1 to 3. Write dx/dt and dy/dt first, one below the other.
+? The slope
+$x=t^3+2$, $y=e^{6t}$. What is $\dfrac{dy}{dx}$?
++ $\dfrac{2e^{6t}}{t^2}$
+- $\dfrac{t^2}{2e^{6t}}$
+- $6e^{6t}$
+- $\dfrac{e^{6t}}{3t^2}$
+* $y$ goes on top.
+= $\frac{6e^{6t}}{3t^2}=\frac{2e^{6t}}{t^2}$
+! near((diff(exp(6*x),x)/diff(x**3+2,x)).subs(x,.7),(2*exp(6*x)/x**2).subs(x,.7),1e-9)
+? At one moment
+$x=4\sin t$, $y=\cos(2t)$. What is the slope at $t=\dfrac\pi6$?
++ $-\frac12$
+- $\frac12$
+- $-2$
+- $-\frac{\sqrt3}{2}$
+* Two derivatives, then $t$.
+= $\frac{-2\sin(2t)}{4\cos t}$ at $\frac\pi6$: $\frac{-\sqrt3}{2\sqrt3}=-\frac12$
+! near((diff(cos(2*x),x)/diff(4*sin(x),x)).subs(x,pi/6),-1/2)
+? Which moment?
+The path $x=t^2-6t$, $y=t^3-3t$. At which $t$ is the tangent vertical?
+A 3
+* $\frac{dx}{dt}=0$
+= $2t-6=0$, $t=3$. There $\frac{dy}{dt}=24$, not 0.
+! near(3*9-3,24)
+? The second derivative
+$x=t^2$, $y=t^5$. What is $\dfrac{d^2y}{dx^2}$?
++ $\dfrac{15}{4}t$
+- $\dfrac{15}{2}t^2$
+- $10t^3$
+- $\dfrac{5}{2}t^3$
+* After differentiating the slope, divide by $\frac{dx}{dt}$ again.
+= Slope $\frac52t^3$, by $t$: $\frac{15}{2}t^2$, divided by $2t$: $\frac{15}{4}t$
+! near((diff(5*x**3/2,x)/(2*x)).subs(x,2),15/2)
+? Bend
+For a path, $\dfrac{dy}{dx}=3-t^2$ and $\dfrac{dx}{dt}=-2$. What is true for $t>0$? Choose all.
++ $\dfrac{d^2y}{dx^2}=t$
++ The path bends up.
+- $\dfrac{d^2y}{dx^2}=-2t$
++ The point moves to the left.
+- The slope is always negative.
+* Three lines. Check the signs.
+= $\frac{-2t}{-2}=t>0$, so it bends up. $\frac{dx}{dt}<0$: to the left. The slope is positive for $t<\sqrt3$.
+? Set up a length
+$x=\sin(5t)$, $y=t^4$ from $t=0$ to $t=1$. Which integral gives the length?
++ $\displaystyle\int_0^1\sqrt{25\cos^2(5t)+16t^6}\,dt$
+- $\displaystyle\int_0^1\sqrt{5\cos(5t)+4t^3}\,dt$
+- $\displaystyle\int_0^1\sqrt{\sin^2(5t)+t^8}\,dt$
+- $\displaystyle\int_0^1\sqrt{25\cos^2(5t)-16t^6}\,dt$
+* Derivatives, squared, plus.
+= $(5\cos5t)^2=25\cos^2(5t)$ and $(4t^3)^2=16t^6$
+? A straight way
+$x=8t-1$, $y=5-6t$ from $t=0$ to $t=4$. How long is the way?
+A 40
+* The speed is constant.
+= $\sqrt{64+36}=10$, times 4
+! near(sqrt(64+36)*4,40)
+? Without $t$
+Which curve is $x=2\cos t$, $y=5\sin t$?
++ $\frac{x^2}{4}+\frac{y^2}{25}=1$
+- $\frac{x^2}{25}+\frac{y^2}{4}=1$
+- $x^2+y^2=10$
+- $\frac{x}{2}+\frac y5=1$
+* $\cos^2t+\sin^2t=1$
+= $\cos t=\frac x2$, $\sin t=\frac y5$. An ellipse, 2 to the sides and 5 up.
+=== quiz2 | Practice quiz 2 (lesson 4) | Vector-valued functions | d5-4 | d5-4
+> Five questions on lesson 4. The answer to every derivative has two parts.
+? First derivative
+$\mathbf f(t)=\left(\sin(4t),\;e^{-2t}\right)$. What is $\mathbf f'(t)$?
++ $\left(4\cos(4t),\,-2e^{-2t}\right)$
+- $4\cos(4t)-2e^{-2t}$
+- $\left(-4\cos(4t),\,-2e^{-2t}\right)$
+- $\left(-2e^{-2t},\,4\cos(4t)\right)$
+* Part by part, chain rule in each.
+= The sine becomes a plus cosine, times 4. The exponential brings the factor $-2$.
+? With roots
+$\mathbf g(t)=\left(8\sqrt t,\;t^2-t\right)$. What is $\mathbf g'(4)$?
++ $(2,\,7)$
+- $(16,\,12)$
+- $(4,\,7)$
+- $(2,\,8)$
+* $\left(\sqrt t\right)'=\frac{1}{2\sqrt t}$
+= $\left(\frac{4}{\sqrt t},\,2t-1\right)$ at 4: $(2,7)$
+! near(diff(8*sqrt(x),x).subs(x,4),2)
+? Second derivative
+$\mathbf h(t)=\left(t^{-2},\;\cos(3t)\right)$. What is $\mathbf h''(t)$?
++ $\left(6t^{-4},\,-9\cos(3t)\right)$
+- $\left(2t^{-4},\,-9\cos(3t)\right)$
+- $\left(6t^{-4},\,9\cos(3t)\right)$
+- $\left(2t^{0},\,-3\cos(3t)\right)$
+* One less than $-3$ is $-4$.
+= $\mathbf h'=\left(-2t^{-3},\,-3\sin(3t)\right)$, $\mathbf h''=\left(6t^{-4},\,-9\cos(3t)\right)$
+! near(diff(1/x**2,x,2).subs(x,2),6/16); near(diff(cos(3*x),x,2).subs(x,.4),(-9*cos(3*x)).subs(x,.4),1e-9)
+? Meaning
+$\mathbf r(t)$ is a position, $\mathbf r'(2)=(0,-5)$. What do you know? Choose all.
++ At $t=2$ the point moves straight down.
++ The speed at $t=2$ is $5$.
+- At $t=2$ the point is at $(0,-5)$.
+- The slope of the path at $t=2$ is $0$.
++ The tangent at this place is vertical.
+* $\mathbf r'$ is a velocity.
+= The first part 0 means: no motion to the side. The slope would be $\frac{-5}{0}$, which doesn't exist.
+? Backward
+$\mathbf r'(t)=\left(3t^2,\,4\right)$ and $\mathbf r(1)=(5,0)$. What is $\mathbf r(2)$?
++ $(12,\,4)$
+- $(12,\,8)$
+- $(7,\,4)$
+- $(13,\,4)$
+* Start plus change, for each part.
+= $5+(8-1)=12$ and $0+4\cdot1=4$
+! near(5+integrate(3*x**2,(x,1,2)),12)
+=== quiz3 | Practice quiz 3 (lesson 5) | Motion in the plane | d5-5 | d5-5
+> Six questions on lesson 5. Underline first: position, velocity, acceleration, speed, displacement or distance?
+? Speed
+$x=t^3$, $y=2t^2$. What is the speed at $t=1$?
+A 5
+* Pythagoras with the two derivatives.
+= $(3t^2,4t)=(3,4)$, $\sqrt{9+16}=5$
+! near(sqrt(3**2+4**2),5)
+? Acceleration
+$x=e^{2t}$, $y=t^3-5t$. What is the acceleration at $t=0$?
++ $(4,\,0)$
+- $(2,\,-5)$
+- $(1,\,0)$
+- $(4,\,6)$
+* Differentiate twice, then $t=0$.
+= $\left(4e^{2t},\,6t\right)=(4,0)$
+? On a curve
+A particle moves on $y=x^2+2x$ with $\dfrac{dx}{dt}=3$. What is $\dfrac{dy}{dt}$ at the point $(1,3)$?
+A 12
+* $\frac{dy}{dt}=\frac{dy}{dx}\cdot\frac{dx}{dt}$
+= $(2x+2)\cdot3=4\cdot3=12$
+! near((2+2)*3,12)
+? A circle
+On $x^2+y^2=100$ at the point $(6,8)$, $\dfrac{dy}{dt}=3$. What is $\dfrac{dx}{dt}$?
++ $-4$
+- $4$
+- $-\frac94$
+- $-3$
+* $2x\frac{dx}{dt}+2y\frac{dy}{dt}=0$
+= $12\frac{dx}{dt}+48=0$, $\frac{dx}{dt}=-4$
+! near(2*6*(-4)+2*8*3+1,1)
+? The magnitude of the displacement
+$\mathbf v(t)=(2t,\,-4)$. What is the magnitude of the displacement from $t=0$ to $t=3$?
+A 15
+* First integrate each part, then Pythagoras.
+= $(9,-12)$: $\sqrt{81+144}=15$
+! near(sqrt(81+144),15)
+? Which expression?
+Which expression gives the **distance** that a particle with $\mathbf v(t)=(x'(t),y'(t))$ travels from 0 to 5?
++ $\displaystyle\int_0^5\sqrt{(x')^2+(y')^2}\,dt$
+- $\sqrt{\left(\displaystyle\int_0^5x'\,dt\right)^2+\left(\displaystyle\int_0^5y'\,dt\right)^2}$
+- $\displaystyle\int_0^5\left(x'+y'\right)dt$
+- $\left(\displaystyle\int_0^5x'\,dt,\,\displaystyle\int_0^5y'\,dt\right)$
+* Speed first, then add up.
+= The second is the magnitude of the displacement, the fourth the displacement itself.
+=== quiz4 | Practice quiz 4 (lessons 6 to 10) | Polar curves | d5-10 | d5-6 d5-7 d5-8 d5-9 d5-10
+> Ten questions on lessons 6 to 10. Sketch the curve or a ray for each one.
+? From polar to x and y
+Which point has $r=4$ and $\theta=\dfrac{2\pi}{3}$?
++ $(-2,\,2\sqrt3)$
+- $(2\sqrt3,\,-2)$
+- $(2,\,2\sqrt3)$
+- $(-2,\,-2\sqrt3)$
+* Second quadrant: $x$ negative, $y$ positive.
+= $4\cos\frac{2\pi}{3}=-2$, $4\sin\frac{2\pi}{3}=2\sqrt3$
+! near(4*cos(2*pi/3),-2); near(4*sin(2*pi/3),2*sqrt(3))
+? A rate of change
+$r=\theta^2$. What is $\dfrac{dy}{d\theta}$ at $\theta=\pi$?
++ $-\pi^2$
+- $2\pi$
+- $\pi^2$
+- $-2\pi$
+* $y=\theta^2\sin\theta$, product rule.
+= $2\theta\sin\theta+\theta^2\cos\theta$ at $\pi$: $0-\pi^2$
+! near(diff(x**2*sin(x),x).subs(x,pi),-pi**2)
+? The slope
+$r=2+\sin\theta$ at $\theta=0$. What is the slope of the tangent?
+A 2
+* $r=2$, $r'=1$.
+= $\frac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}=\frac{0+2}{1-0}=2$
+! near((diff((2+sin(x))*sin(x),x)/diff((2+sin(x))*cos(x),x)).subs(x,0),2)
+? Horizontal tangents
+$r=4\sin\theta$ for $0<\theta<\pi$. Where is the tangent horizontal? Choose all.
++ $\dfrac\pi2$
+- $\dfrac\pi4$
+- $\dfrac{3\pi}{4}$
+- $\dfrac\pi3$
+* $y=4\sin^2\theta$
+= $\frac{dy}{d\theta}=8\sin\theta\cos\theta=4\sin2\theta$. Zero only at $\frac\pi2$ in this interval. Sometimes one answer is all.
+? The formula
+The region inside $r=1-5\sin\theta$ from $\alpha$ to $\beta$. Which integral gives the area?
++ $\displaystyle\int_\alpha^\beta\left(\tfrac12-5\sin\theta+\tfrac{25}{2}\sin^2\theta\right)d\theta$
+- $\displaystyle\int_\alpha^\beta\left(\tfrac12+\tfrac{25}{2}\sin^2\theta\right)d\theta$
+- $\displaystyle\int_\alpha^\beta\left(1-10\sin\theta+25\sin^2\theta\right)d\theta$
+- $\displaystyle\int_\alpha^\beta\left(\tfrac14-\tfrac52\sin\theta+\tfrac{25}{4}\sin^2\theta\right)d\theta$
+* Square, three terms, then half.
+= $\frac12\left(1-10\sin\theta+25\sin^2\theta\right)$
+! eq(expand((1-5*sin(x))**2/2),Rational(1,2)-5*sin(x)+Rational(25,2)*sin(x)**2)
+? One petal
+One petal of $r=6\sin(3\theta)$ goes from $\theta=0$ to $\theta=\dfrac\pi3$. What is its area?
++ $3\pi$
+- $6\pi$
+- $9\pi$
+- $\frac{3\pi}{2}$
+* $\sin^2$ has the average $\frac12$ over the petal.
+= $\frac12\cdot36\cdot\frac12\cdot\frac\pi3=3\pi$
+! near(integrate(18*sin(3*x)**2,(x,0,pi/3)),3*pi)
+? Two curves
+The region inside $r=5$ and outside $r=4+2\cos\theta$. Where are the bounds?
++ from $\dfrac\pi3$ to $\dfrac{5\pi}{3}$
+- from $-\dfrac\pi3$ to $\dfrac\pi3$
+- from $0$ to $2\pi$
+- from $\dfrac\pi6$ to $\dfrac{11\pi}{6}$
+* Outside the second curve means $4+2\cos\theta<5$.
+= $\cos\theta<\frac12$: from $\frac\pi3$ around the left side to $\frac{5\pi}{3}$
+! near(4+2*cos(pi/3),5)
+? Plus or minus?
+The region inside $r=\sqrt3\sin\theta$ **and** inside $r=\cos\theta$ (they meet at $\theta=\frac\pi6$). Which is the area?
++ $\frac12\displaystyle\int_0^{\pi/6}3\sin^2\theta\,d\theta+\frac12\int_{\pi/6}^{\pi/2}\cos^2\theta\,d\theta$
+- $\frac12\displaystyle\int_0^{\pi/6}\cos^2\theta\,d\theta+\frac12\int_{\pi/6}^{\pi/2}3\sin^2\theta\,d\theta$
+- $\frac12\displaystyle\int_0^{\pi/2}\left(3\sin^2\theta-\cos^2\theta\right)d\theta$
+- $\frac12\displaystyle\int_0^{\pi/6}\left(\cos^2\theta-3\sin^2\theta\right)d\theta$
+* For each angle: which curve is closer to the origin?
+= Near $\theta=0$ the sine is small, so $\sqrt3\sin\theta$ is the edge first.
+! near(sqrt(3)*sin(pi/6),cos(pi/6))
+? Length
+Which integral gives the length of $r=e^{4\theta}$ from 0 to 1?
++ $\displaystyle\int_0^1\sqrt{17e^{8\theta}}\,d\theta$
+- $\displaystyle\int_0^1\sqrt{5e^{4\theta}}\,d\theta$
+- $\displaystyle\int_0^1\sqrt{17e^{4\theta}}\,d\theta$
+- $\displaystyle\int_0^1\sqrt{17e^{16\theta^2}}\,d\theta$
+* $r^2+(r')^2$ with $r'=4e^{4\theta}$
+= $e^{8\theta}+16e^{8\theta}=17e^{8\theta}$
+? Calculator
+What is the area of the region between $r=\theta+\cos(3\theta)$ and the axes in the second quadrant ($\frac\pi2$ to $\pi$), rounded to two decimal places?
+A 5.33
+* Radians. Parentheses around the whole $r$, then the square.
+= $\frac12\int_{\pi/2}^\pi(\theta+\cos3\theta)^2d\theta$, about $5.33$
+! near(Integral((x+cos(3*x))**2,(x,pi/2,pi)).evalf()/2,5.33,1e-3)
+=== test | Unit 5 practice test (all 10 lessons) | Parametric, polar, vector-valued | d5-10 | d5-1 d5-2 d5-3 d5-4 d5-5 d5-6 d5-7 d5-8 d5-9 d5-10
+> Fifteen questions on the whole unit. Allow about 45 minutes.
+? A tangent line
+$x=t^2+1$, $y=2t^3$. What is the tangent line at $t=1$?
++ $y-2=3(x-2)$
+- $y-2=6(x-2)$
+- $y-3=2(x-2)$
+- $y-2=\frac13(x-2)$
+* Point and slope.
+= Point $(2,2)$, slope $\frac{6t^2}{2t}=3t=3$
+! near((diff(2*x**3,x)/diff(x**2+1,x)).subs(x,1),3)
+? Second derivative
+$x=e^{2t}$, $y=e^{6t}$. What is $\dfrac{d^2y}{dx^2}$?
++ $6e^{2t}$
+- $12e^{4t}$
+- $9e^{4t}$
+- $3e^{4t}$
+* Slope $3e^{4t}$. Then two more lines.
+= By $t$: $12e^{4t}$, divided by $2e^{2t}$: $6e^{2t}$. Test: $y=x^3$, $y''=6x$.
+! near((diff(3*exp(4*x),x)/diff(exp(2*x),x)).subs(x,.3),(6*exp(2*x)).subs(x,.3),1e-9)
+? Length
+What is the length of $x=\frac{t^2}{2}$, $y=\frac{t^3}{3}$ from $t=0$ to $t=\sqrt3$?
++ $\frac73$
+- $\frac83$
+- $3$
+- $\frac{\sqrt3}{2}$
+* Factor $t^2$ out of the root.
+= $\int_0^{\sqrt3}t\sqrt{1+t^2}\,dt=\left[\frac13(1+t^2)^{3/2}\right]=\frac{8-1}{3}=\frac73$
+! near((8-1)/3,7/3); near(diff((1+x**2)**1.5/3,x).subs(x,2),(x*sqrt(1+x**2)).subs(x,2),1e-9)
+? Twice around
+A point moves with $x=2\cos(4t)$, $y=2\sin(4t)$ from $t=0$ to $t=\pi$. What is true? Choose all.
++ The speed is always 8.
++ It goes around the circle twice.
++ It travels $8\pi$.
+- The circle has the circumference $8\pi$.
+- The velocity is constant.
+* Speed and velocity are not the same: velocity also has a direction.
+= Speed $2\cdot4=8$, way $8\pi$, circumference $4\pi$: two turns. The direction changes all the time.
+! near(8*pi/(4*pi),2)
+? A vector
+$\mathbf f(t)=\left(t\ln t,\;\tan t\right)$. What is $\mathbf f'(t)$?
++ $\left(\ln t+1,\;\sec^2t\right)$
+- $\left(\frac1t,\;\sec^2t\right)$
+- $\left(\ln t+1,\;\sec t\tan t\right)$
+- $\ln t+1+\sec^2t$
+* Product rule in the first part.
+= $\ln t+t\cdot\frac1t=\ln t+1$
+? Position
+$\mathbf v(t)=(6t,\,8t^3)$ and at $t=0$ the point is at $(-2,1)$. Where is it at $t=1$?
++ $(1,\,3)$
+- $(3,\,2)$
+- $(4,\,9)$
+- $(-5,\,-1)$
+* Start plus integral.
+= $-2+3=1$ and $1+2=3$
+! near(-2+integrate(6*x,(x,0,1)),1); near(1+integrate(8*x**3,(x,0,1)),3)
+? Speed on a curve
+A point moves on $y=\sqrt x$ with $\dfrac{dx}{dt}=12$. What is $\dfrac{dy}{dt}$ at $(9,3)$?
+A 2
+* $\frac{dy}{dx}=\frac{1}{2\sqrt x}$
+= $\frac16\cdot12=2$
+! near(diff(sqrt(x),x).subs(x,9)*12,2)
+? Magnitude
+What is the magnitude of the acceleration of $x=4t^2$, $y=3t^2-t$?
+A 10
+* $(8,6)$
+= $\sqrt{64+36}=10$, at every time
+! near(sqrt(8**2+6**2),10)
+? Polar slope
+$r=3\theta$ at $\theta=\pi$. What is the slope?
++ $\pi$
+- $3$
+- $-\pi$
+- $\frac1\pi$
+* $r=3\pi$, $r'=3$, $\cos\pi=-1$, $\sin\pi=0$
+= Top $3\cdot0+3\pi\cdot(-1)=-3\pi$, bottom $3\cdot(-1)-0=-3$. $\frac{-3\pi}{-3}=\pi$
+! near((diff(3*x*sin(x),x)/diff(3*x*cos(x),x)).subs(x,pi),pi)
+? Same point
+Which polar coordinates describe the point $(0,-3)$? Choose all.
++ $r=3$, $\theta=\dfrac{3\pi}{2}$
++ $r=-3$, $\theta=\dfrac\pi2$
++ $r=3$, $\theta=-\dfrac\pi2$
+- $r=-3$, $\theta=\dfrac{3\pi}{2}$
+- $r=3$, $\theta=\pi$
+* Check all five. Negative $r$: go backward.
+= Straight down is $\frac{3\pi}{2}$ or $-\frac\pi2$. Up and then backward also ends there.
+? Area
+What is the whole area inside $r=3+\cos\theta$?
++ $\frac{19\pi}{2}$
+- $9\pi$
+- $19\pi$
+- $10\pi$
+* Over a full turn $\cos\theta$ gives 0 and $\cos^2\theta$ gives $\pi$.
+= $\frac12\int_0^{2\pi}(9+6\cos\theta+\cos^2\theta)d\theta=\frac12(18\pi+\pi)$
+! near(integrate((3+cos(x))**2,(x,0,2*pi))/2,19*pi/2)
+? The inner loop
+Which bounds belong to the inner loop of $r=1-2\cos\theta$?
++ $-\frac\pi3$ to $\frac\pi3$
+- $\frac\pi3$ to $\frac{5\pi}{3}$
+- $\frac{2\pi}{3}$ to $\frac{4\pi}{3}$
+- $0$ to $\pi$
+* Where is $r$ negative?
+= $r=0$ at $\pm\frac\pi3$, and $r(0)=-1$: negative between them.
+! near(2*cos(pi/3),1)
+? Minus
+What is the area inside $r=4$ and outside $r=2+2\cos\theta$?
++ $10\pi$
+- $6\pi$
+- $16\pi$
+- $4\pi$
+* Is the heart curve completely inside the circle?
+= Yes. $16\pi-\frac12\int_0^{2\pi}(2+2\cos\theta)^2d\theta=16\pi-6\pi=10\pi$
+! near(16*pi-integrate((2+2*cos(x))**2,(x,0,2*pi))/2,10*pi)
+? Polar length
+What is the exact length of $r=7\sin\theta$ for $0\le\theta\le\pi$?
++ $7\pi$
+- $14\pi$
+- $\frac{49\pi}{4}$
+- $49\pi$
+* The root is a constant.
+= $\sqrt{49\sin^2\theta+49\cos^2\theta}=7$. The third choice is the area.
+! near(pi*3.5**2,49*pi/4)
+? Which formula?
+You want the length of a path $x(t)$, $y(t)$. Which expression stands under the root?
++ $(x')^2+(y')^2$
+- $1+(y')^2$
+- $x^2+y^2$
+- $r^2+(r')^2$
+* Tiny triangle with $dx$ and $dy$.
+= The second is for $y=f(x)$, the fourth for polar curves.

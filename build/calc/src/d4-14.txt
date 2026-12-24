@@ -93,7 +93,7 @@ $R$ is the region between $y=\ln(x+1)$ and $y=x^2-2x$. Crossings: 0 and $b\appro
 !! parentheses when you type. | `(ln(x+1)-(x^2-2x))^2` needs all of them. Without the inner pair you subtract $x^2$ and also subtract $2x$.
 
 ?? $R$ turns around the line $y=3$. The integral?
-=> $\pi\int_0^b\left((3-x^2+2x)^2-(3-\ln(x+1))^2\right)dx$. The lower curve is far.
+=> $R=3-(x^2-2x)$, $r=3-\ln(x+1)$, so $\pi\int_0^b\left(R^2-r^2\right)dx$. The lower curve is far.
 
 ## Step 6. Does it make sense?
 

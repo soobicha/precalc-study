@@ -1048,5 +1048,46 @@
 "d4-14": [
 "ud4l14_motion",
 "ud4l14_museum"
+],
+"d5-1": [
+"ud5l1_boat",
+"ud5l1_loop"
+],
+"d5-2": [
+"ud5l2_twice",
+"ud5l2_loop"
+],
+"d5-3": [
+"ud5l3_twice",
+"ud5l3_wheel"
+],
+"d5-4": [
+"ud5l4_limit",
+"ud5l4_va"
+],
+"d5-5": [
+"ud5l5_speed",
+"ud5l5_bug",
+"ud5l5_two"
+],
+"d5-6": [
+"ud5l6_draw",
+"ud5l6_tan"
+],
+"d5-7": [
+"ud5l7_fan",
+"ud5l7_neg"
+],
+"d5-8": [
+"ud5l8_minus",
+"ud5l8_plus"
+],
+"d5-9": [
+"ud5l9_heart",
+"ud5l9_step"
+],
+"d5-10": [
+"ud5l10_sweep",
+"ud5l10_between"
 ]
 }

@@ -1,0 +1,15 @@
+import numpy as np
+c,s,pi=np.cos,np.sin,np.pi
+a=P((-.4,4.6),(-.5,3),axes=False,eq=True).sec(lambda t:4,.25,.5,O,.4).pol(lambda t:4,0,.75,D,1.6).seg((0,0),(4*c(.25),4*s(.25)),O,2.4).seg((0,0),(4*c(.5),4*s(.5)),O,2.4).pol(lambda t:4,.25,.5,O,3).pol(lambda t:1.7,.25,.5,K,1.6).txt(2.05,.86,'$d\\theta$',fs=16).txt(2.4,1.75,'$r$',fs=19,c=O).txt(1.5,2.6,'area $\\frac{1}{2}r^2\\,d\\theta$',fs=18,c=O)
+r=lambda t:2.4+.8*s(3*t)
+b=P((-2.6,3),(-.3,3.3),eq=True,xt=[],yt=[]).pol(r,-.05,2.6,B,3)
+N=11; A,Z=pi/6,2*pi/3
+for i in range(N): u,v=A+(Z-A)*i/N,A+(Z-A)*(i+1)/N; m=r((u+v)/2); b.sec(lambda t,m=m:m,u,v,B if i%2 else O,.28).seg((0,0),(m*c(u),m*s(u)),B,.9)
+b.seg((0,0),(r(A)*c(A),r(A)*s(A)),R,2.6).seg((0,0),(r(Z)*c(Z),r(Z)*s(Z)),R,2.6).txt(2.05,.8,'$\\alpha$',c=R,fs=18).txt(-.95,1.05,'$\\beta$',c=R,fs=18)
+fig(1,'slices','All slices have their tip at the origin.',[a,b],w=10,h=3.8)
+p=P((-4.8,2.6),(-.6,3.2),eq=True,xt=[-4,-3,-2,-1,1,2],yt=[1,2,3]).sec(lambda t:t+1,pi/2,pi,B,.25).pol(lambda t:t+1,0,pi,B,3).txt(-1.7,1.2,'9.01',c=B,fs=18).txt(1.45,2.35,'$r=\\theta+1$',c=B,fs=15,ha='left')
+q=P((-4,4.6),(-3.6,3.6),eq=True,xt=[],yt=[]).sec(lambda t:4*c(3*t),-pi/6,pi/6,O,.3).pol(lambda t:4*c(3*t),0,pi,B,2.6).seg((0,0),(3.6*c(pi/6),3.6*s(pi/6)),R,1.8,(0,(5,3))).seg((0,0),(3.6*c(pi/6),-3.6*s(pi/6)),R,1.8,(0,(5,3))).txt(3.3,2.2,'$\\frac{\\pi}{6}$',c=R,fs=19).txt(3.3,-2.2,'$-\\frac{\\pi}{6}$',c=R,fs=19).txt(2.45,.45,'$\\frac{4\\pi}{3}$',c=O,fs=19)
+fig(2,'regions','Left $r=\\theta+1$ and the axes. Right one petal of $r=4\\cos3\\theta$.',[p,q],w=10.4,h=3.9)
+L_=lambda t:1+2*c(t)
+d=P((-.9,3.5),(-2.1,2.1),eq=True,step=1,ystep=1).pol(L_,-2*pi/3,2*pi/3,B,3).sec(L_,2*pi/3,4*pi/3,R,.3).pol(L_,2*pi/3,4*pi/3,R,3).arr((1.7,-.95),(.72,-.1),R,1.6).txt(1.75,-1.15,'$r<0$',c=R,fs=16,ha='left').txt(1.5,1.35,'$r>0$',c=B,fs=16)
+fig(3,'loop','The small loop lies on the right, but its angles are $\\frac{2\\pi}{3}$ to $\\frac{4\\pi}{3}$.',[d],w=6,h=4.5)
