@@ -91,6 +91,7 @@ def lesson(l, src, quizzes, err):
     if sorted(seenP) != list(range(1, len(prac) + 1)): err.append(f'{key}: practice {sorted(seenP)} of {len(prac)}')
     if not any(i.get('id') == 'c' for i in items): err.append(f'{key}: no C')
     if len(src['can'].split('|')) < 3: err.append(f'{key}: fewer than three “can” lines')
+    if any(len(x.strip()) < 4 for x in src['can'].split('|')): err.append(f'{key}: a “can” line is cut (a | inside a formula?)')
     for it in items:
         if 'st' in it:
             r = it['st']; it['id'] = f's{r[0]}'; tt = [re.sub(r'^Background: *', '', steps[n][0]) for n in r]
@@ -116,6 +117,8 @@ def lesson(l, src, quizzes, err):
         need.append({'k': [b[1], b[2]], 't': cap(b[3])} if b else {'k': [a[1]], 't': cap(a[2])} if a else {'k': [], 't': cap(x)})
     qs = [{'id': 'q-' + f, 'k': 'quiz', 't': t, 's': f'{c} questions, in the unit pack', 'm': round(c * QQ), 'res': f} for f, t, a, c in quizzes if a == l['n']]
     full = sum(i['m'] for i in items); short = sum(i['m'] for i in items if not i.get('x'))
+    for x in need:
+        if re.search(r'\b[a-z]?\d+-\d+\b', x['t']): err.append(f"{key}: lesson code left in the need line: {x['t']}")
     return {'can': [cap(x.strip()) for x in src['can'].split('|')], 'need': need, 'sit': sit, 'quiz': qs, 'slip': dot(src['slip']), 'done': src['done'].rstrip('.') + '.',
             'later': round(check / 2), 'nq': nq, 'm': full, 'short': short}
 

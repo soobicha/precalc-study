@@ -115,7 +115,7 @@ The logarithm needs no bars: the bottom is always positive.
 | top as strong or stronger | divide first |
 | $(x+p)^2+a^2$ | $\frac1a\arctan\frac{x+p}{a}$ |
 | $\sqrt{a^2-(x+p)^2}$ | $\arcsin\frac{x+p}{a}$ |
-| top $=$ derivative of bottom | $\ln|\text{bottom}|$ |
+| top $=$ derivative of bottom | $\ln\lvert\text{bottom}\rvert$ |
 
 ## Check yourself
 

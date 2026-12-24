@@ -62,7 +62,7 @@ go: O S1 V1~ P1 P2 S2 V2~ P3 S3 V3 S4 V4 S5 P4 P5* C
 slip: Up from −4 is −3. Never integrate a product factor by factor.
 done: you integrate a product of a root and a bracket over x in four lines.
 @d1-11
-can: write the table of integrals from memory | explain the bars in ln|x| | spot tan and sec in a fraction
+can: write the table of integrals from memory | explain the absolute value bars in the logarithm rule | spot tan and sec in a fraction
 need: c2-9: derivatives of sine, cosine, exponential and logarithm | c2-12: tangent and secant
 go: O S1 V1 S2 P1 S3 V2~ P2 S4 S5 P3 P4* C
 slip: The integral of the sine has the minus. Check: from 0 the area must grow.

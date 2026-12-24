@@ -10,13 +10,16 @@ esc = lambda s: re.sub(r'\$[^$]+\$|[|*_]', lambda m: m[0] if len(m[0]) > 1 else 
 pre = lambda k: re.match('[a-z]?', k)[0]  # the course letter of a lesson
 nl = lambda k: k[len(pre(k)):].replace('-', '.')
 by = {l['key']: l for U in C['units'] for l in U['lessons']}
+def bars(t):  # |x| inside a formula would end the table cell
+    return re.sub(r'\$[^$]*\$', lambda m: re.sub(r'\|([^|]*)\|', r'\\lvert \1\\rvert', m[0]), t)
+
 def line(l, i):
     t = esc(i['t']); n = {'video': f"Video {i.get('n')}: ", 'practice': 'Practice: ', 'article': 'Article: '}.get(i['k'], '')
     url = next(x['url'] for x in l['items'] if x['kind'] == 'video' and x.get('yt') == i['yt']) if i['k'] == 'video' else i.get('url')
     if url: s = f'[{n}{t}]({KA}{url})'
     elif i['k'] == 'check': s = f"Summary and Check yourself, the odd-numbered questions. Keep the even ones of the {D['lessons'][l['key']]['nq']} questions for the look back."
     else: s = 'Guide, ' + t[0].lower() + t[1:].replace(', step', ' step', 1) + (': ' + (esc(i['s'][0].lower() + i['s'][1:]) if i['at'] == 'top' else esc(i['s'])) if i['s'] else '')
-    return s + (' *(skip if the warm-up was easy)*' if i.get('bg') else ' *(extra)*' if i.get('x') else '')
+    return bars(s) + (' *(skip if the warm-up was easy)*' if i.get('bg') else ' *(extra)*' if i.get('x') else '')
 def lesson(l):
     p = D['lessons'][l['key']]; n = len(p['sit']); o = [f"## {nl(l['key'])} {l['title']}", '']
     o += [f"{n} sitting{'s' if n > 1 else ''}, about {dur(p['m'])}" + (f" ({dur(p['short'])} without the extras)" if p['short'] < p['m'] else '') + f". [Guide]({l['guideDoc']}) · [In the app]({APP}#/lesson/{l['key']}/plan)", '']
