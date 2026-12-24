@@ -1,0 +1,213 @@
+Calculus 3, unit 3, lesson 3 from scratch: maxima, minima and saddle points
+In Calculus 1 you looked for places where the slope is 0, and then asked: peak or valley? With two inputs the search is the same. But there is a third possible answer, the saddle.
+
+The one idea behind the whole lesson: **at a peak or valley the gradient is $(0,0)$. Then the number $D=f_{xx}f_{yy}-f_{xy}^2$ decides: negative means saddle, positive means peak or valley.**
+
+**Where you will use this.** Training a model means finding a minimum of a loss function. In dimensions with millions of weights, most points with gradient 0 are saddles, not valleys. This lesson shows you why that can happen.
+
+**A good place to stop.** After Step 3. The test with $D$ starts in Step 4.
+
+@fig three | Three surfaces with a level tangent plane at one point: a peak, a valley, and a saddle.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Find the critical points of $f(x)=x^3-3x$ and classify them.
+
+(b) $f(x,y)=x^2+xy$. Find $\nabla f$.
+
+(c) $f(x,y)=x^3y-y^2$. Find $f_{xx}$, $f_{yy}$ and $f_{xy}$.
+
+(d) Solve $x^2-xy=0$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $x=1$ minimum, $x=-1$ maximum. See Calculus 1, 5.4 and 5.8.
+=> (b) $(2x+y,\;x)$. See lesson 2.2.
+=> (c) $6xy$, $-2$, $3x^2$. See lesson 2.1.
+=> (d) $x(x-y)=0$, so $x=0$ or $x=y$. A product is 0 when one factor is 0.
+
+## Step 1. At the top, the ground is level
+
+Stand on a peak. If the ground went up in any direction, you wouldn't be at the top. So the slope is 0 in the $x$-direction and in the $y$-direction:
+
+$$ \nabla f=\vec0\quad\Longleftrightarrow\quad f_x=0\ \text{ and }\ f_y=0
+
+A point like this is called a **critical point** (or stable point). There the tangent plane is level.
+
+**Both** must be 0, **at the same point**. That is a system of equations.
+
+?? $f=x^2+y$. Is there a critical point?
+=> $f_y=1$ is never 0. No.
+
+## Step 2. Find all critical points
+
+**Example A.** $f=x^2-4x+y^2+2y$. $2x-4=0$ and $2y+2=0$. One point: $(2,-1)$.
+
+**Example B.** $f=x^3-3xy+y^3$.
+
+- $f_x=3x^2-3y=0$, so $y=x^2$.
+- $f_y=3y^2-3x=0$, so $x=y^2$.
+- Put the first into the second: $x=x^4$, so $x(x^3-1)=0$. $x=0$ or $x=1$.
+- Points: $(0,0)$ and $(1,1)$.
+
+**Example C, with a product.** $f=x^2y-y$. $f_x=2xy=0$ and $f_y=x^2-1=0$. The second one gives $x=1$ or $x=-1$. Then the first one gives $y=0$. Points: $(1,0)$ and $(-1,0)$.
+
+**Example D, trig.** $f=\cos x+y^2$. $-\sin x=0$ and $2y=0$. $x=k\pi$ for every whole number $k$: infinitely many points $(k\pi,\,0)$.
+
+!! Never divide by something that can be 0. | From $2xy=0$ follows “$x=0$ **or** $y=0$”. If you divide by $x$, you lose solutions. Factor, and follow every branch to the end.
+
+?? $f=x^2-xy+3y$. Find all critical points.
+=> $2x-y=0$ and $-x+3=0$. $x=3$, $y=6$. One point: $(3,6)$.
+
+## Step 3. The third kind: the saddle
+
+$f=x^2-y^2$ has the critical point $(0,0)$. Walk along the $x$-axis: $x^2$, a valley. Walk along the $y$-axis: $-y^2$, a peak. So it is neither. This is a **saddle point**, like the middle of a horse saddle or a mountain pass.
+
+@anim um3l3_turn | **Watch it move: the same point from all directions.** | A cut turns around a critical point on three surfaces, a valley, a peak and a saddle. On the right you see the curve in the cut. On the saddle it changes from a valley curve to a peak curve
+
+The practice set **Visual zero gradient** shows a surface and asks **how many** points have gradient 0 in the drawn part: 0, 1, 2 or infinitely many.
+
+- A tilted plane: 0.
+- One bump, one bowl or one saddle: 1.
+- A valley like a gutter, for example $z=x^2$: infinitely many, all along the bottom.
+
+@fig count | Four surfaces with their level points marked: a tilted plane with none, a saddle with one, a surface with a dip and a saddle with two, and a gutter with a whole line.
+
+?? The surface is $z=(y-3)^2$, drawn for $-1<x<1$ and $-1<y<1$. How many points with gradient 0 are in the drawn part?
+=> None. The bottom of the gutter is at $y=3$, outside of the picture. Always look at the drawn part.
+
+## Step 4. The second partial derivative test
+
+At a critical point, compute
+
+$$ D=f_{xx}\,f_{yy}-\left(f_{xy}\right)^2
+
+It is the determinant of the Hessian from lesson 3.2. (The videos call this number $H$.)
+
+| $D$ | $f_{xx}$ | the point is |
+| --- | --- | --- |
+| $D<0$ | any | a saddle point |
+| $D>0$ | positive | a local minimum |
+| $D>0$ | negative | a local maximum |
+| $D=0$ | any | the test says nothing |
+
+**Example.** $f=x^3-3xy+y^3$ from Step 2. $f_{xx}=6x$, $f_{yy}=6y$, $f_{xy}=-3$. So $D=36xy-9$.
+
+- $(0,0)$: $D=-9<0$. Saddle.
+- $(1,1)$: $D=27>0$, and $f_{xx}=6>0$. Local minimum.
+
+!! $f_{xy}$ is squared, and then subtracted. | The square is never negative. So the last part can only make $D$ smaller, never larger. And for the sign, look at $f_{xx}$ only **after** you know that $D>0$.
+
+?? At a critical point $f_{xx}=-2$, $f_{yy}=-5$, $f_{xy}=3$. Classify it.
+=> $D=10-9=1>0$ and $f_{xx}<0$. Local maximum.
+
+## Step 5. Why does it work?
+
+**Without the mixed term.** If $f_{xx}$ and $f_{yy}$ have **different** signs, one direction is a valley and the other a peak. Their product is negative. Saddle. If they have the same sign, both directions agree, and the product is positive.
+
+**With the mixed term.** $f_{xx}$ and $f_{yy}$ only look along two directions. In between, something else can happen. The mixed derivative measures the part of $f$ that looks like $xy$, and $xy$ is a saddle itself: up in one diagonal, down in the other.
+
+@fig mixed | Three surfaces x² + y² + p·xy for p = 0, p = 2 and p = 4: a bowl, a gutter, and a saddle.
+
+Take $f=x^2+y^2+p\,xy$. $f_{xx}=2$, $f_{yy}=2$, $f_{xy}=p$. $D=4-p^2$.
+
+- $p=0$: $D=4$, a round bowl.
+- $p=2$: $D=0$, $f=(x+y)^2$, a gutter.
+- $p=4$: $D=-12$, a saddle, although it goes up along both axes.
+
+So $D$ is a match: the two axes against the diagonal. If the diagonal part is too strong, it is a saddle.
+
+?? $f=x^2+y^2-3xy$. Which value does $f$ have along the diagonal $y=x$, and what kind of point is $(0,0)$?
+=> $x^2+x^2-3x^2=-x^2$: it goes down. Along the axes it goes up. Saddle. ($D=4-9=-5$.)
+
+## Step 6. One whole problem
+
+Find and classify all critical points of $f=x^3+3xy^2-15x-12y$.
+
+1. $f_x=3x^2+3y^2-15=0$, so $x^2+y^2=5$. $f_y=6xy-12=0$, so $xy=2$.
+2. Two numbers with product 2 and sum of squares 5: $(1,2)$, $(2,1)$, $(-1,-2)$, $(-2,-1)$.
+3. $f_{xx}=6x$, $f_{yy}=6x$, $f_{xy}=6y$. $D=36(x^2-y^2)$.
+
+| point | $D$ | $f_{xx}$ | kind |
+| --- | --- | --- | --- |
+| $(1,2)$ | $-108$ | | saddle |
+| $(2,1)$ | $108$ | $12$ | local minimum |
+| $(-1,-2)$ | $-108$ | | saddle |
+| $(-2,-1)$ | $108$ | $-12$ | local maximum |
+
+?? How do you find $x$ and $y$ from $x^2+y^2=5$ and $xy=2$ without guessing?
+=> $y=\frac2x$. Then $x^2+\frac4{x^2}=5$, so $x^4-5x^2+4=0$, $(x^2-1)(x^2-4)=0$. $x=\pm1,\pm2$.
+
+## Step 7. When $D=0$
+
+Then the test is **inconclusive**. It doesn't mean “no maximum”. You have to look at the function itself.
+
+- $f=x^4+y^4$ at the origin: $D=0$. Yet it is a minimum, because both terms are never negative.
+- $f=x^3+y^2$ at the origin: $D=0$. Along the $x$-axis it goes on rising. Neither.
+
+In the practice set **Classifying critical points** the question is “How does the **test** classify it?” With $D=0$ the answer is always “The test is inconclusive”.
+
+?? $f=x^2y^2$ at $(0,0)$. What does the test say, and what is it really?
+=> $f_{xx}=2y^2=0$, $f_{yy}=0$, $f_{xy}=4xy=0$. $D=0$: inconclusive. Really a minimum, because $x^2y^2\ge0$.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| critical point | $f_x=0$ and $f_y=0$ at the same point |
+| test number | $D=f_{xx}f_{yy}-f_{xy}^2=\det H$ |
+| $D<0$ | saddle |
+| $D>0$, $f_{xx}>0$ | local minimum |
+| $D>0$, $f_{xx}<0$ | local maximum |
+| $D=0$ | inconclusive |
+
+## Check yourself
+
+1. Find the critical points of $f=x^2+2y^2-6x+4y$.
+=> $2x-6=0$, $4y+4=0$: $(3,-1)$.
+
+2. Find the critical points of $f=3x+\sin y$.
+=> $f_x=3$ is never 0. None.
+
+3. Find the critical points of $f=xy-x-2y$.
+=> $y-1=0$, $x-2=0$: $(2,1)$.
+
+4. Classify the point in question 3.
+=> $f_{xx}=0$, $f_{yy}=0$, $f_{xy}=1$. $D=-1$. Saddle.
+
+5. Find the critical points of $f=x^3-12x+y^2$ and classify them.
+=> $x=\pm2$, $y=0$. $D=6x\cdot2=12x$. $(2,0)$: $D=24$, $f_{xx}=12$, minimum. $(-2,0)$: $D=-24$, saddle.
+
+6. $f=\sin x+\cos y$ has the critical point $\left(\frac\pi2,0\right)$. Classify it.
+=> $f_{xx}=-\sin x=-1$, $f_{yy}=-\cos y=-1$, $f_{xy}=0$. $D=1$. Maximum.
+
+7. $f=x\cos y-(y-1)$ has a critical point at $\left(-1,\frac\pi2\right)$. Check it and classify it.
+=> $f_x=\cos y=0$. $f_y=-x\sin y-1=1-1=0$. $f_{xx}=0$, $f_{xy}=-\sin y=-1$. $D=0-1=-1$. Saddle.
+
+8. $f=(x-2)^4+(y+1)^2$ at $(2,-1)$. What does the test say?
+=> $f_{xx}=12(x-2)^2=0$. $D=0$. Inconclusive. (In truth a minimum.)
+
+9. $f(x,y,z)=x^2+z^2-\cos y$. Find all critical points.
+=> $x=0$, $z=0$, $\sin y=0$. $(0,\,k\pi,\,0)$ for every whole number $k$.
+
+10. $f_{xx}=4$, $f_{yy}=1$, $f_{xy}=2$ at a critical point. Classify it.
+=> $D=4-4=0$. Inconclusive.
+
+11. $z=2-(x-0.5)^2-y^2$ for $-1<x<1$, $-1<y<1$. How many points with gradient 0?
+=> One, $(0.5,\,0)$.
+
+12. Can $D$ be positive if $f_{xx}$ and $f_{yy}$ have different signs?
+=> No. The product is negative, and $f_{xy}^2$ makes it even smaller.
+
+13. Choose all true statements. (a) At every local maximum of a smooth function the gradient is $\vec0$. (b) Where the gradient is $\vec0$, there is a maximum or minimum. (c) $D=0$ means saddle. (d) $f_{xx}>0$ and $f_{yy}>0$ is not enough for a minimum.
+=> (a) and (d).
+
+14. Find the mistake. “$f_{xx}=3$, $f_{yy}=2$, $f_{xy}=-4$, so $D=6+16=22$, minimum.”
+=> $(-4)^2=16$ is subtracted: $D=-10$. Saddle.
+
+15. Find the mistake. “$f_x=2xy=0$, so $x=0$.”
+=> Or $y=0$. Both branches must be checked.
+
+16. **Mixed review (unit 3, lesson 2).** Write the quadratic approximation of $f=x^3-3xy+y^3$ at $(1,1)$.
+=> $f=-1$, slopes 0, $f_{xx}=f_{yy}=6$, $f_{xy}=-3$. $Q=-1+3(x-1)^2-3(x-1)(y-1)+3(y-1)^2$.
+
+**Ready for the practice sets?** Three sets: **Find critical points of multivariable functions**, **Visual zero gradient** and **Classifying critical points**. In the last one, write down $f_{xx}$, $f_{yy}$, $f_{xy}$ every time, even when it looks easy.

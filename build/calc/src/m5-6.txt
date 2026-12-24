@@ -1,0 +1,143 @@
+Calculus 3, unit 5, lesson 6 from scratch: Stokes' theorem, second pass
+What the theorem really buys you: you may exchange one surface for another. And you see that all these theorems are one.
+
+The one idea behind the whole lesson: **the flux of a curl depends only on the edge. Two surfaces with the same edge have the same flux of the curl, so take the easier one.**
+
+**Where you will use this.** Replace a complicated surface by a flat disk, and the integral often takes one line.
+
+@fig same | Three surfaces with the same circle as boundary: a flat disk, a dome and a deep bag.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) State Stokes' theorem.
+
+(b) $\operatorname{curl}(-y,\,x,\,0)$
+
+(c) $\operatorname{div}(\operatorname{curl}\vec F)$ is always what?
+
+(d) What does the fundamental theorem of calculus say about $\int_a^bf'(x)\,dx$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\oint_C\vec F\cdot d\vec r=\iint_S(\operatorname{curl}\vec F)\cdot d\vec S$. See lesson 5.5.
+=> (b) $(0,0,2)$. See lesson 2.10.
+=> (c) 0. See lesson 2.11.
+=> (d) It is $f(b)-f(a)$. See Calculus 1, 6.9.
+
+## Step 1. Same edge, same flux
+
+$S_1$ is a dome, $S_2$ the flat disk below it, both with the same edge $C$, both oriented upward. Stokes for each one:
+
+$$ \iint_{S_1}(\operatorname{curl}\vec F)\cdot d\vec S=\oint_C\vec F\cdot d\vec r=\iint_{S_2}(\operatorname{curl}\vec F)\cdot d\vec S
+
+**Example.** $\vec F=(-y+xz,\;x,\;e^{xyz})$. Find the flux of $\operatorname{curl}\vec F$ through the upper half of the unit sphere, upward. The curl is ugly. Take the disk instead: $z=0$, $\hat n=\hat k$, so only the third component $Q_x-P_y=1+1=2$ counts. Flux $2\pi$.
+
+@anim um5l6_bubble | **Watch it move: blow up the film.** | A flat film in a ring is blown up to a dome and further to almost a full ball. The area grows, the flux of the curl stays 2 pi
+
+!! Only for curls. | For any field $\vec v$ the flux through dome and disk can differ. It is allowed exactly if $\vec v$ is the curl of something.
+
+?? The flux of a curl through a **closed** surface?
+=> 0. It has no edge.
+
+## Step 2. Is my field a curl?
+
+Test: $\operatorname{div}\vec v=0$ must hold, because $\operatorname{div}(\operatorname{curl}\vec F)=0$. If the field is defined in all of space, this is also enough.
+
+**Example.** $\vec v=(0,0,1)$, a steady flow upward. Divergence 0. It is the curl of $\vec F=\left(-\frac y2,\,\frac x2,\,0\right)$. Its flux through **any** dome over the unit disk is $\oint_C\vec F\cdot d\vec r=\frac12\oint x\,dy-y\,dx=\pi$, the area of the disk (lesson 5.3). That is clear: what flows through the dome flowed through the disk before.
+
+?? Can $(x,y,z)$ be a curl?
+=> No. Its divergence is 3.
+
+## Step 3. From a surface integral to a line integral
+
+The article's first example: a flux $\iint_S\vec v\cdot d\vec S$, and $\vec v$ is written as a curl.
+
+**Example.** $\vec v=(0,\,2x,\,0)$ through the upper half of the unit sphere, outward.
+
+1. Divergence 0. Good.
+2. Find $\vec F$ with $\operatorname{curl}\vec F=(0,2x,0)$. The second component is $P_z-R_x$. Try $\vec F=(0,0,-x^2)$: $-R_x=2x$. First component $R_y=0$, third 0. It works.
+3. Edge: $(\cos t,\sin t,0)$, so $dz=0$. $\vec F\cdot d\vec r=-x^2\,dz=0$. The flux is 0.
+
+?? Could you see this without computing?
+=> Yes: $2x\,\hat\jmath$ has $\hat\jmath\cdot\hat n=y$, so $\iint2xy\,dS$, and $xy$ is odd. 0.
+
+## Step 4. From a line integral to a surface integral
+
+**Example.** $C$ is the square with the corners $(0,0,2)$, $(3,0,2)$, $(3,3,2)$, $(0,3,2)$, in this order. $\vec F=(y^2,\,z^2x,\,x)$. Four line integrals, or:
+
+- Surface: the flat square at $z=2$, $\hat n=\hat k$, counterclockwise fits.
+- Third component of the curl: $Q_x-P_y=z^2-2y=4-2y$.
+- $\int_0^3\int_0^3(4-2y)\,dx\,dy=3\,(12-9)=9$.
+
+The first two components of the curl weren't needed. With a level surface, compute only what you use.
+
+?? The same field around the same square at $z=1$?
+=> $1-2y$: $3\,(3-9)=-18$.
+
+## Step 5. All theorems are one
+
+| Theorem | Inside | Edge |
+| --- | --- | --- |
+| fundamental theorem | $\int_a^bf'\,dx$ | $f(b)-f(a)$ |
+| gradient theorem | $\int_C\nabla f\cdot d\vec r$ | $f(B)-f(A)$ |
+| Green | $\iint_R\operatorname{curl}F\,dA$ | $\oint_CF\cdot d\vec r$ |
+| Stokes | $\iint_S\operatorname{curl}\vec F\cdot d\vec S$ | $\oint_C\vec F\cdot d\vec r$ |
+| divergence theorem | $\iiint_V\operatorname{div}\vec F\,dV$ | $\iint_S\vec F\cdot d\vec S$ |
+
+@fig ladder | The pattern in four pictures: a segment with two end points, a flat region with its edge, a bent surface with its edge, a body with its surface.
+
+Always: **a derivative, added up over the inside, equals the function itself at the edge.** And always for the same reason: inside, neighbors cancel.
+
+The edge of an edge is empty: the edge of a surface is a closed curve, and a closed curve has no end points. That is the picture behind $\operatorname{curl}(\nabla f)=\vec0$ and $\operatorname{div}(\operatorname{curl}\vec F)=0$.
+
+?? In which rows is the inside one-dimensional, in which two-dimensional?
+=> One: the first two rows. Two: Green and Stokes. The last one is three-dimensional.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| same edge | same flux of the curl |
+| closed surface | flux of a curl is 0 |
+| is $\vec v$ a curl? | $\operatorname{div}\vec v=0$ |
+| best surface | flat, level: only one component of the curl |
+| the pattern | derivative inside = function at the edge |
+
+## Check yourself
+
+1. $\iint_S\operatorname{curl}\vec F\cdot d\vec S$ for $\vec F=(3y,\,8x,\,\sin(xz))$, $S$ the upper half of the sphere with radius 2, upward.
+=> Disk: $8-3=5$, area $4\pi$: $20\pi$.
+
+2. The same field, $S$ the lower half of the sphere, with the normal **upward** (into the ball).
+=> Same edge, same direction: $20\pi$.
+
+3. The flux of $\operatorname{curl}\vec F$ out of a complete torus?
+=> 0. A torus is closed.
+
+4. Which of these can be a curl? (a) $(y,z,x)$. (b) $(x,-y,0)$. (c) $(x^2,0,0)$. (d) $(0,0,5)$.
+=> (a), (b), (d). In (c) the divergence is $2x$.
+
+5. $\oint_C\vec F\cdot d\vec r$, $\vec F=(z,\,5x,\,y)$, $C$ the unit circle at $z=4$, counterclockwise.
+=> Third component 5: $5\pi$.
+
+6. $\oint_C\vec F\cdot d\vec r$, $\vec F=(xy,\,x^2,\,z)$, the rectangle $0\le x\le2$, $0\le y\le1$ at $z=0$, counterclockwise.
+=> $2x-x=x$. $\int_0^1\int_0^2x\,dx\,dy=2$.
+
+7. $\vec v=(0,0,2x)$. Find an $\vec F=(0,Q,0)$ with this curl.
+=> $Q_x=2x$, $Q=x^2$. ($-Q_z=0$ fits.)
+
+8. A curved lid closes a round opening with radius 3. A steady wind $(0,0,4)$ blows straight at it. Flux?
+=> $4\cdot9\pi=36\pi$, for every shape of the lid.
+
+9. $S_1$ and $S_2$ have the same edge. The flux of $\operatorname{curl}\vec F$ is 7 through $S_1$, and $-7$ through $S_2$. Possible?
+=> Yes, if they are oriented oppositely.
+
+10. Find the mistake. “The dome has more area than the disk, so more curl flows through it.”
+=> The angle makes up for it. Same edge, same flux.
+
+11. Find the mistake. “$\vec v=(x,y,z)$: I replace the upper half sphere by the disk. There $\vec v\cdot\hat k=z=0$, so the flux is 0.”
+=> $\vec v$ isn't a curl. The flux through the unit half sphere is $2\pi$.
+
+12. **Mixed review (Calculus 1, 6.9).** $\int_1^3f'(x)\,dx$ with $f(1)=4$, $f(3)=10$. What is inside, what is the edge?
+=> 6. Inside: the interval with $f'$. Edge: the two points 1 and 3.
+
+**Ready for the articles?** Three articles: **Stokes' theorem**, **Stokes' theorem examples** and **Stokes' theorem and the fundamental theorem of calculus**.

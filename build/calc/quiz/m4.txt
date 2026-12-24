@@ -1,0 +1,452 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 4) | Line integrals of functions and of fields | m4-4 | m4-1 m4-2 m4-3 m4-4
+> Ten questions on lessons 1 to 4. Sketch the path first, and ask: along the curve, or across it?
+? Over a segment
+$C$ is the segment from $(0,0)$ to $(3,4)$. What is $\displaystyle\int_C(x+y)\,ds$?
++ $\dfrac{35}2$
+- $\dfrac72$
+- $35$
+- $25$
+* $x=3t$, $y=4t$, and $ds=5\,dt$.
+= $\int_0^17t\cdot5\,dt=\frac{35}2$. ($\frac72$ forgets the factor 5.)
+! V=lambda *q:Matrix(q); veq=lambda p,q:[eq(i,j) for i,j in zip(p,q)]; gr=lambda f,*v:Matrix([diff(f,k) for k in v]); at=lambda e,**k:e.subs({Symbol(a,real=True):b for a,b in k.items()}); Q=Rational; it=lambda f,*b:integrate(f,*b); sp=lambda r,p=symbols('t',real=True):sqrt(simplify(sum(diff(c,p)**2 for c in r))); at2=lambda f,r:sympify(f).subs({x:r[0],y:r[1]},simultaneous=True); t=symbols('t',real=True); SI=lambda f,r,a,b:it(simplify(at2(f,r)*sp(r)),(t,a,b)); VI=lambda F,r,a,b:it(expand(sum(at2(p,r)*diff(c,t) for p,c in zip(F,r))),(t,a,b)); FL=lambda F,r,a=0,b=2*pi:it(expand(at2(F[0],r)*diff(r[1],t)-at2(F[1],r)*diff(r[0],t)),(t,a,b)); NI=lambda f,a,b:Integral(f,(t,a,b)).evalf(8); x,y,z,u,v,r,th,ph=symbols('x y z u v r theta phi',real=True); P2=lambda f,R=(0,1),T=(0,2*pi):it(simplify(f)*r,(r,*R),(th,*T)); J2=lambda X,Y,a=u,b=v:simplify(diff(X,a)*diff(Y,b)-diff(X,b)*diff(Y,a)); EQ=lambda a,b:eq(simplify(a-b),0); cr=lambda r,a=u,b=v:simplify(V(*r).diff(a).cross(V(*r).diff(b))); LN=lambda w:sqrt(simplify(w.dot(w))); s_,a_,b_=symbols('s a b',positive=True); TT=lambda b,a:((b+a*cos(u))*cos(v),(b+a*cos(u))*sin(v),a*sin(u)); SA=lambda r,U,W,a=u,b=v:it(simplify(LN(cr(r,a,b))),(a,*U),(b,*W)); on=lambda F,r:V(*F).subs(dict(zip((x,y,z),r)),simultaneous=True); FX=lambda F,r,U,W,a=u,b=v:it(expand(on(F,r).dot(cr(r,a,b))),(a,*U),(b,*W)); SPH=lambda R:(R*sin(ph)*cos(th),R*sin(ph)*sin(th),R*cos(ph)); rho=symbols('rho',positive=True); crl=lambda F:V(diff(F[2],y)-diff(F[1],z),diff(F[0],z)-diff(F[2],x),diff(F[1],x)-diff(F[0],y)); dv=lambda F:diff(F[0],x)+diff(F[1],y)+diff(F[2],z); W3=lambda F,r,a=0,b=2*pi:it(simplify(expand(on(F,r).dot(V(*r).diff(t)))),(t,a,b)); GG=lambda F,X,Y:it(diff(F[1],x)-diff(F[0],y),(y,*Y),(x,*X)); PG=lambda *p:sum(p[i][0]*p[(i+1)%len(p)][1]-p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p)))/S(2); BX=lambda f,X,Y,Z:it(f,(x,*X),(y,*Y),(z,*Z)); BL=lambda f,R=1:it(simplify(at3(f)*rho**2*sin(ph)),(rho,0,R),(ph,0,pi),(th,0,2*pi)); at3=lambda f:sympify(f).subs({x:rho*sin(ph)*cos(th),y:rho*sin(ph)*sin(th),z:rho*cos(ph)},simultaneous=True); eq(SI(x+y,(3*t,4*t),0,1),Q(35,2))
+? Length
+Which integral gives the length of the curve $\vec r(t)=(6t,\;t^3)$ for $0\le t\le2$?
++ $\displaystyle\int_0^2\sqrt{36+9t^4}\,dt$
+- $\displaystyle\int_0^2\left(6+3t^2\right)dt$
+- $\displaystyle\int_0^2\sqrt{36t^2+t^6}\,dt$
+- $\displaystyle\int_0^2\sqrt{6+3t^2}\,dt$
+* The length of the velocity.
+= $\vec r^{\,\prime}=(6,3t^2)$, squares $36$ and $9t^4$.
+! eq(sp((6*t,t**3))**2,36+9*t**4)
+? The other way round
+$\displaystyle\int_Cf\,ds=8$ and $\displaystyle\int_C\vec F\cdot d\vec r=8$. Now walk $C$ backward. What are the two values?
++ $8$ and $-8$
+- $-8$ and $-8$
+- $8$ and $8$
+- $-8$ and $8$
+* A length has no direction. A step has one.
+= $ds$ is always positive. $d\vec r$ turns around.
+? Work
+$\vec F=(y,\;x^2)$ along $\vec r(t)=(t,\;t^2)$, $0\le t\le1$. What is $\displaystyle\int_C\vec F\cdot d\vec r$?
++ $\dfrac56$
+- $\dfrac12$
+- $\dfrac23$
+- $\dfrac13$
+* $\vec F$ on the curve is $(t^2,t^2)$. The velocity is $(1,2t)$.
+= $\int_0^1(t^2+2t^3)\,dt=\frac13+\frac12=\frac56$.
+! eq(VI((y,x**2),(t,t**2),0,1),Q(5,6))
+? Around a circle
+What is $\displaystyle\oint_C-y\,dx+x\,dy$ once around the circle with radius 3, counterclockwise?
++ $18\pi$
+- $9\pi$
+- $6\pi$
+- $0$
+* $x=3\cos t$, $y=3\sin t$.
+= $\int_0^{2\pi}(9\sin^2t+9\cos^2t)\,dt=18\pi$.
+! eq(VI((-y,x),(3*cos(t),3*sin(t)),0,2*pi),18*pi)
+? Only the ends
+$\vec F=\nabla f$ with $f(x,y)=x^2y$. What is $\displaystyle\int_C\vec F\cdot d\vec r$ along any curve from $(1,1)$ to $(2,3)$?
+A 11
+* End minus start.
+= $f(2,3)-f(1,1)=12-1=11$.
+! eq(4*3-1,11)
+? Conservative?
+Which fields are conservative in the whole plane? Choose all.
++ $(2xy,\;x^2+1)$
++ $(e^x,\;y)$
+- $(xy,\;x)$
+- $(-y,\;x)$
+* $P_y=Q_x$?
+= First: $2x=2x$. Second: $0=0$. Third: $x$ and $1$. Fourth: $-1$ and $1$.
+! eq(diff(2*x*y,y)-diff(x**2+1,x),0); eq(diff(x*y,y),x)
+? Potential
+Which function is a potential of $(2xy,\;x^2+3y^2)$?
++ $x^2y+y^3$
+- $x^2y+3y^3$
+- $2x^2y+y^3$
+- $x^2y+6y$
+* Integrate $2xy$ by $x$. What is missing for the second component?
+= $x^2y$ gives $x^2$ by $y$. Missing: $3y^2$, so $y^3$.
+! veq(gr(x**2*y+y**3,x,y),(2*x*y,x**2+3*y**2))
+? Normal
+You walk with the step $(dx,dy)$ counterclockwise around a region. Which vector points outward?
++ $(dy,\,-dx)$
+- $(-dy,\,dx)$
+- $(dy,\,dx)$
+- $(-dx,\,-dy)$
+* At the right end of a circle you walk up: $(0,1)$.
+= $(1,0)$ points to the right, that is outside.
+? Along or across
+$\vec F=(x,y)$ and the circle with radius 2 around the origin. What are circulation and flux outward?
++ $0$ and $8\pi$
+- $8\pi$ and $0$
+- $0$ and $4\pi$
+- $8\pi$ and $8\pi$
+* $\vec F$ points straight outward and has the length 2 on the circle.
+= Along: 0. Across: $2\cdot4\pi=8\pi$.
+! eq(VI((x,y),(2*cos(t),2*sin(t)),0,2*pi),0); eq(FL((x,y),(2*cos(t),2*sin(t))),8*pi)
+=== quiz2 | Practice quiz 2 (lessons 5 and 6) | Double integrals, bounds, polar coordinates | m4-6 | m4-5 m4-6
+> Ten questions on lessons 5 and 6. Sketch every region.
+? A rectangle
+$\displaystyle\int_0^2\int_1^3xy\,dx\,dy$
+A 8
+* The inner integral first, $y$ stands still.
+= $\int_1^3x\,dx=4$, then $\int_0^24y\,dy=8$.
+! eq(it(x*y,(x,1,3),(y,0,2)),8)
+? A letter in the bound
+$\displaystyle\int_0^1\int_0^{x^2}6y\,dy\,dx$
++ $\dfrac35$
+- $\dfrac34$
+- $1$
+- $3$
+* $\left[3y^2\right]_0^{x^2}$
+= $3x^4$, and $\int_0^13x^4\,dx=\frac35$.
+! eq(it(6*y,(y,0,x**2),(x,0,1)),Q(3,5))
+? Which bounds?
+The region lies between $y=x$ and $y=x^2$. Which integral gives $\iint_Rf\,dA$?
++ $\displaystyle\int_0^1\int_{x^2}^{x}f\,dy\,dx$
+- $\displaystyle\int_0^1\int_{x}^{x^2}f\,dy\,dx$
+- $\displaystyle\int_{x^2}^{x}\int_0^1f\,dx\,dy$
+- $\displaystyle\int_0^1\int_0^{x}f\,dy\,dx$
+* Which curve is on top for $x=\frac12$?
+= $x=\frac12$ is above $x^2=\frac14$. The outer bounds are numbers.
+? Switch
+$\displaystyle\int_0^4\int_{\sqrt y}^{2}f\,dx\,dy$. What is it in the other order?
++ $\displaystyle\int_0^2\int_0^{x^2}f\,dy\,dx$
+- $\displaystyle\int_0^2\int_{x^2}^4f\,dy\,dx$
+- $\displaystyle\int_{\sqrt y}^2\int_0^4f\,dy\,dx$
+- $\displaystyle\int_0^4\int_0^{x^2}f\,dy\,dx$
+* $x$ runs from the curve $x=\sqrt y$ to the line $x=2$.
+= The region lies under the parabola $y=x^2$, from $x=0$ to $x=2$.
+! eq(it(x*y,(x,sqrt(y),2),(y,0,4)),it(x*y,(y,0,x**2),(x,0,2)))
+? Why switch?
+$\displaystyle\int_0^1\int_y^1e^{x^2}\,dx\,dy$ can't be done in this order. What is its value?
++ $\dfrac{e-1}2$
+- $e-1$
+- $\dfrac e2$
+- $e$
+* In the other order, $y$ runs from 0 to $x$.
+= $\int_0^1x\,e^{x^2}\,dx=\frac12(e-1)$.
+! eq(it(x*exp(x**2),(x,0,1)),(E-1)/2)
+? Average
+The temperature on the square $0\le x,y\le2$ is $T=3x+y$. What is its average?
+A 4
+* Double integral divided by the area.
+= $\int_0^2\int_0^2(3x+y)\,dx\,dy=16$, divided by 4. (Or: the averages of $x$ and $y$ are 1.)
+! eq(it(3*x+y,(x,0,2),(y,0,2))/4,4)
+? Mass
+A plate has the density $\rho(x,y)$ in grams per square centimeter. What does $\iint_R\rho\,dA$ give?
++ the mass of the plate in grams
+- the area of the plate
+- the average density
+- the volume under the plate
+* Density times a tiny area is a tiny ...
+= ... mass. Divided by the area it would be the average density.
+? The small piece
+What is $dA$ in polar coordinates?
++ $r\,dr\,d\theta$
+- $dr\,d\theta$
+- $r^2\,dr\,d\theta$
+- $\dfrac1r\,dr\,d\theta$
+* The outer pieces are wider than the inner ones.
+= One side is $dr$, the other is the arc $r\,d\theta$.
+? A disk
+What is $\displaystyle\iint_R(x^2+y^2)\,dA$ over the disk with radius 2?
++ $8\pi$
+- $\dfrac{16\pi}3$
+- $4\pi$
+- $16\pi$
+* $x^2+y^2=r^2$, and don't forget the $r$.
+= $2\pi\int_0^2r^3\,dr=2\pi\cdot4=8\pi$. ($\frac{16\pi}3$ forgets the $r$.)
+! eq(P2(r**2,(0,2)),8*pi); eq(2*pi*Q(8,3),16*pi/3)
+? Part of a ring
+A region is given by $1\le r\le3$ and $0\le\theta\le\frac\pi2$. What is its area?
++ $2\pi$
+- $\pi$
+- $4\pi$
+- $\dfrac{9\pi}4$
+* A quarter of a ring.
+= $\frac14(9\pi-\pi)=2\pi$.
+! eq(P2(1,(1,3),(0,pi/2)),2*pi)
+=== quiz3 | Practice quiz 3 (lessons 7 and 8) | Triple integrals and change of variables | m4-8 | m4-7 m4-8
+> Eight questions on lessons 7 and 8.
+? A box
+$\displaystyle\int_0^1\int_0^2\int_0^3xz\,dx\,dy\,dz$
++ $\dfrac92$
+- $9$
+- $\dfrac94$
+- $18$
+* Three factors: $\int x\,dx$, $\int dy$, $\int z\,dz$.
+= $\frac92\cdot2\cdot\frac12=\frac92$.
+! eq(it(x*z,(x,0,3),(y,0,2),(z,0,1)),Q(9,2))
+? A pyramid
+The body lies in $x,y,z\ge0$ under the plane $x+y+z=2$. Which integral gives its volume?
++ $\displaystyle\int_0^2\int_0^{2-x}\int_0^{2-x-y}dz\,dy\,dx$
+- $\displaystyle\int_0^2\int_0^{2}\int_0^{2-x-y}dz\,dy\,dx$
+- $\displaystyle\int_0^2\int_0^{2-x}\int_0^{2}dz\,dy\,dx$
+- $\displaystyle\int_0^{2-x}\int_0^{2}\int_0^{2-x-y}dz\,dy\,dx$
+* The shadow on the floor is a triangle.
+= Shadow: $x+y\le2$. Height: $2-x-y$.
+! eq(it(1,(z,0,2-x-y),(y,0,2-x),(x,0,2)),Q(4,3))
+? Its volume
+How large is the volume of this body (in $x,y,z\ge0$ under $x+y+z=2$)?
++ $\dfrac43$
+- $4$
+- $\dfrac83$
+- $2$
+* A third of base times height.
+= $\frac13\cdot2\cdot2=\frac43$.
+! eq(Q(1,3)*2*2,Q(4,3))
+? Between two surfaces
+A body lies between $z=x^2+y^2$ and $z=4$. What is its volume?
++ $8\pi$
+- $16\pi$
+- $4\pi$
+- $\dfrac{32\pi}3$
+* Shadow: the disk with radius 2. Height: $4-r^2$.
+= $2\pi\int_0^2(4-r^2)\,r\,dr=2\pi(8-4)=8\pi$.
+! eq(P2(4-r**2,(0,2)),8*pi)
+? The factor
+$x=3u+v$, $y=2v$. What is the factor for the area, $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|$?
+A 6
+* The determinant of $\begin{pmatrix}3&1\\0&2\end{pmatrix}$.
+= $3\cdot2-1\cdot0=6$.
+! eq(J2(3*u+v,2*v),6)
+? An ellipse
+With $x=5u$, $y=2v$ the ellipse $\dfrac{x^2}{25}+\dfrac{y^2}4\le1$ becomes the unit disk. What is its area?
++ $10\pi$
+- $7\pi$
+- $\pi$
+- $100\pi$
+* Area of the unit disk times the factor.
+= $5\cdot2\cdot\pi=10\pi$.
+? New integral
+$\displaystyle\iint_R(x-y)\,dA$ with $x=u+v$, $y=u-v$, where $R$ comes from the square $0\le u,v\le1$. Which integral is it?
++ $\displaystyle\int_0^1\int_0^14v\,du\,dv$
+- $\displaystyle\int_0^1\int_0^12v\,du\,dv$
+- $\displaystyle\int_0^1\int_0^1-4v\,du\,dv$
+- $\displaystyle\int_0^1\int_0^12u\,du\,dv$
+* $x-y=2v$. The determinant is $-2$.
+= The factor is the absolute value: 2. Together $4v$.
+! eq(J2(u+v,u-v),-2)
+? A density
+A random point $(u,v)$ has the density 1 on the unit square. $x=2u$, $y=3v$. What is the density of $(x,y)$ on its rectangle?
++ $\dfrac16$
+- $6$
+- $1$
+- $\dfrac15$
+* The total must stay 1.
+= The rectangle has the area 6. The same probability on 6 times the area: $\frac16$.
+=== quiz4 | Practice quiz 4 (lessons 9 to 12) | Coordinates for bodies, surfaces and their areas | m4-12 | m4-9 m4-10 m4-11 m4-12
+> Eight questions on lessons 9 to 12.
+? Polar integral
+$\displaystyle\iint_Re^{x^2+y^2}\,dA$ over the unit disk
++ $\pi(e-1)$
+- $2\pi(e-1)$
+- $\pi e$
+- $e-1$
+* $2\pi\int_0^1e^{r^2}\,r\,dr$
+= $2\pi\cdot\frac12(e-1)$.
+! eq(P2(exp(r**2)),pi*(E-1))
+? Cylindrical
+What is $\displaystyle\iiint_Vz\,dV$ over the cylinder $r\le2$, $0\le z\le3$?
++ $18\pi$
+- $9\pi$
+- $12\pi$
+- $36\pi$
+* Area of the disk times $\int_0^3z\,dz$.
+= $4\pi\cdot\frac92=18\pi$.
+! eq(it(z*r,(r,0,2),(z,0,3),(th,0,2*pi)),18*pi)
+? Spherical
+What is $dV$ in spherical coordinates ($\varphi$ is the angle from the positive $z$-axis)?
++ $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$
+- $\rho\,d\rho\,d\varphi\,d\theta$
+- $\rho^2\,d\rho\,d\varphi\,d\theta$
+- $\rho\sin\varphi\,d\rho\,d\varphi\,d\theta$
+* A box with the sides $d\rho$, $\rho\,d\varphi$ and $\rho\sin\varphi\,d\theta$.
+= Multiply the three sides.
+? Half a ball
+Which bounds describe the upper half of the ball with radius 5?
++ $0\le\rho\le5$, $0\le\varphi\le\frac\pi2$, $0\le\theta\le2\pi$
+- $0\le\rho\le5$, $0\le\varphi\le\pi$, $0\le\theta\le\pi$
+- $0\le\rho\le5$, $0\le\varphi\le\pi$, $0\le\theta\le2\pi$
+- $0\le\rho\le5$, $0\le\varphi\le\frac\pi4$, $0\le\theta\le2\pi$
+* $\varphi$ goes from the top down to the level plane.
+= The second one is a half ball, too, but the one with $y\ge0$.
+? Normal vector
+$\vec r(s,t)=(s,\;t,\;s^2t)$. What is $\vec r_s\times\vec r_t$ at $(1,2)$?
++ $(-4,\,-1,\,1)$
+- $(4,\,1,\,1)$
+- $(-1,\,-4,\,1)$
+- $(4,\,1,\,-1)$
+* For a graph $z=f$ it is $(-f_s,-f_t,1)$.
+= $f_s=2st=4$, $f_t=s^2=1$.
+! veq(cr((u,v,u**2*v)).subs({u:1,v:2}),(-4,-1,1))
+? Which surface?
+$\vec r(u,v)=(2\cos u,\;2\sin u,\;v)$ with $0\le u\le2\pi$, $0\le v\le5$. What is it?
++ the side of a cylinder with radius 2 and height 5
+- a sphere with radius 2
+- a cone with height 5
+- a doughnut
+* Hold $v$ fixed: which curve?
+= Circles with radius 2, at every height from 0 to 5.
+? Area of a slanted plate
+What is the area of the part of the plane $z=2x+2y$ above the unit square $0\le x,y\le1$?
+A 3
+* $\sqrt{1+f_x^2+f_y^2}$
+= $\sqrt{1+4+4}=3$, times the shadow 1.
+! eq(sqrt(1+4+4),3)
+? A function on a sphere
+What is $\displaystyle\iint_Sz^2\,dS$ over the unit sphere? (Use the symmetry: $x^2$, $y^2$ and $z^2$ give the same.)
++ $\dfrac{4\pi}3$
+- $4\pi$
+- $\dfrac{2\pi}3$
+- $0$
+* $x^2+y^2+z^2=1$ on the sphere.
+= All three together give the area $4\pi$. One of them gives a third.
+! eq(it(cos(ph)**2*sin(ph),(ph,0,pi),(th,0,2*pi)),4*pi/3)
+=== test | Unit 4 practice test (all 14 lessons) | All integrals of the unit, up to flux through surfaces | m4-14 | m4-1 m4-2 m4-3 m4-4 m4-5 m4-6 m4-7 m4-8 m4-9 m4-10 m4-11 m4-12 m4-13 m4-14
+> Twenty questions. Take about 45 minutes, with paper.
+? Curtain
+$C$ is the circle with radius 3 around the origin. What is $\displaystyle\int_C5\,ds$?
++ $30\pi$
+- $45\pi$
+- $15\pi$
+- $0$
+* A curtain with the height 5 everywhere.
+= Length $6\pi$ times 5.
+! eq(SI(Integer(5),(3*cos(t),3*sin(t)),0,2*pi),30*pi)
+? Along a parabola
+Which integral is $\displaystyle\int_Cx\,ds$ along $y=x^2$ from $(0,0)$ to $(2,4)$?
++ $\displaystyle\int_0^2x\sqrt{1+4x^2}\,dx$
+- $\displaystyle\int_0^2x\sqrt{1+2x}\,dx$
+- $\displaystyle\int_0^2x\,dx$
+- $\displaystyle\int_0^4x\sqrt{1+4x^2}\,dx$
+* $ds=\sqrt{1+(y^{\prime})^2}\,dx$
+= $y^{\prime}=2x$, its square is $4x^2$.
+! eq(sp((t,t**2))**2,1+4*t**2)
+? Work of a constant force
+The force $(2,-3)$ acts along the segment from $(1,1)$ to $(5,2)$. What is the work?
+A 5
+* Dot product with the whole way.
+= $(4,1)\cdot(2,-3)=8-3=5$.
+! eq(V(4,1).dot(V(2,-3)),5)
+? Closed and conservative
+$\vec F$ is conservative in the whole plane. What is its integral around any closed curve?
+A 0
+* Start and end are the same point.
+= $f(A)-f(A)=0$.
+? Which can't be conservative?
+The integral of $\vec F$ from $A$ to $B$ is 4 along one path and 7 along another one. What do you know?
++ $\vec F$ isn't conservative.
+- $\vec F$ is conservative.
+- One of the paths is longer.
+- $\operatorname{div}\vec F\neq0$
+* What would a potential say?
+= With a potential both would be $f(B)-f(A)$.
+? Flux in the plane
+What is the flux of $\vec F=(3,0)$ through the segment from $(2,0)$ to $(2,5)$, to the right?
+A 15
+* The field crosses the segment straight on.
+= Strength 3 times length 5.
+? Double integral
+$\displaystyle\int_0^\pi\int_0^1x\sin(xy)\,dy\,dx$
+A 3.14
+* Inner integral: $\left[-\cos(xy)\right]_0^1$. (Give the answer with two decimals.)
+= $\int_0^\pi(1-\cos x)\,dx=\pi-\sin\pi=\pi\approx3.14$.
+! eq(it(1-cos(x),(x,0,pi)),pi)
+? A triangle
+What is $\displaystyle\iint_R2x\,dA$ over the triangle with the corners $(0,0)$, $(3,0)$, $(3,3)$?
+A 18
+* $y$ from 0 to $x$, $x$ from 0 to 3.
+= $\int_0^32x^2\,dx=18$.
+! eq(it(2*x,(y,0,x),(x,0,3)),18)
+? Other order
+$\displaystyle\int_0^1\int_{x}^{1}f\,dy\,dx$. What is it in the other order?
++ $\displaystyle\int_0^1\int_0^{y}f\,dx\,dy$
+- $\displaystyle\int_0^1\int_{y}^{1}f\,dx\,dy$
+- $\displaystyle\int_x^1\int_0^1f\,dx\,dy$
+- $\displaystyle\int_0^1\int_0^{x}f\,dx\,dy$
+* The triangle above the line $y=x$.
+= For a fixed $y$, $x$ runs from 0 to the line $x=y$.
+! eq(it(x*y**2,(y,x,1),(x,0,1)),it(x*y**2,(x,0,y),(y,0,1)))
+? Two bell curves
+$\displaystyle\iint e^{-(x^2+y^2)}\,dA$ over the whole plane is $\pi$. What is $\displaystyle\int_{-\infty}^{\infty}e^{-x^2}\,dx$?
++ $\sqrt\pi$
+- $\pi$
+- $\dfrac\pi2$
+- $2\pi$
+* The double integral is a product of two equal integrals.
+= $I\cdot I=\pi$.
+! eq(it(exp(-x**2),(x,-oo,oo)),sqrt(pi))
+? Triple integral
+$\displaystyle\int_0^1\int_0^{z}\int_0^{y}6\,dx\,dy\,dz$
+A 1
+* From the inside out: $6y$, $3z^2$, ...
+= $\int_0^13z^2\,dz=1$.
+! eq(it(6,(x,0,y),(y,0,z),(z,0,1)),1)
+? Mass of a ball
+A ball with radius 1 has the density $\rho$, the distance from its center. What is its mass?
++ $\pi$
+- $\dfrac{4\pi}3$
+- $2\pi$
+- $\dfrac{4\pi}5$
+* $4\pi\int_0^1\rho\cdot\rho^2\,d\rho$
+= $4\pi\cdot\frac14=\pi$.
+! eq(4*pi*Q(1,4),pi)
+? The factor
+$x=u^2$, $y=uv$. What is $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|$ at $(2,7)$?
+A 8
+* $\begin{vmatrix}2u&0\\v&u\end{vmatrix}$
+= $2u^2=8$.
+! eq(J2(u**2,u*v).subs({u:2,v:7}),8)
+? Choose the coordinates
+Which coordinates fit best to the body between $z=0$ and $z=9-x^2-y^2$?
++ cylindrical
+- spherical
+- $x$, $y$, $z$
+- It doesn't matter.
+* Which bounds do you get?
+= $0\le r\le3$, $0\le z\le9-r^2$. In spherical coordinates the upper surface is ugly.
+? Surface area
+A surface has $|\vec r_u\times\vec r_v|=4$ everywhere, for $0\le u\le2$, $0\le v\le3$. What is its area?
+A 24
+* The factor times the area of the sheet.
+= $4\cdot2\cdot3=24$.
+? Surface integral
+What is $\displaystyle\iint_Sy\,dS$ over the part of the plane $z=2x+2y$ above $0\le x\le1$, $0\le y\le2$?
+A 6
+* The factor is $\sqrt{1+4+4}$.
+= $3\int_0^1\int_0^2y\,dy\,dx=3\cdot2=6$.
+! eq(3*it(y,(y,0,2),(x,0,1)),6)
+? Flux through a net
+A steady flow $(0,0,-2)$ goes through a level disk with radius 3. What is the flux upward?
++ $-18\pi$
+- $18\pi$
+- $-12\pi$
+- $0$
+* The flow goes down, the normal points up.
+= $-2\cdot9\pi$.
+? Flux through a graph
+What is the flux of $\vec F=(x,\,0,\,z)$ upward through $z=1-x$, for $0\le x,y\le1$?
+A 1
+* $d\vec S=(1,0,1)\,dx\,dy$
+= $x+z=x+1-x=1$, over an area of 1.
+! eq(it(V(x,0,1-x).dot(V(1,0,1)),(x,0,1),(y,0,1)),1)
+? A closed surface
+The flux of $(x,y,z)$ outward through the sphere with radius 2 is ...
++ $32\pi$
+- $16\pi$
+- $8\pi$
+- $0$
+* On the sphere, $\vec F\cdot\hat n=2$.
+= $2\cdot4\pi\cdot4=32\pi$.
+! eq(FX((x,y,z),SPH(2),(0,pi),(0,2*pi),ph,th),32*pi)
+? Which integral?
+You want to know how much heat flows out through the skin of a body per second. Which integral is it?
++ a flux integral of a vector field over a surface
+- a triple integral of the temperature
+- a surface integral of the temperature
+- a line integral along the body
+* Something flows, through a surface.
+= Heat flow is a vector field. Only its part along the normal leaves the body.

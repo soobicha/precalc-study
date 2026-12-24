@@ -1,0 +1,222 @@
+Calculus 3, unit 2, lesson 10 from scratch: curl
+Throw a small paddle wheel into a river. Does the water turn it, and in which direction? Curl answers this for every place of a vector field.
+
+The one idea behind the whole lesson: **curl measures how much the water turns a tiny wheel at a point. In the plane it is one number, $Q_x-P_y$. In space it is an arrow along the axis of the turning.**
+
+**Where you will use this.** Green's theorem and Stokes' theorem in unit 5 add up curl over a region. And there is a test in it: if a field is a gradient, its curl is 0. So curl tells you which fields can come from a function $f$ and which can't.
+
+**A good place to stop.** Steps 1 to 4 are the plane. Steps 5 to 7 are space.
+
+@fig wheel | Three fields with a small wheel in the center. (−y, x): the wheel turns counterclockwise, curl 2. (y, −x): clockwise, curl −2. (x, y): the wheel doesn't turn, curl 0.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $F=(xy^2,\;x^3)$. Find $P_y$ and $Q_x$.
+
+(b) Compute the determinant $\begin{vmatrix}2&5\\1&3\end{vmatrix}$.
+
+(c) Compute the cross product $(1,0,0)\times(0,1,0)$.
+
+(d) What does divergence measure?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $P_y=2xy$, $Q_x=3x^2$. See lesson 2.7.
+=> (b) $2\cdot3-5\cdot1=1$. See Precalculus 7.7.
+=> (c) $(0,0,1)$. See lesson 1.2.
+=> (d) How much more flows out of a small region than in. See lesson 2.9.
+
+## Step 1. The idea: a small wheel
+
+Fix a tiny wheel at a point. It can turn but not float away.
+
+- It turns **counterclockwise**: the curl is **positive**.
+- It turns **clockwise**: the curl is **negative**.
+- It stands still: the curl is **0**.
+
+Counterclockwise is the positive direction, just as for angles in the unit circle.
+
+@anim um2l10_wheel | **Watch it move: the wheel decides.** | A wheel in four fields: it turns counterclockwise in (−y, x), clockwise in (y, −x), stands still in (x, y), and turns clockwise in the straight stream (y, 0)
+
+The last one of these is the most useful surprise. In $F=(y,0)$ all water flows straight to the right or left. But above it is faster than below, and so the wheel turns.
+
+!! Curl is about the small wheel, not about the big picture. | Water can flow in straight lines and still have curl. And water can go around in a big circle while the small wheel doesn't turn.
+
+?? All arrows point up. On the right they are longer than on the left. Which way does the wheel turn?
+=> The right side is pushed up more strongly. Counterclockwise, positive curl.
+
+## Step 2. Read the sign in a picture
+
+The practice set **Visual curl** shows a field and asks for the sign at the center. Look at two pairs of arrows:
+
+1. **Right and left.** If the right one points up more than the left one, that pushes counterclockwise.
+2. **Above and below.** If the upper one points left more than the lower one, that pushes counterclockwise.
+3. Add the two impressions.
+
+@fig pairs | The four arrows that turn the wheel counterclockwise: up on the right, down on the left, left on the top, right at the bottom.
+
+?? To the right of the center an arrow points down, to the left one points up. Above and below there is nothing. Which sign?
+=> Clockwise, negative.
+
+## Step 3. The formula in the plane
+
+“The right one points up more than the left one” means that the up part $Q$ grows when $x$ grows: $Q_x>0$.
+
+“The upper one points left more than the lower one” means that the right part $P$ falls when $y$ grows: $P_y<0$, so $-P_y>0$. Together:
+
+$$ \operatorname{curl}F=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}
+
+**Test it with {wheel}.** $(-y,x)$: $1-(-1)=2$. $(y,-x)$: $-1-1=-2$. $(x,y)$: $0-0=0$.
+
+**Example.** $F=(3y^2,\;x^2-5y)$ at $(4,1)$. $Q_x=2x$ and $P_y=6y$. So $\operatorname{curl}F=2x-6y=8-6=2$. Counterclockwise.
+
+| | uses | sign between |
+| --- | --- | --- |
+| divergence | $P_x$ and $Q_y$ (own letter) | plus |
+| curl | $Q_x$ and $P_y$ (other letter) | minus |
+
+!! $Q_x$ comes first. | If you swap the two, all signs are wrong. Check with $(-y,x)$, the plain counterclockwise field: the result must be $+2$.
+
+?? $F(x,y)=(x-y^3,\;4x)$. Find the curl at $(0,1)$.
+=> $Q_x=4$, $P_y=-3y^2$. $4+3y^2=7$.
+
+## Step 4. What the number says
+
+In $(-y,x)$ the point at distance $r$ moves with speed $r$. So every point turns with an angular speed of 1 radian per second. The curl is 2.
+
+$$ \text{curl}=2\cdot\text{angular speed of the small wheel}
+
+The 2 comes from the two pairs: right and left give 1, above and below give 1. So the wheel turns with the average of the two pairs, and curl is their sum.
+
+?? The curl at a point is $-6$. How does the wheel turn there?
+=> Clockwise, with 3 radians per second.
+
+## Step 5. A turning in space is an arrow
+
+In the plane there are only two directions of turning. In space, a wheel can turn around any axis. So you need an arrow:
+
+- the **direction** is the axis,
+- the **length** is the strength of the turning.
+
+Which of the two directions along the axis? **Right-hand rule:** curl the fingers of your right hand in the direction of turning. The thumb shows the arrow.
+
+@fig hand | A turning disk in space with its axis. Seen from the tip of the arrow, the disk turns counterclockwise.
+
+The earth turns toward the east. Its arrow points out at the north pole.
+
+?? A wheel lies flat on the table and turns clockwise, seen from above. Where does its arrow point?
+=> Down.
+
+## Step 6. The formula in space
+
+For $F=(P,Q,R)$:
+
+$$ \operatorname{curl}F=\left(R_y-Q_z,\;\;P_z-R_x,\;\;Q_x-P_y\right)
+
+The third part is the old formula: turning around the $z$-axis is turning in the $xy$-plane. The other two parts are the same for the other two axes.
+
+You don't have to memorize it. Write a cross product of $\nabla$ and $F$ as a determinant:
+
+$$ \nabla\times F=\begin{vmatrix}\hat\imath&\hat\jmath&\hat k\\[2pt]\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\[2pt]P&Q&R\end{vmatrix}
+
+For the $\hat\imath$ part, cover the first column and multiply across: $\frac{\partial}{\partial y}R-\frac{\partial}{\partial z}Q$. For $\hat k$, cover the last column. For $\hat\jmath$, cover the middle one **and change the sign**.
+
+**Example.** $F=(yz,\;x^2,\;xz^2)$.
+
+- $\hat\imath$: $R_y-Q_z=0-0=0$.
+- $\hat\jmath$: $P_z-R_x=y-z^2$.
+- $\hat k$: $Q_x-P_y=2x-z$.
+
+So $\operatorname{curl}F=(0,\;y-z^2,\;2x-z)$. At $(1,3,1)$ it is $(0,2,1)$: the axis there leans between $y$ and $z$, and the length is $\sqrt5$.
+
+!! The middle part is $P_z-R_x$, not $R_x-P_z$. | It is the place where most mistakes in this lesson happen. The order goes around: $x\to y\to z\to x$.
+
+?? $F=(z,\;x,\;y)$. Find the curl.
+=> $R_y-Q_z=1$, $P_z-R_x=1$, $Q_x-P_y=1$. So $(1,1,1)$ everywhere.
+
+## Step 7. Gradient, divergence, curl: what fits together
+
+The practice set **Symbols practice: The gradient** shows symbols and asks: scalar field, vector field or undefined?
+
+| | takes | gives |
+| --- | --- | --- |
+| $\nabla f$, gradient | a scalar field | a vector field |
+| $\nabla\cdot F$, divergence | a vector field | a scalar field |
+| $\nabla\times F$, curl | a vector field | a vector field |
+
+Work from the inside out and ask at each step whether the input fits.
+
+- $\operatorname{curl}(\nabla f)$: gradient gives a vector field, curl takes one. Vector field. (Its value is always $\vec 0$.)
+- $\operatorname{div}(\operatorname{curl}F)$: scalar field. (Its value is always 0.)
+- $\nabla(\operatorname{div}F)$: vector field.
+- $\operatorname{div}(\operatorname{div}F)$: **undefined**. Divergence gives a scalar, but needs a vector field.
+
+@fig chain | Three machines. Gradient turns a scalar field into a vector field, divergence turns a vector field into a scalar field, curl turns a vector field into a vector field.
+
+Why is $\operatorname{curl}(\nabla f)=\vec0$? The third part is $\frac{\partial}{\partial x}f_y-\frac{\partial}{\partial y}f_x=f_{yx}-f_{xy}$, and the mixed derivatives are equal (lesson 2.1).
+
+?? Scalar field, vector field or undefined: $\nabla(\operatorname{curl}F)$?
+=> Undefined. Curl gives a vector field, but the gradient needs a scalar field.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| what does it measure? | the turning of a tiny wheel |
+| positive, negative | counterclockwise, clockwise |
+| in the plane | $Q_x-P_y$ |
+| in space | $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$ |
+| notation | $\nabla\times F$ |
+| direction in space | axis, by the right-hand rule |
+| always | $\operatorname{curl}(\nabla f)=\vec0$ and $\operatorname{div}(\operatorname{curl}F)=0$ |
+
+## Check yourself
+
+1. $F(x,y)=(y^2,\;xy)$. Find the curl.
+=> $y-2y=-y$.
+
+2. $F(x,y)=(e^x,\;x^3)$ at $(2,0)$. Find the curl.
+=> $3x^2-0=12$.
+
+3. $F(x,y)=(\cos y,\;\sin x)$. Find the curl.
+=> $\cos x+\sin y$.
+
+4. $F(x,y)=(2xy,\;x^2)$. Find the curl.
+=> $2x-2x=0$.
+
+5. All arrows point to the right. Above they are longer than below. Which sign has the curl?
+=> $P_y>0$, so $-P_y<0$. Negative, clockwise.
+
+6. All arrows are equal. Which sign?
+=> Zero.
+
+7. In a picture the arrows go around the center counterclockwise and get longer outside. Which sign has the curl at the center?
+=> Positive.
+
+8. The table gives $P=1$ at $(0,0)$, $P=1.3$ at $(0,0.1)$, $Q=2$ at $(0,0)$ and $Q=2.1$ at $(0.1,0)$. Estimate the curl at the origin.
+=> $Q_x\approx0.1/0.1=1$, $P_y\approx0.3/0.1=3$. About $-2$.
+
+9. $F=(xy,\;yz,\;xz)$. Find the curl.
+=> $(0-y,\;0-z,\;0-x)=(-y,-z,-x)$.
+
+10. $F=(3y,\;2z,\;x)$. Find the curl.
+=> $(0-2,\;0-1,\;0-3)=(-2,-1,-3)$.
+
+11. $F=(\sin z,\;0,\;\cos y)$. Find the curl.
+=> $(-\sin y,\;\cos z,\;0)$.
+
+12. $F=(-5y,\;5x,\;0)$. Which direction has the curl, and how fast does the wheel turn?
+=> $(0,0,10)$, straight up. 5 radians per second.
+
+13. Choose all that are defined. (a) $\operatorname{div}(\nabla f)$. (b) $\operatorname{curl}(\operatorname{div}F)$. (c) $\operatorname{curl}(\operatorname{curl}F)$. (d) $\nabla(\nabla\cdot F)$.
+=> (a), (c), (d). In (b) the divergence gives a scalar, and curl needs a vector field.
+
+14. Find the mistake. “$F=(y,\,-x)$. The curl is $P_y-Q_x=1-(-1)=2$, counterclockwise.”
+=> The order is wrong. $Q_x-P_y=-1-1=-2$, clockwise.
+
+15. Can $F=(-y,x)$ be the gradient of a function $f$?
+=> No. Its curl is 2, and a gradient always has curl 0.
+
+16. **Mixed review (unit 2, lesson 9).** Find divergence and curl of $F=(x^2,\;xy)$ at $(1,2)$.
+=> Divergence $2x+x=3$. Curl $y-0=2$.
+
+**Ready for the practice sets?** Four sets: **Visual curl**, **Finding curl in 2D**, **Finding curl in 3D** and **Symbols practice: The gradient**. Write the determinant for every question of the third one, also when it seems too easy.

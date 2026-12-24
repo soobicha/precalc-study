@@ -156,7 +156,7 @@ function graphie(hash, alt, small) {
 // graphs in table cells: small, and spans, because a paragraph can't hold a figure
 const inCells = html => html.replace(/<img src="graphie:([0-9a-f]{40})" alt="([^"]*)"[^>]*>/g, (_, hash, alt) => graphie(hash, alt.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), true));
 function image(file, alt) {
-  const b = fs.readFileSync(path.join(src, 'assets', file)), type = (file.match(/\.(png|webp|gif)$/) || [, 'jpeg'])[1];
+  const b = fs.readFileSync(path.join(src, 'assets', file)), type = file.endsWith('.svg') ? 'svg+xml' : (file.match(/\.(png|webp|gif)$/) || [, 'jpeg'])[1];
   const size = type === 'gif' ? ` style="max-width:${Math.min(480, Math.round(b.readUInt16LE(6) * 1.35))}px"` : ''; // a small moving picture is not blown up
   return `<figure class="fig pic" data-ink="pic${++gn}"><img${size} alt="${esc(alt)}" src="data:image/${type};base64,${b.toString('base64')}"></figure>`;
 }

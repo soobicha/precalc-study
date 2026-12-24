@@ -1,0 +1,6 @@
+from numpy import *
+fig(1,'steps','A small step along $\\vec v$ is a step to the right and a step up.',[P((-.5,5.4),(-.5,3.7),None,eq=True,axes=False).arr((.4,.3),(4,.3),R,2.8).arr((4,.3),(4,2.9),G,2.8).arr((.4,.3),(4,2.9),B,3).pt(.4,.3,'$(x_0,y_0)$',dx=-2,dy=-14).txt(2.3,.02,'$h\\,v_1$',c=R,fs=17).txt(4.45,1.6,'$h\\,v_2$',c=G,fs=17).txt(1.85,1.85,'$h\\,\\vec v$',c=B,fs=18).txt(2.35,.6,'change: about $hv_1\\cdot f_x$',c=R,fs=12.5).txt(3.0,3.3,'change: about $hv_2\\cdot f_y$',c=G,fs=12.5)],w=6.4,h=4.4)
+f=lambda x,y:(x*x-2*x*y)/4+2
+def S(t,w,r,ta,c): return S3((-3,3),(-3,3),(-2,8),t,view=(-60,20)).surf(f,al=.5,n=26).face3(w,D,D,1,.15).cur(r,-3,3,c,3.4,lift=9).pt(2,0,3,None,lift=9)
+fig(2,'two','The same surface: a parabola in one direction, a straight line in the other.',[S('$y=0$: a parabola',[(-3,0,-2),(3,0,-2),(3,0,8),(-3,0,8)],lambda t:(t,0,f(t,0)),0,R),S('$x=2$: a straight line',[(2,-3,-2),(2,3,-2),(2,3,8),(2,-3,8)],lambda t:(2,t,f(2,t)),0,G)],w=11,h=4.6)
+fig(3,'strip','The gradient $(2x-y,\\,-x)$ on the contour lines of $x^2-xy$. On the dashed line $y=2x$ the first part is 0.',[vfield(cmap(P((-2.6,2.6),(-2.6,2.6),None,eq=True,step=1),lambda x,y:x*x-x*y,[-4,-2,-1,-.25,.25,1,2,4,7],lab=False,lw=1.4),lambda x,y:(2*x-y,-x),n=11,c=R).seg((-1.3,-2.6),(1.3,2.6),K,1.6,'--')],w=6,h=5.6)

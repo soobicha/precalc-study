@@ -1,0 +1,177 @@
+Calculus 3, unit 4, lesson 11 from scratch: surface integrals
+How large is a curved surface? How much paint does it carry, if the layer isn't the same everywhere? Cut the surface into tiny parallelograms and add.
+
+The one idea behind the whole lesson: **on a surface $\vec r(u,v)$ a tiny piece has the area $dS=\left|\vec r_u\times\vec r_v\right|du\,dv$. With this factor the surface integral becomes an ordinary double integral.**
+
+**Where you will use this.** The surface of an organ, the drug that passes through a skin patch, the light that a curved lens receives. It is the last kind of integral in this course, and it uses everything from this unit.
+
+@fig map | Left: a flat sheet with a grid and one colored square. Right: the curved surface with the same grid. The square became a small slanted parallelogram.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $(2,1,0)\times(-1,1,3)$
+
+(b) Which formula gives the length of a curve $\vec r(t)$?
+
+(c) $\int_0^\pi\sin\varphi\,d\varphi$
+
+(d) Compute $\int_0^1u\sqrt{4u^2+5}\,du$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $(3,-6,3)$. Check with dot products: $6-6+0=0$ and $-3-6+9=0$. See lesson 1.2.
+=> (b) $\int\left|\vec r^{\,\prime}\right|dt$. See lesson 4.2.
+=> (c) 2.
+=> (d) $w=4u^2+5$: $\frac18\cdot\frac23\left[w^{3/2}\right]_5^9=\frac{27-5\sqrt5}{12}\approx1.32$. See Calculus 1, 6.13.
+
+## Step 1. The area element
+
+From lesson 4.10: a tiny rectangle $du\,dv$ on the sheet becomes a parallelogram with the edges $\vec r_u\,du$ and $\vec r_v\,dv$. The length of the cross product is its area.
+
+$$ dS=\left|\vec r_u\times\vec r_v\right|du\,dv
+
+(The videos write $d\sigma$, the articles $d\Sigma$. It is always the same tiny piece of surface.)
+
+Compare: for curves $ds=\left|\vec r^{\,\prime}\right|dt$, for surfaces $dS=\left|\vec r_u\times\vec r_v\right|du\,dv$.
+
+?? $\vec r_u=(0,3,0)$, $\vec r_v=(0,0,2)$. How many times larger is a piece on the surface than on the sheet?
+=> 6 times.
+
+## Step 2. The vector before you take its length
+
+The first practice set asks for the vector $\vec N=\vec r_u\times\vec r_v$ itself. It is normal to the surface.
+
+**Sphere with radius $R$.** After computing and tidying up:
+
+$$ \vec N=\pm R^2\sin\varphi\;(\sin\varphi\cos\theta,\;\sin\varphi\sin\theta,\;\cos\varphi)
+
+The bracket is the unit vector from the center to the point. Outward: plus. Inward: minus. The size is $R^2\sin\varphi$.
+
+**Example.** $R=4$, $\theta=\frac\pi6$, $\varphi=\frac\pi2$, outward: $16\cdot1\cdot\left(\frac{\sqrt3}2,\,\frac12,\,0\right)=(8\sqrt3,\,8,\,0)$.
+
+**Cylinder with radius $R$.** $\vec N=\pm(R\cos\theta,\,R\sin\theta,\,0)$. The height $z$ doesn't matter.
+
+**Plane.** $\vec r=(3x+y,\;2x,\;x-y)$. $\vec r_x=(3,2,1)$, $\vec r_y=(1,0,-1)$. $\vec N=(-2,\,4,\,-2)$. **Every multiple** of it is normal too: $(1,-2,1)$, $(-1,2,-1)$ and so on.
+
+!! “Choose all” with planes. | Check each answer with two dot products: with $\vec r_x$ and with $\vec r_y$. Both must be 0. Usually two answers are right, one the opposite of the other.
+
+?? A cylinder with radius 3, $\theta=\frac{3\pi}2$, $z=7$. The inward normal vector?
+=> Outward: $(0,-3,0)$. Inward: $(0,3,0)$.
+
+## Step 3. Surface area
+
+$$ \text{area of }S=\iint_R\left|\vec r_u\times\vec r_v\right|du\,dv
+
+**A plane piece.** $T(u,v)=(2u-v,\;u+v,\;3v)$, $0<u<2$, $-1<v<1$. The cross product is $(3,-6,3)$, from the warm-up, with the length $\sqrt{54}=3\sqrt6$. It is constant, so multiply by the area of the sheet: $3\sqrt6\cdot4=12\sqrt6$.
+
+**With sine and cosine.** $T(u,v)=(\sin v,\;u+\sin v,\;\cos v)$, $0<u<3$, $0<v<\pi$. $T_u=(0,1,0)$, $T_v=(\cos v,\,\cos v,\,-\sin v)$. Cross product: $(-\sin v,\,0,\,-\cos v)$, length 1. Area $3\pi$.
+
+**Only the setup.** $T(u,v)=(\cos u,\;3v,\;u+\sin v)$. $T_u=(-\sin u,\,0,\,1)$, $T_v=(0,\,3,\,\cos v)$. Cross product: $(-3,\;\sin u\cos v,\;-3\sin u)$. Length: $\sqrt{9+\sin^2u\cos^2v+9\sin^2u}$.
+
+@anim um4l11_sphere | **Watch it move: the area of a sphere.** | The unit sphere is covered from the north pole down. The covered area counts up to 4 pi, and grows fastest at the equator
+
+?? $T(u,v)=(u,\,2v,\,2u)$ for $0<u<v$, $0<v<3$. Set up the area.
+=> $(1,0,2)\times(0,2,0)=(-4,0,2)$, length $2\sqrt5$. $\int_0^3\int_0^v2\sqrt5\,du\,dv$ (it is $9\sqrt5$).
+
+## Step 4. The doughnut
+
+For the torus, $\left|\vec r_s\times\vec r_t\right|=a\,(b+a\cos s)$, as you saw in lesson 4.10.
+
+$$ \int_0^{2\pi}\int_0^{2\pi}a\,(b+a\cos s)\,ds\,dt=4\pi^2ab
+
+The part with $\cos s$ gives 0 over a full turn. Read the result as $2\pi a\cdot2\pi b$: circumference of the tube times length of its middle line. For $b=5$, $a=2$: $40\pi^2\approx395$.
+
+?? You make the tube twice as thick, same $b$. What happens to the area?
+=> It doubles.
+
+## Step 5. A function on the surface
+
+$$ \iint_Sf\,dS=\iint_Rf\bigl(\vec r(u,v)\bigr)\left|\vec r_u\times\vec r_v\right|du\,dv
+
+**Example, a sphere.** $f=z^2$ on the sphere with radius 2. $z=2\cos\varphi$, $dS=4\sin\varphi\,d\varphi\,d\theta$:
+
+$2\pi\int_0^\pi4\cos^2\varphi\cdot4\sin\varphi\,d\varphi=32\pi\cdot\frac23=\frac{64\pi}3$.
+
+**A check with symmetry.** On this sphere $x^2+y^2+z^2=4$. The three squares have the same average, $\frac43$. Times the area $16\pi$: $\frac{64\pi}3$. Correct.
+
+**Example, a graph.** $f=x$ on $z=x^2+2y$, $0\le x\le1$, $0\le y\le1$. $\vec r_u\times\vec r_v=(-2u,-2,1)$, length $\sqrt{4u^2+5}$. $\int_0^1\int_0^1u\sqrt{4u^2+5}\,du\,dv\approx1.32$, the integral of the warm-up.
+
+?? $f=5$ on a surface with the area 12. $\iint_Sf\,dS$?
+=> 60.
+
+## Step 6. A body with several faces
+
+A cylinder with radius 1 stands on the floor. On top it is cut off by the slanted plane $z=2-x$. Find $\iint_Sz\,dS$ over the whole outside.
+
+@fig cut | A cylinder on the floor, cut off on top by a slanted plane. Its three parts are bottom, side and lid.
+
+**Bottom.** $z=0$ everywhere. The integral is 0.
+
+**Side.** $\vec r=(\cos\theta,\sin\theta,z)$, factor 1, $0\le z\le2-\cos\theta$. $\int_0^{2\pi}\frac12(2-\cos\theta)^2\,d\theta=\frac12(8\pi+\pi)=\frac{9\pi}2$.
+
+**Lid.** $\vec r=(r\cos\theta,\,r\sin\theta,\,2-r\cos\theta)$. The factor is $\sqrt2\,r$. $\sqrt2\int_0^{2\pi}\int_0^1(2-r\cos\theta)\,r\,dr\,d\theta=2\sqrt2\,\pi$.
+
+Together: $\frac{9\pi}2+2\sqrt2\,\pi\approx23.0$.
+
+?? Why is the lid larger than the bottom, although it lies exactly above it?
+=> It is slanted. The factor $\sqrt2$ is the slope: a step of 1 to the side is also a step of 1 down.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| tiny piece | $dS=\left|\vec r_u\times\vec r_v\right|du\,dv$ |
+| area | integral of the factor alone |
+| function on $S$ | $f(\vec r(u,v))$ times the factor |
+| sphere | $R^2\sin\varphi\,d\varphi\,d\theta$ |
+| cylinder | $R\,d\theta\,dz$ |
+| torus | $a\,(b+a\cos s)\,ds\,dt$ |
+| several faces | add |
+
+## Check yourself
+
+1. Sphere $R=2$, $\theta=0$, $\varphi=\frac\pi3$. The outward normal vector $\vec N$.
+=> $4\cdot\frac{\sqrt3}2\left(\frac{\sqrt3}2,\,0,\,\frac12\right)=(3,\,0,\,\sqrt3)$.
+
+2. Sphere $R=3$, $\theta=\pi$, $\varphi=\frac\pi2$. The inward one.
+=> Outward: $9\,(-1,0,0)$. Inward: $(9,0,0)$.
+
+3. Cylinder $R=4$, $\theta=\frac\pi3$, outward.
+=> $(2,\,2\sqrt3,\,0)$.
+
+4. Plane $\vec r=(x,\;y-x,\;2y)$. Choose all normal vectors. (a) $(-2,-2,1)$. (b) $(2,2,-1)$. (c) $(2,-2,1)$. (d) $(1,1,2)$.
+=> $(1,-1,0)\times(0,1,2)=(-2,-2,1)$. (a) and (b).
+
+5. $T(u,v)=(3,\;u+v,\;u-v)$, $0<u<1$, $0<v<5$. Area?
+=> $(0,1,1)\times(0,1,-1)=(-2,0,0)$. $2\cdot5=10$.
+
+6. $T(u,v)=(2\cos u,\,2\sin u,\,3v)$, $0<u<\pi$, $0<v<1$. Area?
+=> Length 6. $6\pi$. It is half of a can with radius 2 and height 3.
+
+7. $T(u,v)=(u^2,\;v,\;u+v)$. Set up the factor.
+=> $(2u,0,1)\times(0,1,1)=(-1,\,-2u,\,2u)$. $\sqrt{1+8u^2}$.
+
+8. The area of the torus with $b=3$, $a=2$.
+=> $24\pi^2\approx237$.
+
+9. $\iint_Sx^2\,dS$ on the sphere with radius 1.
+=> Average $\frac13$, area $4\pi$: $\frac{4\pi}3$.
+
+10. $f=z$ on the side of a can, radius 2, height 3.
+=> $\int_0^{2\pi}\int_0^3z\cdot2\,dz\,d\theta=2\pi\cdot9=18\pi$.
+
+11. $f=y$ on the plane piece $z=2x+2y$, $0\le x,y\le1$.
+=> $(-2,-2,1)$, length 3. $3\cdot\frac12=1.5$.
+
+12. A thin shell, a sphere with radius 10 cm, has 0.2 grams per square cm. Its mass?
+=> $0.2\cdot400\pi=80\pi\approx251$ grams.
+
+13. Find the mistake. “The area of $T(u,v)$ with $T_u\times T_v=(1,2,2)$ on a sheet with area 4: $4\cdot(1+2+2)=20$.”
+=> The length is $\sqrt{1+4+4}=3$: area 12.
+
+14. Find the mistake. “On a sphere with radius 2, $dS=\sin\varphi\,d\varphi\,d\theta$.”
+=> $R^2=4$ is missing.
+
+15. **Mixed review (lesson 4.8).** For a flat map $(x(u,v),\,y(u,v),\,0)$, what is $\left|\vec r_u\times\vec r_v\right|$?
+=> $\left|\det J\right|$. Change of variables is the flat case of a surface integral.
+
+**Ready for the practice sets?** Two sets: **Find area elements** and **Surface integrals to find surface area**. The videos compute the doughnut, a sphere, a graph and a cut cylinder with all steps, about two hours in total. Watch one of the four groups fully, and only the beginnings of the others if your time is short.

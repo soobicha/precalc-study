@@ -1,0 +1,263 @@
+=== quiz1 | Practice quiz 1 (lessons 1 and 2) | Tangent planes and quadratic approximations | m3-2 | m3-1 m3-2
+> Eight questions on lessons 1 and 2. Make a small table first: value, slopes, second derivatives.
+? Tangent plane
+What is the tangent plane of $f(x,y)=x^2+xy$ at $(1,2)$?
++ $z=3+4(x-1)+(y-2)$
+- $z=3+4x+y$
+- $z=4(x-1)+(y-2)$
+- $z=3+(2x+y)(x-1)+x(y-2)$
+* Value 3. Slopes at the point?
+= $f_x=2x+y=4$, $f_y=x=1$ at $(1,2)$. In the last option the slopes aren't numbers.
+! V=lambda *q:Matrix(q); veq=lambda p,q:[eq(i,j) for i,j in zip(p,q)]; gr=lambda f,*v:Matrix([diff(f,k) for k in v]); at=lambda e,**k:e.subs({Symbol(a,real=True):b for a,b in k.items()}); Q=Rational; it=lambda f,*b:integrate(f,*b); sp=lambda r,p=symbols('t',real=True):sqrt(simplify(sum(diff(c,p)**2 for c in r))); at2=lambda f,r:sympify(f).subs({x:r[0],y:r[1]},simultaneous=True); t=symbols('t',real=True); SI=lambda f,r,a,b:it(simplify(at2(f,r)*sp(r)),(t,a,b)); VI=lambda F,r,a,b:it(expand(sum(at2(p,r)*diff(c,t) for p,c in zip(F,r))),(t,a,b)); FL=lambda F,r,a=0,b=2*pi:it(expand(at2(F[0],r)*diff(r[1],t)-at2(F[1],r)*diff(r[0],t)),(t,a,b)); NI=lambda f,a,b:Integral(f,(t,a,b)).evalf(8); x,y,z,u,v,r,th,ph=symbols('x y z u v r theta phi',real=True); P2=lambda f,R=(0,1),T=(0,2*pi):it(simplify(f)*r,(r,*R),(th,*T)); J2=lambda X,Y,a=u,b=v:simplify(diff(X,a)*diff(Y,b)-diff(X,b)*diff(Y,a)); EQ=lambda a,b:eq(simplify(a-b),0); cr=lambda r,a=u,b=v:simplify(V(*r).diff(a).cross(V(*r).diff(b))); LN=lambda w:sqrt(simplify(w.dot(w))); s_,a_,b_=symbols('s a b',positive=True); TT=lambda b,a:((b+a*cos(u))*cos(v),(b+a*cos(u))*sin(v),a*sin(u)); SA=lambda r,U,W,a=u,b=v:it(simplify(LN(cr(r,a,b))),(a,*U),(b,*W)); on=lambda F,r:V(*F).subs(dict(zip((x,y,z),r)),simultaneous=True); FX=lambda F,r,U,W,a=u,b=v:it(expand(on(F,r).dot(cr(r,a,b))),(a,*U),(b,*W)); SPH=lambda R:(R*sin(ph)*cos(th),R*sin(ph)*sin(th),R*cos(ph)); rho=symbols('rho',positive=True); crl=lambda F:V(diff(F[2],y)-diff(F[1],z),diff(F[0],z)-diff(F[2],x),diff(F[1],x)-diff(F[0],y)); dv=lambda F:diff(F[0],x)+diff(F[1],y)+diff(F[2],z); W3=lambda F,r,a=0,b=2*pi:it(simplify(expand(on(F,r).dot(V(*r).diff(t)))),(t,a,b)); GG=lambda F,X,Y:it(diff(F[1],x)-diff(F[0],y),(y,*Y),(x,*X)); PG=lambda *p:sum(p[i][0]*p[(i+1)%len(p)][1]-p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p)))/S(2); BX=lambda f,X,Y,Z:it(f,(x,*X),(y,*Y),(z,*Z)); BL=lambda f,R=1:it(simplify(at3(f)*rho**2*sin(ph)),(rho,0,R),(ph,0,pi),(th,0,2*pi)); at3=lambda f:sympify(f).subs({x:rho*sin(ph)*cos(th),y:rho*sin(ph)*sin(th),z:rho*cos(ph)},simultaneous=True); fq=x**2+x*y; eq(fq.subs({x:1,y:2}),3); veq(gr(fq,x,y).subs({x:1,y:2}),(4,1))
+? Estimate
+$f(3,1)=10$, $f_x(3,1)=2$, $f_y(3,1)=-5$. Estimate $f(3.1,\,1.2)$.
+A 9.2
+* Two steps: $0.1$ and $0.2$.
+= $10+2\cdot0.1-5\cdot0.2=9.2$.
+! near(10+.2-1,9.2,1e-9)
+? A level plane
+The tangent plane at a point is $z=7$. What do you know about the point?
++ Both partial derivatives are 0 there.
+- $f$ has a maximum there.
+- $f$ is constant.
+- $f$ is 0 there.
+* What are the slopes of this plane?
+= Level means slopes 0. It can be a peak, a valley or a saddle.
+? A surface given by an equation
+Which vector is perpendicular to the surface $x^2+y^2+z^2=14$ at $(1,2,3)$?
++ $(2,\,4,\,6)$
+- $(1,\,4,\,9)$
+- $(3,\,2,\,1)$
+- $(2,\,2,\,2)$
+* The gradient of the left side.
+= $(2x,2y,2z)=(2,4,6)$. It points along the radius.
+! eq(1+4+9,14)
+? Hessian
+What is the Hessian matrix of $f(x,y)=x^3+2xy^2$ at $(1,3)$?
++ $\begin{pmatrix}6&12\\12&4\end{pmatrix}$
+- $\begin{pmatrix}21&12\\12&4\end{pmatrix}$
+- $\begin{pmatrix}6&4\\4&12\end{pmatrix}$
+- $\begin{pmatrix}3&12\\12&2\end{pmatrix}$
+* $f_{xx}=6x$, $f_{xy}=4y$, $f_{yy}=4x$.
+= Put in $x=1$, $y=3$.
+! eq((hessian(x**3+2*x*y**2,(x,y)).subs({x:1,y:3})-Matrix([[6,12],[12,4]])).norm(),0)
+? Quadratic approximation
+$f(0,0)=1$, $\nabla f(0,0)=(2,0)$, $f_{xx}=4$, $f_{xy}=3$, $f_{yy}=-2$ at $(0,0)$. What is the quadratic approximation there?
++ $1+2x+2x^2+3xy-y^2$
+- $1+2x+4x^2+3xy-2y^2$
+- $1+2x+2x^2+\frac32xy-y^2$
+- $1+2x+2x^2+6xy-y^2$
+* The pure terms get $\frac12$. The mixed one?
+= $\frac12\cdot4x^2+3xy+\frac12\cdot(-2)y^2$. The mixed term appears twice, so its $\frac12$ cancels.
+! qq=1+2*x+2*x**2+3*x*y-y**2; eq(diff(qq,x,2),4); eq(diff(qq,x,y),3); eq(diff(qq,y,2),-2)
+? As a matrix
+Which matrix belongs to the quadratic form $5x^2+8xy-y^2$?
++ $\begin{pmatrix}5&4\\4&-1\end{pmatrix}$
+- $\begin{pmatrix}5&8\\8&-1\end{pmatrix}$
+- $\begin{pmatrix}5&8\\0&-2\end{pmatrix}$
+- $\begin{pmatrix}10&8\\8&-1\end{pmatrix}$
+* The mixed term is shared by two places.
+= $8xy=4xy+4yx$.
+! eq((Matrix([[x,y]])*Matrix([[5,4],[4,-1]])*Matrix([x,y]))[0]-(5*x**2+8*x*y-y**2),0)
+? Which one is better?
+Near $(a,b)$, which of these agree between $f$ and its quadratic approximation $q$ at $(a,b)$? Choose all.
++ the value
++ both first partial derivatives
++ all second partial derivatives
+- all third partial derivatives
+* What was put into the formula?
+= $q$ is made so that everything up to the second derivatives is the same.
+=== quiz2 | Practice quiz 2 (lessons 3 and 4) | Maxima, minima, saddles and gradient descent | m3-4 | m3-3 m3-4
+> Eight questions on lessons 3 and 4.
+? Critical points
+How many critical points does $f(x,y)=x^3-12x+y^2-4y$ have?
+A 2
+* $3x^2-12=0$ and $2y-4=0$.
+= $x=\pm2$, $y=2$: the points $(2,2)$ and $(-2,2)$.
+! eq(3*4-12,0)
+? Don't divide
+What are all critical points of $f(x,y)=x^2y-y^2$? (For $f_x=2xy=0$ and $f_y=x^2-2y=0$.)
++ only $(0,0)$
+- $(0,0)$ and $(2,2)$
+- $(0,0)$ and $(1,\frac12)$
+- none
+* From the first equation: $x=0$ or $y=0$. Go through both cases.
+= $x=0$ gives $y=0$. $y=0$ gives $x=0$. In both cases it is the origin.
+! eq(diff(x**2*y-y**2,x),2*x*y)
+? Classify
+At a critical point, $f_{xx}=-3$, $f_{yy}=-5$, $f_{xy}=2$. What is it?
++ a local maximum
+- a local minimum
+- a saddle point
+- The test says nothing.
+* $D=f_{xx}f_{yy}-f_{xy}^2$.
+= $D=15-4=11>0$, and $f_{xx}<0$: curved down in every direction.
+! eq(15-4,11)
+? Classify again
+At a critical point, $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=-4$. What is it?
++ a saddle point
+- a local minimum
+- a local maximum
+- The test says nothing.
+* Both pure derivatives are positive, but look at $D$.
+= $D=6-16=-10<0$. Along a diagonal it curves down.
+! eq(6-16,-10)
+? A whole problem
+$f(x,y)=x^2+xy+y^2-3x$ has exactly one critical point. What is it, and of which kind?
++ $(2,-1)$, a local minimum
+- $(2,-1)$, a saddle point
+- $(1,1)$, a local minimum
+- $(\frac32,0)$, a local minimum
+* $2x+y=3$ and $x+2y=0$.
+= $x=-2y$, so $-3y=3$: $y=-1$, $x=2$. $D=2\cdot2-1=3>0$, $f_{xx}=2>0$.
+! crq=solve([2*x+y-3,x+2*y],[x,y]); eq(crq[x],2); eq(crq[y],-1)
+? One step
+$f(x,y)=x^2+3y^2$. You start at $(4,1)$ with the learning rate $\alpha=0.1$. Where are you after one step of gradient descent?
++ $(3.2,\;0.4)$
+- $(4.8,\;1.6)$
+- $(3.6,\;0.7)$
+- $(3.9,\;0.9)$
+* $\nabla f(4,1)=(8,6)$.
+= $(4,1)-0.1\cdot(8,6)=(3.2,0.4)$.
+! near(4-.8,3.2,1e-9); near(1-.6,.4,1e-9)
+? Too large
+For $f(x)=x^2$, one step of gradient descent is $x_{\text{new}}=x-2\alpha x$. What happens with $\alpha=1.1$?
++ The point jumps to the other side and gets farther away with each step.
+- It converges fast.
+- It converges, but slowly.
+- It arrives at 0 in one step.
+* Which factor is multiplied in every step?
+= $1-2.2=-1.2$: the sign changes and the distance grows by 20 percent each time. One step would be enough for $\alpha=0.5$.
+? What can stop it?
+Where can gradient descent stop, or almost stop, without having found the lowest point of all? Choose all.
++ in a local minimum
++ near a saddle point
++ on a very flat plateau
+- on a steep slope
+* The step is $\alpha\cdot|\nabla f|$.
+= Where the gradient is nearly 0, the steps are tiny.
+=== test | Unit 3 practice test (all 6 lessons) | Approximation, extrema, gradient descent, Lagrange multipliers | m3-6 | m3-1 m3-2 m3-3 m3-4 m3-5 m3-6
+> Sixteen questions. Take about 35 minutes.
+? Tangent plane
+$f(x,y)=\dfrac xy$. Which is the tangent plane at $(6,2)$?
++ $z=3+\frac12(x-6)-\frac32(y-2)$
+- $z=3+\frac12(x-6)+\frac32(y-2)$
+- $z=3+\frac12(x-6)-3(y-2)$
+- $z=\frac12(x-6)-\frac32(y-2)$
+* $f_y=-\frac x{y^2}$.
+= $f=3$, $f_x=\frac1y=\frac12$, $f_y=-\frac64=-\frac32$.
+! veq(gr(x/y,x,y).subs({x:6,y:2}),(Q(1,2),-Q(3,2)))
+? Estimate
+Use the linear approximation of $\sqrt{x^2+y^2}$ at $(3,4)$ to estimate $\sqrt{3.1^2+3.9^2}$.
+A 4.98
+* The slopes at $(3,4)$ are $0.6$ and $0.8$.
+= $5+0.6\cdot0.1-0.8\cdot0.1=4.98$. (A calculator says 4.982.)
+! near(5+.06-.08,4.98,1e-9); near(sqrt(3.1**2+3.9**2),4.982,1e-4)
+? Second derivatives
+$f(x,y)=\sin(x)\,e^y$. What is the Hessian at $(0,0)$?
++ $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+- $\begin{pmatrix}1&0\\0&1\end{pmatrix}$
+- $\begin{pmatrix}0&0\\0&0\end{pmatrix}$
+- $\begin{pmatrix}-1&1\\1&1\end{pmatrix}$
+* $f_{xx}=-\sin x\,e^y$, $f_{xy}=\cos x\,e^y$, $f_{yy}=\sin x\,e^y$.
+= At 0 the sine is 0 and the cosine is 1.
+! eq((hessian(sin(x)*exp(y),(x,y)).subs({x:0,y:0})-Matrix([[0,1],[1,0]])).norm(),0)
+? Quadratic
+What is the quadratic approximation of $e^{x}\cos y$ at $(0,0)$?
++ $1+x+\frac12x^2-\frac12y^2$
+- $1+x+x^2-y^2$
+- $1+x+\frac12x^2+\frac12y^2$
+- $1+x+y+\frac12x^2-\frac12y^2$
+* $f_{xx}=1$, $f_{yy}=-1$, $f_{xy}=0$ at the origin.
+= The slope in the $y$-direction is $-\sin0=0$.
+! fq=exp(x)*cos(y); eq(diff(fq,x,2).subs({x:0,y:0}),1); eq(diff(fq,y,2).subs({x:0,y:0}),-1); eq(diff(fq,x,y).subs({x:0,y:0}),0)
+? Find it
+$f(x,y)=x^2+y^2-6x+2y$. At which point is it lowest?
++ $(3,-1)$
+- $(-3,1)$
+- $(6,-2)$
+- $(3,1)$
+* Both partial derivatives are 0.
+= $2x-6=0$ and $2y+2=0$.
+? Saddle
+Which function has a saddle point at the origin? Choose all.
++ $xy$
++ $x^2-4y^2$
+- $x^2+4y^2$
+- $-x^2-y^2$
+* Is there a direction up and a direction down?
+= $xy$ goes up along $y=x$ and down along $y=-x$.
+! eq(0*0-1,-1)
+? Two critical points
+$f(x,y)=x^3-3x+y^2$. Which sentence is right?
++ $(1,0)$ is a local minimum, $(-1,0)$ is a saddle point.
+- Both are local minima.
+- $(1,0)$ is a local minimum, $(-1,0)$ is a local maximum.
+- $(1,0)$ is a saddle point, $(-1,0)$ is a local minimum.
+* $f_{xx}=6x$, $f_{yy}=2$, $f_{xy}=0$.
+= $D=12x$: positive at $x=1$, negative at $x=-1$.
+! eq(diff(x**3-3*x,x).subs(x,1),0); eq(diff(x**3-3*x,x).subs(x,-1),0)
+? D is 0
+$D=0$ at a critical point. What do you conclude?
++ The test says nothing. You must look at the function itself.
+- It is a saddle point.
+- It is a minimum.
+- It isn't a critical point.
+* Compare $x^4+y^4$ and $x^4-y^4$ at the origin.
+= Both have $D=0$. One has a minimum, the other a saddle.
+? Gradient descent
+$f(x,y)=x^2+y^2$. After each step with $\alpha=0.25$, the point is multiplied by a factor. Which one?
+A 0.5
+* $x-\alpha\cdot2x$.
+= $1-0.5=0.5$: every step halves the distance to the minimum.
+! eq(1-2*Q(1,4),Q(1,2))
+? A narrow valley
+Gradient descent zigzags in a long narrow valley. What does the Hessian look like there?
++ One curvature is much larger than the other.
+- Both curvatures are 0.
+- Both curvatures are equal.
+- One curvature is negative.
+* Steep walls, flat ground.
+= The step size must be small for the steep direction, and then it is too small for the flat one.
+? The condition
+You look for the largest value of $f$ on the curve $g(x,y)=c$. What is true at the best point (with $\nabla g\neq\vec0$)?
++ $\nabla f$ is parallel to $\nabla g$.
+- $\nabla f=\vec0$.
+- $\nabla f$ is perpendicular to $\nabla g$.
+- $\nabla g=\vec0$.
+* The contour line of $f$ only touches the curve.
+= Two curves that touch have the same perpendicular direction: $\nabla f=\lambda\nabla g$.
+? Lagrange
+What is the largest value of $xy$ under the condition $2x+y=12$?
+A 18
+* $y=2\lambda$ and $x=\lambda$.
+= So $y=2x$, $4x=12$, $x=3$, $y=6$: 18.
+! eq(3*6,18); eq(2*3+6,12); eq(diff(x*(12-2*x),x).subs(x,3),0)
+? On a circle
+What are the largest and the smallest value of $f(x,y)=3x+4y$ on $x^2+y^2=1$?
++ $5$ and $-5$
+- $7$ and $-7$
+- $4$ and $3$
+- $5$ and $0$
+* The best direction is that of $\nabla f$.
+= $\nabla f=(3,4)$ has the length 5. At $\left(\frac35,\frac45\right)$ the value is $\frac{9+16}5=5$, on the other side $-5$.
+! eq(Q(9+16,5),5)
+? The price
+The best result under the budget 200 is 5000, with $\lambda=12$. Estimate the best result under the budget 203.
+A 5036
+* $\lambda$ says how much the result grows per unit of budget.
+= $5000+3\cdot12=5036$.
+! eq(5000+36,5036)
+? The Lagrangian
+$\mathcal L(x,y,\lambda)=f(x,y)-\lambda\left(g(x,y)-c\right)$. What does $\dfrac{\partial\mathcal L}{\partial\lambda}=0$ say?
++ $g(x,y)=c$, the constraint
+- $f(x,y)=0$
+- $\nabla f=\lambda\nabla g$
+- $\lambda=0$
+* Take the derivative, $x$ and $y$ stand still.
+= $-(g-c)=0$. The other two equations say that the gradients are parallel.
+? Candidates
+The equations of Lagrange have four solutions with the values $f=2,\;7,\;-3,\;7$ on a closed curve. What is the largest value of $f$ on the curve?
+A 7
+* Compare.
+= The largest of the candidates. It is reached at two points.

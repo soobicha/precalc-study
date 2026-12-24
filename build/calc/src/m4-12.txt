@@ -1,0 +1,168 @@
+Calculus 3, unit 4, lesson 12 from scratch: surface integrals, second pass
+The same integrals once more, with a fixed plan, a shortcut for graphs, and ways to check the result without computing it twice.
+
+The one idea behind the whole lesson: **five steps, always the same: map, two derivatives, cross product, length, double integral. And before you start, ask what size the answer should have.**
+
+**Where you will use this.** In practice a computer does the integral. Your part is the setup and the judgment whether the number can be right.
+
+@fig shadow | A slanted square over its shadow on the floor. The steeper it stands, the larger it is compared with the shadow.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is $dS$ in words?
+
+(b) $z=3x+4y$. Find a normal vector.
+
+(c) The area of a sphere with radius $R$?
+
+(d) Compute $\int_0^{2\pi}\int_0^1r\sqrt{1+4r^2}\,dr\,d\theta$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) The area of a tiny piece of the surface: $\left|\vec r_u\times\vec r_v\right|du\,dv$. See lesson 4.11.
+=> (b) $(-3,-4,1)$. See lesson 4.10.
+=> (c) $4\pi R^2$.
+=> (d) $2\pi\cdot\frac18\cdot\frac23\left(5^{3/2}-1\right)=\frac\pi6(5\sqrt5-1)\approx5.33$. See lesson 4.6 and Calculus 1, 6.13.
+
+## Step 1. The plan
+
+1. **Map:** $\vec r(u,v)$ and its bounds.
+2. **Two derivatives:** $\vec r_u$ and $\vec r_v$.
+3. **Cross product.**
+4. **Length.** Look for $\cos^2+\sin^2=1$ before you multiply out.
+5. **Double integral,** with $f(\vec r(u,v))$ if there is a function.
+
+**Example.** $\vec r(t,s)=(t^2,\,ts,\,s)$, $0\le t\le1$, $0\le s\le2$. $\vec r_t=(2t,\,s,\,0)$, $\vec r_s=(0,\,t,\,1)$. Cross product $(s,\,-2t,\,2t^2)$. Length $\sqrt{s^2+4t^2+4t^4}$. The area is $\int_0^2\int_0^1\sqrt{s^2+4t^2+4t^4}\,dt\,ds\approx3.43$, by computer. Most surface integrals end like this. The setup is the mathematics.
+
+?? In which step does the function $f$ come in?
+=> Only in the last one. Steps 1 to 4 describe the surface and can be reused for every $f$.
+
+## Step 2. The shortcut for graphs
+
+For $z=f(x,y)$ the cross product is always $(-f_x,-f_y,1)$. So:
+
+$$ dS=\sqrt{1+f_x^2+f_y^2}\;dx\,dy
+
+**Example.** The bowl $z=x^2+y^2$ up to the height 1. $\sqrt{1+4x^2+4y^2}$ over the unit disk. In polar coordinates: $\int_0^{2\pi}\int_0^1\sqrt{1+4r^2}\;r\,dr\,d\theta\approx5.33$, the warm-up. The disk itself has the area 3.14.
+
+**Meaning.** The factor is 1 for a level surface and grows with the slope. $\sqrt{f_x^2+f_y^2}$ is the length of the gradient, so the factor is $\sqrt{1+|\nabla f|^2}$.
+
+@anim um4l12_tilt | **Watch it move: same shadow, more area.** | A plate over a fixed square is tilted. The slope grows from 0 to 2, the area from 1 to 2.24
+
+?? The roof $z=5-\frac34x$ over a house with a floor of 80 square meters. How large is the roof?
+=> Factor $\sqrt{1+\frac9{16}}=\frac54$. 100 square meters.
+
+## Step 3. A torus, step by step
+
+The article uses the torus with $b=3$ and $a=1$. Here is $b=4$, $a=1$.
+
+1. Call $w=4+\cos s$. Then $\vec r=(w\cos t,\;w\sin t,\;\sin s)$.
+2. $\vec r_t=(-w\sin t,\;w\cos t,\;0)$, $\vec r_s=(-\sin s\cos t,\;-\sin s\sin t,\;\cos s)$.
+3. Take the common factor $w$ out of $\vec r_t$ first. $\vec r_t\times\vec r_s=w\,(\cos t\cos s,\;\sin t\cos s,\;\sin s)$.
+4. The bracket has the length 1. So the length is $4+\cos s$.
+5. $\int_0^{2\pi}\int_0^{2\pi}(4+\cos s)\,ds\,dt=16\pi^2\approx158$.
+
+!! Take out common factors before the cross product. | It is allowed, because the cross product is linear in each factor. It saves most of the work, and most of the mistakes.
+
+?? Why may you leave out the bars in $|4+\cos s|$?
+=> $4+\cos s$ is at least 3, never negative.
+
+## Step 4. A function on a sphere
+
+$f=(x-1)^2+z$ on the sphere with radius 2, $S$: use symmetry before computing.
+
+- Multiply out: $x^2-2x+1+z$.
+- $x$ and $z$ are odd: for each point there is one opposite. Their integrals are 0.
+- $x^2$ has the average $\frac{R^2}3=\frac43$.
+- 1 has the average 1.
+
+Area $16\pi$. Result: $16\pi\cdot\frac73=\frac{112\pi}3\approx117$.
+
+With the five steps you get the same, with $dS=4\sin\varphi\,d\varphi\,d\theta$. The article does this for a similar function.
+
+?? $\iint_S(xy+3)\,dS$ on the unit sphere?
+=> $xy$ gives 0, by symmetry. $3\cdot4\pi=12\pi$.
+
+## Step 5. A surprise on the sphere
+
+Cut a sphere into slices of the same height, like an orange. Which slice has the most peel?
+
+All the same. The peel between $\varphi_1$ and $\varphi_2$ is $2\pi R^2(\cos\varphi_1-\cos\varphi_2)$, and $R(\cos\varphi_1-\cos\varphi_2)$ is just the height $h$ of the slice.
+
+$$ \text{area of a zone}=2\pi R\,h
+
+@fig zones | A sphere cut into four slices of equal height. The top slice is small but slanted, the middle slice is wide but steep. All four have the same surface.
+
+Near the pole the ring is short but lies flat, at the equator it is long but stands upright. Both effects cancel exactly. This gives a good way to choose random points on a sphere: choose $z$ evenly between $-R$ and $R$, and $\theta$ evenly.
+
+?? What part of the earth's surface lies north of $30°$ latitude?
+=> $z=R\sin30°=\frac R2$. The height of the cap is $\frac R2$, out of $2R$. One quarter.
+
+## Step 6. Check the size
+
+Three quick tests for your result:
+
+- The area of a graph is at least the area of its shadow.
+- $\iint_Sf\,dS$ lies between (smallest $f$) times area and (largest $f$) times area.
+- Double all lengths: the area must become 4 times as large.
+
+?? Someone finds 2.9 for the area of the bowl in Step 2. Possible?
+=> No. The shadow is a disk with the area $\pi\approx3.14$, and the bowl must be larger.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| plan | map, derivatives, cross product, length, integral |
+| graph | $dS=\sqrt{1+f_x^2+f_y^2}\,dx\,dy$ |
+| sphere, symmetry | odd functions give 0, $x^2$ averages $\frac{R^2}3$ |
+| zone of a sphere | $2\pi Rh$ |
+| check | shadow, smallest and largest value, doubling |
+
+## Check yourself
+
+1. The area of $z=2x+2y$ over the square $0\le x,y\le3$.
+=> Factor 3. Area 27.
+
+2. The area of the cone $z=\sqrt{x^2+y^2}$ up to $z=2$.
+=> The gradient has the length 1, factor $\sqrt2$. $4\pi\sqrt2\approx17.8$.
+
+3. The area of $z=x^2+y^2$ up to $z=4$.
+=> $\frac\pi6\left(17^{3/2}-1\right)\approx36.2$.
+
+4. Set up the area of $z=\sin x\cos y$ over a region $D$.
+=> $\iint_D\sqrt{1+f_x^2+f_y^2}\;dx\,dy$ with $f_x^2=\cos^2x\cos^2y$ and $f_y^2=\sin^2x\sin^2y$.
+
+5. $\vec r=(u,\;uv,\;v)$. Find the factor.
+=> $(1,v,0)\times(0,u,1)=(v,\,-1,\,u)$. $\sqrt{1+u^2+v^2}$.
+
+6. The area of the torus with $b=2$, $a=\frac12$.
+=> $4\pi^2\approx39.5$.
+
+7. $\iint_S(x^2+y^2)\,dS$ on the sphere with radius 1.
+=> $2\cdot\frac13\cdot4\pi=\frac{8\pi}3$.
+
+8. $\iint_S(z+2)\,dS$ on the sphere with radius 3.
+=> $0+2\cdot36\pi=72\pi$.
+
+9. The average height $z$ on the upper half of the unit sphere.
+=> By the zones, all heights are equally frequent: $\frac12$.
+
+10. A cap of a ball with radius 6 is 2 high. Its curved area?
+=> $2\pi\cdot6\cdot2=24\pi$.
+
+11. A surface has the area 10, and $2\le f\le5$ on it. What can you say about $\iint_Sf\,dS$?
+=> Between 20 and 50.
+
+12. A model of a statue is made 3 times as large. How much more paint is needed?
+=> 9 times.
+
+13. Choose all functions whose integral over the sphere $x^2+y^2+z^2=1$ is 0. (a) $x$. (b) $x^2$. (c) $x^3$. (d) $yz$.
+=> (a), (c), (d).
+
+14. Find the mistake. “$z=4x$ over a square with side 1: $dS=(1+4)\,dx\,dy$, area 5.”
+=> $\sqrt{1+16}=\sqrt{17}\approx4.12$.
+
+15. **Mixed review (unit 2, lesson 2).** How are $|\nabla f|$ and the steepest slope of the surface connected?
+=> They are the same number. So the factor $\sqrt{1+|\nabla f|^2}$ depends only on the steepest slope.
+
+**Ready for the articles?** Four articles: **Surface area integrals**, **Surface area example** (the torus), **Surface integrals** and **Surface integral example** (a sphere). After this lesson comes a quiz.

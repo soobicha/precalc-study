@@ -1,0 +1,69 @@
+unit: The great theorems. Green, Stokes and Gauss: what is added up inside equals what happens at the edge.
+use: Balance equations for heat, blood flow and probability come from here. The equation behind image generators that turn noise into pictures is one of them.
+care: The formulas are short, the conditions and directions are the work. Mark in every task: closed or not, which way around, which side. The proofs (lessons 9 to 11) are for reading, no exercise asks for them.
+@m5-1
+can: say divergence and curl as limits | check a limit with a small circle | say what “per area” and “per volume” mean here
+need: m2-9: divergence | m2-10: curl | m4-4: flux and circulation in the plane
+go: O S1 P1 S2 P2 S3* / S4 P4 S5 P3* P5* S6 C
+slip: Divide by the area before the circle shrinks. The flux alone goes to 0.
+done: you explain 3 + ¾r² and why the answer is 3.
+@m5-2
+can: check the words closed, simple and connected | change a line integral into a double integral and back | say when the theorem isn't applicable
+need: m2-10: curl in the plane | m4-3: line integrals | m4-5: double integrals
+go: O S1 P1 S2 S3* V1* V2* / S4 V3 V4 S5 P2 S6 C
+slip: Q by x minus P by y, and the walk is counterclockwise.
+done: you find a missing P or Q when the double integral is given.
+@m5-3
+can: choose the easier side | find an area by walking around it | treat a region with a hole
+need: m5-2: Green's theorem
+go: O S1 P1 S2 S3 S4 P2 S5 S6 C
+slip: Clockwise gives a negative area.
+done: you find the area of a triangle from its three corners.
+@m5-4
+can: write a flux with dx and dy | use the divergence form of Green's theorem | choose the right form
+need: m5-2: Green's theorem | m4-4: flux across a curve
+go: O S1 V1 S2 S3 V2 V3* / S4 S5 P1 S6 C
+slip: In the normal form the parts change places, and one gets a minus.
+done: you find the flux of (3x, 5y) out of a region from its area alone.
+@m5-5
+can: find the boundary curve of a surface | give it the right direction | use Stokes' theorem both ways
+need: m2-10: curl in space | m4-13: flux in space | m5-2: Green's theorem
+go: O S1 V1 V2* S2 S3 V3 V4 P1 / S4 V5 S5 V6 V7 V8* V9* / S6 P2 V10* V11* C
+slip: The radius of the edge isn't the radius of the sphere.
+done: you say for a dome and for an open pot which way the edge goes, with a reason.
+@m5-6
+can: exchange a surface for an easier one with the same edge | test whether a field is a curl | name the common pattern of all theorems
+need: m5-5: Stokes' theorem
+go: O S1 P1 S2 S3 S4 P2 S5 P3 C
+slip: The exchange works only for the flux of a curl.
+done: you find the flux of a curl through a dome with a flat disk, in two lines.
+@m5-7
+can: change a flux out of a body into a triple integral and back | say when the theorem doesn't apply | close an open surface
+need: m2-9: divergence | m4-7: triple integrals | m4-14: flux through closed surfaces
+go: O S1 V1 S2 S3 V2 V3 / S4 P1 S5 S6 C
+slip: Each component by its own letter: P by x, Q by y, R by z.
+done: you find the flux of (2x, 5y, −z) out of a body from its volume alone.
+@m5-8
+can: decide between surface and volume | find a volume from its surface | read the balance equation for a density
+need: m5-7: divergence theorem | m4-9: spherical coordinates
+go: O S1* P1 S2 S3 P2 / S4 S5 S6 P3 C
+slip: On the surface ρ equals R, inside it doesn't.
+done: you explain with one sentence why the density falls where the divergence of its flow is positive.
+@m5-9
+can: tell the plan of the proof | see where the chain rule and Green's theorem are used | check the theorem on one small example with numbers
+need: m5-5: Stokes' theorem | m2-5: chain rule
+go: O S1 S2* V1* V2* V3* S3* / V4* V5* V6* S4* V7* S5 S6* C
+slip: P depends on y in two ways, directly and through z.
+done: you tell the plan in three sentences.
+@m5-10
+can: say which directions a body allows | write a body with two bounding surfaces | choose the inner integral
+need: m4-7: bounds of a body
+go: O S1 V1 S2 V2* S3 V3* S4 S5 C
+slip: Two heights over one point are no problem. Two pieces are.
+done: you say the types of a doughnut that lies on the floor.
+@m5-11
+can: tell the proof in four steps | say where the minus sign comes from | look back over the whole course
+need: m5-7: divergence theorem | m5-10: type I regions | Calculus 1, 6.9: fundamental theorem
+go: O S1 V1* S2* V2* S3* V3* / V4* S4 V5* S5* S6 C
+slip: On the bottom, outward is down.
+done: you explain why the fundamental theorem of calculus is the heart of the proof.

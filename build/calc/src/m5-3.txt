@@ -1,0 +1,159 @@
+Calculus 3, unit 5, lesson 3 from scratch: Green's theorem, second pass
+Why cutting works, how to choose which side to compute, and a surprise: you can measure an area by walking around it.
+
+The one idea behind the whole lesson: **a total over the inside equals a total over the edge. Every theorem in this unit has this form, and even the fundamental theorem of calculus is one of them.**
+
+**Where you will use this.** Land surveyors and mapping programs compute areas from the corner points alone. The program that outlines a tumor in an image and reports its area does the same.
+
+@fig cuts | A bean-shaped region cut by a vertical line. Along the cut the two loops run in opposite directions.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) State Green's theorem.
+
+(b) $\oint_C5y\,dx+9x\,dy$ around a region with the area 3, counterclockwise.
+
+(c) Where do $y=x^2$ and $y=8-x^2$ meet?
+
+(d) Parametrize the ellipse $\frac{x^2}{16}+\frac{y^2}9=1$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\oint_CP\,dx+Q\,dy=\iint_R(Q_x-P_y)\,dA$, counterclockwise. See lesson 5.2.
+=> (b) $(9-5)\cdot3=12$.
+=> (c) $2x^2=8$: $x=\pm2$.
+=> (d) $(4\cos t,\,3\sin t)$. See lesson 1.6.
+
+## Step 1. Cut the region
+
+Cut $R$ into $R_1$ and $R_2$. Walk around each part counterclockwise. The outer edges together give $C$. The cut is walked twice, once up and once down. The two parts cancel:
+
+$$ \oint_{C_1}F\cdot d\vec r+\oint_{C_2}F\cdot d\vec r=\oint_CF\cdot d\vec r
+
+Cut again and again. In the end there are thousands of tiny pieces. For each one, by lesson 5.1, circulation $\approx$ curl times area. Add up: the double integral of the curl.
+
+?? A region is cut into 4 parts with the circulations 3, $-1$, 4 and 2. What is the circulation around the whole?
+=> 8.
+
+## Step 2. When is the double integral easier?
+
+Look at $Q_x$ and $P_y$. If they are simple, use Green.
+
+**Example 1, constant curl.** $\oint_C2y\,dx+7x\,dy$ around the circle with center $(5,-1)$ and radius 3, counterclockwise. Curl $7-2=5$, area $9\pi$: $45\pi$. The center doesn't matter.
+
+**Example 2, terms that disappear.** $\oint_C\left(y+\sqrt{x^3+1}\right)dx+\left(4x+e^{y^2}\right)dy$. The root and the $e$ would be terrible in a line integral. But $\sqrt{x^3+1}$ has no $y$, and $e^{y^2}$ has no $x$. Curl $4-1=3$.
+
+?? $\oint_C(\ln x-y)\,dx+(\cos y+y^5)\,dy$ around a triangle with the area 4, counterclockwise ($x>0$).
+=> $0-(-1)=1$. 4.
+
+## Step 3. Between two graphs
+
+$\oint_Cxy^2\,dx-y^2\,dy$ counterclockwise around the region between $y=x^2$ and $y=8-x^2$.
+
+@fig between | The region between the parabola y equals x squared below and y equals 8 minus x squared above, with a vertical arrow.
+
+1. Curl: $Q_x-P_y=0-2xy=-2xy$.
+2. Bounds: $x$ from $-2$ to 2, $y$ from $x^2$ to $8-x^2$.
+3. Inner: $\left[-xy^2\right]=-x\left((8-x^2)^2-x^4\right)=-x(64-16x^2)$.
+4. Outer: an odd function from $-2$ to 2. The result is 0.
+
+You could see it earlier: the region is symmetric to the $y$-axis, and $-2xy$ changes its sign with $x$.
+
+!! Look for symmetry before you integrate. | An odd function in $x$ over a region that is symmetric to the $y$-axis gives 0.
+
+?? The same region, $\oint_Cy\,dx+3x\,dy$?
+=> Curl 2 times area. Area: $\int_{-2}^2(8-2x^2)\,dx=32-\frac{32}3=\frac{64}3$. Result $\frac{128}3$.
+
+## Step 4. Areas from the edge
+
+Choose $P$ and $Q$ so that the curl is 1. Then the double integral is the area.
+
+$$ \text{area}=\oint_Cx\,dy=-\oint_Cy\,dx=\frac12\oint_Cx\,dy-y\,dx
+
+**The ellipse** $(4\cos t,\,3\sin t)$: $\frac12\int_0^{2\pi}(12\cos^2t+12\sin^2t)\,dt=12\pi$.
+
+@anim um5l3_sweep | **Watch it move: an area from a walk.** | A point walks around an ellipse. The line from the center to the point sweeps over the inside, and the sum counts up to 12 pi
+
+**What it means.** $\frac12(x\,dy-y\,dx)$ is the tiny triangle between the center, the point and the next point.
+
+**A polygon.** On the straight edge from $(x_1,y_1)$ to $(x_2,y_2)$ this gives $\frac12(x_1y_2-x_2y_1)$. Add over all edges. For the triangle $(0,0)$, $(4,1)$, $(2,5)$: $\frac12\bigl(0+(20-2)+0\bigr)=9$.
+
+?? Area of the polygon $(1,0)$, $(3,0)$, $(3,2)$, counterclockwise back to $(1,0)$, with this formula.
+=> $\frac12\bigl((0-0)+(6-0)+(0-2)\bigr)=2$. Half of a square with side 2, correct.
+
+## Step 5. A hole
+
+A ring has two edges. Walk so that the region is always on your **left**: outside counterclockwise, inside clockwise. With both edges the theorem holds again.
+
+**Why it matters.** $F=\frac{(-y,x)}{x^2+y^2}$ has curl 0 everywhere except at the origin. In the ring between two circles the sum of the curl is 0. So the outer circulation minus the inner one is 0: **both are equal.** Every loop around the origin gives $2\pi$, no matter how large or what shape. A loop that doesn't go around the origin gives 0.
+
+?? What does a loop give that goes around the origin twice?
+=> $4\pi$. It counts the rounds.
+
+## Step 6. The pattern
+
+| | inside | edge |
+| --- | --- | --- |
+| fundamental theorem | $\int_a^bf'(x)\,dx$ | $f(b)-f(a)$ |
+| gradient fields (lesson 4.3) | $\int_C\nabla f\cdot d\vec r$ | $f(B)-f(A)$ |
+| Green | $\iint_R\operatorname{curl}F\,dA$ | $\oint_CF\cdot d\vec r$ |
+
+On the left always a kind of derivative, summed over the inside. On the right the original function at the edge. In the first two rows the edge is two points, in Green's theorem a loop.
+
+?? In $f(b)-f(a)$, one end counts plus, the other minus. What is the counterpart in Green's theorem?
+=> The orientation: counterclockwise plus, clockwise minus.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| why it works | inner cuts cancel |
+| when to use it | if $Q_x$ and $P_y$ are simple |
+| area | $\frac12\oint_Cx\,dy-y\,dx$ |
+| polygon | $\frac12\sum(x_1y_2-x_2y_1)$ |
+| hole | outer edge counterclockwise, inner edge clockwise |
+
+## Check yourself
+
+1. $\oint_C6y\,dx+10x\,dy$ around the circle $(x-7)^2+(y+3)^2=4$, counterclockwise.
+=> $4\cdot4\pi=16\pi$.
+
+2. $\oint_C(x^9-2y)\,dx+(3x+\tan^{-1}y)\,dy$ around a square with side 3, counterclockwise.
+=> Curl $3+2=5$. 45.
+
+3. $\oint_Cx^2y\,dx-y^2\,dy$ around the region between $y=0$ and $y=1-x^2$, counterclockwise.
+=> Curl $-x^2$. $-\int_{-1}^1x^2(1-x^2)\,dx=-\frac4{15}$.
+
+4. $\oint_Cxy\,dx$ around the unit circle.
+=> Curl $-x$, symmetric: 0.
+
+5. The area inside $(5\cos t,\,2\sin t)$.
+=> $10\pi$.
+
+6. The area of the triangle $(0,0)$, $(6,2)$, $(1,4)$.
+=> $\frac12(24-2)=11$.
+
+7. The area of the quadrilateral $(0,0)$, $(4,0)$, $(5,3)$, $(1,2)$.
+=> $\frac12\bigl(0+12+(10-3)+0\bigr)=9.5$.
+
+8. Your polygon formula gives $-9$. What happened?
+=> The corners were listed clockwise. The area is 9.
+
+9. $\oint_CF\cdot d\vec r=30$ around the outer edge, and the sum of the curl in the ring is 12. The circulation around the hole, counterclockwise?
+=> $30-12=18$.
+
+10. The circulation of $\frac{(-y,x)}{x^2+y^2}$ around a square with center $(5,5)$ and side 2?
+=> 0. The origin isn't inside.
+
+11. Choose all integrals that give the area. (a) $\oint x\,dy$. (b) $\oint y\,dx$. (c) $\oint-y\,dx$. (d) $\oint2x\,dy+y\,dx$.
+=> (a), (c), (d). In (d): $2-1=1$.
+
+12. Find the mistake. “Cutting a region in two, I must subtract the integral along the cut.”
+=> It cancels by itself, because it is walked in both directions.
+
+13. Find the mistake. “The curl depends on $e^{y^2}$ in $Q$.”
+=> $Q$ is derived by $x$. A term with only $y$ drops out.
+
+14. **Mixed review (unit 1, lesson 2).** What does $\frac12|x_1y_2-x_2y_1|$ have to do with a determinant?
+=> $x_1y_2-x_2y_1$ is the determinant, the area of the parallelogram. Half of it is the triangle.
+
+**Ready for the articles?** Two articles: **Green's theorem** and **Green's theorem examples**.

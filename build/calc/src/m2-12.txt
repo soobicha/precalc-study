@@ -1,0 +1,187 @@
+Calculus 3, unit 2, lesson 12 from scratch: the Laplacian
+In one variable, $f''$ tells you whether the graph curves up or down. With several variables there are many second derivatives. The Laplacian makes one number out of them.
+
+The one idea behind the whole lesson: **the Laplacian is the divergence of the gradient. In practice: add the pure second derivatives, $\Delta f=f_{xx}+f_{yy}$. It compares a point with the average of its neighbors.**
+
+**Where you will use this.** Heat, sound, electric fields and the spreading of an epidemic over a map are all described with the Laplacian. In image processing it finds edges: at an edge a pixel is very different from the average of its neighbors.
+
+@fig hills | Three surfaces with a small ring of neighbors around the lowest or highest point. In a valley the neighbors are higher: positive. On a hill they are lower: negative. On a saddle they are higher and lower: zero.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f(x)=x^3-6x$. Where is $f''$ positive?
+
+(b) $f(x,y)=x^2y^3$. Find $f_{xx}$ and $f_{yy}$.
+
+(c) Find the gradient of $x^2+5y$.
+
+(d) Find the divergence of $(2x,5)$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $f''=6x$, so for $x>0$. See Calculus 1, 5.8.
+=> (b) $f_{xx}=2y^3$, $f_{yy}=6x^2y$. See lesson 2.1.
+=> (c) $(2x,5)$. See lesson 2.2.
+=> (d) $2+0=2$. See lesson 2.9.
+
+## Step 1. The idea: neighbors higher or lower?
+
+Remember $f''$ in one variable: at a valley it is positive. The two neighbors of a valley point are both higher. So $f''>0$ also says: **on average, the neighbors are higher than the point**.
+
+With two variables a point has a whole ring of neighbors. The Laplacian asks the same question.
+
+- $\Delta f>0$: on average, the neighbors are **higher**. The point lies in a dip.
+- $\Delta f<0$: on average, the neighbors are **lower**. The point lies on a bump.
+- $\Delta f=0$: the point is exactly the average.
+
+@anim um2l12_ring | **Watch it move: walk around the ring.** | A point walks around a small ring on three surfaces, a bowl, a hill and a saddle, and its height is plotted. The average is above, below or exactly at the height of the center
+
+?? A drop of hot tea falls on a cold cloth. $T$ is the temperature. Which sign has $\Delta T$ in the middle of the drop?
+=> The neighbors are colder. Negative.
+
+## Step 2. Why “divergence of the gradient”
+
+The gradient points uphill. Look at the gradient arrows around a point:
+
+- In a valley, all arrows point away from the lowest point. That is a source, **positive divergence**.
+- On a hill, all arrows point to the top. That is a sink, **negative divergence**.
+
+So the divergence of the gradient sees the same as the ring of neighbors.
+
+@fig field | Left: contour lines of a hill and a valley side by side. Right: the gradient field. Arrows flow together at the hill and apart at the valley.
+
+$$ \Delta f=\operatorname{div}(\operatorname{grad}f)=\nabla\cdot\nabla f
+
+You also see it written as $\nabla^2f$. All these signs mean the same thing.
+
+!! $\Delta f$ is not “a small change of $f$” here. | The triangle is the same sign, but the Laplacian is an operator like $\nabla$. The context tells you which one is meant.
+
+?? What goes into the Laplacian, and what comes out: scalar or vector?
+=> In: a scalar function. Then a gradient (vector field). Then its divergence. Out: a scalar function.
+
+## Step 3. The formula
+
+$\nabla f=(f_x,\,f_y)$. The divergence derives the first by $x$ and the second by $y$:
+
+$$ \Delta f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}
+
+In space $f_{zz}$ joins. With $n$ variables: $\Delta f=\sum_{i=1}^{n}\frac{\partial^2f}{\partial x_i^2}$.
+
+**Example.** $f=x^3y+5y^2$. $f_{xx}=6xy$, $f_{yy}=10$. So $\Delta f=6xy+10$.
+
+**Example.** $f=\sin(3x)\cos(2y)$. $f_{xx}=-9f$ and $f_{yy}=-4f$. So $\Delta f=-13\sin(3x)\cos(2y)$.
+
+**Example.** $f=e^{xy}$. $f_x=y\,e^{xy}$, $f_{xx}=y^2e^{xy}$. In the same way $f_{yy}=x^2e^{xy}$. So $\Delta f=(x^2+y^2)\,e^{xy}$.
+
+!! Only the pure ones. | $f_{xy}$ and $f_{yx}$ do not belong to the Laplacian. And add: the result is not a vector.
+
+?? $f(x,y,z)=x^2z+y^3-z^2$. Find $\Delta f$.
+=> $2z+6y-2$.
+
+## Step 4. Watch the inner derivatives
+
+In the practice set, functions like $\cos(2x+y)$ appear. Every derivative by $x$ gives a factor 2, every one by $y$ a factor 1:
+
+$f_{xx}=-4\cos(2x+y)$, $f_{yy}=-\cos(2x+y)$, so $\Delta f=-5\cos(2x+y)$.
+
+With $\cos(x-y)$ the factor for $y$ is $-1$. Twice: $(-1)^2=1$. So $\Delta f=-2\cos(x-y)$. The minus inside plays no role for the second derivative.
+
+?? $f(x,y)=e^{3x-y}$. Find $\Delta f$.
+=> $9e^{3x-y}+e^{3x-y}=10\,e^{3x-y}$.
+
+## Step 5. Harmonic functions
+
+A function with $\Delta f=0$ **everywhere** is called **harmonic**.
+
+In one variable, $f''=0$ everywhere means a straight line. That is boring. With two variables, there are many interesting ones, because the curving in one direction can cancel the curving in the other.
+
+**Example.** $f=x^2-y^2$: $2-2=0$. The saddle is harmonic.
+
+**Example.** $f=e^{x}\cos y$: $f_{xx}=e^x\cos y$, $f_{yy}=-e^x\cos y$. Sum 0. Harmonic.
+
+@fig harmonic | Two harmonic functions as surfaces: the saddle x² − y² and e to the x times cos y. Where one direction curves up, the other curves down.
+
+Each point of a harmonic function is the average of its neighbors. So there can't be any peak or valley inside. A thin metal plate that has been waiting for a long time shows such a function: the temperature has settled.
+
+**The test** in the practice set: compute $\Delta f$. If it is 0 for all inputs, “Yes”. If it is 0 only at some points, “No”.
+
+!! “Zero at one point” isn't enough. | $f=x^3+y^3$ has $\Delta f=6x+6y$. That is 0 on a line, but not everywhere. Not harmonic.
+
+?? Is $f=x^3-3xy^2$ harmonic?
+=> $f_{xx}=6x$, $f_{yy}=-6x$. Sum 0. Yes.
+
+## Step 6. On a grid of pixels
+
+With numbers in a grid, the Laplacian is easy: **sum of the four neighbors minus 4 times the center**.
+
+@fig pixels | Two small grids. Left: center 5 with neighbors 5, 5, 5, 5: the result is 0. Right: center 9 with neighbors 5, 5, 5, 5: the result is −16.
+
+This is how a program finds edges and dots in a picture: flat areas give 0, a bright dot gives a large negative number. A convolutional network learns filters like this one on its own.
+
+?? Center 2, neighbors 4, 4, 2, 2. Compute.
+=> $12-8=4$. The neighbors are brighter.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| definition | $\Delta f=\nabla\cdot\nabla f$ |
+| to compute | $f_{xx}+f_{yy}$ (and $f_{zz}$, …) |
+| positive | neighbors higher on average (dip) |
+| negative | neighbors lower on average (bump) |
+| harmonic | $\Delta f=0$ everywhere |
+| on a grid | four neighbors minus 4 times the center |
+
+## Check yourself
+
+1. $f=x^4+y^4$. Find $\Delta f$ at $(1,2)$.
+=> $12x^2+12y^2=60$.
+
+2. $f=x^2y^2$. Find $\Delta f$.
+=> $2y^2+2x^2$.
+
+3. $f=xy$. Find $\Delta f$.
+=> $0+0=0$.
+
+4. $f=\sin(xy)$. Find $\Delta f$.
+=> $-(x^2+y^2)\sin(xy)$.
+
+5. $f=\cos(x+4y)$. Find $\Delta f$.
+=> $-17\cos(x+4y)$.
+
+6. $f=xyz+x^2y$. Find $\nabla\cdot(\nabla f)$.
+=> $2y$.
+
+7. $f=e^{x-y}+e^{y-x}$. Find $\Delta f$.
+=> Each term twice: $2e^{x-y}+2e^{y-x}$.
+
+8. Is $f=x^2+y^2-2z^2$ harmonic?
+=> $2+2-4=0$. Yes.
+
+9. Is $f=e^{2x}\sin(2y)$ harmonic?
+=> $4f-4f=0$. Yes.
+
+10. Is $f=\sin x\,\cos y$ harmonic?
+=> $-f-f=-2f$. No.
+
+11. At a point $\Delta f=-3$. Is the point higher or lower than the average of its neighbors?
+=> Higher. The neighbors are lower.
+
+12. At a minimum point, can $\Delta f$ be negative?
+=> No. There both $f_{xx}$ and $f_{yy}$ are at least 0.
+
+13. Choose all harmonic functions. (a) $3x-7y+2$. (b) $xy$. (c) $x^2+y^2$. (d) $x^2-y^2+5xy$.
+=> (a): 0. (b): 0. (c): 4. (d): 0. So (a), (b), (d).
+
+14. Find the mistake. “$f=x^2y$, so $\Delta f=(2y,\,0)$.”
+=> The two must be added: $2y+0=2y$. The Laplacian is a scalar.
+
+15. Find the mistake. “$f=\cos(x-y)$, so $f_{yy}=+\cos(x-y)$.”
+=> The factor $-1$ appears twice and cancels: $f_{yy}=-\cos(x-y)$.
+
+16. The number of cases per person on a map is $u$. The model says that $u$ changes over time like $\Delta u$. What happens at a place that has far fewer cases than the places around it?
+=> $\Delta u>0$, so $u$ grows there. The differences level out.
+
+17. **Mixed review (unit 2, lesson 10).** What is the curl of the gradient of $x^2y$?
+=> 0, as for every gradient. Check: $\nabla f=(2xy,\,x^2)$, $2x-2x=0$.
+
+**Ready for the practice sets?** One set: **Finding the Laplacian**. Half of the questions want an expression, the other half ask “harmonic, yes or no”.

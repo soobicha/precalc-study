@@ -43,7 +43,7 @@ for z in quizzes:
         o+=['::hint',big(q['hint']),'::answer',ans,'::solution','\n\n'.join(big(x) for x in q['sol']),':::','']
         chk+=q.get('chk',[])
         for t in q['text']+[b for _,b,_ in q['opt']]+[q['hint'],q['ans']]+q['sol']:
-            if t.startswith('::'): json.loads(t.split(' ',1)[1]); continue
+            if t.startswith('::'): t.startswith('::img ') or json.loads(t.split(' ',1)[1]); continue
             if re.search('[—–]',t) or t.replace('\\$','').count('$')%2: print('BAD text:',w,t[:80]); bad+=1
     if len(z['qs'])!=want.get(z['id']): print('BAD count',z['id'],len(z['qs']),want.get(z['id'])); bad+=1
     open(f"{OUT}/{z['id']}.md",'w',encoding='utf8').write('\n'.join(o))

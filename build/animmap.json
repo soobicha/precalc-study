@@ -1162,5 +1162,161 @@
 "d6-18": [
 "ud6l18_band",
 "ud6l18_squeeze"
+],
+"m1-1": [
+"um1l1_views"
+],
+"m1-2": [
+"um1l2_dot",
+"um1l2_grid"
+],
+"m1-3": [
+"um1l3_slice",
+"um1l3_flood"
+],
+"m1-4": [
+"um1l4_spiral",
+"um1l4_torus",
+"um1l4_flow"
+],
+"m1-5": [
+"um1l5_line",
+"um1l5_plane"
+],
+"m1-6": [
+"um1l6_loopy"
+],
+"m2-1": [
+"um2l1_slopes"
+],
+"m2-2": [
+"um2l2_turn",
+"um2l2_descent"
+],
+"m2-3": [
+"um2l3_peaks"
+],
+"m2-4": [
+"um2l4_race"
+],
+"m2-5": [
+"um2l5_hike"
+],
+"m2-6": [
+"um2l6_circle"
+],
+"m2-7": [
+"um2l7_grid"
+],
+"m2-8": [
+"um2l8_two"
+],
+"m2-9": [
+"um2l9_dots"
+],
+"m2-10": [
+"um2l10_wheel"
+],
+"m2-11": [
+"um2l11_square"
+],
+"m2-12": [
+"um2l12_ring"
+],
+"m2-13": [
+"um2l13_zoom"
+],
+"m3-1": [
+"um3l1_fit"
+],
+"m3-2": [
+"um3l2_bend"
+],
+"m3-3": [
+"um3l3_turn"
+],
+"m3-4": [
+"um3l4_rate"
+],
+"m3-5": [
+"um3l5_walk"
+],
+"m3-6": [
+"um3l6_entropy"
+],
+"m4-1": [
+"um4l1_curtain"
+],
+"m4-2": [
+"um4l2_length"
+],
+"m4-3": [
+"um4l3_walk"
+],
+"m4-4": [
+"um4l4_stairs"
+],
+"m4-5": [
+"um4l5_slices"
+],
+"m4-6": [
+"um4l6_rings"
+],
+"m4-7": [
+"um4l7_pyramid"
+],
+"m4-8": [
+"um4l8_grid"
+],
+"m4-9": [
+"um4l9_ball"
+],
+"m4-10": [
+"um4l10_arrows"
+],
+"m4-11": [
+"um4l11_sphere"
+],
+"m4-12": [
+"um4l12_tilt"
+],
+"m4-13": [
+"um4l13_window"
+],
+"m4-14": [
+"um4l14_sphere"
+],
+"m5-1": [
+"um5l1_shrink"
+],
+"m5-2": [
+"um5l2_cells"
+],
+"m5-3": [
+"um5l3_sweep"
+],
+"m5-4": [
+"um5l4_sources"
+],
+"m5-5": [
+"um5l5_cut"
+],
+"m5-6": [
+"um5l6_bubble"
+],
+"m5-7": [
+"um5l7_boxes"
+],
+"m5-8": [
+"um5l8_pyramid"
+],
+"m5-9": [
+"um5l9_shadow"
+],
+"m5-10": [
+"um5l10_stick"
+],
+"m5-11": [
+"um5l11_sticks"
 ]
 }
