@@ -1,0 +1,563 @@
+=== quiz1 | Practice quiz 1 (lesson 1) | Partial derivatives, first and second | m2-1 | m2-1
+> Eight questions on lesson 1. Say aloud which letter moves. The other one is a number.
+? By x
+$f(x,y)=3x^2y+5y-2x$. What is $\dfrac{\partial f}{\partial x}$?
++ $6xy-2$
+- $3x^2+5$
+- $6xy+5y-2$
+- $6x-2$
+* $y$ stands still. What happens to $5y$?
+= $3y$ is a factor: $3y\cdot2x=6xy$. $5y$ is a constant: 0. $-2x$ gives $-2$.
+! V=lambda *q:Matrix(q); veq=lambda p,q:[eq(i,j) for i,j in zip(p,q)]; gr=lambda f,*v:Matrix([diff(f,k) for k in v]); at=lambda e,**k:e.subs({Symbol(a,real=True):b for a,b in k.items()}); Q=Rational; it=lambda f,*b:integrate(f,*b); sp=lambda r,p=symbols('t',real=True):sqrt(simplify(sum(diff(c,p)**2 for c in r))); at2=lambda f,r:sympify(f).subs({x:r[0],y:r[1]},simultaneous=True); t=symbols('t',real=True); SI=lambda f,r,a,b:it(simplify(at2(f,r)*sp(r)),(t,a,b)); VI=lambda F,r,a,b:it(expand(sum(at2(p,r)*diff(c,t) for p,c in zip(F,r))),(t,a,b)); FL=lambda F,r,a=0,b=2*pi:it(expand(at2(F[0],r)*diff(r[1],t)-at2(F[1],r)*diff(r[0],t)),(t,a,b)); NI=lambda f,a,b:Integral(f,(t,a,b)).evalf(8); x,y,z,u,v,r,th,ph=symbols('x y z u v r theta phi',real=True); P2=lambda f,R=(0,1),T=(0,2*pi):it(simplify(f)*r,(r,*R),(th,*T)); J2=lambda X,Y,a=u,b=v:simplify(diff(X,a)*diff(Y,b)-diff(X,b)*diff(Y,a)); EQ=lambda a,b:eq(simplify(a-b),0); cr=lambda r,a=u,b=v:simplify(V(*r).diff(a).cross(V(*r).diff(b))); LN=lambda w:sqrt(simplify(w.dot(w))); s_,a_,b_=symbols('s a b',positive=True); TT=lambda b,a:((b+a*cos(u))*cos(v),(b+a*cos(u))*sin(v),a*sin(u)); SA=lambda r,U,W,a=u,b=v:it(simplify(LN(cr(r,a,b))),(a,*U),(b,*W)); on=lambda F,r:V(*F).subs(dict(zip((x,y,z),r)),simultaneous=True); FX=lambda F,r,U,W,a=u,b=v:it(expand(on(F,r).dot(cr(r,a,b))),(a,*U),(b,*W)); SPH=lambda R:(R*sin(ph)*cos(th),R*sin(ph)*sin(th),R*cos(ph)); rho=symbols('rho',positive=True); crl=lambda F:V(diff(F[2],y)-diff(F[1],z),diff(F[0],z)-diff(F[2],x),diff(F[1],x)-diff(F[0],y)); dv=lambda F:diff(F[0],x)+diff(F[1],y)+diff(F[2],z); W3=lambda F,r,a=0,b=2*pi:it(simplify(expand(on(F,r).dot(V(*r).diff(t)))),(t,a,b)); GG=lambda F,X,Y:it(diff(F[1],x)-diff(F[0],y),(y,*Y),(x,*X)); PG=lambda *p:sum(p[i][0]*p[(i+1)%len(p)][1]-p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p)))/S(2); BX=lambda f,X,Y,Z:it(f,(x,*X),(y,*Y),(z,*Z)); BL=lambda f,R=1:it(simplify(at3(f)*rho**2*sin(ph)),(rho,0,R),(ph,0,pi),(th,0,2*pi)); at3=lambda f:sympify(f).subs({x:rho*sin(ph)*cos(th),y:rho*sin(ph)*sin(th),z:rho*cos(ph)},simultaneous=True); D(3*x**2*y+5*y-2*x,6*x*y-2)
+? By y
+The same function, $f(x,y)=3x^2y+5y-2x$. What is $f_y$?
++ $3x^2+5$
+- $6x+5$
+- $3x^2+5-2x$
+- $6xy+5$
+* Now $x$ is a number.
+= $3x^2$ is the factor in front of $y$. Then $5$. The term $-2x$ has no $y$.
+! eq(diff(3*x**2*y+5*y-2*x,y),3*x**2+5)
+? At a point
+$g(x,y)=\dfrac{x^3}{y}$. What is $g_y(2,4)$?
++ $-\dfrac12$
+- $3$
+- $\dfrac12$
+- $-2$
+* Write $\frac1y$ as $y^{-1}$.
+= $g_y=-\frac{x^3}{y^2}$, and at $(2,4)$: $-\frac8{16}=-\frac12$. ($3$ is $g_x(2,4)$.)
+! eq(diff(x**3/y,y).subs({x:2,y:4}),-Q(1,2)); eq(diff(x**3/y,x).subs({x:2,y:4}),3)
+? With the chain rule
+$h(x,y)=\sin(x^2y)$. What is $h_x$?
++ $2xy\cos(x^2y)$
+- $\cos(x^2y)$
+- $x^2\cos(x^2y)$
+- $2x\cos(x^2y)$
+* Outside first, then the inside by $x$.
+= The inside is $x^2y$, its derivative by $x$ is $2xy$.
+! D(sin(x**2*y),2*x*y*cos(x**2*y))
+? What the number means
+$T(x,y)$ is the temperature of a plate in degrees, $x$ and $y$ in centimeters. $T_x(3,1)=-2$. What does it mean?
++ At $(3,1)$ the temperature falls by about 2 degrees per centimeter if you go in the $x$-direction.
+- At $(3,1)$ the temperature is $-2$ degrees.
+- From $(3,1)$ to $(1,1)$ the temperature falls by 2 degrees.
+- At $(3,1)$ the temperature falls by about 2 degrees per centimeter in every direction.
+* It is a slope, and only one letter moves.
+= $T_x$ is the slope of the slice $y=1$ at $x=3$: degrees per centimeter to the right.
+? Twice by the same letter
+$f(x,y)=x^4y^2$. What is $f_{xx}(1,3)$?
+A 108
+* First $f_x=4x^3y^2$.
+= $f_{xx}=12x^2y^2$, at $(1,3)$: $12\cdot9=108$.
+! eq(diff(x**4*y**2,x,2).subs({x:1,y:3}),108)
+? Mixed
+$f(x,y)=x\,e^{3y}+\ln(1+x^4)$. What is $f_{xy}$?
++ $3e^{3y}$
+- $e^{3y}$
+- $3x\,e^{3y}$
+- $3e^{3y}+\dfrac{4x^3}{1+x^4}$
+* The order doesn't matter. Which order is easier?
+= Begin with $y$: $f_y=3xe^{3y}$, the logarithm is gone. Then by $x$: $3e^{3y}$.
+! eq(diff(x*exp(3*y)+log(1+x**4),x,y),3*exp(3*y))
+? From a table
+| | $x=2$ | $x=2.1$ |
+| --- | --- | --- |
+| $y=5$ | $7.0$ | $7.3$ |
+| $y=5.1$ | $6.8$ | $7.1$ |
+
+The table shows values of $f(x,y)$. What is a good estimate of $f_y(2,5)$?
++ $-2$
+- $3$
+- $-0.2$
+- $2$
+* Hold $x=2$ and compare the two rows.
+= $\frac{6.8-7.0}{0.1}=-2$. ($3$ is the estimate of $f_x$.)
+! near((6.8-7.0)/.1,-2,1e-6)
+=== quiz2 | Practice quiz 2 (lessons 2 and 3) | The gradient and directional derivatives | m2-3 | m2-2 m2-3
+> Eight questions on lessons 2 and 3. The gradient is an arrow in the plane of the inputs.
+? Compute it
+$f(x,y)=x^2y-4y$. What is $\nabla f(3,1)$?
++ $(6,\,5)$
+- $(5,\,6)$
+- $(6,\,9)$
+- $11$
+* The first component is $f_x$, the second is $f_y$.
+= $\nabla f=(2xy,\;x^2-4)$, at $(3,1)$: $(6,5)$.
+! veq(gr(x**2*y-4*y,x,y).subs({x:3,y:1}),(6,5))
+? Three letters
+$f(x,y,z)=xy+z^2$. What is $\nabla f(1,2,3)$?
++ $(2,\,1,\,6)$
+- $(1,\,2,\,6)$
+- $(2,\,1,\,3)$
+- $(2,\,1,\,9)$
+* One component for each input.
+= $\nabla f=(y,\,x,\,2z)$.
+! veq(gr(x*y+z**2,x,y,z).subs({x:1,y:2,z:3}),(2,1,6))
+? On a contour map
+::img q-contour.png Contour lines of a function around a peak at the right, with the values 1, 2, 3 and 4, and four arrows at a point P on the line with the value 2.
+The map shows contour lines of $f$ with their values. Which arrow can be $\nabla f(P)$?
++ the red arrow $a$
+- the blue arrow $b$
+- the green arrow $c$
+- the orange arrow $d$
+* Perpendicular to the contour line, and uphill.
+= $a$ is perpendicular to the line and points toward larger values. $b$ runs along the line, $c$ points downhill, $d$ isn't perpendicular.
+? Slope in a direction
+$f(x,y)=x^2+3y$. What is the slope at $(1,2)$ in the direction of $\vec v=(3,4)$?
++ $\dfrac{18}5$
+- $18$
+- $\dfrac{18}{25}$
+- $5$
+* First make $\vec v$ one unit long.
+= $\nabla f=(2,3)$, $\hat u=\left(\frac35,\frac45\right)$. $2\cdot\frac35+3\cdot\frac45=\frac{18}5$.
+! eq(V(2,3).dot(V(3,4))/5,Q(18,5))
+? The steepest way
+$\nabla f(P)=(-6,8)$. How large is the steepest slope at $P$?
+A 10
+* The length of the gradient.
+= $\sqrt{36+64}=10$, in the direction $(-0.6,\,0.8)$.
+! eq(LN(V(-6,8)),10)
+? The level way
+$\nabla f(P)=(2,5)$. In which directions is $f$ level at $P$? Choose all.
++ $(5,-2)$
++ $(-5,2)$
+- $(2,5)$
+- $(-2,-5)$
+- $(5,2)$
+* The dot product with the gradient must be 0.
+= $2\cdot5+5\cdot(-2)=0$, and the same for the opposite direction. $(-2,-5)$ is the steepest way down.
+! eq(V(2,5).dot(V(5,-2)),0); eq(V(2,5).dot(V(5,2)),20)
+? Downhill
+A loss $f(w,b)$ has the gradient $(0.4,\,-1.2)$ at the present weights. You want to make the loss smaller. What do you do?
++ Make $w$ a little smaller and $b$ a little larger.
+- Make $w$ a little larger and $b$ a little smaller.
+- Make both smaller.
+- Leave $b$ as it is, because its slope is negative.
+* Go against the gradient.
+= $-\nabla f=(-0.4,\,1.2)$: $w$ down, $b$ up, and $b$ three times as much.
+? Always, sometimes, never
+$f$ is smooth. Which sentences are true at every point where $\nabla f\neq\vec0$? Choose all.
++ $\nabla f$ is perpendicular to the contour line through the point.
++ In the direction opposite to $\nabla f$ the function falls fastest.
++ There is a direction with slope 0.
+- The longer $\nabla f$, the higher the value of $f$.
+- $\nabla f$ points to the highest point of the whole surface.
+* The gradient knows only the close neighborhood.
+= Its length is the slope, not the height. And the steepest way at a point doesn't have to lead straight to the peak.
+=== quiz3 | Practice quiz 3 (lessons 4 and 5) | Moving points and the multivariable chain rule | m2-5 | m2-4 m2-5
+> Eight questions on lessons 4 and 5. The chain rule is the heart of this quiz: gradient dot velocity.
+? Velocity
+$\vec r(t)=(t^3,\;4t,\;\cos t)$. What is $\vec r^{\,\prime}(t)$?
++ $(3t^2,\;4,\;-\sin t)$
+- $(3t^2,\;4t,\;-\sin t)$
+- $(3t^2,\;4,\;\sin t)$
+- $3t^2+4-\sin t$
+* Each component alone.
+= The result is a vector again.
+! veq(V(t**3,4*t,cos(t)).diff(t),(3*t**2,4,-sin(t)))
+? Speed
+A point is at $\vec r(t)=(t^2,\,6t)$ meters after $t$ seconds. What is its speed at $t=4$, in meters per second?
+A 10
+* First the velocity, then its length.
+= $\vec r^{\,\prime}(4)=(8,6)$, length $\sqrt{64+36}=10$.
+! eq(LN(V(t**2,6*t).diff(t).subs(t,4)),10)
+? Same curve
+$\vec p(t)=(t,\,t^2)$ and $\vec q(t)=(2t,\,4t^2)$. What is true?
++ Both run on the same parabola, $\vec q$ is twice as fast at the same point.
+- They run on different curves.
+- Both run on the same parabola with the same speed at each point.
+- $\vec q$ is four times as fast at the same point.
+* Put $x=2t$ into $y$.
+= $y=x^2$ for both. The same point is reached by $\vec q$ at half the time, with double velocity: at $(2,4)$: $(1,4)$ and $(2,8)$.
+! veq(V(t,t**2).diff(t).subs(t,2),(1,4)); veq(V(2*t,4*t**2).diff(t).subs(t,1),(2,8))
+? With numbers
+$\nabla f=(3,-2)$ at the point where a path is just now, and the path has the velocity $(4,5)$. How fast does $f$ change along the path?
+A 2
+* Gradient dot velocity.
+= $3\cdot4+(-2)\cdot5=2$.
+! eq(V(3,-2).dot(V(4,5)),2)
+? With formulas
+$f(x,y)=x^2y$, $x=\cos t$, $y=t^3$. What is $\dfrac{df}{dt}$?
++ $-2t^3\cos t\sin t+3t^2\cos^2t$
+- $2t^3\cos t+3t^2\cos^2t$
+- $-6t^2\cos t\sin t$
+- $-2t^3\cos t\sin t+t^3\cos^2t$
+* $f_x\,x^{\prime}+f_y\,y^{\prime}$.
+= $2xy\cdot(-\sin t)+x^2\cdot3t^2$, then replace $x$ and $y$.
+! eq(diff(cos(t)**2*t**3,t),-2*t**3*cos(t)*sin(t)+3*t**2*cos(t)**2)
+? At a time
+$f(x,y)=xy+y^2$, $x=t^2$, $y=2t$. What is $\dfrac{df}{dt}$ at $t=1$?
+A 14
+* At $t=1$: $x=1$, $y=2$.
+= $f_x=y=2$, $f_y=x+2y=5$. $x^{\prime}=2$, $y^{\prime}=2$. $2\cdot2+5\cdot2=14$. Check: $f=2t^3+4t^2$, derivative $6+8$.
+! eq(diff(2*t**3+4*t**2,t).subs(t,1),14)
+? How many ways
+$L$ depends on $a$ and $b$. Both $a$ and $b$ depend on $w$. Which formula is right for $\dfrac{dL}{dw}$?
++ $\dfrac{\partial L}{\partial a}\dfrac{da}{dw}+\dfrac{\partial L}{\partial b}\dfrac{db}{dw}$
+- $\dfrac{\partial L}{\partial a}\dfrac{da}{dw}\cdot\dfrac{\partial L}{\partial b}\dfrac{db}{dw}$
+- $\dfrac{\partial L}{\partial a}+\dfrac{\partial L}{\partial b}$
+- $\dfrac{da}{dw}+\dfrac{db}{dw}$
+* Draw the tree and count the ways from $w$ to $L$.
+= Along a way you multiply, the ways are added. That is all that backpropagation does.
+? No change
+A path has the property $\nabla f\cdot\vec r^{\,\prime}=0$ at all times. What do you know? Choose all.
++ $f$ keeps the same value along the path.
++ The path stays on one contour line of $f$ (if $f$ has two inputs).
+- The point doesn't move.
+- The path follows the steepest way.
+* What does the chain rule say about $\frac{d}{dt}f(\vec r(t))$?
+= The derivative is 0, so the value is constant. The point may well move, but only along the contour line.
+=== quiz4 | Practice quiz 4 (lessons 6 to 9) | Curvature, derivatives of vector functions, divergence | m2-9 | m2-6 m2-7 m2-8 m2-9
+> Eight questions on lessons 6 to 9.
+? A curve in the road
+A road bends like a circle with a radius of 50 meters. What is its curvature, per meter?
+A 0.02
+* One divided by the radius.
+= $\frac1{50}=0.02$.
+! eq(Q(1,50),Q(2,100))
+? With the cross product
+At a point of a curve, $\vec r^{\,\prime}=(3,0,4)$ and $\vec r^{\,\prime\prime}=(0,5,0)$. What is the curvature $\dfrac{|\vec r^{\,\prime}\times\vec r^{\,\prime\prime}|}{|\vec r^{\,\prime}|^3}$?
++ $\dfrac15$
+- $25$
+- $1$
+- $\dfrac1{25}$
+* The two vectors are perpendicular: the length of the cross product is the product of the lengths.
+= $5\cdot5=25$, divided by $125$: $\frac15$.
+! eq(LN(V(3,0,4).cross(V(0,5,0)))/125,Q(1,5))
+? Every component
+$\vec v(s,t)=(s^2t,\;s-t,\;\sin t)$. What is $\dfrac{\partial\vec v}{\partial t}$?
++ $(s^2,\;-1,\;\cos t)$
+- $(2st,\;1,\;0)$
+- $(s^2,\;1,\;\cos t)$
+- $(s^2,\;-1,\;0)$
+* $s$ stands still.
+= $(2st,1,0)$ is the derivative by $s$.
+! veq(V(s**2*t,s-t,sin(t)).diff(t),(s**2,-1,cos(t))); veq(V(s**2*t,s-t,sin(t)).diff(s),(2*s*t,1,0))
+? On a surface
+A surface is given by $\vec r(u,v)$. What does the arrow $\vec r_u(1,2)$ show?
++ The direction in which the point on the surface moves if $u$ grows and $v=2$ stays.
+- The normal of the surface at the point.
+- The way from the origin to the point.
+- The steepest way up on the surface.
+* Only $u$ moves.
+= It is tangent to the surface. The normal is $\vec r_u\times\vec r_v$.
+? Divergence
+What is the divergence of $\vec F=(x^2y,\;3y-x)$ at $(2,5)$?
+A 23
+* $P_x+Q_y$.
+= $2xy+3=20+3=23$.
+! eq((diff(x**2*y,x)+diff(3*y-x,y)).subs({x:2,y:5}),23)
+? In space
+What is $\operatorname{div}(xz,\;y^2,\;e^{x}+z)$?
++ $z+2y+1$
+- $(z,\;2y,\;1)$
+- $z+2y+e^x+1$
+- $x+2y+1$
+* Each component by its own letter, then add.
+= $\frac{\partial}{\partial x}(xz)=z$, $\frac{\partial}{\partial y}y^2=2y$, $\frac{\partial}{\partial z}(e^x+z)=1$. A number, not a vector.
+! eq(diff(x*z,x)+diff(y**2,y)+diff(exp(x)+z,z),z+2*y+1)
+? See the sign
+::img q-fields.png Four small vector fields, A to D. A: all arrows point away from the center. B: all arrows point to the center. C: arrows run clockwise around the center. D: all arrows are equal.
+In which picture is the divergence at the center positive?
++ in A
+- in B
+- in C
+- in D
+* Draw a small circle around the center. Does more flow out than in?
+= In A everything flows out. B is negative, in C and D as much flows in as out.
+? Which has none?
+Which fields have divergence 0 everywhere? Choose all.
++ $(-y,\,x)$
++ $(x,\,-y)$
++ $(y^2,\,x^2)$
+- $(x,\,y)$
+- $(x^2,\,0)$
+* $P_x+Q_y$ for each one.
+= $0+0$; $1-1$; $0+0$. The others: $2$ and $2x$.
+! eq(diff(-y,x)+diff(x,y),0); eq(diff(x,x)+diff(-y,y),0); eq(diff(x**2,x),2*x)
+=== quiz5 | Practice quiz 5 (lessons 10 and 11) | Curl, and curl together with divergence | m2-11 | m2-10 m2-11
+> Eight questions on lessons 10 and 11.
+? In the plane
+What is the 2D curl of $\vec F=(xy,\;x^3)$ at $(2,1)$?
+A 10
+* $Q_x-P_y$.
+= $3x^2-x=12-2=10$.
+! eq((diff(x**3,x)-diff(x*y,y)).subs({x:2,y:1}),10)
+? The order
+Which formula is the 2D curl of $(P,Q)$?
++ $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}$
+- $\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}$
+- $\dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}$
+- $\dfrac{\partial Q}{\partial y}-\dfrac{\partial P}{\partial x}$
+* Test with $(-y,x)$. It turns counterclockwise and must give a positive number.
+= $(-y,x)$: $1-(-1)=2$. The third one is the divergence.
+? See the sign
+::img q-fields.png Four small vector fields, A to D. A: all arrows point away from the center. B: all arrows point to the center. C: arrows run clockwise around the center. D: all arrows are equal.
+What is the curl at the center in picture C?
++ negative
+- positive
+- 0
+- It has no curl, because it isn't in space.
+* Which way does a small wheel turn?
+= The water runs clockwise. Counterclockwise would be positive.
+? In space
+What is $\operatorname{curl}(yz,\;x,\;z^2)$?
++ $(0,\;y,\;1-z)$
+- $(0,\;-y,\;1-z)$
+- $(0,\;y,\;1+z)$
+- $1-z+y$
+* $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$.
+= $0-0$; $y-0$; $1-z$.
+! veq(crl((y*z,x,z**2)),(0,y,1-z))
+? The axis
+$\operatorname{curl}\vec F=(0,0,-3)$ at a point. What does the water do there?
++ It turns around an axis parallel to the $z$-axis, clockwise if you look from above.
+- It turns around an axis parallel to the $z$-axis, counterclockwise if you look from above.
+- It flows down.
+- It turns around the $x$-axis.
+* Right hand: thumb along the curl.
+= The thumb points down. The fingers go clockwise, seen from above.
+? No curl
+Which fields have curl 0 everywhere? Choose all.
++ $(2x,\,2y)$
++ $(y,\,x)$
+- $(-y,\,x)$
+- $(y,\,0)$
+* $Q_x-P_y$ for each.
+= $(2x,2y)$ and $(y,x)$ are gradients, of $x^2+y^2$ and $xy$. $(y,0)$ runs straight, but its curl is $-1$: a wheel in it turns.
+! eq(diff(x,x)-diff(y,y),0); eq(0-diff(y,y),-1)
+? Two rules
+Which two expressions are always 0 for smooth functions? Choose all.
++ $\operatorname{curl}(\nabla f)$
++ $\operatorname{div}(\operatorname{curl}\vec F)$
+- $\operatorname{div}(\nabla f)$
+- $\operatorname{curl}(\operatorname{curl}\vec F)$
+* Test the third with $f=x^2$.
+= $\operatorname{div}(\nabla f)$ is the Laplacian, for $x^2$ it is 2.
+! eq(dv((2*x,0,0)),2); FF=(x*y*z,y*z**2,x**2*y); eq(simplify(dv(tuple(crl(FF)))),0)
+? Can it be a curl?
+$\vec v=(x,\;2y,\;az)$ should be the curl of some field. What must $a$ be?
+A −3
+* The divergence of a curl is 0.
+= $1+2+a=0$.
+! eq(1+2-3,0)
+=== quiz6 | Practice quiz 6 (lessons 12 and 13) | The Laplacian and the Jacobian | m2-13 | m2-12 m2-13
+> Eight questions on lessons 12 and 13.
+? Laplacian
+$f(x,y)=x^3y+y^2$. What is $\Delta f$?
++ $6xy+2$
+- $3x^2y+x^3+2y$
+- $6xy+2+6x^2$
+- $(6xy,\;2)$
+* Only the two pure second derivatives.
+= $f_{xx}=6xy$, $f_{yy}=2$. Add them. The result is a number at each point.
+! eq(diff(x**3*y+y**2,x,2)+diff(x**3*y+y**2,y,2),6*x*y+2)
+? What it compares
+At a point, $\Delta f$ is large and positive. What does it say?
++ Around the point, $f$ is on average higher than at the point.
+- $f$ has a large value at the point.
+- $f$ grows in every direction from the point.
+- The point is a peak.
+* Think of the bottom of a bowl.
+= The Laplacian compares a point with the average of its neighbors.
+? Harmonic
+Which functions are harmonic? Choose all.
++ $x^2-y^2$
++ $xy$
++ $e^x\sin y$
+- $x^2+y^2$
+- $x^3$
+* $f_{xx}+f_{yy}=0$ everywhere.
+= $2-2$; $0+0$; $e^x\sin y-e^x\sin y$. The others give 4 and $6x$.
+! LP=lambda f:simplify(diff(f,x,2)+diff(f,y,2)); eq(LP(x**2-y**2),0); eq(LP(exp(x)*sin(y)),0); eq(LP(x**2+y**2),4); eq(LP(x**3),6*x)
+? In space
+$f(x,y,z)=x^2+2y^2-z^3$. What is $\Delta f$ at $(1,1,1)$?
+A 0
+* Three second derivatives.
+= $2+4-6z=6-6=0$ at $z=1$. (Only there, so $f$ isn't harmonic.)
+! eq(2+4-6,0)
+? The shape
+$\vec f$ has 4 inputs and 2 outputs. How large is its Jacobian matrix?
++ 2 rows, 4 columns
+- 4 rows, 2 columns
+- 4 rows, 4 columns
+- 2 rows, 2 columns
+* A row for each output.
+= One row for each output, one column for each input.
+? Write it
+$\vec f(x,y)=(x^2y,\;5x+\sin y)$. What is the Jacobian matrix?
++ $\begin{pmatrix}2xy&x^2\\5&\cos y\end{pmatrix}$
+- $\begin{pmatrix}2xy&5\\x^2&\cos y\end{pmatrix}$
+- $\begin{pmatrix}x^2&2xy\\\cos y&5\end{pmatrix}$
+- $\begin{pmatrix}2xy&x^2\\5&\sin y\end{pmatrix}$
+* First row: the first output by $x$ and by $y$.
+= The second option is the transposed matrix.
+! eq((V(x**2*y,5*x+sin(y)).jacobian([x,y])-Matrix([[2*x*y,x**2],[5,cos(y)]])).norm(),0)
+? The determinant
+$\vec f(u,v)=(u+2v,\;uv)$. What is the Jacobian determinant at $(1,5)$?
+A −9
+* $\begin{vmatrix}1&2\\v&u\end{vmatrix}$
+= $1\cdot u-2\cdot v=1-10=-9$.
+! eq(J2(u+2*v,u*v).subs({u:1,v:5}),-9)
+? What it does
+The Jacobian determinant of a map at a point is $-9$. What happens to a tiny square there?
++ Its area becomes about 9 times as large, and it is flipped.
+- Its area becomes about 9 times smaller.
+- It disappears.
+- Its sides become 9 times as long.
+* The absolute value is the factor for the area. What does the sign say?
+= A negative sign means that the orientation changes, like in a mirror.
+=== test | Unit 2 practice test (all 13 lessons) | Partial derivatives, gradient, chain rule, divergence, curl, Laplacian, Jacobian | m2-13 | m2-1 m2-2 m2-3 m2-4 m2-5 m2-6 m2-7 m2-8 m2-9 m2-10 m2-11 m2-12 m2-13
+> Twenty questions. Take about 45 minutes. When you are stuck, mark the question and go on.
+? Partial derivative
+$f(x,y)=\ln(x^2+y)$. What is $f_x(1,3)$?
++ $\dfrac12$
+- $\dfrac14$
+- $\dfrac18$
+- $2$
+* Chain rule: 1 divided by the inside, times the derivative of the inside by $x$.
+= $\frac{2x}{x^2+y}=\frac24$.
+! eq(diff(log(x**2+y),x).subs({x:1,y:3}),Q(1,2))
+? Product rule
+$f(x,y)=x\,e^{xy}$. What is $f_x$?
++ $(1+xy)\,e^{xy}$
+- $y\,e^{xy}$
+- $e^{xy}$
+- $x^2\,e^{xy}$
+* $x$ appears twice.
+= $1\cdot e^{xy}+x\cdot ye^{xy}$. ($x^2e^{xy}$ is $f_y$.)
+! D(x*exp(x*y),(1+x*y)*exp(x*y)); eq(diff(x*exp(x*y),y),x**2*exp(x*y))
+? Mixed
+$f(x,y)=x^3\cos y$. What is $f_{xy}(2,\frac\pi2)$?
+A −12
+* $f_x=3x^2\cos y$.
+= $f_{xy}=-3x^2\sin y=-12$.
+! eq(diff(x**3*cos(y),x,y).subs({x:2,y:pi/2}),-12)
+? Gradient
+$f(x,y)=\sqrt{x^2+y^2}$. What is $\nabla f(3,4)$?
++ $\left(\dfrac35,\;\dfrac45\right)$
+- $(3,\;4)$
+- $5$
+- $\left(\dfrac16,\;\dfrac18\right)$
+* This function is the distance from the origin. How steep is it?
+= $\left(\frac x{\sqrt{x^2+y^2}},\frac y{\sqrt{x^2+y^2}}\right)$. Length 1: per step outward the distance grows by one step.
+! veq(gr(sqrt(x**2+y**2),x,y).subs({x:3,y:4}),(Q(3,5),Q(4,5)))
+? Directional derivative
+$f(x,y)=xy^2$. What is the slope at $(1,2)$ in the direction from $(1,2)$ to $(4,-2)$?
++ $-\dfrac45$
+- $-4$
+- $\dfrac{28}5$
+- $\dfrac45$
+* The way is $(3,-4)$. Its length is 5.
+= $\nabla f=(4,4)$. $\frac{4\cdot3+4\cdot(-4)}5=-\frac45$.
+! eq(V(4,4).dot(V(3,-4))/5,-Q(4,5)); veq(gr(x*y**2,x,y).subs({x:1,y:2}),(4,4))
+? The largest slope
+At $P$ the slope of $f$ in the direction $(1,0)$ is 5, and in the direction $(0,1)$ it is $-12$. What is the largest slope at $P$?
+A 13
+* The two slopes are the components of the gradient.
+= $\sqrt{25+144}=13$.
+! eq(LN(V(5,-12)),13)
+? Perpendicular
+Which vector is perpendicular to the curve $x^2+xy=6$ at $(2,1)$?
++ $(5,\,2)$
+- $(2,\,-5)$
+- $(2,\,1)$
+- $(4,\,2)$
+* The curve is a contour line of $x^2+xy$.
+= $\nabla(x^2+xy)=(2x+y,\;x)=(5,2)$. $(2,-5)$ runs along the curve.
+! veq(gr(x**2+x*y,x,y).subs({x:2,y:1}),(5,2)); eq(4+2,6)
+? Speed
+$\vec r(t)=(\cos3t,\;\sin3t,\;4t)$. What is the speed?
+A 5
+* The components: $-3\sin3t$, $3\cos3t$, 4.
+= $\sqrt{9+16}=5$, the same at every time.
+! eq(sp((cos(3*t),sin(3*t),4*t)),5)
+? Chain rule
+$f(x,y)=x^2-y^2$ along $\vec r(t)=(3t,\;t^2)$. What is $\dfrac{df}{dt}$ at $t=1$?
+A 14
+* $\nabla f$ at $(3,1)$, velocity $(3,2)$.
+= $(6,-2)\cdot(3,2)=18-4=14$. Check: $9t^2-t^4$ has the derivative $18-4$.
+! eq(diff(9*t**2-t**4,t).subs(t,1),14)
+? Chain rule in a model
+$L=(p-1)^2$ and $p=wx+b$ with $x=2$. At $w=3$, $b=-1$, what is $\dfrac{\partial L}{\partial w}$?
+A 16
+* $\frac{\partial L}{\partial p}\cdot\frac{\partial p}{\partial w}$. How large is $p$?
+= $p=5$, $\frac{\partial L}{\partial p}=2(5-1)=8$, $\frac{\partial p}{\partial w}=x=2$. Together 16.
+! eq(diff((w*2+b-1)**2,w).subs({w:3,b:-1}),16)
+? Curvature
+Which curve has the largest curvature?
++ a circle with radius $\frac12$
+- a circle with radius 2
+- a straight line
+- a circle with radius 10
+* One divided by the radius.
+= Curvatures: 2, $\frac12$, 0, $\frac1{10}$.
+? Tangent arrows
+$\vec r(s,t)=(s,\;st,\;t^2)$. What is $\vec r_t(3,1)$?
++ $(0,\,3,\,2)$
+- $(1,\,1,\,0)$
+- $(0,\,1,\,2)$
+- $(3,\,3,\,1)$
+* $s$ stands still.
+= $\vec r_t=(0,\,s,\,2t)$.
+! veq(V(s,s*t,t**2).diff(t).subs({s:3,t:1}),(0,3,2))
+? Divergence and curl
+$\vec F=(x^2-y,\;xy)$. What are divergence and curl?
++ $\operatorname{div}=3x$, $\operatorname{curl}=y+1$
+- $\operatorname{div}=y+1$, $\operatorname{curl}=3x$
+- $\operatorname{div}=3x$, $\operatorname{curl}=y-1$
+- $\operatorname{div}=2x$, $\operatorname{curl}=y+1$
+* $P_x+Q_y$ and $Q_x-P_y$.
+= $2x+x=3x$, and $y-(-1)=y+1$.
+! eq(diff(x**2-y,x)+diff(x*y,y),3*x); eq(diff(x*y,x)-diff(x**2-y,y),y+1)
+? Find the parameter
+For which $a$ is the divergence of $(ax,\;x^2,\;-4z)$ equal to 0 everywhere?
+A 4
+* $a+0-4$.
+= $x^2$ has no $y$ and gives 0.
+! eq(4-4,0)
+? Curl in space
+What is $\operatorname{curl}(z,\;x,\;y)$?
++ $(1,\,1,\,1)$
+- $(0,\,0,\,0)$
+- $(-1,\,-1,\,-1)$
+- $3$
+* $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$.
+= Each difference is $1-0$.
+! veq(crl((z,x,y)),(1,1,1))
+? A gradient field?
+Which field can't be a gradient?
++ $(y,\,2x)$
+- $(2x,\,2y)$
+- $(y,\,x)$
+- $(1,\,5)$
+* The curl of a gradient is 0.
+= $Q_x-P_y=2-1=1$ for the first one.
+! eq(diff(2*x,x)-diff(y,y),1)
+? Laplacian
+$f(x,y)=e^{2x}+y^4$. What is $\Delta f(0,1)$?
+A 16
+* $f_{xx}=4e^{2x}$.
+= $4+12=16$.
+! eq((diff(exp(2*x)+y**4,x,2)+diff(exp(2*x)+y**4,y,2)).subs({x:0,y:1}),16)
+? Jacobian
+$\vec f(x,y)=(x+y^2,\;xy)$. What is the entry in the first row and second column of the Jacobian matrix at $(3,4)$?
+A 8
+* First output, second input.
+= $\frac{\partial}{\partial y}(x+y^2)=2y=8$.
+! eq(diff(x+y**2,y).subs(y,4),8)
+? Jacobian determinant
+$\vec f(r,\theta)=(r\cos\theta,\;r\sin\theta)$. The Jacobian determinant is $r$. How large does a tiny square with the area $0.01$ in the $(r,\theta)$-plane become at $r=5$?
+A 0.05
+* The determinant is the factor for areas.
+= $5\cdot0.01=0.05$.
+! eq(J2(r*cos(th),r*sin(th),r,th),r)
+? Number or vector?
+$f$ is a scalar function, $\vec F$ a vector field in space. Which results are vectors? Choose all.
++ $\nabla f$
++ $\operatorname{curl}\vec F$
+- $\operatorname{div}\vec F$
+- $\Delta f$
+- $\nabla f\cdot\vec F$
+* Say for each one what goes in and what comes out.
+= Gradient and curl give arrows. Divergence, Laplacian and dot product give numbers.
