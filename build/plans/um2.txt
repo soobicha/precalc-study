@@ -1,0 +1,81 @@
+unit: Derivatives with several inputs: partial derivatives, the gradient, the multivariable chain rule, divergence, curl, the Laplacian and the Jacobian.
+use: This is the most important unit for machine learning. Training a network means following a gradient, and backpropagation is the multivariable chain rule.
+care: Say aloud which letter moves and which ones stand still. Give the gradient, the chain rule and the Jacobian the most time. Curvature may wait.
+@m2-1
+can: calculate a partial derivative | read it as the slope of a slice | find second and mixed partial derivatives
+need: Calculus 1, units 2 and 3: derivative rules and the chain rule | m1-3: slices of a surface
+go: O S1 V1 P1 S2 P2 / S3 S4 V2 S5 V3* S6 V4 P3 C
+slip: The frozen letter is a number. In x·y the derivative by x is y, not 1.
+done: you find both first and all four second partial derivatives of x²y³ and see that two are equal.
+@m2-2
+can: calculate a gradient | draw it on a contour map | find the slope in any direction | explain why the gradient is the steepest way
+need: m2-1: partial derivatives | m1-2: dot product and length
+go: O S1 V1 P1 S2 V2 P2 S3 V3 / S4 V4 S5 V5* P3 S6 V6 V7 C
+slip: For a slope the direction must have length 1.
+done: you say direction and slope of the steepest way up at a point, and which way is level.
+@m2-3
+can: check a partial derivative with numbers | say when the order of derivatives doesn't matter | explain the formula for the directional derivative
+need: m2-1: partial derivatives | m2-2: gradient
+go: O S1 P1 S2 S3 P2 / S4 P3 S5 P4 S6 S7 P5 C
+slip: The gradient lies in the plane of the inputs. It doesn't point up into the air.
+done: you explain with your own words why two slopes are enough for every direction.
+@m2-4
+can: differentiate a moving point | tell velocity from speed | say what the arrow means
+need: m1-4: parametric curves | precalculus unit 6: length of a vector
+go: O S1 V1 S2 V2 P1 S3 / S4 S5 V4 P2 S6 V3 C
+slip: Speed is one number, the length of the velocity. Don't add the components.
+done: you find velocity and speed of (3 cos t, 3 sin t) and say which one is constant.
+@m2-5
+can: use the multivariable chain rule | write it as gradient dot velocity | check it by putting in first
+need: m2-2: gradient | m2-4: velocity | Calculus 1: chain rule
+go: O S1 V1 S2 P1 V2 / S3 V3 S4 P2 S5 S6 V4 V5* C
+slip: One product for each way from t to the output, and then add. Forgetting one way is the usual mistake.
+done: you draw the tree for f(x(t), y(t)) and write one term for each way.
+@m2-6
+can: say what curvature measures | calculate it with one formula | connect it to the radius of a circle
+need: m2-4: velocity and speed | m1-2: cross product
+go: O S1 V1 S2 V2 V3 / S3 V4* S4 V7* V8* / S5 V5 V6 V9* C
+slip: A large radius means a small curvature.
+done: you say the curvature of a circle with radius 5 at once.
+@m2-7
+can: differentiate every component by one letter | draw the tangent arrows of a surface | read how a vector field changes
+need: m2-1: partial derivatives | m1-4: parametric surfaces and vector fields
+go: O S1 V1 S2 V2 V3 P1 / P2 S3 V4 V5 S4 S5 C
+slip: The result is a vector again, not a number.
+done: you find both tangent arrows of (s, t, s² + t) at a point.
+@m2-8
+can: use the product rule on a path | follow a recipe for curvature | say what it means when the chain rule gives 0
+need: m2-4: velocity | m2-5: chain rule | m2-7: partial derivatives of surfaces
+go: O S1 P1 S2 P2* / S3 P3 S4 S5 P4 C
+slip: Each arrow starts at the point of the curve, not at the origin.
+done: you explain why the gradient is perpendicular to a level curve with the chain rule.
+@m2-9
+can: see the sign of a divergence in a picture | calculate it in the plane and in space | explain the notation with nabla as a dot product
+need: m2-1: partial derivatives | m1-4: vector fields
+go: O S1 V1 V2 S2 P1 / S3 V3 V4* P2 S4 S5 V5 S6 V6 C
+slip: P goes with x, Q goes with y. The result is a number.
+done: you find the divergence of (x², 3y) and say where the water is squeezed together.
+@m2-10
+can: see the sign of a curl in a picture | calculate the curl in the plane and in space | say which way the arrow points
+need: m2-9: divergence | m1-2: cross product
+go: O S1 V1 S2 P1 S3 V2 V3 P2 S4 V4 / S5 V5 V6 V7* S6 V8 V9* V10 P3 S7 P4 C
+slip: In the plane it is Q by x minus P by y, in this order.
+done: you calculate a curl in space with the pattern of the cross product and check one component again.
+@m2-11
+can: explain what each of the four partial derivatives does to the water | use two rules: curl of a gradient, divergence of a curl | split a curl into its two parts
+need: m2-9: divergence | m2-10: curl
+go: O S1 P1 S2 P2 / S3 P3 S4 P4 S5 S6 C
+slip: Arrows that turn in the picture don't prove a curl. Calculate.
+done: you give a field with curl 0 that runs in circles, or say where to look for it.
+@m2-12
+can: say what the Laplacian compares | calculate it | recognize a harmonic function
+need: m2-1: second partial derivatives | m2-9: divergence
+go: O S1 V1 S2 S3 V2 V3 P1 / S4 S5 V4 S6 C
+slip: Only the pure second derivatives, not the mixed ones.
+done: you find the Laplacian of x² − y² and say why this surface has no peak.
+@m2-13
+can: write the Jacobian matrix with the right shape | calculate its determinant | say what the determinant does to small areas
+need: m1-2: matrices and determinants | m2-7: partial derivatives of vector functions
+go: O S1 V1* S2 V2 S3 V3 V4 P1 / S4 S5 V5 P2 S6 S7 C
+slip: One row for each output, one column for each input.
+done: you say the size of the Jacobian for 3 inputs and 2 outputs before you calculate.
