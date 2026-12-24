@@ -1,0 +1,162 @@
+Calculus 2, unit 6, lesson 7 from scratch: plus, minus, plus, minus
+The harmonic series diverges. Change every second sign, and it converges: $1-\frac12+\frac13-\frac14+\dots=\ln2$. When the signs alternate, terms work against each other, and a very mild test is enough.
+
+The one idea behind the whole lesson: **if the signs alternate and the sizes fall to 0, the series converges.**
+
+$$ \sum(-1)^nb_n\text{ converges if }b_n\text{ falls and }\lim_{n\to\infty}b_n=0
+
+**Where you will use this.** Calculators and programs use alternating series for sine, cosine and arctangent, because the error is easy to control (lesson 10). A thermostat that overshoots a little less each time also settles down this way.
+
+@fig zigzag | The partial sums of 1 − 1/2 + 1/3 − 1/4 …: they jump over and under the dashed line at 0.693, each jump shorter than the one before.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $(-1)^{n+1}$ for $n=1,2,3$?
+
+(b) $\cos(\pi n)$ for $n=0,1,2$?
+
+(c) Solve $\frac p5<1$ for positive $p$.
+
+(d) For which $p$ does $n^p$ go to $\infty$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $1,-1,1$
+=> (b) $1,-1,1$: half a turn each time. So $\cos(\pi n)=(-1)^n$.
+=> (c) $0<p<5$
+=> (d) $p>0$
+
+## Step 1. Take the sign out
+
+Write the term as **sign times size**: $a_n=(-1)^nb_n$ with $b_n\ge0$.
+
+| Term | sign | size $b_n$ |
+| --- | --- | --- |
+| $\frac{(-1)^{n+1}}{\sqrt n}$ | $(-1)^{n+1}$ | $\frac{1}{\sqrt n}$ |
+| $\left(-\frac23\right)^n$ | $(-1)^n$ | $\left(\frac23\right)^n$ |
+| $\frac{\cos(\pi n)}{n^2+1}$ | $(-1)^n$ | $\frac{1}{n^2+1}$ |
+
+Whether it starts with plus or with minus does not matter.
+
+?? $\frac{(-2)^n}{3^n+1}$: the size?
+=> $\frac{2^n}{3^n+1}$
+
+## Step 2. Why it works
+
+Look at the partial sums of $1-\frac12+\frac13-\frac14+\dots$:
+
+$$ 1,\ 0.5,\ 0.833,\ 0.583,\ 0.783,\ 0.617,\dots
+
+A step to the right, then a **shorter** step to the left, then a still shorter one to the right. You can never leave the last interval again. Since the steps go to 0, the intervals shrink to one point.
+
+@anim ud6l7_walk | **Watch it move: shorter and shorter steps.** | Steps of 1, 1/2, 1/3, … right and left in turn on a line; they close in on ln 2 = 0.693
+
+**The two conditions:** the steps get shorter, and their length goes to 0. If they stopped at the length $0.4$, you would jump back and forth forever.
+
+?? $1-1+1-1+\dots$: which condition fails?
+=> The size stays 1. It neither falls nor goes to 0. Diverges.
+
+## Step 3. A full example
+
+$\sum_{n=2}^\infty\frac{(-1)^n}{\ln n}$. Size: $b_n=\frac{1}{\ln n}$.
+
+1. $\ln n$ grows, so $\frac{1}{\ln n}$ falls.
+2. $\ln n\to\infty$, so $b_n\to0$.
+
+Converges. Without the signs, $\sum\frac{1}{\ln n}$ would diverge, because $\frac{1}{\ln n}>\frac1n$.
+
+**If the size does not go to 0,** use the $n$th-term test: $\sum(-1)^n\frac{n}{2n+1}$ has terms near $\pm\frac12$. Diverges.
+
+!! the test itself never proves divergence. | If the size goes to 0 but does not fall steadily, the test simply can't be used. If the size doesn't go to 0, the reason for “diverges” is the $n$th-term test.
+
+@fig cases | Left: sizes falling to 0, the sums settle. Right: sizes falling to 0.5, the sums keep jumping between two levels.
+
+?? $\sum(-1)^n\frac{n+3}{n^2}$?
+=> $\frac{n+3}{n^2}$ falls to 0: converges.
+
+## Step 4. For which $p$?
+
+**The $p$ is in the base.** $\sum(-1)^{n+1}\left(\frac p5\right)^n$, $p>0$:
+
+| $p$ | sizes | series |
+| --- | --- | --- |
+| $p<5$ | fall to 0 | converges |
+| $p=5$ | $1,1,1,\dots$ | diverges |
+| $p>5$ | grow | diverges |
+
+So $0<p<5$. The border is out.
+
+**The $p$ is the exponent.** $\sum(-1)^n\left(\frac4n\right)^p$: the size is $\frac{4^p}{n^p}$. It goes to 0 exactly for $p>0$.
+
+@anim ud6l7_base | **Watch it move: the border at p = 5.** | The partial sums for (p/5)ⁿ with p = 3, 4.5, 5 and 5.5: they settle, settle slowly, jump forever, and run away
+
+!! alternating needs only $p>0$. | For $\sum\frac{1}{n^p}$ the border is 1. For $\sum\frac{(-1)^n}{n^p}$ it is 0. Don't mix them up.
+
+?? $\sum(-1)^n\left(\frac{p}{12}\right)^n$, $p>0$?
+=> $0<p<12$
+
+## Step 5. With signs yes, without signs no
+
+The practice set asks for $p$ so that series I converges and series II diverges:
+
+$$ \text{I: }\sum\frac{(-1)^n}{n^p}\qquad\text{II: }\sum\frac{1}{n^p}
+
+I converges for $p>0$. II diverges for $p\le1$. Both together: $0<p\le1$.
+
+| $p$ | I | II | fits? |
+| --- | --- | --- | --- |
+| $\frac34$ | converges | diverges | yes |
+| 1 | converges | diverges | yes |
+| $\frac32$ | converges | converges | no |
+
+!! “pick all” again. | Test every value on both series. A small table such as this one is safer than your memory.
+
+?? Does $p=\frac{1}{10}$ fit?
+=> Yes, $0<\frac{1}{10}\le1$.
+
+## Summary
+
+| Size $b_n$ | $\sum(-1)^nb_n$ |
+| --- | --- |
+| falls to 0 | converges |
+| goes to another number, or none | diverges ($n$th-term test) |
+| goes to 0, but not steadily | another test |
+
+## Check yourself
+
+1. $\sum\frac{(-1)^n}{n+8}$?
+=> Falls to 0: converges.
+
+2. $\sum(-1)^n\frac{3n}{n+1}$?
+=> The size goes to 3: diverges.
+
+3. $\sum(-1)^{n+1}\left(\frac p9\right)^n$ for positive $p$?
+=> $0<p<9$
+
+4. $\sum(-1)^n\left(\frac7n\right)^p$?
+=> $p>0$
+
+5. $\frac{(-1)^n}{n^p}$ and $\frac{1}{n^p}$: for which of $\frac13$, $1$, $\frac43$ does only the first series converge?
+=> $\frac13$ and 1
+
+6. $\sum\frac{\cos(\pi n)}{\sqrt n}$?
+=> It is $\frac{(-1)^n}{\sqrt n}$: converges.
+
+7. $\sum(-1)^n\sin\frac1n$?
+=> $\sin\frac1n$ falls to 0: converges.
+
+8. The sums of a falling alternating series are 0.8 and then 0.6. Where does the total lie?
+=> Between 0.6 and 0.8.
+
+9. $\sum\left(-\frac56\right)^n$: two reasons for convergence?
+=> Alternating test, and geometric with $\lvert r\rvert=\frac56$.
+
+10. Which converge? Choose all. (a) $\sum\frac{(-1)^n}{n^{0.1}}$ (b) $\sum(-1)^ne^{1/n}$ (c) $\sum\frac{(-1)^n}{n^3}$ (d) $\sum(-1.5)^n$
+=> (a) and (c). In (b) the size goes to 1, in (d) it grows.
+
+11. Find the mistake. “$\sum(-1)^n\frac{n}{n+5}$ alternates, so it converges.”
+=> The size goes to 1, not to 0. It diverges.
+
+12. **Mixed review (unit 6, lesson 6).** $\sum\frac{1}{n^2+3n}$, partner and result?
+=> $\frac{1}{n^2}$, converges.
+
+**Ready for the practice set?** The exercise is **Alternating series test**. If questions 1 to 5 went well, go ahead.

@@ -1,0 +1,12 @@
+f=lambda x:1/(x*x+1)
+a=P((0,7.4),(0,.72),title='bars above: sum > area',yl='y',step=1,ystep=.25).f(f,B,.55,7.3,2.8)
+b=P((0,7.4),(0,.72),title='moved to the left: bars below',yl='y',step=1,ystep=.25).f(f,B,.55,7.3,2.8)
+for n in range(1,7): a.rect(n,0,1,f(n),'#fbe3cd',O,1.4); b.rect(n-1,0,1,f(n),'#fbe3cd' if n>1 else '#f6d5d1',O if n>1 else R,1.4)
+a.area(f,1,7,B,.3); b.area(f,1,7,B,.14); b.txt(.5,.25,'$a_1$',c=R,fs=16)
+fig(1,'both','The same bars with the areas $a_1,a_2,a_3,\\dots$, once above and once below $\\frac{1}{x^2+1}$.',[a,b],w=10.8,h=3.9)
+import numpy as np
+p=P((0,6.4),(0,1.15),title='falls: yes',yl='y',step=2,ystep=.5).f(lambda x:1/x**2,G,.95,6.3,2.8)
+q=P((0,6.4),(0,4.2),title='rises after $x=e$: no',yl='y',step=2,ystep=2).f(lambda x:x/np.log(x),R,1.32,6.3,2.8)
+r=P((0,6.8),(-1.15,.6),title='changing signs: no',yl='y',xt=[],ystep=.5)
+for n in range(1,7): r.rect(n-.4,0,.8,(-1)**n/n**2,'#f6d5d1',R,1.4)
+fig(2,'cond','Positive, continuous, falling: only the first one fits.',[p,q,r],w=12.8,h=3.5)

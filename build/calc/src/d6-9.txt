@@ -1,0 +1,155 @@
+Calculus 2, unit 6, lesson 9 from scratch: does it converge without the help of the signs?
+Some series converge so strongly that the signs don't matter. Others converge only because plus and minus help each other. This lesson has two names for that, and one simple method: test the series twice.
+
+The one idea behind the whole lesson: **make all terms positive. If it still converges, it is absolute. If only the original converges, it is conditional.**
+
+$$ \sum\lvert a_n\rvert\text{ converges}\quad\Rightarrow\quad\sum a_n\text{ converges absolutely}
+
+**Where you will use this.** In an absolutely convergent series you may change the order of the terms. In a conditional one you may not: the sum can change. A computer that adds in parallel on many chips changes the order all the time.
+
+@fig pair | Partial sums with and without signs. Left (−1)ⁿ⁺¹/n²: both settle. Right (−1)ⁿ⁺¹/n: with signs it settles at 0.693, without signs it climbs forever.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\lvert(-1)^{n+1}\cdot\frac{3}{n}\rvert=$ ?
+
+(b) $\sum\frac{1}{n^{4/3}}$?
+
+(c) $\sum\frac{(-1)^n}{n^{1/4}}$?
+
+(d) $\lim_{n\to\infty}6^{1/n}$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac3n$. The absolute value removes the sign.
+=> (b) Converges, $p=\frac43$. Lesson 5.
+=> (c) Converges, the size falls to 0. Lesson 7.
+=> (d) 1. Lesson 3.
+
+## Step 1. Three possible answers
+
+| With signs | Without signs | Name |
+| --- | --- | --- |
+| converges | converges | **absolutely** convergent |
+| converges | diverges | **conditionally** convergent |
+| diverges | diverges | divergent |
+
+The fourth combination, “without signs yes, with signs no”, can't happen. Signs can only help.
+
+!! absolute is the stronger word. | “Conditional” means: only on the condition that the signs stay as they are.
+
+?? $\sum\lvert a_n\rvert$ converges. What about $\sum a_n$?
+=> It converges too, absolutely.
+
+## Step 2. Do it in this order
+
+1. **Terms to 0?** If not: divergent, done.
+2. **Without signs:** does $\sum\lvert a_n\rvert$ converge? If yes: absolute, done.
+3. **With signs:** alternating test. If yes: conditional.
+
+@fig tree | A decision tree with three questions: terms to 0, converges without signs, converges with signs; the ends are divergent, absolute and conditional.
+
+**Example A.** $\sum\frac{(-1)^n}{n^3+2}$. Terms to 0. Without signs: smaller than $\frac{1}{n^3}$, converges. **Absolute.**
+
+**Example B.** $\sum\frac{(-1)^nn}{n^2+4}$. Terms to 0. Without signs: like $\frac1n$, diverges. With signs: falls to 0 (from $n=2$ on), converges. **Conditional.**
+
+**Example C.** $\sum(-1)^n6^{1/n}$. The size goes to 1. **Divergent.**
+
+@anim ud6l9_two | **Watch it move: with and without signs.** | The partial sums of (−1)ⁿ⁺¹ n/(n²+4) settle in a zigzag, the same terms without signs keep climbing
+
+?? $\sum\frac{(-1)^{n+1}}{n^{3/4}}$?
+=> Terms to 0. Without signs $p=\frac34$, diverges. With signs it converges. Conditional.
+
+## Step 3. Two series side by side
+
+The practice set gives you both:
+
+$$ S_1=\sum(-1)^{n+1}n^{-2/3}\qquad S_2=\sum n^{-2/3}
+
+First question: which converges? $S_2$ is a p-series with $p=\frac23$, diverges. $S_1$ alternates and falls to 0, converges. **Only $S_1$.** Second question: so $S_1$ converges **conditionally**.
+
+| First answer | Second answer |
+| --- | --- |
+| both | absolutely |
+| only $S_1$ | conditionally |
+| neither | $S_1$ diverges |
+
+!! a negative exponent is a fraction. | $n^{-2/3}=\frac{1}{n^{2/3}}$, so $p=+\frac23$.
+
+?? $S_1=\sum(-1)^n\left(\frac79\right)^n$, $S_2=\sum\left(\frac79\right)^n$?
+=> Both converge, geometric. $S_1$ converges absolutely.
+
+## Step 4. Signs that don't alternate
+
+$\sum\frac{\sin n}{n^2}$: the signs change without order. The alternating test can't be used. But
+
+$$ \left|\frac{\sin n}{n^2}\right|\le\frac{1}{n^2}
+
+converges, so the series converges absolutely. For such series “without signs” is the best way.
+
+But $\sum\sin(n)$: the terms don't go to 0 at all. Divergent, also with an extra $(-1)^n$ in front.
+
+!! the ratio test gives “absolute” for free. | It looks at $\lvert\frac{a_{n+1}}{a_n}\rvert$, so $L<1$ always means absolutely convergent.
+
+?? $\sum\frac{(-1)^n5^n}{n!}$?
+=> $L=0$: converges absolutely.
+
+## Step 5. Why the order matters
+
+$1-\frac12+\frac13-\frac14+\dots=\ln2\approx0.693$. Now take one positive term and then two negative ones:
+
+$$ 1-\frac12-\frac14+\frac13-\frac16-\frac18+\dots\to\frac12\ln2\approx0.347
+
+The same numbers, another order, half the sum. This only happens with conditional convergence.
+
+@anim ud6l9_order | **Watch it move: the same numbers in another order.** | Two walks with the same steps 1, 1/2, 1/3 …; one plus then one minus ends at 0.693, one plus then two minus at 0.347
+
+?? Can this happen with $\sum\frac{(-1)^n}{n^2}$?
+=> No. It converges absolutely, the order doesn't matter.
+
+## Summary
+
+| Series | Verdict |
+| --- | --- |
+| $\sum\frac{(-1)^n}{n^p}$, $p>1$ | absolute |
+| $\sum\frac{(-1)^n}{n^p}$, $0<p\le1$ | conditional |
+| $\sum\frac{(-1)^n}{n^p}$, $p\le0$ | divergent |
+
+## Check yourself
+
+1. $\sum\frac{(-1)^n}{n^5}$?
+=> Absolute.
+
+2. $\sum\frac{(-1)^n}{\sqrt[3]n}$?
+=> Conditional.
+
+3. $\sum(-1)^n\frac{2n+1}{3n}$?
+=> Divergent, the size goes to $\frac23$.
+
+4. $\sum(-1)^n\frac{n^2}{n^3+1}$?
+=> Conditional: like $\frac1n$ without signs, falls to 0 with signs.
+
+5. $S_1=\sum(-1)^nn^{-1.4}$ and $S_2=\sum n^{-1.4}$. Which converges?
+=> Both. $S_1$ absolutely.
+
+6. $\sum(-1)^n9^{-1/n}$?
+=> The size goes to 1. Divergent.
+
+7. $\sum\frac{\cos n}{n^3}$?
+=> Absolute, by comparison with $\frac{1}{n^3}$.
+
+8. $\sum\frac{(-1)^n}{\ln n}$ from 2 on?
+=> Conditional.
+
+9. $\sum\frac{(-1)^nn^4}{3^n}$?
+=> Ratio $\frac13$: absolute.
+
+10. Which are conditionally convergent? Choose all. (a) $\sum\frac{(-1)^n}{n}$ (b) $\sum\frac{(-1)^n}{n+100}$ (c) $\sum\frac{(-1)^n}{2^n}$ (d) $\sum\frac{(-1)^n}{\sqrt{n+1}}$
+=> (a), (b) and (d). (c) is absolute.
+
+11. Find the mistake. “$\sum\frac1n$ diverges, so $\sum\frac{(-1)^n}{n}$ diverges.”
+=> Without signs it diverges, but with signs it converges. That is just the conditional case.
+
+12. **Mixed review (unit 6, lesson 8).** $L$ for $\sum\frac{(-1)^nn^2}{7^n}$?
+=> $\frac17$
+
+**Ready for the practice set?** The exercise is **Determine absolute or conditional convergence**. If questions 1 to 6 went well, go ahead. Then **Quiz 2** covers lessons 3 to 9.

@@ -1,0 +1,173 @@
+Calculus 2, unit 6, lesson 6 from scratch: compare with a series you know
+You now know two families by heart: geometric series and p-series. Most other series look almost like one of them, only with some extra terms. The comparison tests turn “looks almost like” into a proof.
+
+The one idea behind the whole lesson: **smaller than something finite is finite. Larger than something infinite is infinite. The other two cases say nothing.**
+
+$$ 0\le a_n\le b_n:\qquad\sum b_n\text{ finite}\ \Rightarrow\ \sum a_n\text{ finite}
+
+**Where you will use this.** Proofs that a training method converges are built this way: show that the error is at most as large as a series you can add. Programmers do the same when they say an algorithm takes “at most about $n\log n$ steps”.
+
+@fig under | Left: bars of 1/(2ⁿ+5) under the bars of 1/2ⁿ: finite roof, finite sum. Right: bars of 1/(√n − 0.5) above the bars of 1/√n: infinite floor, infinite sum.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Which is larger, $\frac{1}{8}$ or $\frac{1}{11}$?
+
+(b) $\sum\frac{1}{n^{3/2}}$?
+
+(c) $\lim_{n\to\infty}\frac{3n^2+n}{n^2-5}$?
+
+(d) $\sum\left(\frac45\right)^n$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\frac18$. A larger bottom makes a smaller fraction.
+=> (b) Converges, $p=\frac32$. Lesson 5.
+=> (c) 3
+=> (d) Converges, $r=\frac45$. Lesson 2.
+
+## Step 1. Direct comparison: four cases
+
+You compare your series $\sum a_n$ with a known one $\sum b_n$, term by term, all terms positive.
+
+| | known one converges | known one diverges |
+| --- | --- | --- |
+| mine is **smaller** | mine converges | says nothing |
+| mine is **larger** | says nothing | mine diverges |
+
+Picture a room. Under a finite roof you can't be infinite. On an infinite floor you can't be finite. But to be under an infinite roof tells you nothing.
+
+!! two of the four cases are empty. | $\frac{1}{n^2}<\frac1n$, and $\sum\frac1n$ diverges. This does **not** make $\sum\frac{1}{n^2}$ diverge. Say “inconclusive”.
+
+?? $0<a_n<\frac{1}{\sqrt n}$ for all $n$. What about $\sum a_n$?
+=> Smaller than something infinite. Inconclusive.
+
+## Step 2. A full example each way
+
+**Converges.** $\sum\frac{1}{2^n+5}$. The bottom is larger than $2^n$, so the fraction is smaller:
+
+$$ 0<\frac{1}{2^n+5}<\frac{1}{2^n}
+
+$\sum\frac{1}{2^n}$ converges, so mine does too.
+
+**Diverges.** $\sum\frac{1}{\sqrt n-0.5}$. The bottom is smaller than $\sqrt n$, so the fraction is larger:
+
+$$ \frac{1}{\sqrt n-0.5}>\frac{1}{\sqrt n}>0
+
+$\sum\frac{1}{\sqrt n}$ diverges, so mine does too.
+
+**A chain,** as in the practice set, for $n\ge2$:
+
+$$ \frac{n-1}{n^4+3}<\frac{n-1}{n^4}<\frac{n}{n^4}=\frac{1}{n^3}
+
+Top larger, fraction larger. Bottom smaller, fraction larger. At the end a p-series with $p=3$: converges.
+
+!! bottom larger, fraction smaller. | This is where the direction flips. Test with numbers: $\frac{1}{4+5}<\frac14$.
+
+?? $\sum\frac{5}{\sqrt{7n}}$, and somebody tells you $\frac{5}{\sqrt{7n}}<\frac{2}{\sqrt n}$. What follows from this?
+=> Smaller than something infinite: nothing. (It does diverge, it is a multiple of $\frac{1}{\sqrt n}$, but this comparison doesn't show it.)
+
+## Step 3. Limit comparison: for the wrong direction
+
+$\sum\frac{1}{2^n-1}$ is **larger** than $\sum\frac{1}{2^n}$. Direct comparison says nothing, although the $-1$ hardly matters. For such cases divide the two:
+
+$$ \lim_{n\to\infty}\frac{a_n}{b_n}=L,\qquad 0<L<\infty
+
+If $L$ is a positive finite number, both series share their fate.
+
+$$ \frac{1/(2^n-1)}{1/2^n}=\frac{2^n}{2^n-1}=\frac{1}{1-\frac{1}{2^n}}\to1
+
+So $\sum\frac{1}{2^n-1}$ converges, like $\sum\frac{1}{2^n}$.
+
+@anim ud6l6_ratio | **Watch it move: the two get alike.** | Terms of (2n+3)/(n²+n) and of 1/n side by side; their ratio goes 2.5, 2.33, … to 2
+
+!! $L$ is not the sum. | $L=1$ says only: same fate. $L=0$ or $L=\infty$ is outside the rule: choose a better partner.
+
+?? $\lim\frac{a_n}{b_n}=7$ and $\sum b_n$ diverges. $\sum a_n$?
+=> Diverges. 7 is positive and finite.
+
+## Step 4. Find the partner
+
+Keep only the **fastest** piece above and below, forget the rest, simplify.
+
+| Series | fastest pieces | partner | result |
+| --- | --- | --- | --- |
+| $\sum\frac{n+4}{n^3+2n}$ | $\frac{n}{n^3}$ | $\sum\frac{1}{n^2}$ | converges |
+| $\sum\frac{2n+3}{n^2+n}$ | $\frac{2n}{n^2}$ | $\sum\frac1n$ | diverges |
+| $\sum\frac{3^n}{5^n-2}$ | $\frac{3^n}{5^n}$ | $\sum\left(\frac35\right)^n$ | converges |
+| $\sum\frac{1}{\sqrt{n^3+1}}$ | $\frac{1}{n^{3/2}}$ | $\sum\frac{1}{n^{3/2}}$ | converges |
+
+Numbers in front, such as the 2 in $\frac{2n}{n^2}$, may stay or go. They only change $L$.
+
+!! don't take the top or the bottom alone. | For $\frac{n+4}{n^3+2n}$ the partner is $\frac{1}{n^2}$, not $\frac{1}{n^3}$. One $n$ cancels. The practice set offers both.
+
+?? Partner for $\sum\frac{4n^2+1}{(n+1)(n+2)(n+3)}$?
+=> $\frac{n^2}{n^3}=\frac1n$: diverges.
+
+## Step 5. The oldest comparison: the harmonic series
+
+Around 1350 Nicole Oresme proved that $\sum\frac1n$ diverges. He replaced every term by the next smaller power of $\frac12$:
+
+$$ 1+\frac12+\left(\frac13+\frac14\right)+\left(\frac15+\dots+\frac18\right)+\dots
+
+$$ >1+\frac12+\left(\frac14+\frac14\right)+\left(\frac18+\dots+\frac18\right)+\dots
+
+Every group below is exactly $\frac12$: 2 times $\frac14$, 4 times $\frac18$, 8 times $\frac{1}{16}$. There are endlessly many groups. So the smaller sum is infinite, and the harmonic series even more so.
+
+@fig oresme | Bars 1/n for n = 1 to 16 and inside them the lower bars 1, 1/2, 1/4, 1/4, 1/8 and so on; each colored group has the area 1/2.
+
+@anim ud6l6_oresme | **Watch it move: always another half.** | Group after group is colored: 1/2, then 1/4 + 1/4, then four times 1/8, then eight times 1/16; each group adds 1/2
+
+?? How many terms does the next group have, after the one that ends at $\frac{1}{16}$?
+=> 16 terms, from $\frac{1}{17}$ to $\frac{1}{32}$. Again more than $\frac12$ together.
+
+## Step 6. Which test when?
+
+Direct comparison if the inequality goes in the useful direction. Limit comparison if it doesn't, or if you don't want to think about directions. Both need positive terms.
+
+## Summary
+
+| Test | You need | Then |
+| --- | --- | --- |
+| direct | $a_n\le b_n$, $\sum b_n$ converges | converges |
+| direct | $a_n\ge b_n$, $\sum b_n$ diverges | diverges |
+| limit | $\frac{a_n}{b_n}\to L$, $0<L<\infty$ | same fate |
+
+## Check yourself
+
+1. $0<\frac{n-3}{n^7+2}<\frac{1}{n^6}$ for $n\ge4$. The series?
+=> Converges, $p=6$ and mine is smaller.
+
+2. $\frac{1}{\sqrt[3]n-1}>\frac{1}{\sqrt[3]n}$ for $n\ge2$. The series?
+=> Diverges, $p=\frac13$ and mine is larger.
+
+3. $0<\frac{1}{n+4}<\frac1n$. What does the direct comparison say?
+=> Nothing, inconclusive.
+
+4. What does the limit comparison say about question 3?
+=> $\frac{n}{n+4}\to1$. Same fate as the harmonic series: diverges.
+
+5. Partner for $\sum\frac{5^n}{8^n-3}$, and the result?
+=> $\left(\frac58\right)^n$, converges.
+
+6. Partner for $\sum\frac{3n-1}{(n+4)(n+6)}$?
+=> $\frac1n$, diverges.
+
+7. $\sum\frac{1}{\sqrt{n^4+7}}$?
+=> Like $\frac{1}{n^2}$, converges.
+
+8. $\sum\frac{\sin^2n}{n^2}$?
+=> $0\le\frac{\sin^2n}{n^2}\le\frac{1}{n^2}$: converges by direct comparison.
+
+9. $\sum\frac{\ln n}{n}$ for $n\ge3$?
+=> $\ln n>1$ there, so it is larger than $\frac1n$: diverges.
+
+10. Which comparisons prove something? Choose all. (a) $a_n<\frac{1}{n^3}$ (b) $a_n<\frac1n$ (c) $a_n>\frac1n$ (d) $a_n>\frac{1}{n^3}$
+=> (a) converges and (c) diverges. (b) and (d) say nothing.
+
+11. Find the mistake. “$\frac{1}{n^2-3}<\frac{1}{n^2}$, so it converges.” ($n\ge2$)
+=> The bottom is smaller, so the fraction is **larger**. The direct comparison fails. The limit comparison gives $L=1$: it does converge.
+
+12. **Mixed review (unit 6, lesson 5).** $\sum\frac{1}{n\sqrt[4]n}$?
+=> $p=\frac54$, converges.
+
+**Ready for the practice sets?** The exercises are **Direct comparison test** and **Limit comparison test**. If questions 1 to 6 went well, go ahead.

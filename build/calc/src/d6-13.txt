@@ -1,0 +1,164 @@
+Calculus 2, unit 6, lesson 13 from scratch: a series with an x in it
+Put a variable into a series and you get a function: for every $x$ another sum. For some $x$ the sum exists, for others it doesn't. The $x$ that work always form one interval around the center. This lesson finds it.
+
+The one idea behind the whole lesson: **the ratio test gives the open interval. Then test the two ends one by one.**
+
+$$ \sum_{n=0}^\infty c_n(x-c)^n=c_0+c_1(x-c)+c_2(x-c)^2+\dots
+
+**Where you will use this.** A program may use a series only inside its interval. That is why software first brings an angle or a number close to the center and only then uses the polynomial.
+
+@fig line | A number line with center 1 and radius 3: from −2 (closed point) to 4 (open point), and what happens inside, outside and at the ends.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Solve $\lvert x-1\rvert<3$.
+
+(b) $\lim_{n\to\infty}\frac{n}{n+1}$?
+
+(c) $\sum\frac1n$ and $\sum\frac{(-1)^n}{n}$?
+
+(d) What does the ratio test say for $L=1$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $-3<x-1<3$, so $-2<x<4$. The distance to 1 is less than 3.
+=> (b) 1
+=> (c) The first diverges, the second converges. Lessons 5 and 7.
+=> (d) Nothing. Lesson 8.
+
+## Step 1. The simplest power series
+
+$$ 1+x+x^2+x^3+\dots
+
+is geometric with the factor $x$. For $x=0.5$ you get 2. For $x=2$ you get $1+2+4+8+\dots$, no sum. It works exactly for $-1<x<1$.
+
+- **Center:** the $c$ in $(x-c)^n$. Here 0.
+- **Radius of convergence $R$:** how far you may go from the center. Here 1.
+- **Interval of convergence:** all $x$ that work. Here $(-1,1)$.
+
+At the center every power series converges: only $c_0$ is left.
+
+!! $x$ is the input, the sum is the output. | The interval of convergence is a set of **inputs**. The question is not how large the sum is.
+
+?? Center of $\sum\frac{(x+6)^n}{n}$?
+=> $-6$, because $x+6=x-(-6)$
+
+## Step 2. The ratio test with x
+
+$\sum_{n=1}^\infty\frac{(x-1)^n}{n\cdot3^n}$. The $x$ stays in the calculation as if it were a number:
+
+$$ \left|\frac{(x-1)^{n+1}}{(n+1)3^{n+1}}\cdot\frac{n\,3^n}{(x-1)^n}\right|=\frac{n}{n+1}\cdot\frac{\lvert x-1\rvert}{3}
+
+For $n\to\infty$: $L=\frac{\lvert x-1\rvert}{3}$. It converges for $L<1$:
+
+$$ \lvert x-1\rvert<3\quad\Rightarrow\quad-2<x<4
+
+Center 1, radius 3.
+
+@anim ud6l13_walk | **Watch it move: x walks across the line.** | For x = 1, 2.5, 3.9, 4 and 4.6 the partial sums settle at once, settle, settle slowly, climb forever, run away
+
+!! multiply first, then add. | From $\frac{\lvert x-1\rvert}{3}<1$ first times 3, then plus 1. The center is always the middle of the interval: $\frac{-2+4}{2}=1$. Correct.
+
+?? $\sum\frac{(x+2)^n}{5^n}$: the open interval?
+=> $\lvert x+2\rvert<5$: $-7<x<3$
+
+## Step 3. The two ends
+
+At the ends $L=1$, the ratio test says nothing. Put in each end:
+
+**$x=4$:** $\sum\frac{3^n}{n\,3^n}=\sum\frac1n$. Diverges. 4 is **out**.
+
+**$x=-2$:** $\sum\frac{(-3)^n}{n\,3^n}=\sum\frac{(-1)^n}{n}$. Converges. $-2$ is **in**.
+
+$$ \text{interval of convergence: }-2\le x<4
+
+| What is left at the ends (all $c_n$ positive) | right end | left end |
+| --- | --- | --- |
+| 1 (nothing with $n$) | out | out |
+| $\frac1n$ or $\frac{1}{\sqrt n}$ | out | in |
+| $\frac{1}{n^2}$ | in | in |
+| $n$ | out | out |
+
+!! keep the minus in the parentheses. | $(-3)^n=(-1)^n3^n$. The $3^n$ cancels, the $(-1)^n$ stays.
+
+?? $\sum\frac{(x+2)^n}{n^2}$?
+=> $\lvert x+2\rvert<1$, ends $-3$ and $-1$: both give $\sum\frac{(\pm1)^n}{n^2}$, both in. $-3\le x\le-1$.
+
+## Step 4. Two extremes
+
+| Series | $L$ | Interval |
+| --- | --- | --- |
+| $\sum\frac{x^n}{n!}$ | $\frac{\lvert x\rvert}{n+1}\to0$ | all $x$, $R=\infty$ |
+| $\sum n!\,x^n$ | $(n+1)\lvert x\rvert\to\infty$ | only $x=0$, $R=0$ |
+
+With $n!$ below, every $x$ works. With $n!$ above, only the center.
+
+@fig three | Three number lines: only the center; a piece in the middle; the whole line.
+
+**With a number in front of $x$:** $\sum\frac{(4x)^n}{n}$: $\lvert4x\rvert<1$, so $\lvert x\rvert<\frac14$. The radius is $\frac14$, not 4.
+
+?? $\sum\frac{(2x-6)^n}{n}$: center and radius?
+=> $\lvert2(x-3)\rvert<1$: center 3, radius $\frac12$
+
+## Step 5. The practice set
+
+All questions have the same form: the interval, with $<$ or $\le$ at each end. Go in this order:
+
+1. Read the center. That usually removes half of the choices.
+2. Radius with the ratio test.
+3. Both ends. The remaining choices differ only there.
+
+@anim ud6l13_ends | **Watch it move: the same border, three verdicts.** | At the end x = 4 the partial sums for bₙ = 1, 1/n and 1/n²: straight up, slowly up, level
+
+!! never forget the ends. | Without Step 3 you only have the open interval. There are four combinations, and all four are among the choices.
+
+?? $\sum\frac{(x-4)^n}{2^n\sqrt n}$?
+=> $\lvert x-4\rvert<2$. $x=6$: $\sum\frac{1}{\sqrt n}$, out. $x=2$: $\sum\frac{(-1)^n}{\sqrt n}$, in. $2\le x<6$.
+
+## Summary
+
+| Step | What |
+| --- | --- |
+| 1 | center $c$ |
+| 2 | ratio test: $\lvert x-c\rvert<R$ |
+| 3 | test $x=c+R$ and $x=c-R$ |
+| result | one interval, each end in or out |
+
+## Check yourself
+
+1. $\sum\frac{x^n}{n\,4^n}$?
+=> $-4\le x<4$
+
+2. $\sum\frac{(x-5)^n}{n^3}$?
+=> $4\le x\le6$
+
+3. $\sum n(x-2)^n$?
+=> $1<x<3$. At both ends the terms don't go to 0.
+
+4. $\sum\frac{(x+1)^n}{n\,6^n}$?
+=> $-7\le x<5$
+
+5. $\sum\frac{(-1)^nx^n}{n}$?
+=> $x=1$: alternating, in. $x=-1$: $\sum\frac1n$, out. $-1<x\le1$. The $(-1)^n$ swaps the ends.
+
+6. $\sum\frac{(3x)^n}{n!}$?
+=> All $x$.
+
+7. $\sum\frac{(x-7)^n}{8^n}$?
+=> $-1<x<15$. Geometric, both ends out.
+
+8. $\sum\frac{(5x)^n}{n^2}$?
+=> $-\frac15\le x\le\frac15$
+
+9. A power series with center 3 converges at $x=8$. What about $x=0$?
+=> The distance 3 is less than 5: it converges for certain.
+
+10. A power series with center 0 converges at $x=4$ and diverges at $x=-6$. What is certain? Choose all. (a) converges at 3 (b) converges at $-4$ (c) diverges at 7 (d) diverges at 5
+=> (a) and (c). $-4$ could be an open end. 5 is between, anything is possible.
+
+11. Find the mistake. “$\frac{\lvert x-1\rvert}{3}<1$, so $R=\frac13$.”
+=> $\lvert x-1\rvert<3$, so $R=3$.
+
+12. **Mixed review (unit 6, lesson 12).** The error bound for $\sin(0.4)$ with degree 2 around 0?
+=> $\frac{0.4^3}{6}\approx0.0107$
+
+**Ready for the practice set?** The exercise is **Interval of convergence**. If questions 1 to 5 went well, go ahead.

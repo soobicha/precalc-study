@@ -1,0 +1,11 @@
+def ln(p,a,b,la,lb,y,cl,cr,c=G,lo=-5,hi=7):
+    p.arr((lo,y),(hi,y),D,1.6,True,ms=12).seg((a,y),(b,y),c,6)
+    (p.pt if cl else p.hole)(a,y,None,c,ms=13); (p.pt if cr else p.hole)(b,y,None,c,ms=13)
+    return p.txt(a,y-.55,la,fs=16).txt(b,y-.55,lb,fs=16)
+p=ln(P((-5.5,7.5),(-1.3,1.5),axes=False),-2,4,'$-2$','4',0,True,False).pt(1,0,None,R,ms=10).txt(1,-.55,'1',c=R,fs=16).arr((1.15,.4),(3.9,.4),R,1.8,True,ms=11).txt(2.5,.72,'$R=3$',c=R,fs=16).txt(-4,.42,'diverges',c=D,fs=14).txt(5.8,.42,'diverges',c=D,fs=14).txt(-2,.5,'in',c=G,fs=15).txt(4.05,.72,'out',c=O,fs=15,ha='left')
+fig(1,'line','$\\sum\\frac{(x-1)^n}{n\\,3^n}$: center 1, radius 3, left end in, right end out.',[p],w=8,h=2.5)
+q=P((-7,9),(-.9,6),axes=False)
+q.arr((-6,5),(6,5),D,1.6,True).pt(0,5,None,R,ms=13).txt(0,4.4,'only the center, $R=0$',fs=15).txt(-6.3,5.5,'$\\sum n!\\,x^n$',fs=16,ha='left')
+ln(q,-2,2,'$-1$','1',2.7,False,False,lo=-6,hi=6); q.pt(0,2.7,None,R,ms=9).txt(0,2.1,'$R=1$',fs=15).txt(-6.3,3.2,'$\\sum x^n$',fs=16,ha='left')
+q.arr((-6,.4),(6,.4),G,6,True).pt(0,.4,None,R,ms=9).txt(0,-.25,'every $x$, $R=\\infty$',fs=15).txt(-6.3,.95,'$\\sum\\frac{x^n}{n!}$',fs=17,ha='left')
+fig(2,'three','The three kinds of intervals: a point, a piece, the whole line.',[q],w=7.8,h=4.2)

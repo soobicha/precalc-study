@@ -1,0 +1,186 @@
+Calculus 2, unit 6, lesson 1 from scratch: what an endless sum means
+Unit 6 adds endlessly many numbers and still gets an answer such as 2 or $\pi$. That only works with one careful definition: you never add endlessly many numbers. You add finitely many, write the result down, add one more, and watch where these results go.
+
+The one idea behind the whole lesson: **the sum of a series is the limit of its partial sums.**
+
+$$ S=\sum_{n=1}^\infty a_n=\lim_{n\to\infty}S_n,\qquad S_n=a_1+a_2+\dots+a_n
+
+**Where you will use this.** A total dose over a treatment is a partial sum. In machine learning the loss after step 1, 2, 3, … is a sequence, and “training has converged” means exactly what this lesson says: the numbers approach one value.
+
+@fig two | Left: the terms a_n = 6/((n+1)(n+2)) as dots falling to 0. Right: their partial sums S_n = 3n/(n+2) as dots rising to the dashed line at 3.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\sum_{n=1}^4n^2=$ ?
+
+(b) $\lim_{x\to\infty}\frac{5x^2+1}{2x^2-3x}$?
+
+(c) $(-1)^6$ and $(-1)^7$?
+
+(d) $5!=$ ?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $1+4+9+16=30$. Calculus 2, unit 1.
+=> (b) $\frac52$: equal degrees, so the leading numbers decide. Calculus 1, unit 1.
+=> (c) $1$ and $-1$. Even power plus, odd power minus.
+=> (d) $5\cdot4\cdot3\cdot2\cdot1=120$
+
+## Step 1. Three different things
+
+| Name | Example | What it is |
+| --- | --- | --- |
+| sequence $a_n$ | $1,\ \frac12,\ \frac13,\ \frac14,\dots$ | a **list** |
+| partial sums $S_n$ | $1,\ 1.5,\ 1.83,\ 2.08,\dots$ | a second **list** |
+| series $\sum a_n$ | $1+\frac12+\frac13+\dots$ | one **endless sum** |
+
+The index $n$ is the input: “which term?” The value $a_n$ is the output: “how big is it?” For $a_n=\frac{6}{(n+1)(n+2)}$ the input 3 gives the output $a_3=\frac{6}{20}=0.3$.
+
+**Converges** means: approaches one finite number. **Diverges** means: does not. There are two ways not to do it: grow without a limit, or keep jumping.
+
+!! two lists, two limits. | The terms $a_n$ have a limit and the partial sums $S_n$ have a limit. In the figure at the top the terms go to 0 and the sums go to 3. Always say which list you mean.
+
+?? $a_n=\frac{6}{(n+1)(n+2)}$. Find $S_3$.
+=> $a_1+a_2+a_3=1+0.5+0.3=1.8$
+
+## Step 2. The limit of a sequence
+
+You take the limit exactly as with functions, $x\to\infty$. Four patterns cover the practice set.
+
+**Fractions of powers.** Divide by the highest power, or compare the degrees:
+
+$$ \lim_{n\to\infty}\frac{4n^2-n}{7n^2+3}=\frac47
+
+**Growth ladder.** From slow to fast, for $n\to\infty$:
+
+$$ \ln n\ \ll\ n^{10}\ \ll\ 2^n\ \ll\ n!
+
+The faster one wins, wherever it stands. $\frac{n^3}{2^n}\to0$, because $2^n$ is below and faster. $\frac{n!}{9^n}\to\infty$.
+
+**Shrinking and alternating.** $\frac{(-1)^n}{n+2}$ jumps from side to side, but the distance to 0 shrinks. The limit is 0.
+
+**Alternating without shrinking.** $(-1)^n\frac{n}{n+1}$ jumps between values near $1$ and near $-1$. No limit.
+
+@fig four | Four sequences as dots: approaching 4/7; jumping around 0 with shrinking distance; jumping between 1 and −1; growing without limit.
+
+@anim ud6l1_race | **Watch it move: who wins?** | n³/2ⁿ for n = 1 to 16: first it grows to 4, then the exponential below wins and the dots sink to 0
+
+!! the first terms prove nothing. | $\frac{n^3}{2^n}$ grows from $0.5$ to $4$ in the first four steps. Only then does it fall. The limit is about large $n$.
+
+?? Limit of $\frac{8-3n}{2n+5}$, of $\frac{(-1)^n5}{n^2}$, of $\frac{3^n}{n^{20}}$?
+=> $-\frac32$; $0$; no limit, it grows to $\infty$.
+
+## Step 3. Partial sums: read, don't add
+
+Suppose somebody did the adding for you and gives you the formula
+
+$$ S_n=\frac{3n}{n+2}
+
+Then **the sum of the first 8 terms** is simply $S_8=\frac{24}{10}=2.4$. You put in 8 once. You don't add anything, and you don't need $a_n$.
+
+@anim ud6l1_stack | **Watch it move: the terms stack up.** | Each bar on the left is one term; it moves on top of the tower on the right, whose height is the partial sum; the tower approaches 3
+
+?? $S_n=\frac{n^2}{n+1}$. Find $\sum_{n=1}^4a_n$.
+=> $S_4=\frac{16}{5}=3.2$
+
+## Step 4. One term from two sums
+
+The 5th term is what the 5th step added:
+
+$$ a_5=S_5-S_4=\frac{15}{7}-\frac{12}{6}=\frac{15}{7}-2=\frac17
+
+In general, for $n\ge2$:
+
+$$ a_n=S_n-S_{n-1}
+
+For $S_n=\frac{3n}{n+2}$: replace **every** $n$ by $(n-1)$, with parentheses.
+
+$$ S_{n-1}=\frac{3(n-1)}{(n-1)+2}=\frac{3n-3}{n+1}
+
+$$ a_n=\frac{3n(n+1)-(3n-3)(n+2)}{(n+2)(n+1)}
+
+Top: $3n^2+3n-(3n^2+3n-6)=6$. So $a_n=\frac{6}{(n+1)(n+2)}$.
+
+**Test:** $a_5=\frac{6}{42}=\frac17$. Correct.
+
+!! the minus belongs to the whole second top. | $-(3n^2+3n-6)$ becomes $-3n^2-3n+6$. Forget the parentheses and you get $-6$, and with it a wrong sign in the answer.
+
+!! the first term is special. | There is no $S_0$ to subtract in general. $a_1=S_1$. Here the formula also fits for $n=1$: $\frac{6}{6}=1$. That is not always so.
+
+?? $S_n=\frac{n^2}{n+1}$. Find $a_4$.
+=> $S_4-S_3=\frac{16}{5}-\frac94=\frac{64-45}{20}=\frac{19}{20}$
+
+## Step 5. The endless sum
+
+$$ S=\lim_{n\to\infty}\frac{3n}{n+2}=3
+
+| Partial sum | Limit | The series |
+| --- | --- | --- |
+| $S_n=\frac{3n}{n+2}$ | 3 | converges, sum 3 |
+| $S_n=5-\frac{1}{2^n}$ | 5 | converges, sum 5 |
+| $S_n=\frac{n^2}{n+1}$ | $\infty$ | diverges |
+| $S_n=2+(-1)^n$ | none, 1 and 3 in turn | diverges |
+
+!! given $S_n$ or given $a_n$? | From $S_n$ you take the limit and you are done. From $a_n$ the limit of the terms is **not** the sum. Underline in the question which one it is.
+
+?? The $n$th partial sum is $S_n=\frac{7n-1}{2n}$. Does the series converge?
+=> Yes, the sum is $\frac72$.
+
+## Step 6. The three practice sets
+
+| Practice set | You get | You do |
+| --- | --- | --- |
+| Sequence convergence/divergence | $a_n$ | limit |
+| Partial sums intro, “first 6 terms” | $S_n$ | put in 6 |
+| Partial sums intro, “$a_7$” | $S_n$ | $S_7-S_6$ |
+| Partial sums & series | $S_n$ | limit |
+
+In the first set, “choose all sequences that converge” has several right answers. Test each one to the end.
+
+## Summary
+
+| Question | Tool |
+| --- | --- |
+| where does the list go? | $\lim a_n$ |
+| sum of the first $N$ | $S_N$ |
+| one single term | $a_n=S_n-S_{n-1}$ |
+| the endless sum | $\lim S_n$ |
+
+## Check yourself
+
+1. $\lim_{n\to\infty}\frac{9n+4}{3n-1}$?
+=> 3
+
+2. $\lim_{n\to\infty}\frac{n^5}{1.1^n}$?
+=> 0. Every exponential with a base over 1 beats every power.
+
+3. $\lim_{n\to\infty}\sin(\pi n)$, for whole numbers $n$?
+=> 0. Every term is exactly 0. As a function of all $x$ there would be no limit.
+
+4. $S_n=\frac{5n}{n+3}$. The sum of the first 7 terms?
+=> $\frac{35}{10}=3.5$
+
+5. The same $S_n$. $a_7$?
+=> $S_7-S_6=\frac{35}{10}-\frac{30}{9}=\frac72-\frac{10}{3}=\frac16$
+
+6. The same $S_n$. The endless sum?
+=> 5
+
+7. $S_n=n^2$. A rule for $a_n$?
+=> $n^2-(n-1)^2=2n-1$: the odd numbers.
+
+8. Does the series of question 7 converge?
+=> No. $S_n=n^2\to\infty$.
+
+9. $S_n=4-\frac{1}{n}$. Find $a_1$ and $a_2$.
+=> $a_1=S_1=3$, $a_2=3.5-3=0.5$
+
+10. Which sequences converge? Choose all. (a) $\frac{n!}{5^n}$ (b) $\frac{(-1)^n}{\sqrt n}$ (c) $2+\frac{3}{n}$ (d) $\frac{2^n}{3^n}$
+=> (b), (c) and (d). In (a) the factorial wins on top.
+
+11. Find the mistake. “$S_n=\frac{3n}{n+2}$, so the terms go to 3.”
+=> The **sums** go to 3. The terms $\frac{6}{(n+1)(n+2)}$ go to 0.
+
+12. **Mixed review (unit 2, lesson 2).** Split $\frac{6}{(n+1)(n+2)}$ into partial fractions.
+=> $\frac{6}{n+1}-\frac{6}{n+2}$. Lesson 17 adds series with this trick.
+
+**Ready for the practice sets?** The exercises are **Sequence convergence/divergence**, **Partial sums intro** and **Partial sums & series**. If questions 1 to 6 went well, go ahead.

@@ -1,0 +1,4 @@
+s_=lambda f,N,a=1:sum(f(Rational(k)) for k in range(a,N+1)); n=Symbol("n",positive=True)
+q=lambda a:simplify(gammasimp(a.subs(n,n+1)/a))
+lim(q(n**5/2**n),oo,Rational(1,2)); near(4,8/2/1); near((3/2)**3/2,1.69,2e-3); near((4/3)**3/2,1.19,5e-3); lim(q(n**2/5**n),oo,Rational(1,5)); lim(q(n**3*4**n/9**n),oo,Rational(4,9)); lim(q(n**100/factorial(n)),oo,0); lim(q(n*Rational(3,2)**(2*n-1)),oo,Rational(9,4)); lim(q(factorial(n)/factorial(2*n)),oo,0); lim(q(1/((n+2)*(n+5))),oo,1)
+lim(q((n+2)**3/6**n),oo,Rational(1,6)); lim(q(n*Rational(4,3)**(2*n)),oo,Rational(16,9)); lim(q(3**n/(n**2*2**n)),oo,Rational(3,2)); lim(q(2**(3*n)/9**n),oo,Rational(8,9)); eq(q(factorial(n)**2/factorial(2*n)),(n+1)**2/((2*n+2)*(2*n+1))); lim((n+1)**2/((2*n+2)*(2*n+1)),oo,Rational(1,4)); eq(q(10**n/factorial(n)),10/(n+1))
