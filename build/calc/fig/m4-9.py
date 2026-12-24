@@ -1,0 +1,10 @@
+from numpy import *
+A=lambda t,r:(r*cos(t),r*sin(t)); T=linspace(pi/6,3*pi/4,60)
+p=P((-3.6,4.4),(-.7,4.6),None,eq=True,xt=[-2,2,4],yt=[2,4]).poly([A(t,2) for t in T]+[A(t,4) for t in T[::-1]],fc='#cfe2f3',ec=B,lw=2.4).seg((0,0),A(pi/6,4),D,1.4,'--').seg((0,0),A(3*pi/4,4),D,1.4,'--').arr(A(1.35,0),A(1.35,2),D,2).arr(A(1.35,2),A(1.35,4),O,3.2).txt(3.75,1.55,'$\\pi/6$',fs=15).txt(-2.95,3.2,'$3\\pi/4$',fs=15).txt(.85,2.25,'2',c=K,fs=14).txt(1.25,4.2,'4',c=K,fs=14)
+T=linspace(0,pi/4,60); q=P((-.62,1.25),(-.58,1.15),None,eq=True,xt=[1],yt=[1]).par(lambda t:cos(t)**2,lambda t:cos(t)*sin(t),0,pi,B,2.6).par(lambda t:sin(t)*cos(t),lambda t:sin(t)**2,0,pi,R,2.6).poly([A(t,sin(t)) for t in T]+[A(t,cos(t)) for t in T[::-1]],fc='#f6d7b6',ec=None); t=.42; q.seg((0,0),A(t,sin(t)),D,1.8).arr(A(t,sin(t)),A(t,cos(t)),O,3.2).txt(1.06,.62,'$r=\\cos\\theta$',c=B,fs=15).txt(-.33,1.05,'$r=\\sin\\theta$',c=R,fs=15)
+fig(1,'regions','The arrow from the center shows the bounds of $r$.',[p,q],w=10.4,h=4.2)
+V_=dict(view=(-48,20),box='axes',ticks=False,scale=(1,1,1)); th=.85
+x,y=1.45*cos(th),1.45*sin(th); s=S3((-.25,2),(-.25,2),(0,2),'cylindrical',**V_).seg3((0,0,0),(x,y,0),B,3).seg3((x,y,0),(x,y,1.5),G,3).cur(lambda t:(.6*cos(t),.6*sin(t),0),0,th,O,2.6,lift=9).pt(x,y,1.5,None,c=K,lift=10).t3(.72*x,.72*y-.32,-.02,'$r$',c=B,fs=20).t3(x+.12,y+.1,.75,'$z$',c=G,fs=20).t3(.85*cos(th/2),.85*sin(th/2),0,'$\\theta$',c=O,fs=19)
+ph=.8; R_=1.95; u=lambda r,p:(r*sin(p)*cos(th),r*sin(p)*sin(th),r*cos(p)); e=u(R_,ph)
+s2=S3((-.25,2),(-.25,2),(0,2),'spherical',**V_).seg3((0,0,0),e,B,3).seg3((0,0,0),(e[0],e[1],0),D,1.6,'--').seg3((e[0],e[1],0),e,D,1.6,'--').cur(lambda t:u(.75,t),0,ph,R,2.8,lift=9).cur(lambda t:(.6*cos(t),.6*sin(t),0),0,th,O,2.6,lift=9).pt(*e,None,lift=10).t3(*[k*.66 for k in (e[0]+.32,e[1]+.32,e[2]-.02)],'$\\rho$',c=B,fs=20).t3(*u(1.02,ph/2),'$\\varphi$',c=R,fs=20).t3(.85*cos(th/2),.85*sin(th/2),0,'$\\theta$',c=O,fs=19)
+fig(2,'coords','$\\varphi$ is measured down from the $z$-axis.',[s,s2],w=10,h=4.9)

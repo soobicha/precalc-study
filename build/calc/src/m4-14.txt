@@ -1,0 +1,161 @@
+Calculus 3, unit 4, lesson 14 from scratch: flux in space, second pass
+Orientation, closed surfaces, and one complete example. This is the last lesson of the unit, and it ends exactly where unit 5 begins.
+
+The one idea behind the whole lesson: **for a closed surface the normal points outward. Then the flux says how much more leaves than enters, and that is what sources inside must supply.**
+
+**Where you will use this.** If you know the flux out of a region, you know what is produced inside, without looking inside. A doctor does this when measuring what flows into and out of an organ.
+
+@fig outward | Left: a sphere with outward normals. Right: a paraboloid cap with upward normals over its disk on the floor.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Which formula computes flux from a map $\vec r(u,v)$?
+
+(b) A normal vector for $z=f(x,y)$ that points up?
+
+(c) $\int_0^{2\pi}\int_0^1(1+r^2)\,r\,dr\,d\theta$
+
+(d) $\operatorname{div}(x,y,z)$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\iint\vec F\cdot(\vec r_u\times\vec r_v)\,du\,dv$. See lesson 4.13.
+=> (b) $(-f_x,-f_y,1)$. See lesson 4.10.
+=> (c) $2\pi\left(\frac12+\frac14\right)=\frac{3\pi}2$. See lesson 4.6.
+=> (d) 3. See lesson 2.9.
+
+## Step 1. A unit normal for every point
+
+$\vec v(t,s)=(t,\;s-2,\;t^2-s)$. Find $\hat n$ as a function of $t$ and $s$.
+
+- $\vec v_t=(1,0,2t)$, $\vec v_s=(0,1,-1)$.
+- Cross product: $(0\cdot(-1)-2t\cdot1,\;2t\cdot0-1\cdot(-1),\;1)=(-2t,\,1,\,1)$.
+- Length: $\sqrt{4t^2+2}$.
+
+$$ \hat n=\pm\frac{(-2t,\,1,\,1)}{\sqrt{4t^2+2}}
+
+At $t=1$: $\frac1{\sqrt6}(-2,1,1)$. The sign $\pm$ stays open until you decide on a side.
+
+?? Check that $(-2t,1,1)$ is perpendicular to both derivatives.
+=> $-2t+0+2t=0$ and $0+1-1=0$.
+
+## Step 2. Choose a side
+
+- **Open surface** (a cap, a net): somebody must tell you the side, for example “upward”.
+- **Closed surface** (a sphere, a box, a cap with its bottom): the normal points **outward**.
+
+Test with one point: compute your vector at an easy point and look whether it points outward. If not, change the sign once, for the whole surface.
+
+!! Don't trust the order $u$, $v$. | $\vec r_u\times\vec r_v$ knows nothing about inside and outside. Test it.
+
+**Example.** For the sphere with the order $\theta,\varphi$: at $\varphi=\frac\pi2$, $\theta=0$ you get $\vec r_\theta\times\vec r_\varphi=(0,R,0)\times(0,0,-R)=(-R^2,0,0)$. The point is $(R,0,0)$, so this points inward. Take the opposite.
+
+?? The surface $z=9-x^2-y^2$ with its bottom is closed. Which direction has the outward normal on the bottom?
+=> Straight down: $(0,0,-1)$.
+
+## Step 3. The steps for flux
+
+1. Cut the surface into tiny pieces, each one nearly flat.
+2. One piece passes $\vec F\cdot\hat n\,dS$ per second.
+3. Add up: $\iint_S\vec F\cdot\hat n\,dS$.
+
+For a closed surface the result is **out minus in**. If the flow is a fluid with constant density, then a positive flux means: mass leaves the region, the amount inside goes down, or there is a source.
+
+@anim um4l14_sphere | **Watch it move: out minus in.** | The sphere is scanned from the south pole to the north pole. First in a steady upward flow, where the sum returns to 0. Then in an outward flow, where it grows to 4 pi
+
+?? A steady wind blows through a closed cage made of wire. What is the flux out of the cage?
+=> 0. As much enters as leaves.
+
+## Step 4. A complete example
+
+$S$ is the cap $z=1-x^2-y^2$ above the floor, with the normal upward. $\vec F=(x,\,y,\,z)$.
+
+**Map.** $\vec v=(t,\;s,\;1-t^2-s^2)$. Above the floor means $t^2+s^2\le1$: the unit disk.
+
+**Normal vector.** $(-f_x,-f_y,1)=(2t,\,2s,\,1)$. It points up. Good.
+
+**Dot product.** $\vec F\cdot\vec N=2t^2+2s^2+1-t^2-s^2=1+t^2+s^2$.
+
+**Integrate.** A disk, so use polar coordinates: $\int_0^{2\pi}\int_0^1(1+r^2)\,r\,dr\,d\theta=\frac{3\pi}2$, the warm-up.
+
+?? What would be the flux with the normal downward?
+=> $-\frac{3\pi}2$.
+
+## Step 5. Close the surface
+
+Add the bottom, the unit disk on the floor, normal $(0,0,-1)$. There $\vec F=(x,y,0)$, so $\vec F\cdot\hat n=0$. The flux through the closed surface is $\frac{3\pi}2+0=\frac{3\pi}2$.
+
+Now something different. $\operatorname{div}\vec F=3$ everywhere. The volume under the cap is $2\pi\int_0^1(1-r^2)\,r\,dr=\frac\pi2$. Multiply:
+
+$$ 3\cdot\frac\pi2=\frac{3\pi}2
+
+The same number. The divergence, added up over the inside, is the flux through the outside. That is the divergence theorem, and you will meet it in unit 5.
+
+?? Use this idea: the flux of $(x,y,z)$ out of a cube with side 2?
+=> $3\cdot8=24$. Without six separate integrals.
+
+## Step 6. The whole unit in one table
+
+| | on a curve | on a surface |
+| --- | --- | --- |
+| tiny piece | $ds=\left|\vec r^{\,\prime}\right|dt$ | $dS=\left|\vec r_u\times\vec r_v\right|du\,dv$ |
+| scalar function | $\int_Cf\,ds$ | $\iint_Sf\,dS$ |
+| field | $\int_C\vec F\cdot d\vec r$ | $\iint_S\vec F\cdot d\vec S$ |
+| direction matters | for the field | for the field |
+
+And flat regions and bodies: $dA=dx\,dy=r\,dr\,d\theta$, $dV=dx\,dy\,dz=r\,dz\,dr\,d\theta=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| unit normal | cross product divided by its length, $\pm$ |
+| closed surface | normal outward |
+| test | look at one easy point |
+| positive flux | more leaves than enters |
+| cap with bottom | compute both, add |
+
+## Check yourself
+
+1. $\vec v(t,s)=(t,\,s,\,3t-2s)$. Both unit normals?
+=> $\pm\frac1{\sqrt{14}}(-3,2,1)$.
+
+2. $\vec v(t,s)=(t+1,\,s,\,ts)$ at $t=2$, $s=2$. The upward unit normal.
+=> $(1,0,s)\times(0,1,t)=(-s,-t,1)=(-2,-2,1)$. $\left(-\frac23,-\frac23,\frac13\right)$.
+
+3. $\vec F=(0,0,2)$ through the cap of Step 4, upward.
+=> $2\cdot1$ over the disk: $2\pi$.
+
+4. The same field through the bottom, outward. And through the closed surface?
+=> $-2\pi$. Together 0.
+
+5. $\vec F=(0,0,z)$ through the cap $z=4-x^2-y^2$ above the floor, upward.
+=> $2\pi\int_0^2(4-r^2)\,r\,dr=8\pi$.
+
+6. $\vec F=(y,-x,0)$ through any cap that is round around the $z$-axis.
+=> With $(2x,2y,1)$: $2xy-2xy=0$. The flow turns along the surface.
+
+7. $\vec F=(x,y,z)$ out of the unit sphere.
+=> $\vec F\cdot\hat n=1$, flux $4\pi$.
+
+8. $\vec F=\dfrac{(x,y,z)}{\rho^3}$ out of the sphere with radius $R$.
+=> $\vec F\cdot\hat n=\frac1{R^2}$, area $4\pi R^2$: $4\pi$, for every $R$. This is the law for light and gravity.
+
+9. A box $0\le x\le2$, $0\le y\le3$, $0\le z\le1$. $\vec F=(x,0,0)$. Flux outward?
+=> Only the face $x=2$ counts: $2\cdot3=6$. (Divergence 1 times volume 6.)
+
+10. Water flows into a tank with a flux of $-5$ through its surface. The outward normal is used. What happens?
+=> The tank gains 5 units per second.
+
+11. Choose all closed surfaces. (a) A sphere. (b) A disk. (c) The side of a can. (d) A can with bottom and lid.
+=> (a) and (d).
+
+12. Find the mistake. “Cap plus bottom, both with the normal upward, gives the flux out of the body.”
+=> On the bottom, outward means downward.
+
+13. Find the mistake. “$\vec F\cdot\hat n=0$ at one point, so the flux is 0.”
+=> It must be added up over the whole surface.
+
+14. **Mixed review (lesson 4.5).** $\int_0^1\int_0^{1-x}6y\,dy\,dx$
+=> Inner: $3(1-x)^2$. Outer: 1.
+
+**Ready for the articles?** Three articles: **Unit normal vector of a surface**, **Flux in three dimensions** and **Flux in 3D example**. Then comes the **unit test** of unit 4. Repeat first what you found hardest: usually the bounds (4.5, 4.7) and the factors (4.8, 4.9).

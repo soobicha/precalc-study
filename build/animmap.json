@@ -966,5 +966,35 @@
 ],
 "m4-4": [
 "um4l4_stairs"
+],
+"m4-5": [
+"um4l5_slices"
+],
+"m4-6": [
+"um4l6_rings"
+],
+"m4-7": [
+"um4l7_pyramid"
+],
+"m4-8": [
+"um4l8_grid"
+],
+"m4-9": [
+"um4l9_ball"
+],
+"m4-10": [
+"um4l10_arrows"
+],
+"m4-11": [
+"um4l11_sphere"
+],
+"m4-12": [
+"um4l12_tilt"
+],
+"m4-13": [
+"um4l13_window"
+],
+"m4-14": [
+"um4l14_sphere"
 ]
 }
