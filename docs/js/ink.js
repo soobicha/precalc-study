@@ -27,7 +27,7 @@
     const h = location.hash || '#/';
     const m = h.match(/^#\/lesson\/([^/]+)(?:\/(\w+))?/);
     if (m) return 'ink:' + m[1] + '/' + (m[2] || 'guide');
-    const r = h.match(/^#\/(res\/c?\d+\/[\w-]+|unit\/c?\d+|plan(?:\/\w+)?)/); // a unit page, or a quiz or review from a unit pack
+    const r = h.match(/^#\/(res\/[a-z]?\d+\/[\w-]+|unit\/[a-z]?\d+|plan(?:\/\w+)?)/); // a unit page, or a quiz or review from a unit pack
     return 'ink:' + (r ? r[1] : 'home');
   };
 

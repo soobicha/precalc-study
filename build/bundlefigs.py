@@ -1,7 +1,7 @@
-# claude.ai copy (p/) only: at most 512 files are allowed there, so the figures of units 7 to 10 and of Calculus 1 go into one
-# file per lesson (p/figpack/u7l1.json). js/app.js puts them in the page. Units 1 to 6 keep single files.
+# claude.ai copy (p/) only: at most 512 files are allowed there, so the figures of a lesson go into one
+# file (p/figpack/u7l1.json). js/app.js puts them in the page.
 import base64,glob,json,os,re
-UNITS=sorted({re.match(r'u(c?\d+)',os.path.basename(f))[1] for f in glob.glob('p/guidepack/u*.json')}-set('123456')); n=0
+UNITS=sorted({re.match(r'u([a-z]?\d+)',os.path.basename(f))[1] for f in glob.glob('p/guidepack/u*.json')}); n=0
 os.makedirs('p/figpack',exist_ok=True)
 for u in UNITS:
     f=f'p/guidepack/u{u}.json'; pack=json.load(open(f,encoding='utf8'))

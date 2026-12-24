@@ -1,7 +1,7 @@
 {
   "name": "Math Study",
   "short_name": "Math Study",
-  "description": "Khan Academy Precalculus and Calculus 1 with from-scratch guides, animations, calculator, pen and Ask Claude.",
+  "description": "Khan Academy Precalculus and Calculus with from-scratch guides, animations, calculator, pen and Ask Claude.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

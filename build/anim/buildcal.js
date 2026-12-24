@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), esbuild = require(__dirname + '/../tools/node_modules/esbuild'), cal = require('./cal.js');
 const min = s => esbuild.transformSync(s, { loader: 'tsx', jsx: 'transform', minify: true, charset: 'utf8' }).code.trim().replace(/;$/, '');
 const dir = __dirname + '/../calc/anim', caps = JSON.parse(fs.readFileSync(__dirname + '/../animcaps.json', 'utf8')); let n = 0;
-for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^c\d+\.js$/.test(f)) : []) {
+for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^[a-z]\d+\.js$/.test(f)) : []) {
   const u = f.slice(0, -3), out = [min(cal.PRELUDE), 'window.ANIM=window.ANIM||{}', '(function(){const h=React.createElement'];
   const A = (id, body, c, make) => { if (!id.startsWith(`u${u}l`)) throw new Error(id + ' is in the wrong file'); caps[id] = c.map(cal.plain); n++;
     out.push(`ANIM[${JSON.stringify(id)}]=CAL(${JSON.stringify(c.map(cal.wrap))},${body},${min('__m=' + make).replace(/^__m=/, '')})`); };

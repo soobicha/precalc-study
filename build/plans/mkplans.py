@@ -112,7 +112,7 @@ def lesson(l, src, quizzes, err):
         if not 25 <= sum(i['m'] for i in x) <= 75: err.append(f"{key}: a sitting of {sum(i['m'] for i in x)} minutes")
     need = []
     for x in [x.strip() for x in src.get('need', '').split('|') if x.strip()]:
-        a = re.match(r'(c?\d+-\d+): *(.+)', x); b = re.match(r'(c?\d+-\d+) and (c?\d+-\d+): *(.+)', x)
+        a = re.match(r'([a-z]?\d+-\d+): *(.+)', x); b = re.match(r'([a-z]?\d+-\d+) and ([a-z]?\d+-\d+): *(.+)', x)
         need.append({'k': [b[1], b[2]], 't': cap(b[3])} if b else {'k': [a[1]], 't': cap(a[2])} if a else {'k': [], 't': cap(x)})
     qs = [{'id': 'q-' + f, 'k': 'quiz', 't': t, 's': f'{c} questions, in the unit pack', 'm': round(c * QQ), 'res': f} for f, t, a, c in quizzes if a == l['n']]
     full = sum(i['m'] for i in items); short = sum(i['m'] for i in items if not i.get('x'))

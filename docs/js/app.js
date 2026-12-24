@@ -1,4 +1,4 @@
-// Math Study (Precalculus and Calculus 1): course map, lesson pages, videos, offline download.
+// Math Study (Precalculus and Calculus): course map, lesson pages, videos, offline download.
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s);
@@ -49,15 +49,21 @@
   const App = window.App = { el, store, toast, draggable, inClaude, course: null, route: null, lesson: null };
 
   // ---------- courses ----------
-  // A unit has a course, an id (n: 1 to 10 for Precalculus, 'c1' to 'c8' for Calculus 1) and its number in the course (no).
+  // A unit has a course, an id (n: 1 to 10 for Precalculus, then the letter of the course and a number: 'c1' ... Calculus 1,
+  // 'd1' ... Calculus 2, 'm1' ... Calculus 3) and its number in the course (no).
   // The id is in every address, file name and storage key: #/lesson/c1-3, guidepack/uc1.json, media/uc1/.
-  const COURSES = App.courses = [{ id: 'precalc', name: 'Precalculus', ka: 'Khan Academy Precalculus' }, { id: 'calc1', name: 'Calculus 1', ka: 'Khan Academy Calculus 1' }];
+  const COURSES = App.courses = [
+    { id: 'precalc', pre: '', name: 'Precalculus', ka: 'Khan Academy Precalculus' }, { id: 'calc1', pre: 'c', name: 'Calculus 1', ka: 'Khan Academy Calculus 1' },
+    { id: 'calc2', pre: 'd', name: 'Calculus 2', ka: 'Khan Academy Calculus 2' }, { id: 'calc3', pre: 'm', name: 'Calculus 3', ka: 'Khan Academy Multivariable Calculus' }];
+  // the courses that have units in this version: “Precalculus, Calculus 1 and Calculus 2”
+  App.courseNames = (f = 'name') => COURSES.filter(c => App.unitsOf(c.id).length).map(c => c[f]).join(', ').replace(/, (?=[^,]*$)/, ' and ');
+  App.pre = key => key.match(/^[a-z]?/)[0];  // the course letter of a lesson key
   App.uid = id => /^\d+$/.test(id) ? +id : id;
   App.unit = id => App.course.units.find(u => String(u.n) === String(id));
   App.courseOf = u => COURSES.find(c => c.id === u.course);
   App.unitsOf = id => App.course.units.filter(u => u.course === id);
   App.unitName = u => (u.course === 'precalc' ? 'Unit ' : App.courseOf(u).name + ', unit ') + u.no;  // “Unit 3”, “Calculus 1, unit 3”
-  App.lessonName = key => { const m = key.match(/^(c?)(\d+)-(\d+)$/); return `${m[1] ? 'Calculus' : 'Precalculus'} lesson ${m[2]}.${m[3]}`; };
+  App.lessonName = key => { const m = key.match(/^([a-z]?)(\d+)-(\d+)$/); return `${COURSES.find(c => c.pre === m[1]).name} lesson ${m[2]}.${m[3]}`; };
 
   // ---------- data ----------
   async function loadCourse() {
@@ -94,10 +100,10 @@
   // ---------- pages ----------
   function home() {
     App.lesson = null; markSide(null);
-    $('#title').textContent = 'Precalculus and Calculus 1';
+    $('#title').textContent = App.courseNames();
     const p = $('#page'); p.innerHTML = '';
     const last = store.get('lastLesson', null);
-    p.append(el('h1', {}, 'Precalculus and Calculus 1'),
+    p.append(el('h1', {}, App.courseNames()),
       el('p', { class: 'subtitle' }, 'Every unit and lesson in Khan Academy order. Each lesson has your from-scratch guide and animations (they work offline), its Khan Academy videos and the practice on Khan Academy. A unit pack saves that unit’s videos, quizzes and reviews on this device too.'));
     if (last) {
       const l = App.lessons.find(x => x.key === last);
@@ -216,7 +222,7 @@
   const loading = {};
   function loadAnim(id) {
     if (window.ANIM && window.ANIM[id]) return Promise.resolve(window.ANIM[id]);
-    const src = `animpack/u${id.match(/^u(c?\d+)l/)[1]}.js`;
+    const src = `animpack/u${id.match(/^u([a-z]?\d+)l/)[1]}.js`;
     if (!loading[src]) loading[src] = new Promise((res, rej) => {
       const s = document.createElement('script'); s.src = src;
       s.onload = res;

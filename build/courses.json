@@ -1,0 +1,6 @@
+[
+ {"id": "precalc", "pre": "", "name": "Precalculus", "file": "ka-course.json"},
+ {"id": "calc1", "pre": "c", "name": "Calculus 1", "file": "ka-calc1.json"},
+ {"id": "calc2", "pre": "d", "name": "Calculus 2", "file": "ka-calc2.json"},
+ {"id": "calc3", "pre": "m", "name": "Calculus 3", "file": "ka-calc3.json"}
+]

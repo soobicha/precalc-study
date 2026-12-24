@@ -117,7 +117,7 @@
     if (job.running) return;
     try {
       const z = await zipEntries(file);
-      const ie = [...z.values()].find(e => /^media\/uc?\d+\/index\.json$/.test(e.name));
+      const ie = [...z.values()].find(e => /^media\/u[a-z]?\d+\/index\.json$/.test(e.name));
       if (!ie) throw new Error('this .zip is not a pack for this app (it has no media/u<N>/index.json)');
       for (const e of z.values()) if (e.method !== 0 || e.csize !== e.size) throw new Error('the pack was compressed after it was made (' + e.name + '). Use the original pack file');
       const is = await entryStart(file, ie);
