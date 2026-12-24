@@ -5,10 +5,10 @@ long fraction formulas at the end of a line get a displayed line of their own (f
 import re,sys,os,json,glob
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); APP='https://soobicha.github.io/precalc-study/'
 # ---------- TeX -> tree ----------
-SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β'}
-BIN={'cdot':'·','pm':'±','mp':'∓','times':'×','div':'÷','cup':'∪','cap':'∩'}
-REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','longrightarrow':'→'}
-FN='sin cos tan sec csc cot arcsin arccos arctan ln log max min'.split()
+SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β','nabla':'∇','partial':'∂','rho':'ρ','varphi':'φ','phi':'φ','kappa':'κ','Sigma':'Σ','Phi':'Φ','omega':'ω','tau':'τ','gamma':'γ','imath':'ı','jmath':'ȷ','Vert':'‖','prime':'′','_':'_'}
+BIN={'cdot':'·','pm':'±','mp':'∓','times':'×','div':'÷','cup':'∪','cap':'∩','circ':'∘'}
+REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','longrightarrow':'→','mapsto':'↦','in':'∈'}
+FN='sin cos tan sec csc cot arcsin arccos arctan ln log max min det'.split()
 def tok(s): return re.findall(r'\\(?:[a-zA-Z]+|.)|\{,\}|\d+(?:(?:\.|\{,\})\d+)*|\.\d+|\s+|.',s)
 class P:
     def __init__(s,t): s.t=tok(t); s.i=0
@@ -36,6 +36,7 @@ class P:
             if x in '^_':
                 s.i+=1; g=s.group(); b=o[-1] if o else N('ord',''); 
                 if not o: o.append(b)
+                if x=='^' and [y['t'] for y in g if y['k'] not in('sp','ws')]in(['′'],['′','′']): b['pr']=b.get('pr',0)+sum(y['t']=='′' for y in g); continue
                 b['sup' if x=='^' else 'sub']=g; continue
             if x=="'": s.i+=1; o[-1]['pr']=o[-1].get('pr',0)+1; continue
             n=s.one()
@@ -51,10 +52,14 @@ class P:
                 if s.peek()=='[': s.i+=1; r=s.nodes(']')
                 return N('sqrt',a=s.group(),r=r)
             if c in('text','mathrm'): return N('text',s.raw())
-            if c in('hat','dot','bar'): g=s.group(); return N('ord',g[0]['t']+{'hat':'\u0302','dot':'\u0307','bar':'\u0304'}[c],it=1)
+            if c in('hat','dot','bar','vec'):
+                g=s.group(); t=g[0]['t']+{'hat':'\u0302','dot':'\u0307','bar':'\u0304','vec':'\u20d7'}[c]; return N('ord',{'ı\u0302':'î','ȷ\u0302':'ĵ','ı\u20d7':'i\u20d7'}.get(t,t),it=1)
+            if c=='operatorname': return N('fn',s.raw())
+            if c=='mathcal': return N('ord',{'L':'ℒ'}[s.group()[0]['t']])
+            if c=='displaystyle': return None
             if c in FN: return N('fn',c)
             if c=='lim': return N('big','lim')
-            if c=='int': return N('big','∫')
+            if c in('int','iint','iiint','oint'): return N('big',{'int':'∫','iint':'∬','iiint':'∭','oint':'∮'}[c])
             if c=='sum': return N('big','Σ')
             if c in SYM: return N('ord',SYM[c])
             if c in BIN: return N('bin',BIN[c])
@@ -121,7 +126,7 @@ def outer(ns):  # what stands outside brackets
         if d==0: o.append(n)
         d+=n['k']=='open'
     return o
-def diff(ns): return bool(re.fullmatch(r'd[²³ⁿ]?[a-zA-Z]?[²³ⁿ]?',''.join(n['t']+('²' if n.get('sup') else '') for n in ns))) and ns[0]['t']=='d'
+def diff(ns): return bool(re.fullmatch(r'(?:d[²³ⁿ]?[a-zA-Z]?\u20d7?[²³ⁿ]?|(?:∂[²³ⁿ]?[a-zA-Zθφρ]?\u20d7?[²³ⁿ]?)+)',''.join(n['t']+('²' if n.get('sup') else '') for n in ns if n['k']!='ws'))) and ns[0]['t'] in('d','∂')
 def runs(ns,lv=0):
     o=[]; prev=None; ns=[n for n in ns if n['k']!='ws']
     def put(t,it=0,sh=None): o.append((t,it,sh))
@@ -227,7 +232,7 @@ def trim(r):  # no space at the end
     return r[:-1]+[(r[-1][0].rstrip(' \u2009'),*r[-1][1:])] if r else r
 def big(t):  # better on a line of its own: a fraction in a fraction, a long fraction line, an integral or limit of a fraction
     ns=math(t); s=plain(runs(ns)); f='\\frac' in t
-    return depth(ns)>1 or f and (len(s)>38 or '\\int' in t or '\\lim' in t or '\\sum' in t) or len(s)>58
+    return depth(ns)>1 or f and (len(s)>38 or re.search(r'\\i*o?int',t) or '\\lim' in t or '\\sum' in t) or len(s)>58
 # ---------- text -> runs with marks ----------
 def T(s,m): return {'type':'text','text':s,**({'marks':m} if m else {})}
 M={'b':{'type':'bold'},'i':{'type':'italic'}}
@@ -251,7 +256,14 @@ def inline(s,bold=False,ital=False):
     return r
 def para(s,**a): return {'type':'paragraph',**({'attrs':a} if a else {}),'content':inline(s)}
 def code(t): return {'type':'codeBlock','attrs':{'language':'latex'},'content':[{'type':'text','text':t}]}
+def rows(s):  # a line with a matrix: the matrix gets a line of its own, and the sentence goes on below it
+    o=[]
+    for x in re.split(r'((?<!\\)\$[^$\n]*\\begin\{[a-z]matrix\}[^$\n]*\$(?:[.,;]?”|[.,;])?)',s):
+        if '\\begin{' in x: a,b=x[1:].rsplit('$',1); o.append(code(a+('' if b=='.' else b if not b.endswith('”') else '\\text{'+b+'}'))); STAT['own line']+=1
+        elif x.strip(): o.append(para(x.strip()))
+    return o
 def split(s,q=False):  # a line whose last formula is big: the line, then the formula on its own
+    if re.search(r'\\begin\{[a-z]matrix\}',s): return rows(s)
     m=re.search(r'(?<!\\)\$([^$\n]+)\$([.,;]?)$',s)
     if q and m and (depth(math(m[1]),('frac',))<2 or '(a)' in s or '(A)' in s): return [para(s)]  # a question stays one line where it can: its answer opens under it
     if not m or not big(m[1]) or len(s[:m.start()].rstrip('* '))<2 or s[:m.start()].count('**')%2: return [para(s)]
@@ -301,7 +313,7 @@ def blocks(L,key,blobs,used,inner=False):
         if m and not inner: o+=ask(split(f'**{m[1]}.** {m[2]}',True),2); i+=1; continue
         if ln.startswith('|'):
             R=[]
-            while i<len(L) and L[i].startswith('|'): R.append([c.strip() for c in re.split(r'(?<!\\)\|',L[i])[1:-1]]); i+=1
+            while i<len(L) and L[i].startswith('|'): R.append([c.strip().replace('\x02','|') for c in re.split(r'(?<!\\)\|',re.sub(r'(?<!\\)\$[^$\n]+\$',lambda x:x[0].replace('|','\x02'),L[i]))[1:-1]]); i+=1
             assert set(''.join(R[1]))<=set('-: '),(key,R[1]); assert len({len(r) for r in R})==1,(key,R)
             o.append({'type':'table','content':[{'type':'row','content':[{'type':'cell',**({'attrs':{'header':True}} if j==0 else {}),'content':[para(c) if c else {'type':'paragraph'}]} for c in r]} for j,r in enumerate(R) if j!=1]}); continue
         o+=ask(split(ln,True),1) if ln.startswith('**Quick check.**') else split(ln); i+=1
@@ -316,7 +328,7 @@ def clean(x):  # without the working marks
 def check(k,x,incode=False):  # nothing of the source's own signs may be left in the text
     if isinstance(x,list): [check(k,y,incode) for y in x]
     elif isinstance(x,dict):
-        if x.get('type')=='text' and not incode and {'type':'code'} not in x.get('marks',[]): assert not re.search(r'\\|\*\*|&#|\{|\}|(?<!\w)\*\w|\$(?!\d)',x['text']),(k,x['text'])
+        if x.get('type')=='text' and not incode and {'type':'code'} not in x.get('marks',[]): assert not re.search(r'\\|\*\*|&#|[\^_]\{|(?<!\w)\*\w|\$(?!\d)',x['text']),(k,x['text'])
         for y in x.values(): check(k,y,x.get('type')=='codeBlock')
 if __name__=='__main__':
     out=sys.argv[1]; keys=sys.argv[2:] or [os.path.basename(f)[:-3] for f in glob.glob(f'{B}/md/[a-z]*.md')]; keys.sort(key=lambda k:[int(x) for x in re.findall(r'\d+',os.path.basename(k))])

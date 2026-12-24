@@ -46,7 +46,7 @@ def parse(u):
 
 def cap(s):  # a capital for a word, not for a formula such as f(g(x)), sin(a + b), u − v or π/6
     w = re.match(r"[a-z]+(?=[ ,.:;’'-]|$)", s)
-    return s[:1].upper() + s[1:] if w and w[0] not in ('sin', 'cos', 'tan') and (len(w[0]) > 1 or w[0] == 'a') else s
+    return s[:1].upper() + s[1:] if w and w[0] not in ('sin', 'cos', 'tan', 'ds') and (len(w[0]) > 1 or w[0] == 'a') else s
 def dot(s): s = cap(s.strip()); return s if s[-1] in '.!?' else s + '.'
 
 def lesson(l, src, quizzes, err):
