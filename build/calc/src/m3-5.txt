@@ -1,0 +1,207 @@
+Calculus 3, unit 3, lesson 5 from scratch: Lagrange multipliers
+Often you can't choose the inputs freely. There is a budget, a fixed length, a total that must be 1. Then the highest point you may reach is usually not a peak. This lesson shows how to find it anyway.
+
+The one idea behind the whole lesson: **at the best allowed point the contour line of $f$ only touches the constraint curve. So both gradients are parallel: $\nabla f=\lambda\,\nabla g$.**
+
+**Where you will use this.** Support vector machines, maximum entropy (where the softmax comes from), and principal component analysis are all derived with this method. In public health: the best use of a fixed budget.
+
+**A good place to stop.** After Step 4. Steps 5 to 7 put the method into one function and explain the meaning of $\lambda$.
+
+@fig touch | The unit circle on the contour map of x²y. Some contour lines cut the circle, one only touches it, and the higher ones miss it.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) How do the gradient and the contour line lie to each other?
+
+(b) $g=x^2+y^2$. Find $\nabla g$.
+
+(c) When are $(2,6)$ and $(1,k)$ parallel?
+
+(d) Solve $x\,(2-\lambda)=0$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) Perpendicular. See lesson 2.2.
+=> (b) $(2x,2y)$. See lesson 2.2.
+=> (c) When one is a multiple of the other: $k=3$. See lesson 1.2.
+=> (d) $x=0$ or $\lambda=2$. Two branches.
+
+## Step 1. The problem
+
+**Maximize $f(x,y)=x^2y$, but only on the circle $x^2+y^2=1$.**
+
+Without the circle there is no maximum: $x^2y$ grows without bound. With the circle there is one. The picture: a path in the shape of a circle over a landscape. Where is the highest point **of the path**?
+
+- $f$ is what you want to make large (the **objective**).
+- $g(x,y)=x^2+y^2=1$ is the **constraint**.
+
+@anim um3l5_walk | **Watch it move: once around the circle.** | A point walks around the unit circle over the contour map of x²y. Its height is plotted on the right. At the highest point the contour line only touches the circle, and both gradients point the same way
+
+?? Why isn't $\nabla f=\vec0$ the condition here?
+=> The highest point of the path is not a peak of the landscape. You could go higher if you left the path.
+
+## Step 2. The best contour line only touches
+
+Draw contour lines of $f$ over the circle, with higher and higher values.
+
+- Value 0.1: the line **cuts** the circle. So you can go a bit further along the circle and reach a higher value.
+- Value 0.5: the line doesn't meet the circle at all. Too high.
+- In between there is one that just **touches** it. That is the largest value.
+
+Where two curves touch, they have the same tangent line. The gradient is perpendicular to the contour line of its function. So both gradients are perpendicular to the same line: they are **parallel**.
+
+$$ \nabla f=\lambda\,\nabla g
+
+$\lambda$ (lambda) is an unknown number, the **Lagrange multiplier**. It says how many times longer one gradient is than the other. It may be negative.
+
+@fig gradients | The touching point enlarged. The contour line and the circle share a tangent line, and both gradients are perpendicular to it.
+
+!! Parallel, not equal. | $\nabla f=\nabla g$ is wrong. The two gradients usually have different lengths. That is why $\lambda$ is there.
+
+?? At a point on the constraint curve, $\nabla f=(1,2)$ and $\nabla g=(2,1)$. Can this be the best point?
+=> No, they are not parallel. You can go on along the curve and gain.
+
+## Step 3. Three equations
+
+With $\nabla f=(2xy,\,x^2)$ and $\nabla g=(2x,\,2y)$:
+
+$$ 2xy=\lambda\cdot2x\qquad x^2=\lambda\cdot2y\qquad x^2+y^2=1
+
+Three equations, three unknowns: $x$, $y$, $\lambda$. **Don't forget the third one**, the constraint itself.
+
+**Solve.** First equation: $2x(y-\lambda)=0$. Two branches.
+
+- **$\lambda=y$.** Then the second one says $x^2=2y^2$. Into the third: $3y^2=1$, $y=\pm\frac1{\sqrt3}$, and $x^2=\frac23$.
+- **$x=0$.** Then the second one says $\lambda y=0$, and the third one $y=\pm1$. So $\lambda=0$. These are the points $(0,\pm1)$.
+
+?? How many points $(x,y)$ come out in total?
+=> Four with $x=\pm\sqrt{\frac23}$, $y=\pm\frac1{\sqrt3}$, and two with $x=0$. Six.
+
+## Step 4. Compare the values
+
+The method gives **candidates**. Put each one into $f$ (not into $g$):
+
+| point | $f=x^2y$ |
+| --- | --- |
+| $\left(\pm\sqrt{\frac23},\;\frac1{\sqrt3}\right)$ | $\frac23\cdot\frac1{\sqrt3}\approx0.385$ |
+| $\left(\pm\sqrt{\frac23},\;-\frac1{\sqrt3}\right)$ | $\approx-0.385$ |
+| $(0,\pm1)$ | 0 |
+
+The maximum is $\frac2{3\sqrt3}\approx0.385$, the minimum $-0.385$. You saw the same number in lesson 2.8, when a point walked around this circle.
+
+There is no test with second derivatives here. On a closed curve like a circle, the largest of the values is the maximum and the smallest one the minimum.
+
+?? Maximize $f=x+y$ on $x^2+y^2=8$.
+=> $1=2\lambda x$, $1=2\lambda y$, so $x=y$. $2x^2=8$, $x=\pm2$. Maximum at $(2,2)$ with the value 4 (minimum $-4$).
+
+## Step 5. An example with a budget
+
+A lab makes tests. With $h$ hours of work and $s$ units of material it makes $T=20\,h^{1/2}s^{1/2}$ tests. An hour costs 30 dollars, a unit of material 120 dollars. The budget is 24,000 dollars.
+
+1. Constraint: $30h+120s=24000$. So $\nabla B=(30,\,120)$.
+2. $\dfrac{\partial T}{\partial h}=10\left(\dfrac sh\right)^{1/2}=30\lambda$ and $\dfrac{\partial T}{\partial s}=10\left(\dfrac hs\right)^{1/2}=120\lambda$.
+3. **Divide** the second equation by the first. $\lambda$ disappears: $\dfrac hs=4$, so $h=4s$.
+4. Into the constraint: $120s+120s=24000$, $s=100$, $h=400$.
+5. $T=20\cdot20\cdot10=4000$ tests.
+
+Dividing two equations is the best trick for such problems. It removes $\lambda$ and most of the roots at once.
+
+@fig budget | The budget line in the plane of hours and material, with three contour lines of the number of tests. The line touches the one for 4000 at the point (400, 100).
+
+?? How much of the budget goes to work, and how much to material?
+=> $30\cdot400=12000$ and $120\cdot100=12000$: half and half.
+
+## Step 6. The Lagrangian: all in one function
+
+Lagrange packed the three equations into one function:
+
+$$ \mathcal L(x,y,\lambda)=f(x,y)-\lambda\,\bigl(g(x,y)-c\bigr)
+
+Set **all** partial derivatives to 0:
+
+- $\mathcal L_x=f_x-\lambda g_x=0$ is the first equation.
+- $\mathcal L_y=f_y-\lambda g_y=0$ is the second one.
+- $\mathcal L_\lambda=-(g-c)=0$ is the constraint.
+
+So $\nabla\mathcal L=\vec0$ says everything. It is nothing new for you by hand. But a computer can solve “gradient equals zero” problems, and now this is one.
+
+**Example.** For $f=x^2y$ on the circle: $\mathcal L=x^2y-\lambda(x^2+y^2-1)$.
+
+!! The constant $c$ belongs in it. | Write $g-c$, not only $g$. Otherwise the third equation says $g=0$.
+
+?? Write the Lagrangian for: maximize $xy$ with $x+4y=16$.
+=> $\mathcal L=xy-\lambda(x+4y-16)$.
+
+## Step 7. What $\lambda$ tells you
+
+Up to now $\lambda$ was only a helper. But it has a meaning:
+
+$$ \lambda=\frac{dM}{dc}
+
+$M$ is the best possible value, $c$ is the number in the constraint. So $\lambda$ says **how much more you would reach if the constraint were loosened by 1**.
+
+**In the lab.** $\lambda=\dfrac{10\,(1/4)^{1/2}}{30}=\dfrac5{30}\approx0.167$. One more dollar gives about 0.167 more tests. With 600 dollars more: about 100 tests more.
+
+**Why?** In short: the best point moves when $c$ changes. By the chain rule, the change of $\mathcal L$ has one part through $x$, one through $y$, one through $\lambda$ and one directly through $c$. At the best point the first three derivatives are 0. Only $\frac{\partial\mathcal L}{\partial c}=\lambda$ is left. The last video shows this in full.
+
+?? A program saves 500 years of life with its budget, and $\lambda=0.002$ years per dollar. Is it worth asking for 10,000 dollars more?
+=> It would bring about 20 more years of life. Whether that is worth it depends on what the same money does elsewhere. Compare the $\lambda$ values.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| condition | $\nabla f=\lambda\nabla g$ and $g=c$ |
+| picture | the contour line touches the constraint |
+| Lagrangian | $\mathcal L=f-\lambda(g-c)$, $\nabla\mathcal L=\vec0$ |
+| after solving | compare the values of $f$ |
+| handy trick | divide two equations, $\lambda$ disappears |
+| meaning of $\lambda$ | gain per unit of $c$ |
+
+## Check yourself
+
+1. Maximize $xy$ with $x+4y=16$.
+=> $y=\lambda$, $x=4\lambda$. So $x=4y$, $8y=16$, $y=2$, $x=8$. Maximum 16.
+
+2. What is $\lambda$ in question 1, and what does it say?
+=> $\lambda=2$. If the constraint were 17 instead of 16, the maximum would grow by about 2. (Exactly: $\frac{17^2}{16}\approx18.06$.)
+
+3. Find the largest and smallest value of $f=3x+4y$ on $x^2+y^2=25$.
+=> $3=2\lambda x$, $4=2\lambda y$, so $y=\frac43x$. $x=\pm3$, $y=\pm4$. Values $25$ and $-25$.
+
+4. Find the point on the line $2x+y=10$ that is closest to the origin.
+=> Minimize $x^2+y^2$. $2x=2\lambda$, $2y=\lambda$, so $x=2y$. $5y=10$: $(4,2)$.
+
+5. Find the largest rectangle area $xy$ with $2x+2y=20$.
+=> $y=2\lambda$, $x=2\lambda$: $x=y=5$, area 25. A square.
+
+6. Find the extrema of $f=x^2-y^2$ on $x^2+y^2=1$.
+=> $2x=2\lambda x$, $-2y=2\lambda y$. $x=0$ ($\lambda=-1$) or $y=0$ ($\lambda=1$). $(\pm1,0)$: 1, maximum. $(0,\pm1)$: $-1$, minimum.
+
+7. Maximize $xyz$ with $x+y+z=12$ and positive $x,y,z$.
+=> $yz=xz=xy=\lambda$, so $x=y=z=4$. Maximum 64.
+
+8. Write all equations for: minimize $x^2+2y^2$ with $xy=3$.
+=> $2x=\lambda y$, $4y=\lambda x$, $xy=3$.
+
+9. $\nabla f=(4,-2)$ and $\nabla g=(-2,1)$ at a point of the constraint. Is it a candidate? What is $\lambda$?
+=> Yes, $\lambda=-2$.
+
+10. $R=60\,h^{2/3}s^{1/3}$ with $20h+40s=1200$. Find the best $h$ and $s$.
+=> $\frac{R_h}{R_s}=\frac{2s}{h}=\frac{20}{40}$, so $h=4s$. $80s+40s=1200$: $s=10$, $h=40$.
+
+11. Four candidates give $f=2$, $f=-1$, $f=5$, $f=5$. The constraint is a circle. Maximum and minimum?
+=> 5 (at two points) and $-1$.
+
+12. Choose all true statements. (a) At the best point $\nabla f=\vec0$. (b) $\lambda$ can be negative. (c) The constraint is one of the equations. (d) Every solution of the equations is a maximum.
+=> (b) and (c).
+
+13. Find the mistake. “$2xy=2\lambda x$, so $y=\lambda$.”
+=> Only if $x\ne0$. The branch $x=0$ is missing.
+
+14. Find the mistake. “$\mathcal L=f-\lambda g$, with the constraint $g=5$.”
+=> It must be $f-\lambda(g-5)$.
+
+15. **Mixed review (unit 3, lesson 4).** What is the difference between this problem and gradient descent?
+=> Gradient descent moves freely downhill and takes steps. Here you may only move on the constraint, and you solve equations.
+
+**Ready for the videos?** This lesson has eight videos and no practice set. The first three are the circle example, the next two the budget, the last three the Lagrangian and the meaning of $\lambda$. The last one (a proof, 17 minutes) is optional on the first pass. Do the questions above instead of a practice set.

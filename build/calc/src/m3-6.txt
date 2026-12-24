@@ -1,0 +1,181 @@
+Calculus 3, unit 3, lesson 6 from scratch: constrained optimization, the articles
+Three articles close this unit: an introduction to Lagrange multipliers, two long examples, and the meaning of $\lambda$. You know the method from lesson 3.5. This guide adds what the articles add: more variables, and a result that machine learning uses all the time.
+
+The one idea behind the whole lesson: **the recipe is always the same three steps: write $\mathcal L=f-\lambda(g-c)$, set all its partial derivatives to 0, compare the candidates.**
+
+**Where you will use this.** The second example of the articles shows which unit vector has the largest dot product with a given one. That is the reason why the gradient points in the direction of steepest climb. And in Step 4 you derive the softmax-like result of maximum entropy for yourself.
+
+@fig recipe | The three steps as a chain: write the Lagrangian, set its gradient to zero, compare the values.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is the condition for the best point on a constraint $g=c$?
+
+(b) Write the Lagrangian for: maximize $x+2y$ with $x^2+y^2=5$.
+
+(c) $\vec a\cdot\vec b$ for two vectors with length $|\vec a|$, $|\vec b|$ and the angle $\theta$?
+
+(d) Derive $x\ln x$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\nabla f=\lambda\nabla g$ and $g=c$. See lesson 3.5.
+=> (b) $\mathcal L=x+2y-\lambda(x^2+y^2-5)$. See lesson 3.5.
+=> (c) $|\vec a||\vec b|\cos\theta$. See lesson 1.2.
+=> (d) $\ln x+1$. See Calculus 1, 2.10.
+
+## Step 1. Article “Introduction”: the method on a straight function
+
+The article maximizes $2x+y$ on the unit circle. Do it with your own numbers: **maximize $f=x+2y$ on $x^2+y^2=5$.**
+
+1. $\mathcal L=x+2y-\lambda(x^2+y^2-5)$.
+2. $1-2\lambda x=0$, $2-2\lambda y=0$, $x^2+y^2=5$.
+3. $x=\dfrac1{2\lambda}$, $y=\dfrac1\lambda$. Into the constraint: $\dfrac1{4\lambda^2}+\dfrac1{\lambda^2}=5$, so $\dfrac5{4\lambda^2}=5$, $\lambda=\pm\frac12$.
+4. $\lambda=\frac12$: $(1,2)$, $f=5$. $\lambda=-\frac12$: $(-1,-2)$, $f=-5$.
+
+@fig line | The circle x² + y² = 5 with the parallel contour lines of x + 2y. Two of them touch the circle, at (1, 2) and at (−1, −2).
+
+Here $x$ and $y$ were written with $\lambda$ first, and $\lambda$ was found last. In lesson 3.5 you divided two equations. Both ways are good. Use the first when the equations are simple in $x$ and $y$, and the second when roots or powers appear.
+
+?? Why do exactly two contour lines touch the circle?
+=> They are parallel lines. One touches from above, one from below: maximum and minimum.
+
+## Step 2. Is it a maximum or a minimum?
+
+The equations don't say. Three ways to find out:
+
+- **Compare the values.** On a closed curve (circle, ellipse) both extremes exist, and comparing is enough.
+- **Try a neighbor.** Take another point that satisfies the constraint, and compute $f$ there.
+- **Think.** On an endless line there may be only one of the two.
+
+**Example.** Minimize $x^2+y^2$ with $x+y=4$. The only candidate is $(2,2)$ with the value 8. A neighbor: $(3,1)$ gives 10, more. So it is a minimum. There is no maximum, because the line goes on forever.
+
+!! One candidate, one kind. | Don't write “maximum” only because the task asked for a maximum. Check with a neighbor.
+
+?? The only candidate for $f=xy$ on $x+y=6$ is $(3,3)$. Maximum or minimum?
+=> $f=9$. Neighbor $(2,4)$: 8, less. Maximum.
+
+## Step 3. Article “Examples”: the largest dot product
+
+**Which vector of length 1 has the largest dot product with $\vec v=(2,1,2)$?**
+
+1. $f=2x+y+2z$, constraint $x^2+y^2+z^2=1$.
+2. $2=2\lambda x$, $1=2\lambda y$, $2=2\lambda z$. So $(x,y,z)=\dfrac1{2\lambda}(2,1,2)$: **a multiple of $\vec v$ itself**.
+3. Length 1: $(x,y,z)=\pm\left(\frac23,\frac13,\frac23\right)$.
+4. $f=\pm3$. The maximum is 3, the length of $\vec v$.
+
+The best unit vector points in the direction of $\vec v$. Now put $\nabla f$ in the place of $\vec v$: the directional derivative $\nabla f\cdot\vec u$ is largest if $\vec u$ points along the gradient. **That is the proof of the most important sentence in this course** (lesson 2.2).
+
+@fig dot | A fixed arrow v and unit vectors in all directions. The dot product is largest for the one that points along v, and smallest for the opposite one.
+
+?? Which unit vector has the largest dot product with $(3,-4)$, and how large is it?
+=> $\left(\frac35,-\frac45\right)$, the value is 5.
+
+## Step 4. Probabilities as a constraint
+
+This example isn't in the articles, but it is the one that machine learning needs.
+
+Three probabilities $p_1,p_2,p_3$ must add up to 1. The **entropy** $H=-p_1\ln p_1-p_2\ln p_2-p_3\ln p_3$ measures how uncertain the result is. **Which probabilities make it largest?**
+
+1. $\mathcal L=H-\lambda(p_1+p_2+p_3-1)$.
+2. $\dfrac{\partial\mathcal L}{\partial p_i}=-\ln p_i-1-\lambda=0$, so $\ln p_i=-1-\lambda$. This is the same number for every $i$.
+3. So all three are equal: $p_i=\frac13$.
+
+The result fits what you expect: a fair die is the most uncertain one. If you add a second constraint, a fixed average, the same computation gives $p_i$ proportional to $e^{-\mu x_i}$. That is the form of the **softmax**, the last layer of most classifiers.
+
+@anim um3l6_entropy | **Watch it move: from certain to fair.** | Three bars for the probabilities 1, 2 and 3 change while their sum stays 1. The entropy grows until all three bars are equal, and then falls again
+
+?? What is the largest entropy for four outcomes?
+=> $p_i=\frac14$, $H=-4\cdot\frac14\ln\frac14=\ln4\approx1.39$.
+
+## Step 5. Article “Interpretation”: $\lambda$ as a price
+
+The article asks: if the constraint is $g=c$, and the best value is $M(c)$, how fast does $M$ grow with $c$? Answer: $M'(c)=\lambda$.
+
+**Check it on Step 1.** On the circle $x^2+y^2=c$, the largest value of $x+2y$ is $M=\sqrt5\sqrt c$. (The maximum of a dot product is length times length.) At $c=5$: $M=5$ and
+
+$$ M'(c)=\frac{\sqrt5}{2\sqrt c}=\frac{\sqrt5}{2\sqrt5}=\frac12
+
+And $\lambda$ was $\frac12$. It fits.
+
+Economists call $\lambda$ the **shadow price**. It is what one more unit of the limited thing is worth to you.
+
+| $\lambda$ | what it means |
+| --- | --- |
+| large | the constraint costs you a lot: loosen it if you can |
+| near 0 | the constraint hardly matters |
+| negative | a larger $c$ makes the best value smaller |
+
+?? A clinic has the best plan for its 40 hours of nurse time, and $\lambda=3$ patients per hour. About how many patients more with 42 hours?
+=> About 6.
+
+## Step 6. How the proof goes
+
+The article's proof is a beautiful use of the chain rule. In five lines:
+
+1. The best point depends on $c$: $x^*(c)$, $y^*(c)$, $\lambda^*(c)$.
+2. At the best point the constraint holds, so $g-c=0$ and $\mathcal L=f=M$.
+3. So $M(c)=\mathcal L\left(x^*(c),y^*(c),\lambda^*(c),c\right)$. Derive by $c$ with the multivariable chain rule: four parts.
+4. The first three parts contain $\mathcal L_x$, $\mathcal L_y$, $\mathcal L_\lambda$. **All of them are 0 at the best point.**
+5. What remains is $\frac{\partial\mathcal L}{\partial c}$. In $\mathcal L=f-\lambda(g-c)$ the letter $c$ appears once: $+\lambda c$. So $M'(c)=\lambda$.
+
+?? Which earlier lesson gives the rule used in line 3?
+=> Lesson 2.5, the multivariable chain rule: multiply along each way, add the ways.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| recipe | Lagrangian, gradient $=\vec0$, compare |
+| maximum or minimum? | compare values, or try a neighbor |
+| largest dot product with $\vec v$ | the unit vector along $\vec v$, value $|\vec v|$ |
+| largest entropy | all probabilities equal |
+| $\lambda$ | $M'(c)$, the shadow price |
+
+## Check yourself
+
+1. Maximize $f=4x-3y$ on $x^2+y^2=1$.
+=> Unit vector along $(4,-3)$: $\left(\frac45,-\frac35\right)$, value 5.
+
+2. Find the smallest value of $x^2+y^2+z^2$ with $x+2y+2z=9$.
+=> $(x,y,z)=\frac\lambda2(1,2,2)$. $\frac\lambda2\cdot9=9$, so $(1,2,2)$. Value 9.
+
+3. Is it a minimum in question 2? Check with a neighbor.
+=> $(9,0,0)$ satisfies the constraint and gives 81. Yes, a minimum.
+
+4. Maximize $x^2y$ with $x+y=6$, $x,y>0$.
+=> $2xy=\lambda$, $x^2=\lambda$, so $x=2y$. $y=2$, $x=4$. Value 32.
+
+5. What is $\lambda$ in question 4, and what would the maximum be with $x+y=6.1$, approximately?
+=> $\lambda=16$. About $32+1.6=33.6$.
+
+6. Minimize $2x+3y$ with $xy=6$, $x,y>0$.
+=> $2=\lambda y$, $3=\lambda x$: $\frac23=\frac yx$, $y=\frac23x$. $\frac23x^2=6$, $x=3$, $y=2$. Value 12.
+
+7. Find the largest value of $x+y+z$ on $x^2+y^2+z^2=12$.
+=> $x=y=z=2$, value 6.
+
+8. A box without a lid has the surface $xy+2xz+2yz=12$. For the largest volume $xyz$: write the equations.
+=> $yz=\lambda(y+2z)$, $xz=\lambda(x+2z)$, $xy=\lambda(2x+2y)$ and the constraint. (Solution: $x=y=2$, $z=1$, volume 4.)
+
+9. Check the solution of question 8 in the first and third equation. What is $\lambda$?
+=> $2=\lambda\cdot4$ and $4=\lambda\cdot8$: both give $\lambda=\frac12$.
+
+10. Two outcomes with probabilities $p$ and $1-p$. For which $p$ is the entropy largest?
+=> $p=\frac12$.
+
+11. The best profit with a budget of 1000 is 5000, and $\lambda=0.4$. Is it worth borrowing 1 dollar and paying back 1.10?
+=> No. One more dollar brings only about 0.40.
+
+12. Choose all correct Lagrangians for “maximize $f$ with $g=7$”. (a) $f-\lambda(g-7)$. (b) $f+\lambda(g-7)$. (c) $f-\lambda g$. (d) $f\cdot(g-7)$.
+=> (a) and (b). In (b) only the sign of $\lambda$ changes, the points are the same. In (c) the 7 is missing.
+
+13. Find the mistake. “The candidates are $(1,2)$ and $(-1,-2)$. $g=5$ at both, so both are equally good.”
+=> Put them into $f$, not into $g$. $g$ is the same at all allowed points.
+
+14. Find the mistake. “$\lambda=2$, so the maximum is 2.”
+=> $\lambda$ is a rate, not the maximum.
+
+15. **Mixed review (unit 3, lesson 3).** Is $(0,0)$ with $f=x^2-4xy+y^2$ a minimum?
+=> $D=4-16=-12$. A saddle.
+
+**Ready for the articles?** Three articles: **Lagrange multipliers, introduction**, **Lagrange multipliers, examples** and **Interpretation of Lagrange multipliers**. After them comes the unit test. For the test, look through the summaries of lessons 3.1, 3.2 and 3.3 first: they have the practice sets.
