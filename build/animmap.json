@@ -896,5 +896,18 @@
 ],
 "m1-6": [
 "um1l6_loopy"
+],
+"m2-1": [
+"um2l1_slopes"
+],
+"m2-2": [
+"um2l2_turn",
+"um2l2_descent"
+],
+"m2-3": [
+"um2l3_peaks"
+],
+"m2-4": [
+"um2l4_race"
 ]
 }

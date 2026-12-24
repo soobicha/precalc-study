@@ -1,0 +1,177 @@
+Calculus 3, unit 2, lesson 3 from scratch: partial derivative and gradient, one level deeper
+These are the five articles behind the last two lessons. You know the rules already. Here you go one level deeper: numbers that test a derivative, a strange function where the order does matter, why the formula for the directional derivative is really true, and a trick with dollar bills.
+
+The one idea behind the whole lesson: **on a very small piece, every smooth function behaves like $a\cdot\text{step}_x+b\cdot\text{step}_y$. That is why two partial derivatives are enough for all directions.**
+
+**Where you will use this.** Testing a gradient with small numbers is a daily tool: programmers call it a gradient check. And “on a small piece everything is linear” is the first sentence of the next unit.
+
+@fig steps | A small step along v from a point, split into a horizontal piece h·v1 and a vertical piece h·v2. The change of the output is written next to each piece.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $f(x,y)=x^2-xy$. Find $\nabla f(2,3)$.
+
+(b) What is the slope in the direction of the unit vector $\hat u$?
+
+(c) Compute $\frac{f(x+h)-f(x)}{h}$ for $f(x)=x^2$, $x=3$ and $h=0.01$.
+
+(d) What is the length of $(3,1)$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $(2x-y,\,-x)=(1,-2)$. See lesson 2.2.
+=> (b) $\nabla f\cdot\hat u$. See lesson 2.2.
+=> (c) $\frac{9.0601-9}{0.01}=6.01$, close to the derivative 6. See Calculus 1 lesson 2.4.
+=> (d) $\sqrt{10}$. See lesson 1.2.
+
+## Step 1. Test a partial derivative with numbers
+
+$f(x,y)=x^2-xy$ at $(2,3)$ has the output $4-6=-2$. The formulas say $f_x=1$ and $f_y=-2$. Is that true? Nudge the inputs by 0.01:
+
+| Input | Output | Change | Change ÷ 0.01 |
+| --- | --- | --- | --- |
+| $(2.01,\;3)$ | $4.0401-6.03=-1.9899$ | 0.0101 | 1.01 |
+| $(2,\;3.01)$ | $4-6.02=-2.02$ | $-0.02$ | $-2$ |
+
+1.01 is close to 1, and $-2$ fits exactly. You can test every derivative like that, also when the function is a neural network and nobody can write down its formula.
+
+?? $f(x,y)=xy^2$ at $(1,3)$. The nudge is 0.01 in $y$-direction. Estimate the change without calculating the new output.
+=> $f_y=2xy=6$, so about 0.06. Exactly it is $9.0601-9=0.0601$.
+
+## Step 2. Two slices, two very different curves
+
+$f(x,y)=\frac14(x^2-2xy)+2$ at the point $(2,0)$.
+
+**Slice $y=0$:** $z=\frac14x^2+2$, a parabola. Slope $f_x=\frac14(2x-2y)=1$.
+
+**Slice $x=2$:** $z=\frac14(4-4y)+2=3-y$, a **straight line**. Slope $f_y=-\frac12x=-1$, for each $y$.
+
+@fig two | The surface z = (x² − 2xy)/4 + 2. Left: the wall y = 0 cuts a parabola. Right: the wall x = 2 cuts a straight line that falls with slope −1.
+
+So a curved surface can contain straight lines. You see it in the formula: $f_y=-\frac12x$ has no $y$ in it. Along $y$ the slope never changes.
+
+?? $f(x,y)=xy$. Which slices are straight lines?
+=> All slices with fixed $x$ and all with fixed $y$: $z=ay$ and $z=bx$. The surface is a saddle all the same.
+
+## Step 3. Can the order matter?
+
+The mixed derivatives are equal if they are continuous. There is a function that breaks the rule, and the article shows it:
+
+$$ f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}\quad\text{and}\quad f(0,0)=0
+
+At the origin one order gives 1 and the other gives $-1$. Nobody uses this function for anything. It only shows that the word “continuous” in the theorem is not decoration.
+
+**Read the notation from right to left.** $\frac{\partial^2f}{\partial x\,\partial y}$ means $\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)$: the operation next to $f$ comes first, so first $y$, then $x$. The short form $f_{yx}$ is read from left to right, and it means the same: first $y$, then $x$.
+
+?? In which order are the derivatives in $\frac{\partial^3f}{\partial z\,\partial y\,\partial x}$?
+=> First $x$, then $y$, then $z$. In short form: $f_{xyz}$.
+
+## Step 4. Where a gradient field is small
+
+$f(x,y)=x^2-xy$ has the gradient $(2x-y,\,-x)$. An arrow is short when **both** parts are small. $2x-y$ is 0 on the line $y=2x$. $-x$ is small near the $y$-axis. So the arrows are short along a strip near the origin that leans in the direction of $y=2x$, and exactly zero only at $(0,0)$.
+
+@fig strip | The gradient field of x² − xy on top of its contour lines. The arrows are short near the line y = 2x around the origin.
+
+**Near a peak and near a low point.** At a peak every way goes up **toward** it. So the arrows run together into the peak, get shorter, and are 0 on top. At a low point they run **away** from it. If you see only the field of $\nabla f$, you can read off where the peaks are.
+
+@anim um2l3_peaks | **Watch it move: follow the gradient.** | The field of f = −x⁴ + 4(x² − y²) − 3 with its two peaks at (±1.41, 0). Points start at several places, follow the arrows uphill, and collect at the two peaks
+
+?? $f(x,y)=-x^4+4(x^2-y^2)-3$. Find $\nabla f$ and all points where it is zero.
+=> $(-4x^3+8x,\;-8y)$. $y=0$ and $4x(2-x^2)=0$, so $x=0$ or $x=\pm\sqrt2$. Three points: two peaks, and a saddle at $(0,0)$ between them.
+
+## Step 5. Why the formula for the directional derivative is true
+
+You go from $(x_0,y_0)$ along $h\vec v=(hv_1,hv_2)$. Split the step, as in {steps}:
+
+1. First $hv_1$ to the right. The output changes by about $hv_1\,f_x(x_0,y_0)$.
+2. Then $hv_2$ up. The output changes by about $hv_2\,f_y$, but taken at the place where you are **now**, at $(x_0+hv_1,\,y_0)$.
+
+Here is the only difficulty: $f_y$ belongs to a slightly different place. But when $h$ gets smaller, that place moves back to $(x_0,y_0)$. If $f_y$ is continuous, its value moves back too. So the sum of both changes, divided by $h$, goes to
+
+$$ v_1f_x(x_0,y_0)+v_2f_y(x_0,y_0)=\nabla f\cdot\vec v
+
+**Numbers for it.** $f=x^2-xy$ at $(2,3)$, $\vec v=(0.6,0.8)$. The formula gives $0.6\cdot1+0.8\cdot(-2)=-1$. With $h=0.01$ you land at $(2.006,\,3.008)$: $f=4.024036-6.034048=-2.010012$. The change is $-0.010012$, divided by 0.01 it is $-1.0012$. It fits.
+
+?? Same function, same point, but $\vec v=(-0.8,0.6)$. What is the slope?
+=> $-0.8-1.2=-2$.
+
+## Step 6. Slope along a vector that is not a unit vector
+
+A function, a point and a vector: $f(x,y)=\cos(xy)$, $\left(\frac{\pi}{2},1\right)$, $\vec v=(3,1)$.
+
+1. **Unit vector:** $\Vert\vec v\Vert=\sqrt{10}$, so $\hat u=\left(\frac{3}{\sqrt{10}},\frac{1}{\sqrt{10}}\right)$.
+2. **Gradient:** $\nabla f=\left(-y\sin(xy),\;-x\sin(xy)\right)$.
+3. **Put in:** $xy=\frac{\pi}{2}$, and its sine is 1. So $\left(-1,\,-\frac{\pi}{2}\right)$.
+4. **Dot product:** $-\frac{3}{\sqrt{10}}-\frac{\pi}{2\sqrt{10}}=-\frac{6+\pi}{2\sqrt{10}}\approx-1.45$.
+
+If you forget the first step, you get $-3-\frac{\pi}{2}\approx-4.57$. This number is not useless. It is the rate of change **per time**, if you move with the velocity $\vec v$. Slope asks “per meter”, velocity asks “per second”. In lesson 2.5 you need the second meaning.
+
+?? $\nabla f=(2,1)$ and you move with the velocity $(3,-1)$. How fast does the output change? What is the slope along your way?
+=> $6-1=5$ per second. Slope $\frac{5}{\sqrt{10}}\approx1.58$.
+
+## Step 7. Dollar bills, and the best direction once more
+
+You may take $A$ bills of 100 dollars, $B$ bills of 20 and $C$ bills of 2, with the condition $A^2+B^2+C^2=10404$. What is the best choice? You want $100A+20B+2C$ as large as possible. That is the dot product $(100,20,2)\cdot(A,B,C)$, and the length of $(A,B,C)$ is fixed.
+
+So $(A,B,C)$ should point in the **same direction** as $(100,20,2)$. And $100^2+20^2+2^2=10404$ is already the right length. The best choice is $A=100$, $B=20$, $C=2$, and you get 10404 dollars.
+
+This is the steepest way in other clothes. The bills are the partial derivatives. The condition is “the step has a fixed length”. **Spend your step in proportion to what each direction brings.**
+
+?? You may choose a unit vector $(a,b)$ and want $6a+8b$ as large as possible. Which vector, and how large?
+=> The direction of $(6,8)$: $(0.6,0.8)$. $3.6+6.4=10$, and that is the length of $(6,8)$.
+
+## Summary
+
+| Idea | What to keep |
+| --- | --- |
+| gradient check | change ÷ nudge must be close to the formula |
+| straight slices | $f_y$ without $y$: along $y$ the slope is constant |
+| order of $\partial$ | next to $f$ comes first |
+| peak | gradient arrows run together |
+| low point | gradient arrows run apart |
+| slope or rate | slope: unit vector. Rate per time: velocity vector |
+
+## Check yourself
+
+1. $f(x,y)=x^2y$ at $(2,1)$. Compute $\frac{f(2.01,1)-f(2,1)}{0.01}$ and compare it with $f_x$.
+=> $\frac{4.0401-4}{0.01}=4.01$. $f_x=2xy=4$.
+
+2. $f(x,y)=3x+y^2$. Which slices are straight lines?
+=> Those with fixed $y$: $z=3x+b^2$, slope 3.
+
+3. Find the four second derivatives of $f(x,y)=x\cos(y)$.
+=> $f_{xx}=0$, $f_{yy}=-x\cos y$, $f_{xy}=f_{yx}=-\sin y$.
+
+4. Write $f_{yxx}$ in the notation with $\partial$.
+=> First $y$, then $x$ twice: $\frac{\partial^3f}{\partial x\,\partial x\,\partial y}=\frac{\partial^3f}{\partial x^2\,\partial y}$.
+
+5. Find the gradient of $f(x,y,z)=x-xz+y^2$.
+=> $(1-z,\;2y,\;-x)$.
+
+6. $f(x,y)=x^2+y^2-4x$. Where is the gradient zero? Do the arrows around it run together or apart?
+=> $(2x-4,2y)=0$ gives $(2,0)$. They run apart, because it is the bottom of a bowl.
+
+7. $f(x,y)=x^2-xy$. What is the directional derivative at $(2,-3)$ along $\left(\frac{5}{13},\frac{12}{13}\right)$?
+=> $\nabla f=(2x-y,-x)=(7,-2)$. $\frac{35-24}{13}=\frac{11}{13}\approx0.85$.
+
+8. $f(x,y)=e^{xy}$ at $(0,2)$ along $\vec v=(1,2)$. Find the rate for this velocity and the slope.
+=> $\nabla f=(y\,e^{xy},x\,e^{xy})=(2,0)$. Rate 2, slope $\frac{2}{\sqrt5}\approx0.89$.
+
+9. Two people compute $\nabla f\cdot\vec v$ with $\vec v=(1,1)$ and $\vec v=(5,5)$. How do their results differ? And the slopes?
+=> The second is five times as large. The slopes are the same.
+
+10. Which unit vector gives the smallest $\nabla f\cdot\hat u$, if $\nabla f=(5,-12)$? How small?
+=> The opposite direction, $\left(-\frac{5}{13},\frac{12}{13}\right)$. The value is $-13$.
+
+11. A gradient check gives 3.98 for $\frac{\partial L}{\partial w}$ with the nudge 0.01. The program says 1.99. What do you think?
+=> Something is wrong in the program, probably a missing factor 2. A difference of 100 % does not come from the nudge.
+
+12. Find the mistake. “$\nabla f=(2,3)$, so the function grows fastest in $x$-direction by 2 and in $y$-direction by 3.”
+=> There is one fastest direction, $(2,3)$ itself, with slope $\sqrt{13}$. 2 and 3 are the slopes along the axes.
+
+13. For which $k$ is the slope of $f$ along $(1,k)$ zero, if $\nabla f=(4,2)$?
+=> $4+2k=0$, $k=-2$. $(1,-2)$ points along the contour line.
+
+14. **Mixed review (Calculus 1, unit 3, lesson 1).** Find the derivative of $\cos(5x)$ and compare it with $\frac{\partial}{\partial x}\cos(xy)$.
+=> $-5\sin(5x)$ and $-y\sin(xy)$. The $y$ plays the role of the 5.
+
+**Ready for the articles?** Read **The gradient** and **Directional derivatives (introduction)** completely. In “Going deeper”, the part with the bills is worth it. Then take **Quiz 2**.

@@ -130,7 +130,7 @@ def vfield(p,F,n=9,c=B,k=.85,lw=1.5,same=False,xs=None,ys=None,ms=9,color=False,
         for (a,b,u,v),r in zip(V,M):
             if not np.isfinite(r): continue
             if r<1e-9*m: ax.plot([a],[b],'o',color=D,ms=2.5,zorder=3); continue
-            q=k*st/(r if same else m); ax.add_patch(FancyArrowPatch((a,b),(a+u*q,b+v*q),arrowstyle='-|>',color=tuple(heat(r/m)*.85) if color else c,lw=lw,mutation_scale=ms*min(1,.45+.55*(1 if same else r/m)),shrinkA=0,shrinkB=0,alpha=al,zorder=3))
+            q=k*st/(r if same else m); ax.add_patch(FancyArrowPatch((a,b),(a+u*q,b+v*q),arrowstyle='-|>',color=tuple(heat(r/m)*.85) if color else c,lw=lw,mutation_scale=ms*min(1,.45+.55*(1 if same else r/m)),shrinkA=0,shrinkB=0,alpha=al,zorder=3,clip_on=False))
     return p.op(go)
 def gmap(p,f=lambda x,y:(x,y),x=(-2,2),y=(-2,2),n=8,c=B,c2=None,lw=1.2,al=.8,cell=None):
     """a square grid after the map f(x, y) = (u, v): images of the vertical lines in c, of the horizontal lines in c2. cell=(x0, y0, side): also fill the image of this square"""
