@@ -1,0 +1,3 @@
+V=lambda *q:Matrix(q); veq=lambda p,q:[eq(i,j) for i,j in zip(p,q)]
+f=lambda t:V(t*cos(t),t*sin(t)); veq(f(pi/2),V(0,pi/2)); veq(f(pi),V(-pi,0)); veq(f(2*pi),V(2*pi,0)); f=lambda t:V(1+3*t,2-2*t); veq(f(0),V(1,2)); veq(f(1),V(4,0)); T=lambda t,s:V(3*cos(t)+cos(t)*cos(s),3*sin(t)+sin(t)*cos(s),sin(s)); veq(T(t,pi),V(2*cos(t),2*sin(t),0)); veq(T(t,0),V(4*cos(t),4*sin(t),0)); veq(T(0,pi/2),V(3,0,1))
+F=lambda x,y,z:V(y*z,x*z,x*y); veq(F(1,-2,3),V(-6,3,-2)); f=lambda t:V(2+3*t,-1+4*t); veq(f(1),V(5,3)); F=lambda x,y:V(y,-x); veq(F(1,0),V(0,-1)); veq(F(0,1),V(1,0)); veq(F(-1,0),V(0,1)); eq(sqrt(16+9),5); eq(cos(-pi/2),0)

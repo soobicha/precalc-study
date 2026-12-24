@@ -1,0 +1,2 @@
+f=lambda x,y:x**2+y**2; eq(f(1,2),5); eq(f(2,-1),5); eq(f(1,1),2); f=lambda x,y:x**2-y**2; eq(f(x,1),x**2-1); eq(f(1,y),1-y**2); f=lambda x,y:cos(x)*sin(y); eq(f(0,y),sin(y)); eq(f(x,0),0); eq(f(x,pi/2),cos(x)); eq(f(pi,y),-sin(y)); f=lambda x,y:x**2+3*y; eq(f(2,y),4+3*y); f=lambda x,y:x+2*y; eq(f(6,0),6); eq(f(0,3),6)
+near(sqrt(2),1.41); near(sqrt(3),1.73); f=lambda x,y:3*x-y**2; eq(f(2,1),5); eq(2*3,6); eq(-1*4,-4); f=lambda x,y:x**2+4*y**2; eq(f(x,1),x**2+4); eq(1*3+2*1+5*(-1),0)

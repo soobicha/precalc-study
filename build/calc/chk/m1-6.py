@@ -1,0 +1,2 @@
+near(cos(2),-.42,.02); cc=3/(2*pi); near(cc,.48); fl=lambda t:(cos(t)+cc*t,sin(t)); eq(fl(2*pi)[0],4); eq(fl(2*pi)[1],0); eq(fl(8*pi)[0],13); near(exp(-2),.14,.05); T=lambda u,t:(3*cos(t)+cos(u)*cos(t),3*sin(t)+cos(u)*sin(t),sin(u)); _a=[eq(p,q) for p,q in zip(T(0,0)+T(pi,0)+T(pi/2,pi/2),(4,0,0,2,0,0,0,3,1))]
+F=lambda x,y:(sin(x)+sin(y),sin(x)-sin(y)); _b=[eq(p,q) for p,q in zip(F(pi/2,0)+F(0,pi/2)+F(pi,pi/2),(1,1,1,-1,1,-1))]; eq(-2*sin(pi/2),-2); eq(2*cos(0+2*pi),2); eq(3*(2*pi)/(2*pi),3)

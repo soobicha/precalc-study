@@ -1,0 +1,22 @@
+from numpy import *
+p=P((0,10),(0,6),None,axes=False)
+R_=[('2 in, 1 out','graph or contour map',O),('1 in, 2 or 3 out','parametric curve',R),('2 in, 3 out','parametric surface',G),('as many in as out','vector field or transformation',B),('anything else','transformation (in your head)',D)]
+for i,(a,b,c) in enumerate(R_): y=5.1-i*1.12; p.rect(.1,y,3.6,.86,fc='#f4f4f4',ec=c,lw=1.8).txt(1.9,y+.43,a,fs=15).arr((3.8,y+.43),(4.9,y+.43),c,2).rect(5,y,4.9,.86,fc='white',ec=c,lw=1.8).txt(7.45,y+.43,b,c=c,fs=15)
+fig(1,'choose','Count the inputs and the outputs, then choose the picture.',[p],w=8,h=4.6)
+a=cmap(P((-2.4,2.4),(-2.4,2.4),'bell',eq=True,step=1),lambda x,y:exp(-x*x-y*y),[.1,.3,.5,.7,.9],fs=10)
+b=cmap(P((-4.8,4.8),(-4.8,4.8),'wave $\\cos x\\,\\sin y$',eq=True,step=2),lambda x,y:cos(x)*sin(y),[-.75,-.5,-.25,.25,.5,.75],fs=9,lw=1.7)
+c=cmap(P((-4,4),(-4,4),'plane $x+2y$',eq=True,step=2),lambda x,y:x+2*y,[-6,-4,-2,0,2,4,6],fs=10)
+fig(2,'three','Contour maps of three surfaces.',[a,b,c],w=13,h=4.2,ws=.18)
+k=3/(2*pi); q=P((-1.6,14.2),(-1.9,1.9),None,eq=True,step=3,ystep=1).par(lambda t:cos(t)+k*t,sin,0,8*pi,R,2.6)
+for i in range(5): q.pt(1+3*i,0,None,c=B)
+q.pt(1,0,'start (1, 0)',c=B,dx=6,dy=-13).arr((1,1.5),(4,1.5),G,1.8,both=True,t='3',dy=9); fig(3,'loopy','Four loops, each pushed 3 units to the right.',[q],w=11,h=3.2)
+s1=S3((0,4),(0,3),(0,5),'flat piece').psurf(lambda u,v:(1+2*u,u+v,2+3*v),(0,1),(0,1),c='#8fbbe0',n=8,mesh=2).arr3((1,0,2),(3,1,2),R,3,t='$\\vec a$',dy=-8,lift=9).arr3((1,0,2),(1,1,5),G,3,t='$\\vec b$',dx=-10,lift=9)
+s2=S3((-2.5,2.5),(-2.5,2.5),(0,5),'pipe').psurf(lambda u,v:(2*cos(u),2*sin(u),v),(0,2*pi),(0,5),c='#8fbbe0',n=(48,20)).cur(lambda t:(2*cos(t),2*sin(t),3),0,2*pi,R,3,lift=.1).cur(lambda t:(2*cos(-.9),2*sin(-.9),t),0,5,G,3,lift=.1)
+s3=S3((-1.5,1.5),(-1.5,1.5),(0,4.5),'graph').surf(lambda x,y:x*x+y*y,c='#8fbbe0',n=24).cur(lambda t:(t,-1,t*t+1),-1.5,1.5,R,3,lift=.1).cur(lambda t:(1,t,t*t+1),-1.5,1.5,G,3,lift=.1)
+fig(4,'pieces','Each surface has two families of curves, one for each parameter.',[s1,s2,s3],w=13,h=4.2)
+T=lambda t,s:((3+cos(s))*cos(t),(3+cos(s))*sin(t),sin(s)); t0=0
+to=S3((-4,4),(-4,4),(-1.6,1.6),None,box=False,scale=(1,1,.4),view=(-25,30)).psurf(T,(0,1.5*pi),(0,2*pi),c='#9cc3e6',n=(48,24),al=.8).cur(lambda s:T(0,s),0,2*pi,K,2.4,lift=.1).cur(lambda t:(3*cos(t),3*sin(t),0),1.5*pi,2*pi,D,1.6,'--',lift=.1).arr3((0,0,0),(3,0,0),O,3.2,t='$\\vec c$, length 3',lift=9,dx=-62,dy=-14).arr3((3,0,0),(3+cos(.9),0,sin(.9)),R,3.2,t='$\\vec d$, length 1',lift=9,dx=10,dy=8).pt(0,0,0,None)
+fig(5,'torus','Two moves: from the center to the middle of the tube, then to the skin.',[to],w=7.4,h=4.4)
+u=vfield(P((-3.4,3.4),(-3,3),'$(0,\\;y\\sin x)$',eq=True,step=1),lambda x,y:(0,y*sin(x)),n=9)
+v=vfield(P((-3.4,3.4),(-3,3),'$(\\sin x+\\sin y,\\;\\sin x-\\sin y)$',eq=True,step=1),lambda x,y:(sin(x)+sin(y),sin(x)-sin(y)),n=9).arr((pi/2,0),(pi/2+.7,.7),R,3).arr((0,pi/2),(.7,pi/2-.7),R,3).pt(pi/2,0,None,c=R,ms=5).pt(0,pi/2,None,c=R,ms=5)
+fig(6,'fields','Read each component like a small function. The red arrows are the two calculated ones.',[u,v],w=10.6,h=4.6)

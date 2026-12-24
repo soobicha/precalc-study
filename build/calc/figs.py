@@ -8,7 +8,7 @@ for k in keys:
     u,l=k.split('-'); d=f'{PNG}/{u}/lesson{l}'; os.makedirs(d,exist_ok=True)
     for f in glob.glob(f'{d}/fig*.png')+glob.glob(f'{H}/../app/figs/u{u}l{l}-f*.webp'): os.remove(f)
     cfig.CTX.update(key=k,out=f'{H}/../app/figs',png=d)
-    env={n:getattr(cfig,n) for n in dir(cfig) if not n.startswith('_')}; env.update({n:getattr(c3d,n) for n in('S3','cmap','vfield','heat')}); env.update({n:getattr(math,n) for n in('pi','e')},**{n:getattr(np,n) for n in('sin','cos','tan','exp','log','sqrt','arctan','arcsin','sign','abs','floor','cbrt','linspace','arange')})
+    env={n:getattr(cfig,n) for n in dir(cfig) if not n.startswith('_')}; env.update({n:getattr(c3d,n) for n in('S3','cmap','vfield','gmap','heat')}); env.update({n:getattr(math,n) for n in('pi','e')},**{n:getattr(np,n) for n in('sin','cos','tan','exp','log','sqrt','arctan','arcsin','sign','abs','floor','cbrt','linspace','arange')})
     exec(compile(open(f'{H}/fig/{k}.py',encoding='utf8').read(),f'{k}.py','exec'),env)
     fs=sorted(glob.glob(f'{d}/fig*.png'),key=lambda f:int(os.path.basename(f)[3:].split('-')[0])); al+=fs; print(k,len(fs),'figures')
 if sheet:

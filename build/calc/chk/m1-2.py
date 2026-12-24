@@ -1,0 +1,5 @@
+V=lambda *q:Matrix(q); veq=lambda p,q:[eq(i,j) for i,j in zip(p,q)]
+veq(V(1,2,3)+V(4,0,-1),V(5,2,2)); eq(V(2,3,6).norm(),7); eq(V(1,2,3).dot(V(4,5,6)),32); eq(V(3,-1,2).dot(V(2,4,-1)),0); eq(acos(1/sqrt(2)),pi/4); eq(V(2,6).dot(V(3,-1)),0)
+veq(V(1,2,0).cross(V(3,1,2)),V(4,-2,-5)); veq(V(1,0,0).cross(V(0,1,0)),V(0,0,1)); A2=Matrix([[2,-1],[1,1]]); veq(A2*V(1,2),V(0,3)); veq(A2*Matrix([[1,3],[0,2]]),Matrix([[2,4],[1,5]])); veq(Matrix([[0,2],[1,-1]])*V(3,1),V(2,2)); eq(A2.det(),3)
+eq(Matrix([[2,1,3],[0,4,1],[1,2,1]]).det(),-7); eq(Matrix([[3,-1],[-2,3]]).det(),7); veq(V(2,-1,3)+V(1,4,0),V(3,3,3)); eq(V(1,-2,2).norm(),3); eq(V(5,-2).dot(V(3,4)),7); eq(V(2,-3,1).dot(V(4,2,-2)),0); eq(V(1,1).dot(V(0,3))/(sqrt(2)*3),1/sqrt(2)); eq(20*cos(2*pi/3),-10)
+veq(V(3,0,2).cross(V(1,4,1)),V(-8,-1,12)); eq(V(2,0,0).cross(V(0,3,0)).norm(),6); B2=Matrix([[3,1],[0,-2]]); veq(B2*V(2,1),V(7,-2)); veq(Matrix([[1,2],[0,1]])*Matrix([[3,0],[1,4]]),Matrix([[5,8],[1,4]])); eq(B2.det(),-6); eq(Matrix([[1,0,2],[3,1,0],[2,4,1]]).det(),21); eq(V(2,1,0).dot(V(4,2,0))/(V(2,1,0).norm()*V(4,2,0).norm()),1); eq(6*cos(pi/3),3)

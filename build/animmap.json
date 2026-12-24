@@ -873,5 +873,28 @@
 "c8-13": [
 "uc8l13_back",
 "uc8l13_dist"
+],
+"m1-1": [
+"um1l1_views"
+],
+"m1-2": [
+"um1l2_dot",
+"um1l2_grid"
+],
+"m1-3": [
+"um1l3_slice",
+"um1l3_flood"
+],
+"m1-4": [
+"um1l4_spiral",
+"um1l4_torus",
+"um1l4_flow"
+],
+"m1-5": [
+"um1l5_line",
+"um1l5_plane"
+],
+"m1-6": [
+"um1l6_loopy"
 ]
 }

@@ -52,7 +52,7 @@ class S3(P):
         t=np.linspace(a,b,n+1); Q=[np.array(r(q),dtype=float) for q in t]; ok=lambda p:np.all(np.isfinite(p)) and s.r[2][0]-1e-6<=p[2]<=s.r[2][1]+1e-6
         for i in range(n):
             if not(ok(Q[i]) and ok(Q[i+1])) or where and not(where(t[i]) and where(t[i+1])): continue
-            p,q=s.pr(*Q[i]),s.pr(*Q[i+1]); s._put((p[2]+q[2])/2+lift,lambda ax,z,p=p,q=q:ax.plot([p[0],q[0]],[p[1],q[1]],color=c,lw=lw,ls='-',alpha=al,zorder=z,solid_capstyle='round') if ls=='-' or i%4<2 else None) if ls=='-' or i%4<2 else None
+            p,q=s.pr(*Q[i]),s.pr(*Q[i+1]); s._put((p[2]+q[2])/2+lift,lambda ax,z,p=p,q=q:ax.plot([p[0],q[0]],[p[1],q[1]],color=c,lw=lw,ls='-',alpha=al,zorder=z,solid_capstyle='round')) if ls=='-' or i%4<2 else None
         if arrow: s.arr3(Q[-3],Q[-1],c,lw,lift=lift)
         return s
     def seg3(s,p,q,c=K,lw=2,ls='-',lift=.03,n=24): p,q=np.array(p,float),np.array(q,float); return s.cur(lambda t:p+(q-p)*t,0,1,c,lw,ls,n if ls=='-' else 40,lift)
@@ -131,4 +131,14 @@ def vfield(p,F,n=9,c=B,k=.85,lw=1.5,same=False,xs=None,ys=None,ms=9,color=False,
             if not np.isfinite(r): continue
             if r<1e-9*m: ax.plot([a],[b],'o',color=D,ms=2.5,zorder=3); continue
             q=k*st/(r if same else m); ax.add_patch(FancyArrowPatch((a,b),(a+u*q,b+v*q),arrowstyle='-|>',color=tuple(heat(r/m)*.85) if color else c,lw=lw,mutation_scale=ms*min(1,.45+.55*(1 if same else r/m)),shrinkA=0,shrinkB=0,alpha=al,zorder=3))
+    return p.op(go)
+def gmap(p,f=lambda x,y:(x,y),x=(-2,2),y=(-2,2),n=8,c=B,c2=None,lw=1.2,al=.8,cell=None):
+    """a square grid after the map f(x, y) = (u, v): images of the vertical lines in c, of the horizontal lines in c2. cell=(x0, y0, side): also fill the image of this square"""
+    t=np.linspace(0,1,81)
+    def go(ax):
+        for i in range(n+1):
+            a=x[0]+(x[1]-x[0])*i/n; b=y[0]+(y[1]-y[0])*i/n
+            for q,k in(([f(a,y[0]+(y[1]-y[0])*s) for s in t],c),([f(x[0]+(x[1]-x[0])*s,b) for s in t],c2 or c)): ax.plot([w[0] for w in q],[w[1] for w in q],color=k,lw=lw,alpha=al,zorder=2)
+        if cell:
+            a,b,d=cell; q=[f(a+d*s,b) for s in t]+[f(a+d,b+d*s) for s in t]+[f(a+d-d*s,b+d) for s in t]+[f(a,b+d-d*s) for s in t]; ax.add_patch(Polygon(q,closed=True,fc=O,ec=O,lw=1.6,alpha=.4,zorder=1.8))
     return p.op(go)
