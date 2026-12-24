@@ -1,0 +1,7 @@
+S=lambda s:(lambda t:200/(1+(200-s)/s*exp(-.5*t)))
+p=P((-.4,13.5),(-8,305),step=2,ystep=50,xl='t',yl='P').seg((0,200),(13.2,200),O,2.6).f(lambda t:20*exp(.5*t),D,0,5.35,lw=2,ls='--').f(S(20),B,0,13.2,lw=3.2).f(S(260),R,0,13.2,lw=3.2).pt(0,20,None,c=B).pt(0,260,None,c=R).pt(0,200,None,c=O).txt(5.55,285,'exponential: $20e^{0.5t}$',c=D,ha='left',fs=13.5).txt(9.4,183,'$K=200$',c=O,fs=14,va='top').txt(5.1,96,'start 20',c=B,ha='left',fs=14).txt(1.6,247,'start 260',c=R,ha='left',fs=14)
+fig(1,'start','$r=0.5$ and $K=200$. Below the limit the curve rises to it, above it the curve falls to it.',[p],w=7.2,h=4.3)
+g=lambda P_:.5*P_*(1-P_/200)
+a=P((-8,235),(-6,31),step=50,ystep=10,xl='P',yl='rate').f(g,B,0,212,lw=3).dash((100,0),(100,25)).pt(100,25,'highest rate 25',c=R,dx=0,dy=13,ha='center').pt(0,0,None,c=O).pt(200,0,None,c=O)
+b=P((-.4,12.6),(-20,235),step=2,ystep=50,xl='t',yl='P').dash((0,200),(12.4,200),O,1.6).f(S(20),B,0,12.4,lw=3).tan(S(20),2*log(9),G,1.7,2.6).dash((0,100),(2*log(9),100)).pt(2*log(9),100,'steepest at 100',c=R,dx=12,dy=-9)
+fig(2,'parabola','Left the rate for each $P$. Right the same growth over time. $P=\\frac{K}{2}=100$ is the top on the left and the steepest point on the right.',[a,b],w=10.6,h=4)

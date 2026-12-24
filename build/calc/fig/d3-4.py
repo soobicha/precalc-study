@@ -1,0 +1,10 @@
+import numpy as np
+def S_(y0): A=(y0-4)/(y0-1); return lambda x:(4-A*np.exp(x))/(1-A*np.exp(x))
+p=P((-.35,4.6),(-.7,6.4),step=1,ystep=1).field(lambda x,y:(y-1)*(y-4)/3,[.25*k for k in range(0,17,2)],[-.5,0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6]).seg((0,4),(4.35,4),R,2.6).seg((0,1),(4.35,1),G,2.6)
+for y0,e in((5,1.0),(3,4.3),(0,4.3)): p.f(S_(y0),B,0,e,lw=3).pt(0,y0,None,c=B)
+p.txt(4.42,4,'unstable',c=R,ha='left').txt(4.42,1,'stable',c=G,ha='left')
+fig(1,'levels',"$y'=\\frac{(y-1)(y-4)}{3}$. The level 1 attracts, the level 4 repels.",[p],w=6.8,h=4.9)
+q=P((-.4,4.7),(-1.7,4.4),step=1,ystep=1).field(lambda x,y:x-y,[.5*k for k in range(0,9)],[-1.5+.5*k for k in range(0,12)]).f(lambda x:x-1,R,0,4.5,lw=2.8)
+for y0 in(4,2,.5,-1.6): q.f(lambda x,c=y0+1:x-1+c*np.exp(-x),B,0,4.5,lw=2.4).pt(0,y0,None,c=B)
+q.txt(3.75,1.9,'$y=x-1$',c=R,ha='left',bg=True,fs=14)
+fig(2,'slanted',"$y'=x-y$: all solutions $y=x-1+Ce^{-x}$ come close to the red line.",[q],w=6.6,h=4.7)

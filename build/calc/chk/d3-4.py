@@ -1,0 +1,5 @@
+C=Symbol('C'); r=lambda v:Rational((v-1)*(v-4),3)
+ok(r(0)==Rational(4,3) and r(3)==-Rational(2,3) and r(5)==Rational(4,3))
+S_=lambda s:(4-(s-4)/(s-1)*exp(x))/(1-(s-4)/(s-1)*exp(x))
+for y0 in(Rational(5),Rational(3),Rational(0)): f=S_(y0); eq(f.subs(x,0),y0); near((diff(f,x)-(f-1)*(f-4)/3).subs(x,Rational(1,3)).evalf()+1,1,1e-9)
+f=x-1+C*exp(-x); eq(diff(f,x),x-f); f=C*exp(-x**2/2); eq(diff(f,x),-x*f); f=C*exp(x**2/2); eq(diff(f,x),x*f); f=C*x**3; eq(diff(f,x),3*f/x); f=-x-1+C*exp(x); eq(diff(f,x),x+f); ok((1+2)*(5-1)>0 and (8+2)*(5-8)==-30); g=lambda v:v*(v-2)*(v-5); ok(g(-1)<0<g(1) and g(3)<0<g(6)); I(exp(-x/3),0,oo,3)

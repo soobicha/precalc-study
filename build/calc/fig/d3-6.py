@@ -1,0 +1,8 @@
+p=P((0,12),(0,5.2),axes=False).txt(6,4.5,'$\\frac{dy}{dx}=x\\,(y+3)$',fs=26).arr((4.7,3.65),(3.2,2.75),B,2.4).arr((7.1,3.65),(8.8,2.75),O,2.4)
+p.rect(.9,.6,4.1,1.95,fc='#e6eef7',ec=B,lw=2).txt(2.95,1.57,'$\\frac{1}{y+3}\\,dy$',fs=25,c=B).txt(6,1.57,'$=$',fs=25).rect(7,.6,4.1,1.95,fc='#fdf0e3',ec=O,lw=2).txt(9.05,1.57,'$x\\,dx$',fs=25,c=O).txt(2.95,.15,'only $y$',c=B,fs=14).txt(9.05,.15,'only $x$',c=O,fs=14)
+fig(1,'sort','Divide by $y+3$, multiply by $dx$. Nothing is moved by plus or minus.',[p],w=7.4,h=3.3)
+q=P((-2.1,2.1),(-2.4,2.4),step=1,ystep=1)
+for c in(.5,1,2,4): q.f(lambda x,c=c:-1/(3*x*x+c),B,lw=2.2)
+for c in(-1,-2,-5): q.f(lambda x,c=c:-1/(3*x*x+c),G,-(-c/3)**.5*.999,(-c/3)**.5*.999,lw=2.2)
+q.seg((-2.1,0),(2.1,0),R,3.6).txt(1.95,1.95,'$C<0$',c=G,ha='right',fs=14).txt(1.35,-1.35,'$C>0$',c=B,fs=14).arr((-1.72,1.25),(-1.6,.09),R,1.6).txt(-1.75,1.5,'$y=0$: no $C$\ngives this line',c=R,fs=13.5,bg=True)
+fig(2,'lost',"Solutions $y=\\frac{-1}{3x^2+C}$ of $y'=6xy^2$, and the one that got lost.",[q],w=6.6,h=4.2)

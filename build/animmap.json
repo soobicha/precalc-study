@@ -953,5 +953,43 @@
 "d2-7": [
 "ud2l7_run",
 "ud2l7_mean"
+],
+"d3-1": [
+"ud3l1_coffee",
+"ud3l1_tank"
+],
+"d3-2": [
+"ud3l2_test",
+"ud3l2_C"
+],
+"d3-3": [
+"ud3l3_iso",
+"ud3l3_circle"
+],
+"d3-4": [
+"ud3l4_marbles",
+"ud3l4_bell"
+],
+"d3-5": [
+"ud3l5_walk",
+"ud3l5_half",
+"ud3l5_rate"
+],
+"d3-6": [
+"ud3l6_C",
+"ud3l6_const"
+],
+"d3-7": [
+"ud3l7_blow",
+"ud3l7_pick"
+],
+"d3-8": [
+"ud3l8_factor",
+"ud3l8_log"
+],
+"d3-9": [
+"ud3l9_starts",
+"ud3l9_two",
+"ud3l9_logit"
 ]
 }

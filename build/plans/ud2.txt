@@ -22,7 +22,7 @@ done: you give the area under cos² over a full wave without calculating.
 @d2-4
 can: choose sine, tangent or secant from the form of the root | carry out the substitution with dx and bounds | go back to x with a triangle
 need: d2-3: trig integrals | SOH CAH TOA | c3-6: inverse trig functions
-go: O S1 V1 S2 V2 V3* / S3 S4 V6 V7* S5 / S6 S7 V4 V5 V8* S8 P1 C
+go: O S1 V1 S2 V2 V3* S3 S4 V6 / V7* S5 S6 S7 V4 V5 V8* S8 P1 C
 slip: Three things change: the root, dx and the bounds. And put the finger on the angle before you read a side.
 done: you draw the triangle for x = 5 tan θ and read all six ratios from it.
 @d2-5
@@ -40,6 +40,6 @@ done: you take a fraction apart and test it with x = 0 in two minutes.
 @d2-7
 can: calculate areas with infinite bounds | handle a spike at the edge or inside | say which powers converge
 need: c1-15: limits at infinity | d2-1: substitution | d1-12: definite integrals
-go: O S1 V1 V2 S2 S3 S4 S5 / S6 V3 S7 P1 P2* C
+go: O S1 V1 V2 S2 S3 S4 S5 S6 V3 / S7 P1 P2* C
 slip: Going to 0 is not enough. And look for a zero of the bottom between the bounds.
 done: you explain why 1/x² has the area 1 and 1/x has not.
