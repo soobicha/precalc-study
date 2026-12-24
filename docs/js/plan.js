@@ -97,6 +97,7 @@
         back.push(l);
         quizzes(p).forEach(z => { if (z.res === 'test') while (back.length) { const b = back.shift(); put(b, 'look back', [laterItem(get(b.key))]); } put(l, z.t, [z]); });
       });
+      while (back.length) { const b = back.shift(); put(b, 'look back', [laterItem(get(b.key))]); }   // a unit without a test
     }
     return q;
   }

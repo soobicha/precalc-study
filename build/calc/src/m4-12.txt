@@ -55,9 +55,9 @@ $$ dS=\sqrt{1+f_x^2+f_y^2}\;dx\,dy
 
 The article uses the torus with $b=3$ and $a=1$. Here is $b=4$, $a=1$.
 
-1. $\vec r=((4+\cos s)\cos t,\;(4+\cos s)\sin t,\;\sin s)$.
-2. $\vec r_t=(-(4+\cos s)\sin t,\;(4+\cos s)\cos t,\;0)$, $\vec r_s=(-\sin s\cos t,\;-\sin s\sin t,\;\cos s)$.
-3. Take the common factor $w=4+\cos s$ out of $\vec r_t$ first. $\vec r_t\times\vec r_s=w\,(\cos t\cos s,\;\sin t\cos s,\;\sin s)$.
+1. Call $w=4+\cos s$. Then $\vec r=(w\cos t,\;w\sin t,\;\sin s)$.
+2. $\vec r_t=(-w\sin t,\;w\cos t,\;0)$, $\vec r_s=(-\sin s\cos t,\;-\sin s\sin t,\;\cos s)$.
+3. Take the common factor $w$ out of $\vec r_t$ first. $\vec r_t\times\vec r_s=w\,(\cos t\cos s,\;\sin t\cos s,\;\sin s)$.
 4. The bracket has the length 1. So the length is $4+\cos s$.
 5. $\int_0^{2\pi}\int_0^{2\pi}(4+\cos s)\,ds\,dt=16\pi^2\approx158$.
 
@@ -130,7 +130,7 @@ Three quick tests for your result:
 => $\frac\pi6\left(17^{3/2}-1\right)\approx36.2$.
 
 4. Set up the area of $z=\sin x\cos y$ over a region $D$.
-=> $\iint_D\sqrt{1+\cos^2x\cos^2y+\sin^2x\sin^2y}\;dx\,dy$.
+=> $\iint_D\sqrt{1+f_x^2+f_y^2}\;dx\,dy$ with $f_x^2=\cos^2x\cos^2y$ and $f_y^2=\sin^2x\sin^2y$.
 
 5. $\vec r=(u,\;uv,\;v)$. Find the factor.
 => $(1,v,0)\times(0,u,1)=(v,\,-1,\,u)$. $\sqrt{1+u^2+v^2}$.
