@@ -1,0 +1,378 @@
+=== quiz1 | Practice quiz 1 (lessons 1 to 5) | Areas under rates, Riemann sums, sigma, limits of sums | d1-5 | d1-1 d1-2 d1-3 d1-4 d1-5
+> Eight questions on lessons 1 to 5.
+? A pump that slows down
+A pump fills a tank. Its rate is $24$ liters per minute for the first $5$ minutes. Then it falls in a straight line to $0$ at minute $9$. At the start the tank holds $30$ liters. How many liters are in it at minute $9$?
+A 198
+* A rectangle and a triangle give the change. Then add the start.
+= $24\cdot5+\dfrac12\cdot4\cdot24=120+48=168$. With the $30$ liters from the start: $198$.
+! eq(24*5+Rational(1,2)*4*24+30,198)
+? Trapezoids with unequal steps
+| $t$ | $0$ | $1$ | $4$ | $6$ |
+| --- | --- | --- | --- | --- |
+| $f(t)$ | $3$ | $7$ | $5$ | $9$ |
+
+Estimate $\displaystyle\int_0^6f(t)\,dt$ with three trapezoids.
+A 37
+* The widths are $1$, $3$ and $2$.
+= $1\cdot5+3\cdot6+2\cdot7=5+18+14=37$.
+! eq(1*5+3*6+2*7,37)
+? How good is the estimate?
+$f$ is positive, decreasing and concave up on $[a,b]$. Choose everything that is true.
++ The left sum is too large.
++ The right sum is too small.
++ The trapezoidal sum is too large.
+- The trapezoidal sum is too small.
+- The midpoint sum is too large.
+* Sketch a curve like $\frac1x$ and draw one strip of each kind.
+= Decreasing: the left end is the highest point of each strip. Concave up: the connecting line lies above the curve, and the midpoint sum is too small.
+! f=1/x; ok((f.subs(x,1)+f.subs(x,2))/2>log(2)); ok(1/1.5<float(log(2)))
+? Another start for the counter
+Which sum is equal to $\displaystyle\sum_{n=1}^{6}(3n+2)$?
++ $\displaystyle\sum_{n=0}^{5}(3n+5)$
+- $\displaystyle\sum_{n=0}^{5}(3n+1)$
+- $\displaystyle\sum_{n=0}^{5}(3n+2)$
+- $\displaystyle\sum_{n=0}^{6}(3n+5)$
+* The first term must be $5$, and there must be six terms.
+= The counter starts one lower, so $n$ becomes $n+1$: $3(n+1)+2=3n+5$.
+! eq(sum(3*n_+2 for n_ in range(1,7)),sum(3*n_+5 for n_ in range(6)))
+? Signs that change
+Which sums are equal to $4-8+16-32$? Choose all.
++ $\displaystyle\sum_{n=0}^{3}4\,(-2)^n$
++ $\displaystyle\sum_{n=1}^{4}(-1)^{n+1}\,2^{n+1}$
+- $\displaystyle\sum_{n=1}^{4}4\,(-2)^n$
+- $\displaystyle\sum_{n=0}^{3}(-4)\,2^n$
+* Put in the first two values of the counter.
+= The first one gives $4,-8,16,-32$. The second one gives $2^2,-2^3,2^4,-2^5$: the same terms. The third one starts with $-8$, the fourth has no change of sign.
+! ok([4*(-2)**k_ for k_ in range(4)]==[4,-8,16,-32]==[(-1)**(k_+1)*2**(k_+1) for k_ in range(1,5)])
+? Left sum in sigma
+Which is the left Riemann sum of $f(x)=\sqrt x$ on $[2,5]$ with $6$ equal strips?
++ $\displaystyle\sum_{i=0}^{5}\sqrt{2+0.5i}\cdot0.5$
+- $\displaystyle\sum_{i=1}^{6}\sqrt{2+0.5i}\cdot0.5$
+- $\displaystyle\sum_{i=0}^{5}\sqrt{0.5i}\cdot0.5$
+- $\displaystyle\sum_{i=0}^{5}\sqrt{2+0.5i}\cdot i$
+* Width, position, first point: check them in this order.
+= $\Delta x=\frac36=0.5$. The first point is the left end $2$, which belongs to $i=0$.
+? From the limit to the integral
+$\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\left(4+\frac{3i}{n}\right)^2\cdot\frac3n$
++ $\displaystyle\int_4^7x^2\,dx$
+- $\displaystyle\int_4^7(4+x)^2\,dx$
+- $\displaystyle\int_0^3x^2\,dx$
+- $\displaystyle\int_3^7x^2\,dx$
+* The width gives the length of the interval. At $i=0$ you read the start.
+= The interval is $3$ long and starts at $4$. The position $4+\frac{3i}{n}$ becomes $x$. Another right form would be $\int_0^3(4+x)^2\,dx$.
+? From the integral to the limit
+Write $\displaystyle\int_1^6e^x\,dx$ as a limit of right sums.
++ $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}e^{1+5i/n}\cdot\frac5n$
+- $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}e^{1+6i/n}\cdot\frac6n$
+- $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}e^{5i/n}\cdot\frac5n$
+- $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}e^{1+5i/n}\cdot\frac in$
+* How long is the interval?
+= The length is $5$, so $\Delta x=\frac5n$ and $x_i=1+\frac{5i}{n}$. The width never contains $i$.
+=== quiz2 | Practice quiz 2 (lessons 6 to 8) | Area functions, their behavior, rules for definite integrals | d1-8 | d1-6 d1-7 d1-8
+> Eight questions on lessons 6 to 8.
+? A value from a graph
+The graph shows $f$. Let $\displaystyle g(x)=\int_0^xf(t)\,dt$. What is $g(7)$?
+::graph {"x":[-1,8],"y":[-4,5],"w":420,"curves":[{"f":"3","on":[0,2]},{"f":"3-1.5*(x-2)","on":[2,6]},{"f":"-3","on":[6,7]}],"pts":[[0,3],[2,3],[6,-3],[7,-3]],"alt":"Graph of f. It stays at 3 from x = 0 to 2, falls in a line to (6, negative 3), and stays at negative 3 until x = 7."}
+A 3
+* Where does the line cross the axis? Add areas with signs.
+= The line crosses at $x=4$. $6+3-3-3=3$.
+! I(3-1.5*(x-2),2,4,3); I(3-1.5*(x-2),4,6,-3); eq(6+3-3-3,3)
+? The derivative at a point
+$\displaystyle g(x)=\int_{-2}^{x}\sqrt{t^2+16}\,dt$. What is $g'(3)$?
+A 5
+* The derivative of the area is the height.
+= $g'(3)=\sqrt{9+16}=5$. The lower bound plays no role.
+? A bound with a square
+$\displaystyle F(x)=\int_{2}^{x^2}\ln(t+1)\,dt$. What is $F'(x)$?
++ $2x\ln(x^2+1)$
+- $\ln(x^2+1)$
+- $2x\ln(x+1)$
+- $\dfrac{2x}{x^2+1}$
+* Put the bound into the function. Then multiply by the derivative of the bound.
+= $\ln(x^2+1)\cdot2x$. The last answer differentiated the logarithm, which is not asked.
+? The right reason
+$\displaystyle g(x)=\int_0^xf(t)\,dt$. The graph of $f$ is below the axis and rises from $x=2$ to $x=5$. Why is $g$ concave up there?
++ $f$ is increasing.
+- $f$ is negative.
+- $f$ is concave up.
+- $g$ is negative.
+* Concave up is a statement about $g''$.
+= $g''=f'$. If $f$ rises, $f'$ is positive. That $f$ is negative explains why $g$ falls.
+? Highest value
+$f$ is positive on $(0,2)$ with area $5$, negative on $(2,6)$ with area $9$, positive on $(6,8)$ with area $6$. $g(x)=\int_0^xf(t)\,dt$. Where does $g$ have its absolute maximum on $[0,8]$?
++ At $x=2$
+- At $x=8$
+- At $x=0$
+- At $x=6$
+* Add up from the left and write down the totals.
+= The totals are $0$, $5$, $-4$, $2$. The largest is $5$, at $x=2$.
+? Pieces
+$\displaystyle\int_1^8f\,dx=10$ and $\displaystyle\int_5^8f\,dx=13$. What is $\displaystyle\int_5^1f\,dx$?
+A 3
+* First find the integral from $1$ to $5$. Then turn it.
+= $\int_1^5f\,dx=10-13=-3$. Turned around: $3$.
+! eq(-(10-13),3)
+? Half circle
+The graph of $f$ from $x=-3$ to $x=3$ is a half circle **below** the axis, with center $(0,0)$. What is $\displaystyle\int_{-3}^{3}\left(f(x)+4\right)dx$?
++ $24-\dfrac{9\pi}{2}$
+- $4-\dfrac{9\pi}{2}$
+- $24+\dfrac{9\pi}{2}$
+- $24-9\pi$
+* The constant $4$ is a rectangle.
+= The half circle has radius $3$ and area $\frac{9\pi}{2}$, below the axis: minus. The rectangle is $6\cdot4=24$.
+! eq(integrate(-sqrt(9-x**2),(x,-3,3))+24,24-9*pi/2)
+? Both bounds
+$\displaystyle\frac{d}{dx}\int_{x}^{x^3}\cos t\,dt$
++ $3x^2\cos(x^3)-\cos x$
+- $\cos(x^3)-\cos x$
+- $3x^2\cos(x^3)+\cos x$
+- $3x^2\sin(x^3)-\sin x$
+* The upper edge wins area, the lower edge loses it.
+= Upper edge: $\cos(x^3)\cdot3x^2$. Lower edge: $-\cos x$.
+! D(integrate(cos(t),(t,x,x**3)),3*x**2*cos(x**3)-cos(x))
+=== quiz3 | Practice quiz 3 (lessons 9 and 10) | The theorem with bounds, the reverse power rule | d1-10 | d1-9 d1-10
+> Eight questions on lessons 9 and 10.
+? F is given
+$F(x)=x^3-2x^2$ and $f=F'$. What is $\displaystyle\int_1^4f(x)\,dx$?
+A 33
+* Put the bounds into $F$.
+= $F(4)-F(1)=32-(-1)=33$.
+! F=x**3-2*x**2; eq(F.subs(x,4)-F.subs(x,1),33)
+? A value at the end
+$G(3)=11$ and $\displaystyle\int_3^7G'(x)\,dx=-6$. What is $G(7)$?
+A 5
+* The integral is the change of $G$.
+= $G(7)=11-6=5$.
+? Which are antiderivatives?
+Choose all antiderivatives of $f(x)=12x^2-4x$.
++ $4x^3-2x^2$
++ $4x^3-2x^2+\pi$
++ $2x^2(2x-1)$
+- $24x-4$
+- $4x^3-2x$
+* Differentiate every answer.
+= The first three have the derivative $12x^2-4x$. $24x-4$ is the derivative of $f$.
+! D(2*x**2*(2*x-1),12*x**2-4*x)
+? Match by differentiating
+$\displaystyle\int\frac{6x^2+5}{2x^3+5x}\,dx$ for $x>0$
++ $\ln(2x^3+5x)+C$
+- $\ln(6x^2+5)+C$
+- $\dfrac{2x^3+5x}{\ln x}+C$
+- $\dfrac{1}{2x^3+5x}+C$
+* Look at the top and the bottom. What is the derivative of the bottom?
+= $\frac{d}{dx}\ln(2x^3+5x)=\frac{6x^2+5}{2x^3+5x}$.
+! D(log(2*x**3+5*x),(6*x**2+5)/(2*x**3+5*x))
+? A negative power
+$\displaystyle\int\frac{10}{x^6}\,dx$
++ $-\dfrac{2}{x^5}+C$
+- $-\dfrac{10}{7x^7}+C$
+- $\dfrac{2}{x^5}+C$
+- $10\ln|x^6|+C$
+* Write it as $10x^{-6}$. Up by one is $-5$.
+= $\frac{10x^{-5}}{-5}=-2x^{-5}$.
+! D(-2/x**5,10/x**6)
+? A root
+$\displaystyle\int\sqrt[3]{x^4}\,dx$
++ $\dfrac37x^{7/3}+C$
+- $\dfrac73x^{7/3}+C$
+- $\dfrac47x^{7/4}+C$
+- $\dfrac43x^{1/3}+C$
+* As a power: $x^{4/3}$.
+= $\frac43+1=\frac73$. Dividing by $\frac73$ is multiplying by $\frac37$.
+! X=Symbol('X',positive=True); D(3*X**Rational(7,3)/7,X**Rational(4,3),X)
+? Split first
+$\displaystyle\int\frac{x^4-8x+3}{x^3}\,dx$
++ $\dfrac{x^2}{2}+\dfrac8x-\dfrac{3}{2x^2}+C$
+- $\dfrac{x^2}{2}-\dfrac8x-\dfrac{3}{2x^2}+C$
+- $\dfrac{x^2}{2}+\dfrac{8}{3x^3}-\dfrac{3}{4x^4}+C$
+- $\dfrac{\frac{x^5}{5}-4x^2+3x}{\frac{x^4}{4}}+C$
+* $x-8x^{-2}+3x^{-3}$
+= $\frac{x^2}{2}-8\cdot\frac{x^{-1}}{-1}+3\cdot\frac{x^{-2}}{-2}$. The last answer integrates top and bottom by themselves. That is not allowed.
+! D(x**2/2+8/x-3/(2*x**2),(x**4-8*x+3)/x**3)
+? Open the bracket
+$\displaystyle\int(3x-2)^2\,dx$
++ $3x^3-6x^2+4x+C$
+- $\dfrac{(3x-2)^3}{3}+C$
+- $3x^3+4x+C$
+- $3x^3-12x^2+4x+C$
+* $(3x-2)^2$ has three terms.
+= $9x^2-12x+4$, so $3x^3-6x^2+4x$. The second answer is missing the factor $\frac13$ from the inside.
+! D(3*x**3-6*x**2+4*x,(3*x-2)**2)
+=== quiz4 | Practice quiz 4 (lessons 11 and 12) | The table of integrals, definite integrals of all types | d1-12 | d1-11 d1-12
+> Eight questions on lessons 11 and 12.
+? e and 1/x
+$\displaystyle\int\left(\frac6x-2e^x\right)dx$
++ $6\ln|x|-2e^x+C$
+- $6\ln|x|-e^{2x}+C$
+- $-\dfrac{6}{x^2}-2e^x+C$
+- $\ln|6x|-2e^x+C$
+* The factors stay in front.
+= $6\ln|x|$ and $-2e^x$. The factor $6$ does not go into the logarithm.
+! D(6*log(x)-2*exp(x),6/x-2*exp(x))
+? Signs of the trig pairs
+$\displaystyle\int(5\sin x+2\cos x)\,dx$
++ $-5\cos x+2\sin x+C$
+- $5\cos x-2\sin x+C$
+- $5\cos x+2\sin x+C$
+- $-5\cos x-2\sin x+C$
+* Differentiate your answer.
+= $\frac{d}{dx}(-5\cos x)=5\sin x$ and $\frac{d}{dx}(2\sin x)=2\cos x$.
+! D(-5*cos(x)+2*sin(x),5*sin(x)+2*cos(x))
+? Which gives tan?
+Choose all functions with the antiderivative $\tan x$.
++ $\sec^2x$
++ $\dfrac{1}{\cos^2x}$
++ $1+\tan^2x$
+- $\sec x\tan x$
+- $\csc^2x$
+* What is the derivative of $\tan x$?
+= $(\tan x)'=\sec^2x=\frac{1}{\cos^2x}=1+\tan^2x$.
+! D(tan(x),1/cos(x)**2); eq(1+tan(x)**2,1/cos(x)**2)
+? With parentheses
+$\displaystyle\int_{-2}^{1}\left(6x^2-2x\right)dx$
+A 21
+* $\left[2x^3-x^2\right]$, and the lower value in parentheses.
+= $(2-1)-(-16-4)=1+20=21$.
+! I(6*x**2-2*x,-2,1,21)
+? A trig area
+$\displaystyle\int_0^{\pi/3}6\sin x\,dx$
+A 3
+* $\cos\frac\pi3=\frac12$ and $\cos0=1$.
+= $\left[-6\cos x\right]_0^{\pi/3}=-3-(-6)=3$.
+! I(6*sin(x),0,pi/3,3)
+? With a logarithm
+$\displaystyle\int_1^3\frac{x^2+4}{x}\,dx$
++ $4+4\ln3$
+- $\ln\left(\dfrac{13}{5}\right)$
+- $4+\ln12$
+- $8+4\ln3$
+* Split: $x+\frac4x$.
+= $\left[\frac{x^2}{2}+4\ln x\right]_1^3=\frac92+4\ln3-\frac12=4+4\ln3$.
+! I((x**2+4)/x,1,3,4+4*log(3))
+? In pieces
+$f(x)=3x^2$ for $x<1$ and $f(x)=\dfrac{4}{x}$ for $x\ge1$. What is $\displaystyle\int_0^{e}f(x)\,dx$?
+A 5
+* Cut at $1$.
+= $\left[x^3\right]_0^1+\left[4\ln x\right]_1^e=1+4=5$.
+! eq(integrate(3*x**2,(x,0,1))+integrate(4/x,(x,1,E)),5)
+? Absolute value
+$\displaystyle\int_{-1}^{4}|x-2|\,dx$
+A 6.5
+* Two triangles.
+= The zero is at $2$. Left triangle: base $3$, height $3$, area $4.5$. Right: base $2$, height $2$, area $2$. Together $6.5$.
+! I(Abs(x-2),-1,4,6.5)
+=== test | Unit 1 practice test (all 13 lessons) | Integrals review | d1-13 | d1-1 d1-2 d1-3 d1-4 d1-5 d1-6 d1-7 d1-8 d1-9 d1-10 d1-11 d1-12 d1-13
+> Sixteen questions on the whole unit. Take about 45 minutes. Do it without the guides.
+? Growing and shrinking
+The net rate of a savings account is $8$ dollars per day for $10$ days, then $-5$ dollars per day for $6$ days. On day $0$ there are \$100. How much is there on day $16$?
+A \$150
+* Two rectangles with signs.
+= $100+80-30=150$.
+? Midpoints
+Estimate $\displaystyle\int_0^6(x^2+1)\,dx$ with three equal strips and the **midpoints**.
+A 76
+* The midpoints are $1$, $3$, $5$.
+= $2\,(2+10+26)=76$. The exact value is $78$.
+! eq(2*(2+10+26),76); I(x**2+1,0,6,78)
+? A long sum
+$\displaystyle\sum_{i=1}^{30}(2i-1)$
+A 900
+* $\sum i=\frac{n(n+1)}{2}$, and a constant is added $30$ times.
+= $2\cdot\frac{30\cdot31}{2}-30=930-30=900$. The sum of the first $30$ odd numbers is $30^2$.
+! eq(sum(2*i_-1 for i_ in range(1,31)),900)
+? Read the sum
+$\displaystyle\sum_{i=1}^{8}\frac{1}{3+0.5i}\cdot0.5$ is a Riemann sum of $\frac1x$. Which one?
++ A right sum from $3$ to $7$
+- A left sum from $3$ to $7$
+- A right sum from $3.5$ to $7.5$
+- A right sum from $0$ to $4$
+* Eight strips of width $0.5$. Where is the first point?
+= The interval is $4$ long and starts at $3$. The first point $3.5$ is the right end of the first strip.
+? Two integrals for one limit
+Which integrals are equal to $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{1+\frac{8i}{n}}\cdot\frac8n$? Choose all.
++ $\displaystyle\int_1^9\sqrt x\,dx$
++ $\displaystyle\int_0^8\sqrt{1+x}\,dx$
+- $\displaystyle\int_1^9\sqrt{1+x}\,dx$
+- $\displaystyle\int_1^8\sqrt x\,dx$
+* You may decide what $x$ stands for. But bounds and function must fit.
+= With $x=1+\frac{8i}{n}$: from $1$ to $9$. With $x=\frac{8i}{n}$: from $0$ to $8$.
+! eq(integrate(sqrt(x),(x,1,9)),integrate(sqrt(1+x),(x,0,8)))
+? The slope of an area function
+$\displaystyle g(x)=\int_x^4\frac{12}{1+t^2}\,dt$. What is $g'(1)$?
+A -6
+* The variable is on the lower bound.
+= $g'(x)=-\frac{12}{1+x^2}$, so $g'(1)=-6$.
+! D(integrate(12/(1+t**2),(t,x,4)),-12/(1+x**2))
+? A bound with sine
+$\displaystyle\frac{d}{dx}\int_0^{\sin x}e^t\,dt$
++ $e^{\sin x}\cos x$
+- $e^{\sin x}$
+- $e^{\cos x}$
+- $e^{x}\cos x$
+* Put in the bound, then multiply by its derivative.
+= $e^{\sin x}\cdot\cos x$.
+! D(integrate(exp(t),(t,0,sin(x))),exp(sin(x))*cos(x))
+? Inflection
+$f$ rises on $(0,3)$, falls on $(3,8)$ and is zero only at $6$, where it changes from positive to negative. $g(x)=\int_0^xf(t)\,dt$. Choose everything that is true.
++ $g$ has an inflection point at $x=3$.
++ $g$ has a relative maximum at $x=6$.
++ $g$ is concave down on $(3,8)$.
+- $g$ has a relative maximum at $x=3$.
+- $g$ falls on $(3,6)$.
+* $f$ is the derivative of $g$.
+= The high point of $f$ gives the inflection point. The zero with change of sign gives the maximum. On $(3,6)$ $f$ is still positive, so $g$ rises.
+? Factors, sums, turned bounds
+$\displaystyle\int_2^7f\,dx=4$ and $\displaystyle\int_2^7g\,dx=-3$. What is $\displaystyle\int_7^2\left(2f(x)-g(x)\right)dx$?
+A -11
+* First from $2$ to $7$, then turn.
+= $2\cdot4-(-3)=11$. Turned: $-11$.
+? Symmetry
+$\displaystyle\int_{-5}^{5}\left(x^3\cos x+2\right)dx$
+A 20
+* $x^3$ is odd, $\cos x$ is even. What is the product?
+= Odd times even is odd, so the first part is $0$. The rest is $2\cdot10=20$.
+! I(x**3*cos(x)+2,-5,5,20)
+? Differentiate to check
+Which is $\displaystyle\int x\cos x\,dx$?
++ $x\sin x+\cos x+C$
+- $\dfrac{x^2}{2}\sin x+C$
+- $x\sin x-\cos x+C$
+- $x\sin x+C$
+* You don't need a method. Differentiate the answers with the product rule.
+= $\frac{d}{dx}(x\sin x+\cos x)=\sin x+x\cos x-\sin x=x\cos x$. How to find it is lesson 2.5.
+! D(x*sin(x)+cos(x),x*cos(x))
+? Rewrite first
+$\displaystyle\int\frac{x^2-x}{\sqrt x}\,dx$
++ $\dfrac25x^{5/2}-\dfrac23x^{3/2}+C$
+- $\dfrac52x^{5/2}-\dfrac32x^{3/2}+C$
+- $\dfrac{\frac{x^3}{3}-\frac{x^2}{2}}{\frac23x^{3/2}}+C$
+- $\dfrac23x^{3/2}-2x^{1/2}+C$
+* $x^{3/2}-x^{1/2}$
+= Up by one, times the reciprocal: $\frac25$ and $\frac23$.
+! X=Symbol('X',positive=True); D(2*X**Rational(5,2)/5-2*X**Rational(3,2)/3,(X**2-X)/sqrt(X),X)
+? A definite integral with e
+$\displaystyle\int_0^{\ln4}3e^x\,dx$
+A 9
+* $e^{\ln4}=4$ and $e^0=1$.
+= $3\cdot4-3\cdot1=9$.
+! I(3*exp(x),0,log(4),9)
+? A definite integral with a power
+$\displaystyle\int_1^2\frac{16}{x^3}\,dx$
+A 6
+* $\left[-\frac{8}{x^2}\right]$
+= $-2-(-8)=6$.
+! I(16/x**3,1,2,6)
+? In pieces
+$f(x)=2-x$ for $x<0$ and $f(x)=2\cos x$ for $x\ge0$. What is $\displaystyle\int_{-2}^{\pi/2}f(x)\,dx$?
+A 8
+* Cut at $0$.
+= $\int_{-2}^0(2-x)\,dx=\left[2x-\frac{x^2}{2}\right]_{-2}^0=0-(-4-2)=6$ and $\int_0^{\pi/2}2\cos x\,dx=2$.
+! I(2-x,-2,0,6); I(2*cos(x),0,pi/2,2)
+? Why continuous?
+In the proof of $g'(x)=f(x)$ the strip is squeezed between $m\cdot h$ and $M\cdot h$. Where is it used that $f$ is continuous?
++ The lowest and the highest height in the strip both go to $f(x)$.
+- The strip has a width.
+- $f$ must be positive.
+- $f$ must have a derivative.
+* What happens at a jump?
+= At a jump $m$ and $M$ stay apart, and the squeeze doesn't work. A derivative of $f$ is not needed, and negative values are no problem.

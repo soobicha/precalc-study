@@ -1,0 +1,13 @@
+q=P((-4.8,4.8),(-1.7,1.9),axes=False).arr((-4.7,0),(4.7,0),K,1.8)
+for i in range(-4,5): q.seg((i,-.08),(i,.08),K,1.6).txt(i,-.34,'$%d$'%i,fs=15)
+def hop(a,b,y,c,t):
+    q.op(lambda ax:ax.annotate('',(b,.12*(1 if y>0 else -1)-(0 if y>0 else .42)),(a,.12*(1 if y>0 else -1)-(0 if y>0 else .42)),arrowprops=dict(arrowstyle='-|>',color=c,lw=2.4,connectionstyle='arc3,rad=%s'%(-.55),shrinkA=0,shrinkB=0,mutation_scale=16))); q.txt((a+b)/2,y,t,c=c,fs=13)
+hop(-4,-3,.72,G,'$\\div(-3)$'); hop(-3,-2,.72,G,'$\\div(-2)$'); hop(2,3,.72,G,'$\\div3$'); hop(3,4,.72,G,'$\\div4$'); hop(-1,0,.72,R,'$\\div0$')
+q.txt(-.5,1.2,'not allowed',c=R).txt(3.3,1.45,'integrate: one step right, divide',c=G,ha='center').txt(-2.9,1.45,'also with minus: up is right',c=G)
+hop(3,2,-1.05,B,'$\\cdot3$'); q.txt(2.5,-1.5,'differentiate: one step left, multiply',c=B)
+fig(1,'line','The exponents as a line.',[q],w=8.4,h=3.3)
+q=P((0,12),(0,6.4),axes=False)
+for y,(n,a,b,c) in zip((5.2,3.2,1.2),(('open the bracket',r'$(x+4)(2x-3)$',r'$2x^2+5x-12$',B),('split the fraction',r'$\frac{x^4+6x-5}{x^3}$',r'$x+6x^{-2}-5x^{-3}$',G),('root into power',r'$\sqrt[3]{x^5}$',r'$x^{5/3}$',O))): q.txt(.1,y,n,c=c,ha='left',fs=15).rect(3.8,y-.75,3.2,1.5,'#f4f4f4').txt(5.4,y,a,fs=20).arr((7.2,y),(8.1,y),c,2.4).rect(8.3,y-.75,3.6,1.5,'#f4f4f4',c).txt(10.1,y,b,fs=17)
+fig(2,'three','Rewrite first. Then every term is a power.',[q],w=8.4,h=4.4)
+f=lambda x:x**1.5-3*x**-.5; g=lambda x:.4*x**2.5-6*sqrt(x); s3=sqrt(3)
+fig(3,'check','Zero of the function, lowest point of its antiderivative.',[P((0,4),(-5,7),'$x^{3/2}-3x^{-1/2}$',step=1,ystep=2).f(f,B,.3,3.6,lw=3).pt(s3,0,None,c=R).dash((s3,-4.6),(s3,6.4),R),P((0,4),(-8,1.5),'$\\frac{2}{5}x^{5/2}-6x^{1/2}$',step=1,ystep=2).f(g,G,0,3.7,lw=3).pt(s3,g(s3),None,c=R).dash((s3,-7.6),(s3,1),R)],w=9,h=3.5)

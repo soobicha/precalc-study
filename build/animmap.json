@@ -873,5 +873,57 @@
 "c8-13": [
 "uc8l13_back",
 "uc8l13_dist"
+],
+"d1-1": [
+"ud1l1_fill",
+"ud1l1_ward"
+],
+"d1-2": [
+"ud1l2_slide",
+"ud1l2_err"
+],
+"d1-3": [
+"ud1l3_shift",
+"ud1l3_stairs"
+],
+"d1-4": [
+"ud1l4_walk",
+"ud1l4_n"
+],
+"d1-5": [
+"ud1l5_read",
+"ud1l5_limit"
+],
+"d1-6": [
+"ud1l6_sweep",
+"ud1l6_chain"
+],
+"d1-7": [
+"ud1l7_trace",
+"ud1l7_reason"
+],
+"d1-8": [
+"ud1l8_flip",
+"ud1l8_window"
+],
+"d1-9": [
+"ud1l9_tele",
+"ud1l9_family"
+],
+"d1-10": [
+"ud1l10_step",
+"ud1l10_split"
+],
+"d1-11": [
+"ud1l11_slope",
+"ud1l11_grow"
+],
+"d1-12": [
+"ud1l12_auc",
+"ud1l12_fold"
+],
+"d1-13": [
+"ud1l13_squeeze",
+"ud1l13_two"
 ]
 }

@@ -1,0 +1,4 @@
+X=Symbol('X',positive=True)
+def T(f,F): D(F,f,X)
+T(X**Rational(2,5),5*X**Rational(7,5)/7); T(X**Rational(-3,2),-2/sqrt(X)); T(8*X**3-5*X+4,2*X**4-5*X**2/2+4*X); T(9*X**2-6*X**-3,3*X**3+3*X**-2); T((X+4)*(2*X-3),2*X**3/3+5*X**2/2-12*X); T((X**4+6*X-5)/X**3,X**2/2-6/X+5/(2*X**2)); T(X**Rational(5,3),3*X**Rational(8,3)/8); T((X+3)**2/X**4,-1/X-3/X**2-3/X**3); T(sqrt(X)*(X**2-3)/X,2*X**Rational(5,2)/5-6*sqrt(X)); T(X**Rational(1,3)*(X+1),3*X**Rational(7,3)/7+3*X**Rational(4,3)/4)
+T(1/X**5,-1/(4*X**4)); T(X**Rational(1,4),4*X**Rational(5,4)/5); T(X**3*(5*X-8),X**5-2*X**4); T((2*X**5-X**2+6)/X**4,X**2+1/X-2/X**3); T(X**Rational(3,5),5*X**Rational(8,5)/8); T((X+2)/sqrt(X),2*X**Rational(3,2)/3+4*sqrt(X)); T((2*X-1)**2,4*X**3/3-2*X**2+X); T(6*X**-4,-2*X**-3); eq(2*8-2,14); I(3*x**3,0,1,Rational(3,4))

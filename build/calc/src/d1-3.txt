@@ -1,0 +1,156 @@
+Calculus 2, unit 1, lesson 3 from scratch: the sigma sign, and moving the counter
+The sign $\Sigma$ is a short way to write a long sum. In unit 6 of this course every page has one. So this second pass practices what you will need there: moving the start of the counter, signs that change, and the difference between the counter and a letter that stays.
+
+The one idea behind the whole lesson: **the letter under the $\Sigma$ is a counter. It takes every whole number from the bottom to the top. For each one you write a term, and you add them all.**
+
+**Where you will use this.** Every mean, every variance, every loss function is written with $\Sigma$. The softmax in a language model is $\frac{e^{z_i}}{\sum_je^{z_j}}$: here $j$ is a counter and $i$ stays. Step 4 is about exactly this.
+
+@fig parts | The sum with n from 1 to 5 of 4n − 1. Arrows name the top number 5 as the last value, the bottom n = 1 as counter and first value, and 4n − 1 as the rule for each term. Below stand the five terms 3, 7, 11, 15, 19 with the sum 55.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is $4n-1$ for $n=3$?
+
+(b) What is $(-2)^3$? And $(-2)^4$?
+
+(c) What is $2^0$?
+
+(d) How many whole numbers are there from 3 to 10, both included?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 11
+=> (b) $-8$ and $16$. An odd power keeps the minus.
+=> (c) 1
+=> (d) 8, not 7: last minus first, plus one.
+
+## Step 1. Read it, term by term
+
+$$ \sum_{n=1}^{5}(4n-1)=3+7+11+15+19=55
+
+Put $n=1$, then $n=2$, and so on up to 5. Then add.
+
+**How many terms?** Last minus first, plus one. From $n=3$ to $n=10$ there are $10-3+1=8$ terms.
+
+?? Write out $\sum_{k=2}^{5}k^2$ and calculate it.
+=> $4+9+16+25=54$
+
+## Step 2. Write it: difference or factor?
+
+You have the terms and look for the rule. Ask two questions.
+
+**Is the same number added each time?** Then the rule is (number) · $n$ + something. For $3+7+11+15+19$ the step is 4, so the rule begins with $4n$. At $n=1$ the term must be 3, so $4n-1$.
+
+**Is each term multiplied by the same number?** Then the rule has a power. $6-12+24-48$: the factor is $-2$. So
+
+$$ 6-12+24-48=\sum_{n=0}^{3}6\cdot(-2)^n
+
+**Neither?** Look at squares. $7+4+(-1)+(-8)$: the differences are $-3,-5,-7$, the odd numbers. That smells like $n^2$: $\sum_{n=1}^4\left(8-n^2\right)$.
+
+!! a changing sign is a factor $(-1)^n$. | For $+,-,+,-$ with a start at $n=0$ write $(-1)^n$. With a start at $n=1$ write $(-1)^{n+1}$ or $(-1)^{n-1}$. Always test the first term.
+
+?? Write $5-5+5-5+5$ with sigma, starting at $n=0$.
+=> $\sum_{n=0}^{4}5\cdot(-1)^n$
+
+## Step 3. Move the counter: the same sum with another start
+
+In the practice set two answers are often right, because one sum has many forms:
+
+$$ \sum_{n=1}^{5}(4n-1)=\sum_{n=0}^{4}(4n+3)
+
+How do you get from one to the other? The counter **starts one lower**. So everywhere in the rule, $n$ becomes $n+1$: $4(n+1)-1=4n+3$. And the top also goes down by one.
+
+| $n$ in the first sum | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| $n$ in the second sum | 0 | 1 | 2 | 3 | 4 |
+| term | 3 | 7 | 11 | 15 | 19 |
+
+@fig shift | Two rows of counters, 1 to 5 above and 0 to 4 below. Lines lead from both to the same five terms 3, 7, 11, 15, 19.
+
+@anim ud1l3_shift | **Watch it move: the counter slides, the terms stay.** | The counters 1 to 5 slide down to 0 to 4 while the rule changes from 4n − 1 to 4n + 3 and the terms stay the same
+
+!! the bounds and the rule move in opposite directions. | Bounds one lower, rule with $n+1$. If you lower both, the terms change. Test with the first term.
+
+?? Write $\sum_{n=1}^{6}\frac{1}{n^2}$ with a start at $n=0$.
+=> $\sum_{n=0}^{5}\frac{1}{(n+1)^2}$. First term: 1. Correct.
+
+## Step 4. Letters that stay
+
+$$ \sum_{n=1}^{3}\frac{k}{n+2}=\frac k3+\frac k4+\frac k5
+
+Only $n$ counts. The letter $k$ is a fixed number that you don't know. It stays $k$ in every term. In $\sum_{i=0}^{2}(5i-2j)$ the $j$ stays: $(0-2j)+(5-2j)+(10-2j)=15-6j$.
+
+?? Write out $\sum_{j=1}^{3}\frac{a}{j}$.
+=> $\frac a1+\frac a2+\frac a3$
+
+## Step 5. Three rules, and one that doesn't exist
+
+A common factor may stand in front. A sum of two rules may be split. And a constant is added as many times as there are terms:
+
+$$ \sum_{n=1}^{50}(3a_n+2)=3\sum_{n=1}^{50}a_n+100
+
+For the counter itself and its square there are formulas. They are used in lesson 5:
+
+$$ \sum_{i=1}^{n}i=\frac{n(n+1)}{2},\qquad\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}{6}
+
+@fig stairs | Two equal staircases with the steps 1, 2, 3, 4, 5 fit together to a rectangle with 5 columns and 6 rows. So 1 + 2 + 3 + 4 + 5 is half of 30.
+
+@anim ud1l3_stairs | **Watch it move: two staircases make a rectangle.** | A copy of the staircase 1 to 5 turns around and lands on the first one; together they fill 5 times 6 squares
+
+!! a product can not be split. | $\sum a_nb_n$ is **not** $\sum a_n\cdot\sum b_n$. Test it with two terms: $1\cdot3+2\cdot4=11$, but $(1+2)(3+4)=21$.
+
+?? $1+2+3+\ldots+100$?
+=> $\frac{100\cdot101}{2}=5050$
+
+## Step 6. The practice set
+
+**Summation notation** has two types. “Which expression is equal to the sum?”, where more than one answer can be right, and sums with a letter that stays. For the first type, test the first term, the second term, and the number of terms in **every** answer.
+
+## Summary
+
+| Question | Answer |
+| --- | --- |
+| number of terms | last − first + 1 |
+| same step $d$ | rule $d\cdot n+\ldots$ |
+| same factor $q$ | rule $a\cdot q^n$ |
+| signs change | $(-1)^n$ or $(-1)^{n+1}$ |
+| start one lower | put $n+1$ into the rule |
+
+## Check yourself
+
+1. $\sum_{n=1}^{4}(2n+5)$?
+=> $7+9+11+13=40$
+
+2. $\sum_{n=0}^{3}3^n$?
+=> $1+3+9+27=40$
+
+3. How many terms does $\sum_{k=5}^{20}a_k$ have?
+=> 16
+
+4. Write $4+9+14+19$ with a start at $n=1$, and with a start at $n=0$.
+=> $\sum_{n=1}^4(5n-1)$ and $\sum_{n=0}^3(5n+4)$
+
+5. Write $\frac12-\frac14+\frac18-\frac{1}{16}$ with a start at $n=1$.
+=> $\sum_{n=1}^{4}\frac{(-1)^{n+1}}{2^n}$
+
+6. $\sum_{n=1}^{4}\frac{m}{2n}$? Write it out.
+=> $\frac m2+\frac m4+\frac m6+\frac m8$
+
+7. $\sum_{i=1}^{20}3$?
+=> 60
+
+8. $\sum_{i=1}^{10}(2i+1)$, with the formula for $\sum i$?
+=> $2\cdot55+10=120$
+
+9. Move the start of $\sum_{n=2}^{7}(n-1)^2$ to $n=0$.
+=> $\sum_{n=0}^{5}(n+1)^2$
+
+10. Which are equal to $10+7+4+1$? Choose all. (a) $\sum_{n=1}^{4}(13-3n)$ (b) $\sum_{n=0}^{3}(10-3n)$ (c) $\sum_{n=1}^{4}(10-3n)$ (d) $\sum_{n=0}^{3}(1+3n)$
+=> (a), (b) and (d). In (d) the terms come in the other order. (c) starts with 7.
+
+11. Find the mistake. “$\sum_{n=1}^{4}(2n+3)=\sum_{n=0}^{3}(2n+2)$, because everything goes down by one.”
+=> The bounds go down, so the rule gets $n+1$: $2(n+1)+3=2n+5$.
+
+12. **Mixed review (unit 1, lesson 2).** $f$ has the values 3, 5, 6, 9 at 0, 1, 2, 3. Write the left sum with sigma and calculate it.
+=> $\sum_{i=0}^{2}f(i)\cdot1=3+5+6=14$
+
+**Ready for the practice set?** The exercise is **Summation notation**. If questions 4, 6 and 10 went well, go ahead.

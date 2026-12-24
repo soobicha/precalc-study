@@ -1,0 +1,145 @@
+Calculus 2, unit 1, lesson 1 from scratch: totals from rates
+Calculus 2 begins with a review. If you come straight from Calculus 1, unit 6, you know most of this unit. So these thirteen guides are a second pass: new numbers, less background, and in each lesson one thing that goes deeper than last time.
+
+The one idea behind the whole lesson: **the area under a graph of a rate is the total change.** Height is “per hour”, width is “hours”, and height times width is the amount.
+
+**Where you will use this.** You know this idea from work. An incidence rate, added up over time, gives the cumulative incidence. A hazard, added up over time, gives the cumulative hazard. Both are areas. In this course the same idea comes back as volume, as length and as an infinite sum.
+
+@fig clinic | The rate of a vaccination clinic in doses per hour. It rises from 0 to 30 in the first 2 hours, stays at 30 until hour 6, and falls to 0 at hour 9. The three parts of the area are 30, 120 and 45.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) A pump delivers 12 liters per minute for 5 minutes. How much is that?
+
+(b) What is the area of a triangle with base 3 and height 30?
+
+(c) What is the area of a trapezoid with the parallel sides 8 and 6 and the width 40?
+
+(d) A bank account has 500 dollars and changes by −120 dollars. What is in it now?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 60 liters.
+=> (b) $\frac12\cdot3\cdot30=45$. Calculus 1, lesson 6.1.
+=> (c) Average height 7, times 40: 280.
+=> (d) 380 dollars. The change is not the amount: Step 4.
+
+## Step 1. Cut where the graph has a corner
+
+How many doses does the clinic of {clinic} give in 9 hours? Cut the region at the corners, $t=2$ and $t=6$.
+
+| Piece | Shape | Area |
+| --- | --- | --- |
+| 0 to 2 | triangle | $\frac12\cdot2\cdot30=30$ |
+| 2 to 6 | rectangle | $4\cdot30=120$ |
+| 6 to 9 | triangle | $\frac12\cdot3\cdot30=45$ |
+
+Together 195 doses. In symbols, with $r(t)$ for the rate:
+
+$$ \int_0^9r(t)\,dt=195
+
+Check the units each time: doses per hour, times hours, gives doses.
+
+@anim ud1l1_fill | **Watch it move: the area fills, the counter runs.** | The region under the clinic's rate fills from left to right and a counter shows the doses given so far: 30, 150, 195
+
+?? How many doses has the clinic given after 4 hours?
+=> The triangle 30 and a rectangle of width 2: $30+60=90$.
+
+## Step 2. A trapezoid is one step, not two
+
+A tank leaks. The rate falls slowly from 8 to 6 gallons per minute in 40 minutes. Then somebody closes the valve, and the rate falls to 0 in 10 minutes.
+
+- First part, a trapezoid: average height $\frac{8+6}{2}=7$, times 40, is 280.
+- Second part, a triangle: $\frac12\cdot10\cdot6=30$.
+
+310 gallons are lost. The first practice set asks exactly this kind of question.
+
+!! read the numbers from the right axis. | The rate is on the vertical axis. “The rate at minute 40 is 6” does not mean that 6 gallons are gone. The amount is never a height in this graph. It is an area.
+
+?? The rate falls in a straight line from 9 to 5 in 20 minutes. How much is that?
+=> Average 7, times 20: 140.
+
+## Step 3. What an area under a hazard means
+
+The **hazard** of a disease rises in a straight line from 0.02 to 0.05 per year within 10 years. Its area is
+
+$$ \int_0^{10}h(t)\,dt=\frac{0.02+0.05}{2}\cdot10=0.35
+
+This is the **cumulative hazard**. The share of people without the disease after 10 years is $e^{-0.35}\approx0.70$. So the area is the number that goes into the survival curve.
+
+@fig hazard | Left: the hazard rises from 0.02 to 0.05 per year in 10 years; the area below is 0.35. Right: the survival curve falls from 1 to about 0.70 in the same time.
+
+?? The hazard is constant, 0.04 per year, for 5 years. What is the cumulative hazard?
+=> $0.04\cdot5=0.2$.
+
+## Step 4. Rates below zero: change is not amount
+
+A ward has 20 patients. The rate in {ward} is “admissions minus discharges”, in patients per day.
+
+@fig ward | The net rate of a ward: 4 patients per day until day 3, then a straight line through 0 at day 5 to −4 at day 7, then −4 until day 10. The area above the axis is 16, the area below is 16.
+
+- Until day 5 the rate is positive. Area: $3\cdot4+\frac12\cdot2\cdot4=16$. The ward grows to 36.
+- After day 5 the rate is negative. Area with its sign: $-4-12=-16$. The ward is back at 20.
+
+$$ \underbrace{20}_{\text{start}}+\underbrace{\int_0^{10}r(t)\,dt}_{\text{change}}=20+16-16=20
+
+The ward is fullest on day 5, where the rate changes from plus to minus. It is **not** fullest where the rate is highest.
+
+@anim ud1l1_ward | **Watch it move: the rate above, the number of patients below.** | A point walks along the net rate; below, the number of patients climbs from 20 to 36 on day 5 and falls back to 20
+
+!! a falling rate can still mean growth. | Between day 3 and day 5 the rate falls, but it is above 0. The ward still grows, only more slowly.
+
+?? How many patients are in the ward on day 7?
+=> $20+16-4=32$. The triangle from day 5 to day 7 has the area 4.
+
+## Step 5. The practice set
+
+**Accumulation of change** has one type of question: a graph made of straight pieces, and “how much in total?”. Cut at the corners, add the areas, write the unit.
+
+## Summary
+
+| You see | You do |
+| --- | --- |
+| a graph of a rate | the area is the total change |
+| straight pieces | cut at the corners: rectangle, triangle, trapezoid |
+| a piece below the axis | its area counts with a minus |
+| “how much is there at the end?” | start + change |
+
+## Check yourself
+
+1. Water flows at 15 liters per minute for 8 minutes. How much is that?
+=> 120 liters
+
+2. A rate rises in a straight line from 0 to 12 per hour in 5 hours. What is the total?
+=> $\frac12\cdot5\cdot12=30$
+
+3. A cooler leaks. The rate falls in a straight line from 5 gallons per minute to 0 in 4 minutes. Then it is empty. How much was in it?
+=> $\frac12\cdot4\cdot5=10$ gallons
+
+4. A rate is 10 per day from day 0 to day 6. Then it falls in a straight line to 4 on day 10. What is the total from 0 to 10?
+=> $60+\frac{10+4}{2}\cdot4=88$
+
+5. $r$ is measured in cases per week, $t$ in weeks. What is the unit of $\int_0^8r(t)\,dt$?
+=> cases
+
+6. Use {clinic}. How many doses are given between hour 6 and hour 7? (At hour 7 the rate is 20.)
+=> $\frac{30+20}{2}\cdot1=25$
+
+7. An epidemic has the rate $r(t)=5t$ new cases per day. How many new cases are there from day 0 to day 6?
+=> A triangle with base 6 and height 30: 90 cases
+
+8. A reservoir holds 300 units. For 4 hours the net rate is −20 per hour, then for 3 hours it is 30 per hour. What is in it at the end?
+=> $300-80+90=310$
+
+9. The hazard rises in a straight line from 0.01 to 0.03 per year in 20 years. Find the cumulative hazard and the share without the event.
+=> $0.02\cdot20=0.4$ and $e^{-0.4}\approx0.67$
+
+10. Choose all that are true for the ward of Step 4. (a) It is fullest on day 5. (b) It shrinks from day 3 on. (c) On day 10 it has as many patients as at the start. (d) On day 7 it has fewer patients than on day 3.
+=> (a) and (c). In (b) the ward still grows until day 5. For (d): on both days there are 32 patients, so not fewer.
+
+11. Find the mistake. “The rate of the clinic is 30 at hour 6. So 30 doses have been given by hour 6.”
+=> 30 is a height, a rate. The number of doses is the area up to hour 6: 150.
+
+12. **Mixed review (Calculus 1, lesson 5.2).** A total $A(t)$ has the rate $A'(t)=6-2t$. At which $t$ can $A$ be largest?
+=> Where the rate is 0 and turns from plus to minus: $t=3$.
+
+**Ready for the practice set?** The exercise is **Accumulation of change**. If questions 3, 4 and 6 went well, go ahead.
