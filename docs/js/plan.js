@@ -153,6 +153,7 @@
   const ORDER = {
     precalc: 'The units are in Khan Academy’s order. You can move units 4, 5 and 8, because they do not need the unit right before them. Unit 7 needs unit 6, lesson 9.3 needs combinations from lesson 8.4, and unit 10 uses units 1, 2 and 4.',
     calc1: 'The units are in Khan Academy’s order, and here the order matters: units 2 and 3 give the rules for derivatives, units 4 and 5 use them, unit 6 runs them backwards, and units 7 and 8 use unit 6. Unit 1 goes through limits a second time, one level deeper than unit 10 of Precalculus. If that unit is still fresh, take the short route through unit 1.',
+    calc2: 'The units are in Khan Academy’s order. Units 1, 3 and 4 go through things from Calculus 1 a second time, one level deeper. If Calculus 1 is still fresh, take the short route there. Do units 1 and 2 first, because all the others use their integrals. Units 5 and 6 are new. They do not need each other, so you can swap them, but unit 5 uses arc length from unit 4, and unit 6 uses improper integrals from unit 2.',
   };
   Plan.all = function (id) {
     const C = App.courses.find(c => c.id === id) || App.courses[0];
