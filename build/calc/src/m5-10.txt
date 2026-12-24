@@ -1,0 +1,144 @@
+Calculus 3, unit 5, lesson 10 from scratch: types of regions in space
+Before you add up over a body you must describe it. This lesson sorts bodies by one question: can a stick pass through it in one go?
+
+The one idea behind the whole lesson: **choose a direction. If every stick in this direction meets the body in one single piece, the body lies between two surfaces, and one of your integrals is simple.**
+
+**Where you will use this.** It tells you which letter can be the inner one in a triple integral. And the proof in the next lesson needs these three types.
+
+@fig types | One ball and three sticks through it: along z, along x, along y. Each one enters once and leaves once.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is a type I region in the plane?
+
+(b) The ball $x^2+y^2+z^2\le4$: solve for $z$.
+
+(c) What is the shadow of a body?
+
+(d) $\int_0^1\int_0^{x}\int_0^{y}dz\,dy\,dx$
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $y$ runs between two functions of $x$. See lesson 4.5.
+=> (b) $z=\pm\sqrt{4-x^2-y^2}$.
+=> (c) What you see on the floor (or a wall) if you look along the stick. See lesson 4.7.
+=> (d) $\int_0^1\frac{x^2}2dx=\frac16$.
+
+## Step 1. Type I: sticks along z
+
+$$ f_1(x,y)\le z\le f_2(x,y),\qquad(x,y)\text{ in }D
+
+$D$ is the shadow on the floor. $f_1$ is the lower surface, $f_2$ the upper surface.
+
+**The ball** with radius 2: $D$ is the disk $x^2+y^2\le4$, $f_1=-\sqrt{4-x^2-y^2}$, $f_2=+\sqrt{4-x^2-y^2}$. Type I.
+
+**An upright cylinder:** $D$ is the disk, $f_1$ and $f_2$ are two constants. Type I.
+
+**An hourglass**, upright: near the edge a vertical stick passes through the lower part, then through air, then through the upper part. Two pieces. **Not** type I.
+
+@anim um5l10_stick | **Watch it move: the stick test.** | A vertical stick moves across a ball and then across an hourglass. In the ball it always has one piece, in the hourglass two pieces near the edge
+
+?? Is a bowl (a thick half sphere shell, open on top) type I?
+=> Yes, if it is a simple bowl: each vertical stick passes through one piece, from the outer to the inner surface.
+
+## Step 2. Type II: sticks along x
+
+$$ g_1(y,z)\le x\le g_2(y,z),\qquad(y,z)\text{ in }D
+
+The shadow is on the wall with the axes $y$ and $z$.
+
+- Ball: yes.
+- Upright cylinder with radius 1: $D$ is a rectangle, $x$ from $-\sqrt{1-y^2}$ to $\sqrt{1-y^2}$. Yes.
+- Upright hourglass: at each height the cross section is a disk, and a level stick has one piece. **Yes**, although it isn't type I.
+
+?? The hourglass has the radius $|z|$ at the height $z$. Write its bounds for $x$.
+=> $-\sqrt{z^2-y^2}\le x\le\sqrt{z^2-y^2}$, for $|y|\le|z|$.
+
+## Step 3. Type III: sticks along y
+
+$$ h_1(x,z)\le y\le h_2(x,z),\qquad(x,z)\text{ in }D
+
+Everything as before, with the shadow on the $xz$-wall. An upright hourglass is type III, too. If you lay it down along the $y$-axis, it is type I and II, but not III.
+
+!! The type depends on the position. | Turn the body and the type can change. Only the stick direction matters.
+
+?? A doughnut lies flat on the floor. Which types?
+=> Type I: a vertical stick meets it once (or not at all, through the hole). Not II and not III: a level stick can pass through the ring twice.
+
+## Step 4. Simple solid regions
+
+A body that is type I **and** II **and** III is called a **simple solid region**. Ball, box, cylinder, ellipsoid, pyramid. Every body without dents and holes is one: any straight stick has one piece in it. (But some bodies with dents are too, because only three directions are tested.)
+
+These are the bodies for which the divergence theorem is proved in the next lesson.
+
+?? Is a pyramid a simple solid region?
+=> Yes. It has no dents.
+
+## Step 5. From the type to the integral
+
+The type tells you the inner integral.
+
+| Type | Inner integral | Outer double integral over |
+| --- | --- | --- |
+| I | $\int_{f_1}^{f_2}dz$ | the floor |
+| II | $\int_{g_1}^{g_2}dx$ | the $yz$-wall |
+| III | $\int_{h_1}^{h_2}dy$ | the $xz$-wall |
+
+**Example.** The body between the wall $y=0$ and the plane $y=5-z$, inside the parabolic tunnel $0\le z\le4-x^2$ (lesson 5.7). A stick along $y$ enters at $y=0$, leaves at $y=5-z$: type III is easy. The shadow on the $xz$-wall is the region under the parabola. Volume: $\int_{-2}^2\int_0^{4-x^2}(5-z)\,dz\,dx=\int_{-2}^2\left(5(4-x^2)-\frac12(4-x^2)^2\right)dx=\frac{160}3-\frac{256}{15}=\frac{544}{15}\approx36.3$.
+
+With sticks along $z$ you would have to distinguish two cases for the upper surface.
+
+?? A body lies between $x=y^2+z^2$ and $x=4$. Which type do you use, and which shadow?
+=> Type II. The disk $y^2+z^2\le4$ on the $yz$-wall. Volume $2\pi\int_0^2(4-r^2)\,r\,dr=8\pi$.
+
+## Summary
+
+| Type | Stick along | Shadow in the plane |
+| --- | --- | --- |
+| I | $z$ | $xy$ |
+| II | $x$ | $yz$ |
+| III | $y$ | $xz$ |
+
+One piece for every stick: yes. Two pieces for some stick: no. All three types: simple solid region.
+
+## Check yourself
+
+1. Describe the box $0\le x\le1$, $0\le y\le2$, $0\le z\le3$ as type II.
+=> $0\le x\le1$ over the rectangle $0\le y\le2$, $0\le z\le3$.
+
+2. The cone $\sqrt{x^2+y^2}\le z\le2$ as type I. $D$?
+=> The disk $x^2+y^2\le4$. $f_1=\sqrt{x^2+y^2}$, $f_2=2$.
+
+3. The same cone as type II. Bounds for $x$?
+=> $-\sqrt{z^2-y^2}\le x\le\sqrt{z^2-y^2}$, for $|y|\le z\le2$.
+
+4. A cylinder lies along the $x$-axis: $y^2+z^2\le1$, $0\le x\le5$. As type I: $f_1$, $f_2$ and $D$?
+=> $\mp\sqrt{1-y^2}$ over the rectangle $0\le x\le5$, $-1\le y\le1$.
+
+5. A dumbbell (two balls and a thin bar) lies along the $x$-axis. Which types?
+=> I and III. Along $x$: a stick near the edge of the balls has two pieces, so not II.
+
+6. A dumbbell stands upright. Which types?
+=> II and III.
+
+7. A cup with a handle: is it a simple solid region?
+=> No.
+
+8. Volume between $z=x^2+y^2$ and $z=8-x^2-y^2$. Type and shadow?
+=> Type I, disk with radius 2. $2\pi\int_0^2(8-2r^2)\,r\,dr=16\pi$.
+
+9. The ball with radius 1 around $(0,0,3)$ as type I.
+=> $3\mp\sqrt{1-x^2-y^2}$ over the unit disk.
+
+10. Choose all simple solid regions. (a) Cube. (b) Torus. (c) Ellipsoid. (d) Upright hourglass.
+=> (a) and (c).
+
+11. Find the mistake. “The sphere $z=\pm\sqrt{4-x^2-y^2}$ has two heights, so the ball isn't type I.”
+=> The two heights are the lower and the upper bound. In between is one piece.
+
+12. Find the mistake. “For type II the shadow is on the floor.”
+=> On the $yz$-wall. The stick goes along $x$.
+
+13. **Mixed review (lesson 4.7).** Which letter is integrated first for type III?
+=> $y$.
+
+**Ready for the videos?** Three videos, one per type. They draw the ball, the cylinder and the hourglass again and again, so you can compare.

@@ -1,0 +1,149 @@
+Calculus 3, unit 5, lesson 9 from scratch: how Stokes' theorem is proved
+Seven short videos, one plan. This lesson gives you the plan first, so that you don't get lost in the letters.
+
+The one idea behind the whole lesson: **bring both sides down to the flat $xy$-plane. There Green's theorem finishes the work.**
+
+**Where you will use this.** You don't need the proof for any exercise. It is a good training for reading long arguments, the kind that fills the appendix of research papers. If you are short of time, read Steps 1 and 5.
+
+**A good place to stop.** After Step 3.
+
+@fig plan | A surface above the plane with its edge C. Below lies the flat region R with its edge C1. Arrows show how both are pressed down to the floor.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) The normal vector of $z=z(x,y)$, upward?
+
+(b) $\operatorname{curl}(P,Q,R)$ in formulas?
+
+(c) $z=z(x(t),y(t))$. Find $\dfrac{dz}{dt}$.
+
+(d) $z_{xy}$ and $z_{yx}$: what do you know?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $(-z_x,-z_y,1)$. See lesson 4.10.
+=> (b) $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$. See lesson 2.10.
+=> (c) $z_xx^{\prime}+z_yy^{\prime}$. See lesson 2.5.
+=> (d) They are equal, if they are continuous. See lesson 2.3.
+
+## Step 1. What is assumed, and what is the plan
+
+The videos prove a special case: the surface is a graph $z=z(x,y)$ over a flat region $R$, and its second derivatives are continuous.
+
+| Side | Press it down | Result |
+| --- | --- | --- |
+| $\iint_S\operatorname{curl}\vec F\cdot d\vec S$ | map $(x,y,z(x,y))$ | a double integral over $R$ |
+| $\oint_C\vec F\cdot d\vec r$ | chain rule for $dz$ | a line integral around $C_1$, then Green: a double integral over $R$ |
+
+Then compare the two double integrals. If they are the same, the theorem is proved.
+
+?? Which part of the plan uses a theorem that you already know?
+=> The line integral: Green's theorem in the plane.
+
+## Step 2. The surface side (videos 1 to 3)
+
+$d\vec S=(-z_x,\,-z_y,\,1)\,dA$. Dot product with the curl:
+
+$$ \iint_R\Bigl[(R_y-Q_z)(-z_x)+(P_z-R_x)(-z_y)+(Q_x-P_y)\Bigr]dA
+
+Multiply out, and keep it as **result A**:
+
+$$ z_xQ_z-z_xR_y+z_yR_x-z_yP_z+Q_x-P_y
+
+?? Why does the third term have no $z_x$ or $z_y$?
+=> The third component of the normal is 1.
+
+## Step 3. The line side (videos 4 to 6)
+
+On $C$: $\vec F\cdot d\vec r=P\,dx+Q\,dy+R\,dz$. The height depends on the place, so by the chain rule $dz=z_x\,dx+z_y\,dy$. Put it in and collect:
+
+$$ \oint_C\vec F\cdot d\vec r=\oint_{C_1}(P+Rz_x)\,dx+(Q+Rz_y)\,dy
+
+The letter $z$ is gone. This is a flat line integral around $C_1$, the shadow of $C$.
+
+@anim um5l9_shadow | **Watch it move: the edge and its shadow.** | A point walks along the edge of the surface, its shadow walks below on the floor. A step dz is made of z sub x times dx and z sub y times dy
+
+?? What stands in front of $dx$ in this flat integral?
+=> $M=P+Rz_x$.
+
+## Step 4. Green, and a careful chain rule (video 7)
+
+Green gives $\iint_R(N_x-M_y)\,dA$ with $N=Q+Rz_y$ and $M=P+Rz_x$.
+
+!! $P$, $Q$ and $R$ contain $z(x,y)$. | If $x$ changes, $Q(x,y,z(x,y))$ changes in two ways: directly, and through $z$. So its derivative by $x$ is $Q_x+Q_zz_x$.
+
+- $N_x=Q_x+Q_zz_x+(R_x+R_zz_x)z_y+Rz_{yx}$
+- $M_y=P_y+P_zz_y+(R_y+R_zz_y)z_x+Rz_{xy}$
+
+Subtract. $R_zz_xz_y$ appears in both and cancels. $Rz_{yx}$ and $Rz_{xy}$ cancel too, because the order doesn't matter. What is left is **result B**:
+
+$$ Q_x+Q_zz_x+R_xz_y-P_y-P_zz_y-R_yz_x
+
+Compare with result A: the same six terms. Done.
+
+?? Which assumption was needed for $z_{xy}=z_{yx}$?
+=> The continuous second derivatives from Step 1.
+
+## Step 5. Try it with numbers
+
+$\vec F=(0,\,0,\,x)$ and $z=y$ over the unit disk.
+
+**A.** $\operatorname{curl}\vec F=(0,-1,0)$. Normal $(0,-1,1)$. Dot product 1. Integral $\pi$.
+
+**B.** $dz=dy$, so $\oint x\,dz=\oint x\,dy$, the area formula: $\pi$. The same.
+
+?? In this example: which of the six terms is not 0?
+=> $R_xz_y=1\cdot1$.
+
+## Step 6. From the special case to all surfaces
+
+A surface that is no graph (a sphere without a small hole, for example) is cut into pieces that are graphs, some over the $xy$-plane, others over one of the walls. For each piece the theorem holds. Along the cuts the line integrals cancel, as in lesson 5.3.
+
+?? Why can't a complete half sphere standing on its side be one graph $z=z(x,y)$?
+=> Over some places it has two heights.
+
+## Summary
+
+| Step | Tool |
+| --- | --- |
+| surface side | normal vector $(-z_x,-z_y,1)$ |
+| line side | $dz=z_x\,dx+z_y\,dy$ |
+| flat line integral | Green |
+| derivatives of $P$, $Q$, $R$ | chain rule through $z$ |
+| last terms cancel | $z_{xy}=z_{yx}$ |
+
+## Check yourself
+
+1. $z=x^2+3y$. Write $dz$.
+=> $2x\,dx+3\,dy$.
+
+2. $Q=yz$ and $z=x^2$. The full derivative of $Q$ by $x$?
+=> $Q_x+Q_zz_x=0+y\cdot2x=2xy$.
+
+3. Check question 2 by putting in first.
+=> $Q=yx^2$, derivative $2xy$. The same.
+
+4. $\vec F=(0,0,y)$ and $z=x$ over the unit disk. Side A?
+=> Curl $(1,0,0)$, normal $(-1,0,1)$: $-1$. $-\pi$.
+
+5. Side B of question 4?
+=> $dz=dx$, $\oint y\,dx=-\pi$.
+
+6. What are $M$ and $N$ if $R=0$?
+=> $P$ and $Q$. Only the change through $z$ remains.
+
+7. The surface is flat, $z=0$. What do results A and B become?
+=> $Q_x-P_y$. Green's theorem.
+
+8. In which order do the videos go? Sort: (a) apply Green, (b) write the curl, (c) press the edge down, (d) compute $d\vec S$.
+=> (b), (d), (c), (a).
+
+9. Find the mistake. “$\frac{\partial}{\partial y}P(x,y,z(x,y))=P_y$.”
+=> The way through $z$ is missing: $P_y+P_zz_y$.
+
+10. Find the mistake. “The theorem is proved only for graphs, so it's wrong for a sphere with a hole.”
+=> Cut it into graphs. The cuts cancel.
+
+11. **Mixed review (unit 2, lesson 5).** Draw the tree for $Q(x,y,z(x,y))$. How many ways lead from $x$ to $Q$?
+=> Two: directly, and through $z$.
+
+**Ready for the videos?** Seven videos, about 47 minutes: **Stokes' theorem proof part 1** to **part 7**. Have Step 1 next to you.
