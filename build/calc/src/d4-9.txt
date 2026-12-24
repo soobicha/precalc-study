@@ -1,0 +1,131 @@
+Calculus 2, unit 4, lesson 9 from scratch: discs, and a horn without an end
+Turn a region around an axis that it touches, and all slices are discs. You know the formula. In this second pass you prove two formulas from school with it, and you meet a solid with an infinite length and a finite volume.
+
+The one idea behind the whole lesson: **the radius is the distance from the axis to the curve. Square it, times $\pi$, integrate along the axis.**
+
+$$ V=\pi\int_a^br^2\,dx
+
+**Where you will use this.** The volume of a ball, of a cone, of a bottle: all come from this one line. In high dimensions the same idea shows why almost all of a ball's volume lies close to its surface, an odd fact that matters in machine learning.
+
+@fig horn | Left: the curve y = 1/x from 1 to 6 with a strip. Right: the horn that comes out when it turns around the x-axis; it goes on to the right without end.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\left(e^{-x}\right)^2=$ ?
+
+(b) $\int_1^\infty\frac{1}{x^2}\,dx$?
+
+(c) Solve $y=\ln x$ for $x$, then square.
+
+(d) $\int_{-r}^r(r^2-x^2)\,dx$, where $r$ is a number?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $e^{-2x}$. A power of a power: multiply the exponents. Not $e^{x^2}$.
+=> (b) 1. Unit 2, lesson 7.
+=> (c) $x=e^y$, $x^2=e^{2y}$
+=> (d) $\left[r^2x-\frac{x^3}{3}\right]_{-r}^r=2r^3-\frac23r^3=\frac43r^3$
+
+## Step 1. Around the $x$-axis
+
+Region under $y=\sqrt{9-x^2}$ from $x=1$ to $x=3$: a cap of a ball. $r^2=9-x^2$.
+
+$$ V=\pi\int_1^3(9-x^2)\,dx=\pi\left[9x-\frac{x^3}{3}\right]_1^3=\pi\left(18-\frac{26}{3}\right)=\frac{28\pi}{3}\approx29.3
+
+!! square first, then integrate. | $\left(\int y\,dx\right)^2$ is not $\int y^2dx$. And don't lose the $\pi$.
+
+?? Under $y=x^3$ from 0 to 1?
+=> $\pi\int_0^1x^6dx=\frac\pi7$
+
+## Step 2. Two formulas from school
+
+**Ball.** $y=\sqrt{r^2-x^2}$ from $-r$ to $r$. With warm-up (d): $V=\pi\cdot\frac43r^3=\frac43\pi r^3$.
+
+**Cone** with the radius $R$ and the height $h$: the line $y=\frac Rhx$ from 0 to $h$.
+
+$$ V=\pi\int_0^h\frac{R^2}{h^2}x^2\,dx=\pi\frac{R^2}{h^2}\cdot\frac{h^3}{3}=\frac13\pi R^2h
+
+There is the $\frac13$: it is the $\frac13$ from integrating $x^2$.
+
+@anim ud4l9_ball | **Watch it move: discs build a ball.** | A disc runs from −2 to 2 through a ball with the radius 2; its area is largest in the middle and the volume grows to 33.5
+
+?? A cone with the radius 3 and the height 5?
+=> $15\pi$
+
+## Step 3. Around the $y$-axis
+
+Everything along $y$: the radius is $x$, written with $y$.
+
+Region between the $y$-axis, $y=0$, $y=1$ and $y=\ln x$. Radius $x=e^y$:
+
+$$ V=\pi\int_0^1e^{2y}\,dy=\frac\pi2\left(e^2-1\right)\approx10.04
+
+@fig cup | Left: the region between the y-axis and y = ln x from y = 0 to 1 with a lying strip. Right: the cup that comes out when it turns around the y-axis.
+
+!! the bounds belong to the letter. | $dy$ needs $y=0$ and $y=1$, not $x=1$ and $x=e$.
+
+?? $y=x^2$ from $y=0$ to $y=4$, around the $y$-axis?
+=> $r^2=y$: $\pi\int_0^4y\,dy=8\pi$
+
+## Step 4. The horn
+
+Region under $y=\frac1x$ from 1 to infinity, around the $x$-axis:
+
+$$ V=\pi\int_1^\infty\frac{1}{x^2}\,dx=\pi
+
+The solid is infinitely long and has the volume $\pi\approx3.14$. But the flat region itself, $\int_1^\infty\frac1x\,dx$, has an infinite area (unit 2, lesson 7). Squaring makes the small radii much smaller: from $0.01$ to $0.0001$. That is enough.
+
+@anim ud4l9_horn | **Watch it move: the horn gets longer.** | The end b runs from 1 to 20; the volume of the horn approaches 3.14 while the flat area under the curve goes on growing
+
+?? Under $y=e^{-x}$ from 0 to infinity, around the $x$-axis?
+=> $\pi\int_0^\infty e^{-2x}dx=\frac\pi2$
+
+## Step 5. The practice set
+
+**Disc method: revolving around x- or y-axis** asks for numbers and for integrals. With sine you need $\sin^2x=\frac{1-\cos2x}{2}$. Around the $y$-axis solve for $x$ first, before you do anything else.
+
+## Summary
+
+| Axis | Radius | Integral |
+| --- | --- | --- |
+| $x$-axis | $y$ of the curve | $\pi\int_a^by^2\,dx$ |
+| $y$-axis | $x$ of the curve | $\pi\int_c^dx^2\,dy$ |
+
+## Check yourself
+
+1. $y=2\sqrt x$ from 0 to 3, $x$-axis?
+=> $\pi\int_0^34x\,dx=18\pi$
+
+2. $y=x^2$ from 1 to 2, $x$-axis?
+=> $\frac{31\pi}{5}$
+
+3. $y=\frac3x$ from 1 to 3, $x$-axis?
+=> $9\pi\left(1-\frac13\right)=6\pi$
+
+4. $y=\sin x$ from 0 to $\pi$, $x$-axis?
+=> $\pi\cdot\frac\pi2=\frac{\pi^2}{2}$
+
+5. $x=\sqrt{4-y}$ from $y=0$ to $y=4$, $y$-axis?
+=> $\pi\int_0^4(4-y)dy=8\pi$
+
+6. $y=e^x$, $y$-axis, from $y=1$ to $y=e$ (the radius is $\ln y$)?
+=> $\pi\int_1^e(\ln y)^2dy=\pi(e-2)\approx2.26$. By parts, twice.
+
+7. $y=\frac{1}{x^2}$ from 1 to infinity, $x$-axis?
+=> $\frac\pi3$
+
+8. A ball with the radius 5: the volume of the part from $x=4$ to $x=5$?
+=> $\pi\left[25x-\frac{x^3}{3}\right]_4^5=\frac{14\pi}{3}$
+
+9. For which height has a cone with the radius 1 the same volume as a ball with the radius 1?
+=> $\frac13h=\frac43$: $h=4$
+
+10. Which integrals give the ball with the radius 2? Choose all. (a) $\pi\int_{-2}^2(4-x^2)dx$ (b) $2\pi\int_0^2(4-x^2)dx$ (c) $\pi\int_{-2}^2(2-x)^2dx$ (d) $\pi\int_{-2}^2(4-y^2)dy$
+=> (a), (b), (d)
+
+11. Find the mistake. “$\pi\int_0^1e^{y^2}dy$ for the cup in Step 3.”
+=> $\left(e^y\right)^2=e^{2y}$
+
+12. **Mixed review (unit 4, lesson 7).** The base is under $y=\frac1x$ from 1 to infinity, slices are squares. Volume?
+=> 1. The discs give $\pi$ times this.
+
+**Ready for the practice set?** The exercise is **Disc method: revolving around x- or y-axis**. If questions 1 to 5 went well, go ahead.

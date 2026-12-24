@@ -1,0 +1,119 @@
+Calculus 2, unit 4, lesson 11 from scratch: a hole in the middle
+If there is a gap between the region and the axis, the solid has a hole, and the slices are rings. In this second pass: one region around both axes, and a famous surprise about a ball with a hole.
+
+The one idea behind the whole lesson: **ring = large disc minus small disc. So $\pi\left(R^2-r^2\right)$: square each one, then subtract.**
+
+**Where you will use this.** The square of a difference and the difference of squares are different things. The same rule decides in statistics: the variance is the mean of the squares minus the square of the mean.
+
+@fig region | The region between y = √x and y = x² from 0 to 1. Left: the upright strip with the far radius √x and the near radius x². Right: the solid around the x-axis with a ring.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $5^2-3^2$ and $(5-3)^2$?
+
+(b) $\left(\sqrt x\right)^2-\left(x^2\right)^2$?
+
+(c) A ball with the radius 5: how high is its surface at $x$?
+
+(d) Which curve is higher between 0 and 1, $\sqrt x$ or $x^2$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 16 and 4
+=> (b) $x-x^4$. A power of a power: $2\cdot2=4$.
+=> (c) $\sqrt{25-x^2}$
+=> (d) $\sqrt x$. Test $x=0.25$: $0.5$ and $0.0625$.
+
+## Step 1. Around the $x$-axis
+
+Far curve (large radius $R$): $\sqrt x$. Near curve (small radius $r$): $x^2$.
+
+$$ V=\pi\int_0^1\left(\left(\sqrt x\right)^2-\left(x^2\right)^2\right)dx=\pi\int_0^1(x-x^4)\,dx=\pi\left(\frac12-\frac15\right)=\frac{3\pi}{10}\approx0.94
+
+!! not $\pi(R-r)^2$. | That would be a full disc without a hole, with the wrong radius. Here it would give $\frac{9\pi}{70}\approx0.40$ instead of $0.94$.
+
+@anim ud4l11_ring | **Watch it move: right and wrong side by side.** | For growing x the ring area π(R² − r²) and the wrong disc area π(R − r)² are shown as two bars; the ring is always larger
+
+?? The region between $y=x$ and $y=x^3$ from 0 to 1, $x$-axis?
+=> $\pi\int_0^1(x^2-x^6)dx=\frac{4\pi}{21}$
+
+## Step 2. Around the $y$-axis
+
+**The same region.** With $y$: far from the $y$-axis is $x=\sqrt y$ (this is $y=x^2$), near is $x=y^2$. $\pi\int_0^1(y-y^4)dy=\frac{3\pi}{10}$. The same number, because the region is symmetric: swapping $x$ and $y$ doesn't change it.
+
+**Another region:** under $y=x^2$, from $x=0$ to $x=3$, around the $y$-axis. The strip at the height $y$ goes from the curve $x=\sqrt y$ to the wall $x=3$.
+
+$$ V=\pi\int_0^9\left(3^2-\left(\sqrt y\right)^2\right)dy=\pi\int_0^9(9-y)\,dy=\frac{81\pi}{2}
+
+@fig bowl | Left: the region under y = x² up to x = 3 with a lying strip from the curve to the line x = 3. Right: the cylinder with a hollow bowl that comes out around the y-axis.
+
+!! the hole is between the axis and the region. | The region lies **outside** the curve here. The near radius is the curve, the far radius the wall 3. Go from the axis to the right: what do you meet first?
+
+?? The region between the $y$-axis, $y=x^2$ and $y=9$, around the $y$-axis: ring or disc?
+=> Disc: it touches the axis. $\pi\int_0^9y\,dy=\frac{81\pi}{2}$. The two together fill the cylinder $81\pi$.
+
+## Step 3. The ball with a hole
+
+A hole with the radius 3 is drilled through the middle of a ball with the radius 5. $R^2=25-x^2$, $r^2=9$. The ball's surface meets the hole where $25-x^2=9$: $x=\pm4$.
+
+$$ V=\pi\int_{-4}^4(25-x^2-9)\,dx=\pi\int_{-4}^4(16-x^2)\,dx=\frac{256\pi}{3}
+
+This is exactly the volume of a ball with the radius **4**, half of the length of the hole. The radius 5 has disappeared. For every ball: if the hole is 8 long, what is left is always $\frac{256\pi}{3}$, for an orange as for the Earth.
+
+@anim ud4l11_bead | **Watch it move: larger ball, same rest.** | The ball grows from radius 4 to 5 to 8, the hole always stays 8 long; the ring is thinner but larger, and the volume stays 268.1
+
+?? A hole of the length 6 in a ball. How much is left?
+=> $\frac43\pi\cdot27=36\pi$
+
+## Step 4. The practice set
+
+**Washer method: revolving around x- or y-axis**. Three lines before every integral: $R=\ldots$, $r=\ldots$, bounds. Then $\pi\int(R^2-r^2)$. If the answers are only integrals, look for $(\ldots)^2-(\ldots)^2$ and remove every choice with one square around a difference.
+
+## Summary
+
+| | |
+| --- | --- |
+| $R$ | from the axis to the **far** curve |
+| $r$ | from the axis to the **near** curve |
+| volume | $\pi\int\left(R^2-r^2\right)$ |
+| around the $x$-axis | $dx$, heights |
+| around the $y$-axis | $dy$, $x$-values |
+
+## Check yourself
+
+1. $y=3x$ and $y=x^2$, $x$-axis?
+=> 0 to 3: $\pi\int(9x^2-x^4)dx=\pi\left(81-\frac{243}{5}\right)=\frac{162\pi}{5}$
+
+2. The same region, $y$-axis?
+=> $R=\sqrt y$, $r=\frac y3$, 0 to 9: $\pi\left(\frac{81}{2}-27\right)=\frac{27\pi}{2}$
+
+3. $y=4$ and $y=x^2$ from $-2$ to 2, $x$-axis?
+=> $\pi\int_{-2}^2(16-x^4)dx=\frac{256\pi}{5}$
+
+4. $y=2$, $y=1$, $x=0$, $x=5$, $x$-axis?
+=> $\pi(4-1)\cdot5=15\pi$. A tube.
+
+5. $y=e^x$, $y=1$, $x=1$, $x$-axis?
+=> $\pi\left(\frac{e^2-1}{2}-1\right)\approx6.89$
+
+6. Under $y=\sqrt x$ from 0 to 4, $y$-axis?
+=> $R=4$, $r=y^2$: $\pi\int_0^2(16-y^4)dy=\frac{128\pi}{5}$
+
+7. $y=x+2$ and $y=x^2$ for $0\le x\le2$, $x$-axis?
+=> $\pi\int_0^2\left((x+2)^2-x^4\right)dx=\pi\left(\frac{56}{3}-\frac{32}{5}\right)=\frac{184\pi}{15}$
+
+8. A hole with the radius 5 through a ball with the radius 13. What is left?
+=> $169-25=144$: like a ball with the radius 12, $2304\pi$
+
+9. $R=6$, $r=5$. Ring area, and the area of the wrong disc?
+=> $11\pi$ and $\pi$
+
+10. Around the $x$-axis, for which regions is there a hole? Choose all. (a) $y=x$, $y=x^2$ (b) $y=\sqrt x$, $x$-axis, $x=4$ (c) $y=5$, $y=x^2+1$ (d) $y=4-x^2$ and the $x$-axis
+=> (a) and (c)
+
+11. Find the mistake. “$\pi\int_0^1(\sqrt x-x^2)^2dx$.”
+=> Square each radius by itself: $x-x^4$.
+
+12. **Mixed review (unit 4, lesson 4).** The area between $y=\sqrt x$ and $y=x^2$?
+=> $\frac23-\frac13=\frac13$
+
+**Ready for the practice set?** The exercise is **Washer method: revolving around x- or y-axis**. If questions 1 to 3 and 6 went well, go ahead.

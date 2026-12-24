@@ -1,0 +1,135 @@
+Calculus 2, unit 4, lesson 12 from scratch: rings around any line
+Now both things come together: a hole, and an axis that is not an axis of the graph. In this second pass you calculate one region around four lines and learn a check that needs no integral.
+
+The one idea behind the whole lesson: **two distances from the axis, one to the far curve and one to the near curve. Which curve is far depends on the side on which the axis lies.**
+
+**Where you will use this.** Setting up a calculation from a picture, with every distance measured from the right place, is the skill behind most mistakes in geometry and in code.
+
+@fig lines | The region between y = √x and y = x² with four axes around it: y = 2 above, y = −1 below, x = −1 on the left and x = 3 on the right.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) The distance from $y=x^2$ to the line $y=2$, for $x$ between 0 and 1?
+
+(b) $(2-x^2)^2=$ ?
+
+(c) $\left(\sqrt y+1\right)^2=$ ?
+
+(d) $4-4\sqrt x+x$ subtracted from $4-4x^2+x^4$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2-x^2$
+=> (b) $4-4x^2+x^4$
+=> (c) $y+2\sqrt y+1$. Don't forget the middle term.
+=> (d) $-4x^2+x^4+4\sqrt x-x$. The minus goes into all three terms.
+
+## Step 1. The axis above: $y=2$
+
+From the line $y=2$ look down. The first curve is $\sqrt x$ (near), then $x^2$ (far).
+
+$$ R=2-x^2,\qquad r=2-\sqrt x
+
+$$ V=\pi\int_0^1\left((2-x^2)^2-(2-\sqrt x)^2\right)dx=\pi\int_0^1\left(-4x^2+x^4+4\sqrt x-x\right)dx
+
+$$ =\pi\left(-\frac43+\frac15+\frac83-\frac12\right)=\frac{31\pi}{30}\approx3.25
+
+!! the lower curve is the far one. | Above the region everything is turned around: the lower curve belongs to $R$. If your volume gets negative, you have mixed them up.
+
+@anim ud4l12_ring | **Watch it move: rings around y = 2.** | The ring runs from x = 0 to x = 1 around the line y = 2; the outer radius falls from 2 to 1, the inner one from 2 to 1 too, but earlier
+
+?? The same region around $y=1$. $R$ and $r$?
+=> $R=1-x^2$, $r=1-\sqrt x$
+
+## Step 2. The axis below: $y=-1$
+
+From $y=-1$ look up. Near: $x^2$. Far: $\sqrt x$. Distances to $-1$: plus 1.
+
+$$ R=\sqrt x+1,\quad r=x^2+1,\qquad V=\pi\int_0^1\left(x+2\sqrt x-x^4-2x^2\right)dx=\frac{29\pi}{30}\approx3.04
+
+?? Why is there no 1 left under the integral?
+=> $1^2-1^2=0$. It cancels every time.
+
+## Step 3. Vertical axes
+
+**$x=-1$:** along $y$. From the line to the right: near is $x=y^2$ (the root curve), far is $x=\sqrt y$ (the parabola). $R=\sqrt y+1$, $r=y^2+1$. The same integral as in Step 2, with $y$: $\frac{29\pi}{30}$.
+
+**$x=3$:** from the line to the left. Near is now the larger $x$: $\sqrt y$. Far is $y^2$.
+
+$$ R=3-y^2,\quad r=3-\sqrt y,\qquad V=\pi\int_0^1\left(-6y^2+y^4+6\sqrt y-y\right)dy=\frac{17\pi}{10}\approx5.34
+
+@anim ud4l12_side | **Watch it move: the axis changes the side.** | The vertical axis moves from x = −1 to x = 3; the arrows to the near and the far curve change places
+
+@fig arrows | A lying strip at the height y = 0.4 between x = y² and x = √y with arrows from the axis x = −1 on the left and from the axis x = 3 on the right.
+
+?? Around $x=-2$: $R$ and $r$?
+=> $\sqrt y+2$ and $y^2+2$
+
+## Step 4. A check without an integral
+
+There is an old theorem (Pappus): **volume = area of the region · way of its center.** The center of our region is $(0.45,\,0.45)$, its area is $\frac13$ (lesson 11).
+
+| Axis | Distance of the center | $V=\frac13\cdot2\pi d$ |
+| --- | --- | --- |
+| $y=2$ | $1.55$ | $\frac{31\pi}{30}$ |
+| $y=-1$ | $1.45$ | $\frac{29\pi}{30}$ |
+| $x=3$ | $2.55$ | $\frac{17\pi}{10}$ |
+
+All three fit. You usually don't know the exact center, but a guess is enough to see if a result can be right: the volume must be about area times $6.28$ times the distance.
+
+?? A circle with the radius 1 turns around a line that is 4 away from its center. The volume of this ring (a donut)?
+=> $\pi\cdot2\pi\cdot4=8\pi^2\approx79$
+
+## Step 5. The practice set
+
+**Washer method: revolving around other axes**: horizontal and vertical, numbers and integrals. Way: sketch, axis, two arrows **starting at the axis**, a letter at each arrow, then write.
+
+## Summary
+
+| Axis | $R$ (far) | $r$ (near) |
+| --- | --- | --- |
+| $y=k$ above | $k-$ lower curve | $k-$ upper curve |
+| $y=k$ below | upper curve $-k$ | lower curve $-k$ |
+| $x=k$ on the right | $k-$ left curve | $k-$ right curve |
+| $x=k$ on the left | right curve $-k$ | left curve $-k$ |
+
+## Check yourself
+
+Region between $y=2x$ and $y=x^2$ (0 to 2) for questions 1 to 5.
+
+1. Around $y=5$: $R$ and $r$?
+=> $R=5-x^2$, $r=5-2x$
+
+2. The volume?
+=> $\pi\int_0^2(-14x^2+x^4+20x)dx=\pi\left(-\frac{112}{3}+\frac{32}{5}+40\right)=\frac{136\pi}{15}$
+
+3. Around $y=-2$: $R$ and $r$?
+=> $R=2x+2$, $r=x^2+2$
+
+4. Around $x=2$: $R$ and $r$?
+=> $R=2-\frac y2$, $r=2-\sqrt y$
+
+5. The volume of question 4?
+=> $\pi\int_0^4\left(\frac{y^2}{4}-3y+4\sqrt y\right)dy=\pi\left(\frac{16}{3}-24+\frac{64}{3}\right)=\frac{8\pi}{3}$
+
+6. $y=1$, $y=3$, $x=0$, $x=2$ around $y=5$?
+=> $\pi(16-4)\cdot2=24\pi$
+
+7. Test question 6 with Pappus.
+=> Area 4, center 3 away: $4\cdot6\pi=24\pi$
+
+8. $y=\sin x$ and the $x$-axis from 0 to $\pi$, around $y=-1$?
+=> $\pi\int_0^\pi\left((\sin x+1)^2-1\right)dx=\pi\left(\frac\pi2+4\right)$
+
+9. The same region around $y=1$?
+=> $\pi\int_0^\pi\left(1-(1-\sin x)^2\right)dx=\pi\left(4-\frac\pi2\right)$
+
+10. Region between $y=\sqrt x$ and $y=x^2$. For which axes is $\sqrt x$ the **far** curve? Choose all. (a) $y=-3$ (b) $y=0$ (c) $y=1$ (d) $y=6$
+=> (a) and (b)
+
+11. Find the mistake. “Around $y=2$: $\pi\int\left((2-\sqrt x)^2-(2-x^2)^2\right)dx$.”
+=> $R$ and $r$ are swapped. The result would be negative.
+
+12. **Mixed review (unit 4, lesson 10).** The region between $y=x^2$ and $y=1$ (0 to 1) around $y=1$?
+=> $\pi\int_0^1(1-x^2)^2dx=\frac{8\pi}{15}$
+
+**Ready for the practice set?** The exercise is **Washer method: revolving around other axes**. If questions 1 to 5 went well, go ahead.

@@ -1,0 +1,2 @@
+near(integrate(x-x**4,(x,0,1)),.3); near(.3*pi,.94,3e-3); X=Symbol('X',positive=True); near(integrate(expand((sqrt(X)-X**2)**2),(X,0,1)),9/70); near(9*pi/70,.40,1e-2); near(integrate(x**2-x**6,(x,0,1)),4/21); near(integrate(9-y,(y,0,9)),81/2); near(integrate(16-x**2,(x,-4,4)),256/3); near(256*pi/3,268.1,1e-3)
+near(integrate(9*x**2-x**4,(x,0,3)),162/5); near(integrate(y-y**2/9,(y,0,9)),27/2); near(integrate(16-x**4,(x,-2,2)),256/5); near(pi*((exp(2)-1)/2-1),6.89,2e-3); near(integrate(16-y**4,(y,0,2)),128/5); near(integrate((x+2)**2-x**4,(x,0,2)),184/15); near(4/3*12**3,2304)

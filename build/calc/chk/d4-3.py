@@ -1,0 +1,1 @@
+near(integrate(12+4*x,(x,3,8)),170); near(integrate(12+4*x,(x,0,3)),54); A_=30+10*x-x**2; eq(A_.subs(x,5),55); eq(expand(A_.subs(x,5+sqrt(55))),0); near(5+sqrt(55),12.4,2e-3); near(100+40*8-2.5*64,260); near(integrate(2*exp(x/5),(x,0,5)),17.2,2e-3); near(integrate(30+4*x,(x,1,6)),220); near(integrate(-20*(x-6),(x,0,3)),270); near(10+48-1.5*16,34); near(50*(E-1),85.9,1e-3)

@@ -1,0 +1,143 @@
+Calculus 2, unit 4, lesson 8 from scratch: triangles and half circles on a base
+The only new thing against the last lesson is the area formula of the slice. In this second pass you see that you only need one integral for all shapes: $\int s^2$, times a number.
+
+The one idea behind the whole lesson: **every shape that is only made larger or smaller has the area (number) $\cdot\,s^2$. The number stands in front of the integral.**
+
+**Where you will use this.** Volumes from ultrasound are calculated with a fixed number too: length · width · height · 0.52, where 0.52 is $\frac\pi6$, the number of an ellipsoid.
+
+@fig factors | Five slices on the same base s with their numbers: square 1, right triangle with leg s 0.5, equilateral triangle 0.433, half circle 0.393, right triangle with hypotenuse s 0.25.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) A half circle stands on the base $s$. Its radius and its area?
+
+(b) The height of an equilateral triangle with the side $s$?
+
+(c) Solve $x^2+y^2=4$ for $y$.
+
+(d) $\int_{-2}^24(4-x^2)\,dx$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $r=\frac s2$, area $\frac12\pi\left(\frac s2\right)^2=\frac{\pi}{8}s^2$
+=> (b) $\frac{\sqrt3}{2}s$, by Pythagoras with half of the base
+=> (c) $y=\pm\sqrt{4-x^2}$
+=> (d) $4\left[4x-\frac{x^3}{3}\right]_{-2}^2=4\cdot\frac{32}{3}=\frac{128}{3}$
+
+## Step 1. The table of numbers
+
+| Slice on the base $s$ | Area | Number |
+| --- | --- | --- |
+| square | $s^2$ | $1$ |
+| right isosceles triangle, **leg** on the base | $\frac12s^2$ | $0.5$ |
+| equilateral triangle | $\frac{\sqrt3}{4}s^2$ | $0.433$ |
+| half circle, diameter on the base | $\frac\pi8s^2$ | $0.393$ |
+| right isosceles triangle, **hypotenuse** on the base | $\frac14s^2$ | $0.25$ |
+
+You don't need to learn it. Each line is half a minute: draw the shape, write its height with $s$.
+
+@anim ud4l8_factor | **Watch it move: the same strip, five shapes.** | On a base of length s the shape changes from square to triangle to half circle; the number in front of s² changes from 1 to 0.5, 0.433, 0.393 and 0.25
+
+!! the base is the diameter, not the radius. | $\frac12\pi s^2$ is four times too large. First $r=\frac s2$, then square: $\frac{s^2}{4}$.
+
+?? The number for a quarter circle whose radius is $s$?
+=> $\frac\pi4\approx0.785$
+
+## Step 2. One integral, five volumes
+
+The base is the circle $x^2+y^2=4$. The strip goes from the lower to the upper half circle: $s=2\sqrt{4-x^2}$. So $s^2=4(4-x^2)$. The root disappears.
+
+$$ \int_{-2}^2s^2\,dx=\frac{128}{3}\approx42.7
+
+| Slices | Volume |
+| --- | --- |
+| squares | $\frac{128}{3}\approx42.7$ |
+| equilateral triangles | $\frac{\sqrt3}{4}\cdot\frac{128}{3}\approx18.5$ |
+| half circles | $\frac\pi8\cdot\frac{128}{3}=\frac{16\pi}{3}\approx16.8$ |
+| right triangles, hypotenuse below | $\frac14\cdot\frac{128}{3}=\frac{32}{3}\approx10.7$ |
+
+**A test:** the half circles build half of a ball with the radius 2: $\frac12\cdot\frac43\pi\cdot8=\frac{16\pi}{3}$. Correct.
+
+@fig dome | The circle with radius 2 as a base. Left with half circle slices, which build half of a ball; right with equilateral triangles.
+
+@anim ud4l8_dome | **Watch it move: half circles build a dome.** | Half circle slices appear from x = −2 to x = 2 and the volume grows to 16.8
+
+!! $s$ is twice the height of the upper half. | $s=\sqrt{4-x^2}$ is only the upper half. From $-\sqrt{\ }$ to $+\sqrt{\ }$ it is twice as long, and $s^2$ is four times as large.
+
+?? The base is a circle with the radius 3. $\int s^2\,dx$?
+=> $\int_{-3}^34(9-x^2)\,dx=4\cdot36=144$
+
+## Step 3. Other bases
+
+**Ellipse** $\frac{x^2}{16}+\frac{y^2}{9}=1$: $y=\pm3\sqrt{1-\frac{x^2}{16}}$, $s^2=36\left(1-\frac{x^2}{16}\right)$. $\int_{-4}^4s^2dx=36\left(8-\frac83\right)=192$.
+
+**Triangle** between the axes and $y=6-2x$: $s=6-2x$ from 0 to 3. $\int_0^3(6-2x)^2dx=\left[-\frac{(6-2x)^3}{6}\right]_0^3=36$.
+
+**Parabola** $y=\frac{x^2}{2}$ and $y=2$, slices perpendicular to the **$y$-axis**: the strip lies, $s=2\sqrt{2y}$, $s^2=8y$, $\int_0^28y\,dy=16$.
+
+**Exponential** $y=e^{-x}$ from 0 to 1: $\int_0^1e^{-2x}dx=\frac{1-e^{-2}}{2}\approx0.432$.
+
+?? The volume for the triangle base with half circles?
+=> $\frac\pi8\cdot36=\frac{9\pi}{2}\approx14.1$
+
+## Step 4. The way through a question
+
+1. Which direction? It says “perpendicular to”.
+2. $s$ as the length of the strip.
+3. $s^2$. Often a root disappears here.
+4. The number in front.
+5. Integrate between the bounds.
+
+The implicit type asks only for the integral with $f$ and $g$: $\frac\pi8\int_a^b\left(f(x)-g(x)\right)^2dx$.
+
+?? Between $f$ (above) and $g$, equilateral triangles from 1 to 5. The integral?
+=> $\frac{\sqrt3}{4}\int_1^5\left(f(x)-g(x)\right)^2dx$
+
+## Step 5. The practice set
+
+**Volumes with cross sections: triangles and semicircles** has six types: base from a parabola, circle, ellipse, triangle, exponential function, and the one with letters. The words “with the hypotenuse on the base” or “with a leg on the base” decide between $\frac14$ and $\frac12$. Read them twice.
+
+## Summary
+
+$$ V=(\text{number})\cdot\int_a^bs^2\,dx
+
+Numbers: $1$, $\frac12$, $\frac{\sqrt3}{4}$, $\frac\pi8$, $\frac14$.
+
+## Check yourself
+
+1. The base is the circle $x^2+y^2=1$, slices are squares?
+=> $\int_{-1}^14(1-x^2)dx=\frac{16}{3}$
+
+2. The same with equilateral triangles?
+=> $\frac{\sqrt3}{4}\cdot\frac{16}{3}=\frac{4\sqrt3}{3}\approx2.31$
+
+3. Base between $y=4-x^2$ and the $x$-axis, half circles perpendicular to $x$?
+=> $\int_{-2}^2(4-x^2)^2dx=\frac{512}{15}$, times $\frac\pi8$: $\frac{64\pi}{15}\approx13.4$
+
+4. The same base, squares perpendicular to $y$?
+=> $s=2\sqrt{4-y}$, $\int_0^44(4-y)dy=32$
+
+5. Base: axes and $x+y=4$, right triangles with a leg on the base?
+=> $\frac12\int_0^4(4-x)^2dx=\frac12\cdot\frac{64}{3}=\frac{32}{3}$
+
+6. Base under $y=e^{x}$ from 0 to 1, squares?
+=> $\frac{e^2-1}{2}\approx3.19$
+
+7. Base under $y=\sqrt{\sin x}$ from 0 to $\pi$, half circles?
+=> $\frac\pi8\int_0^\pi\sin x\,dx=\frac\pi4$
+
+8. For one base the squares give the volume 20. What do right triangles with the hypotenuse on the base give?
+=> 5
+
+9. The slice is a rectangle that is half as high as its base. Number?
+=> $\frac12$
+
+10. For the circle with radius 2, which are true? Choose all. (a) $s=2\sqrt{4-x^2}$ (b) the bounds are 0 and 2 for the whole solid (c) $s^2=16-4x^2$ (d) half circles give half of a ball
+=> (a), (c), (d)
+
+11. Find the mistake. “Half circles: $\frac\pi2\int s^2\,dx$.”
+=> $r=\frac s2$, so $\frac\pi2\cdot\frac{s^2}{4}=\frac\pi8s^2$.
+
+12. **Mixed review (unit 2, lesson 4).** $\int_{-2}^2\sqrt{4-x^2}\,dx$ without calculation?
+=> Half of a circle: $2\pi$
+
+**Ready for the practice set?** The exercise is **Volumes with cross sections: triangles and semicircles**. If questions 1 to 5 went well, go ahead.

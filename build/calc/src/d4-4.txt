@@ -1,0 +1,141 @@
+Calculus 2, unit 4, lesson 4 from scratch: areas with a plan
+Top minus bottom, integrate: you know that. This second pass is about what stands before the integral. Where are the bounds? Does the top change? And two tools: a formula that checks parabola areas in ten seconds, and areas with an unknown bound.
+
+The one idea behind the whole lesson: **draw, find the corners, cut where the top or the bottom changes. Then every piece is top minus bottom.**
+
+**Where you will use this.** The gain area between a model and random guessing, or between two survival curves: the area between two curves over 5 years is the time won per person (the difference in restricted mean survival).
+
+@fig plan | Three regions: a parabola and a line with two crossings; the curve 3/x and the line y = 3 with one crossing and the bound x = 5; and the region between √x, x − 2 and the x-axis, cut at x = 2.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Solve $x^2-2x=4-x^2$.
+
+(b) $\int\frac3x\,dx$?
+
+(c) $k^{3/2}=8$. What is $k$?
+
+(d) $(4-x^2)-(x^2-2x)=$ ?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $2x^2-2x-4=0$, $(x-2)(x+1)=0$: $x=-1$ and $x=2$
+=> (b) $3\ln|x|+C$
+=> (c) $k=8^{2/3}=4$. First the cube root: 2. Then square.
+=> (d) $4+2x-2x^2$. The minus changes both signs in the bracket.
+
+## Step 1. Two crossings
+
+Region between $y=x^2-2x$ and $y=4-x^2$. Crossings: $-1$ and $2$. Top at $x=0$: $4$ against $0$, so $4-x^2$.
+
+$$ A=\int_{-1}^2(4+2x-2x^2)\,dx=\left[4x+x^2-\frac{2x^3}{3}\right]_{-1}^2=\frac{20}{3}-\left(-\frac73\right)=9
+
+**The check in ten seconds.** If top minus bottom is a quadratic with the number $q$ in front of $x^2$ and the zeros $x_1,x_2$:
+
+$$ A=\frac{|q|}{6}(x_2-x_1)^3
+
+Here: $\frac26\cdot3^3=9$. This only works between the two crossings, and only for quadratics.
+
+!! put the whole bottom in parentheses. | $4-x^2-x^2-2x$ is wrong. Correct: $4-x^2-(x^2-2x)=4-2x^2+2x$.
+
+?? The area between $y=x^2$ and $y=5x-4$? Use the check formula.
+=> Zeros of $x^2-5x+4$: 1 and 4. $\frac16\cdot27=4.5$
+
+## Step 2. One crossing and a given bound
+
+Region between $y=3$, $y=\frac3x$ and $x=5$. Crossing: $\frac3x=3$, $x=1$. From 1 to 5 the line is on top.
+
+$$ A=\int_1^5\left(3-\frac3x\right)dx=\left[3x-3\ln x\right]_1^5=(15-3\ln5)-3=12-3\ln5\approx7.17
+
+!! $\ln1=0$, but $3\cdot1=3$. | The lower bound still gives a 3. Don't write 0 for it only because the logarithm disappears.
+
+?? Between $y=e^x$ and $y=x$ from 0 to 2?
+=> $\left[e^x-\frac{x^2}{2}\right]_0^2=e^2-2-1=e^2-3\approx4.39$
+
+## Step 3. If the bottom changes
+
+Region between $y=\sqrt x$, $y=x-2$ and the $x$-axis. The corner points: $(0,0)$, $(2,0)$, and $\sqrt x=x-2$ at $x=4$. Up to $x=2$ the bottom is the axis, after it the line. So two integrals:
+
+$$ \int_0^2\sqrt x\,dx+\int_2^4\left(\sqrt x-(x-2)\right)dx
+
+@anim ud4l4_split | **Watch it move: the lower end changes.** | A strip runs from 0 to 4. Until x = 2 it stands on the axis, after that on the line; the area grows to 10/3
+
+**Shorter:** the whole area under the root minus a triangle: $\int_0^4\sqrt x\,dx-\frac{2\cdot2}{2}=\frac{16}{3}-2=\frac{10}{3}$. Look for triangles and rectangles before you integrate.
+
+?? The region between $y=\sqrt x$, $y=6-x$ and the $x$-axis?
+=> Cut at 4: $\frac{16}{3}+\frac{2\cdot2}{2}=\frac{22}{3}$
+
+## Step 4. An unknown bound
+
+The region under $y=3\sqrt x$ from 0 to $k$ has the area 16. Find $k$.
+
+$$ \int_0^k3\sqrt x\,dx=\left[2x^{3/2}\right]_0^k=2k^{3/2}=16\quad\Rightarrow\quad k^{3/2}=8\quad\Rightarrow\quad k=4
+
+@anim ud4l4_k | **Watch it move: the wall k.** | The right wall moves from 1 to 4, the area under 3√x grows from 2 to 16
+
+@fig more | Left: the area under 3√x up to k = 4 is 16. Right: the region between 1 + cos x and 1 − cos x from π/2 to 3π/2 with the area 4 (for Step 5).
+
+!! the exponent $\frac32$. | $k=8^{2/3}$. Turn the fraction over, don't divide by $\frac32$.
+
+?? Under $y=2x$ from 0 to $k$ the area is 25. $k$?
+=> $k^2=25$, $k=5$
+
+## Step 5. With sine and cosine
+
+Between two neighboring crossings of $y=1+\cos x$ and $y=1-\cos x$: $2\cos x=0$, $x=\frac\pi2$ and $\frac{3\pi}{2}$. Between them (test $x=\pi$) the second is on top: $\int_{\pi/2}^{3\pi/2}(-2\cos x)\,dx=\left[-2\sin x\right]_{\pi/2}^{3\pi/2}=2+2=4$.
+
+?? The area between $y=2+2\sin x$ and the two axes up to the first zero? (Zero at $\frac{3\pi}{2}$.)
+=> $\left[2x-2\cos x\right]_0^{3\pi/2}=3\pi+2$
+
+## Step 6. The practice sets
+
+- **Area between a curve and the x-axis:** given bounds, find the zero, find $k$.
+- **Area between two curves given end points:** top minus bottom, no equation to solve. Test one point.
+- **Area between two curves:** first the crossings.
+
+## Summary
+
+1. Draw it. Mark the corners.
+2. Top minus bottom. Bottom in parentheses.
+3. Cut where the top or the bottom changes.
+4. Take triangles away without integrating.
+5. Quadratic between two crossings: $\frac{|q|}{6}(x_2-x_1)^3$ as a check.
+
+## Check yourself
+
+1. The area between $y=6x-x^2$ and the $x$-axis?
+=> $\frac16\cdot6^3=36$
+
+2. Between $y=x^2+1$ and $y=x+3$?
+=> Crossings $-1$ and 2: $\frac{27}{6}=4.5$
+
+3. Between $y=2x^2$ and $y=x^2+9$?
+=> $\pm3$: $\frac16\cdot6^3=36$
+
+4. Between $y=\frac6x$, $y=6$ and $x=3$?
+=> $\int_1^3(6-\frac6x)dx=12-6\ln3$
+
+5. Between $y=\sqrt x$ and $y=\frac x2$?
+=> 0 and 4: $\frac{16}{3}-4=\frac43$
+
+6. Between $y=e^x$ and $y=1$ from 0 to 1?
+=> $e-2$
+
+7. Under $y=\frac{4}{x}$ from 1 to $k$ the area is 8. $k$?
+=> $4\ln k=8$, $k=e^2$
+
+8. Between $y=\sqrt x$, $y=\frac{x}{2}-\frac{3}{2}$ and the $x$-axis?
+=> The line meets the axis at 3 and the root at 9. $18-\frac{6\cdot3}{2}=9$
+
+9. Between $y=\sin x$ and $y=1$ from 0 to $\frac\pi2$?
+=> $\frac\pi2-1$
+
+10. For which regions is **one** integral with top minus bottom enough? Choose all. (a) $y=x^2$ and $y=x$ (b) $y=\sqrt x$, $y=x-2$, $x$-axis (c) $y=e^x$, $y=1$, $x=2$ (d) $y=\frac1x$, $y=x$, $x$-axis, $x=3$
+=> (a) and (c). In (b) the bottom changes, in (d) the top.
+
+11. Find the mistake. “$\int(x+3-x^2+1)\,dx$ for question 2.”
+=> The bottom needs parentheses: $x+3-(x^2+1)=x+2-x^2$.
+
+12. **Mixed review (unit 4, lesson 1).** The average height of $y=6x-x^2$ over $[0,6]$?
+=> $\frac{36}{6}=6$
+
+**Ready for the practice sets?** The exercises are **Area between a curve and the x-axis**, **Area between two curves given end points** and **Area between two curves**. If questions 1 to 7 went well, go ahead.
