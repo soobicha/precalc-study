@@ -1,0 +1,4 @@
+f=lambda x:.18*x*x+1
+q=P((0,5),(0,5.2),xt=[(2.2,'$x$'),(3.8,'$x+h$')],yt=[]).rect(2.2,0,1.6,f(3.8),'#fbe3cd',O,1.8).area(f,2.2,3.8,B,al=.45).rect(2.2,0,1.6,f(2.2),'#cfe2f5',B,1.8).f(f,K,.4,4.6,lw=3).txt(3,.85,'$m\\cdot h$',c=B,fs=17).dash((0,f(2.2)),(2.2,f(2.2)),B).dash((0,f(3.8)),(2.2,f(3.8)),O).txt(-.12,f(2.2),'$m$',c=B,ha='right',fs=16).txt(-.12,f(3.8),'$M$',c=O,ha='right',fs=16).txt(2.3,4.3,'high rectangle: $M\\cdot h$',c=O,ha='left')
+fig(1,'squeeze','The strip lies between the low and the high rectangle.',[q],w=6.6,h=4)
+fig(2,'corner','A jump of $f$ is a corner of $g$.',[P((0,4.2),(0,4),'$f$',step=1,ystep=1,xl='t').area(lambda x:1,0,2,B).area(lambda x:3,2,3.6,O).seg((0,1),(2,1),B,3).seg((2,3),(3.8,3),O,3).hole(2,1,None,c=B).pt(2,3,None,c=O),P((0,4.2),(0,7),'$g$',step=1,ystep=2).seg((0,0),(2,2),B,3).seg((2,2),(3.55,6.65),O,3).pt(2,2,'corner',c=R,dx=10,dy=-6).txt(.75,1.6,'slope 1',c=B).txt(2.35,5,'slope 3',c=O,ha='right')],w=9,h=3.4)

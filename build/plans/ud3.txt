@@ -1,0 +1,57 @@
+unit: Equations about rates. You read them, draw their slope fields, walk through them with a computer's method, and solve the two kinds that solve most real models: separable ones and the logistic one. Lessons 5 and 9 are new, the others are a second pass of Calculus 1.
+use: Epidemic curves, drug levels, survival with a hazard, gradient descent, logistic regression.
+care: Four things can stand in a question: a time, an amount, a rate, a starting value. Underline what is asked before you calculate.
+@d3-1
+can: turn a sentence into an equation | set up "in minus out" | find the level at which nothing changes
+need: c7-1: the first pass | c4-1: a derivative as a rate
+go: O S1 V1~ V2 S2 S3 S4 S5 P1 C
+slip: A rate is not an amount. A derivative must stand on the left.
+done: you write the equation for a loan with interest and payments without a model text.
+@d3-2
+can: test a function in an equation | find unknown numbers by comparing | test a curve that isn't solved for y
+need: c7-2: the first pass | the chain rule | c3-2: implicit differentiation
+go: O S1 V1~ S2 S3 S4 S5 S6 P1 C
+slip: Replace y in parentheses, or a minus gets lost.
+done: you find the straight line that solves y' = 4x − 2y + 6.
+@d3-3
+can: draw marks from an equation | use lines of equal slope | choose the equation for a field
+need: c7-3: the first pass | c1-13: vertical lines where the bottom is 0
+go: O S1 V1~ V4* S2 S3 V2 S4 V3* S5 P1 C
+slip: 0 above is horizontal, 0 below is vertical.
+done: you tell xy and x/y apart with one look at the axes.
+@d3-4
+can: tell stable from unstable levels | give the range of a solution | recognize a family from its field
+need: d3-3: slope fields | c7-4: the first pass
+go: O S1 V1 S2 V2 S3 S4 S5 P1 C
+slip: The range is on the y-axis, and the level itself is not reached.
+done: you give the range for x ≥ 0 and for all x.
+@d3-5
+can: make an Euler table | find the start value from the result | say if the estimate is too low or too high | explain what a learning rate does
+need: c4-5: the tangent as an estimate | d3-3: slope fields | d1-3: left sums
+go: O S1 S2 V1 S3 S4 / S5 S6 V2 S7 S8 P1 C
+slip: Slope times step, not the slope alone.
+done: you calculate three steps of y' = 4 − y with step 0.5 without an error.
+@d3-6
+can: sort and integrate | carry C through every step | find lost solutions | see if an equation can be separated
+need: c7-5: the first pass | d2-1: substitution | rules for e and ln
+go: O S1 V1~ S2 V3 P1* S3 S4 P2 / S5 V4 P4* S6 V2* S7 P3 P5 C
+slip: C is born when you integrate. In the exponent it becomes a factor.
+done: you find the wrong line in somebody else's solution and say why it is wrong.
+@d3-7
+can: find a value without C | choose the right sign | say where a solution ends | answer without solving for y
+need: d3-6: separation | d1-12: definite integrals
+go: O S1 V1 S2 V2~ P1 / S3 V3 S4 S5 S6 V4 S7 P2 C
+slip: The y of the point decides between plus and minus.
+done: you solve y' = 2xy² with y(0) = 1/4 and name the interval on which it lives.
+@d3-8
+can: write the solution from any start | use equal factors for equal times | get k and the half-life | solve a cooling problem
+need: d3-7: particular solutions | c7-7: the first pass
+go: O S1 V1~ V2 V3 P1 S2 S3 / S4 S5 S6 P2 C
+slip: Half of the time is not half of the way.
+done: you solve the coffee question with the gap and without k.
+@d3-9
+can: read the limit and the fastest growth | derive the S-curve with partial fractions | use the formula | explain the link to logistic regression
+need: d2-6: partial fractions | d3-4: stable levels | d3-8: exponential growth
+go: O S1 V1* V2 S2 S3 S4 V3 / S5 V4 V5 S6 V6 / S7 S8 P1 C
+slip: Only with a 1 in the bracket can you read off K.
+done: you find the limit of P(4 − P/250) in ten seconds and derive the solution on one page.

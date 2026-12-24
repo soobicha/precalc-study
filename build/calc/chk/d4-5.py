@@ -1,0 +1,2 @@
+F=lambda r,l,lo,hi,v:near(integrate(r-l,(y,lo,hi)),v)
+F(4*y-y**2,0,1,3,22/3); F(8*y/(y**2+1),0,0,3,4*log(10)); near(4*log(10),9.21,1e-3); F(exp(y),0,0,2,exp(2)-1); near(exp(2)-1,6.39,1e-3); F(2/y,0,1,3,2*log(3)); F(2-y,y**2-4,-3,2,125/6); F(9,y**2,-3,3,36); near(integrate(8-x**3,(x,0,2)),12); near(.75*16,12); F(6*y-3*y**2,0,0,2,4); F(y**2+1,0,-1,2,6); F(y+2,y**2,-1,2,4.5); F(y**2-4,2*y**2-8,-2,2,32/3); F(2*y/(y**2+1)**2,0,0,1,.5); F(exp(y),y,0,1,E-1.5); F(y+2,y**2,0,2,10/3); X=Symbol('X',positive=True); near(integrate(log(X),(X,1,exp(2))),exp(2)+1)

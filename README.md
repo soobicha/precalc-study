@@ -1,12 +1,12 @@
 # Precalc Study
 
-A study app for Khan Academy Precalculus and Calculus 1 that works on an iPad, also without a network connection.
+A study app for Khan Academy Precalculus, Calculus 1, Calculus 2 and Multivariable Calculus (Calculus 3) that works on an iPad, also without a network connection.
 
 Open it at **https://soobicha.github.io/precalc-study/**. On an iPad, open that address in Safari, tap Share, then **Add to Home Screen**. The first time it opens with a connection, it saves every file it needs, so it keeps working offline.
 
 ## What's in it
 
-- All 10 units and 89 lessons of Khan Academy Precalculus, in Khan Academy's order, and Calculus 1 unit by unit as its guides are finished (8 units, 98 lessons; a unit shows up when all of its guides exist).
+- All 10 units and 89 lessons of Khan Academy Precalculus, in Khan Academy's order, Calculus 1 (8 units, 98 lessons), Calculus 2 (6 units, 71 lessons) and Calculus 3 (5 units, 50 lessons; a unit of calculus shows up when all of its guides exist).
 - A from-scratch study guide for each lesson, with typeset math, numbered figures, answer toggles and step-by-step animations (298 in Precalculus) (Play, Back, Next).
 - The lesson's Khan Academy videos, played in the page when online, and links to its exercises and articles.
 - Unit packs, for studying with no connection: a unit's videos (with captions, a tappable transcript, speed control and resume), its review articles and practice quizzes (typeset math, tap-to-check choices, scores) and a search across every video transcript. A pack is a private file you make from your own downloads and import on the device (see below); it is not part of this repository or website.

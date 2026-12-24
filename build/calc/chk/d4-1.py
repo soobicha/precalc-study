@@ -1,0 +1,2 @@
+near(integrate(3*x**2-2*x,(x,1,3))/2,9); c=(2+sqrt(112))/6; eq(3*c**2-2*c,9); near(c,2.10,2e-3); near(integrate(cos(x),(x,-2,5)),sin(5)+sin(2)); near(integrate(sin(x),(x,-5,-1))/4,(cos(5)-cos(1))/4); near(integrate(sin(x),(x,-3,1)),cos(3)-cos(1)); near(64/8,8); near(48/6,8); near(32*(1-exp(-3))/12,2.53,2e-3); near(8*exp(-3),.40,6e-3)
+near(integrate(6*x**2-4,(x,1,4))/3,38); near(integrate(sqrt(x),(x,0,9))/9,2); near(2/(exp(2)-1),.313,1e-3); near(100*(1-exp(-2))/10,8.65,1e-3); near(2/pi,.64,6e-3); near(32/5,6.4)

@@ -1,0 +1,198 @@
+Calculus 2, unit 6, lesson 16 from scratch: calculus, one term at a time
+A power series behaves like a very long polynomial. You may differentiate and integrate it term by term. That gives you new series from old ones, exact sums, and integrals that have no antiderivative.
+
+The one idea behind the whole lesson: **inside the interval you may differentiate and integrate every term by itself. The center and the radius stay the same.**
+
+$$ f=\sum c_nx^n:\quad f'=\sum n\,c_nx^{n-1},\quad\int f=C+\sum\frac{c_n}{n+1}x^{n+1}
+
+**Where you will use this.** The bell curve $e^{-x^2}$ has no antiderivative made of usual functions. Every table of the normal distribution, and so every p-value, comes from numerical methods such as this one.
+
+@fig family | Three boxes in a row: ln(1/(1−x)), 1/(1−x), 1/(1−x)²; an arrow to the right means differentiate, to the left integrate; below each the series.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\left(\frac{x^{n+4}}{n+4}\right)'$?
+
+(b) $\int_0^2x^n\,dx$?
+
+(c) $\sum_{n=0}^\infty\left(\frac25\right)^{n+1}$?
+
+(d) $\int\frac{3}{1-3x}\,dx$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $x^{n+3}$. The $n$ is a fixed number here, only $x$ moves.
+=> (b) $\frac{2^{n+1}}{n+1}$
+=> (c) First term $\frac25$, factor $\frac25$: $\frac{2/5}{3/5}=\frac23$. Lesson 2.
+=> (d) $-\ln\lvert1-3x\rvert+C$. Note the minus.
+
+## Step 1. Integrate a series and get a number
+
+$f(x)=\sum_{n=0}^\infty\frac{n+1}{5^{n+1}}x^n$. Find $\int_0^2f(x)\,dx$.
+
+1. **Each term by itself:**
+
+$$ \int_0^2\frac{n+1}{5^{n+1}}x^n\,dx=\frac{n+1}{5^{n+1}}\cdot\frac{2^{n+1}}{n+1}=\left(\frac25\right)^{n+1}
+
+The $n+1$ cancels. That is no accident, the tasks are built this way.
+
+2. **Add:** a geometric series.
+
+$$ \sum_{n=0}^\infty\left(\frac25\right)^{n+1}=\frac{2/5}{1-2/5}=\frac23
+
+!! first term, not number in front. | For $n=0$ the first term is $\frac25$, not 1.
+
+?? The same $f$, $\int_0^1f(x)\,dx$?
+=> $\sum\left(\frac15\right)^{n+1}=\frac{1/5}{4/5}=\frac14$
+
+## Step 2. Differentiate: a high derivative at 0
+
+$f(x)=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{n+1}=x-\frac{x^3}{2}+\frac{x^5}{3}-\dots$ Find $f'''(0)$.
+
+**Way 1:** differentiate three times, then put in 0. Only the $x^3$ term leaves a number: $-\frac12\cdot3\cdot2\cdot1=-3$.
+
+**Way 2, shorter:** lesson 11 backward. The coefficient of $x^3$ is $\frac{f'''(0)}{3!}$, so
+
+$$ f'''(0)=3!\cdot\left(-\frac12\right)=-3
+
+!! the exponent decides, not the index. | The $x^3$ term belongs to $n=1$, not to $n=3$. Write out the first terms.
+
+@anim ud6l16_diff | **Watch it move: three derivatives.** | x − x³/2 + x⁵/3 loses one power at each step; after the third step only −3 has no x
+
+?? The same $f$, $f^{(5)}(0)$ and $f^{(4)}(0)$?
+=> $5!\cdot\frac13=40$, and 0, because there is no $x^4$.
+
+## Step 3. Differentiate in sigma notation
+
+$g(x)=\sum\frac{(-1)^nx^{2n+4}}{(2n)!}$. The exponent comes to the front and goes down by 1, twice:
+
+$$ g'(x)=\sum\frac{(-1)^n(2n+4)x^{2n+3}}{(2n)!}
+
+$$ g''(x)=\sum\frac{(-1)^n(2n+4)(2n+3)x^{2n+2}}{(2n)!}
+
+The sign $(-1)^n$ and the $(2n)!$ stay as they are: no $x$ in them.
+
+!! the next factor is the new exponent. | After $2n+4$ comes $2n+3$, not $2n+4$ again.
+
+?? $\sum\frac{x^{3n+2}}{n!}$, first derivative?
+=> $\sum\frac{(3n+2)x^{3n+1}}{n!}$
+
+## Step 4. From the series to the function, with a detour
+
+**Which function is $3x+\frac92x^2+9x^3+\dots$?** Not geometric. But its derivative is:
+
+$$ 3+9x+27x^2+\dots=\frac{3}{1-3x}
+
+Integrate back: $-\ln(1-3x)+C$. At $x=0$ both sides are 0, so $C=0$.
+
+$$ 3x+\frac92x^2+9x^3+\dots=-\ln(1-3x)
+
+**The other direction.** Given $\frac{1}{1+4x}=1-4x+16x^2-64x^3+\dots$ Find the series of $\frac{-4}{(1+4x)^2}$. That is the derivative of the left side, so differentiate the right side:
+
+$$ -4+32x-192x^2+\dots
+
+| Given | Wanted | Do |
+| --- | --- | --- |
+| $\frac{1}{1+ax}$ | $\ln(1+ax)$ | integrate |
+| $\frac{1}{1+x^2}$ | $\arctan x$ | integrate |
+| $\frac{1}{1-x}$ | $\frac{1}{(1-x)^2}$ | differentiate |
+
+!! which one is the derivative of which? | Test it on the **functions** first. Then do the same step on the series. The minus in $-\ln(1-3x)$ comes from the inner derivative $-3$.
+
+?? $x-\frac{x^3}{3}+\frac{x^5}{5}-\dots$?
+=> The derivative is $1-x^2+x^4-\dots=\frac{1}{1+x^2}$. So $\arctan x$.
+
+## Step 5. The ends may change
+
+$$ f(x)=\sum\frac{x^n}{n^2\,2^n},\quad f'(x)=\sum\frac{x^{n-1}}{n\,2^n},\quad f''(x)=\sum\frac{(n-1)x^{n-2}}{n\,2^n}
+
+| | radius | at $x=2$ | at $x=-2$ | interval |
+| --- | --- | --- | --- | --- |
+| $f$ | 2 | like $\frac{1}{n^2}$, in | in | $-2\le x\le2$ |
+| $f'$ | 2 | like $\frac1n$, out | in | $-2\le x<2$ |
+| $f''$ | 2 | out | out | $-2<x<2$ |
+
+Differentiating brings an $n$ to the top and makes the ends worse. Integrating makes them better. The radius never changes.
+
+@fig ends | Three number lines below each other from −2 to 2: for f both ends closed, for f′ only the left end, for f″ both open.
+
+?? $\sum x^n$ has the interval $-1<x<1$. The interval of its integral $\sum\frac{x^{n+1}}{n+1}$?
+=> $-1\le x<1$
+
+## Step 6. An integral without an antiderivative
+
+$$ e^{-x^2}=1-x^2+\frac{x^4}{2}-\frac{x^6}{6}+\dots
+
+$$ \int_0^{0.5}e^{-x^2}dx\approx0.5-\frac{0.5^3}{3}+\frac{0.5^5}{10}-\frac{0.5^7}{42}\approx0.46127
+
+The next term is about $0.000009$. By lesson 10 the first four decimals are certain.
+
+@anim ud6l16_bell | **Watch it move: four terms for the bell curve.** | The polynomials of degree 0, 2, 4 and 6 follow e^(−x²) and the area up to 0.5 goes 0.5, 0.4583, 0.4615, 0.4613
+
+?? The next term of the integral?
+=> $\frac{0.5^9}{9\cdot24}=\frac{0.5^9}{216}\approx0.000009$
+
+## Step 7. Writing a series with sigma
+
+$$ -\frac72+\frac{49}{5}-\frac{343}{8}+\dots
+
+1. **Signs:** $-,+,-$: $(-1)^n$, starting at $n=1$.
+2. **Top:** $7,49,343$: $7^n$.
+3. **Bottom:** $2,5,8$: steps of 3, so $3n+{?}$. For $n=1$ it must be 2: $3n-1$.
+
+$$ \sum_{n=1}^\infty\frac{(-1)^n7^n}{3n-1}
+
+**If the sum starts at 2:** $\sum_{n=2}^\infty a_n=\frac47-\frac{8}{10}+\frac{16}{13}-\dots$. Top: $4=(-2)^2$, $-8=(-2)^3$. Bottom: $3n+1$, because $3\cdot2+1=7$. So $a_n=\frac{(-2)^n}{3n+1}$.
+
+!! test the first **and** the second term. | One term alone fits many formulas.
+
+?? $\frac14-\frac{3}{7}+\frac{9}{10}-\dots$, starting at $n=0$?
+=> $\frac{(-3)^n}{3n+4}$
+
+## Summary
+
+| You want | Do |
+| --- | --- |
+| $\int_a^bf$ | integrate each term, then add |
+| $f^{(k)}(0)$ | $k!$ times the coefficient of $x^k$ |
+| $\ln$, $\arctan$ | integrate a geometric series |
+| $\frac{1}{(1-x)^2}$ | differentiate a geometric series |
+
+## Check yourself
+
+1. $f=\sum_{n=0}^\infty\frac{n+1}{6^{n+1}}x^n$. $\int_0^1f\,dx$?
+=> $\frac{1/6}{5/6}=\frac15$
+
+2. The same $f$, $\int_0^3f\,dx$?
+=> $\sum\left(\frac12\right)^{n+1}=1$
+
+3. $f=\sum\frac{(-1)^nx^{2n+2}}{(2n+1)!}$. $f^{(4)}(0)$?
+=> $x^2-\frac{x^4}{6}+\dots$: $4!\cdot\left(-\frac16\right)=-4$
+
+4. $f=\sum\frac{x^{2n+3}}{n!}$, second derivative in sigma notation?
+=> $\sum\frac{(2n+3)(2n+2)x^{2n+1}}{n!}$
+
+5. Which function: $5x+\frac{25}{2}x^2+\frac{125}{3}x^3+\dots$?
+=> $-\ln(1-5x)$
+
+6. Given $\frac{4x^3}{1+x^4}=4x^3-4x^7+4x^{11}-\dots$ The series of $\ln(1+x^4)$?
+=> $x^4-\frac{x^8}{2}+\frac{x^{12}}{3}-\dots$
+
+7. Given $\frac{1}{1-2x}=1+2x+4x^2+8x^3+\dots$ The series of $\frac{2}{(1-2x)^2}$?
+=> $2+8x+24x^2+\dots$
+
+8. $\sum_{n=1}^\infty nx^{n-1}=\frac{1}{(1-x)^2}$. Use $x=\frac13$ to find $\sum_{n=1}^\infty\frac{n}{3^{n-1}}$.
+=> $\frac{1}{(2/3)^2}=\frac94$
+
+9. $\frac{2}{3}+\frac{4}{8}+\frac{8}{13}+\dots$ with sigma, from $n=1$?
+=> $\sum\frac{2^n}{5n-2}$
+
+10. $f=\sum\frac{x^n}{n\,4^n}$. What is true for $f'$? Choose all. (a) radius 4 (b) center 0 (c) $x=-4$ belongs to it (d) $x=4$ belongs to it
+=> (a) and (b). $f'=\sum\frac{x^{n-1}}{4^n}$ is geometric, both ends out.
+
+11. Find the mistake. “$f=x-\frac{x^3}{2}$, so $f'''(0)=-\frac12$.”
+=> $-\frac12$ is the coefficient. Times $3!$: $-3$.
+
+12. **Mixed review (unit 6, lesson 15).** Which function is $\sum\frac{(-1)^nx^{n}}{n!}$?
+=> $e^{-x}$
+
+**Ready for the practice sets?** The exercises are **Integrate & differentiate power series** and **Integrals & derivatives of functions with known power series**. If questions 1 to 7 went well, go ahead. Then **Quiz 3** covers lessons 10 to 16.

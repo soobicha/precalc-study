@@ -1,0 +1,10 @@
+c=P((0,15),(-.1,4.3),axes=False)
+for x,t,s,cl in((.1,'$-\\ln(1-x)$','$x+\\frac{x^2}{2}+\\frac{x^3}{3}+\\dots$',B),(5.35,'$\\frac{1}{1-x}$','$1+x+x^2+\\dots$',G),(10.6,'$\\frac{1}{(1-x)^2}$','$1+2x+3x^2+\\dots$',O)): c.rect(x,1.0,4.3,2.1,'white',cl,2.2).txt(x+2.15,2.45,t,c=cl,fs=20).txt(x+2.15,1.5,s,fs=16)
+for x in(4.45,9.7): c.arr((x,2.5),(x+.85,2.5),K,2).arr((x+.85,1.6),(x,1.6),D,2)
+c.txt(7.5,3.7,'to the right: differentiate',fs=15).txt(7.5,.4,'to the left: integrate',c=D,fs=15)
+fig(1,'family','One geometric series and its two neighbors.',[c],w=10.6,h=3.6)
+p=P((-3.9,3.4),(-.7,3.2),axes=False)
+for y,l,a,b in((2.5,'$f$',1,1),(1.3,"$f'$",1,0),(.1,"$f''$",0,0)):
+    p.arr((-2.9,y),(2.9,y),D,1.5,True,ms=11).seg((-2,y),(2,y),G,6).txt(-3.4,y,l,fs=19); (p.pt if a else p.hole)(-2,y,None,G,ms=13); (p.pt if b else p.hole)(2,y,None,G,ms=13)
+    p.txt(-2,y-.42,'$-2$',fs=14).txt(2,y-.42,'2',fs=14)
+fig(2,'ends','The same radius, but each derivative can lose an end.',[p],w=6.8,h=3.6)

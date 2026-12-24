@@ -1,0 +1,111 @@
+unit: Sums with endlessly many terms. First you decide if a sum exists at all (lessons 1 to 10), then you write functions as endless polynomials (lessons 11 to 16). Lessons 17 and 18 show exact sums and proofs. All of it is new, it was not in Calculus 1.
+use: Discounted rewards in reinforcement learning, drug levels, how a chip calculates sine and e to the x, error guarantees and the language of proofs in papers.
+care: Say for each statement if it is about the terms or about the sums. And ask for every test what it can not say.
+@d6-1
+can: find the limit of a sequence | read a sum of the first terms from a formula | get one term from two partial sums | find the sum of a series as a limit
+need: limits at infinity | sigma notation from d1-4
+go: O S1 V1 S2 V2 P1 / S3 V3 S4 V4 V5 P2 / S5 V6 S6 P3 C
+slip: The terms and the sums are two different lists.
+done: you can say for a given formula if it describes the terms or the partial sums, and what follows.
+@d6-2
+can: find the first term and the factor | decide if a geometric series converges | find the sum, also if it starts later | solve the ball, the dose and the repeating decimal
+need: d6-1: partial sums | exponent rules
+go: O S1 S2 V1 V2 P2 / S3 S4 V5 P1 / S5 V3 V4 S6 C
+slip: The formula also gives a number when there is no sum. Check the factor first.
+done: you find the sum of a series that starts at 1 without using the number in front by mistake.
+@d6-3
+can: use the limit of the terms as a first test | say when the test is inconclusive | judge a given conclusion as true or false
+need: d6-1: limits of sequences
+go: O S1 V1 S2 S3 S4 S5 P1 C
+slip: Terms that go to 0 prove nothing.
+done: you name two series whose terms go to 0, one that converges and one that diverges.
+@d6-4
+can: check the three conditions | set up the integral as a limit | conclude for the series | explain it with bars and a curve
+need: d2-7: improper integrals | u-substitution
+go: O S1 V1 S2 S3 V2 S4 S5 P1 C
+slip: The integral decides yes or no. It is not the sum.
+done: you draw the bars above and below the curve and say what each picture proves.
+@d6-5
+can: read the exponent p from roots and fractions | decide if a p-series converges | tell a p-series from a geometric series
+need: d6-4: the integral test | roots as powers
+go: O S1 V1 S2 P2 S3 V2 S4 S5 P1 C
+slip: The border 1 itself diverges.
+done: you sort six series into p-series and geometric series and give the verdict for each.
+@d6-6
+can: compare two series term by term | say when a comparison is inconclusive | find the partner for the limit comparison | explain why the harmonic series diverges
+need: d6-2: geometric series | d6-5: p-series
+go: O S1 V1 S2 V2 P1 / S3 V3 S4 V4 P2 S5 V5 S6 C
+slip: A larger bottom makes a smaller fraction.
+done: you find the partner of a fraction from its fastest pieces and use both tests correctly.
+@d6-7
+can: separate sign and size | use the alternating series test | find all p for which such a series converges
+need: d6-3: the limit of the terms | d6-5: p-series
+go: O S1 S2 V1 S3 S4 V2 S5 P1 C
+slip: Alternating is not enough. The sizes must go to 0.
+done: you explain with steps on a line why the sums settle.
+@d6-8
+can: find the limit of the ratio of neighbors | draw the conclusion, also when it is inconclusive | see quickly what each piece adds to the limit
+need: d6-2: geometric series | factorials
+go: O S1 V1 S2 S3 S4 S5 P1 C
+slip: Replace every n, also in the exponent.
+done: you see the limit for a mix of powers, exponentials and factorials without writing much.
+@d6-9
+can: tell absolute, conditional and divergent apart | test a series with and without its signs | choose the right test for each half
+need: d6-7: alternating series | d6-6: comparison | d6-8: ratio test
+go: O S1 V1 S2 S3 S4 S5 P1 C
+slip: Without signs is a question about another series, not about yours.
+done: you give one example for each of the three words.
+@d6-10
+can: bound the error of a partial sum | say if it is too large or too small | find the number of terms for a given error
+need: d6-7: alternating series
+go: O S1 V1 S2 S3 S4 V2 S5 P1 C
+slip: N plus 1 is the first missing term. You add N terms.
+done: you find the number of terms and explain the minus 1 at the end.
+@d6-11
+can: build a Taylor polynomial from a function | build it from given values | find one single coefficient | say where it is good
+need: derivatives of powers, roots, e and ln | c4-6: tangent line as an approximation
+go: O S1 V1 V2 / S2 V3 S3 S4 V4 V5 P1 S5 V6 C
+slip: Divide by the factorial, and write x minus the center.
+done: you write the polynomial of degree 2 for a root without looking at the formula.
+@d6-12
+can: name every letter of the error bound | choose M for sine, e to the x and ln x | find the least degree for a given error
+need: d6-11: Taylor polynomials | factorials
+go: O S1 V1 S2 V2* / S3 V3 S4 V4 S5 P1 C
+slip: Three times n plus 1, but the answer is n.
+done: you find the least degree for a cosine and say where M comes from.
+@d6-13
+can: name center and radius | find the open interval with the ratio test | test both ends | write the interval of convergence
+need: d6-8: ratio test | d6-5 and d6-7: what happens at the ends
+go: O S1 V1 S2 V2 S3 S4 S5 P1 C
+slip: The two ends always need their own test.
+done: you find an interval with one closed and one open end and give a reason for each.
+@d6-14
+can: write a fraction as a geometric series | find the function behind a geometric series | get arctan and ln by integrating | say for which x it holds
+need: d6-2: geometric series | d1-8: integrals with arctan
+go: O S1 V1 S2 V5 S3 V2 P1 / S4 V3 V4 S5 C
+slip: One minus the factor. A plus below means a negative factor.
+done: you turn a fraction with a 3 or a 4 at the bottom into a series and give its interval.
+@d6-15
+can: write the three series from memory | get new series by replacing x | recognize a function from its series | find the value of a series of numbers
+need: d6-11: Maclaurin polynomials | special values of sine and cosine
+go: O S1 V1 V2 V3 / S2 V4 S3 V6 S4 V5 P1 / V7 S5 V8* C
+slip: Everything that replaces x gets the power, also the number in front.
+done: you write sine, cosine and e to the x as series and find x squared times sine of 3x from them.
+@d6-16
+can: integrate and differentiate a series term by term | read a high derivative at 0 | get from a series to its function and back | write a series with sigma
+need: d6-14 and d6-15: known series | d6-13: intervals of convergence
+go: O S1 V1 S2 V2 S3 P1 / S4 V3 P2 S5 V4 S6 S7 V5 V6 C
+slip: A coefficient is not a derivative. The factorial lies between them.
+done: you find a function by differentiating its series first, and you check the constant.
+@d6-17
+can: split terms into differences | write out a partial sum and cancel | say what stays when the gap is 2 | show that a series diverges by its partial sums
+need: d2-5: partial fractions | d6-1: partial sums
+go: O S1 S2 V1 S3 S4 V2 C
+slip: Write out four pairs before you cancel.
+done: you find the sum of a series with a gap of 2 and test it with a few terms.
+@d6-18
+can: say what a limit means with epsilon and M | prove a simple limit | derive both geometric formulas | explain the p-series rule
+need: d6-1, d6-2 and d6-5
+go: O S1 V1 S2 V2 S3 V3 / V4 V5 S4 V6 S5 C
+slip: First epsilon is given, then you choose M.
+done: you prove one limit in three lines and explain each line.

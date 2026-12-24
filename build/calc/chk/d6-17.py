@@ -1,0 +1,3 @@
+s_=lambda f,N,a=1:sum(f(Rational(k)) for k in range(a,N+1)); n=Symbol("n",positive=True)
+R=Rational; T=lambda f,a:summation(f,(k,a,oo)); k=Symbol('k',integer=True,positive=True)
+eq(T(1/(k*(k+1)),1),1); eq(s_(lambda q:1/(q*(q+1)),99),R(99,100)); near(float(s_(lambda q:4/((2*q-1)*(2*q+1)),20000,3)),.4,1e-3); eq(apart(4/((2*n-1)*(2*n+1)),n),2/(2*n-1)-2/(2*n+1)); eq(T(3/((k+1)*(k+2)),2),1); near(float(s_(lambda q:2/(q*(q+2)),5000)),1.5,1e-3); near(float(s_(lambda q:3/(q*(q+3)),5000)),11/6,1e-3); eq(T(6/((k+1)*(k+2)),1),3); eq(T(1/(k*(k+1)),4),R(1,4)); near(float(s_(lambda q:1/((2*q-1)*(2*q+1)),5000)),.5,1e-3); near(exp(-1),.368,1e-3); near(float(s_(lambda q:2/(q*q-1),5000,2)),1.5,1e-3); near(cos(1)-1,-.460,1e-3); eq(s_(lambda q:1/(q*(q+1)),3),R(3,4))

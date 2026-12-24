@@ -874,6 +874,295 @@
 "uc8l13_back",
 "uc8l13_dist"
 ],
+"d1-1": [
+"ud1l1_fill",
+"ud1l1_ward"
+],
+"d1-2": [
+"ud1l2_slide",
+"ud1l2_err"
+],
+"d1-3": [
+"ud1l3_shift",
+"ud1l3_stairs"
+],
+"d1-4": [
+"ud1l4_walk",
+"ud1l4_n"
+],
+"d1-5": [
+"ud1l5_read",
+"ud1l5_limit"
+],
+"d1-6": [
+"ud1l6_sweep",
+"ud1l6_chain"
+],
+"d1-7": [
+"ud1l7_trace",
+"ud1l7_reason"
+],
+"d1-8": [
+"ud1l8_flip",
+"ud1l8_window"
+],
+"d1-9": [
+"ud1l9_tele",
+"ud1l9_family"
+],
+"d1-10": [
+"ud1l10_step",
+"ud1l10_split"
+],
+"d1-11": [
+"ud1l11_slope",
+"ud1l11_grow"
+],
+"d1-12": [
+"ud1l12_auc",
+"ud1l12_fold"
+],
+"d1-13": [
+"ud1l13_squeeze",
+"ud1l13_two"
+],
+"d2-1": [
+"ud2l1_strips",
+"ud2l1_two"
+],
+"d2-2": [
+"ud2l2_div",
+"ud2l2_square"
+],
+"d2-3": [
+"ud2l3_split",
+"ud2l3_half"
+],
+"d2-4": [
+"ud2l4_tri",
+"ud2l4_sector"
+],
+"d2-5": [
+"ud2l5_rect",
+"ud2l5_tab"
+],
+"d2-6": [
+"ud2l6_cover",
+"ud2l6_logit"
+],
+"d2-7": [
+"ud2l7_run",
+"ud2l7_mean"
+],
+"d3-1": [
+"ud3l1_coffee",
+"ud3l1_tank"
+],
+"d3-2": [
+"ud3l2_test",
+"ud3l2_C"
+],
+"d3-3": [
+"ud3l3_iso",
+"ud3l3_circle"
+],
+"d3-4": [
+"ud3l4_marbles",
+"ud3l4_bell"
+],
+"d3-5": [
+"ud3l5_walk",
+"ud3l5_half",
+"ud3l5_rate"
+],
+"d3-6": [
+"ud3l6_C",
+"ud3l6_const"
+],
+"d3-7": [
+"ud3l7_blow",
+"ud3l7_pick"
+],
+"d3-8": [
+"ud3l8_factor",
+"ud3l8_log"
+],
+"d3-9": [
+"ud3l9_starts",
+"ud3l9_two",
+"ud3l9_logit"
+],
+"d4-1": [
+"ud4l1_mvt",
+"ud4l1_join"
+],
+"d4-2": [
+"ud4l2_walk",
+"ud4l2_speed"
+],
+"d4-3": [
+"ud4l3_words",
+"ud4l3_inout"
+],
+"d4-4": [
+"ud4l4_split",
+"ud4l4_k"
+],
+"d4-5": [
+"ud4l5_log",
+"ud4l5_choose"
+],
+"d4-6": [
+"ud4l6_abs",
+"ud4l6_find"
+],
+"d4-7": [
+"ud4l7_slices",
+"ud4l7_turn"
+],
+"d4-8": [
+"ud4l8_factor",
+"ud4l8_dome"
+],
+"d4-9": [
+"ud4l9_ball",
+"ud4l9_horn"
+],
+"d4-10": [
+"ud4l10_disc",
+"ud4l10_axis"
+],
+"d4-11": [
+"ud4l11_ring",
+"ud4l11_bead"
+],
+"d4-12": [
+"ud4l12_ring",
+"ud4l12_side"
+],
+"d4-13": [
+"ud4l13_pieces",
+"ud4l13_factor",
+"ud4l13_sine"
+],
+"d4-14": [
+"ud4l14_motion",
+"ud4l14_museum"
+],
+"d5-1": [
+"ud5l1_boat",
+"ud5l1_loop"
+],
+"d5-2": [
+"ud5l2_twice",
+"ud5l2_loop"
+],
+"d5-3": [
+"ud5l3_twice",
+"ud5l3_wheel"
+],
+"d5-4": [
+"ud5l4_limit",
+"ud5l4_va"
+],
+"d5-5": [
+"ud5l5_speed",
+"ud5l5_bug",
+"ud5l5_two"
+],
+"d5-6": [
+"ud5l6_draw",
+"ud5l6_tan"
+],
+"d5-7": [
+"ud5l7_fan",
+"ud5l7_neg"
+],
+"d5-8": [
+"ud5l8_minus",
+"ud5l8_plus"
+],
+"d5-9": [
+"ud5l9_heart",
+"ud5l9_step"
+],
+"d5-10": [
+"ud5l10_sweep",
+"ud5l10_between"
+],
+"d6-1": [
+"ud6l1_race",
+"ud6l1_stack"
+],
+"d6-2": [
+"ud6l2_square",
+"ud6l2_dose"
+],
+"d6-3": [
+"ud6l3_towers",
+"ud6l3_cos"
+],
+"d6-4": [
+"ud6l4_shift",
+"ud6l4_area"
+],
+"d6-5": [
+"ud6l5_ten",
+"ud6l5_p"
+],
+"d6-6": [
+"ud6l6_ratio",
+"ud6l6_oresme"
+],
+"d6-7": [
+"ud6l7_walk",
+"ud6l7_base"
+],
+"d6-8": [
+"ud6l8_settle",
+"ud6l8_three"
+],
+"d6-9": [
+"ud6l9_two",
+"ud6l9_order"
+],
+"d6-10": [
+"ud6l10_trap",
+"ud6l10_need"
+],
+"d6-11": [
+"ud6l11_match",
+"ud6l11_ln"
+],
+"d6-12": [
+"ud6l12_bound",
+"ud6l12_ladder"
+],
+"d6-13": [
+"ud6l13_walk",
+"ud6l13_ends"
+],
+"d6-14": [
+"ud6l14_poly",
+"ud6l14_pi"
+],
+"d6-15": [
+"ud6l15_wave",
+"ud6l15_sum",
+"ud6l15_euler"
+],
+"d6-16": [
+"ud6l16_diff",
+"ud6l16_bell"
+],
+"d6-17": [
+"ud6l17_fold",
+"ud6l17_jump"
+],
+"d6-18": [
+"ud6l18_band",
+"ud6l18_squeeze"
+],
 "m1-1": [
 "um1l1_views"
 ],

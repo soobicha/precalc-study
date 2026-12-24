@@ -1,0 +1,45 @@
+unit: The toolbox for integrals that no table contains. Three tools you know from Calculus 1 and use again here: substitution, algebra on fractions, trig identities. Four are new: triangles under roots, integration by parts, partial fractions, and areas without an end.
+use: Densities, mean survival times, the logit, and most derivations in machine learning papers use substitution or integration by parts.
+care: Choosing the tool is harder than using it. Before you write anything, ask: is the derivative of the inside there? Is it a product? Is it a fraction?
+@d2-1
+can: name u at once | repair a missing number and see when a missing x can't be repaired | translate bounds
+need: c6-13: substitution | c3-1: the chain rule | d1-11: the table of integrals
+go: O S1 V1~ V3 V4 P1* P2 S2 V2~ S3 S4 V5 V6 P3* P4 / S5 V7 V8~ P5* S6 V10 V9* V11* S7 P6 C
+slip: With new bounds use the new letter, and with the old letter the old bounds. Never mix.
+done: you find a definite integral by substitution in four lines, without going back to x.
+@d2-2
+can: divide before integrating | complete the square and get arctan or arcsin | decide which way fits a fraction
+need: d2-1: substitution | c3-6: inverse trig derivatives | c6-14: the first pass
+go: O S1 V1 S2 P1 / S3 V2 S4 S5 S6 P2 C
+slip: arctan has 1/a in front, arcsin has nothing in front.
+done: you split a fraction into a logarithm and an arctangent.
+@d2-3
+can: integrate odd powers of sine and cosine | halve even powers | integrate powers of the tangent
+need: d2-1: substitution | the Pythagorean identity
+go: O S1 V1 S2 V2 S3 V3 S4 S5 P1 C
+slip: Odd power: split one off. Only even powers: double angle.
+done: you give the area under cos² over a full wave without calculating.
+@d2-4
+can: choose sine, tangent or secant from the form of the root | carry out the substitution with dx and bounds | go back to x with a triangle
+need: d2-3: trig integrals | SOH CAH TOA | c3-6: inverse trig functions
+go: O S1 V1 S2 V2 V3* S3 S4 V6 / V7* S5 S6 S7 V4 V5 V8* S8 P1 C
+slip: Three things change: the root, dx and the bounds. And put the finger on the angle before you read a side.
+done: you draw the triangle for x = 5 tan θ and read all six ratios from it.
+@d2-5
+can: choose u with LIATE | do one or two rounds of parts | solve for an integral that comes back
+need: c2-10: the product rule | d1-11: the table of integrals
+go: O S1 V1 S2 V2 S3 S4 V3 S5 V4 / S6 V5 P1 S7 V6 S8 P2 P3* P4* C
+slip: Minus a minus. Put the last integral in parentheses.
+done: you integrate x² cos x with the table and ln x without it.
+@d2-6
+can: take a fraction with two linear factors apart | find the numbers by covering up | integrate with a number in front of x
+need: factoring | d2-1: substitution with a straight line inside | d2-2: when to divide first
+go: O S1 S2 V1 S3 S4 S5 S6 S7 P1 C
+slip: The zero of x + 2 is −2. And 1/(2x + 1) gives one half of a logarithm.
+done: you take a fraction apart and test it with x = 0 in two minutes.
+@d2-7
+can: calculate areas with infinite bounds | handle a spike at the edge or inside | say which powers converge
+need: c1-15: limits at infinity | d2-1: substitution | d1-12: definite integrals
+go: O S1 V1 V2 S2 S3 S4 S5 S6 V3 / S7 P1 P2* C
+slip: Going to 0 is not enough. And look for a zero of the bottom between the bounds.
+done: you explain why 1/x² has the area 1 and 1/x has not.

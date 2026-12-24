@@ -1,0 +1,179 @@
+Calculus 2, unit 6, lesson 15 from scratch: three series worth knowing by heart
+For $e^x$, $\sin x$ and $\cos x$ the Taylor polynomials get better and better, for every $x$, without a wall. With endlessly many terms they **are** the function. Learn these three, and you get dozens of others by replacing the $x$.
+
+The one idea behind the whole lesson: **learn three series. Then replace, multiply or read them backward.**
+
+$$ e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots=\sum_{n=0}^\infty\frac{x^n}{n!}
+
+$$ \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!}
+
+$$ \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!}
+
+**Where you will use this.** Language models use sines and cosines to mark the position of a word, and $e^x$ to turn scores into probabilities. The chips calculate both with short polynomials of this kind.
+
+@fig sines | sin x between −7 and 7 with its Maclaurin polynomials of degree 1, 3, 5 and 9: each one leaves the wave a little later.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) The first four derivatives of $\sin x$?
+
+(b) $\left(x^2\right)^3$ and $x^2\cdot x^3$?
+
+(c) $\sin\pi$ and $\cos\frac\pi3$?
+
+(d) $e^{\ln5}$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $\cos x,\ -\sin x,\ -\cos x,\ \sin x$. Then again from the start.
+=> (b) $x^6$ and $x^5$. Power of a power: multiply. Product: add.
+=> (c) 0 and $\frac12$. Precalculus, unit 2.
+=> (d) 5
+
+## Step 1. Where they come from
+
+Put the center 0 into the derivatives:
+
+| | $f$ | $f'$ | $f''$ | $f'''$ | $f^{(4)}$ |
+| --- | --- | --- | --- | --- | --- |
+| $e^x$ | 1 | 1 | 1 | 1 | 1 |
+| $\sin x$ | 0 | 1 | 0 | $-1$ | 0 |
+| $\cos x$ | 1 | 0 | $-1$ | 0 | 1 |
+
+Divide by $k!$ and you have the coefficients.
+
+**How to remember them:** sine is an **odd** function and has only odd powers. Cosine is **even** and has only even powers. $e^x$ has all of them, all with plus. The factorial is always the same number as the power.
+
+By the ratio test all three converge for **every** $x$: there is a factorial below.
+
+@anim ud6l15_wave | **Watch it move: the wave is caught.** | Maclaurin polynomials of sin x with degree 1, 3, 5, 9 and 13 hug the wave farther and farther out
+
+!! $x$ in radians. | $\sin1\approx1-\frac16+\frac{1}{120}\approx0.842$. That is the sine of 1 radian (about 57°), not of 1°.
+
+?? Which series has the term $-\frac{x^6}{6!}$?
+=> Cosine: even power, and $6=2\cdot3$ with $(-1)^3$.
+
+## Step 2. Replace the x
+
+**$e^{-x^2}$:** put $-x^2$ in the place of $x$, with parentheses:
+
+$$ 1+(-x^2)+\frac{(-x^2)^2}{2!}+\frac{(-x^2)^3}{3!}+\dots=1-x^2+\frac{x^4}{2}-\frac{x^6}{6}+\dots
+
+**$x^2\sin(3x)$:** first replace, then multiply every term by $x^2$:
+
+$$ \sin(3x)=3x-\frac{27x^3}{6}+\frac{243x^5}{120}-\dots
+
+$$ x^2\sin(3x)=3x^3-\frac92x^5+\frac{81}{40}x^7-\dots
+
+By derivatives this would take pages.
+
+!! the 3 gets the power too. | $(3x)^3=27x^3$, not $3x^3$.
+
+?? The first three terms of $\cos(2x)$?
+=> $1-\frac{4x^2}{2}+\frac{16x^4}{24}=1-2x^2+\frac23x^4$
+
+## Step 3. Recognize: which function is it?
+
+$$ \sum_{n=0}^\infty\frac{(-1)^nx^{2n+3}}{(2n+1)!}
+
+1. **Write out three terms:** $x^3-\frac{x^5}{3!}+\frac{x^7}{5!}-\dots$
+2. **Factorials 1, 3, 5:** sine. **2, 4, 6:** cosine. **All:** $e$.
+3. **The powers are too large by 2:** take out $x^2$.
+
+$$ x^2\left(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\right)=x^2\sin x
+
+| Look at | tells you |
+| --- | --- |
+| the factorials | which function |
+| the step from power to power | what stands in the place of $x$ |
+| the first power | the factor in front |
+
+Example for the second line: $\sum\frac{(-1)^nx^{6n}}{(2n)!}$. The factorials say cosine. The powers go in steps of 6 instead of 2, so $x^3$ is inside: $\cos(x^3)$.
+
+@fig detect | Three clues to a series: the factorials name the function, the step between powers shows what is inside, the first power shows the factor in front.
+
+?? $\sum_{n=0}^\infty\frac{x^{n+4}}{n!}$?
+=> $x^4e^x$
+
+## Step 4. Find a number
+
+A series full of numbers is a function at one place.
+
+$$ 1-\frac{(\pi/3)^2}{2!}+\frac{(\pi/3)^4}{4!}-\dots=\cos\frac\pi3=\frac12
+
+$f(x)=\sum\frac{x^{3n}}{n!}$. Find $f(\sqrt[3]{\ln5})$. It is $e^{x^3}$, and $x^3=\ln5$:
+
+$$ f\left(\sqrt[3]{\ln5}\right)=e^{\ln5}=5
+
+@anim ud6l15_sum | **Watch it move: ten steps to e².** | The terms 2ⁿ/n! stack up: 1, 3, 5, 6.33, 7, … and stop at 7.389
+
+!! don't add, recognize. | If you begin to calculate with $\pi^4$, you are on the wrong path.
+
+?? $1+\ln3+\frac{(\ln3)^2}{2!}+\dots$?
+=> $e^{\ln3}=3$
+
+## Step 5. Euler's formula
+
+Put $ix$ into the series of $e$, with $i^2=-1$. The powers of $i$ go round: $i,-1,-i,1$.
+
+$$ e^{ix}=1+ix-\frac{x^2}{2!}-i\frac{x^3}{3!}+\frac{x^4}{4!}+\dots
+
+Sort the terms without $i$ and those with $i$:
+
+$$ e^{ix}=\cos x+i\sin x
+
+So $e^{ix}$ is the point on the **unit circle** at the angle $x$: cosine to the right, sine up. For $x=\pi$ you are at $-1$:
+
+$$ e^{i\pi}+1=0
+
+@anim ud6l15_euler | **Watch it move: endless steps to the circle.** | The terms of e^(ix) for x = π as arrows, each turned by 90° and shorter after a while, end at −1
+
+?? $e^{i\pi/2}$?
+=> $\cos\frac\pi2+i\sin\frac\pi2=i$
+
+## Summary
+
+| Function | Powers | Signs | Factorials |
+| --- | --- | --- | --- |
+| $e^x$ | all | all plus | same as the power |
+| $\sin x$ | odd | change | same as the power |
+| $\cos x$ | even | change | same as the power |
+
+## Check yourself
+
+1. The first three terms of $e^{4x}$?
+=> $1+4x+8x^2$
+
+2. The first three terms of $\sin(x^2)$?
+=> $x^2-\frac{x^6}{6}+\frac{x^{10}}{120}$
+
+3. The first three terms of $x\cos x$?
+=> $x-\frac{x^3}{2}+\frac{x^5}{24}$
+
+4. $\frac\pi2-\frac{(\pi/2)^3}{3!}+\frac{(\pi/2)^5}{5!}-\dots$?
+=> $\sin\frac\pi2=1$
+
+5. $\sum\frac{(-1)^nx^{8n}}{(2n)!}$: which function?
+=> $\cos(x^4)$
+
+6. $\sum\frac{(-1)^nx^{2n+2}}{(2n)!}$: which function?
+=> $x^2\cos x$
+
+7. $f(x)=\sum\frac{x^{4n}}{n!}$. $f(\sqrt[4]{\ln7})$?
+=> $e^{x^4}$, so 7.
+
+8. The derivative of the sine series, term by term?
+=> $1-\frac{3x^2}{3!}+\frac{5x^4}{5!}=1-\frac{x^2}{2!}+\frac{x^4}{4!}$: the cosine.
+
+9. $1-2+\frac{2^2}{2!}-\frac{2^3}{3!}+\dots$?
+=> $e^{-2}\approx0.135$
+
+10. Which have only even powers? Choose all. (a) $\cos(3x)$ (b) $x\sin x$ (c) $e^x$ (d) $e^{x^2}$
+=> (a), (b) and (d). In (b) odd times odd is even.
+
+11. Find the mistake. “$\cos(x^3)=1-\frac{x^5}{2!}+\dots$”
+=> $(x^3)^2=x^6$
+
+12. **Mixed review (unit 6, lesson 14).** The series of $\frac{1}{1+3x}$?
+=> $1-3x+9x^2-\dots$ for $\lvert x\rvert<\frac13$
+
+**Ready for the practice set?** The exercise is **Maclaurin series of sin(x), cos(x), and eˣ**. If questions 1 to 7 went well, go ahead.

@@ -1,0 +1,3 @@
+A_=lambda r,a,b:integrate(expand(r**2),(x,a,b))/2
+near(A_(4+0*x,0,pi/8),pi); near(A_(2*sin(x),0,pi),pi); near(A_(1+cos(x),0,2*pi),3*pi/2); near(3*pi/2,4.71,1e-3); near(A_(4*cos(3*x),-pi/6,pi/6),4*pi/3); near(A_(x+1,pi/2,pi),9.01,1e-3); near(pi**3/6,5.17,1e-3); near(A_(1+2*cos(x),2*pi/3,4*pi/3),pi-3*sqrt(3)/2,1e-9); near(pi-3*sqrt(3)/2,.544,1e-3); eq(expand((2+3*sin(x))**2/2),2+6*sin(x)+9*sin(x)**2/2)
+near(A_(3+0*x,0,pi/2),9*pi/4); near((E**2-1)/4,1.60,2e-3); near(integrate(sin(x),(x,0,pi))/2,1); near(A_(10*cos(x),-pi/2,pi/2),25*pi); near(A_(2-2*sin(x),0,2*pi),6*pi); near(A_(sin(2*x),0,pi/2),pi/8)

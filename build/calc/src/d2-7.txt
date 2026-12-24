@@ -1,0 +1,170 @@
+Calculus 2, unit 2, lesson 7 from scratch: areas without an end
+This lesson is new. What is the area under $\frac{1}{x^2}$ from 1 to infinity? The region never ends, but its area is exactly 1. Under $\frac1x$ the area is infinite. You learn to tell the two cases apart. This is also the first step toward infinite series in unit 6.
+
+The one idea behind the whole lesson: **you can't put infinity into a formula. Stop at $b$, calculate, and then let $b$ grow.**
+
+**Where you will use this.** Every probability density runs to infinity and has the total area 1. The mean survival time $\int_0^\infty S(t)\,dt$ is such an integral, too. And some distributions with heavy tails have **no** mean, because the integral diverges.
+
+@fig two | Left 1/x² from 1 on, area 1 in total. Right 1/x from 1 on, area without limit. The two curves look alike.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\int\frac{1}{x^2}\,dx$? And $\int\frac{1}{\sqrt x}\,dx$?
+
+(b) $\lim_{b\to\infty}\frac1b$? And $\lim_{b\to\infty}\ln b$?
+
+(c) $\lim_{b\to\infty}e^{-b}$?
+
+(d) $\lim_{b\to\infty}\arctan b$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $-\frac1x+C$ and $2\sqrt x+C$
+=> (b) 0, and $\infty$. The logarithm grows slowly, but without end.
+=> (c) 0
+=> (d) $\frac\pi2$. The angle comes close to a quarter turn. Calculus 1, lesson 1.15.
+
+## Step 1. Stop at b, then let b grow
+
+$$ \int_1^\infty\frac{1}{x^2}\,dx=\lim_{b\to\infty}\int_1^b\frac{1}{x^2}\,dx=\lim_{b\to\infty}\left[-\frac1x\right]_1^b=\lim_{b\to\infty}\left(1-\frac1b\right)=1
+
+The limit exists. We say the integral **converges**, and its value is 1. Now the neighbor:
+
+$$ \int_1^\infty\frac1x\,dx=\lim_{b\to\infty}\left(\ln b-\ln1\right)=\infty
+
+No finite limit. The integral **diverges**.
+
+| $b$ | 10 | 100 | 1000 | 1,000,000 |
+| --- | --- | --- | --- | --- |
+| $\int_1^b\frac{1}{x^2}dx$ | 0.9 | 0.99 | 0.999 | 0.999999 |
+| $\int_1^b\frac1xdx$ | 2.30 | 4.61 | 6.91 | 13.82 |
+
+@anim ud2l7_run | **Watch it move: b runs to the right.** | The edge b moves from 1 to 20 under both curves; the area under 1/x² gets close to 1, the area under 1/x passes 1, 2 and 3
+
+!! a height of 0 at the end is not enough. | Both curves go to 0. That is necessary, but not enough. It depends on **how fast**. The same trap waits in unit 6 for series.
+
+?? $\int_2^\infty\frac{6}{x^2}\,dx$?
+=> $\lim\left(-\frac6b+3\right)=3$
+
+## Step 2. Which powers converge?
+
+For $\int_1^\infty\frac{1}{x^p}\,dx$ with $p\neq1$ the antiderivative is $\frac{x^{1-p}}{1-p}$. If $p>1$, the power is negative and the term goes to 0. If $p<1$, it grows.
+
+| $p$ | $\int_1^\infty\frac{1}{x^p}\,dx$ |
+| --- | --- |
+| $p>1$ | converges, value $\frac{1}{p-1}$ |
+| $p=1$ | diverges |
+| $p<1$ | diverges |
+
+So $\frac{1}{x^{1.01}}$ converges (value 100) and $\frac{1}{\sqrt x}$ diverges ($p=\frac12$).
+
+?? $\int_1^\infty\frac{1}{x^4}\,dx$? And $\int_1^\infty\frac{1}{\sqrt[3]{x}}\,dx$?
+=> $\frac13$. The second diverges, because $p=\frac13$.
+
+## Step 3. e to the minus x, and the mean survival time
+
+$$ \int_0^\infty e^{-x}\,dx=\lim_{b\to\infty}\left(1-e^{-b}\right)=1
+
+A survival curve $S(t)=e^{-0.2t}$ (time in years) has the area $\int_0^\infty e^{-0.2t}\,dt=\frac{1}{0.2}=5$. That is the mean survival time: 5 years.
+
+@anim ud2l7_mean | **Watch it move: the area becomes the mean.** | Under S(t) = e^(−0.2t) the edge moves from 0 to 5, 10 and 25 years; the area reaches 3.16, 4.32 and 4.97 on its way to 5
+
+You can also calculate the mean as $\int_0^\infty t\cdot0.2e^{-0.2t}\,dt$. With parts (lesson 5): $\left[-te^{-0.2t}\right]_0^\infty+\int_0^\infty e^{-0.2t}\,dt=0+5$. The bracket is 0 above, because $e^{-0.2b}$ falls faster than $b$ grows.
+
+?? $\int_0^\infty e^{-3x}\,dx$?
+=> $\frac13$
+
+## Step 4. The function itself runs to infinity
+
+$\int_0^9\frac{2}{\sqrt x}\,dx$. The interval is short, but at 0 the function has no value: it goes to infinity. Stop at $a$ and let $a\to0^+$:
+
+$$ \lim_{a\to0^+}\left[4\sqrt x\right]_a^9=\lim_{a\to0^+}\left(12-4\sqrt a\right)=12
+
+@fig spike | Left 2/√x from 0 to 9, a spike at 0, with area 12. Right 1/x² from 0 to 1, a spike at 0 with infinite area.
+
+But $\int_0^1\frac{1}{x^2}\,dx=\lim_{a\to0^+}\left(-1+\frac1a\right)=\infty$ diverges.
+
+!! at 0 the rule turns around. | From 0 to 1 $\frac{1}{x^p}$ converges for $p<1$. From 1 to infinity it converges for $p>1$. For $p=1$ both diverge. Don't learn it as one rule. Calculate the limit.
+
+**A shifted spike:** $\int_3^{4}\frac{1}{(x-3)^{1/4}}\,dx$. The spike is at 3. With $u=x-3$: $\int_0^1u^{-1/4}\,du=\frac43$.
+
+?? $\int_0^4\frac{1}{x}\,dx$?
+=> $\lim(\ln4-\ln a)=\infty$, because $\ln a\to-\infty$. Diverges.
+
+## Step 5. The spike in the middle
+
+$$ \int_{-1}^{1}\frac{1}{x^2}\,dx\overset{?}{=}\left[-\frac1x\right]_{-1}^{1}=-1-1=-2
+
+Impossible: the function is positive. The mistake: 0 lies **inside** the interval. You have to cut there: $\int_{-1}^0+\int_0^1$. Each part diverges, so the whole diverges.
+
+!! first look for zeros of the bottom. | Before every definite integral of a fraction: is there a place between the bounds where the bottom is 0? The formula won't warn you.
+
+?? $\int_0^3\frac{1}{x-2}\,dx$?
+=> The spike is at 2, inside. $\int_0^2\frac{1}{x-2}dx$ diverges, so all diverges.
+
+## Step 6. Infinity on both sides
+
+Cut anywhere, for example at 0, and take **two** limits:
+
+$$ \int_{-\infty}^{\infty}\frac{12}{9+x^2}\,dx=2\int_0^\infty\frac{12}{9+x^2}\,dx=2\lim_{b\to\infty}4\arctan\frac b3=2\cdot4\cdot\frac\pi2=4\pi
+
+(The function is even, so both halves are equal.)
+
+@fig both | The hill 12/(9 + x²) from −12 to 12, cut at 0 into two equal halves of area 2π each.
+
+**No mean.** The density $\frac{1}{\pi(1+x^2)}$ has the area 1. But for the mean you need $\int_0^\infty\frac{x}{\pi(1+x^2)}\,dx=\lim\frac{1}{2\pi}\ln(1+b^2)=\infty$. So this distribution (Cauchy) has no mean. If you average data from it, the average never settles.
+
+?? Why is it not enough to say “odd function, so the mean is 0”?
+=> Both halves are infinite. $\infty-\infty$ is not 0. Each half must converge by itself.
+
+## Step 7. The practice set
+
+**Improper integrals** has two types: the interval is unbounded, or the function is. One answer is always “diverges”. Write the limit, the antiderivative, and look at the one term with $b$ or $a$: does it go to 0 (or a number), or to infinity?
+
+## Summary
+
+| Problem | Replace | Limit |
+| --- | --- | --- |
+| upper bound $\infty$ | $b$ | $b\to\infty$ |
+| lower bound $-\infty$ | $a$ | $a\to-\infty$ |
+| spike at the left end $c$ | $a$ | $a\to c^+$ |
+| spike inside | cut there | two limits |
+
+## Check yourself
+
+1. $\int_1^\infty\frac{8}{x^3}\,dx$?
+=> $\left[-\frac{4}{x^2}\right]$: 4
+
+2. $\int_4^\infty\frac{1}{\sqrt x}\,dx$?
+=> $2\sqrt b-4\to\infty$: diverges
+
+3. $\int_0^\infty4e^{-2x}\,dx$?
+=> 2
+
+4. $\int_{-\infty}^{0}e^{x}\,dx$?
+=> $1-0=1$
+
+5. $\int_0^{8}\frac{1}{\sqrt[3]{x}}\,dx$?
+=> $\left[\frac32x^{2/3}\right]_0^8=6$
+
+6. $\int_5^{9}\frac{1}{\sqrt{x-5}}\,dx$?
+=> $\left[2\sqrt{x-5}\right]=4$
+
+7. $\int_2^\infty\frac{1}{x\,(\ln x)^2}\,dx$?
+=> $u=\ln x$: $\left[-\frac1u\right]_{\ln2}^{\infty}=\frac{1}{\ln2}\approx1.44$
+
+8. $\int_1^\infty\frac{1}{x(x+1)}\,dx$? Lesson 6 helps.
+=> $\left[\ln\frac{x}{x+1}\right]_1^\infty=0-\ln\frac12=\ln2$
+
+9. $\int_{-\infty}^\infty\frac{1}{1+x^2}\,dx$?
+=> $\pi$
+
+10. Which converge? Choose all. (a) $\int_1^\infty\frac{1}{x^{1.5}}dx$ (b) $\int_1^\infty\frac{1}{x^{0.9}}dx$ (c) $\int_0^1\frac{1}{x^{0.9}}dx$ (d) $\int_0^1\frac{1}{x^{1.5}}dx$
+=> (a) and (c)
+
+11. Find the mistake. “$\int_{-2}^{1}\frac{1}{x^4}dx=\left[-\frac{1}{3x^3}\right]_{-2}^{1}=-\frac13-\frac{1}{24}=-\frac38$.”
+=> The spike at 0 lies inside. The integral diverges. A negative area of a positive function should have warned you.
+
+12. **Mixed review (unit 2, lesson 4).** $\int_0^1\frac{1}{\sqrt{1-x^2}}\,dx$? At 1 there is a spike.
+=> $\lim_{b\to1^-}\arcsin b=\frac\pi2$. It converges.
+
+**Ready for the practice set?** The exercise is **Improper integrals**. If questions 2, 5, 9 and 10 went well, go ahead. After that comes the unit test.

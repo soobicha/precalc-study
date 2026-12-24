@@ -1,0 +1,8 @@
+N=lambda e_,a,b:Integral(e_,(x,a,b)).evalf()
+near(3+N(sqrt(1+x**3),1,3),9.230,1e-4); near(3-N(sqrt(1+x**3),0,1),1.889,3e-4); near(N(exp(-x**2/2),0,2)/2,.598,3e-4); near(sqrt(-2*log(.598144)),1.014,2e-4)
+v=3*sin(x**2/4); z=2*sqrt(pi); near(z,3.545,1e-4); a_=N(v,0,z); b_=N(v,z,5); near(a_,5.369,1e-4); near(b_,-2.786,2e-4); near(a_+b_,2.583,1e-4); near(a_-b_,8.155,1e-4)
+r=12+8*sin(x/3); near(N(r,0,10),167.6,3e-4); c=8.297577515; near(12+8*sin(c/3),1.8*c,1e-6); near(20+N(r-1.8*x,0,c),103.9,4e-4); near(20+N(r-1.8*x,0,12),74,2e-3)
+b=2.501017538737106; h=log(x+1)-(x**2-2*x); near(h.subs(x,b)+1,1,1e-9); near(N(h,0,b),2.926,2e-4); near(N(h**2,0,b),4.100,2e-4); near(N(x*h,0,b),3.627,1e-4); near(N(sqrt(1+1/(x+1)**2),0,b),2.826,3e-4)
+near(4+N(cos(x**2),0,1),4.905,1e-4); near(N(sqrt(1+x**4),0,3)/3,3.356,3e-4)
+near(15+N(2*cos(x**2/8),0,4),20.341,1e-4); near(sqrt(4*pi),3.545,1e-4); near(N(sqrt(1+9*x**4),0,1),1.548,2e-4); near(N(exp(-x**2/2)/sqrt(2*pi),-1,1),.683,1e-3); near(N(exp(-x**2/2)/sqrt(2*pi),-1.96,1.96),.950,1e-4); near(N(sin(x**2),0,5),.528,1e-3);  near(3+2*sqrt(2),5.83,1e-3)
+t_=float(nsolve(x-3*log(x+1),5.5)); near(t_,5.711,1e-4); near(N(x-3*log(x+1),0,t_),-4.887,2e-4); near(N(x-3*log(x+1),t_,6),.023,2e-2); near(4.8874+.0233,4.911,1e-4); near(N(x-3*log(x+1),0,6),-4.864,1e-4)

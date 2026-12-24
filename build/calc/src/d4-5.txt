@@ -1,0 +1,136 @@
+Calculus 2, unit 4, lesson 5 from scratch: strips that lie down, by choice
+You can integrate along $y$: right minus left. In this second pass you decide **when** it is worth it. Often the same area is hard with upright strips and easy with lying ones.
+
+The one idea behind the whole lesson: **choose the direction in which one integral is enough and the function is easy. The area doesn't care.**
+
+**Where you will use this.** The expected value of a positive quantity can be read in two directions: sum over the values, or sum over the survival curve. It is the same area, cut into upright or lying strips.
+
+@fig two | The region between the y-axis, y = 0, y = 2 and the curve y = ln x. Left with upright strips, where the bottom changes; right with lying strips from 0 to e^y.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Solve $y=\ln x$ for $x$.
+
+(b) Solve $y^2-4=2-y$.
+
+(c) $\int\frac{8y}{y^2+1}\,dy$?
+
+(d) $(2-y)-(y^2-4)$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $x=e^y$
+=> (b) $y^2+y-6=0$, $(y+3)(y-2)=0$: $y=-3$ and $y=2$
+=> (c) $4\ln(y^2+1)+C$. Substitution, unit 2, lesson 1.
+=> (d) $6-y-y^2$. Minus times minus 4 is plus 4.
+
+## Step 1. The recipe turned by 90 degrees
+
+$$ A=\int_c^d(\text{right}-\text{left})\,dy
+
+Everything is written with $y$: the curves as $x=\ldots$, the bounds as heights.
+
+**Example.** $x=4y-y^2$ and the $y$-axis from $y=1$ to $y=3$. Right is the curve, left is 0:
+
+$$ \int_1^3(4y-y^2)\,dy=\left[2y^2-\frac{y^3}{3}\right]_1^3=9-\frac53=\frac{22}{3}
+
+!! the bounds are y-values. | If the corners are given as points, take the **second** number of each point.
+
+?? $x=\frac{8y}{y^2+1}$ and the $y$-axis from 0 to 3?
+=> $\left[4\ln(y^2+1)\right]_0^3=4\ln10\approx9.21$
+
+## Step 2. When lying strips win
+
+Region: $y$-axis, $x$-axis, the line $y=2$ and the curve $y=\ln x$ (Figure 1).
+
+**Upright:** from $x=0$ to 1 the bottom is the axis, from 1 to $e^2$ it is the curve. Two integrals, and $\int\ln x\,dx$ needs integration by parts.
+
+**Lying:** from the $y$-axis to the curve $x=e^y$, the whole way.
+
+$$ \int_0^2e^y\,dy=e^2-1\approx6.39
+
+@anim ud4l5_log | **Watch it move: one strip, one formula.** | A lying strip climbs from y = 0 to 2; its length is always e^y, and the area grows to 6.39
+
+By the way, you get $\int_1^{e^2}\ln x\,dx$ as a gift: the whole rectangle $2e^2$ minus $e^2-1$ is $e^2+1$.
+
+?? The region between the $y$-axis, $y=1$, $y=3$ and $y=\frac2x$?
+=> $x=\frac2y$: $\int_1^3\frac2y\,dy=2\ln3$
+
+## Step 3. Two curves
+
+$x=y^2-4$ and $x=2-y$. Crossings at $y=-3$ and $y=2$. Test $y=0$: $-4$ and $2$, so the line is on the right.
+
+$$ \int_{-3}^2(6-y-y^2)\,dy=\frac16\cdot5^3=\frac{125}{6}\approx20.8
+
+The check formula from lesson 4 works here too, with $y$ instead of $x$.
+
+@fig curves | The parabola x = y² − 4, open to the right, and the line x = 2 − y; they meet at (5, −3) and (0, 2), with one lying strip between them.
+
+!! “right” means larger $x$. | In a picture it is easy. Without a picture put in one $y$ between the bounds, and take the larger result first.
+
+?? Between $x=y^2$ and $x=9$?
+=> $y=\pm3$: $\frac16\cdot6^3=36$
+
+## Step 4. How to decide
+
+| Sign | Direction |
+| --- | --- |
+| curves are given as $x=\ldots$ | lying |
+| upright strips would need two integrals | lying |
+| solving for $x$ gives $\pm$ or is impossible | upright |
+| the function has no easy antiderivative in one direction | the other one |
+
+@anim ud4l5_choose | **Watch it move: both ways for one region.** | The region between x = y² − 4 and x = 2 − y: first upright strips, whose ends change at x = 0, then lying strips with one rule
+
+?? The region between $y=x^3$, $y=8$ and the $y$-axis. Both ways?
+=> Upright: $\int_0^2(8-x^3)dx=16-4=12$. Lying: $\int_0^8\sqrt[3]y\,dy=\frac34\cdot16=12$. Equal, both easy.
+
+## Step 5. The practice set
+
+**Horizontal areas between curves** has two types: with the $y$-axis and given bounds (Step 1, often with a substitution), and between two curves without bounds (Step 3).
+
+## Summary
+
+1. Curves as $x=\ldots$, bounds as $y$-values.
+2. Right minus left, left in parentheses.
+3. Test one $y$ to see what is right.
+4. Is it hard? Try the other direction.
+
+## Check yourself
+
+1. $x=6y-3y^2$ and the $y$-axis?
+=> 0 and 2: $\frac36\cdot8=4$
+
+2. $x=y^2+1$ and the $y$-axis from $-1$ to 2?
+=> $\left[\frac{y^3}{3}+y\right]_{-1}^2=\frac{14}{3}+\frac43=6$
+
+3. $x=y^2$ and $x=y+2$?
+=> $-1$ and 2: $\frac{27}{6}=4.5$
+
+4. $x=2y^2-8$ and $x=y^2-4$?
+=> $\pm2$: $\frac16\cdot64=\frac{32}{3}$
+
+5. $x=\frac{2y}{(y^2+1)^2}$ and the $y$-axis from 0 to 1?
+=> $\left[-\frac{1}{y^2+1}\right]_0^1=\frac12$
+
+6. $y$-axis, $y=1$ and $y=\sqrt x$?
+=> $\int_0^1y^2\,dy=\frac13$
+
+7. $x=e^y$, $x=y$, from $y=0$ to $y=1$?
+=> $e-\frac32$
+
+8. $y=x-2$, $y=\sqrt x$ and the $x$-axis, lying strips?
+=> $\int_0^2(y+2-y^2)dy=\frac{10}{3}$, the same as in lesson 4, now with one integral.
+
+9. $x=\sin y$ and the $y$-axis from 0 to $\pi$?
+=> 2
+
+10. For which regions do lying strips need only one integral? Choose all. (a) $y=\sqrt x$, $y=x-2$, $x$-axis (b) $y=x^2$ and $y=4$ (c) $y=x^2$, $x=2$, $x$-axis (d) $y=4x-x^2$ and $y=x$
+=> (a), (b), (c). In (d) the right end changes at $y=3$.
+
+11. Find the mistake. “Between $x=y^2$ and $x=9$: $\int_0^9(9-y^2)\,dy$.”
+=> 0 and 9 are $x$-values. The heights go from $-3$ to 3.
+
+12. **Mixed review (unit 2, lesson 5).** $\int_1^{e^2}\ln x\,dx$ with parts?
+=> $\left[x\ln x-x\right]_1^{e^2}=e^2+1$. The gift from Step 2 is confirmed.
+
+**Ready for the practice set?** The exercise is **Horizontal areas between curves**. If questions 1 to 5 went well, go ahead.

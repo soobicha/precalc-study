@@ -1,0 +1,166 @@
+Calculus 2, unit 4, lesson 2 from scratch: one velocity, many questions
+Displacement, distance, position: you know the three questions. In this second pass one example answers them all, and new ones are added: when does the particle turn, where is it farthest away, and when does it get faster?
+
+The one idea behind the whole lesson: **the integral of the velocity is a change of position. Everything else depends on the signs of $v$ and $a$.**
+
+**Where you will use this.** Net change and total change are different in every field: births minus deaths, or births plus deaths? Money left, or money moved?
+
+@fig one | Left: the velocity t² − 4t + 3 from 0 to 4 with three areas of 4/3 each, above, below and above the axis. Right: a number line with the way: 4/3 forward, 4/3 back, 4/3 forward.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Where is $t^2-4t+3=0$?
+
+(b) $\int(t^2-4t+3)\,dt$?
+
+(c) The derivative of $t^2-4t+3$?
+
+(d) $\lvert-\frac43\rvert$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $(t-1)(t-3)=0$: $t=1$ and $t=3$
+=> (b) $\frac{t^3}{3}-2t^2+3t+C$
+=> (c) $2t-4$
+=> (d) $\frac43$
+
+## Step 1. The integral, piece by piece
+
+A particle has the velocity $v(t)=t^2-4t+3$ meters per second and starts at the position 2. First find the zeros of $v$: 1 and 3. There it turns. Then the integral on each piece, with $F(t)=\frac{t^3}{3}-2t^2+3t$:
+
+| $t$ | $0$ | $1$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- |
+| $F(t)$ | $0$ | $\frac43$ | $0$ | $\frac43$ |
+
+| Piece | Integral | Direction |
+| --- | --- | --- |
+| 0 to 1 | $\frac43$ | forward |
+| 1 to 3 | $-\frac43$ | back |
+| 3 to 4 | $\frac43$ | forward |
+
+This one table answers everything:
+
+- **Displacement** from 0 to 4: $\frac43-\frac43+\frac43=\frac43$ m
+- **Distance:** $\frac43+\frac43+\frac43=4$ m
+- **Position** at 4: $2+\frac43=\frac{10}{3}$
+- **Farthest right:** compare the start, the turns and the end: $2,\;\frac{10}{3},\;2,\;\frac{10}{3}$. So $\frac{10}{3}$, at $t=1$ and again at $t=4$.
+
+@anim ud4l2_walk | **Watch it move: velocity above, way below.** | The time runs from 0 to 4; under the velocity curve the point on the number line goes forward, back and forward again, with counters for displacement and distance
+
+!! one integral over the whole interval is not the distance. | $\int_0^4v\,dt=\frac43$. For the distance you must cut at the zeros first.
+
+?? The distance from $t=0$ to $t=3$?
+=> $\frac43+\frac43=\frac83$ m. The displacement is 0.
+
+## Step 2. Faster or slower?
+
+$a(t)=2t-4$. The particle gets **faster** (its speed grows) when $v$ and $a$ have the **same** sign, slower when they have different signs.
+
+| $t$ | 0 to 1 | 1 to 2 | 2 to 3 | 3 to 4 |
+| --- | --- | --- | --- | --- |
+| $v$ | $+$ | $-$ | $-$ | $+$ |
+| $a$ | $-$ | $-$ | $+$ | $+$ |
+| speed | slower | faster | slower | faster |
+
+@fig speed | The velocity t² − 4t + 3 and the acceleration 2t − 4 in one picture with four zones: slower, faster, slower, faster.
+
+@anim ud4l2_speed | **Watch it move: two arrows.** | A car with an arrow for v and an arrow for a; when both point the same way the car gets faster, when they are opposite it gets slower
+
+!! negative acceleration doesn't mean braking. | If you drive backward and $a<0$, you drive backward faster and faster. Both minus: faster.
+
+?? $v(5)=-3$ and $a(5)=2$. Faster or slower?
+=> Different signs: slower.
+
+## Step 3. From the acceleration
+
+$a(t)=6t$, $v(1)=1$, $s(0)=4$. What is $s(2)$?
+
+1. $v(t)=3t^2+C$, $1=3+C$, so $v(t)=3t^2-2$
+2. $s(t)=t^3-2t+D$, $4=D$
+3. $s(2)=8-4+4=8$
+
+!! two constants, two points, two times. | $v$ is given at $t=1$, $s$ at $t=0$. Put each value in at its own time and in its own line.
+
+?? $a(t)=4$, $v(2)=3$, $s(1)=0$. $s(3)$?
+=> $v=4t-5$, $s=2t^2-5t+3$, $s(3)=6$
+
+## Step 4. Averages
+
+- **Average velocity** $=\frac{\text{displacement}}{\text{time}}=\frac{4/3}{4}=\frac13$ m/s
+- **Average speed** $=\frac{\text{distance}}{\text{time}}=\frac44=1$ m/s
+- **Average acceleration** $=\frac{v(b)-v(a)}{b-a}$. From 0 to 4: $\frac{3-3}{4}=0$
+
+The last one needs no integral if $v$ is known. It is the average value of $a$ (lesson 1).
+
+?? A runner does one lap of 400 m in 80 s. Average velocity and average speed?
+=> 0 and 5 m/s
+
+## Step 5. Which expression fits?
+
+At $t=2$ the particle is 5 m to the right of the start, $v(t)=3t-9$.
+
+| Question | Expression |
+| --- | --- |
+| displacement from 2 to 6 | $\int_2^6v\,dt$ |
+| distance from 2 to 6 | $\int_2^6\lvert v\rvert\,dt$ |
+| position at 6 | $5+\int_2^6v\,dt$ |
+
+The practice set tells you what somebody has calculated and asks whether it fits. Underline the word: **distance traveled, position, displacement**.
+
+?? The three numbers for this example?
+=> Zero at 3. $\int_2^3=-1.5$, $\int_3^6=13.5$. Displacement 12, distance 15, position 17.
+
+## Step 6. The practice sets
+
+**Analyzing motion problems** asks for the right expression. **Motion problems (with integrals)** asks for numbers: distance, a formula for $s(t)$, and the ladder from the acceleration.
+
+## Summary
+
+| | |
+| --- | --- |
+| turns | zeros of $v$ with a change of sign |
+| displacement | $\int v$ |
+| distance | $\int\lvert v\rvert$: cut at the zeros |
+| position | start $+\int v$ |
+| faster | $v$ and $a$ have the same sign |
+
+## Check yourself
+
+$v(t)=3t^2-12t+9$, $s(0)=1$, for questions 1 to 6.
+
+1. When does the particle turn?
+=> $3(t-1)(t-3)=0$: at 1 and 3
+
+2. The displacement from 0 to 3?
+=> $\left[t^3-6t^2+9t\right]_0^3=0$
+
+3. The distance from 0 to 3?
+=> $4+4=8$
+
+4. The position at $t=1$?
+=> $1+4=5$
+
+5. $a(t)$, and is the particle faster or slower at $t=1.5$?
+=> $6t-12=-3$. $v(1.5)=-2.25$. Same sign: faster.
+
+6. The average acceleration from 0 to 3?
+=> $\frac{0-9}{3}=-3$
+
+7. $v(t)=\sqrt t$. The way from 4 to 9?
+=> $\frac23(27-8)=\frac{38}{3}$
+
+8. $v(t)=\cos t$, $s(\frac\pi2)=5$. $s(t)$?
+=> $\sin t+4$
+
+9. $a(t)=12t^2$, $v(0)=-1$, $s(1)=2$. $s(2)$?
+=> $v=4t^3-1$, $s=t^4-t+2$, $s(2)=16$
+
+10. $v(t)=2t-6$ on $[0,5]$. Choose all that are true. (a) displacement $-5$ (b) distance 13 (c) it turns at 3 (d) distance 5
+=> (a), (b), (c). $-9$ and $+4$.
+
+11. Find the mistake. “The position at $t=4$ is $\int_0^4v\,dt$, with $s(0)=6$.”
+=> The start is missing: $6+\int_0^4v\,dt$.
+
+12. **Mixed review (unit 4, lesson 1).** The average value of $v(t)=2t-6$ on $[0,5]$?
+=> $-1$. That is the average velocity.
+
+**Ready for the practice sets?** The exercises are **Analyzing motion problems (integral calculus)** and **Motion problems (with integrals)**. If questions 1 to 4 and 9 went well, go ahead.

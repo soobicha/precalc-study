@@ -1,0 +1,8 @@
+s_=lambda f,N,a=1:sum(f(Rational(k)) for k in range(a,N+1)); n=Symbol("n",positive=True)
+S1=lambda n:3*n/(n+2); a1=lambda n:6/((n+1)*(n+2))
+eq(s_(a1,3),Rational(9,5)); eq(s_(a1,8),Rational(12,5)); eq(S1(n)-S1(n-1),a1(n)); eq(a1(5),Rational(1,7)); lim(S1(n),oo,3)
+lim((4*n**2-n)/(7*n**2+3),oo,Rational(4,7)); lim(n**3/2**n,oo,0); lim((8-3*n)/(2*n+5),oo,-Rational(3,2)); near(4**3/2**4,4); near(16**3/2**16,.0625)
+S2=lambda n:n**2/(n+1)
+eq(S2(Rational(4)),Rational(16,5)); eq(S2(Rational(4))-S2(Rational(3)),Rational(19,20)); lim((7*n-1)/(2*n),oo,Rational(7,2)); lim((9*n+4)/(3*n-1),oo,3); lim(n**5/Rational(11,10)**n,oo,0)
+S3=lambda n:5*n/(n+3)
+eq(S3(Rational(7)),Rational(7,2)); eq(S3(Rational(7))-S3(Rational(6)),Rational(1,6)); lim(S3(n),oo,5); eq(n**2-(n-1)**2,2*n-1); eq(apart(a1(n),n),6/(n+1)-6/(n+2))

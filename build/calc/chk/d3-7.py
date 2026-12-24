@@ -1,0 +1,3 @@
+near(5+integrate(8*x**3-3,(x,1,2)),32); near(4+integrate(6*x**2,(x,1,3)),56); near(7+integrate(-10/x**3,(x,1,5)),2.2); eq(5*exp(2)+4+integrate(5*exp(x),(x,2,0)),9); eq(8-2*exp(3)+integrate(-2*exp(x),(x,3,0)),6)
+f=1/(4-x**2); eq(diff(f,x),2*x*f**2); near(f.subs(x,1.9),2.6,2e-2); f=1/(1-x); eq(diff(f,x),f**2); f=-sqrt(x**2+9); eq(diff(f,x),x/f); eq(f.subs(x,0),-3); near(2*log(4),2.77,2e-3); near((E+1)**Rational(1,3),1.55,2e-3); D(exp(y)+y**2,exp(y)+2*y,y)
+near(-2+integrate(9*x**2-4*x+1,(x,0,2)),16); near(1+integrate(6/x**2,(x,2,6)),3); eq(4*E-7+integrate(4*exp(x),(x,1,0)),-3); f=-1/(x**3+1); eq(diff(f,x),3*x**2*f**2); f=-sqrt(8-4*x**2); eq(diff(f,x),-4*x/f); eq(f.subs(x,1),-2); near(5*log(5),8.05,2e-3); f=log(x+1); eq(diff(f,x),exp(-f)); near(1.5+1.5**2*.5,2.625)

@@ -1,0 +1,4 @@
+X=Symbol('X',positive=True)
+def T(F,f,p): near(diff(F,X).subs(X,p),f.subs(X,p),1e-9)
+T(-sqrt(25-X**2)/X-asin(X/5),sqrt(25-X**2)/X**2,2); T(atan(X/7)/7,1/(X**2+49),2); T(X/(4*sqrt(X**2+4)),1/(X**2+4)**Rational(3,2),3); T(sqrt(X**2-9)-3*acos(3/X),sqrt(X**2-9)/X,5); T(8*asin(X/4)+X*sqrt(16-X**2)/2,sqrt(16-X**2),1); T(-(16-X**2)**Rational(3,2)/3,X*sqrt(16-X**2),2); eq(9-(x-4)**2,8*x-x**2-7); T(asin(2*X/3)/2,1/sqrt(9-4*X**2),1); T(-sqrt(1-X**2)/X,1/(X**2*sqrt(1-X**2)),Rational(1,2)); T(X/sqrt(1+X**2),1/(1+X**2)**Rational(3,2),2); near(integrate(1/sqrt(100-X**2),(X,0,5)),pi/6,1e-9); T(atan((X-4)/3)/3,1/(X**2-8*X+25),2); near(27*3,81)
+near(Integral((9+X**2)**1.5,(X,0,3)).evalf(),Integral(81*sec(u)**5,(u,0,pi/4)).evalf(),1e-9); near(Integral(sqrt(4+X**2),(X,0,2)).evalf(),Integral(4*sec(u)**3,(u,0,pi/4)).evalf(),1e-9); near(Integral(X**3*sqrt(9-X**2),(X,0,3)).evalf(),Integral(243*sin(u)**3*cos(u)**2,(u,0,pi/2)).evalf(),1e-9)

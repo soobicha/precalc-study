@@ -1,0 +1,3 @@
+P=lambda x_,y_:diff(y_,x)/diff(x_,x); D2=lambda x_,y_:diff(simplify(P(x_,y_)),x)/diff(x_,x); C=lambda p,q_:near((p-q_).subs(x,.7)+1,1,1e-9)
+C(D2(2*x,4*x-x**2),-1/2); C(D2(4*exp(3*x),exp(5*x)+2),5*exp(-x)/72); C(D2(exp(x),exp(-2*x)),6*exp(-4*x)); C(D2(x**2-5,2*x**3+x),(6*x**2-1)/(4*x**3)); C(D2(x**2,x**4),2); C(D2(x**2,x**3-3*x),(3*x**2+3)/(4*x**3)); C(D2(3*cos(x),3*sin(x)),-1/(3*sin(x)**3))
+C(D2(5*x,x**3),6*x/25); C(D2(x**3,x**2),-2/(9*x**4)); C(D2(2*exp(x),exp(4*x)),3*exp(2*x)); C(D2(log(x),x**3),9*x**3); near(D2(x**2+6*x,x+1).subs(x,-2),-1/4); near(D2(sin(x),cos(x)).subs(x,1e-9),-1); C(D2(1-2*x,x**2),1/2); C(D2(x**2,x**3),3/(4*x))

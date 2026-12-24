@@ -1,0 +1,2 @@
+N_=Symbol('N',positive=True); Rn=4*(N_+1)*(2*N_+1)/N_**2
+eq(Rn,(8*N_**2+12*N_+4)/N_**2); eq(Rn.subs(N_,1),24); near(Rn.subs(N_,10),9.24,1e-6); near(Rn.subs(N_,100),8.1204,1e-7); near(Rn.subs(N_,1000),8.012004,1e-8); near(Rn.subs(N_,2),15,1e-9); near(Rn.subs(N_,5),10.56,1e-9); near(Rn.subs(N_,40),8.30,1e-3); I(3*x**2,0,2,8); near(integrate(log(x),(x,2,7)),7.24,2e-3); near(integrate(log(2+x),(x,0,5)),7.24,2e-3); I(x**4,1,7,3361.2); I(1/x,1,2,log(2)); eq(sum(3*(2*i/2)**2*2/2 for i in range(1,3)),15)

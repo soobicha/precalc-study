@@ -1,0 +1,147 @@
+Calculus 2, unit 1, lesson 6 from scratch: areas that depend on x
+Put the letter $x$ on top of an integral, and the area becomes a function. Its derivative is the curve itself. This is the fundamental theorem. You know it from Calculus 1. This time you go one step further: bounds like $x^2$ or $\cos x$, and the function that every statistics table is made of.
+
+The one idea behind the whole lesson: **move the right edge a little. The area grows by a thin strip, and the height of the strip is $f(x)$. So $g'(x)=f(x)$.**
+
+**Where you will use this.** A probability table is an accumulation function: $\Phi(x)$ is the area under the bell curve up to $x$. The theorem says that its derivative is the bell curve. In unit 6 of this course the same theorem gives you functions that have no formula at all, such as $\int_0^xe^{-t^2}dt$, as a series.
+
+@fig pair | Above f, made of three line segments from (−2, 0) to (0, 4) to (2, 4) to (5, −2). Below its area function g with g(−2) = 0, g(0) = 4, g(2) = 12, g(4) = 16 and g(5) = 15.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Area of a triangle with base 2 and height 4?
+
+(b) $f$ goes from $(2,4)$ straight to $(5,-2)$. Where does it cross the axis?
+
+(c) $\frac{d}{dx}\sin(x^2)$?
+
+(d) Put $t=5x$ into $\sqrt{t+4}$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) 4
+=> (b) The slope is $\frac{-6}{3}=-2$. From height 4 it takes 2 more units: at $x=4$.
+=> (c) $2x\cos(x^2)$. The chain rule, Calculus 1, lesson 3.1.
+=> (d) $\sqrt{5x+4}$. Every $t$ is replaced.
+
+## Step 1. Read values from areas
+
+{pair} shows $f$. We define
+
+$$ g(x)=\int_{-2}^{x}f(t)\,dt
+
+The $t$ runs from $-2$ to $x$. It is used up by the integral. What stays is $x$.
+
+| $x$ | $-2$ | 0 | 2 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| new area | 0 | triangle 4 | rectangle 8 | triangle 4 | triangle $-1$ |
+| $g(x)$ | 0 | 4 | 12 | 16 | 15 |
+
+!! $g(3)$ and $f(3)$ are different things. | $f(3)=2$ is a height that you read directly. $g(3)=15$ is an area that you add up. Input 3, two outputs.
+
+@anim ud1l6_sweep | **Watch it move: the edge sweeps, the value grows.** | The edge x moves from −2 to 5 under f while the point of g below traces the area 0, 4, 12, 16, 15
+
+?? What is $g(1)$?
+=> $4+4=8$
+
+## Step 2. The derivative is the height
+
+Why? Move the edge from $x$ to $x+h$. The area grows by a strip with width $h$ and height about $f(x)$. So $g(x+h)-g(x)\approx f(x)\cdot h$. Divide by $h$, let $h\to0$:
+
+$$ \frac{d}{dx}\int_a^xf(t)\,dt=f(x)
+
+@fig strip | The area under a curve up to x in blue and a thin orange strip from x to x + h. The strip is almost a rectangle with height f(x) and width h.
+
+So $g'(3)=f(3)=2$ in our example. No areas are needed. And with a formula:
+
+$$ g(x)=\int_{1}^{x}\frac{20}{t^2+4}\,dt\quad\Rightarrow\quad g'(4)=\frac{20}{16+4}=1
+
+The lower bound 1 plays no role: a constant start only adds a constant.
+
+?? $g(x)=\int_{3}^{x}\sqrt{6t+1}\,dt$. What is $g'(4)$?
+=> $\sqrt{25}=5$
+
+## Step 3. A function in the upper bound
+
+$$ F(x)=\int_{1}^{x^2}\frac{1}{1+t^3}\,dt
+
+The edge is at $x^2$, not at $x$. When $x$ moves a little, the edge moves $2x$ times as far. So the strip is $2x$ times as wide:
+
+$$ F'(x)=\frac{1}{1+(x^2)^3}\cdot2x=\frac{2x}{1+x^6}
+
+**Recipe:** put the upper bound into $f$, then multiply by the derivative of the upper bound.
+
+@anim ud1l6_chain | **Watch it move: an edge at $x^2$ gets faster and faster.** | Below, x moves with even speed from 0.5 to 2; under the curve the edge at x squared moves faster, and equal steps of x give wider and wider strips
+
+| $F(x)$ | $F'(x)$ |
+| --- | --- |
+| $\int_2^{5x}\sqrt{t+4}\,dt$ | $5\sqrt{5x+4}$ |
+| $\int_0^{\cos x}t^2\,dt$ | $\cos^2x\cdot(-\sin x)$ |
+| $\int_1^{\sqrt x}3t^2\,dt$ | $3x\cdot\frac{1}{2\sqrt x}=\frac32\sqrt x$ |
+
+!! two mistakes, both common. | Forgetting the inner derivative. And writing the inner derivative with $t$. After you put in the bound there is no $t$ any more.
+
+?? $F(x)=\int_0^{x^3}e^{t}\,dt$. What is $F'(x)$?
+=> $e^{x^3}\cdot3x^2$
+
+## Step 4. The statistics table
+
+The bell curve is $\varphi(t)=\frac{1}{\sqrt{2\pi}}e^{-t^2/2}$. Its area up to $x$ is $\Phi(x)=\int_{-\infty}^x\varphi(t)\,dt$. No formula with known functions exists for $\Phi$, so it is in tables and in software.
+
+@fig bell | Left the bell curve with the area up to 1 shaded, 0.84. Right the S-shaped function Φ with the point (1, 0.84) and the slope 0.24 there.
+
+But its derivative is easy: $\Phi'(x)=\varphi(x)$. At $x=1$ the slope of $\Phi$ is $\varphi(1)=0.24$. And for a normal distribution with mean 70 and standard deviation 10 the share below $x$ is $\Phi\left(\frac{x-70}{10}\right)$. By Step 3 its derivative is $\varphi\left(\frac{x-70}{10}\right)\cdot\frac1{10}$. That is where the $\frac1\sigma$ in the formula of the normal density comes from.
+
+?? Where is $\Phi$ steepest?
+=> Where $\varphi$ is highest: at $x=0$.
+
+## Step 5. The practice sets
+
+**Functions defined by definite integrals** gives a graph of line segments and asks for one value: add areas with signs. **Finding derivative with fundamental theorem of calculus** asks for a number $g'(9)$: put 9 into the function. **… chain rule** has five kinds of upper bounds: linear, square, cube, sine or cosine, root. Always the recipe of Step 3.
+
+## Summary
+
+| Question | What to do |
+| --- | --- |
+| $g(3)$ | add the areas up to 3 |
+| $g'(3)$ | read the height $f(3)$ |
+| $\frac{d}{dx}\int_a^{u(x)}f(t)\,dt$ | $f(u(x))\cdot u'(x)$ |
+
+## Check yourself
+
+1. For {pair}: what is $g(-1)$?
+=> A small triangle with base 1 and height 2: 1.
+
+2. For {pair}: what are $g'(1)$ and $g'(5)$?
+=> $f(1)=4$ and $f(5)=-2$
+
+3. $g(x)=\int_0^x(6t^2-t)\,dt$. $g'(2)$?
+=> $24-2=22$
+
+4. $g(x)=\int_{\pi}^{x}\sqrt{7+2\cos t}\,dt$. $g'(0)$?
+=> $\sqrt{7+2}=3$
+
+5. $g(x)=\int_5^{x}\ln(t)\,dt$. What is $g(5)$?
+=> 0. From 5 to 5 there is no area.
+
+6. $\frac{d}{dx}\int_{-3}^{4x}\sqrt{9-t}\,dt$?
+=> $4\sqrt{9-4x}$
+
+7. $\frac{d}{dx}\int_{0}^{x^2}\cos(t)\,dt$?
+=> $2x\cos(x^2)$
+
+8. $\frac{d}{dx}\int_{1}^{\sin x}4t\,dt$?
+=> $4\sin x\cos x$
+
+9. $\frac{d}{dx}\int_{4}^{\sqrt x}e^{t^2}\,dt$?
+=> $e^{x}\cdot\frac{1}{2\sqrt x}$, because $(\sqrt x)^2=x$
+
+10. Which are right for $g(x)=\int_0^{x}t^2e^t\,dt$? Choose all. (a) $g(0)=0$ (b) $g'(1)=e$ (c) $g'(x)=2xe^x$ (d) $g$ is increasing for $x>0$
+=> (a), (b) and (d). (c) is the derivative of one factor, not needed here.
+
+11. Find the mistake. “$\frac{d}{dx}\int_0^{3x}\sin(t^2)\,dt=\sin(9x^2)$.”
+=> The factor 3 is missing: $3\sin(9x^2)$.
+
+12. **Mixed review (unit 1, lesson 5).** $\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{2i}{n}\right)\cdot\frac2n$? Integral and value.
+=> $\int_1^3x\,dx=4$
+
+**Ready for the practice sets?** They are **Functions defined by definite integrals**, **Finding derivative with fundamental theorem of calculus** and the one with **chain rule**. If questions 2, 6 and 8 went well, go ahead.

@@ -1,0 +1,4 @@
+A_=lambda r,a,b:Integral(r**2,(x,a,b)).evalf()/2
+near(A_(x+sin(2*x),0,pi/2),1.824,1e-4); near(A_(2*x*sin(x),0,pi),8.765,1e-4); q=asin(Rational(1,3)).evalf(); near(q,.340,1e-3); near(pi-q,2.802,2e-4); near(A_(1-3*sin(x),q,pi-q),2.528,2e-4); near(2*A_(1-cos(x),0,pi/2)+pi/2,1.927,1e-4); k=2.27886266007583; near(3*sin(k),k,1e-9); near(A_(3*sin(x),0,k)-A_(x,0,k),4.267,2e-4); near(A_(3+0*x,pi/3,5*pi/3)-A_(2+2*cos(x),pi/3,5*pi/3),14.077,1e-4); near(max(2*i/500*sin(i/500) for i in range(1571)),3.6,2e-2)
+near(A_(x+2,pi/2,pi),15.066,1e-4); near(4.5*pi,14.137,1e-4); near(A_(2+sin(3*x),0,2*pi),4.5*pi,1e-9); a=acos(-.25); near(a,1.823,3e-4); near(2*pi-a,4.460,1e-4); near(A_(1+4*cos(x),a,2*pi-a),6.054,1e-4); near(8*pi/3-2*sqrt(3),4.913,2e-4); near(A_(exp(x/4),0,pi)-pi/2,2.240,1e-3); near(4*pi,12.566,1e-4); near(sin(pi*pi/180),.05,1e-1)
+0 and print(A_(x+2,pi/2,pi),A_(1+4*cos(x),a,2*pi-a),A_(exp(x/4),0,pi)-pi/2,max(2*i/500*sin(i/500) for i in range(1571)))

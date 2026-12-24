@@ -1,0 +1,129 @@
+Calculus 2, unit 4, lesson 6 from scratch: every crossing is a cut
+If two curves cross more than twice, they take turns at the top. You know what to do: cut and add the pieces. This second pass makes it quick, by hand and with a calculator.
+
+The one idea behind the whole lesson: **find all crossings, cut there, and add the absolute values.**
+
+**Where you will use this.** The distance between two distributions in statistics is measured like this: the area between the curves, never with minus signs that cancel.
+
+@fig pieces | The curves y = x³ − 2x² and y = 3x with crossings at −1, 0 and 3. The small piece on the left has the area 7/12, the large one 11.25.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Factor $x^3-2x^2-3x$ completely.
+
+(b) $\int(x^3-2x^2-3x)\,dx$?
+
+(c) Is $2\sin x$ an odd function? What follows for its graph?
+
+(d) $\left\lvert-\frac{45}{4}\right\rvert$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $x(x^2-2x-3)=x(x-3)(x+1)$
+=> (b) $\frac{x^4}{4}-\frac{2x^3}{3}-\frac{3x^2}{2}+C$
+=> (c) Yes: $2\sin(-x)=-2\sin x$. The graph is the same after half a turn around the origin.
+=> (d) $\frac{45}{4}=11.25$
+
+## Step 1. All crossings first
+
+$f(x)=x^3-2x^2$ and $g(x)=3x$. $f-g=x^3-2x^2-3x=x(x-3)(x+1)$. Crossings: $-1,\;0,\;3$.
+
+!! don't divide by $x$. | From $x^3-2x^2=3x$ many write $x^2-2x=3$ and lose the crossing at 0. Bring everything to one side and factor.
+
+?? The crossings of $y=x^3$ and $y=4x$?
+=> $x(x-2)(x+2)$: $-2,0,2$
+
+## Step 2. One antiderivative, two pieces
+
+$D(x)=\frac{x^4}{4}-\frac{2x^3}{3}-\frac{3x^2}{2}$
+
+$$ \int_{-1}^0(f-g)\,dx=0-\left(\frac14+\frac23-\frac32\right)=\frac{7}{12},\qquad\int_0^3(f-g)\,dx=\frac{81}{4}-18-\frac{27}{2}=-\frac{45}{4}
+
+The signs tell you who is on top: first $f$, then $g$. The area is
+
+$$ \frac{7}{12}+\frac{45}{4}=\frac{142}{12}=\frac{71}{6}\approx11.83
+
+You don't need to think about top and bottom at all. Take $f-g$ everywhere and make every piece positive at the end.
+
+@anim ud4l6_abs | **Watch it move: first with a sign, then without.** | The strip runs from −1 to 3; the counter of the integral goes up to 0.58 and then down to −10.67, the counter of the area only goes up, to 11.83
+
+!! the pieces first, then the absolute value. | $\left\lvert\frac{7}{12}-\frac{45}{4}\right\rvert\approx10.67$ is not the area.
+
+?? $f-g$ has the integrals $5$, $-3$ and $4$ on three pieces. Area and integral?
+=> 12 and 6
+
+## Step 3. Use symmetry
+
+$y=2\sin x$ and $y=\frac x2$. Both are odd, so the two pieces are equal. Crossing for $x>0$: $2\sin x=\frac x2$ can't be solved by hand. The calculator says $x\approx2.4746$.
+
+$$ A=2\int_0^{2.4746}\left(2\sin x-\frac x2\right)dx\approx2\cdot2.0405=4.081
+
+@fig sine | The curve 2 sin x and the line x/2 with crossings at −2.475, 0 and 2.475 and two equal regions.
+
+@anim ud4l6_find | **Watch it move: the calculator looks for the crossing.** | The difference 2 sin x − x/2 is evaluated at 2, 3, 2.5, 2.47; the interval in which the sign changes becomes smaller
+
+!! keep all digits. | Save the crossing in the calculator. With the rounded 2.5 the third decimal place can already be wrong.
+
+!! radians. | With degrees $2\sin(2.47)$ is $0.086$ instead of $1.24$. Look at the picture first: does it look like a wave?
+
+?? Why is $\int_{-2.4746}^{2.4746}(2\sin x-\frac x2)\,dx$ equal to 0?
+=> The function is odd, the pieces cancel.
+
+## Step 4. With the calculator in one line
+
+$$ \text{area}=\int_a^b\lvert f(x)-g(x)\rvert\,dx
+
+Most calculators can do this directly: `fnInt(abs(f-g), x, a, b)`. You only need the **outer** crossings or given bounds. Everything in between is folded up by the absolute value.
+
+?? $f(x)=x-1$, $g(x)=(x-1)^3$, from 0 to 2. By hand?
+=> Shift by 1: $\int_{-1}^1\lvert u-u^3\rvert du=2\left(\frac12-\frac14\right)=\frac12$
+
+## Step 5. The practice set
+
+**Area between curves that intersect at more than two points** asks for three decimal places. Way: draw, find all crossings, store them, integrate the absolute value. Read the question: some ask for the **sum**, some for one piece only.
+
+## Summary
+
+1. $f-g=0$: all crossings, no dividing by $x$.
+2. Integrate $f-g$ on each piece.
+3. Add the absolute values.
+4. Odd or even? Then calculate only one half.
+
+## Check yourself
+
+1. The area between $y=x^3$ and $y=x$?
+=> $2\cdot\frac14=\frac12$
+
+2. Between $y=x^3-x$ and $y=3x$?
+=> $\pm2,0$: $2\int_0^2(4x-x^3)dx=8$
+
+3. Between $y=x^3-3x^2$ and $y=-2x$?
+=> $x(x-1)(x-2)$: $\frac14+\frac14=\frac12$
+
+4. The integral of $f-g$ in question 3 from 0 to 2?
+=> 0
+
+5. $y=x^4$ and $y=x^2$?
+=> $-1,0,1$: $2\left(\frac13-\frac15\right)=\frac{4}{15}$. At 0 they only touch, the top doesn't change.
+
+6. $y=\sin x$ and $y=0$ from 0 to $3\pi$?
+=> 6
+
+7. $y=\sin x$ and $y=\sin2x$ from 0 to $\pi$?
+=> Crossing at $\frac\pi3$. $\frac14+\frac94=\frac52$
+
+8. $f-g$ is positive on $[1,2]$ and negative on $[2,5]$, with $\int_1^2=3$ and $\int_1^5=-4$. The area?
+=> $\int_2^5=-7$: $3+7=10$
+
+9. How many crossings can a cubic and a line have at most?
+=> 3
+
+10. When does $\int_a^b(f-g)\,dx$ give the area? Choose all. (a) if $f\ge g$ everywhere (b) always, if you take the absolute value at the end (c) if they only touch in between and $f$ stays on top (d) if both are positive
+=> (a) and (c)
+
+11. Find the mistake. “$x^3=x$, so $x^2=1$, crossings $\pm1$.”
+=> 0 was lost by dividing.
+
+12. **Mixed review (unit 4, lesson 5).** The area between $x=y^2$ and $x=4$?
+=> $\frac16\cdot4^3=\frac{32}{3}$
+
+**Ready for the practice set?** The exercise is **Area between curves that intersect at more than two points (calculator-active)**. If questions 1 to 3 went well, go ahead.

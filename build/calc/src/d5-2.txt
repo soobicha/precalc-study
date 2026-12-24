@@ -1,0 +1,147 @@
+Calculus 2, unit 5, lesson 2 from scratch: how a path with a clock bends
+You have the slope $\frac{dy}{dx}$ as a formula with $t$. Now you want to know how the slope changes from place to place: does the path bend up or down? That is the second derivative. There is one step that almost everybody forgets, and this lesson is about this step.
+
+The one idea behind the whole lesson: **do the same thing again. The slope is your new $y$. Differentiate it by $t$, and divide by $\frac{dx}{dt}$ once more.**
+
+$$ \frac{d^2y}{dx^2}=\frac{\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right)}{\dfrac{dx}{dt}}
+
+**Where you will use this.** Training methods for AI models look at how the error surface bends along the path of the weights. The bend decides how large a safe step is.
+
+@fig bend | Two paths: on the left one that bends down with falling slopes 1, 0, −1, on the right one that bends up.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What does $\frac{d^2y}{dx^2}>0$ say about a curve?
+
+(b) $x=2t$, $y=4t-t^2$. $\frac{dy}{dx}$?
+
+(c) $\dfrac{\frac32}{6t}=$ ?
+
+(d) The derivative of $\frac1t$?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) It bends up (like a cup). Calculus 1, unit 5.
+=> (b) $\frac{4-2t}{2}=2-t$. Lesson 1.
+=> (c) $\frac32\cdot\frac{1}{6t}=\frac{1}{4t}$. Dividing by $6t$ means: $6t$ goes down.
+=> (d) $-\frac{1}{t^2}$
+
+## Step 1. Why you divide again
+
+$\frac{d^2y}{dx^2}$ asks: how much does the slope change **per step in $x$**? But your slope is a formula in $t$. If you differentiate it, you get the change **per minute**. In one minute $x$ moves by $\frac{dx}{dt}$. So divide by it.
+
+For the boat ($x=2t$, $y=4t-t^2$): slope $2-t$.
+
+| Time $t$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| $x$ | $0$ | $2$ | $4$ | $6$ | $8$ |
+| slope | $2$ | $1$ | $0$ | $-1$ | $-2$ |
+
+Per minute the slope falls by 1. But in one minute the boat moves **2** in the $x$-direction. Per step in $x$ the slope falls by only $\frac12$:
+
+$$ \frac{d^2y}{dx^2}=\frac{-1}{2}=-\frac12
+
+**Test without $t$:** $y=2x-\frac{x^2}{4}$, $y''=-\frac12$. Correct.
+
+@anim ud5l2_twice | **Watch it move: per minute or per step?** | The boat moves on its path; below, the slope is drawn once over t and once over x, and the line over x is only half as steep
+
+!! the forgotten step. | $\frac{d}{dt}(2-t)=-1$ is not the answer yet. It is a rate per time. The practice set has this wrong number among the choices every time.
+
+?? The slope of a path changes by 6 per second, and $x$ grows by 3 per second. $\frac{d^2y}{dx^2}$?
+=> 2
+
+## Step 2. Three lines
+
+$x=4e^{3t}$, $y=e^{5t}+2$.
+
+1. **Slope:** $\frac{dy}{dx}=\frac{5e^{5t}}{12e^{3t}}=\frac{5}{12}e^{2t}$. **Simplify now**, it saves work.
+2. **Differentiate by $t$:** $\frac{5}{12}\cdot2e^{2t}=\frac56e^{2t}$
+3. **Divide by $\frac{dx}{dt}=12e^{3t}$:** $\frac{\frac56e^{2t}}{12e^{3t}}=\frac{5}{72}e^{-t}=\frac{5}{72e^t}$
+
+@fig steps | The three boxes of the way: slope, derivative of the slope by t, divide by dx/dt, with the example x = 4e^(3t), y = e^(5t) + 2.
+
+!! not “second over second”. | $\frac{d^2y/dt^2}{d^2x/dt^2}$ is **wrong**. For the boat it would be $\frac{-2}{0}$, but the parabola bends everywhere in the same way.
+
+!! exponents. | $e^{2t}:e^{3t}=e^{2t-3t}=e^{-t}$. Subtract, don't divide.
+
+?? $x=e^t$, $y=e^{-2t}$. $\frac{d^2y}{dx^2}$?
+=> Slope $-2e^{-3t}$, by $t$: $6e^{-3t}$, divided by $e^t$: $6e^{-4t}$. Test: $y=x^{-2}$, $y''=6x^{-4}$. Correct.
+
+## Step 3. With powers
+
+$x=t^2-5$, $y=2t^3+t$.
+
+1. $\frac{dy}{dx}=\frac{6t^2+1}{2t}=3t+\frac{1}{2t}$. Split the fraction, then you don't need the quotient rule.
+2. By $t$: $3-\frac{1}{2t^2}$
+3. Divide by $2t$: $\frac{3}{2t}-\frac{1}{4t^3}=\frac{6t^2-1}{4t^3}$
+
+?? $x=t^2$, $y=t^4$. The answer, and why it has no $t$?
+=> Slope $2t^2$, by $t$: $4t$, divided by $2t$: $2$. The path is $y=x^2$ (for $x\ge0$).
+
+## Step 4. Where does it bend up?
+
+The loop from lesson 1: $x=t^2$, $y=t^3-3t$. Slope $\frac{3t^2-3}{2t}=\frac32t-\frac{3}{2t}$. By $t$: $\frac32+\frac{3}{2t^2}$. Divided by $2t$:
+
+$$ \frac{d^2y}{dx^2}=\frac{3t^2+3}{4t^3}
+
+The top is always positive. So the sign comes from $t^3$: for $t>0$ the path bends **up**, for $t<0$ it bends **down**.
+
+@fig loop | The loop x = t², y = t³ − 3t: the lower part with t > 0 in green bends up, the upper part with t < 0 in orange bends down.
+
+@anim ud5l2_loop | **Watch it move: down, then up.** | The point runs through the loop; the tangent line lies above the path for t < 0 and below it for t > 0, and the second derivative changes from minus to plus
+
+**A circle:** $x=3\cos t$, $y=3\sin t$. Slope $-\frac{\cos t}{\sin t}$, by $t$: $\frac{1}{\sin^2t}$, divided by $-3\sin t$: $-\frac{1}{3\sin^3t}$. In the upper half ($\sin t>0$) negative: it bends down. As you see it.
+
+?? A path has $\frac{d^2y}{dx^2}=\frac{t-2}{t^2+1}$. Where does the bend change?
+=> At $t=2$: before it down, after it up.
+
+## Step 5. The practice set
+
+**Second derivatives (parametric functions)** has one type. Write the three lines every time and mark $\frac{dx}{dt}$ with a circle: you need it twice, once in line 1 and once in line 3.
+
+## Summary
+
+| Line | What | Boat |
+| --- | --- | --- |
+| 1 | $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$, simplify | $2-t$ |
+| 2 | differentiate by $t$ | $-1$ |
+| 3 | divide by $\frac{dx}{dt}$ again | $-\frac12$ |
+
+## Check yourself
+
+1. $x=5t$, $y=t^3$. $\frac{d^2y}{dx^2}$?
+=> Slope $\frac35t^2$, by $t$: $\frac65t$, divided by 5: $\frac{6}{25}t$
+
+2. $x=t^3$, $y=t^2$?
+=> $\frac{2}{3t}$, by $t$: $-\frac{2}{3t^2}$, divided by $3t^2$: $-\frac{2}{9t^4}$
+
+3. $x=2e^{t}$, $y=e^{4t}$?
+=> $2e^{3t}$, $6e^{3t}$, divided by $2e^t$: $3e^{2t}$
+
+4. $x=\ln t$, $y=t^3$?
+=> $3t^3$, $9t^2$, divided by $\frac1t$: $9t^3$
+
+5. $x=t^2+6t$, $y=t+1$. At $t=-2$?
+=> $\frac{1}{2t+6}$, by $t$: $-\frac{2}{(2t+6)^2}$, divided by $2t+6$: $-\frac{2}{(2t+6)^3}=-\frac{2}{8}=-\frac14$
+
+6. $x=\sin t$, $y=\cos t$ at $t=0$?
+=> $-\tan t$, $-\sec^2t$, divided by $\cos t$: $-\frac{1}{\cos^3t}=-1$. The top of the circle bends down.
+
+7. The slope is $\frac{dy}{dx}=7$ for all $t$. The second derivative?
+=> 0. The path is a straight line.
+
+8. $x=1-2t$, $y=t^2$. Does it bend up or down?
+=> $-t$, $-1$, divided by $-2$: $\frac12$. Up.
+
+9. Slope $t^2$, $\frac{dx}{dt}=4t$. $\frac{d^2y}{dx^2}$?
+=> $\frac{2t}{4t}=\frac12$
+
+10. What is true? Choose all. (a) For a path with $x=t$ the formula is the usual $y''$. (b) $\frac{d^2y}{dx^2}$ can be positive while the slope is negative. (c) $\frac{d^2y}{dx^2}=\frac{y''(t)}{x''(t)}$ (d) At $\frac{dx}{dt}=0$ the formula doesn't work.
+=> (a), (b), (d)
+
+11. Find the mistake. “$x=t^2$, $y=t^3$: slope $\frac32t$, so $\frac{d^2y}{dx^2}=\frac32$.”
+=> The last division is missing: $\frac32:2t=\frac{3}{4t}$
+
+12. **Mixed review (unit 3, lesson 2).** Is $y=e^{-2x}$ a solution of $y''=4y$?
+=> $y'=-2e^{-2x}$, $y''=4e^{-2x}$. Yes.
+
+**Ready for the practice set?** The exercise is **Second derivatives (parametric functions)**. If questions 1 to 5 went well, go ahead.

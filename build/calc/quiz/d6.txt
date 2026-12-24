@@ -1,0 +1,368 @@
+=== quiz1 | Practice quiz 1 (lessons 1 and 2) | Sequences, partial sums, geometric series | d6-2 | d6-1 d6-2
+> Six questions on lessons 1 and 2. Ask first: terms or sums?
+? Which sequences converge?
+Choose all.
++ $\dfrac{(-1)^n4}{n+3}$
+- $\dfrac{n!}{8^n}$
++ $\dfrac{n^6}{1.5^n}$
++ $\dfrac{3-2n}{5n+1}$
+- $(-1)^n\dfrac{2n}{n+4}$
+* Factorial beats exponential, exponential beats every power.
+= Limits 0, none, 0, $-\frac25$, none.
+! lim((3-2*x)/(5*x+1),oo,-Rational(2,5))
+? One term
+The partial sums of a series are $S_n=\dfrac{4n}{n+3}$. What is $a_5$?
+A 3/14
+* $a_5=S_5-S_4$
+= $\frac{20}{8}-\frac{16}{7}=\frac52-\frac{16}{7}=\frac{3}{14}$
+! eq(Rational(20,8)-Rational(16,7),Rational(3,14))
+? The whole series
+The partial sums of a series are $S_n=\dfrac{6n^2-1}{(n+1)(2n+3)}$. What is true?
++ The series converges, its sum is 3.
+- The series converges, its sum is 6.
+- The series converges, its sum is 0.
+- The series diverges.
+* The sum is the limit of $S_n$.
+= $\frac{6n^2}{2n^2}\to3$
+! lim((6*x**2-1)/((x+1)*(2*x+3)),oo,3)
+? With a minus
+$10-6+\dfrac{18}{5}-\dots$. What is the sum?
+A 25/4 | 6.25
+* The factor is negative.
+= $r=-\frac35$: $\frac{10}{8/5}=\frac{25}{4}$
+! eq(10/(1+Rational(3,5)),Rational(25,4))
+? Which one has a sum?
+Choose all series that converge.
++ $\sum\limits_{n=1}^\infty\dfrac{2^{n+3}}{5^n}$
+- $\sum\limits_{n=1}^\infty\dfrac{7^n}{2^{2n}}$
++ $\sum\limits_{n=1}^\infty(-1)^n0.95^n$
+- $\sum\limits_{n=1}^\infty3^{n}\,4^{1-n}\,2^n$
+* Bring each to the form $c\cdot r^n$.
+= Factors $\frac25$, $\frac74$, $-0.95$, $\frac{6}{4}$.
+! ok(7/4>1 and 6/4>1)
+? A daily dose
+Every day a patient takes 80 mg. After one day 25% of the drug is still in the body. How many mg are in the body right after a dose, in the long run?
++ $\approx106.7$ mg
+- $320$ mg
+- $\approx 26.7$ mg
+- $100$ mg
+* First term 80, factor 0.25.
+= $\frac{80}{0.75}\approx106.7$
+! near(80/.75,106.7,1e-3)
+=== quiz2 | Practice quiz 2 (lessons 3 to 9) | Seven tests | d6-9 | d6-3 d6-4 d6-5 d6-6 d6-7 d6-8 d6-9
+> Eleven questions on lessons 3 to 9. First look at the limit of the terms.
+? What does the test say?
+The $n$th-term test is applied to $\sum\limits_{n=1}^\infty\dfrac{5n+2}{n^2+n}$. What is the correct conclusion?
++ The test is inconclusive.
+- The series converges.
+- The series diverges.
+* The limit of the terms is 0.
+= A limit of 0 proves nothing. (The series diverges, but another test shows it.)
+! lim((5*x+2)/(x**2+x),oo,0)
+? True or false
+“By the $n$th-term test, $\sum\limits_{n=1}^\infty\dfrac{\sqrt{9n^2+1}}{n}$ diverges.” Is that right?
++ True
+- False
+* The limit of the terms?
+= The terms go to 3, not to 0.
+! lim(sqrt(9*x**2+1)/x,oo,3)
+? The limit of the integral
+The integral test is applied to $\sum\limits_{n=1}^\infty\dfrac{1}{n+4}$. Which limit decides?
++ $\lim\limits_{b\to\infty}\ln\dfrac{b+4}{5}$
+- $\lim\limits_{b\to\infty}\dfrac{1}{b+4}$
+- $\lim\limits_{b\to\infty}\ln\dfrac{b+4}{4}$
+- $\lim\limits_{b\to\infty}\left(\dfrac{1}{5}-\dfrac{1}{b+4}\right)$
+* The start is 1, so the lower bound gives $\ln5$.
+= $\ln(b+4)-\ln5=\ln\frac{b+4}{5}\to\infty$, the series diverges.
+! D(log((x+4)/5),1/(x+4))
+? Can it be used?
+For which series may you use the integral test? Choose all.
++ $\sum\limits_{n=1}^\infty\dfrac{1}{n^2+5}$
+- $\sum\limits_{n=1}^\infty\dfrac{(-1)^n}{n+1}$
+- $\sum\limits_{n=1}^\infty\dfrac{n^2}{n+3}$
++ $\sum\limits_{n=2}^\infty\dfrac{1}{n\ln n}$
+* Positive, continuous, falling.
+= The second changes its sign, the third grows.
+? Read the exponent
+Which series converge? Choose all.
+- $\sum\limits_{n=1}^\infty\dfrac{1}{\sqrt[7]{n}}$
++ $\sum\limits_{n=1}^\infty\dfrac{1}{\sqrt[3]{n^4}}$
++ $\sum\limits_{n=1}^\infty\dfrac{n}{n^{2.2}}$
+- $\sum\limits_{n=1}^\infty\dfrac{50}{n}$
+* $p>1$
+= $p=\frac17,\ \frac43,\ 1.2,\ 1$
+? A comparison
+For $n\ge2$: $\ 0<\dfrac{1}{n^2+3n}<\dfrac{1}{3n}$. What does the direct comparison with $\sum\dfrac{1}{3n}$ say about $\sum\dfrac{1}{n^2+3n}$?
++ Nothing, it is inconclusive.
+- The series converges.
+- The series diverges.
+* Yours is smaller. Does the larger one converge?
+= Smaller than something infinite: no answer. A comparison with $\frac{1}{n^2}$ shows that it converges.
+? The partner
+Which series fits for the limit comparison test with $\sum\limits_{n=1}^\infty\dfrac{3n^2-n}{n^4+5n}$?
++ $\sum\dfrac{1}{n^2}$, so it converges.
+- $\sum\dfrac1n$, so it diverges.
+- $\sum\dfrac{1}{n^4}$, so it converges.
+- $\sum\dfrac{1}{n^3}$, so it converges.
+* The fastest piece above and below.
+= $\frac{3n^2}{n^4}=\frac{3}{n^2}$, limit 3.
+! lim((3*x**2-x)*x**2/(x**4+5*x),oo,3)
+? For which p?
+For which positive $p$ does $\sum\limits_{n=1}^\infty(-1)^n\left(\dfrac{p}{7}\right)^n$ converge?
++ $0<p<7$
+- $0<p\le7$
+- $p>7$
+- $0<p<1$
+* What happens at $p=7$?
+= The size must go to 0. At $p=7$ it stays 1.
+? The ratio
+$a_n=\dfrac{(-1)^n\,n^3\,3^{2n}}{10^n}$. What is $L=\lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|$?
+A 0.9 | 9/10
+* $3^{2n}=9^n$
+= $1\cdot\frac{9}{10}=0.9$. Below 1, the series converges.
+! lim((x+1)**3/x**3*Rational(9,10),oo,Rational(9,10))
+? No answer from the ratio test
+For which series is $L=1$? Choose all.
++ $\sum\dfrac{1}{(n+1)(n+6)}$
+- $\sum\dfrac{n^2}{4^n}$
++ $\sum\dfrac{(-1)^n}{\sqrt n}$
+- $\sum\dfrac{2^n}{n!}$
+* Only powers of $n$?
+= The second has $L=\frac14$, the fourth $L=0$.
+? Three words
+Match: which series converges **conditionally**?
++ $\sum\dfrac{(-1)^n}{\sqrt[5]{n}}$
+- $\sum\dfrac{(-1)^n}{n^{1.5}}$
+- $\sum(-1)^n\dfrac{n}{n+2}$
+- $\sum\dfrac{(-1)^n}{4^n}$
+* With signs yes, without signs no.
+= $p=\frac15$. The second and fourth converge absolutely, the third diverges.
+=== quiz3 | Practice quiz 3 (lessons 10 to 16) | Errors, Taylor, power series | d6-16 | d6-10 d6-11 d6-12 d6-13 d6-14 d6-15 d6-16
+> Eleven questions on lessons 10 to 16.
+? How many terms?
+What is the least number of terms so that the error for $\sum\limits_{n=1}^\infty\dfrac{(-1)^{n+1}}{n^2}$ is at most $0.0025$, by the alternating series bound?
+A 19
+* $\frac{1}{(N+1)^2}\le\frac{1}{400}$
+= $N+1\ge20$, so $N=19$
+! ok(1/20**2<=.0025<1/19**2)
+? Over or under?
+$\sum\limits_{n=1}^\infty\dfrac{(-1)^{n+1}}{n^3}$ is approximated by its first 9 terms. What is true? Choose all.
++ The first missing term is negative.
++ The approximation is an overestimate.
+- The approximation is an underestimate.
++ The error is at most $0.001$.
+* Sign of the 10th term?
+= 10th term: $-\frac{1}{1000}$. The true value is smaller.
+? Taylor from a function
+$f(x)=(1+x)^{-3}$. What is the Maclaurin polynomial of degree 2?
++ $1-3x+6x^2$
+- $1-3x+12x^2$
+- $1+3x+6x^2$
+- $1-3x-6x^2$
+* Divide $f''(0)$ by $2!$.
+= $1,\ -3,\ 12$, divided by $0!,1!,2!$
+! eq(series((1+x)**-3,x,0,3).removeO(),1-3*x+6*x**2)
+? Taylor from values
+$f(-2)=3$, $f'(-2)=-1$, $f''(-2)=8$, $f'''(-2)=2$. What is the coefficient of $(x+2)^3$?
+A 1/3
+* Divide by $3!$.
+= $\frac{2}{6}=\frac13$
+! eq(Rational(2,6),Rational(1,3))
+? One coefficient
+$f(x)=x^5-4x^2$. What is the coefficient of $(x-1)^2$ in the Taylor polynomial around $x=1$?
+A 6
+* $\frac{f''(1)}{2}$
+= $f''(x)=20x^3-8$, $f''(1)=12$, half of it is 6.
+! eq(diff(x**5-4*x**2,x,2).subs(x,1)/2,6)
+? The least degree
+$\cos(0.5)$ is estimated with a Maclaurin polynomial. What is the least degree for which the Lagrange bound (with $M=1$) guarantees an error smaller than $0.001$?
++ 4
+- 3
+- 5
+- 2
+* $\frac{0.5^{n+1}}{(n+1)!}$
+= $n=3$: $0.0026$. $n=4$: $\frac{0.03125}{120}\approx0.00026$
+! ok(.5**5/120<.001<.5**4/24)
+? The interval
+What is the interval of convergence of $\sum\limits_{n=1}^\infty\dfrac{(x+3)^n}{n\cdot4^n}$?
++ $-7\le x<1$
+- $-7<x<1$
+- $-7<x\le1$
+- $-1\le x<7$
+* Center $-3$, radius 4. Then the ends.
+= At $x=1$: $\sum\frac1n$, out. At $x=-7$: $\sum\frac{(-1)^n}{n}$, in.
+? A fraction as a series
+Which is the power series of $\dfrac{6}{2+x^2}$?
++ $3-\dfrac{3x^2}{2}+\dfrac{3x^4}{4}-\dots$
+- $6-12x^2+24x^4-\dots$
+- $3+\dfrac{3x^2}{2}+\dfrac{3x^4}{4}+\dots$
+- $3-\dfrac{x^2}{2}+\dfrac{x^4}{4}-\dots$
+* Divide top and bottom by 2.
+= $\frac{3}{1-\left(-\frac{x^2}{2}\right)}$
+! eq(series(6/(2+x**2),x,0,5).removeO(),3-3*x**2/2+3*x**4/4)
+? Which function?
+$\sum\limits_{n=0}^\infty\dfrac{(-1)^nx^{4n+3}}{(2n+1)!}$ is the Maclaurin series of which function?
++ $x\sin(x^2)$
+- $\sin(x^3)$
+- $x^3\cos(x^2)$
+- $x^2\sin x$
+* Write out: $x^3-\frac{x^7}{3!}+\dots$
+= $\sin(x^2)=x^2-\frac{x^6}{3!}+\dots$, times $x$
+! eq(series(x*sin(x**2),x,0,8).removeO(),x**3-x**7/6)
+? Integrate a series
+$f(x)=\sum\limits_{n=0}^\infty\dfrac{n+1}{8^{n+1}}x^n$. What is $\displaystyle\int_0^2f(x)\,dx$?
+A 1/3
+* Each term becomes $\left(\frac28\right)^{n+1}$.
+= $\frac{1/4}{3/4}=\frac13$
+! eq(Rational(1,4)/(1-Rational(1,4)),Rational(1,3))
+? A high derivative
+$f(x)=\sum\limits_{n=0}^\infty\dfrac{(-1)^nx^{2n+2}}{n+2}$. What is $f^{(4)}(0)$?
++ $-8$
+- $-\frac13$
+- $8$
+- $-4$
+* Coefficient of $x^4$ times $4!$.
+= $n=1$: $-\frac13x^4$, so $24\cdot\left(-\frac13\right)=-8$
+! eq(diff(x**2/2-x**4/3+x**6/4,x,4).subs(x,0),-8)
+=== test | Unit 6 practice test (all 18 lessons) | Unit test | d6-18 | d6-1 d6-2 d6-3 d6-4 d6-5 d6-6 d6-7 d6-8 d6-9 d6-10 d6-11 d6-12 d6-13 d6-14 d6-15 d6-16 d6-17 d6-18
+> Eighteen questions on the whole unit, like the unit test. Take about 45 minutes. Lessons 17 and 18 have one question each.
+? A sum of first terms
+$S_n=\dfrac{n^2+4}{n+1}$ is the $n$th partial sum. What is $\sum\limits_{n=1}^{5}a_n$?
+A 29/6
+* Put in 5 once.
+= $\frac{29}{6}\approx4.83$
+! eq(Rational(25+4,6),Rational(29,6))
+? Late start
+What is $\sum\limits_{k=2}^\infty9\left(\dfrac13\right)^k$?
+A 3/2 | 1.5
+* What is the first term?
+= First term 1, factor $\frac13$: $\frac{1}{2/3}=\frac32$
+! eq(summation(9*Rational(1,3)**k,(k,2,oo)),Rational(3,2))
+? A decimal
+$0.363636\dots$ as a fraction in lowest terms?
+A 4/11
+* $\frac{0.36}{1-0.01}$
+= $\frac{36}{99}=\frac{4}{11}$
+! eq(Rational(36,99),Rational(4,11))
+? The first test
+For which series does the $n$th-term test show that it diverges? Choose all.
++ $\sum\dfrac{n!}{6^n}$
+- $\sum\dfrac{1}{\ln n}$
++ $\sum2^{1/n}$
+- $\sum\dfrac{n}{n^3+1}$
+* Limit not 0?
+= Limits $\infty$, 0, 1, 0. The second diverges too, but this test can't show it.
+? An improper integral
+$\sum\limits_{n=1}^\infty e^{-2n}$: what is $\displaystyle\int_1^\infty e^{-2x}\,dx$, and what follows?
++ $\dfrac{1}{2e^2}$, the series converges.
+- $\dfrac{1}{e^2}$, the series converges.
+- $\dfrac{1}{2e^2}$, and this is the sum of the series.
+- The integral is infinite, the series diverges.
+* The inner derivative is $-2$.
+= $\left[-\frac12e^{-2x}\right]_1^\infty=\frac{1}{2e^2}$. Finite, so it converges. The sum itself is $\frac{1}{e^2-1}\approx0.157$.
+! I(exp(-2*x),1,oo,1/(2*E**2))
+? Exponents
+For which $p$ does $\sum\limits_{n=1}^\infty\dfrac{n}{n^{3p}}$ converge?
++ $p>\dfrac23$
+- $p>\dfrac13$
+- $p>1$
+- $p\ge\dfrac23$
+* $\frac{n}{n^{3p}}=\frac{1}{n^{3p-1}}$
+= $3p-1>1$
+? Larger or smaller
+Which conclusions are right? Choose all. ($\sum b_n$ is known, all terms positive.)
++ $a_n\le\dfrac{1}{n^2}$, so $\sum a_n$ converges.
+- $a_n\le\dfrac{1}{\sqrt n}$, so $\sum a_n$ diverges.
++ $\dfrac{a_n}{1/n}\to\dfrac14$, so $\sum a_n$ diverges.
+- $\dfrac{a_n}{1/n}\to0$, so $\sum a_n$ converges.
+* Finite roof, infinite floor, a positive finite limit.
+= The second and the fourth say nothing. For example $\frac{1}{n\ln n}$ has the limit 0 and still diverges.
+? Only with signs
+For which $p$ does $\sum\dfrac{(-1)^n}{n^p}$ converge and $\sum\dfrac{1}{n^p}$ diverge? Choose all.
++ $p=\dfrac25$
++ $p=1$
+- $p=\dfrac{11}{10}$
+- $p=-1$
+* $0<p\le1$
+= For $p=-1$ both diverge, for $p=1.1$ both converge.
+? Factorial and power
+What does the ratio test say about $\sum\limits_{n=1}^\infty\dfrac{(n+1)!}{12^n}$?
++ The limit is $\infty$: it diverges.
+- The limit is $\frac{1}{12}$: it converges.
+- The limit is 1: inconclusive.
+- The limit is 0: it converges.
+* $\frac{(n+2)!}{(n+1)!}=n+2$
+= $\frac{n+2}{12}\to\infty$
+? Verdict
+Does $\sum\limits_{n=1}^\infty\dfrac{(-1)^nn}{n^2+9}$ converge?
++ conditionally
+- absolutely
+- It diverges.
+* Test without signs, then with.
+= Without signs like $\frac1n$: diverges. With signs the size falls to 0 (from $n=3$ on): converges.
+! D(x/(x**2+9),(9-x**2)/(x**2+9)**2)
+? Bound of the error
+$\sum\limits_{n=0}^\infty\dfrac{(-1)^n}{(2n)!}$ is approximated by the terms from $n=0$ to $n=2$. What is the error bound?
++ $\dfrac{1}{720}$
+- $\dfrac{1}{24}$
+- $\dfrac{1}{6}$
+- $\dfrac{1}{40320}$
+* The first missing term has the index 3.
+= $\frac{1}{6!}=\frac{1}{720}$
+! ok(abs(cos(1)-(1-1/2+1/24))<1/720)
+? Coefficient from a formula
+$g^{(n)}(0)=\dfrac{n^2+3}{n+1}$. What is the coefficient of $x^3$ in the Maclaurin series of $g$?
+A 1/2 | 0.5
+* First $g'''(0)$, then divide by $3!$.
+= $\frac{12}{4}=3$, divided by 6: $\frac12$
+! eq(Rational(12,4)/6,Rational(1,2))
+? Lagrange for ln
+$\ln(1.3)$ is estimated with a Taylor polynomial around 1. The bound is $\dfrac{0.3^{n+1}}{n+1}$. What is the least degree for an error smaller than $0.001$?
++ 4
+- 3
+- 5
+- 6
+* Try $n=3$ and $n=4$.
+= $n=3$: $\frac{0.0081}{4}\approx0.0020$. $n=4$: $\frac{0.00243}{5}\approx0.0005$
+! ok(.3**5/5<.001<.3**4/4)
+? Interval with both ends
+What is the interval of convergence of $\sum\limits_{n=1}^\infty\dfrac{(x-6)^n}{n^2\,2^n}$?
++ $4\le x\le8$
+- $4<x<8$
+- $4\le x<8$
+- $-8\le x\le-4$
+* What is left at the ends?
+= Radius 2. At both ends $\sum\frac{(\pm1)^n}{n^2}$ converges.
+? From series to function
+$2+8x^3+32x^6+\dots$ is which function, and where?
++ $\dfrac{2}{1-4x^3}$ for $\lvert x\rvert<\sqrt[3]{1/4}$
+- $\dfrac{2}{1+4x^3}$ for $\lvert x\rvert<\sqrt[3]{1/4}$
+- $\dfrac{2}{1-4x^3}$ for all $x$
+- $\dfrac{1}{2-8x^3}$ for $\lvert x\rvert<1$
+* First term 2, factor $4x^3$.
+= It holds for $\lvert4x^3\rvert<1$.
+! eq(series(2/(1-4*x**3),x,0,7).removeO(),2+8*x**3+32*x**6)
+? A number
+What is $\pi-\dfrac{\pi^2\cdot\pi}{2^2\cdot2!}+\dfrac{\pi^4\cdot\pi}{2^4\cdot4!}-\dots$?
++ $0$
+- $\pi$
+- $1$
+- $-\pi$
+* Take out $\pi$. What is left has even powers and even factorials.
+= $\pi\cos\frac\pi2=0$
+! near(sum((-1)**k*pi**(2*k+1)/(2**(2*k)*factorial(2*k)) for k in range(12)),0,1e-9)
+? A folding sum
+What is $\sum\limits_{n=1}^\infty\dfrac{2}{(n+2)(n+3)}$?
+A 2/3
+* $\frac{2}{n+2}-\frac{2}{n+3}$
+= Only $\frac23$ stays.
+! eq(apart(2/((x+2)*(x+3)),x),2/(x+2)-2/(x+3))
+? Epsilon
+$a_n=\dfrac{5n+1}{n}$ has the limit 5. For $\varepsilon=0.02$, which $M$ is the smallest one that works for all $n>M$?
++ 50
+- 5
+- 20
+- 250
+* $\lvert a_n-5\rvert=\frac1n$
+= $\frac1n<0.02$ exactly for $n>50$
+! eq(simplify((5*x+1)/x-5),1/x)

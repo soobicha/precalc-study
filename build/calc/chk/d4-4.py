@@ -1,0 +1,3 @@
+F=lambda t,b,lo,hi,v:near(integrate(t-b,(x,lo,hi)),v)
+F(4-x**2,x**2-2*x,-1,2,9); F(5*x-4,x**2,1,4,4.5); F(3,3/x,1,5,12-3*log(5)); near(12-3*log(5),7.17,1e-3); F(exp(x),x,0,2,exp(2)-3); near(integrate(sqrt(x),(x,0,2))+integrate(sqrt(x)-x+2,(x,2,4)),10/3); near(integrate(sqrt(x),(x,0,4))+2,22/3); near(2*4**1.5,16); F(1-cos(x),1+cos(x),pi/2,3*pi/2,4); F(2+2*sin(x),0,0,3*pi/2,3*pi+2)
+F(6*x-x**2,0,0,6,36); F(x+3,x**2+1,-1,2,4.5); F(x**2+9,2*x**2,-3,3,36); F(6,6/x,1,3,12-6*log(3)); F(sqrt(x),x/2,0,4,4/3); F(exp(x),1,0,1,E-2); near(integrate(sqrt(x),(x,0,9))-9,9); F(1,sin(x),0,pi/2,pi/2-1); near(sqrt(9),9/2-3/2)

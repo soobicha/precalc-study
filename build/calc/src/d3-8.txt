@@ -1,0 +1,151 @@
+Calculus 2, unit 3, lesson 8 from scratch: growth in proportion
+You know $\frac{dy}{dt}=ky$ and its solution $y=y_0e^{kt}$. This second pass makes you faster with word problems, adds the case with a level (cooling), and shows how to see exponential growth with one look.
+
+The one idea behind the whole lesson: **if the rate is proportional to the amount, equal times mean equal factors.**
+
+**Where you will use this.** Cases in the first weeks of an outbreak, a drug in the blood, the survival with a constant hazard: all three are this one equation. On a logarithmic axis it becomes a straight line, and that is how epidemiologists test it.
+
+@fig log | Left: the exponential curve 5·2^t. Right: the same data with a logarithmic vertical axis, a straight line.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) Solve $e^{5k}=3$ for $k$.
+
+(b) Write $e^{-3x}\cdot e^{6}$ with a single $e$.
+
+(c) $4^{1.5}$ without a calculator?
+
+(d) $\left(\frac12\right)^{3}$ of 80?
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $5k=\ln3$, $k=\frac{\ln3}{5}$
+=> (b) $e^{6-3x}$. Exponents are added.
+=> (c) $4\cdot\sqrt4=8$
+=> (d) $\frac18\cdot80=10$
+
+## Step 1. The solution, starting anywhere
+
+$$ \frac{dy}{dx}=k\,y,\quad y(a)=y_a\qquad\Rightarrow\qquad y=y_a\,e^{k(x-a)}
+
+$\frac{dy}{dx}=-3y$ and $y=5$ when $x=2$: $y=5e^{-3(x-2)}=5e^{6-3x}$. **Test:** at $x=2$ the exponent is $6-6=0$, and $5e^0=5$.
+
+!! distribute the minus. | $-3(x-2)=-3x+6$. The practice set offers $5e^{-3x-6}$ too. Put in $x=2$: the exponent must be 0. That test takes three seconds.
+
+?? $\frac{dy}{dx}=2y$, $y=4$ when $x=-1$?
+=> $4e^{2(x+1)}=4e^{2x+2}$
+
+## Step 2. The words of the task
+
+“The number of bacteria increases at a rate proportional to the number at that time” says only one thing: **exponential**. Then two data follow. Write the factor and the time that belongs to it:
+
+$$ \text{amount}=\text{start}\cdot(\text{factor})^{\,t/T}
+
+$T$ is the time for this factor.
+
+- 500 bacteria, times 4 every 6 hours. After 9 hours: $500\cdot4^{9/6}=500\cdot8=4000$.
+- A loan of 2000 dollars is 2300 after one year. After two years: factor $1.15$, $2000\cdot1.15^2=2645$.
+- 120 mg of a drug, half after 5 hours. After 8 hours: $120\cdot\left(\frac12\right)^{8/5}\approx39.6$ mg.
+- A price falls from 40 to 10 dollars in 6 years. After 3 years: factor $\frac14$ in 6 years, so $\left(\frac14\right)^{1/2}=\frac12$ in 3 years. 20 dollars.
+
+!! half of the time is not half of the way. | From 40 to 10 the middle in time is not 25. Equal times, equal **factors**: 40, 20, 10.
+
+@anim ud3l8_factor | **Watch it move: equal times, equal factors.** | Bars of a drug amount: 120, 60, 30, 15 after 0, 5, 10 and 15 hours. The lost pieces get smaller, the factor stays one half
+
+?? 90 grams become 30 grams in 4 days. How much is left after 8 days in total?
+=> Factor $\frac13$ in 4 days. $90\cdot\frac19=10$ grams.
+
+## Step 3. From the factor to $k$
+
+$e^{kT}=\text{factor}$, so $k=\frac{\ln(\text{factor})}{T}$. For the drug: $k=\frac{\ln\frac12}{5}=-\frac{\ln2}{5}\approx-0.139$ per hour.
+
+$$ T_{1/2}=\frac{\ln2}{|k|}\approx\frac{0.693}{|k|}
+
+**$k$ is not the yearly percent.** Growth of $20\%$ per year means the factor $1.2$, so $k=\ln1.2\approx0.182$. For small numbers the two are close: $2\%$ gives $k\approx0.0198$.
+
+?? A constant hazard of $0.05$ per year: $\frac{dS}{dt}=-0.05S$. After how many years is half of the group still alive?
+=> $\frac{\ln2}{0.05}\approx13.9$ years
+
+## Step 4. See it on a logarithmic axis
+
+$y=y_0e^{kt}$. Take the logarithm:
+
+$$ \ln y=\ln y_0+k\,t
+
+A straight line in $t$ with the slope $k$. So the test for exponential growth: plot $\ln y$. If the points lie on a line, it is exponential, and the slope of the line is $k$.
+
+@anim ud3l8_log | **Watch it move: the curve becomes a line.** | The points 5, 10, 20, 40, 80 move from the normal axis to the logarithmic axis; the bent row of points becomes straight
+
+?? In a plot of $\ln y$ against $t$ the line goes from $1$ to $3$ in 10 days. $k$? The doubling time?
+=> $k=\frac{2}{10}=0.2$ per day. $\frac{\ln2}{0.2}\approx3.5$ days.
+
+## Step 5. With a level: cooling
+
+From lesson 1: $\frac{dT}{dt}=-k(T-20)$. Call the gap $g=T-20$. The 20 is constant, so $\frac{dg}{dt}=\frac{dT}{dt}$, and the equation says $\frac{dg}{dt}=-kg$. **The gap is exponential**, not the temperature.
+
+Coffee: 80 degrees, room 20, after 5 minutes 60 degrees. After 15 minutes?
+
+- Gap: $60\to40$ in 5 minutes. Factor $\frac23$.
+- After 15 minutes, three times: $60\cdot\left(\frac23\right)^3=60\cdot\frac{8}{27}\approx17.8$
+- Temperature: $20+17.8=37.8$ degrees
+
+!! first subtract the level, at the end add it. | $80\to60$ is not the factor $\frac34$. The gap $60\to40$ counts.
+
+@fig cooling | Temperature curve of the coffee falling from 80 toward the room temperature 20; the gaps 60, 40 and 17.8 are marked at 0, 5 and 15 minutes.
+
+?? Juice of 5 degrees stands in the same room. After 10 minutes it has 14 degrees. After 20 minutes?
+=> Gap $15\to6$, factor $0.4$. Then $2.4$. Temperature $17.6$ degrees.
+
+## Step 6. The practice sets
+
+- **Exponential model equations:** Step 1. Test every choice with the given point.
+- **Exponential model word problems:** Step 2. Write start, factor, time for the factor, asked time. Only then calculate. Round at the end.
+
+## Summary
+
+| Given | Write |
+| --- | --- |
+| $y'=ky$, $y(a)=y_a$ | $y=y_ae^{k(x-a)}$ |
+| factor in time $T$ | $y_0\cdot\text{factor}^{t/T}$ |
+| half-life | $T_{1/2}=\frac{\ln2}{\lvert k\rvert}$ |
+| level $M$ | the gap $y-M$ is exponential |
+| $\ln y$ against $t$ | a line with slope $k$ |
+
+## Check yourself
+
+1. $\frac{dy}{dt}=0.5y$, $y(0)=8$?
+=> $8e^{0.5t}$
+
+2. $\frac{dy}{dx}=-4y$, $y=6$ when $x=3$?
+=> $6e^{12-4x}$
+
+3. 300 cells double every 8 hours. After 20 hours?
+=> $300\cdot2^{2.5}\approx1697$
+
+4. A loan grows from 5000 to 5500 in one year. After 3 years?
+=> $5000\cdot1.1^3=6655$
+
+5. 64 mg become 16 mg in 10 hours. After 5 hours?
+=> Factor $\frac14$, half the time factor $\frac12$: 32 mg
+
+6. The half-life in question 5?
+=> 5 hours
+
+7. $k$ for a growth of $50\%$ per day?
+=> $\ln1.5\approx0.405$
+
+8. Soup of 90 degrees in a room of 18 degrees has 54 after 12 minutes. After 24 minutes?
+=> Gap $72\to36\to18$: 36 degrees
+
+9. A constant hazard of $0.2$ per year. Which share survives 5 years?
+=> $e^{-1}\approx0.37$
+
+10. Which situations give $y'=ky$? Choose all. (a) Each year 3 percent more. (b) Each year 300 more. (c) Half of it is gone after every 4 hours. (d) The gap to the room temperature.
+=> (a), (c), (d). (b) is a straight line.
+
+11. Find the mistake. “100 mg, after 6 hours 50 mg. After 3 hours 75 mg.”
+=> Equal factors: $100\cdot\left(\frac12\right)^{1/2}\approx70.7$ mg.
+
+12. **Mixed review (unit 3, lesson 6).** $\frac{dy}{dx}=\frac{x}{y+1}$, general solution without solving for $y$?
+=> $\frac{y^2}{2}+y=\frac{x^2}{2}+C$
+
+**Ready for the practice sets?** The exercises are **Differential equations: exponential model equations** and **Differential equations: exponential model word problems**. If questions 2 to 5 went well, go ahead.

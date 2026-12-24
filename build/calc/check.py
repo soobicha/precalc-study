@@ -8,6 +8,7 @@ def _c(ok,*m):
     N0[0]+=1
     if not ok: raise AssertionError(*m)
 def eq(p,q): d=sp.simplify(sp.sympify(p)-sp.sympify(q)); _c(d==0 or abs(complex(d.subs({v:sp.Rational(37,29) for v in d.free_symbols}).evalf()))<1e-9 and abs(complex(d.subs({v:sp.Rational(11,17) for v in d.free_symbols}).evalf()))<1e-9,p,'is not',q,'difference',d)
+def ok(c): _c(bool(c),'not true')
 def near(p,q,tol=6e-3): v=complex(sp.N(p)); _c(abs(v-complex(sp.N(q)))<=tol*max(1,abs(complex(sp.N(q)))) ,p,'=',v,'not',q)
 def lim(f,p,L,side='+-',v=None):
     v=v or (sorted(sp.sympify(f).free_symbols,key=str) or [x])[0]

@@ -1,0 +1,2 @@
+D(log(-x),1/x); D(7*exp(x)-4*log(x),7*exp(x)-4/x); D(exp(3*x)/3,exp(3*x)); D(tan(x),sec(x)**2); D(sec(x),sec(x)*tan(x)); D(-cot(x),csc(x)**2); D(-csc(x),csc(x)*cot(x)); D(tan(x)-x,tan(x)**2); eq(sin(x)/cos(x)**2,tan(x)*sec(x)); eq(2*log(E)+5,7); I(sin(x),0,pi,2); D(-cot(x)-csc(x),csc(x)*(csc(x)+cot(x)))
+X=Symbol('X',positive=True); D(2*X**Rational(5,2)/5-4*X**Rational(3,2)/3+2*sqrt(X),(X-1)**2/sqrt(X),X); D(x+3*log(x)+exp(x),(x+3)/x+exp(x))

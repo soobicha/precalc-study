@@ -1,0 +1,164 @@
+Calculus 2, unit 3, lesson 6 from scratch: sort, then integrate
+Separation of variables is the most important way to solve a differential equation by hand. You know it from Calculus 1. This second pass looks at the three places where it goes wrong, and at solutions that get lost on the way.
+
+The one idea behind the whole lesson: **bring everything with $y$ to $dy$ and everything with $x$ to $dx$, only by multiplying and dividing. Then integrate both sides.**
+
+**Where you will use this.** Survival analysis: $\frac{dS}{dt}=-h(t)\,S$ says that the group of survivors $S$ shrinks with the hazard $h(t)$. Separate, and you get $S=e^{-\int h\,dt}$. That is the formula behind every survival curve.
+
+@fig sort | The equation dy/dx = x(y + 3) sorted into two boxes: 1/(y + 3) dy on the left and x dx on the right.
+
+**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) $\int y^{-2}\,dy$?
+
+(b) $\int\frac{1}{y+3}\,dy$?
+
+(c) Factor $xy+3x$.
+
+(d) Solve $\ln|y|=x^2+C$ for $y$.
+
+=> All four answers, with the place to look if one was hard:
+=> (a) $-y^{-1}+C=-\frac1y+C$. Add 1 to the exponent, then divide by $-1$.
+=> (b) $\ln|y+3|+C$
+=> (c) $x(y+3)$
+=> (d) $|y|=e^{x^2+C}=e^C\cdot e^{x^2}$, so $y=C\,e^{x^2}$ with a new constant $C$. Exponent rule: a sum above becomes a product.
+
+## Step 1. The four lines
+
+$$ \frac{dy}{dx}=\frac{\cos x}{2y}
+
+1. **Sort:** $2y\,dy=\cos x\,dx$
+2. **Integrate both sides:** $y^2=\sin x+C$. One $C$ is enough, on the right.
+3. **Solve for** $y$: $y=\pm\sqrt{\sin x+C}$
+4. **Test:** $2yy'=\cos x$. Correct.
+
+!! $C$ comes in line 2, not at the end. | $y=\pm\sqrt{\sin x}+C$ is wrong. The $C$ is born when you integrate and then goes through every later step, here into the root.
+
+@anim ud3l6_C | **Watch it move: C inside or outside the root.** | Left: curves √(x² + C) with C inside change their shape. Right: √x² + C only moves up, and its slopes don't fit the rule x/y
+
+?? $\frac{dy}{dx}=\frac{3x^2}{2y}$?
+=> $2y\,dy=3x^2\,dx$, $y^2=x^3+C$, $y=\pm\sqrt{x^3+C}$
+
+## Step 2. Four forms on the left side
+
+| Equation | Sorted | Integrated | Solution |
+| --- | --- | --- | --- |
+| $y'=6xy^2$ | $y^{-2}dy=6x\,dx$ | $-\frac1y=3x^2+C$ | $y=\frac{-1}{3x^2+C}$ |
+| $y'=4x\,e^{-y}$ | $e^y\,dy=4x\,dx$ | $e^y=2x^2+C$ | $y=\ln(2x^2+C)$ |
+| $y'=\frac{2y}{x}$ | $\frac1y\,dy=\frac2x\,dx$ | $\ln\lvert y\rvert=2\ln\lvert x\rvert+C$ | $y=Cx^2$ |
+| $y'=\frac{\cos x}{\cos y}$ | $\cos y\,dy=\cos x\,dx$ | $\sin y=\sin x+C$ | $y=\arcsin(\sin x+C)$ |
+
+!! what stands below goes over by multiplying. | $e^{-y}$ on the right: divide both sides by $e^{-y}$, that is, multiply by $e^{y}$. Not $e^{-y}\,dy$. This is the first type of mistake in the practice set.
+
+!! turning a fraction over. | $-\frac1y=3x^2+C$ becomes $y=\frac{-1}{3x^2+C}$. Turn over the **whole** right side, not each term.
+
+?? $\frac{dy}{dx}=e^{x}y^2$?
+=> $-\frac1y=e^x+C$, so $y=\frac{-1}{e^x+C}$
+
+## Step 3. If $\ln|y|$ comes out
+
+$\frac{dy}{dx}=x(y+3)$. Sort: $\frac{1}{y+3}\,dy=x\,dx$. Integrate: $\ln|y+3|=\frac{x^2}{2}+C$. Now slowly:
+
+$$ |y+3|=e^{x^2/2+C}=e^C\,e^{x^2/2}\quad\Rightarrow\quad y+3=C\,e^{x^2/2}\quad\Rightarrow\quad y=C\,e^{x^2/2}-3
+
+$e^C$ is any positive number. The plus or minus of the absolute value makes it any number except 0. We call it $C$ again.
+
+!! a sum in the exponent becomes a factor. | $e^{x^2/2+C}$ is $C\cdot e^{x^2/2}$ and not $e^{x^2/2}+C$. This is the third type of mistake in the practice set.
+
+@anim ud3l6_const | **Watch it move: the constant changes its place.** | The line ln|y| = x² + C becomes |y| = e^(x² + C), then e^C · e^(x²), then y = C e^(x²)
+
+?? $\frac{dy}{dx}=2x(y-1)$?
+=> $\ln|y-1|=x^2+C$, $y=1+Ce^{x^2}$
+
+## Step 4. Lost solutions
+
+In $y'=6xy^2$ you divided by $y^2$. That is only allowed if $y\ne0$. So look separately: is $y=0$ a solution? Left 0, right 0. **Yes.** But no $C$ in $y=\frac{-1}{3x^2+C}$ gives it. It got lost.
+
+In Step 3 you divided by $y+3$. $y=-3$ is a solution too. There it comes back with $C=0$.
+
+The rule: **before you divide by something with $y$, ask where it is 0.** These are exactly the horizontal lines in the slope field from lesson 4.
+
+@fig lost | Solutions of y′ = 6xy² for several C together with the line y = 0, which no C gives.
+
+?? Which constant solutions does $y'=x(y-2)(y+5)$ have?
+=> $y=2$ and $y=-5$
+
+## Step 5. Can it be separated?
+
+You must be able to write the right side as **(something with $x$) times (something with $y$)**.
+
+| Right side | Separable? | Why |
+| --- | --- | --- |
+| $xy+3x$ | yes | $x(y+3)$ |
+| $e^{x+y}$ | yes | $e^x\cdot e^y$ |
+| $\frac{x+1}{y^2-y}$ | yes | $(x+1)\cdot\frac{1}{y^2-y}$ |
+| $4$ | yes | $4\cdot1$ |
+| $x+y$ | no | a sum, no common factor |
+| $\cos(2x-y)$ | no | mixed inside the cosine |
+| $xy+3$ | no | $x$ is only in one term |
+
+!! factor first. | $xy+3x$ looks like a sum and is a product. $xy+3$ is not. Look for a common factor before you say no.
+
+?? $\frac{dy}{dx}=3y-xy$?
+=> Yes: $y(3-x)$
+
+## Step 6. Why may you “multiply by $dx$”?
+
+$\frac{dy}{dx}$ is not a fraction, but here it behaves like one, for a good reason. $2y\,\frac{dy}{dx}=\cos x$. Integrate both sides with respect to $x$. On the left stands $\int2y\,\frac{dy}{dx}\,dx$, and substitution (unit 2, lesson 1, with $y$ in the place of $u$) makes $\int2y\,dy$ of it. So sorting is only a short way to write a substitution.
+
+?? Which rule stands behind it if you differentiate $y^2$ with respect to $x$?
+=> The chain rule: $2y\cdot\frac{dy}{dx}$.
+
+## Step 7. The practice sets
+
+- **Find the error:** three kinds, as above: sorted wrongly, $C$ forgotten or late, solved wrongly for $y$. One group is correct. Test every step, and don't look for a mistake where there is none.
+- **Separable differential equations:** look at the power of $y$ on the left: $y\,dy$ gives a root, $y^{-2}dy$ a fraction, $\frac1y\,dy$ an $e$, $e^y\,dy$ a logarithm.
+- **Identify separable equations:** Step 5.
+
+## Summary
+
+1. Where is the $y$-factor 0? These are constant solutions.
+2. Sort, only with $\cdot$ and $:$.
+3. Integrate, $C$ on the right.
+4. Solve for $y$ and carry $C$ along.
+5. Test.
+
+## Check yourself
+
+1. $\frac{dy}{dx}=\frac{x}{4y^3}$?
+=> $y^4=\frac{x^2}{2}+C$, $y=\pm\sqrt[4]{\frac{x^2}{2}+C}$
+
+2. $\frac{dy}{dx}=-5y$?
+=> $y=Ce^{-5x}$
+
+3. $\frac{dy}{dx}=\frac{e^{2x}}{3y^2}$?
+=> $y^3=\frac12e^{2x}+C$, $y=\sqrt[3]{\frac12e^{2x}+C}$. A cube root has no $\pm$.
+
+4. $\frac{dy}{dx}=8x^3y^2$?
+=> $-\frac1y=2x^4+C$, $y=\frac{-1}{2x^4+C}$, and $y=0$
+
+5. $\frac{dy}{dx}=e^{x-y}$?
+=> $e^y\,dy=e^x\,dx$, $y=\ln(e^x+C)$
+
+6. $\frac{dy}{dx}=\cos x\,(y-4)$?
+=> $y=4+Ce^{\sin x}$
+
+7. Separable? $\frac{dy}{dx}=x^2y-9y$
+=> Yes: $y(x^2-9)$
+
+8. Separable? $\frac{dy}{dx}=2x-5y+1$
+=> No.
+
+9. $\frac{dS}{dt}=-0.1t\,S$ (the hazard grows with age). $S$ with $S(0)=1$?
+=> $S=e^{-0.05t^2}$
+
+10. Which are separable? Choose all. (a) $y'=\frac yx$ (b) $y'=x-y$ (c) $y'=5+5y$ (d) $y'=\ln(x)\,e^y$ (e) $y'=\sin(xy)$
+=> (a), (c), (d). In (c) there is no $x$; the $x$-factor is 1.
+
+11. Find the mistake. “$\frac1y\,dy=2x\,dx$, $\ln|y|=x^2+C$, $y=e^{x^2}+C$.”
+=> The last step: $e^{x^2+C}=C\,e^{x^2}$.
+
+12. **Mixed review (unit 3, lesson 4).** Which constant solutions does $y'=y(3-y)$ have, and which is stable?
+=> 0 and 3. 3 is stable.
+
+**Ready for the practice sets?** The exercises are **Separable differential equations: find the error**, **Separable differential equations** and **Identify separable equations**. If questions 1 to 5 and 11 went well, go ahead.
