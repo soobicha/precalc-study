@@ -58,14 +58,14 @@ A 13
 = $v=2t-6=0$ at $t=3$. Positions: $0$, $-9$, $-5$. Distance: $9+4=13$ meters. The displacement is $-5$ meters.
 ! f=x**2-6*x; eq(f.subs(x,3),-9); eq(f.subs(x,5),-5)
 ? A draining pool
-$V(t)=500(1-0.02t)^2$ liters after $t$ minutes. What is the instantaneous rate of change after $25$ minutes?
-+ $-10$ liters per minute
-- $125$ liters per minute
-- $-10$ minutes per liter
-- $500$ liters per minute
-* $V'(t)=500\cdot2(1-0.02t)\cdot(-0.02)$.
-= $V'(25)=-20\cdot0.5=-10$. The $125$ is the amount $V(25)$.
-! V=500*(1-x/50)**2; eq(diff(V,x).subs(x,25),-10); eq(V.subs(x,25),125)
+$V(t)=900(1-0.025t)^2$ liters after $t$ minutes. What is the instantaneous rate of change after $20$ minutes?
++ $-22.5$ liters per minute
+- $225$ liters per minute
+- $-22.5$ minutes per liter
+- $900$ liters per minute
+* $V'(t)=900\cdot2(1-0.025t)\cdot(-0.025)$.
+= $V'(20)=-45\cdot0.5=-22.5$. The $225$ is the amount $V(20)$.
+! V=900*(1-x/40)**2; eq(diff(V,x).subs(x,20),-Rational(45,2)); eq(V.subs(x,20),225)
 ? Marginal cost
 $C(q)=800+6q+0.05q^2$ dollars for $q$ units. What is the marginal cost at $q=40$?
 + $10$ dollars per unit
@@ -155,14 +155,14 @@ $T(h)$ is the temperature in °C of an oven $h$ minutes after it was switched on
 * A derivative is about one moment, and its unit has “per”.
 = $T'(4)$ is the rate at the moment $h=4$. $T(4)$ would be the temperature.
 ? Position
-$x(t)=2t^3-15t^2+24t$. At which times is the particle at rest?
-+ $t=1$ and $t=4$
+$x(t)=2t^3-21t^2+60t$. At which times is the particle at rest?
++ $t=2$ and $t=5$
 - $t=0$ only
-- $t=2.5$ only
-- $t=1$ only
+- $t=3.5$ only
+- $t=2$ only
 * $v(t)=0$. Divide by $6$ and factor.
-= $v(t)=6t^2-30t+24=6(t-1)(t-4)$. At $2.5$ the acceleration is $0$, not the velocity.
-! root(diff(2*x**3-15*x**2+24*x,x),1,4)
+= $v(t)=6t^2-42t+60=6(t-2)(t-5)$. At $3.5$ the acceleration is $0$, not the velocity.
+! root(diff(2*x**3-21*x**2+60*x,x),2,5); eq(diff(2*x**3-21*x**2+60*x,x,2).subs(x,Rational(7,2)),0)
 ? Which are true?
 $v(3)=-5$ and $a(3)=-2$. Choose all that are true at $t=3$.
 + The particle moves left.

@@ -222,14 +222,15 @@ $\dfrac{dy}{dx}=y^2-9$. Choose everything that is true for its slope field.
 * Only $y$ stands on the right side. Put in $y=0$.
 = Only $y$: rows. $y^2=9$ gives $3$ and $-3$. At $y=0$ the slope is $-9$.
 ? The range
-A solution of $\dfrac{dy}{dx}=y\,(6-y)$ starts at $(0,2)$. What is its range for $x\ge0$?
-+ $[2,6)$
-- $(2,6)$
-- $[2,6]$
-- $[0,6)$
-- $[2,\infty)$
+A solution of $\dfrac{dy}{dx}=y\,(4-y)$ starts at $(0,7)$. What is its range for $x\ge0$?
++ $(4,7]$
+- $(4,7)$
+- $[4,7]$
+- $[0,7]$
+- $[7,\infty)$
 * Which horizontal lines are solutions? Can a curve cross them?
-= The slope at $2$ is $8$, the curve rises toward $6$ and never reaches it.
+= The slope at $7$ is $7\cdot(-3)=-21$. The curve falls toward $4$ and never reaches it.
+! eq(7*(4-7),-21)
 ? The family
 Which differential equation belongs to the family $x^2+4y^2=C$?
 + $\dfrac{dy}{dx}=-\dfrac{x}{4y}$

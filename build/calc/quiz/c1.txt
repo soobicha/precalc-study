@@ -192,14 +192,14 @@ Find $\lim_{x\to7}\frac{\sqrt{x+2}-3}{x-7}$.
 = The top becomes $(x+2)-9=x-7$. It cancels, and $\frac{1}{\sqrt{x+2}+3}$ is left, which heads for $\frac{1}{3+3}=\frac16$.
 ! lim((sqrt(x+2)-3)/(x-7),7,Rational(1,6))
 ? Identity
-Find $\lim_{x\to0}\frac{\sin(2x)}{\sin x}$.
-+ $2$
-- $1$
+Find $\lim_{x\to\pi}\frac{\sin(2x)}{\sin x}$.
++ $-2$
+- $2$
 - $0$
-- $\frac12$
-* $\sin(2x)=2\sin x\cos x$.
-= $\frac{2\sin x\cos x}{\sin x}=2\cos x\to2$.
-! lim(sin(2*x)/sin(x),0,2)
+- does not exist
+* Substituting gives $\frac00$. $\sin(2x)=2\sin x\cos x$.
+= $\frac{2\sin x\cos x}{\sin x}=2\cos x\to2\cos\pi=-2$.
+! lim(sin(2*x)/sin(x),pi,-2)
 ? Read the first result
 You substitute and get $\frac{-4}{0}$. What do you know?
 + The limit does not exist. There is probably an asymptote.
@@ -391,11 +391,11 @@ Find $\lim_{x\to\infty}\frac{6x+\cos x}{3x-1}$.
 = $\frac{6+\frac{\cos x}{x}}{3-\frac1x}\to\frac{6+0}{3-0}=2$. The swinging part is divided by something that grows.
 ! lim((6*x+cos(x))/(3*x-1),oo,2)
 ? A difference of roots
-Find $\lim_{x\to\infty}\left(\sqrt{x^2+8x}-x\right)$.
-A $4$
-* Multiply and divide by $\sqrt{x^2+8x}+x$.
-= The top becomes $x^2+8x-x^2=8x$. So you have $\frac{8x}{\sqrt{x^2+8x}+x}\to\frac{8}{1+1}=4$.
-! lim(sqrt(x**2+8*x)-x,oo,4)
+Find $\lim_{x\to\infty}\left(\sqrt{x^2+12x}-x\right)$.
+A $6$
+* Multiply and divide by $\sqrt{x^2+12x}+x$.
+= The top becomes $x^2+12x-x^2=12x$. So you have $\frac{12x}{\sqrt{x^2+12x}+x}\to\frac{12}{1+1}=6$.
+! lim(sqrt(x**2+12*x)-x,oo,6)
 === quiz6 | Practice quiz 6 (lesson 16) | The intermediate value theorem | c1-16 | c1-16
 > Five questions on lesson 16. Two conditions: continuous on the closed interval, and the number lies between the two end values.
 ? What is guaranteed
