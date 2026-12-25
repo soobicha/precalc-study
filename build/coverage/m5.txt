@@ -5,6 +5,8 @@ P2 Formal definition of divergence in two dimensions = S2 flowing out needs bord
 P3 Formal definition of divergence in three dimensions = S7 body closed surface volume instead area; S7 surface integral mass leaves density; S3 books write different ways; S7 tiny ball cube
 P4 Formal definition of curl in two dimensions = S9 walk around region with you against you; S9 vote strong counts; S10 circulation times area not length; S10 average rotation per area; S10 counterclockwise border shrink; S12 conservative loop gradient irrotational; S12 curl gradient always; S12 backwards Green's theorem hole
 P5 Formal definition of curl in three dimensions = S13 one plane at a time; S13 press arrows flat first component lost; S13 component perpendicular plane axis; S13 right hand thumb fingers walk; S14 unit vector loop perpendicular dot product every direction; S14 paddle wheel axis; S14 rotation always plane arrow which; S13 three small curls formula
+# added: why both recipes come out of the limit, divergence and curl from measurements without a formula (wind, patients between hospitals), from tiny regions to the big theorems
+
 @m5-2
 read: every word, 2026-12-25
 P1 Simple, closed, connected, piecewise-smooth practice = S3 set all x y real whole plane; S3 plane without one point loop stuck; S2 simple closed piecewise smooth square; S2 figure eight crosses open arc
@@ -13,16 +15,22 @@ V2 Green's theorem proof (part 2) = S7 field only up down lowest highest point; 
 V3 Green's theorem example 1 = S4 region always left walk minus; S9 inequalities which curve on top smaller between; S9 curl minus minus; S8 name draw region slanted side; S9 inner integral long way two line integrals
 V4 Green's theorem example 2 = S10 clockwise change the sign; S10 constant number times area don't integrate; S10 long way path derivatives products; S4 region right negatively oriented
 P2 Circulation form of Green's theorem = S11 crosswise derivatives integrating wrong letter; S12 take each answer calculate curl compare; S12 negatively oriented both signs; S13 conditions missing text piecewise smooth simple; Q13 negatively oriented line integral; Q17 applicable
+# added: the picture with the tiles, both sides of the theorem by hand, the sum of a rectangle in a picture from its border
+
 @m5-3
 read: every word, 2026-12-25
 P1 Green's theorem = S14 four big theorems course; S1 row boat water helps slows; S1 tends turn counterclockwise positive number; S2 cut one line two parts borders; S2 cut up down opposite numbers; S3 second cut four boats; S3 all boats must turn same; S3 tiny pieces sum sign; S4 area bars point any piece; S4 circulation nearly curl times area; S4 smaller piece better guess; S5 recipe double integral; S5 error small compared with area; S6 determinant derivatives top; Q4 inner lines cancel
 P2 Green's theorem examples = S6 form that has a meaning rotation border; S6 alphabet before component; S6 clockwise change sign once; S7 constant curl circle area known; S7 simple region easy describe; S8 clockwise two graphs bounds meet; S8 double integral whole region one go; S8 without work page; S9 field whose curl everywhere area; S9 three useful fields; S10 ground gives nothing never changes; S10 distance angle almost all terms cancel; Q18 integrals that give the area
+# added: the area of a polygon from its corners, a tumor in an image, the border of a county, a region with a hole
+
 @m5-4
 read: every word (V2: KA's own transcript is in Serbian and stops early; the steps of its calculation are written out in S5), 2026-12-25
 V1 Constructing a unit normal vector to a curve = S1 two positions difference wait; S1 tiny step tangent parts; S2 perpendicular slope negative reciprocal swap one sign; S2 right left region outside; S3 length root arc length ds; S3 unit normal divide; S3 arrow number direction never negative; Q21 depends on
 V2 2D divergence theorem = S4 closed border arrow straight out; S4 total out minus in; S5 in front of dy Green's theorem divergence; S6 grid cells inner line cancels springs drains
 V3 Conceptual clarification for 2D divergence theorem = S7 velocity density mass per area; S7 units sides theorem; S7 normal gives direction; S7 mass that leaves each second; S7 divergence per meter; S4 length of the small piece; Q16 unit
 P1 Normal form of Green's theorem = S10 region line split integrate negatively oriented signs; S9 line region crosswise subtract; S10 not necessarily applicable condition missing; Q11 negatively oriented
+# added: worked examples of the theorem, which form fits which question, a balance for an infectious disease in a city
+
 @m5-5
 read: every word, 2026-12-25
 V1 Stokes' theorem intuition = S1 five flows walks around same surface; S1 sides perpendicular where arrows against minus; S1 small stick turns flow; S1 opposite curls cancel; S1 larger part of the surface; S2 only what happens on the cloth matters; S2 dot product unit normal; S3 circulation around the edge rotation within surface
@@ -38,22 +46,30 @@ V9 Stokes example part 4 = S9 curl surface dot product; S9 integrate sine full t
 P2 Stokes' theorem = S12 surface line component missing backwards; S12 extraneous functions disappears; S11 line surface curl components; S11 inwardly outwardly no difference; S8 necessarily apply broken condition
 V10 Evaluating line integral directly - part 1 = S10 one parameter circle plane height; S10 derivative field dot product; S10 choose hard line integral surface easy; S10 draw set up tricks
 V11 Evaluating line integral directly - part 2 = S10 antiderivative substitution derivative; S10 piece trick full turn; Q16 trick antiderivative
+# added: an ugly surface with a nice edge, the generator, whirls of blood in the heart, a test for a network that should be a gradient
+
 @m5-6
 read: every word, 2026-12-25 (the embedded clips are only named in the saved text, not watched)
 P1 Stokes' theorem = S1 wind helps drone closed flight path; S1 circulate direction clockwise stand look; S2 soap film wire halves cancel along the cut; S3 pieces nearly flat tennis ball spin axis; S3 area piece curl doesn't know how large; S3 errors about equal become; S4 normals point your face counterclockwise; S4 thumb fingers walk body left; S5 bubble surface same edge flux; S6 gradient fields curve only matters; S7 sphere swimming ring no edge closed little walks cancel
 P2 Stokes' theorem examples = S8 anti-curl field antiderivative; S8 puzzle components simple change; S8 divergence test not every field; S8 partial differential equations million dollars; S4 bowl outward minus sign second fits; S9 vertical arrow horizontal ground; S9 net frame shape nobody tells; S9 water flux inside outside positive kilograms; S9 stand front frame counterclockwise; S9 four sides bottom right top left
 P3 Stokes' theorem and the fundamental theorem of calculus = S11 fundamental theorem derivative two points; S11 Green flat closed curve Stokes space; S11 divergence theorem closed surface body; S11 generalized manifold differential form; S11 dimension edge inside
+# added: examples from the line to the surface, a contradiction between three clinical trials (network meta-analysis)
+
 @m5-7
 read: every word, 2026-12-25
 V1 3D divergence theorem intuition = S1 comes in on one side goes out nothing left; S1 arrows pull apart source inside positive; S1 run together drain negative; S1 higher divergence higher flux common sense; S2 plane curve surface body dimension; S2 normal outward inward opposite sign; S5 simple solid region bend back on itself; S5 cut into simple ones
 V2 Divergence theorem example 1 = S6 tunnel parabola slanted plane; S6 logarithm constant here disappeared; S6 four surfaces curved try theorem; S6 bounds order inside outside; S6 antiderivative even powers bracket; S6 symmetry finishes
 V3 Explanation of example 1 = S7 ask why sources right drains left stronger; S7 symmetric cancel; S7 half alone right net
 P1 The divergence theorem = S10 multiply missing component derivative backwards; S10 leave out constants extraneous functions; S9 chain rule component missing derivative; S9 positive root divide; S11 necessarily normals inward closed; S11 partly below plane
+# added: why the theorem is true, a box calculated both ways, fields with a constant divergence, how much oxygen a body uses
+
 @m5-8
 read: every word, 2026-12-25 (the embedded clips are only named in the saved text, not watched)
 P1 2D divergence theorem = S1 global view doors leave enter; S1 local view little outward flows inside; S2 turn swap minus try one and draw; S2 counterclockwise region left outside right; S2 letters changed their roles Green; S2 picture saves time starts as a flux
 P2 3D divergence theorem = S3 edge open surface no inside; S3 half ball disk together closed corner; S4 crumbs outward flow per volume multiply; S11 electric charges local global Gauss; S5 easier ball cylinder good coordinates; S3 rim lid
 P3 3D divergence theorem examples = S5 several pieces simpler than the field; S6 six sides against one box; S7 cylindrical coordinates replace bounds forget; S8 invent field length normal position; S8 dimension skin circle; S8 number volume ball
+# added: a volume from its surface (a pyramid, a scan of a tumor), how to close an open surface, the balance of a density
+
 @m5-9
 read: every word, 2026-12-25
 V1 Stokes' theorem proof part 1 = S1 surface graph height function place; S1 whole ball two points stick; S1 height continuous second derivatives order; S1 field continuous first derivatives; S2 line integral edge surface integral equal; S3 determinant cover column first row; S3 middle extra minus sign
@@ -63,11 +79,15 @@ V4 Stokes' theorem proof part 4 = S7 edge shadow closed curve plane; S7 write li
 V5 Stokes' theorem proof part 5 = S9 velocity first components easy third; S9 ways height change time; S9 multiply field step component; S9 hiker east north
 V6 Stokes' theorem proof part 6 = S10 multiply collect everything; S10 template hidden flat line integral; S10 walk edge floor heart proof; S11 Green's closed curve plane
 V7 Stokes' theorem proof part 7 = S11 derivatives depends three letters third height; S11 directly through height changes; S11 third way east; S12 factors change product rule; S12 fourth line cancels order product; S12 fifth line cancels second assumption; S12 terms left sort; S12 same letter line integral surface integral equal
+# added: the whole proof on one page, from graphs to all surfaces, direct and indirect effects in epidemiology and in a neural network
+
 @m5-10
 read: every word, 2026-12-25
 V1 Type I regions in three dimensions = S3 signs set such that member definition; S3 shadow lower surface upper surface; S3 values between solid body skin; S4 ball lower half upper half sphere; S4 ball never touches floor shadow part; S4 lower upper surface don't have flat; S5 hourglass vertical stick pieces lower cone air upper cone; S5 cut two bodies type
 V2 Type II regions in three dimensions = S6 shadow lies wall axes; S6 front side back side stand positive; S6 upright cylinder looks rectangle; S6 upright hourglass flat hourglass shadow type although isn't; S8 lay hourglass down long axis types changed
 V3 Type III regions in three dimensions = S7 shadow wall left side right side; S7 ball cylinder three types same time; S7 upright hourglass shadow; S8 hourglass fails sticks along long axis; S11 hourglass level cut both cones
+# added: the question in the plane first, the stick test, more bodies, convex bodies, from the type to the integral, a beam in radiotherapy, gaps in data
+
 @m5-11
 read: every word, 2026-12-25
 V1 Divergence theorem proof (part 1) = S1 simple solid region type same time; S1 other bodies cut simple ones; S2 dot product sum unit arrows first component normal; S2 divergence sum integral sum integrals; S2 parts each pair equal theorem proved; S2 videos prove only one pair
@@ -75,4 +95,4 @@ V2 Divergence theorem proof (part 2) = S4 body lies between shadow; S4 lid flat 
 V3 Divergence theorem proof (part 3) = S6 lid graph place floor parameter; S6 outward means cross product points up order right; S6 first components dot product picks third
 V4 Divergence theorem proof (part 4) = S7 bottom graph outside below right hand order; S7 index finger middle finger thumb points down; S7 minus sign bottom outward; S7 lid bottom side together
 V5 Divergence theorem proof (part 5) = S8 integrate along first stick; S8 function derivative itself fundamental theorem inner integral; S9 sticks body must type
-
+# added: an example that goes along with the proof, the proof on one page, bodies that aren't simple, one idea behind five theorems, sums of changes in hospital data, a look back over the course

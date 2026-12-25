@@ -2,6 +2,8 @@
 @m1-1
 read: every word, 2026-12-25
 V1 Multivariable functions = S2 two inputs and one output; S4 two numbers one point of the plane; S5 output list vector; S6 graph contour map parametric vector field transformation; S9 derivative every direction
+# added: what a function is, inputs against parameters, how to choose a picture by counting dimensions, from a sentence to a formula in four moves (a taxi ride, a rate of new cases), the loss of a model as a function of its weights
+
 @m1-2
 read: every word, 2026-12-25
 P1 Prerequisites overview = S1 derivatives power product quotient chain rules; S1 critical points optimization; S1 integrals Fundamental Theorem; S1 parametric equations polar coordinates
@@ -11,12 +13,16 @@ P4 Cross products = S7 perpendicular both vectors; S7 area parallelogram sine; S
 P5 Matrices, intro = S8 rows times columns entries; S8 transpose rows into columns; S8 write derivatives such table; S8 vector thin matrix; S8 row left matrix column right matrix; S8 inner numbers agree outer size
 P6 Visualizing matrices = S9 moves whole plane; S9 first column lands second column; S9 straight parallel evenly spaced origin; S9 space third column; S10 still one new plus two new; S10 two movements row first then
 P7 Determinants = S11 area parallelogram sign; S11 squashed line zero; S11 plane flipped turn right; S11 box parallelogram corners; S11 only square matrices; S12 volume unit cube; S12 cover row column; S12 signs checkerboard plus corner
+# added: cosine similarity, one triangle problem that needs all the tools (angle, area, perpendicular arrow)
+
 @m1-3
 read: every word, 2026-12-25
 V1 Representing points in 3d = S1 pair instructions walk; S1 works backward place pair; S2 third axis perpendicular; S2 shadow turn picture; S3 vector column; S3 start same vector anywhere; S3 adding tail tip places
 V2 Introduction to 3d graphs = S4 pairs input output curve; S4 triple surface; S4 inputs floor output height; S5 halved flatter; S5 close floor outputs small; S6 count numbers inputs outputs; S6 contour map parametric vector field
 V3 Interpreting graphs with slices = S7 hold one input fixed; S7 wall free; S8 sine wave straight line; S8 frozen amplitude slide; S8 partial derivative
 V4 Contour plots = S9 output fixed parallel floor; S9 press cuts flat; S9 output does not change along; S9 write number each line; S10 close together steep; S10 rings peak low point; S10 separate curves same number; S10 colors warm cool borders
+# added: a way to match a formula, a surface and a contour map, a map of disease rates, the loss of a neural network as a landscape
+
 @m1-4
 read: every word, 2026-12-25
 V1 Parametric curves = S2 one number two outputs; S2 parameter another word input; S2 look only at outputs; S2 trail tip arrow spiral; S3 not when information lost; S3 same circle twice fast; S3 parametrize curve
@@ -25,11 +31,15 @@ V3 Vector fields, introduction = S7 graph four directions; S7 place arrow attach
 V4 Fluid flow and vector fields = S9 velocity water; S9 steady flow same velocity; S9 imagine water anyway; S9 leaves apart divergence thinner; S9 turns counterclockwise clockwise curl
 V5 3d vector fields, introduction = S11 same arrow everywhere; S11 grow turn around negative; S11 nothing changes; S11 straight away from origin longer; S8 picture shortened factor
 V6 3d vector field example = S11 third part positive same sign up; S11 quadrant floor down; S11 one part at a time; S9 force field gravity electric; S10 sign first part second part
+# added: a table of cosine and sine on the unit circle, four curves to know well (circle, segment, graph, helix), a table that tells which picture fits which function, gradient descent as a vector field
+
 @m1-5
 read: every word, 2026-12-25
 V1 Transformations, part 1 = S1 input space output space rooms; S1 pair graph contour vector field; S2 number line rubber moves output; S4 number line settles plane; S4 remember where each input came; S2 stretching squeezed fold
 V2 Transformations, part 2 = S5 plane transparent copy; S6 fixed points parabolas; S2 fixed stay thumb; S10 think movie rarely animation; S7 linear near one point matrix derivatives; S10 linear algebra bridge
 V3 Transformations, part 3 = S9 square sheet rolled tube; S9 cosine repeat larger sheet no new points; S2 way between start goal nothing; S9 small step sheet doughnut
+# added: the derivative as a stretching factor in numbers, the plane squashed onto a line (contour lines, a classifier), a layer of a neural network as a transformation
+
 @m1-6
 read: every word, 2026-12-25
 P1 What are multivariable functions? = S1 four kinds number list; S1 scalar-valued vector-valued; S1 temperature longitude latitude; S1 satellite position time; S1 website guesses probabilities; S1 input point output vector habit; S2 velocity acceleration particle; S2 integral add very many small pieces
@@ -40,3 +50,4 @@ P5 Parametric functions, one parameter = S7 circle start quarter turn later; S7 
 P6 Parametric functions, two parameters = S8 range rectangle input space; S8 table input output; S8 mix graph three outputs five directions; S10 two moves circle; S10 away from origin upright; S10 add both moves; S9 which curve how move
 P7 Vector fields = S11 cyclist four times long ratio; S11 tail sits thing moves; S11 sample neighbors neighborhood; S11 parabola helper negative between; S11 component only left right longer; S11 space arrows hide each other
 P8 Transformations = S12 works any number inputs outputs; S12 flattens directions; S12 constant collapses one point; S12 jump torn apart; S12 wedge between lines; S12 level set pressed same spot; S12 not exact nobody reads values
+# added: a path with a corner, a path on a hill, a clinical model as a function of dose and age

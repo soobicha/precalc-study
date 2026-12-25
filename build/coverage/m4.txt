@@ -5,6 +5,7 @@ V2 Line integral example 1 = S5 four things path speed; S6 substitution derivati
 V3 Line integral example 2 (part 1) = S7 building walls corner pieces roof; S7 closed circle sign physics; S7 round wall arc; S6 halve square cosine; S3 more than one way simplest bounds; S7 climbs like a parabola
 V4 Line integral example 2 (part 2) = S7 down the axis speed 1; S7 along the axis; S7 add the results; S3 way down the axis
 P1 Line integrals of scalar functions = S9 line number answer; S9 parabola; S9 fraction simplify; S9 exponential function; S9 shifted circle; S9 right one of four choices; Q9 set up the integral
+# added: an estimate with four strips, why the speed doesn't matter, mass, cost and other things along a curve, three checks for a result
 
 @m4-2
 read: every word, 2026-12-25
@@ -13,6 +14,7 @@ P2 Arc length of function graphs, examples = S5 half circle upper root; S5 walk 
 P3 Arc length of parametric curves = S8 moving point loop; S8 grows tiny how much change; S8 pull out of the root; S8 same trick with chain becomes; S8 plausible straight line; S8 bounds are times; Q12 sum of the squares
 P4 Notation for integrating along a curve = S10 short name tiny step; S10 let ramp name below integral sign; S10 almost empty promise; S10 other things inside readable; S11 vector language one function; S11 writing out length root; S11 push time line point moves; S11 tangent bends away error; S11 works in space
 P5 Line integrals in a scalar field = S12 weight multiply value stand; S12 curtain hangs graph; S12 arrow tip runs along; S12 scalar single number field; S12 vector field arrow; S12 quarter circle constant speed; S13 changing speed perfect square; S13 hard part algebra; S13 tasks built real life computer; Q16 parabola
+# added: the path of a lamp on a rolling wheel, the length of a training path
 
 @m4-3
 read: every word, 2026-12-25
@@ -29,6 +31,7 @@ V8 Example of closed line integral of conservative field = S7 without any arrow 
 V9 Second example of line integral of conservative vector field = S14 upper half not closed potential; S14 straight walk gives the same; S14 circle itself not needed
 P3 Distinguishing conservative vector fields = S12 derive once more other letter mixed equal; S12 only x number both derivatives 0; S12 similar but not equal same function; Q14 conservative or not
 P4 Potential functions = S13 two lists each once; S13 shortcut integrate; Q15 find the potential; Q16 cos
+# added: the loss along a training path, how to share a risk score between its inputs
 
 @m4-4
 read: every word, 2026-12-25
@@ -37,6 +40,7 @@ P2 Fundamental theorem of line integrals = S3 compare theorem from Calculus 1; S
 P3 Conservative vector fields = S5 almost any field two integrals different; S5 four ways gradient closed curve; S5 irrotational curl; S6 loop both directions opposite; S6 potential start same; S6 backward two ways reverse; S6 sign no new operation; S7 walk from the origin define function; S7 any way because all give the same; S8 gravity electric potential energy; S8 friction detour round trip; S8 endless stairs drawing Escher loop height function
 P4 Flux in two dimensions = S9 velocity net water crosses per second; S9 slanted box base height parallelogram; S9 dot product unit normal part across; S9 mass density square meter kilogram; S10 closed outside positive leaves negative comes in; S10 amount inside changes minus; S10 heat air many things flow closed; S11 normal for the circle suggestion; S11 computer integral; Q22 divergence
 P5 Constructing a unit normal vector to curve = S12 parameter curve graph; S12 tangent vector derivative; S12 swap numbers change one sign; S12 divide length root; S12 function of the same t point; S12 first minus counterclockwise left second right; S12 tiny steps dx dy; Q13 both unit normals
+# added: the flux formula without a root, along and across side by side for five fields
 
 @m4-5
 read: every word, 2026-12-25
@@ -50,6 +54,7 @@ V6 Double integrals 6 = S9 root in a bound gone square; S9 vertical arrow bump i
 P2 Double integrals with variable bounds = S11 bounds of x vary; S11 bounds of y vary sine; S11 average half a turn; Q7 inner outer; Q8 inner
 P3 Finding bounds of regions = S10 lower curve upper curve; S10 left curve right curve; S10 which formula belongs points test; S10 wave middle cosine; Q10 lies between below above; Q11 left right line
 P4 Switching bounds on double integrals = S12 read draw horizontal arrow; S12 curve root region; S13 line solve for x; S13 two integrals become one; S13 circles center radius; Q13 switch; Q14 switch; Q15 half circle
+# added: people and new cases in a district from a density, probabilities with two measurements
 
 @m4-6
 read: every word, 2026-12-25
@@ -58,6 +63,7 @@ P2 Double integrals over non-rectangular regions = S3 rectangle slice own length
 P3 Double integrals beyond volume = S5 cut area tiny pieces multiply value; S5 metal plate density kilograms; S5 density at a single point strange tiny piece; S5 treat it as constant; S5 inner bounds wide high order; S6 slices calculate tiny areas think; S6 notation region dA value; S6 short general coordinates; S7 average total divided size; S7 center of mass balance average of x; S7 half disk
 V1 Polar coordinates = S8 right up Cartesian; S8 turn direction walk far blindfold; S8 square distance never negative; S8 opposite adjacent tangent inverse; S8 cosine sine multiply hypotenuse
 P4 Double integrals in polar coordinates = S9 circles rays spider web; S9 edge angle is no length arc; S9 disk radius bounds numbers; S9 never forget area; S10 function depends only factor; S12 inner bound function of angle edge; S12 symmetry odd function cancel; S13 area no antiderivative bell; S13 multiply it by itself letter; S13 volume hill polar; S13 derivative factor missing brought; S14 round rotational $x^2+y^2$
+# added: the mean survival time as a double integral, rings, quarters and pieces of cake, the center of mass of a quarter disk
 
 @m4-7
 read: every word, 2026-12-25
@@ -66,11 +72,13 @@ V2 Triple integrals 2 = S3 inside to outside; S3 constant antiderivative; S3 no 
 V3 Triple integrals 3 = S6 first octant; S6 plane touches the axes; S7 above the board below a flat lid; S6 solve the plane; S6 straight above shadow triangle; S7 density in front of $dz$; S14 draw hardest part; S6 near the far edge short
 P1 Triple integrals = S3 only number result; S5 one bound varies; S5 two bounds vary; Q1 inner middle outer; Q5 inner; Q6 inner
 P2 Triple integrals = S2 region in space function tiny piece; S2 almost constant density cube smaller; S4 pull out inner letter; S3 tells you column sheet; S1 round floor stack; S6 double integral over the shadow; S9 bowl slanted lid enclose; S9 closed curve meet; S9 complete the square circle; S9 horizontal stripes; S9 terrible normal; S10 bound contains inner further outside; S10 edge region inside circle; S10 cone volume; S14 order as the bounds; S5 bounds describe the shape; S2 cut up tiny piece
+# added: one body in all six orders, the center of mass of a pyramid, probabilities with three random numbers
 
 @m4-8
 read: every word, 2026-12-25
 P1 Change of variables: Bound = S3 line put both rules tidy; S3 parabola multiply choose equations; S4 linear function sign; S4 squares multiply out; S5 polar take out; S5 root bars size sine negative; Q1 curve line; Q6 polar
 P2 Change of variables: Factor = S8 linear; S8 powers; S8 type with $e$ gone; S8 sine cosine between larger; S9 bars never negative; S9 assume conditions sign; Q10 $\sqrt{x^2+y^2}$; Q13 negative factor
+# added: Khan Academy has only two practice sets here, so nearly all of the explanation is new: a rubber band for one letter, the area factor, a factor that changes from place to place, new bounds, how to choose your own letters, a moved center and a third letter, probability under a map, a plan
 
 @m4-9
 read: every word, 2026-12-25
@@ -78,12 +86,14 @@ P1 Double integrals in polar = S1 ring region arrow bounds; S1 double angle; S2 
 P2 Triple integrals in cylindrical coordinates = S4 instructions walk turn; S4 books call the same three numbers; S5 $\theta$ is not a length; S5 inner outer sides bent hugged; S5 arc radius; S7 ball bounds seen from above disk; S7 distance from the origin surface; S7 factor almost derivative; S7 density mass bounds stay; S8 translate conditions; S8 expression stands in a bound and in the function; S8 $z\le\tan\theta$ means
 P3 Triple integrals in spherical coordinates = S9 letters article distance; S9 angle down from the positive; S10 block hugs three edges; S10 circle of latitude axis radius; S10 remember author; S11 count every point twice; S11 half of the ball missing; S12 first octant region; S12 function looks worse small price; S12 bounds numbers factor; S14 round around one point
 P4 Integrals in spherical and cylindrical coordinates = S13 moved ball center; S13 double angle; S13 two spheres one center; S6 whole cylinder; S6 quarter; Q8 cylinder; Q13 between; Q15 ball
+# added: a table that tells which coordinates fit, an ice cream cone, radiation from a point
 
 @m4-10
 read: every word, 2026-12-25
 V1 Parametrizing a surface, part 1 = S1 surface needs two letters; S2 torus skin doughnut; S2 circle turned around axis; S2 cut circle tube radius center distance; S2 above flat ring; S3 around the tube around the axis; S3 hold one letter constant straight line circle; S3 outer rim top hole bottom; S3 scaffold; S3 field quarter patch square; S3 slip three pi over four
 V2 Determining a position vector-valued function for a parametrization of two parameters = S5 three functions; S5 right triangle hypotenuse opposite; S5 height no point gets higher; S5 distance axis center further; S5 cosine negative nearer; S6 second right triangle; S6 sine cosine changed places; S6 test points; S6 position bounds; S1 position vector origin tip; S4 edges count twice
 V3 Partial derivatives of vector-valued functions = S8 hold constant push; S8 limit difference; S8 component ordinary partial derivative one number; S8 exchange the letters; S9 strict mathematicians; S9 $dy=2\,dx$ twice; S9 arrow between two neighbors on the surface; S9 other letter
+# added: one recipe for everything that was turned, the two arrows on the ring, the area of a tiny patch, the normal vector, a tumor in a CT scan made of triangles
 
 @m4-11
 read: every word, 2026-12-25
@@ -102,6 +112,7 @@ V10 Surface integral ex3 part 1 = S13 three floor side lid; S13 floor zeros; S13
 V11 Surface integral ex3 part 2 = S13 inner variable; S13 order first the variable whose bound; S13 three parts $2\cos^2\theta$
 V12 Surface integral ex3 part 3 = S14 disk polar radius points inside; S14 letter position vector $\vec p$; S14 cross product length bars never negative; S14 second component; S14 height from the plane
 V13 Surface integral ex3 part 4 = S14 integral $4-2r\cos\theta$; S14 together
+# added: a table of addresses for the common surfaces, random points on a sphere
 
 @m4-12
 read: every word, 2026-12-25
@@ -109,14 +120,18 @@ P1 Surface area integrals = S1 chop measure add areas; S1 parameter space domain
 P2 Surface area example = S7 ring tube middle axis; S7 right angle rectangle length times length; S7 bounds both letters angles around once; S7 bracket constant multiply; S7 cut open flat squeezed stretched cancel; S13 third component pull out
 P3 Surface integrals = S9 mass metal sheet density; S9 average temperature region divide area; S9 wing airplane curved earth; S9 letter warning curved surface; S9 lands on the surface read value; S9 length curve line integral function; S10 average temperature earth
 P4 Surface integral example = S11 multiply sphere every point replace; S11 allowed origin both equal; S12 recipe address hard freeze; S12 level circle axis half circle pole; S12 circles sweep top to bottom; S13 derivatives cross product component; S13 bars sine never negative; S13 split three inner full turn
+# added: a roof made of straight beams, everything that is turned around an axis, the average squared distance and the same formula for the errors of a model
 
 @m4-13
 read: every word, 2026-12-25
 V1 Conceptual understanding of flux = S2 density number each point velocity arrow; S2 multiply direction momentum units kilograms second; S3 dot product together part straight through normal length; S3 slanted box one second; S1 curve surface dimensions; S5 pieces tiny add; S1 open window wall net stop; S6 river net weird shape
 V2 Constructing a unit normal vector = S7 grow another point surface tangent length fast; S7 right angle multiples plane; S8 cross product perpendicular both; S8 right hand thumb index middle finger bend; S8 a normal not the normal; S8 up down order; S9 divide own length function
 V3 Vector representation of a surface integral = S10 divide multiply same number cancel; S10 flat region double integral; S11 numbers push into cross product; S11 tiny step surface; S11 perpendicular length area parallelogram arrow; S11 three ways write; S11 number arrow
+# added: which side counts as plus (air in a hospital room), rain on a surface, three integrals over a surface side by side, image generators
+
 @m4-14
 read: every word, 2026-12-25
 P1 Unit normal vector of a surface = S1 perpendicular every arrow tangent plane; S1 cross product dot product sum choose; S1 two opposite directions; S2 function every point parameters length changes; S2 divide by its length one; S3 choice orientation direction curve; S3 closed outward inward; S3 sign minus whole surface
 P2 Flux in three dimensions = S4 blob fluid leaves enters second mass inside; S4 density one volume mass same number; S4 break tiny pieces add; S5 slanted prism edge time; S5 base times height along normal; S5 divide time rate cancels; S6 two functions arrows dot product number; S6 closed plus minus out in; S6 negative rate change mass; S7 heat electric fields closed doesn't have
 P3 Flux in 3D example = S8 plan four steps rewrite before cancels simplify; S8 region above floor disk; S9 length cancels tiny piece slanted box edges; S9 parallelepiped volume determinant; S10 component derivatives cross product; S10 top easiest point outward inward; S10 field address letters; S11 vertical strips bounds pythagoras; S11 painful computer clever odd cancels
+# added: the dome closed with a floor as a first look at the divergence theorem, a lamp in a glass ball, all integrals of unit 4 in one table

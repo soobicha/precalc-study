@@ -173,7 +173,7 @@ Look at the last row. For an ordinary graph the arrow is “one step to the righ
 
 The arrows are not the same, because the two walks are not the same. But they span the same plane, and the cross product points in the same direction. The tangent plane belongs to the surface. The two arrows belong to the way you describe it.
 
-?? On a doughnut $\vec v=\left((5+2\cos s)\cos t,\,(5+2\cos s)\sin t,\,2\sin s\right)$. Find the third part of $\frac{\partial\vec v}{\partial t}$. Why does the result make sense?
+?? On a doughnut $\vec v=((5+2\cos s)\cos t,\,(5+2\cos s)\sin t,\,2\sin s)$. Find the third part of $\frac{\partial\vec v}{\partial t}$. Why does the result make sense?
 => 0. If only $t$ changes, you walk around the axis at the same height.
 
 ## Step 6. The practice set about surfaces
