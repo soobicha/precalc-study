@@ -35,7 +35,8 @@ for f in sorted(glob.glob(f'{B}/md/*.md')):
                 im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(f'{B}/app/{dst}','WEBP',quality=90,method=4)
             nfig+=1
             fw,fh=Image.open(f'{B}/app/{dst}').size  # width/height let the page reserve the space before the picture loads
-            out.append(f'<figure class="fig"><img loading="lazy" src="{dst}" width="{fw}" height="{fh}" alt="{html.escape(alt,quote=True)}"></figure>'); i+=1; continue
+            tall=U[0].isalpha() and fh/fw>.72  # a narrow calculus figure is shown smaller, so that all of it fits on the screen (.tall in app.css); not in precalculus, where pictures may already carry handwriting
+            out.append(f'<figure class="fig{" tall" if tall else ""}"><img loading="lazy" src="{dst}" width="{fw}" height="{fh}"'+(f' style="--r:{fw/fh:.4f}"' if tall else '')+f' alt="{html.escape(alt,quote=True)}"></figure>'); i+=1; continue
         m=WID.match(ln)
         if m:
             if wi<len(anims): out.append(f'<div class="anim" data-id="{anims[wi]}" data-title="{html.escape(unesc(m.group(1)),quote=True)}"></div>')
