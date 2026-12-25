@@ -151,6 +151,22 @@ A('ud5l10_between', 390, [
   'θ = 2.279: spiral and circle meet. Area 4.267.',
 ], L => { const f = t => 3 * Math.sin(t), g = t => t, G = L.graph({ x: [-2.2, 2.4], y: [-.4, 3.4], at: [20, 6, 363, 300], sx: 1, sy: 1 }), W = [0, .8, 1.6, 2.27886];
   return p => { const t = WP(L, W, p), c = Math.cos(t), s = Math.sin(t); return [SEC(L, G, f, 0, t, L.GREEN, .35, g), G.axes(), POL(L, G, f, 0, Math.PI, L.BLUE, 2.8), POL(L, G, g, 0, 2.7, L.ORANGE, 2.8), G.seg([g(t) * c, g(t) * s], [f(t) * c, f(t) * s], L.RED, 6), L.t(410, L.Y0 + 70, 'θ = ' + L.num(t, 3), { size: 19 }), L.t(410, L.Y0 + 104, 'circle ' + L.num(f(t), 2), { size: 19, c: L.BLUE }), L.t(410, L.Y0 + 138, 'spiral ' + L.num(g(t), 2), { size: 19, c: L.ORANGE }), L.t(410, L.Y0 + 178, 'area ' + L.num(INT(q => (f(q) ** 2 - q * q) / 2, 0, t), 3), { size: 21, b: 1, c: L.GREEN })]; }; });
+A('ud5l1_fall', 400, [
+  '$t=0$: the ball leaves the roof at (2, 80).',
+  '$t=1$: 6 to the right, only 5 down.',
+  '$t=2$: again 6 to the right, now 15 down.',
+  '$t=3$: again 6, and 25 down.',
+  '$t=4$: it lands at (26, 0). The red shadow kept its speed, the green one got faster.',
+], L => { const X = t => 2 + 6 * t, Y = t => 80 - 5 * t * t, G = L.graph({ x: [-2, 30], y: [-6, 90], at: [40, 6, 540, 310], sx: 10, sy: 20 });
+  return p => { const t = Math.min(4, p), o = [G.axes(), G.seg([-2, 80], [2, 80], L.TX, 3), PAR(L, G, X, Y, 0, 4, L.GRAY, 1.4), PAR(L, G, X, Y, 0, t, L.BLUE, 3.4), G.seg([X(t), 0], [X(t), Y(t)], L.RED, 1), G.seg([0, Y(t)], [X(t), Y(t)], L.GREEN, 1)]; for (let i = 0; i <= Math.floor(t + .001); i++) o.push(G.pt(X(i), 0, L.RED, null, { r: 4 }), G.pt(0, Y(i), L.GREEN, null, { r: 4 })); o.push(G.pt(X(t), 0, L.RED, null, { r: 7 }), G.pt(0, Y(t), L.GREEN, null, { r: 7 }), G.pt(X(t), Y(t), L.BLUE, null, { r: 8 }), L.t(440, L.Y0 + 30, '$t=' + L.num(t, 1) + '$', { size: 20 })); return o; }; });
+A('ud5l3_pieces', 370, [
+  'One piece, straight from start to end: 8.',
+  'Two pieces: 11.31.',
+  'Four pieces: 11.68. You can hardly see the gaps.',
+  'Eight pieces: 11.79.',
+  'Sixteen: 11.82. The limit is 11.83, the length.',
+], L => { const X = t => 2 * t, Y = t => 4 * t - t * t, G = L.graph({ x: [-.4, 9], y: [-.4, 5], at: [30, 6, 560, 290], sx: 1, sy: 1 });
+  return p => { const n = Math.pow(2, Math.round(p)), o = [G.axes(), PAR(L, G, X, Y, 0, 4, L.BLUE, 3.4)]; let s = 0; for (let i = 0; i < n; i++) { const a = 4 * i / n, b = 4 * (i + 1) / n; s += Math.hypot(X(b) - X(a), Y(b) - Y(a)); o.push(G.seg([X(a), Y(a)], [X(b), Y(b)], L.RED, 2.6), G.pt(X(b), Y(b), L.RED, null, { r: 4 })); } o.push(G.pt(0, 0, L.RED, null, { r: 4 }), L.t(230, L.Y0 + 250, n + (n > 1 ? ' pieces: ' : ' piece: ') + L.num(s, 2), { size: 20, b: 1 })); return o; }; });
 A('ud5l2_lines', 330, [
   'Two equations. First $dx/dt$ = $12e^{3t}$ and $dy/dt$ = $5e^{5t}$.',
   'Line 1: up divided by right. Subtract the exponents.',
@@ -160,14 +176,6 @@ A('ud5l2_lines', 330, [
   const row = (k, n, s, c) => { if (p >= k - .5) { const yy = y + 95 + (k - 1) * 62; o.push(L.t(20, yy + 20, n, { size: 17, c: c, b: 1 }), L.t(250, yy + 20, s, { size: 20 })); } };
   row(1, '1  slope', '$5e^{5t}:12e^{3t}$ = $(5/12)\\,e^{2t}$', L.BLUE); row(2, '2  by $t$', '$(5/12)\\cdot2e^{2t}$ = $(5/6)\\,e^{2t}$', L.PURPLE); row(3, '3  divide again', '$(5/6)\\,e^{2t}:12e^{3t}$ = $(5/72)\\,e^{-t}$', L.GREEN);
   if (p > 2.4) o.push(L.arr(145, y + 64, 330, y + 95 + 124, L.ORANGE)); return o; });
-A('ud5l1_fall', 400, [
-  '$t=0$: the ball leaves the roof at (2, 80).',
-  '$t=1$: 6 to the right, only 5 down.',
-  '$t=2$: again 6 to the right, now 15 down.',
-  '$t=3$: again 6, and 25 down.',
-  '$t=4$: it lands at (26, 0). The red shadow kept its speed, the green one got faster.',
-], L => { const X = t => 2 + 6 * t, Y = t => 80 - 5 * t * t, G = L.graph({ x: [-2, 30], y: [-6, 90], at: [40, 6, 540, 310], sx: 10, sy: 20 });
-  return p => { const t = Math.min(4, p), o = [G.axes(), G.seg([-2, 80], [2, 80], L.TX, 3), PAR(L, G, X, Y, 0, 4, L.GRAY, 1.4), PAR(L, G, X, Y, 0, t, L.BLUE, 3.4), G.seg([X(t), 0], [X(t), Y(t)], L.RED, 1), G.seg([0, Y(t)], [X(t), Y(t)], L.GREEN, 1)]; for (let i = 0; i <= Math.floor(t + .001); i++) o.push(G.pt(X(i), 0, L.RED, null, { r: 4 }), G.pt(0, Y(i), L.GREEN, null, { r: 4 })); o.push(G.pt(X(t), 0, L.RED, null, { r: 7 }), G.pt(0, Y(t), L.GREEN, null, { r: 7 }), G.pt(X(t), Y(t), L.BLUE, null, { r: 8 }), L.t(440, L.Y0 + 30, '$t=' + L.num(t, 1) + '$', { size: 20 })); return o; }; });
 A('ud5l4_speeds', 400, [
   'Both points start at the origin.',
   'The fast one is at (2, 4). Its arrow is (4, 16).',
@@ -203,6 +211,13 @@ A('ud5l8_lemon', 390, [
   'θ = π/2: the whole lemon, 2.28.',
 ], L => { const f = t => 4 * Math.sin(t), g = t => 4 * Math.cos(t), m = t => Math.min(f(t), g(t)), G = L.graph({ x: [-2.3, 4.4], y: [-2.3, 4.4], at: [20, 6, 320, 320], sx: 2, sy: 2 });
   return p => { const t = Math.max(.0001, p * Math.PI / 8), q = Math.PI / 4; return [SEC(L, G, f, 0, Math.min(t, q), L.ORANGE, .45), t > q ? SEC(L, G, g, q, t, L.BLUE, .4) : null, G.axes(), POL(L, G, f, 0, Math.PI, L.ORANGE, 2.8), POL(L, G, g, 0, Math.PI, L.BLUE, 2.8), G.seg([0, 0], [4.4 * Math.cos(t), 4.4 * Math.sin(t)], L.GRAY, 1.4), G.seg([0, 0], [m(t) * Math.cos(t), m(t) * Math.sin(t)], L.RED, 4), L.t(370, L.Y0 + 80, 'θ = ' + L.num(t * 180 / Math.PI, 1) + '°', { size: 19 }), L.t(370, L.Y0 + 115, 'area ' + L.num(INT(x => .5 * m(x) * m(x), 0, t), 2), { size: 20, b: 1 })]; }; });
+A('ud5l10_sum', 370, [
+  'θ from 0: the spiral is the closer edge. The slices are small.',
+  'θ = 1.03: spiral and circle meet. So far 0.182.',
+  'Now the circle is the closer edge.',
+  'θ = π/2: the common part is 0.282.',
+], L => { const f = t => 2 * Math.cos(t), k = 1.0298665, m = t => t < k ? t : f(t), G = L.graph({ x: [-.3, 2.3], y: [-.3, 1.5], at: [20, 6, 400, 277], sx: 1, sy: 1 }), W = [.001, k, 1.3, Math.PI / 2];
+  return p => { const t = WP(L, W, p); return [SEC(L, G, u => u, 0, Math.min(t, k), L.ORANGE, .45), t > k ? SEC(L, G, f, k, t, L.BLUE, .4) : null, G.axes(), POL(L, G, f, 0, Math.PI / 2, L.BLUE, 3), POL(L, G, u => u, 0, 1.45, L.ORANGE, 3), G.seg([0, 0], [m(t) * Math.cos(t), m(t) * Math.sin(t)], L.RED, 4), G.pt(m(t) * Math.cos(t), m(t) * Math.sin(t), L.RED, null, { r: 6 }), L.t(450, L.Y0 + 80, 'θ = ' + L.num(t, 2), { size: 19 }), L.t(450, L.Y0 + 115, 'area ' + L.num(INT(x => .5 * m(x) * m(x), 0, t), 3), { size: 20, b: 1 })]; }; });
 A('ud5l9_hose', 360, [
   'Four turns are rolled up. The radius goes from 1 to 3.',
   'One turn less. The outer turns are the longest.',
@@ -211,18 +226,3 @@ A('ud5l9_hose', 360, [
   'All rolled out: 4 turns with the average radius 2: about 50.',
 ], L => { const N = 8 * Math.PI, r = t => 1 + 2 * t / N, G = L.graph({ x: [-3.3, 3.3], y: [-3.3, 3.3], at: [10, 6, 230, 230], sx: 9, sy: 9, nox: 1, noy: 1 }), len = (a, b) => (b - a) + (b * b - a * a) / N;
   return p => { const m = N * (1 - p / 4), l = len(m, N), y = L.Y0 + 275; return [m > .05 ? POL(L, G, r, 0, m, L.BLUE, 4) : null, L.ln([20, y], [20 + l * 11, y], L.BLUE, 5), L.t(280, L.Y0 + 90, 'still rolled up: ' + L.num(m / 2 / Math.PI, 1) + ' turns', { size: 18 }), L.t(280, L.Y0 + 125, 'rolled out: ' + L.num(l, 1), { size: 20, b: 1 })]; }; });
-A('ud5l3_pieces', 370, [
-  'One piece, straight from start to end: 8.',
-  'Two pieces: 11.31.',
-  'Four pieces: 11.68. You can hardly see the gaps.',
-  'Eight pieces: 11.79.',
-  'Sixteen: 11.82. The limit is 11.83, the length.',
-], L => { const X = t => 2 * t, Y = t => 4 * t - t * t, G = L.graph({ x: [-.4, 9], y: [-.4, 5], at: [30, 6, 560, 290], sx: 1, sy: 1 });
-  return p => { const n = Math.pow(2, Math.round(p)), o = [G.axes(), PAR(L, G, X, Y, 0, 4, L.BLUE, 3.4)]; let s = 0; for (let i = 0; i < n; i++) { const a = 4 * i / n, b = 4 * (i + 1) / n; s += Math.hypot(X(b) - X(a), Y(b) - Y(a)); o.push(G.seg([X(a), Y(a)], [X(b), Y(b)], L.RED, 2.6), G.pt(X(b), Y(b), L.RED, null, { r: 4 })); } o.push(G.pt(0, 0, L.RED, null, { r: 4 }), L.t(230, L.Y0 + 250, n + (n > 1 ? ' pieces: ' : ' piece: ') + L.num(s, 2), { size: 20, b: 1 })); return o; }; });
-A('ud5l10_sum', 370, [
-  'θ from 0: the spiral is the closer edge. The slices are small.',
-  'θ = 1.03: spiral and circle meet. So far 0.182.',
-  'Now the circle is the closer edge.',
-  'θ = π/2: the common part is 0.282.',
-], L => { const f = t => 2 * Math.cos(t), k = 1.0298665, m = t => t < k ? t : f(t), G = L.graph({ x: [-.3, 2.3], y: [-.3, 1.5], at: [20, 6, 400, 277], sx: 1, sy: 1 }), W = [.001, k, 1.3, Math.PI / 2];
-  return p => { const t = WP(L, W, p); return [SEC(L, G, u => u, 0, Math.min(t, k), L.ORANGE, .45), t > k ? SEC(L, G, f, k, t, L.BLUE, .4) : null, G.axes(), POL(L, G, f, 0, Math.PI / 2, L.BLUE, 3), POL(L, G, u => u, 0, 1.45, L.ORANGE, 3), G.seg([0, 0], [m(t) * Math.cos(t), m(t) * Math.sin(t)], L.RED, 4), G.pt(m(t) * Math.cos(t), m(t) * Math.sin(t), L.RED, null, { r: 6 }), L.t(450, L.Y0 + 80, 'θ = ' + L.num(t, 2), { size: 19 }), L.t(450, L.Y0 + 115, 'area ' + L.num(INT(x => .5 * m(x) * m(x), 0, t), 3), { size: 20, b: 1 })]; }; });

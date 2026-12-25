@@ -164,6 +164,20 @@ Diverges, although very slowly.
 
 !! sign and divisor of the exponential. | $\left(3^{-x}\right)'=-3^{-x}\ln3$. So the antiderivative **divides** by $\ln3$ and has a minus. The practice set offers a choice without the $\ln$.
 
+**Seven integrals, seven verdicts.** Each from 1 to infinity:
+
+| series | antiderivative | integral | series |
+| --- | --- | --- | --- |
+| $\sum\frac{1}{n^3}$ | $-\frac{1}{2x^2}$ | $\frac12$ | converges |
+| $\sum\frac{1}{\sqrt n}$ | $2\sqrt x$ | infinite | diverges |
+| $\sum e^{-2n}$ | $-\frac12e^{-2x}$ | $\frac{1}{2e^2}\approx0.068$ | converges |
+| $\sum\frac{n}{(n^2+1)^2}$ | $-\frac{1}{2(x^2+1)}$ | $\frac14$ | converges |
+| $\sum\frac{n}{n^2+1}$ | $\frac12\ln(x^2+1)$ | infinite | diverges |
+| $\sum\frac{1}{n(n+1)}$ | $\ln\frac{x}{x+1}$ | $\ln2\approx0.693$ | converges |
+| $\sum\frac{\arctan n}{n^2+1}$ | $\frac12(\arctan x)^2$ | $\frac{3\pi^2}{32}\approx0.925$ | converges |
+
+Compare rows 4 and 5. Only the square in the bottom is different, and it decides everything. In row 6 the sum is 1 and the integral $0.693$. They are not equal, and they don't have to be. The integral only answers yes or no.
+
 ?? $\sum_{n=2}^\infty\frac{1}{n(\ln n)^2}$?
 => $\left[-\frac{1}{\ln x}\right]_2^\infty=\frac{1}{\ln2}\approx1.44$. Converges. The square makes the difference.
 **A power below.** $\sum\frac{1}{(3n-1)^2}$: with $u=3x-1$ the antiderivative is $-\frac{1}{3(3x-1)}$. From 1: $\lim_{b\to\infty}\left[-\frac{1}{3(3b-1)}+\frac16\right]=\frac16$. Converges. The inner derivative 3 lands in the bottom.
@@ -198,6 +212,12 @@ $$ \text{rest after }n\text{ terms}\ \le\ \int_n^\infty f(x)\,dx
 For $\sum\frac{1}{n^3}$ after 10 terms: $\int_{10}^\infty x^{-3}dx=\frac{1}{200}=0.005$. The partial sum is $S_{10}\approx1.1975$. So the sum lies between $1.1975$ and $1.2025$. In truth it's $1.2021$. With ten easy additions you know an endless sum to two decimals.
 
 And for the harmonic series: the bars above the curve say $S_n\ge\ln(n+1)$. So $S_n$ passes 10, but only for $n$ around 12000. It passes 20 after about 270 million terms. A computer that adds until “nothing changes anymore” would stop and tell you a finite number. It would be wrong. This is why you prove convergence before you calculate.
+
+**A sandwich for the sum itself.** After 10 terms $\sum\frac{1}{n^2}$ has reached $1.5498$. The rest is a tail of bars. It is larger than the area from 11 on and smaller than the area from 10 on:
+
+$$ \int_{11}^\infty\frac{1}{x^2}dx=\frac1{11}\approx0.0909\;<\;\text{rest}\;<\;\int_{10}^\infty\frac{1}{x^2}dx=\frac1{10}
+
+So the sum lies between $1.6407$ and $1.6498$. The middle is $1.6452$. The true value is $\frac{\pi^2}6=1.6449$. With ten terms and two easy integrals you're only $0.0003$ away. Ten terms alone miss by $0.095$. That's the practical use of this lesson: the test tells you not only **whether**, but also **about how much**.
 
 ?? How many terms of $\sum\frac{1}{n^3}$ are enough for a rest below $0.0002$?
 => $\frac{1}{2n^2}\le0.0002$, so $n^2\ge2500$, $n=50$.
@@ -260,6 +280,17 @@ The rule: $\sum\frac{1}{n(\ln n)^p}$ converges exactly for $p>1$. With $u=\ln x$
 => $u=-x^3$: $\left[-\frac13e^{-x^3}\right]_1^\infty=\frac{1}{3e}\approx0.123$. Converges.
 
 ## Step 10. Questions that come up
+**The usual slips, collected:**
+
+| slip | what is right |
+| --- | --- |
+| “The integral is $\frac12$, so the sum is $\frac12$.” | the sum is some other finite number |
+| Start at 0 with $\frac{1}{x^2}$ | the curve has no value at 0, start at 1 |
+| No word about positive, continuous, falling | one sentence is enough, but it has to be there |
+| $\int_1^\infty$ without a limit | first $\int_1^b$, then $b\to\infty$ |
+| The test for $\sum\frac{(-1)^n}{n}$ | not positive: use lesson 7 |
+| $\frac{1}{n!}$ with this test | no curve that you could integrate: use lesson 8 |
+
 **When do I choose this test?** When you can find the antiderivative easily. $\frac{1}{n\ln n}$, $ne^{-n^2}$, $\frac{1}{n^2+1}$ are made for it. For factorials it is useless: nobody integrates $n!$.
 
 **Why must $f$ fall?** If it rises between two whole numbers, the bar with the left corner on the curve is no longer above the curve everywhere. The whole comparison breaks.

@@ -9,3 +9,4 @@ eq(S3(Rational(7)),Rational(7,2)); eq(S3(Rational(7))-S3(Rational(6)),Rational(1
 eq(Rational(1,2)+Rational(1,5)+Rational(1,10),Rational(4,5)); eq(Rational(38,7)-Rational(9,2),Rational(13,14)); eq(simplify((x+2)/(x+6)-(x+1)/(x+5)-4/((x+5)*(x+6))),0); eq(simplify(5*x/(2*x+1)-5*(x-1)/(2*x-1)-5/((2*x+1)*(2*x-1))),0); eq(simplify(x/(x+4)-(x-1)/(x+3)-4/((x+3)*(x+4))),0); eq(simplify((x+1)/(x+3)-x/(x+2)-2/((x+2)*(x+3))),0)
 eq(Rational(40,215),Rational(8,43)); near(7**7/factorial(7),163.4,1e-3); eq(limit(x/sqrt(4*x**2+1),x,oo),Rational(1,2)); eq(limit((2-9*x**2)/(x+3*x**2),x,oo),-3); near(125/243.,.514,2e-3); near(.3-5/16.,-.0125,1e-6)
 eq(Rational(67,10)-Rational(52,9),Rational(83,90)); eq(simplify((x+3)/(x+8)-(x+2)/(x+7)-5/((x+7)*(x+8))),0); eq(limit((3*x-1)*(x+4)/((x-2)*(5*x+1)),x,oo),Rational(3,5))
+eq(2+Rational(1,2)+Rational(1,6),3-Rational(1,3)); eq((1-Rational(1,4)**3)-(1-Rational(1,4)**2),Rational(3,64))

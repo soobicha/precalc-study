@@ -260,13 +260,6 @@ A('ud4l12_flat', 360, [
   '$y=2$: both radii are 2. The volume is 36.9.',
 ], L => { const G = L.graph({ x: [-.4, 12.4], y: [0, 2.6], at: [24, 6, 440, 270], sx: 2, sy: 1 }), E = (y, r, c, o) => { const [cx, cy] = G.P(6, y), R = G.P(6 + r, y)[0] - cx; return h('ellipse', { cx, cy, rx: R, ry: R * .13, fill: c, fillOpacity: o, stroke: c === '#fff' ? L.PURPLE : c, strokeWidth: 2 }); }, V = y => Math.PI * (Math.pow(y, 5) / 5 - 16 * y * y * y / 3 + 12 * y * y);
   return p => { const y = p, o = [G.axes(), G.f(x => Math.sqrt(x), L.BLUE, { a: 0, b: 4, w: 2.6, n: 200 }), G.f(x => x / 2, L.ORANGE, { a: 0, b: 4, w: 2.6 }), E(y, 6 - y * y, L.GREEN, .35), E(y, 6 - 2 * y, '#fff', .92), G.seg([6, 0], [6, 2.5], L.RED, 2.8), L.t(560, L.Y0 + 70, '$y=' + L.num(y, 1) + '$', { size: 19 }), L.t(560, L.Y0 + 106, 'R = ' + L.num(6 - y * y, 2), { size: 20, b: 1, c: L.GREEN }), L.t(560, L.Y0 + 142, 'r = ' + L.num(6 - 2 * y, 2), { size: 20, b: 1, c: L.PURPLE }), L.t(560, L.Y0 + 180, 'volume ' + L.num(V(y), 1), { size: 20, b: 1, c: L.BLUE })]; return o; }; });
-A('ud4l1_two', 385, [
-  'Left $F$, right its derivative $f=F\'$. Same interval.',
-  'Left: the line between the ends has the slope 2. This is the average slope of $F$.',
-  'Right: the average height of $f$ is 2.',
-  'At $c$ the tangent of $F$ has the slope 2, and $f$ has the height 2.',
-], L => { const G = L.graph({ x: [0, 4.4], y: [0, 9.5], at: [40, 6, 290, 290], sx: 1, sy: 2 }), H = L.graph({ x: [0, 4.4], y: [0, 5], at: [400, 6, 290, 290], sx: 1, sy: 1 }), F = x => x * x / 2, f = x => x;
-  return p => [G.axes(), H.axes(), G.f(F, L.BLUE, { a: 0, b: 4, w: 3 }), H.f(f, L.BLUE, { a: 0, b: 4, w: 3 }), p > .5 ? G.seg([0, 0], [4, 8], L.ORANGE, 2.5) : '', p > .5 ? G.t(3.1, 7.6, 'slope 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 1.5 ? H.seg([0, 2], [4, 2], L.ORANGE, 2.5) : '', p > 1.5 ? H.t(3.3, 1.5, 'average 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 2.4 ? G.line(2, 2, 2, L.RED, 3, { a: .9, b: 3.2 }) : '', p > 2.4 ? G.pt(2, 2, L.RED) : '', p > 2.4 ? H.pt(2, 2, L.RED) : '', p > 2.4 ? G.t(2, -.9, '$c$', { size: 20, c: L.RED }) : '', p > 2.4 ? H.t(2, -.48, '$c$', { size: 20, c: L.RED }) : '']; });
 A('ud4l2_which', 385, [
   '$v=3t-9$ from 2 to 6, and $s(2)=5$. The areas: $-1.5$ and $+13.5$.',
   'Displacement: with signs. $-1.5+13.5=12$.',
@@ -295,3 +288,10 @@ A('ud4l14_road', 350, [
   'A rate and a known amount: start at the time of the known amount.',
 ], L => { const T = [['slope and value', '$f(a)+\\int_a^bf^{\\prime}\\,dx$'], ['average value', '$\\frac{1}{b-a}\\int_a^bf\\,dx$'], ['distance', '$\\int_a^b|v|\\,dt$'], ['rate in a story', 'known + $\\int_a^br\\,dt$']];
   return p => { const k = Math.round(p); return T.flatMap((t, i) => { if (i > p + .3) return []; const y = L.Y0 + 12 + 82 * i, c = i === k ? L.RED : L.GRAY; return [L.box(20, y, 235, 66, { fill: 'none', stroke: c, r: 8 }), L.t(137, y + 41, t[0], { size: 19, b: i === k }), L.arr([262, y + 33], [318, y + 33], c, 3), L.box(325, y, 300, 66, { fill: 'none', stroke: c, r: 8 }), L.t(475, y + 42, t[1], { size: 21, b: i === k, c: i === k ? L.RED : L.TX })]; }); }; });
+A('ud4l1_two', 385, [
+  'Left $F$, right its derivative $f=F\'$. Same interval.',
+  'Left: the line between the ends has the slope 2. This is the average slope of $F$.',
+  'Right: the average height of $f$ is 2.',
+  'At $c$ the tangent of $F$ has the slope 2, and $f$ has the height 2.',
+], L => { const G = L.graph({ x: [0, 4.4], y: [0, 9.5], at: [40, 6, 290, 290], sx: 1, sy: 2 }), H = L.graph({ x: [0, 4.4], y: [0, 5], at: [400, 6, 290, 290], sx: 1, sy: 1 }), F = x => x * x / 2, f = x => x;
+  return p => [G.axes(), H.axes(), G.f(F, L.BLUE, { a: 0, b: 4, w: 3 }), H.f(f, L.BLUE, { a: 0, b: 4, w: 3 }), p > .5 ? G.seg([0, 0], [4, 8], L.ORANGE, 2.5) : '', p > .5 ? G.t(3.1, 7.6, 'slope 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 1.5 ? H.seg([0, 2], [4, 2], L.ORANGE, 2.5) : '', p > 1.5 ? H.t(3.3, 1.5, 'average 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 2.4 ? G.line(2, 2, 2, L.RED, 3, { a: .9, b: 3.2 }) : '', p > 2.4 ? G.pt(2, 2, L.RED) : '', p > 2.4 ? H.pt(2, 2, L.RED) : '', p > 2.4 ? G.t(2, -.9, '$c$', { size: 20, c: L.RED }) : '', p > 2.4 ? H.t(2, -.48, '$c$', { size: 20, c: L.RED }) : '']; });

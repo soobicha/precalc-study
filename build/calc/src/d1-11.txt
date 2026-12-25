@@ -48,6 +48,19 @@ With a factor in front nothing changes: $\int\frac6x\,dx=6\int\frac1x\,dx=6\ln|x
 
 !! only the power −1. | $\int\frac{1}{x^2}\,dx$ is **not** a logarithm. $\frac{1}{x^2}=x^{-2}$ follows the power rule: $-\frac1x+C$. The logarithm is for $\frac1x$ alone.
 
+**Logarithm or power?** Look at the exponent below. Only the plain $x$ gives a logarithm:
+
+| integral | rewritten | result |
+| --- | --- | --- |
+| $\int\frac{2}{x}\,dx$ | $2\cdot\frac1x$ | $2\ln\lvert x\rvert+C$ |
+| $\int\frac{2}{x^2}\,dx$ | $2x^{-2}$ | $-\frac2x+C$ |
+| $\int\frac{2}{\sqrt x}\,dx$ | $2x^{-1/2}$ | $4\sqrt x+C$ |
+| $\int\frac{1}{2x}\,dx$ | $\frac12\cdot\frac1x$ | $\frac12\ln\lvert x\rvert+C$ |
+| $\int\frac{x}{2}\,dx$ | $\frac12x$ | $\frac{x^2}4+C$ |
+| $\int\frac{x+2}{x}\,dx$ | $1+\frac2x$ | $x+2\ln\lvert x\rvert+C$ |
+
+The most frequent wrong answers are $\ln\lvert x^2\rvert$ in row 2 and $\ln\lvert2x\rvert$ in row 4. Test the second: the derivative of $\ln\lvert2x\rvert$ is $\frac{2}{2x}=\frac1x$, twice as much as wanted.
+
 ?? $\int\frac{5}{x}\,dx$? And $\int\frac{5}{x^3}\,dx$?
 => $5\ln|x|+C$ and $-\frac{5}{2x^2}+C$
 
@@ -117,6 +130,18 @@ For example $\int2^x\,dx=\frac{2^x}{\ln2}+C\approx1.44\cdot2^x+C$. Test: $\frac{
 
 !! $e^x$ is not a power of $x$. | In $x^5$ the letter is below, in $5^x$ it is above. $\int5^x\,dx$ is not $\frac{5^{x+1}}{x+1}$. The power rule is only for the letter in the base.
 
+**Five exponentials that look alike.**
+
+| function | antiderivative | reason |
+| --- | --- | --- |
+| $e^x$ | $e^x$ | its own derivative |
+| $e^{x-4}$ | $e^{x-4}$ | only a factor $e^{-4}$ |
+| $e^{-x}$ | $-e^{-x}$ | the chain rule brings $-1$ |
+| $e^4$ | $e^4x$ | a number, no $x$ in the exponent |
+| $x^e$ | $\frac{x^{e+1}}{e+1}$ | a power, not an exponential function |
+
+The last two are made to trip you up. Ask: **where** is the $x$? In the exponent: exponential. In the base: power rule. Nowhere: a constant.
+
 ?? $\int\left(\frac{x+3}{x}+e^x\right)dx$?
 => $1+\frac3x+e^x$, so $x+3\ln|x|+e^x+C$
 
@@ -154,6 +179,8 @@ Use the circle in {ring}. Or think of the picture: from 0 the area under $\sin x
 5. Check: $8\sin t-3\cos t+e^t$. Correct.
 
 !! read the letter behind the d. | The variable need not be $x$. In $\int\left(e^a+\frac1a\right)da$ it is $a$, and the result is $e^a+\ln|a|+C$. But in $\int\left(e^a+\frac1a\right)dt$ the letter $a$ is just a number, and the result is $\left(e^a+\frac1a\right)t+C$.
+
+**Find the constant with a trig function.** $f'(x)=4\cos x-2\sin x$ and $f(0)=5$. The antiderivative: $4\sin x+2\cos x+C$. At 0: $0+2+C=5$, so $C=3$ and $f(x)=4\sin x+2\cos x+3$. The slip is to write $C=5$ because “at 0 everything is 0”. That's true for the sine, not for the cosine. With $e^x$ it's the same trap: $f'(x)=6e^x$, $f(0)=5$ gives $C=-1$.
 
 ?? $\int-6\sin x\,dx$? And $\int-7\cos x\,dx$?
 => $6\cos x+C$ and $-7\sin x+C$
@@ -201,6 +228,17 @@ The second line: $\int\csc^2x\,dx=-\cot x$. Times $-2$ gives $+2\cot x$. Write t
 The third line, slowly: $\frac{\sin x}{\cos^2x}=\frac{\sin x}{\cos x}\cdot\frac{1}{\cos x}=\tan x\sec x$.
 
 !! $\int\sec^2x\,dx$ is not $\frac{\sec^3x}{3}$. | The power rule is only for powers of $x$ itself.
+
+**Disguises, all in one table.** You need three small identities: $\frac1{\cos x}=\sec x$, $\frac{1}{\sin x}=\csc x$ and $\tan^2x=\sec^2x-1$.
+
+| given | is really | antiderivative |
+| --- | --- | --- |
+| $\frac{1}{\cos^2x}$ | $\sec^2x$ | $\tan x$ |
+| $\frac{\sin x}{\cos^2x}$ | $\sec x\tan x$ | $\sec x$ |
+| $\tan^2x$ | $\sec^2x-1$ | $\tan x-x$ |
+| $\cot^2x$ | $\csc^2x-1$ | $-\cot x-x$ |
+| $\frac{1+\cos^3x}{\cos^2x}$ | $\sec^2x+\cos x$ | $\tan x+\sin x$ |
+| $\cos x\tan x$ | $\sin x$ | $-\cos x$ |
 
 ?? $\int\left(\frac{1}{\sin^2x}+2\right)dx$?
 => $-\cot x+2x+C$
@@ -263,10 +301,12 @@ These two lines are not in the practice sets of this lesson. You need them in un
 
 => $3\arcsin x+C$
 
+**One minute of sorting.** For which of these does today's table (perhaps after rewriting) suffice? $\int\frac{x^2+1}{x}dx$, $\int\frac{x}{x^2+1}dx$, $\int e^{x^2}dx$, $\int\frac{e^{2x}+e^x}{e^x}dx$, $\int x\cos x\,dx$, $\int\frac{\sin x}{\cos^2x}dx$. Yes for the first ($x+\frac1x$), the fourth ($e^x+1$) and the last ($\sec x\tan x$). The second and the fifth need the two big methods of unit 2, and $\int e^{x^2}dx$ has no formula with the usual functions at all. It saves a lot of time to see **that** a tool doesn't fit.
+
 ## Step 8. Questions that come up
 **What is $\int\ln x\,dx$?** Not $\frac1x$, that's the derivative. It is $x\ln x-x+C$. You can check it with the product rule. How to find it comes in unit 2.
 
-**What are $\int\tan x\,dx$ and $\int\sec x\,dx$?** They aren't in this table. $\tan x=\frac{\sin x}{\cos x}$ needs substitution (lesson 14 to 16 in Calculus 1, unit 2 here): $-\ln\lvert\cos x\rvert+C$. Don't guess $\sec^2x$, that's again the derivative.
+**What are $\int\tan x\,dx$ and $\int\sec x\,dx$?** They aren't in this table. $\tan x=\frac{\sin x}{\cos x}$ needs substitution, the first tool of unit 2: $-\ln\lvert\cos x\rvert+C$. Don't guess $\sec^2x$, that's again the derivative.
 
 **Is $\ln\lvert3x\rvert+C$ also right for $\int\frac1x\,dx$?** Yes! $\ln\lvert3x\rvert=\ln3+\ln\lvert x\rvert$, and $\ln3$ is only a constant. Two people can have different looking right answers.
 

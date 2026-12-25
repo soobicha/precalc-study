@@ -30,3 +30,7 @@ q1.rect(0,.85,15.6,.3,'#cfe3f7','#cfe3f7',0).rect(0,1.85,15.6,.3,'#fbe3c4','#fbe
 for n in range(2,16): q1.pt(n,A_(n),None,B,ms=5).pt(n,B_(n),None,O,ms=5).pt(n,A_(n)+B_(n),None,G,ms=5)
 q1.dash((11,0),(11,4),R,1.5).txt(11.2,3.8,'from here on',c=R,fs=13,ha='left').txt(4.6,.45,'$a_n$, band $\\varepsilon/2$',c=B,fs=14).txt(4.9,2.35,'$b_n$, band $\\varepsilon/2$',c=O,fs=14).txt(7.4,3.75,'$a_n+b_n$, band $\\varepsilon$',c=G,fs=14)
 fig(3,'half','If each part is within $\\varepsilon/2$, the sum is within $\\varepsilon$.',[q1],w=7.4,h=3.7)
+p=P((0,9.2),(0,1.15),xl='n',yl='1/n',step=1,ystep=.5)
+for i in range(1,9): p.rect(i-.4,0,.8,1/i,'#fbe3c4' if i%2 else '#cfe3f8',O if i%2 else B,1.6)
+p.txt(3.4,.75,'odd: larger',c=O,fs=15).txt(6.4,.5,'even: smaller',c=B,fs=15)
+fig(7,'halves','If the sum were finite, orange and blue would have to be equal. They are not.',[p],w=6.6,h=3.3)

@@ -21,3 +21,10 @@ a=P((-.3,6.8),(-.4,4.7),xt=[],step=1,ystep=1,xl='θ',yl='r',title='$r$ over $\\t
 for t,l in((0,'0'),(np.pi/2,'$\\frac{\\pi}{2}$'),(np.pi,'$\\pi$'),(3*np.pi/2,'$\\frac{3\\pi}{2}$')): a.pt(t,2+2*np.sin(t),None,c=R).txt(t+(.12 if t==0 else 0),-.33,l,fs=14)
 b=P((-3.4,3.6),(-1.2,4.8),eq=True,xt=[-2,2],yt=[2,4],title='the same in polar coordinates').pol(lambda t:2+2*np.sin(t),0,2*np.pi,B,3).pt(2,0,'0',c=R,dx=7,dy=-18,ha='left').pt(0,4,'$\\frac{\\pi}{2}$',c=R,dx=9,dy=6,ha='left',fs=17).pt(-2,0,'$\\pi$',c=R,dx=-7,dy=-18,ha='right').pt(0,0,'$\\frac{3\\pi}{2}$',c=R,dx=9,dy=9,ha='left',fs=17)
 fig(7,'twoviews','A wave on the left, a heart on the right. The same function, the same four points.',[a,b],w=10,h=4.2)
+p=P((-2.1,2.1),(-.6,2.5),step=1,ystep=1,eq=True)
+_h=np.linspace(0,2*np.pi,400)
+p.par(lambda t:(1+np.sin(t))*np.cos(t),lambda t:(1+np.sin(t))*np.sin(t),0,2*np.pi,B,2.6)
+for t,dx,dy,lab,ox,oy in [(0,1,1,'1',12,-4),(np.pi/6,0,1,'vertical',10,0),(np.pi/2,1,0,'horizontal',0,10),(5*np.pi/6,0,1,'',0,0),(np.pi,1,-1,'$-1$',-24,-4),(7*np.pi/6,1,0,'',0,0)]:
+    r=1+np.sin(t);X=r*np.cos(t);Y=r*np.sin(t);n=.38/np.hypot(dx,dy)
+    p.seg((X-dx*n,Y-dy*n),(X+dx*n,Y+dy*n),R,2.6).pt(X,Y,lab or None,R,ox,oy)
+fig(8,'seven','Tangent pieces from the table. Compare each one with its row.',[p],w=5.6,h=4.2)

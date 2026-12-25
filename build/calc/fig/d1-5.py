@@ -12,3 +12,8 @@ fig(2,'grow','The sum settles down. Its limit is the area, 5.25.',[P((0,4.6),(0,
 l_=lambda x:log(x)
 q=P((0,8.4),(-.55,2.4),xt=[3,7],ystep=1).f(l_,B,.7,8,lw=2.8).rect(3,0,.7,l_(3.7),fc='#fbe3cd',ec=O).rect(3.7,0,.7,l_(4.4),fc='#dcefdc',ec=G).rect(6.3,0,.7,l_(7),fc='#f0f0f0',ec='#888888')
 fig(3,'lnrect','The first two strips and the last one. Each is $\\frac{4}{n}$ wide.',[q.txt(3.35,.5,'$i=1$',c=O,fs=12.5).txt(4.05,.65,'$i=2$',c=G,fs=12.5).txt(6.65,.9,'$i=n$',c=D,fs=12.5).txt(5.35,.7,'$\\dots$',fs=20).arr((3,-.32),(3.7,-.32),O,1.6,both=True).txt(3.35,-.47,'$\\frac{4}{n}$',c=O,fs=16).arr((4.3,2.25),(3.72,1.36),R,1.5).txt(4.35,2.27,'height $\\ln(3+\\frac{4}{n})$',c=R,ha='left',fs=14)],w=7.4,h=3.9)
+p=P((0,3.6),(0,10),step=1,ystep=3)
+t=lambda x:1+0*x
+u=lambda x:1+2*(x-1)
+p.area(t,1,3,B,.25).area(u,1,3,G,.28,g=t).area(lambda x:x*x,1,3,O,.35,g=u).f(lambda x:x*x,K,.7,3.1,2.4).seg((1,1),(3,1),B,1.4).seg((1,1),(3,5),G,1.4).txt(2.05,.42,'2',c=B,fs=16,bg=False).txt(2.55,2.2,'4',c=G,fs=16,bg=False).txt(2.72,5.65,'$\\frac{8}{3}$',c='#8a4b00',fs=18,bg=False)
+fig(6,'layers','$x^2=1+2(x-1)+(x-1)^2$: three layers, three sums.',[p],w=5.4,h=4.3)

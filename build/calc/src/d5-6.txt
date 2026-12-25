@@ -287,6 +287,22 @@ Why the factoring? Because an equation with $\sin\theta$ and $\sin^2\theta$ is a
 
 **A checklist for tangents.** Four numbers ($r$, $r'$, cosine, sine), then top, bottom, slope, point, line. Seven small calculations. Write each on its own line. People who do it in one line lose a sign, people who do it in seven lines don't.
 
+**One heart, seven slopes.** $r=1+\sin\theta$, $r'=\cos\theta$. Fill the table yourself, then compare:
+
+| $\theta$ | $r$ | $r'$ | top | bottom | tangent |
+| --- | --- | --- | --- | --- | --- |
+| $0$ | $1$ | $1$ | $1$ | $1$ | slope $1$ |
+| $\frac\pi6$ | $\frac32$ | $\frac{\sqrt3}{2}$ | $\sqrt3$ | $0$ | vertical |
+| $\frac\pi2$ | $2$ | $0$ | $0$ | $-2$ | horizontal |
+| $\frac{5\pi}6$ | $\frac32$ | $-\frac{\sqrt3}{2}$ | $-\sqrt3$ | $0$ | vertical |
+| $\pi$ | $1$ | $-1$ | $-1$ | $1$ | slope $-1$ |
+| $\frac{7\pi}6$ | $\frac12$ | $-\frac{\sqrt3}{2}$ | $0$ | $1$ | horizontal |
+| $\frac{3\pi}2$ | $0$ | $0$ | $0$ | $0$ | the tip of the heart |
+
+The heart is symmetric about the $y$-axis, so the slopes at $0$ and $\pi$ must be opposite numbers. They are. In the last row both are 0: the formula gives no answer, as at $t=0$ for the path $(t^2,t^3)$ in lesson 1. The curve has a sharp point there.
+
+@fig seven | The heart curve r = 1 + sin θ with short tangent pieces at six points: slopes 1 and −1 on the x-axis, vertical at 30 and 150 degrees, horizontal at the top and at 210 degrees.
+
 ?? $r=2+\sin\theta$ at $\theta=0$. The tangent line?
 => $r=2$, $r'=1$. Top $0+2=2$, bottom $1-0=1$. Slope 2, point $(2,0)$: $y=2(x-2)$
 

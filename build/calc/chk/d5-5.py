@@ -6,3 +6,4 @@ eq(diff(-2*t**3+5*t**2,t,2).subs(t,2),-14); eq(diff(t**4-3,t,2).subs(t,2),48); e
 near(sqrt(2)/3,.471,2e-3); near(Integral(sqrt(4*t**2+9),(t,0,2)).evalf(),7.47,1e-3); near(sqrt(306),17.5,2e-3); near(16*sqrt(5),35.8,1e-3); eq(sqrt(256+1024),16*sqrt(5)); eq(sqrt(10**2+24**2),26); eq((t**2-6*t).subs(t,3),-9); eq((t**3-27*t).subs(t,3),-54); eq(diff(t**4-2*t**3,t,2).subs(t,1),0)
 eq((t**3/3-t).subs(t,3),6); eq((t**3/3-t).subs(t,1),-Rational(2,3)); eq(sqrt(80),4*sqrt(5)); eq(2**2+4*3**2,40); eq((t**3+t).subs(t,2),10); eq((-2*t**2+5*t+2).subs(t,2),4); near(sqrt(178),13.34,1e-3); eq(5**2,4*7-3); eq(2*5,7+3); near(sqrt((exp(1)-1)**2+4),2.64,2e-3)
 eq(solve(6*y+y+18,y)[0],-Rational(18,7)); near(sqrt((18/7.)**2+36),6.53,1e-3); eq(integrate(3*sqrt(t),(t,0,4)),16); eq(expand(4*t**2+(4-2*t)**2),8*t**2-16*t+16)
+I(6*sqrt(x),1,4,28); near(sqrt(1009),31.8,.05)

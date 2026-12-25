@@ -254,6 +254,22 @@ For $\sum\frac{(x-6)^n}{n^2}$: $5<x<7$, $5\le x\le7$, $-7<x<-5$, $-7\le x\le-5$.
 
 **A number that grows faster.** $\sum\frac{n^n x^n}{n!}$: the ratio is $\left(\frac{n+1}{n}\right)^n\lvert x\rvert\to e\lvert x\rvert$. So $R=\frac1e\approx0.368$. A radius doesn't have to be a nice number.
 
+**Seven intervals on one page.** Cover everything to the right of the first column:
+
+| series | center, radius | left end | right end | interval |
+| --- | --- | --- | --- | --- |
+| $\sum\frac{x^n}{\sqrt n}$ | $0,\;1$ | converges | diverges | $-1\le x<1$ |
+| $\sum\frac{(x-2)^n}{n^2\,3^n}$ | $2,\;3$ | converges | converges | $-1\le x\le5$ |
+| $\sum\frac{n\,(x+1)^n}{4^n}$ | $-1,\;4$ | diverges | diverges | $-5<x<3$ |
+| $\sum\frac{(-1)^n(x-3)^n}{n}$ | $3,\;1$ | diverges | converges | $2<x\le4$ |
+| $\sum\frac{(2x)^n}{n}$ | $0,\;\frac12$ | converges | diverges | $-\frac12\le x<\frac12$ |
+| $\sum\frac{x^n}{n!}$ | $0$, infinite | none | none | all $x$ |
+| $\sum n!\,(x-5)^n$ | $5,\;0$ | none | none | only $x=5$ |
+
+Compare rows 1 and 4. An additional $(-1)^n$ exchanges the roles of the two ends: now the right one is alternating.
+
+**What happens just outside?** $\sum\frac{x^n}{n^2}$ at $x=1.1$. The terms: $1.1$, then $0.605$, for $n=10$ only $0.026$, for $n=50$ still $0.047$. For $n=100$ it is $1.38$, for $n=200$ already $4700$. At first it looks like a convergent series, because $n^2$ helps in the beginning. But $1.1^n$ wins in the end. So never judge by the first ten terms whether $x$ lies inside. That is what the ratio is for.
+
 ?? $\sum\frac{(-1)^nx^{2n}}{n\,4^n}$?
 => $x^2<4$. At $x=\pm2$ both times $\sum\frac{(-1)^n}{n}$: in. $-2\le x\le2$.
 

@@ -110,6 +110,17 @@ Numbers for $f(t)=t^2+1$ at $x=1$, where $f(1)=2$:
 
 !! for $h<0$. | The strip then lies to the left of $x$. Dividing by a negative number turns the signs of the inequality, but the integral from right to left turns them again. The result is the same.
 
+**The squeeze gets tight.** The same $f(t)=t^2+1$ at $x=1$, where $f(1)=2$, with smaller and smaller $h$:
+
+| $h$ | lowest $m$ | area of the strip divided by $h$ | highest $M$ |
+| --- | --- | --- | --- |
+| $1$ | $2$ | $3.3333$ | $5$ |
+| $0.1$ | $2$ | $2.1033$ | $2.21$ |
+| $0.01$ | $2$ | $2.0100$ | $2.0201$ |
+| $-0.1$ | $1.81$ | $1.9033$ | $2$ |
+
+The middle column is the difference quotient of $g$. It has no choice: $m$ and $M$ both go to 2, so it goes to 2. In the last row $h$ is negative: the edge moves to the left, both the area and the width change their sign, and the quotient is again between the lowest and the highest height.
+
 ?? Where exactly did we need that $f$ is continuous?
 => Twice: so that $m$ and $M$ exist, and so that both go to $f(x)$.
 
@@ -180,6 +191,16 @@ Five sentences for the whole proof: The change of $g$ is a strip. The strip lies
 **The same with another starting point.** Take $a=3$ and $f(t)=2t$: $g(x)=x^2-9$. And $F(x)=x^2+100$. $C=109$. From 3 to 5: $F(5)-F(3)=125-109=16$, and $g(5)=25-9=16$. The large constant came and went.
 
 Line 3 is short, but important. $g$ is the one antiderivative that starts with 0 at $a$. Its value at $b$ is already the area. Every other $F$ starts at some other height, $F(a)$, and this start must be subtracted.
+
+**Three antiderivatives, one answer.** For $\int_1^4 2t\,dt$:
+
+| $F(x)$ | $F(4)$ | $F(1)$ | difference |
+| --- | --- | --- | --- |
+| $x^2$ | $16$ | $1$ | $15$ |
+| $x^2-1$ | $15$ | $0$ | $15$ |
+| $x^2+100$ | $116$ | $101$ | $15$ |
+
+The second row is the special one that is 0 at the start: it is the area function itself. For the others the constant is added twice and leaves again. That's all of step 2 and step 3 of the proof, in numbers.
 
 ?? Why is step 1 allowed: how do you know that $F$ and $g$ differ only by a constant?
 => Their difference has derivative $f-f=0$. By the mean value theorem a function with derivative 0 on an interval is constant.
@@ -335,4 +356,4 @@ Three questions that a skeptical friend could ask, with answers:
 16. **Mixed review (unit 1, lesson 12).** $\int_1^{e^2}\frac{3}{x}\,dx$?
 => $3\cdot2=6$
 
-**No practice set here.** If you can say the five sentences of Step 5 without looking, you are done with unit 1.
+**No practice set here.** If you can say the five sentences of Step 9 without looking, you are done with unit 1.

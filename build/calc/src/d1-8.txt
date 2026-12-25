@@ -99,6 +99,19 @@ Cut into triangle, rectangle, triangle: $\frac12\cdot1\cdot3=1.5$, then $2\cdot3
 
 !! the bounds decide, not the drawing. | The graph often continues beyond the bounds. Exercises are made like that on purpose: a hill from $-5$ to $-1$, a valley from $-1$ to 3, and the question goes only from $-5$ to $-1$. Shade first, then calculate.
 
+**Formulas that hide a shape.** Sometimes there is no graph, only a formula. Square both sides or find two points, and draw:
+
+| integral | shape | value |
+| --- | --- | --- |
+| $\int_{-3}^{3}\sqrt{9-x^2}\,dx$ | half circle, radius 3 | $\frac{9\pi}2$ |
+| $\int_0^{3}\sqrt{9-x^2}\,dx$ | quarter circle | $\frac{9\pi}4$ |
+| $\int_{-3}^{3}\left(2+\sqrt{9-x^2}\right)dx$ | half circle on a rectangle | $12+\frac{9\pi}2$ |
+| $\int_{-3}^{0}-\sqrt{9-x^2}\,dx$ | quarter circle below | $-\frac{9\pi}4$ |
+| $\int_0^{8}(6-x)\,dx$ | triangle above, small triangle below | $18-2=16$ |
+| $\int_{-1}^{4}\lvert x-1\rvert\,dx$ | two triangles above | $2+4.5=6.5$ |
+
+$y=\sqrt{9-x^2}$ means $x^2+y^2=9$ with $y\ge0$. There is no easy antiderivative for it at this point of the course, so the picture isn't a shortcut here. It is the only way.
+
 ?? A line goes from $(0,-4)$ to $(6,2)$. Where is its zero, and what is the integral from 0 to 6?
 => The line climbs 1 per step, so the zero is at 4. Areas: $\frac12\cdot4\cdot4=8$ below, $\frac12\cdot2\cdot2=2$ above. Integral: $-6$.
 
@@ -154,6 +167,20 @@ With {three}: $\int_0^6f\,dx=5-8=-3$ and $\int_0^9f\,dx=1$. You can also subtrac
 $$ \int_1^6f\,dx+\int_6^{10}f\,dx=\int_1^{10}f\,dx
 
 So $\int_1^6f\,dx=9-14=-5$. Don't guess whether to add or subtract. Write the rule, put in what you know, solve for the rest.
+
+**One puzzle, five questions.** Known: $\int_0^{10}f\,dx=14$, $\int_0^4f\,dx=9$, $\int_7^{10}f\,dx=-2$.
+
+| wanted | way | value |
+| --- | --- | --- |
+| $\int_4^{10}f\,dx$ | $14-9$ | $5$ |
+| $\int_4^7f\,dx$ | $14-9-(-2)$ | $7$ |
+| $\int_{10}^4f\,dx$ | turned around | $-5$ |
+| $\int_4^7(3f(x)-2)\,dx$ | $3\cdot7-2\cdot3$ | $15$ |
+| $\int_0^7f\,dx$ | $14-(-2)$ | $16$ |
+
+Draw a line from 0 to 10 with marks at 4 and 7 and write the known numbers above the pieces. Then most of these are simple subtraction. The typical slips: in row 2 the double minus, in row 4 the $-2$ without its width 3.
+
+@fig pieces | A number line from 0 to 10 cut at 4 and 7 with the values 9, 7 and −2 over the three pieces and 14 below the whole.
 
 ?? {three}: what is $\int_2^4f\,dx+\int_4^9f\,dx$?
 => Merge: $\int_2^9f\,dx=-8+4=-4$
@@ -376,6 +403,8 @@ The answers are $x=-3$ and $x=6$. After 6 $F$ only grows, so there is no other i
 **Can an integral be 0 although $f$ is not 0?** Yes, if the areas above and below are equal. $\int_0^{2\pi}\sin x\,dx=0$.
 
 **What is $\int_a^b|f|$ good for?** It counts all areas as positive: the length of the way instead of the change of position. You must cut at each zero.
+
+**How large can an integral be at most?** Find the lowest and the highest height and multiply by the width. $\int_0^2\sqrt{1+x^3}\,dx$: the root rises from 1 to 3, the width is 2. So the value lies between 2 and 6. (It is $3.241$.) You have no formula and still know something for sure. This rule also catches typing mistakes on the calculator.
 
 **If $f\le g$ everywhere, is $\int f\le\int g$?** Yes, for $a<b$. Each strip of $f$ is at most as high as that of $g$. This is how you estimate an integral that you can't calculate: $1\le\sqrt{1+x^4}\le\sqrt2$ on $[0,1]$, so the integral lies between 1 and $1.42$.
 

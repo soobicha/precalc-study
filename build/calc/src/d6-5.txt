@@ -170,6 +170,8 @@ $\sum\left(\frac{3}{n}\right)^2$. *The square hits both: $\frac{9}{n^2}$.* $p=2$
 
 The last one: $\frac32-\frac23=\frac96-\frac46=\frac56$. Bring fractions to one bottom before you subtract.
 
+**With an unknown exponent.** “For which $k$ does $\sum\frac{n^k}{n^5}$ converge?” The exponent is $p=5-k$. It has to be larger than 1: $5-k>1$, so $k<4$. “For which $k$ does $\sum\frac{1}{(n^k)^3}$ converge?” $p=3k>1$, so $k>\frac13$. “And $\sum\frac{1}{\sqrt{n^k}}$?” $p=\frac k2>1$, so $k>2$. Always write one single exponent first, then the condition “larger than 1”, then solve. In all three the border itself is out, because $p=1$ diverges.
+
 ?? $\sum\frac{\sqrt[3]{n}}{n}$ and $\sum\frac{1}{n^2\sqrt n}$?
 => $1-\frac13=\frac23$: diverges. $2+\frac12=\frac52$: converges.
 
@@ -246,6 +248,18 @@ The rule says *if*, not *how much*. But from lesson 4 you have bounds: the sum l
 For large $p$ almost nothing is added after the 1. In 1734 Leonhard Euler found that the sum for $p=2$ is exactly $\frac{\pi^2}{6}$, and for $p=4$ it's $\frac{\pi^4}{90}$. What a circle has to do with $1+\frac14+\frac19+\dots$ is one of the great surprises of mathematics. For $p=3$ nobody knows a formula like this until today.
 
 @anim ud6l5_two | **Watch it move: where do the sums stop?** | Partial sums for p = 1.5, 2 and 3 climb towards 2.612, 1.645 and 1.202 while n grows to 200
+
+**What is still missing after 10 terms?** The rest is at most $\int_{10}^\infty x^{-p}dx=\frac{10^{1-p}}{p-1}$:
+
+| $p$ | rest at most | terms for a rest below $0.001$ |
+| --- | --- | --- |
+| $4$ | $0.00033$ | $7$ |
+| $3$ | $0.005$ | $23$ |
+| $2$ | $0.1$ | $1000$ |
+| $1.5$ | $0.63$ | $4\,000\,000$ |
+| $1.1$ | $7.9$ | about $10^{40}$ |
+
+All five converge. But near the border “converges” has no practical use any more: nobody can add $10^{40}$ terms. The rule tells you about the end of the road and says nothing about its length.
 
 ?? Between which numbers does $\sum\frac{1}{n^{1.25}}$ lie?
 => $\frac{1}{0.25}=4$: between 4 and 5.

@@ -4,3 +4,4 @@ near(S7(3),.833,1e-3); near(S7(4),.583,1e-3); near(S7(5),.783,1e-3); near(S7(6),
 f=sqrt(x)/(x+4); eq(simplify(diff(f,x)-(4-x)/(2*sqrt(x)*(x+4)**2)),0); near(f.subs(x,2),.2357,1e-3); near(f.subs(x,9),.2308,1e-3); near(f.subs(x,100),.09615,1e-3); eq(simplify(diff(x/(x**2+16),x)-(16-x**2)/(x**2+16)**2),0)
 AH=lambda n:sum((-1)**(k+1)/float(k) for k in range(1,n+1)); near(AH(99),.698,1e-3); near(AH(100),.688,1e-3); near(AH(7),.7595,1e-3); near(AH(8),.6345,1e-3); near(AH(6),.6167,1e-3)
 near(sum((-1)**(n+1)/float(n) for n in range(1,21)),.6688,1e-4); near(sum((-1)**(n+1)/float(n) for n in range(1,22)),.7164,1e-4); near(1-1/3.+1/5.-1/7.,.724,1e-3); eq(simplify(diff(x/(x**2+16),x)-(16-x**2)/(x**2+16)**2),0)
+near(9/35.,.257,2e-4); near(16/72.,.222,3e-4); near(sum((-1)**(k+1)/k for k in range(1,10)),.7456,1e-4); near(sum((-1)**(k+1)/k for k in range(1,11)),.6456,1e-4)

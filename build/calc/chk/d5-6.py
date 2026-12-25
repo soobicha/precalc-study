@@ -6,3 +6,4 @@ near(sl(2*sin(5*t),pi/6),sqrt(3)/4); near(sl(3*sin(2*t),pi/4),-1); near(sl(6*sin
 eq(diff((4*t+3)*cos(t),t).subs(t,pi/2),-2*pi-3); eq(diff(t**2*sin(t),t).subs(t,pi),-pi**2); near((sin(t)+t*cos(t)).subs(t,2.0288)+1,1,1e-3); near(diff(3*sin(2*t)*sin(t),t).subs(t,.9553)+1,1,1e-3); near((3*sin(2*t)*sin(t)).subs(t,.9553),4/sqrt(3),1e-4)
 eq(expand_trig(expand(diff((2+2*sin(t))*sin(t),t))-2*cos(t)*(1+2*sin(t))),0); near((diff((2+2*sin(t))*cos(t),t)+2*(2*sin(t)-1)*(sin(t)+1)).subs(t,.7)+1,1,1e-9); near(3*sqrt(3)/2,2.60,1e-3)
 near(sl(4*cos(2*t),pi/6),sqrt(3)/7); near(-(pi**2/4+1),-3.467,1e-3); near(sl(2+sin(t),0),2)
+eq(cos(pi/6)*sin(pi/6)+Rational(3,2)*cos(pi/6),sqrt(3)); eq(cos(pi/6)**2-Rational(3,2)*sin(pi/6),0); eq(cos(7*pi/6)*sin(7*pi/6)+cos(7*pi/6)/2,0); eq(cos(7*pi/6)**2-sin(7*pi/6)/2,1)

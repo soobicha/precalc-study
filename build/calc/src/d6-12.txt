@@ -85,6 +85,18 @@ $P_2(0.3)=1-\frac{0.09}{2}=0.955$. The calculator says $0.955336$. The true erro
 
 **What makes it small?** Three things: a small $M$ (a calm function), a small distance $\lvert x-c\rvert$, and above all a large factorial. $5!=120$, $8!=40320$. That is why a few terms are often enough.
 
+**Bound and true error, side by side.** $e^1$ with polynomials around 0. For $M$ I take 3, a safe number above $e$:
+
+| degree $n$ | $P_n(1)$ | bound $\frac{3}{(n+1)!}$ | true error |
+| --- | --- | --- | --- |
+| $2$ | $2.5$ | $0.5$ | $0.2183$ |
+| $3$ | $2.66667$ | $0.125$ | $0.0516$ |
+| $4$ | $2.70833$ | $0.025$ | $0.0099$ |
+| $5$ | $2.71667$ | $0.0042$ | $0.0016$ |
+| $6$ | $2.71806$ | $0.0006$ | $0.0002$ |
+
+In every row the true error is smaller than the bound, here less than half of it. That's how it has to be. A bound is a promise, not a measurement. And the last column is a luxury: you can fill it only because somebody else already knows $e$.
+
 ?? $\lvert f^{(5)}(x)\rvert\le20$ between 3 and $3.5$. The bound for $P_4$ around 3 at $x=3.5$?
 => $\frac{20\cdot0.5^5}{120}\approx0.0052$
 
@@ -168,6 +180,8 @@ Degree 4.
 
 Read down a column until the number is below the allowed error. For $\cos1$ and $0.01$: $n=4$. For $\sin0.7$ and $0.001$: $n=5$.
 
+**When the angle has a factor.** $f(x)=\cos(2x)$ around 0 at $x=0.1$. Each derivative brings a 2: $f^{(n+1)}$ is at most $2^{n+1}$, not 1. For $n=2$: $M=8$, bound $\frac{8\cdot0.1^3}{6}=0.0013$. Since the term with $x^3$ is 0, $1-2x^2$ is also the polynomial of degree 3, and then $M=16$: $\frac{16\cdot0.1^4}{24}=0.0000667$. The true error: $\cos0.2=0.9800666$, the polynomial gives $0.98$, so $0.0000666$. With $M=1$ you'd have promised $0.0000042$, and that promise is broken.
+
 ?? $\cos(0.5)$ with an error smaller than $0.001$?
 => $n=3$: $\frac{0.0625}{24}\approx0.0026$, no. $n=4$: $\frac{0.03125}{120}\approx0.00026$, yes. Degree 4.
 
@@ -230,6 +244,19 @@ Degree 5.
 @anim ud6l12_ladder | **Watch it move: one degree more each time.** | Bars for the bound of ln 1.4 with n = 1 to 6 shrink; at n = 5 the bar goes under the line at 0.001
 
 !! $\frac{n!}{(n+1)!}=\frac{1}{n+1}$. | Not $\frac{1}{n!}$ and not 1. Write out $(n+1)!=(n+1)\cdot n!$.
+
+**Where is $M$? One table for the whole lesson.** Look at the size of the $(n+1)$st derivative between $c$ and $x$:
+
+| function | size of the derivatives | $M$ is taken |
+| --- | --- | --- |
+| $\sin x$, $\cos x$ | at most 1 | everywhere: $M=1$ |
+| $\sin(kx)$, $\cos(kx)$ | at most $k^{n+1}$ | $M=k^{n+1}$ |
+| $e^x$ | rises | at the right end |
+| $e^{-x}$ | falls | at the left end |
+| $\ln x$, $\frac1x$, $\sqrt x$ | falls | at the left end |
+| polynomial of degree $k$ | 0 after $k$ steps | $M=0$ for $n\ge k$ |
+
+Left and right end mean the ends of the piece between $c$ and $x$, no matter which of the two is the center.
 
 ?? $\ln(1.2)$ around 1, error smaller than $0.001$?
 => $n=2$: $\frac{0.008}{3}\approx0.0027$, no. $n=3$: $\frac{0.0016}{4}=0.0004$, yes. Degree 3.
@@ -297,6 +324,17 @@ Look at the last column. The logarithm needs a much higher degree. The factorial
 | bound | first missing term | the next term with $M$ |
 | direction of the error | known | not known |
 
+**A root, from start to end.** $\sqrt{4.5}$ with degree 2 around 4.
+
+1. Polynomial: $P_2(x)=2+\frac{x-4}{4}-\frac{(x-4)^2}{64}$, so $P_2(4.5)=2+0.125-0.003906=2.121094$.
+2. Third derivative: $\frac{3}{8x^{5/2}}$. It falls, so $M$ is at the left end, 4: $M=\frac{3}{8\cdot32}\approx0.01172$.
+3. Bound: $\frac{0.01172\cdot0.5^3}{6}\approx0.000244$.
+4. Interval: $\sqrt{4.5}$ lies between $2.12085$ and $2.12134$. (True: $2.12132$, the error is $0.000226$.)
+
+Here the bound is almost exact, because the third derivative hardly changes between 4 and $4.5$. A bound is good if the function is calm on the whole piece.
+
+@fig rootbound | The true error of the parabola around 4 for the square root and the bound above it, from 4 to 5; both start at 0 and grow like the third power.
+
 **From the bound to an interval.** $P_3(0.5)=0.479167$ for $\sin(0.5)$, bound $0.00026$. So $\sin(0.5)$ lies certainly between $0.47890$ and $0.47943$. (It is $0.479426$.) You have proved something about the sine of half a radian with four easy calculations.
 
 ?? $\cos(0.4)\approx1-\frac{0.16}{2}=0.92$. Which $n$ may you use, and what does the bound give?
@@ -334,6 +372,16 @@ Look at the last column. The logarithm needs a much higher degree. The factorial
 **A dose curve in a clinic.** The amount of a drug after $t$ hours is $f(t)=80e^{-0.1t}$. A nurse uses the simple line $P_1(t)=80-8t$. How wrong is it after 2 hours? $f''(t)=0.8e^{-0.1t}$, for $t\ge0$ at most $0.8=M$. Bound: $\frac{0.8\cdot2^2}{2}=1.6$ mg. The line says $64$, so the truth lies between $62.4$ and $65.6$. (True: $65.50$.) After 5 hours the bound is $10$ mg, and the line is no longer good enough. This is how you decide whether a simple rule is safe.
 
 ## Step 10. Questions that come up
+**The five slips of this lesson:**
+
+| slip | example |
+| --- | --- |
+| $n!$ and not $(n+1)!$ below | $\frac{0.5^4}{3!}$ for degree 3 |
+| the $n$th derivative for $M$ | the fourth is right for degree 3 |
+| the power $x^{n+1}$ and not $\lvert x-c\rvert^{n+1}$ | $2.2^{n+1}$ for $c=2$: it is $0.2^{n+1}$ |
+| $M$ at the wrong end | $e^2$ for the piece from 2 to $2.2$ |
+| $n+1$ given as the degree | “the exponent is 5, so the degree is 5”: it is 4 |
+
 **Why “at most” and not the exact error?** The formula with “equal” exists as well: the error is exactly $\frac{f^{(n+1)}(z)}{(n+1)!}(x-c)^{n+1}$ for some $z$ between $c$ and $x$. But nobody tells you which $z$. So you take the worst.
 
 **What if I can't find M?** Then the method is of no use. In exams $M$ is either easy or given.

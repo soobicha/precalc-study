@@ -173,6 +173,19 @@ $$ \frac{1}{n(n+1)(n+2)}=\frac12\left(\frac{1}{n(n+1)}-\frac{1}{(n+1)(n+2)}\righ
 
 Test with $n=1$: $\frac16$ and $\frac12\left(\frac12-\frac16\right)=\frac16$. So $b_n=\frac{1}{2n(n+1)}$, the first one is $\frac14$, the last goes to 0. Sum $\frac14$. After 10 terms you have $0.2462$.
 
+**Six sums, only split and result:**
+
+| series | as a difference | sum |
+| --- | --- | --- |
+| $\sum_{n=1}^\infty\frac{1}{(n+2)(n+3)}$ | $\frac1{n+2}-\frac1{n+3}$ | $\frac13$ |
+| $\sum_{n=1}^\infty\frac{4}{(2n-1)(2n+1)}$ | $\frac{2}{2n-1}-\frac{2}{2n+1}$ | $2$ |
+| $\sum_{n=1}^\infty\frac{1}{n(n+3)}$ | $\frac13\left(\frac1n-\frac1{n+3}\right)$ | $\frac{11}{18}$ |
+| $\sum_{n=1}^\infty\left(\frac{1}{\sqrt n}-\frac{1}{\sqrt{n+1}}\right)$ | already is one | $1$ |
+| $\sum_{n=2}^\infty\ln\left(1-\frac{1}{n^2}\right)$ | $\ln\frac{n-1}{n}-\ln\frac{n}{n+1}$ | $-\ln2$ |
+| $\sum_{n=1}^\infty\left(e^{-n}-e^{-n-1}\right)$ | already is one | $\frac1e$ |
+
+In the fifth row it is the term with $n=2$ that remains, $\ln\frac12$, and the end goes to $\ln1=0$. In the sixth you can check with the geometric series: $e^{-n}-e^{-n-1}=e^{-n}\left(1-\frac1e\right)$, first term $\frac1e\left(1-\frac1e\right)$, factor $\frac1e$, sum $\frac1e$. Correct.
+
 ?? $\sum_{n=1}^\infty\left(\frac1n-\frac{1}{n+3}\right)$?
 => $1+\frac12+\frac13=\frac{11}{6}$
 **The end has two numbers as well.** Written exactly: $S_N=1+\frac12-\frac{1}{N+1}-\frac{1}{N+2}$. Both end pieces go to 0. If the task asks for $S_N$ and not only for the sum, you need them. Test with $N=2$: $\frac23+\frac14=\frac{11}{12}$, and $\frac32-\frac13-\frac14=\frac{11}{12}$.

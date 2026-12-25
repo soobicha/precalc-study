@@ -94,6 +94,17 @@ $$ R_N=b_{N+1}-(b_{N+2}-b_{N+3})-(b_{N+4}-b_{N+5})-\dots\le b_{N+1}
 
 Each bracket is $\ge0$, only because the sizes fall. So $0\le R_N\le b_{N+1}$. If the first missing term is negative, everything changes its sign, and the size is the same. This is all there is to prove.
 
+**Four series, four intervals.** From the last partial sum and the next term you get an interval in which the sum must lie:
+
+| series | stop after | $S_N$ | next term | the sum lies between |
+| --- | --- | --- | --- | --- |
+| $1-\frac12+\frac13-\dots$ | 4 terms | $0.5833$ | $+0.2$ | $0.5833$ and $0.7833$ |
+| $1-\frac14+\frac19-\dots$ | 3 terms | $0.8611$ | $-0.0625$ | $0.7986$ and $0.8611$ |
+| $-1+\frac18-\frac1{27}+\dots$ | 4 terms | $-0.8964$ | $-0.008$ | $-0.9044$ and $-0.8964$ |
+| $1-1+\frac12-\frac16+\dots$ | 6 terms | $0.36667$ | $+0.00139$ | $0.36667$ and $0.36806$ |
+
+The true values are $0.6931$, $0.8225$, $-0.9015$ and $0.36788$. All of them are inside. One end is always $S_N$ itself, the other is $S_{N+1}$. The factorials in the last row do in 6 terms what $\frac1n$ doesn't reach with 700.
+
 ?? $S_7$ of an alternating series with falling sizes is $1.30$, and the 8th term is $-0.04$. Where is $S$?
 => Between $1.26$ and $1.30$.
 

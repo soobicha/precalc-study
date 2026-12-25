@@ -20,3 +20,7 @@ q.txt(6.75,-5.0,'$\\sin(0.7)$',c=B,fs=15,ha='left').txt(4.4,-5.5,'$e^{1.4}$',c=O
 fig(5,'compare','The first dot below the red line is the answer: 5, 4 and 7.',[q],w=7.6,h=4)
 p=P((0,2.15),(0,.75),xl='distance from the center',yl='bound',step=.5,ystep=.25).f(lambda x:x**4/24,B,0,2.05,2.8).pt(.5,.5**4/24,'0.0026',O,-8,14).pt(1,1/24.,'0.042',O,-8,14).pt(2,16/24.,'0.667',O,-12,4)
 fig(2,'dist','Degree 3 with $M=1$: twice the distance makes the bound 16 times as large.',[p],w=7.2,h=3.3)
+E=lambda x:np.abs(np.sqrt(x)-(2+(x-4)/4-(x-4)**2/64))*1000
+Bd=lambda x:3/256*(x-4)**3/6*1000
+p=P((4,5.12),(0,2.3),xl='x',yl='error in thousandths',step=.5,ystep=.5).f(Bd,O,4,5.05,2.6).f(E,B,4,5.05,2.6).dash((4.5,0),(4.5,.244),D).txt(4.83,1.75,'bound',c=O,fs=15).txt(4.99,.95,'true error',c=B,fs=15)
+fig(6,'rootbound','$\\sqrt x$ and its parabola around 4. The bound stays above the error, and both are tiny.',[p],w=6.6,h=3.8)

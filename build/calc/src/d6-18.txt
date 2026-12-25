@@ -120,6 +120,20 @@ In the third row: $\frac{4n-1}{n+1}-4=\frac{4n-1-4n-4}{n+1}=\frac{-5}{n+1}$. The
 
 !! work backward, write forward. | You find $M$ by starting from the goal. In the finished proof you start with “Choose $M=\dots$” and arrive at $<\varepsilon$. Papers show only the second part. That's why the $M$ seems to fall from the sky.
 
+**A fourth proof, with a fraction that needs a little algebra.** Claim: $\lim\frac{4n-1}{2n+3}=2$.
+
+*On scratch paper.* The distance: $\left|\frac{4n-1}{2n+3}-2\right|=\left|\frac{4n-1-4n-6}{2n+3}\right|=\frac{7}{2n+3}$. It should be smaller than $\varepsilon$. The $+3$ is in the way, so I make the bottom smaller and the fraction larger: $\frac{7}{2n+3}<\frac{7}{2n}$. If $\frac{7}{2n}\le\varepsilon$, I'm done. That's true for $n\ge\frac{7}{2\varepsilon}$.
+
+*The proof.* Let $\varepsilon>0$. Choose $M=\frac{7}{2\varepsilon}$. For $n>M$ we have $\left|a_n-2\right|=\frac{7}{2n+3}<\frac{7}{2n}<\varepsilon$. That was to be shown.
+
+| $\varepsilon$ | my $M$ | the first $n$ that really works |
+| --- | --- | --- |
+| $0.1$ | $35$ | $34$ |
+| $0.01$ | $350$ | $349$ |
+| $0.001$ | $3500$ | $3499$ |
+
+I gave away a little and got a simpler proof. Nobody asks for the best $M$.
+
 ?? $a_n=\frac{1}{\sqrt n}$, $L=0$. An $M$ for $\varepsilon$?
 => $\frac{1}{\sqrt n}<\varepsilon$ for $n>\frac{1}{\varepsilon^2}$. For $\varepsilon=0.01$: 10 000.
 ## Step 3. The finite geometric sum
@@ -164,6 +178,24 @@ Number of terms: last index minus first index **plus one**. Test the last row by
 | --- | --- | --- | --- |
 | $\sum_{k=0}^{4}3\cdot2^k$ | 5 | 3 | $\frac{3(1-2^5)}{-1}=93$ |
 | $\sum_{k=1}^{4}3\cdot2^k$ | 4 | 6 | $\frac{6(1-2^4)}{-1}=90$ |
+
+**Train the finite formula.** $S_n=\frac{a(1-r^n)}{1-r}$, where $n$ is the **number** of terms:
+
+| terms | $a$ | $r$ | $n$ | sum |
+| --- | --- | --- | --- | --- |
+| $1+2+4+\dots+512$ | $1$ | $2$ | $10$ | $1023$ |
+| $5+15+45+135$ | $5$ | $3$ | $4$ | $200$ |
+| $8+4+2+1+\frac12$ | $8$ | $\frac12$ | $5$ | $15.5$ |
+| $3-6+12-24+48-96$ | $3$ | $-2$ | $6$ | $-63$ |
+| $7+7+7+7$ | $7$ | $1$ | $4$ | $28$, without the formula |
+
+In the first row the last term is $2^9$, but there are 10 terms. In the last row the formula would give $\frac00$: for $r=1$ you simply multiply.
+
+**A loan.** You borrow 10000 dollars at $0.5$ percent a month and pay it back in 60 equal payments $P$. A payment after $k$ months is worth only $\frac{P}{1.005^k}$ today. All 60 together must be worth 10000. That's a finite geometric sum with $a=\frac{P}{1.005}$ and $r=\frac{1}{1.005}$:
+
+$$ 10000=P\cdot\frac{1-1.005^{-60}}{0.005}\approx P\cdot51.73\quad\Rightarrow\quad P\approx193.33
+
+You pay $11600$ in total, 1600 of it interest. Every loan calculator on the internet contains this one line.
 
 ?? $\sum_{k=0}^{6}2^k$?
 => Seven terms: $\frac{1-2^7}{1-2}=127$
@@ -251,6 +283,18 @@ Only $b^{1-p}$ depends on $b$. Is the exponent positive or negative?
 For $p=\frac12$ and $b=10000$ the area is $198$, and the sum of the first ten thousand terms is $198.5$. The left inequality says that the sum is larger, and you see how close the two are.
 
 **How fast does the rest go to 0?** The same drawing, started at $N$ and not at 1: the terms after $N$ lie under the curve from $N$ on. For $p=1.5$ and $N=100$: at most $\int_{100}^\infty x^{-1.5}dx=\frac{2}{\sqrt{100}}=0.2$. The true rest is $0.1995$. So $S_{100}=2.4129$ plus about $0.2$ gives $2.6129$. The true value: $2.6124$.
+
+**Another proof for $p=1$, in five lines.** Suppose $1+\frac12+\frac13+\frac14+\dots$ had a finite sum $H$.
+
+1. The terms with even numbers: $\frac12+\frac14+\frac16+\dots=\frac12\left(1+\frac12+\frac13+\dots\right)=\frac H2$.
+2. So the terms with odd numbers must give the other half: $1+\frac13+\frac15+\dots=\frac H2$.
+3. But each odd one is larger than its even neighbor: $1>\frac12$, $\frac13>\frac14$, $\frac15>\frac16$.
+4. So the odd ones together are larger than the even ones, and not equal.
+5. This contradicts line 2. So the assumption was wrong: there is no finite sum.
+
+Such a proof is called a **proof by contradiction**. You pretend that the opposite is true and calculate until something impossible comes out. Read line 1 once more: taking out the factor $\frac12$ and changing the order is allowed only because all terms are positive and the sum is supposed to be finite.
+
+@fig halves | Bars for the terms 1/n: the odd ones in orange, the even ones in blue; every orange bar is higher than the blue one next to it.
 
 ?? Bounds for $\sum\frac{1}{n^3}$?
 => The integral is $\frac12$. So between $\frac12$ and $\frac32$. (It is about $1.202$.)

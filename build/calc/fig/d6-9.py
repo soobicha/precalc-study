@@ -21,7 +21,7 @@ for x0,t,c,a,b,ta,tb in((.2,'$\\frac{(-1)^{n+1}}{n^2}$: absolute',G,1.234,.411,'
 fig(2,'boxes','Left both boxes are finite. Right both are infinite.',[p],w=8.4,h=4)
 p=P((-2.6,2.6),(-1.2,1.3),axes=False).arr((-2.5,0),(2.5,0),K,1.5).seg((-1,0),(1,0),G,8).hole(1,0,None,R,ms=13).pt(-1,0,None,O,ms=13).txt(0,.42,'absolute',c=G,fs=16).txt(-1,.8,'conditional',c=O,fs=16).txt(1.05,.8,'divergent',c=R,fs=16).txt(-1.9,-.72,'divergent',c=D,fs=14).txt(1.9,-.72,'divergent',c=D,fs=14).txt(2.45,-.3,'$x$',fs=17)
 for v in(-1,0,1): p.txt(v,-.36,str(v),fs=15)
-fig(5,'border','$\\sum\\frac{x^n}{n}$: inside absolute, on the border it depends.',[p],w=7.4,h=2.8)
+fig(6,'border','$\\sum\\frac{x^n}{n}$: inside absolute, on the border it depends.',[p],w=7.4,h=2.8)
 def _cd(ax):
     ax.set_xlim(0,12); ax.set_ylim(0,4); ax.axis('off')
     from matplotlib.patches import FancyBboxPatch as _F
@@ -30,3 +30,7 @@ def _cd(ax):
         ax.text(1.95+4*i,3.05,t_,ha='center',fontsize=17,color=c_,weight='bold')
         for j,s_ in enumerate(ls_): ax.text(1.95+4*i,2.3-.62*j,s_,ha='center',fontsize=12.5,color=D,weight='bold' if 'proof' in s_ else 'normal')
 fig(4,'proofs','What you have to show for each of the three words.',[P((0,1),(0,1),axes=False).op(_cd)],w=8,h=2.8)
+p=P((-1.5,3.6),(-1.2,1.4),axes=False).seg((-1.4,0),(0,0),R,5).seg((0,0),(1,0),O,5).arr((1,0),(3.4,0),G,4)
+for x in (0,1,2,3): p.txt(x,-.42,str(x),fs=16,bg=False)
+p.pt(0,0,None,R,ms=9).pt(1,0,None,O,ms=9).txt(-.8,.45,'divergent',c=R,fs=15,bg=False).txt(.5,.75,'conditional',c=O,fs=15,bg=False).txt(2.2,.45,'absolute',c=G,fs=15,bg=False).txt(1,-.95,'$p$ in $\\sum\\frac{(-1)^n}{n^p}$',fs=16,bg=False)
+fig(5,'line','The exponent decides. 0 belongs to red, 1 to orange.',[p],w=7,h=2.7)

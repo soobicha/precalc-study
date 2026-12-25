@@ -224,6 +224,19 @@ The fifth is a surprise: a root goes in, and a clean power series comes out, bec
 
 **A second check.** The derivative way for $\cos(2x)$: $f(0)=1$, $f''(0)=-4$, $f^{(4)}(0)=16$. So $1-\frac42x^2+\frac{16}{24}x^4$. The same.
 
+**A high derivative from the series.** What is $f^{(6)}(0)$? The coefficient of $x^6$ is $\frac{f^{(6)}(0)}{720}$. So find that coefficient and multiply it by $720$:
+
+| $f(x)$ | term with $x^6$ | $f^{(6)}(0)$ |
+| --- | --- | --- |
+| $\cos x$ | $-\frac{x^6}{720}$ | $-1$ |
+| $\sin x$ | none | $0$ |
+| $e^{2x}$ | $\frac{64x^6}{720}$ | $64$ |
+| $\sin(x^2)$ | $-\frac{x^6}{6}$ | $-120$ |
+| $x\,e^x$ | $\frac{x^6}{120}$ | $6$ |
+| $x^2\cos x$ | $\frac{x^6}{24}$ | $30$ |
+
+Try the fourth row with the chain rule and the product rule, six times. You'd need a full page. Here it's one line.
+
 ?? The first four terms of $e^{x/2}$?
 => $1+\frac x2+\frac{x^2}{8}+\frac{x^3}{48}$
 
@@ -259,6 +272,16 @@ $$ x^2\sin(3x)=3x^3-\frac92x^5+\frac{81}{40}x^7-\dots
 **What is behind it: derivatives for free.** The coefficient of $x^{13}$ is $\frac{f^{(13)}(0)}{13!}$, and you can read it: $\frac{5}{4!}$. So $f^{(13)}(0)=\frac{5\cdot13!}{24}=1{,}297{,}296{,}000$. Try that by hand.
 
 !! the order matters. | $x^2\sin(3x)$ is not $\sin(3x^3)$. The factor in front multiplies every term **after** the replacement. It never goes into the brackets.
+
+**Multiply two series.** $e^x\sin x$ up to $x^3$. Take only the pieces that you need: $\left(1+x+\frac{x^2}2+\dots\right)\left(x-\frac{x^3}6+\dots\right)$.
+
+| power | products that give it | sum |
+| --- | --- | --- |
+| $x$ | $1\cdot x$ | $x$ |
+| $x^2$ | $x\cdot x$ | $x^2$ |
+| $x^3$ | $\frac{x^2}2\cdot x$ and $1\cdot\left(-\frac{x^3}6\right)$ | $\frac{x^3}3$ |
+
+So $e^x\sin x\approx x+x^2+\frac{x^3}3$. Test at $x=0.2$: $0.2+0.04+0.00267=0.24267$. The calculator: $1.22140\cdot0.19867=0.24266$. It's like multiplying long numbers: collect everything that belongs to the same place.
 
 ?? The first three nonzero terms of $x^3e^{2x}$?
 => $e^{2x}=1+2x+2x^2+\dots$, times $x^3$: $x^3+2x^4+2x^5$
@@ -314,6 +337,19 @@ Write it out: $1-2x+\frac{4x^2}{2!}-\dots$ Compare with $f(0)+f'(0)x+\dots$ So $
 | $\ln(1+2x)$ | $0$ | | out |
 
 Two simple values throw out four choices. You don't need the higher derivatives, but you may check one: $f''(0)=4$ for $e^{-2x}$, and in the series $\frac{4x^2}{2!}$. Fits.
+
+**Limits without l'Hôpital.** For $x\to0$ replace the function by its first terms. What isn't canceled decides:
+
+| limit | with the series | value |
+| --- | --- | --- |
+| $\frac{\sin(3x)}{x}$ | $\frac{3x-\dots}{x}$ | $3$ |
+| $\frac{e^x-1-x}{x^2}$ | $\frac{x^2/2+\dots}{x^2}$ | $\frac12$ |
+| $\frac{x-\sin x}{x^3}$ | $\frac{x^3/6-\dots}{x^3}$ | $\frac16$ |
+| $\frac{\cos x-1+\frac{x^2}2}{x^4}$ | $\frac{x^4/24-\dots}{x^4}$ | $\frac1{24}$ |
+
+For the last one l'Hôpital has to work four times. The series shows at one glance why the bottom needs exactly the power 4: it's the first power that isn't canceled on top. Test the second row at $x=0.1$: $\frac{0.105171-0.1}{0.01}=0.517$, close to $\frac12$ and moving toward it.
+
+@fig cancel | Near 0 the graphs of (e^x − 1 − x)/x² and (x − sin x)/x³, with holes at x = 0 at the heights 1/2 and 1/6.
 
 ?? $f(0)=0$, $f'(0)=0$, $f''(0)=2$. Is it $x\sin x$ or $\cos x-1$?
 => $x\sin x=x^2-\dots$: coefficient 1, so $f''(0)=2$. $\cos x-1$ would give $-1$. It is $x\sin x$.

@@ -10,11 +10,11 @@ P2 Accumulation of change = S10 graph straight pieces corners jumps; S3 trapezoi
 read: every word, 2026-12-25
 V1 Introducing Riemann approximations = S1 width heights rectangles; S1 left right choose
 V2 Over- and under-estimating of Riemann sums = S4 falls left edge highest; S4 overestimate underestimate
-P1 Left and right Riemann sums = S1 left sum right sum; S3 graph heights edge; S2 powers fractions; S1 subdivision partition
+P1 Left and right Riemann sums = S1 left sum right sum; S3 graph heights edge; S2 powers fractions; S1 subdivision partition; S4 overestimate underestimate
 V3 Working an example: finding a Riemann sum using a table = S7 table widths; S7 unequal steps; S1 five points four strips
 P2 Left and right Riemann sums = S12 table unequal; S12 equation points; S12 graph marked points
 V4 Working an example: over- and under-estimation of Riemann sums = S4 rises turned around; S4 up and down; S4 decreasing covers more
-P3 Over- and under-estimation of Riemann sums = S4 graph shape; S4 table rising falling; S12 order areas
+P3 Over- and under-estimation of Riemann sums = S4 sketch shape; S4 table rising falling; S12 order areas
 V5 Approximating area using midpoint sums = S5 middle of each strip; S5 table middles; S5 width middles
 V6 Approximating area using trapezoidal sums = S6 average two heights; S6 inner heights twice formula; S6 triangle height 0; S6 bend
 P4 Understanding the trapezoidal rule = S6 formula factor; S6 average left right; S6 exact expressions

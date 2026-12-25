@@ -5,3 +5,4 @@ lim(q((n+2)**3/6**n),oo,Rational(1,6)); lim(q(n*Rational(4,3)**(2*n)),oo,Rationa
 g8=lambda n:n**8/float(factorial(n)); near(g8(2),128,1e-9); near(g8(5),3255.2,1e-3); near(g8(6),2332.8,1e-3); near(g8(6)/g8(5),.7166,1e-3); near(g8(10),27.56,1e-3); near(g8(11),5.37,1e-2); near(g8(11)/g8(10),.195,1e-2); near(g8(21)/g8(20),.0703,1e-2)
 eq(limit((2*x+2)*(2*x+1)/((x+1)**2*5),x,oo),Rational(4,5)); eq(limit((3*x+3)*(3*x+2)*(3*x+1)/((x+1)**3*30),x,oo),Rational(9,10)); eq(limit(((x+1)/x)**x,x,oo),E); eq(Rational(6,5)**2,Rational(36,25)); eq(Rational(2,3)**3,Rational(8,27))
 near(100**3/3.**100*0+(101/100.)**3/3,.343,1e-3); near((5/6.)**5,.4019,1e-4); near((100/101.)**100,.3697,1e-4); near(sum(n/3.**n for n in range(1,9)),.7493,1e-4); near(1/2.718281828,.3679,1e-4)
+near(1e10/1.01**100,3.7e9,.01e9); near(4/exp(1),1.47,.005); near((501/500.)**5/1.01,1,1e-3); near(20/70.,.286,5e-4)

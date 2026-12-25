@@ -6,3 +6,4 @@ eq(S2(3*t,9*t**2),2); eq(S2(5*t,25*t**2+1),2); eq(S2(2*exp(4*t),exp(6*t)-3),Rati
 eq(S2(2*t,8*t**3-12*t**2),12*t-6); eq((8*t**3-12*t**2).subs(t,Rational(1,2)),-2); eq(S2(log(t),t**2+4*t),4*t**2+4*t); eq(S2(2*sin(t),cos(2*t)),-1); eq(S2(4*sqrt(t),t**2).subs(t,4),3)
 eq(S2(5*exp(2*t),exp(4*t)+7),Rational(2,25)); eq(S2(t**4+1,t**6),3/(4*t**2)); eq(S2(2*t**2,t**3-1),3/(16*t)); eq(S2(7*exp(3*t),exp(2*t)+5),-2*exp(-4*t)/441); eq(S2(t**5,t**7-2),14/(25*t**3)); eq(S2(t**2,t**3-12*t),(3*t**2+12)/(4*t**3)); eq(S2(t**3,t**6),2); eq((t**3-12*t).subs(t,2),-16)
 eq(S2(t**2-2*t,t**2+2*t),-1/(t-1)**3); near(S2(4*cos(t),2*sin(t)).subs(t,pi/2),-Rational(1,8)); near((S2(3*sin(t),3*cos(t))+1/(3*cos(t)**3)).subs(t,.6)+1,1,1e-9)
+eq(diff(3*x/2,x)/(2*x),3/(4*x)); eq(diff(3*x**3,x)*x,9*x**3); eq(diff(1/(3*x**3),x)/(3*x**2),-1/(3*x**6))

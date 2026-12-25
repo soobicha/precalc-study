@@ -81,6 +81,19 @@ General term $4(-3x^2)^n$. Test with $n=2$: $4\cdot9x^4=36x^4$. Correct.
 
 Look at the pairs. The sizes are equal, only the signs of every second term differ.
 
+**Watch the sum approach the function, and miss it.** $f(x)=\frac{1}{1+x^2}=1-x^2+x^4-\dots$:
+
+| number of terms | at $x=0.5$ | at $x=1.5$ |
+| --- | --- | --- |
+| $1$ | $1$ | $1$ |
+| $2$ | $0.75$ | $-1.25$ |
+| $3$ | $0.8125$ | $3.8125$ |
+| $4$ | $0.7969$ | $-7.578$ |
+| $5$ | $0.8008$ | $18.05$ |
+| the function | $0.8$ | $0.3077$ |
+
+On the left you already have two right digits after four terms. On the right the numbers run away, although the function has a perfectly normal value at $1.5$. The function exists there, the series doesn't. So the interval isn't a formality at the end of the exercise. It is part of the answer.
+
 ?? $\frac{5}{1+2x^3}$: the first three terms and the general term?
 => $5-10x^3+20x^6-\dots$, general term $5(-2x^3)^n$
 
@@ -125,6 +138,22 @@ At the ends every term has the size $\frac15$, so they're out. For a geometric s
 | 2 | $0.111111$ | $0.168000$ |
 
 At $x=2$ you are still inside the interval, but close to the wall $2.24$. There you need many terms.
+
+**Seven fractions, brought into shape:**
+
+| $f(x)$ | $\frac{a}{1-r}$ | first three terms | interval |
+| --- | --- | --- | --- |
+| $\frac{3}{1-2x}$ | $a=3,\;r=2x$ | $3+6x+12x^2$ | $\lvert x\rvert<\frac12$ |
+| $\frac{1}{1+x^3}$ | $a=1,\;r=-x^3$ | $1-x^3+x^6$ | $\lvert x\rvert<1$ |
+| $\frac{6}{3+x}$ | $a=2,\;r=-\frac x3$ | $2-\frac{2x}3+\frac{2x^2}9$ | $\lvert x\rvert<3$ |
+| $\frac{5}{4-x^2}$ | $a=\frac54,\;r=\frac{x^2}4$ | $\frac54+\frac{5x^2}{16}+\frac{5x^4}{64}$ | $\lvert x\rvert<2$ |
+| $\frac{x^2}{1+x^2}$ | $a=x^2,\;r=-x^2$ | $x^2-x^4+x^6$ | $\lvert x\rvert<1$ |
+| $\frac{x}{2-3x}$ | $a=\frac x2,\;r=\frac{3x}2$ | $\frac x2+\frac{3x^2}4+\frac{9x^3}8$ | $\lvert x\rvert<\frac23$ |
+| $\frac{1}{2-x}$, center 1 | $a=1,\;r=x-1$ | $1+(x-1)+(x-1)^2$ | $0<x<2$ |
+
+The interval always comes from one line: $\lvert r\rvert<1$. In the fourth row $\frac{x^2}4<1$ gives $x^2<4$, so 2 and not 4. In the sixth $\left\lvert\frac{3x}2\right\rvert<1$ gives $\frac23$ and not $\frac32$. These are the two places where the interval most often goes wrong.
+
+The last row shows that you can choose the center. Write the bottom with $x-1$: $2-x=1-(x-1)$. The interval is moved by 1, the wall is still at $x=2$, where the function doesn't exist. In all rows the nearest forbidden place sets the radius.
 
 ?? $\frac{1}{4+x^2}$ and its interval?
 => $\frac14-\frac{x^2}{16}+\frac{x^4}{64}-\dots$ for $-2<x<2$

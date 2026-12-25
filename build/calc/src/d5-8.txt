@@ -43,6 +43,18 @@ These angles are your bounds. Draw both rays into your sketch.
 
 **With two trigonometric functions.** $r=4\sin\theta$ and $r=4\cos\theta$: $\sin\theta=\cos\theta$. Divide by $\cos\theta$: $\tan\theta=1$, $\theta=\frac\pi4$. With double angles: $4\cos\theta=4\sin(2\theta)$. Write $\sin(2\theta)=2\sin\theta\cos\theta$, then $4\cos\theta=8\sin\theta\cos\theta$. Don't divide by $\cos\theta$ and forget it: either $\cos\theta=0$ $\left(\theta=\frac\pi2\right)$, or $\sin\theta=\frac12$ $\left(\theta=\frac\pi6\right)$. Dividing by something that can be 0 loses solutions.
 
+**Five pairs, five crossings.** Only the equation, then the two angles, then who is closer to the origin in between:
+
+| pair | equation | angles | closer at the middle |
+| --- | --- | --- | --- |
+| $2$ and $4\cos\theta$ | $\cos\theta=\frac12$ | $\pm\frac\pi3$ | $2$ |
+| $1+\cos\theta$ and $3\cos\theta$ | $\cos\theta=\frac12$ | $\pm\frac\pi3$ | $1+\cos\theta$ |
+| $1$ and $2\sin\theta$ | $\sin\theta=\frac12$ | $\frac\pi6,\frac{5\pi}6$ | $1$ |
+| $1+\cos\theta$ and $1-\cos\theta$ | $\cos\theta=0$ | $\pm\frac\pi2$ | $1-\cos\theta$ |
+| $2\sin\theta$ and $2\sqrt3\cos\theta$ | $\tan\theta=\sqrt3$ | $\frac\pi3$ and the origin | depends on the side |
+
+In the last row there is no “in between”: the curves meet at one ray and at the origin, so on one side of the ray the first curve is closer and on the other side the second.
+
 ?? Where do $r=5\sin\theta$ and $r=2+\sin\theta$ meet?
 => $4\sin\theta=2$, $\sin\theta=\frac12$: $\frac\pi6$ and $\frac{5\pi}{6}$
 
@@ -127,6 +139,16 @@ $$ A=2\left(\frac12\int_0^{\pi/3}4\,d\theta+\frac12\int_{\pi/3}^{\pi/2}16\cos^2\
 @fig lemon | The circles r = 4 sin θ and r = 4 cos θ; the common region is split by the ray θ = π/4 into two equal halves, each bounded by a different circle.
 
 !! the wrong halves. | From 0 to $\frac\pi4$ many people take $4\cos\theta$, “because the ray is on the side of that circle”. But the ray leaves the region where it hits the **first** edge. If you take the far curve, you get the area of the parts outside.
+
+**Two hearts that look at each other.** Inside $r=1+\cos\theta$ and inside $r=1-\cos\theta$. The first opens to the right, the second to the left. From 0 to $\frac\pi2$ the closer curve is $1-\cos\theta$. The common region has four equal parts, so one integral is enough:
+
+$$ A=4\cdot\frac12\int_0^{\pi/2}(1-\cos\theta)^2d\theta=2\int_0^{\pi/2}\left(1-2\cos\theta+\cos^2\theta\right)d\theta=2\left(\frac{3\pi}{4}-2\right)=\frac{3\pi}{2}-4\approx0.712
+
+$$ \text{inside the right heart, outside the left:}\quad\frac{3\pi}{2}-\left(\frac{3\pi}{2}-4\right)=4
+
+One whole heart has $\frac{3\pi}{2}\approx4.712$. So the part of it that the other one doesn't cover is exactly 4: the $\pi$ disappears.
+
+@fig hearts | The heart curves r = 1 + cos θ and r = 1 − cos θ; the common region is made of two thin leaves above and below the origin.
 
 ?? The same with $r=6\sin\theta$ and $r=6\cos\theta$: use the scale.
 => Everything is 1.5 times as long, so $2.25$ times the area: $\frac{9\pi}{2}-9\approx5.14$

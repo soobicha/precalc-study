@@ -229,6 +229,25 @@ There are always enough plus terms left, since their box is infinite. And the ov
 | $\sum(-1)^n\frac{n!}{(n+2)!}$ | yes | like $\frac{1}{n^2}$ | | absolute |
 | $\sum(-1)^n\frac{\ln n}{n}$ | yes | diverges | converges | conditional |
 
+**Ten series, two questions each.** First: do the terms go to 0? Then: does it converge without the signs?
+
+| $\sum(-1)^n\dots$ | without signs | verdict |
+| --- | --- | --- |
+| $\frac{1}{n^4}$ | $p=4$, converges | absolute |
+| $\frac{1}{\sqrt[4]n}$ | $p=\frac14$, diverges | conditional |
+| $\frac{n}{n+5}$ | terms to 1 | divergent |
+| $\frac{1}{3n+2}$ | like $\frac1n$ | conditional |
+| $\frac{3^n}{n!}$ | ratio test, $L=0$ | absolute |
+| $\frac{n^2}{n^3+1}$ | like $\frac1n$ | conditional |
+| $\frac{\ln n}{n}$ | larger than $\frac1n$ | conditional |
+| $\frac{\ln n}{n^2}$ | converges | absolute |
+| $\left(\frac65\right)^n$ | terms grow | divergent |
+| $\frac{1}{n\ln n}$, from 2 on | integral test, diverges | conditional |
+
+If the size is like $\frac{1}{n^p}$, the table is a number line: $p\le0$ divergent, $0<p\le1$ conditional, $p>1$ absolute. The rows 7 and 8 show that a logarithm hardly moves the borders.
+
+@fig line | A number line for the exponent p: divergent up to 0, conditionally convergent from 0 to 1 with 1 included, absolutely convergent to the right of 1.
+
 ?? $\sum(-1)^n\frac{4^n}{3^n+4^n}$?
 => The size goes to 1: divergent.
 
@@ -274,6 +293,15 @@ There are always enough plus terms left, since their box is infinite. And the ov
 **A route for any series.** Terms to 0? Geometric or p? Signs away: $n!$ or $c^n$, then ratio; powers, then comparison. Nothing finite? Signs back: alternating test. Say the route aloud for three series of your own choice before you start the quiz.
 
 ## Step 10. Questions that come up
+**Four sentences that people mix up:**
+
+| sentence | true? |
+| --- | --- |
+| absolute convergence means convergence | yes |
+| convergence means absolute convergence | no: $\sum\frac{(-1)^n}{n}$ |
+| if the series without signs diverges, the series diverges | no, the same example |
+| if the terms don't go to 0, neither of the two converges | yes |
+
 **Is “conditionally convergent” a kind of divergence?** No. It converges, it has one definite sum. It is only sensitive to the order.
 
 **Do I have to write “absolutely convergent” when the question is only “converges or diverges”?** No, “converges” is enough. But absolute convergence is often the quickest proof.

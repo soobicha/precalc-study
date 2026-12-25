@@ -5,4 +5,9 @@ fig(3,'piece','Cut at 0, where the formula changes.',[P((-2.6,3.7),(-2.4,2.8),xt
 fig(4,'abs','Two triangles: $4.5+2$.',[P((0,5.8),(0,3.6),step=1,ystep=1).area(lambda x:abs(x-3),0,3,B).area(lambda x:abs(x-3),3,5,G).f(lambda x:abs(x-3),K,0,5.3,lw=3).txt(.9,.8,'4.5',c=B,fs=17).txt(4.45,.6,'2',c=G,fs=17)],w=6.4,h=3.4)
 fig(2,'turns','Take away full turns. Then only four points are left.',[P((-3.1,3.6),(-1.75,1.75),axes=False,eq=True).par(np.cos,np.sin,0,2*np.pi,D,1.8).seg((-1.35,0),(1.35,0),D,1).seg((0,-1.35),(0,1.35),D,1).pt(1,0,None,B).pt(0,1,None,O).pt(-1,0,None,G).pt(0,-1,None,R).txt(1.2,.27,'$(1,0)$',c=B,fs=13,ha='left').txt(1.2,-.27,r'$0,\ 2\pi,\ 4\pi$',c=B,fs=14,ha='left').txt(.15,1.45,r'$(0,1)$:  $\frac{\pi}{2},\ \frac{5\pi}{2}$',c=O,fs=14,ha='left').txt(-1.2,.27,'$(-1,0)$',c=G,fs=13,ha='right').txt(-1.2,-.27,r'$\pi,\ 3\pi,\ 5\pi$',c=G,fs=14,ha='right').txt(.15,-1.45,r'$(0,-1)$:  $\frac{3\pi}{2},\ \frac{7\pi}{2}$',c=R,fs=14,ha='left')],w=7.4,h=3.9)
 p=P((-.2,3.5),(-.6,5.6),step=1,ystep=1).area(lambda x:4-x*x,0,2,O,.35).area(lambda x:x*x-4,2,3,B,.35).f(lambda x:abs(x*x-4),B,0,3.08,2.8).txt(.8,1.5,'$\\frac{16}{3}$',c=O,fs=20).txt(2.68,1.1,'$\\frac{7}{3}$',c=B,fs=18)
-fig(5,'para','$|x^2-4|$: cut at 2, where the inside changes its sign.',[p],w=6,h=3.6)
+fig(6,'para','$|x^2-4|$: cut at 2, where the inside changes its sign.',[p],w=6,h=3.6)
+_f=lambda x:x-2
+q1=P((0,6.6),(-2.6,4.8),'without bars: $8-2=6$',step=2,ystep=2).area(_f,0,2,R,.35).area(_f,2,6,G,.35).f(_f,B,0,6.3,2.6).txt(.62,-.62,'2',c=R,fs=16,bg=False).txt(4.9,1.2,'8',c=G,fs=16,bg=False)
+_a=lambda x:abs(x-2)
+q2=P((0,6.6),(-2.6,4.8),'with bars: $8+2=10$',step=2,ystep=2).area(_a,0,2,R,.35).area(_a,2,6,G,.35).f(_a,B,0,2,2.6).f(_a,B,2,6.3,2.6).f(_f,D,0,2,1.4,ls='--').txt(.6,.55,'2',c=R,fs=16,bg=False).txt(4.9,1.2,'8',c=G,fs=16,bg=False)
+fig(5,'bars','The bars fold the red triangle up. Then it counts plus.',[q1,q2],w=7.8,h=3.5)

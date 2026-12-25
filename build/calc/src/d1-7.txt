@@ -52,6 +52,21 @@ Now everything you know from Calculus 1 about a function and its derivative appl
 
 The second line is the one that people get wrong. If you brake from 100 to 60, you still move forward.
 
+**Eight little scenes.** Cover the right column and say what the odometer does:
+
+| $f$ (the speed) | $g$ (the kilometers) |
+| --- | --- |
+| positive and constant | rises in a straight line |
+| positive and rising | rises, faster and faster |
+| positive and falling | rises, slower and slower |
+| zero for a while | stays level |
+| negative and constant | falls in a straight line |
+| negative and falling | falls, faster and faster |
+| negative and rising | falls, slower and slower |
+| jumps from 3 to 1 | rises with a corner, no jump |
+
+In the last row the height of $f$ changes suddenly, but the area can't: a strip without width has no area. So $g$ only gets a corner.
+
 ?? $f$ is above the axis and falls. Which of the four shapes does $g$ have there?
 => It rises, flatter and flatter.
 
@@ -137,6 +152,19 @@ In the practice set all given statements about $f$ are true. But only one is the
 
 !! two levels, two signs. | $f$ positive or negative tells you about **rising or falling**. $f$ increasing or decreasing tells you about the **bend**. The bend of $f$ tells you nothing about $g$ that you need.
 
+**Six reasons to judge.** $g(x)=\int_0^xf(t)\,dt$. Is the reason good for the claim?
+
+| claim about $g$ | reason given | judgment |
+| --- | --- | --- |
+| $g$ rises on $(1,4)$ | $f$ rises on $(1,4)$ | wrong: that is a reason for the bend |
+| $g$ rises on $(1,4)$ | $f>0$ on $(1,4)$ | right |
+| $g$ is concave up on $(1,4)$ | $f>0$ on $(1,4)$ | wrong: that is a reason for rising |
+| minimum at 2 | $f(2)=0$ | not enough: the sign change is missing |
+| minimum at 2 | $f$ goes from minus to plus at 2 | right |
+| inflection at 3 | $f$ has a maximum at 3 | right: $f$ changes from rising to falling |
+
+In the first and third row a true sentence about $f$ is connected with the wrong claim. That's how the wrong choices are built. They're rarely false statements. They are true statements that prove something else.
+
 ?? Claim: $g$ falls on $(2,5)$. Choose the reason: (a) $f$ falls (b) $f$ is negative (c) $f$ bends downward (d) the values of $g$ get smaller.
 => (b). (d) is true but only repeats the claim.
 
@@ -202,6 +230,25 @@ Where is $g$ highest on the whole interval from 0 to 6? Candidates are both ends
 The absolute maximum is 3, at the right end $x=6$. The absolute minimum is $-1.33$, at $x=4$.
 
 !! a relative maximum is not always the highest point. | $g(1)=0.92$ is a relative maximum. But the last area is larger than the middle one, so $g$ ends higher. Never forget the ends.
+
+**From a formula to the full report.** $g(x)=\int_0^x(t-1)(t-4)\,dt$ for $0\le x\le6$. Here $f=t^2-5t+4$ is an upward parabola with the zeros 1 and 4 and its lowest point at $2.5$.
+
+| part | $f$ | $g$ |
+| --- | --- | --- |
+| $0$ to $1$ | positive, falling | rises, bends down |
+| $1$ to $2.5$ | negative, falling | falls, bends down |
+| $2.5$ to $4$ | negative, rising | falls, bends up |
+| $4$ to $6$ | positive, rising | rises, bends up |
+
+The areas: $\frac{11}{6}$ from 0 to 1, $-\frac92$ from 1 to 4, $\frac{26}3$ from 4 to 6. The running totals are $g(0)=0$, $g(1)=1.83$, $g(4)=-2.67$, $g(6)=6$.
+
+- Relative maximum at 1, relative minimum at 4, inflection at $2.5$.
+- Absolute maximum: 6 at the end $x=6$. Absolute minimum: $-2.67$ at $x=4$.
+- $g$ is negative only in a middle part, between about $2.31$ and $5.19$. You can't see that on $f$ directly, you need the totals.
+
+The relative maximum at 1 isn't the absolute one. The end point wins, and an end point has no sign change that would point you to it. So always calculate the totals at the ends too.
+
+@fig report | Above the parabola f = (t − 1)(t − 4) with its three signed areas, below the graph of g with a maximum at 1, an inflection at 2.5, a minimum at 4 and the end value 6.
 
 ?? If the last area were $+2$ instead of $+4.33$, where would the absolute maximum be?
 => $g(6)=-1.33+2=0.67$. That is less than 0.92, so at $x=1$.

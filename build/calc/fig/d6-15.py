@@ -20,10 +20,14 @@ for X,ym,st in((1.,1.15,.2),(6.,75,20)):
 fig(4,'order','The size of the terms of $\\sin x$: at 6 they first grow.',ps,w=9,h=3.3)
 th=np.linspace(0,2*np.pi,200)
 p=P((-1.9,2.1),(-1.45,1.45),xl='real',yl='imaginary',step=1,ystep=1,eq=True).op(lambda ax: ax.plot(np.cos(th),np.sin(th),color=B,lw=2.2)).seg((0,0),(.5,.866),K,2).dash((.5,0),(.5,.866),O).pt(1,0,'$e^{0}=1$',K,34,12).pt(.5,.866,'$e^{i\\pi/3}$',R,26,8).pt(0,1,'$e^{i\\pi/2}=i$',K,-44,9).pt(-1,0,'$e^{i\\pi}=-1$',K,-40,12).pt(0,-1,'$e^{3i\\pi/2}=-i$',K,54,-13).txt(.27,-.14,'$\\cos$',c=O,fs=13).txt(.66,.42,'$\\sin$',c=O,fs=13)
-fig(6,'euler','$e^{ix}$ runs around the unit circle.',[p],w=6.2,h=4.6)
+fig(7,'euler','$e^{ix}$ runs around the unit circle.',[p],w=6.2,h=4.6)
 p=P((-1.8,8),(0,4.1),axes=False)
 for j in range(8): p.txt(j+.5,3.6,'$x^%d$'%j if j else '1',fs=16,bg=False)
 for i,(t_,sg_) in enumerate((('$e^x$','++++++++'),('$\\cos x$','+ - + - '),('$\\sin x$',' + - + -'))):
     p.txt(-.9,2.7-1.05*i,t_,fs=17,bg=False)
     for j,s_ in enumerate(sg_): p.rect(j+.06,2.22-1.05*i,.88,.93,'#d6efdc' if s_=='+' else '#f6d5d1' if s_=='-' else 'white','#cccccc',1).txt(j+.5,2.68-1.05*i,s_.replace('-','$-$'),c=G if s_=='+' else R,fs=20,bg=False)
 fig(3,'three','Below each power stands its factorial. Cosine and sine share the terms of $e^x$.',[p],w=7.8,h=3.4)
+a=lambda x:(np.exp(x)-1-x)/x**2
+b=lambda x:(x-np.sin(x))/x**3
+p=P((-3.2,3.2),(0,1.15),step=1,ystep=.5).f(a,B,-3,-.03,2.6).f(a,B,.03,1.75,2.6).f(b,G,-3,-.05,2.6).f(b,G,.05,3,2.6).hole(0,.5,None,B).hole(0,1/6,None,G).txt(-1.9,.62,'$\\frac{e^x-1-x}{x^2}$',c=B,fs=17).txt(2.2,.32,'$\\frac{x-\\sin x}{x^3}$',c=G,fs=17).txt(-.42,.62,'$\\frac{1}{2}$',c=B,fs=16).txt(-.42,.26,'$\\frac{1}{6}$',c=G,fs=16)
+fig(6,'cancel','At 0 there is a hole, and the series tells you its height.',[p],w=6.8,h=3.8)

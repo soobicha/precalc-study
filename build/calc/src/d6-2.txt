@@ -77,6 +77,18 @@ Now $n\to\infty$. For $\lvert r\rvert<1$ the power $r^n$ goes to 0, and $\frac{a
 
 !! the formula always gives a number. | For $2+3+4.5+\dots$ it says $\frac{2}{1-1.5}=-4$. Nonsense: positive terms can't add up to $-4$. Test $\lvert r\rvert<1$ **first**.
 
+**From two terms to the sum.** Five series, always the same three questions: first term, factor, is the factor allowed?
+
+| series | $a$ | $r$ | sum |
+| --- | --- | --- | --- |
+| $9+6+4+\dots$ | $9$ | $\frac23$ | $27$ |
+| $24-18+13.5-\dots$ | $24$ | $-\frac34$ | $\frac{96}7\approx13.71$ |
+| $-5+1-\frac15+\dots$ | $-5$ | $-\frac15$ | $-\frac{25}6$ |
+| $0.7+0.07+0.007+\dots$ | $0.7$ | $\frac1{10}$ | $\frac79$ |
+| $100+101+102.01+\dots$ | $100$ | $1.01$ | none |
+
+Watch the partial sums of the second one: $24,\;6,\;19.5,\;9.375,\;16.97,\dots$ They jump over $13.71$ and under it, and each jump is three quarters of the last one. With a negative factor the sum always lies between two neighbors. That's a test you can do without the formula.
+
 ?? $6+2+\frac23+\dots$?
 => $\frac{6}{1-\frac13}=6\cdot\frac32=9$
 **A second way to see it.** Let the endless sum be $S=a+ar+ar^2+\dots$ Everything after the first term is $r$ times the whole thing again: $S=a+r\cdot S$. Solve: $S-rS=a$, $S=\frac{a}{1-r}$. Two lines. But be careful: this only makes sense if $S$ is a number at all. For $1+2+4+\dots$ the same two lines give $S=1+2S$, $S=-1$, and that's nonsense. So the careful proof with $S_n$ is not just decoration. It tells you **when** the formula may be used.
@@ -131,6 +143,17 @@ Read the formula as **first term over one minus factor**. Then the start doesn't
 
 !! “a” is the first term, not the number in front. | They are the same only when the index starts at 0.
 
+**The same rule, four starts.** $\sum3\left(\frac14\right)^k$ with different first indices:
+
+| start | first term | sum |
+| --- | --- | --- |
+| $k=0$ | $3$ | $4$ |
+| $k=1$ | $\frac34$ | $1$ |
+| $k=2$ | $\frac{3}{16}$ | $\frac14$ |
+| $k=3$ | $\frac{3}{64}$ | $\frac1{16}$ |
+
+Each later start makes the sum $\frac14$ as large. That's no accident: leaving out the first term is the same as multiplying everything by $r$. If you ever forget how to treat a start, leave the formula alone and just calculate the first term by putting the start into the rule.
+
 ?? $\sum_{k=1}^\infty5\left(\frac12\right)^k$?
 => First term $\frac52$, sum $\frac{5/2}{1/2}=5$. Not 10.
 **From left to right, a routine.** For every sigma exercise:
@@ -172,10 +195,32 @@ Factor $\frac32$: diverges.
 
 !! moving a minus in the exponent. | $5^{-(n-1)}=5^{-n+1}=5\cdot5^{-n}$. The number comes out **on top**. Test with $n=1$: $5^0=1$ and $5\cdot\frac15=1$. Such a test takes three seconds.
 
+**Six disguises in one table,** all from $n=1$ on:
+
+| term | factor | first term | sum |
+| --- | --- | --- | --- |
+| $\frac{2^{n+1}}{5^n}$ | $\frac25$ | $\frac45$ | $\frac43$ |
+| $\frac{3^{2n}}{10^n}$ | $\frac{9}{10}$ | $\frac9{10}$ | $9$ |
+| $\frac{4^{n-1}}{6^n}$ | $\frac23$ | $\frac16$ | $\frac12$ |
+| $(-1)^n7^{1-n}$ | $-\frac17$ | $-1$ | $-\frac78$ |
+| $e^{-n}$ | $\frac1e$ | $\frac1e$ | $\frac{1}{e-1}\approx0.582$ |
+| $\frac{5^n}{2^{2n}}$ | $\frac54$ | $\frac54$ | none |
+
+The factor collects everything that is raised to the power $n$. The $+1$ or $-1$ in an exponent only changes the first term. A minus in front of the $n$ turns the base over.
+
 ?? $\sum_{n=0}^\infty\frac{2^{3n}}{9^n}$: the factor and the sum?
 => $2^{3n}=8^n$. Factor $\frac89$, first term 1, sum 9.
 
 ## Step 6. Word problems
+**A picture without end.** A square with the side 4. Join the middles of its sides: a new square, turned by $45°$. Do the same with that one, and so on.
+
+- *Areas:* each new square has half the area. $16+8+4+\dots=\frac{16}{1-\frac12}=32$.
+- *Borders:* each new side is $\frac{1}{\sqrt2}$ of the last one. $16+\frac{16}{\sqrt2}+8+\dots=\frac{16}{1-\frac{1}{\sqrt2}}\approx54.6$.
+
+Two questions about one drawing, two different factors. If lengths shrink by the factor $s$, areas shrink by $s^2$. In a word problem first find out **which** quantity is asked.
+
+@fig squares | A square with side 4 and inside it squares whose corners are the middles of the sides, each half as large in area.
+
 **The recipe:** write down the first three terms as numbers, find the factor, then decide what is counted how often.
 
 **The drug level.** Right after dose number $n$ the body holds $100+60+36+\dots$ with $n$ terms. The limit is $\frac{100}{0.4}=250$ mg.

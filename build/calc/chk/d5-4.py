@@ -5,3 +5,4 @@ C(V(5*x**4,sin(2*x)),(20*x**3,2*cos(2*x))); C(V(*V(5*x**4,sin(2*x))),(60*x**2,-4
 eq(diff(-3*t**4+5*t,t),-12*t**3+5); eq(diff(2*t**3-t**2+8,t,2),12*t-2); eq(diff(5*exp(-t),t,2),5*exp(-t)); eq(diff(cos(2*t),t,2),-4*cos(2*t)); eq(diff(10*sqrt(t),t),5/sqrt(t)); near((diff(-6*sqrt(t+2),t,2)-Rational(3,2)/sqrt((t+2)**3)).subs(t,1.3)+1,1,1e-9)
 near(diff(8*sqrt(t),t,2).subs(t,1.3),-2/1.3**1.5,1e-9); eq(diff(t/(t+1),t),1/(t+1)**2); eq(diff(5*cos(2*t),t,2),-20*cos(2*t)); eq(diff(sin(t**2),t),2*t*cos(t**2)); eq(diff(6*exp(-2*t),t,2),24*exp(-2*t)); eq(diff(cos(5*t),t,2),-25*cos(5*t)); eq(diff(16*t**2,t).subs(t,Rational(1,2)),16)
 near((diff(t*exp(-t),t,2)-(t-2)*exp(-t)).subs(t,1.7)+1,1,1e-9); near((diff(sqrt(2*t),t,2)+1/sqrt((2*t)**3)).subs(t,1.7)+1,1,1e-9); eq(diff(log(2*t),t),1/t)
+D(sqrt(x**2+1),x/sqrt(x**2+1))

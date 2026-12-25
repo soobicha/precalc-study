@@ -9,3 +9,4 @@ eq(limit((1-cos(x))/x**2,x,0),Rational(1,2)); near(.5-.041667+.003125,.461458,1e
 near(1-2+16/24.-64/720.+256/40320.,-.41587,1e-5); eq(series(sin(4*x),x,0,7).removeO().coeff(x,5),Rational(128,15)); ok(.1**5/120<.00005<.1**3/6); ok(1/362880.<.00005 and 1/5040.>.00005); ok(3**13/6227020800.>.00005>3**15/float(factorial(15)))
 near(exp(-2),.135,5e-4); near(2*exp(-2),.271,5e-4); near(8/6.*exp(-2),.180,5e-4)
 rest=lambda x_,m:sum(x_**k/float(factorial(k)) for k in range(m,m+30)); ok(rest(1,8)<.00005<rest(1,7)); ok(rest(3,15)<.00005<rest(3,14)); ok(rest(.1,4)<.00005<rest(.1,3))
+lim((exp(x)-1-x)/x**2,0,Rational(1,2)); lim((x-sin(x))/x**3,0,Rational(1,6)); lim((cos(x)-1+x**2/2)/x**4,0,Rational(1,24)); near(exp(.2)*sin(.2),.24266,1e-5); near((exp(.1)-1.1)/.01,.517,1e-3); eq(diff(x**2*cos(x),x,6).subs(x,0),30); eq(diff(sin(x**2),x,6).subs(x,0),-120); eq(diff(x*exp(x),x,6).subs(x,0),6)

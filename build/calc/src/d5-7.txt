@@ -122,6 +122,19 @@ $$ A=\frac12\int_0^{2\pi}\left(\frac32+2\cos\theta+\frac12\cos2\theta\right)d\th
 => $\cos3\theta=0$ at $\pm\frac\pi6$. $\frac12\int_{-\pi/6}^{\pi/6}16\cos^23\theta\,d\theta=8\cdot\frac12\cdot\frac\pi3=\frac{4\pi}{3}$
 **Use symmetry.** The heart is the same above and below the $x$-axis. So you may take $2\cdot\frac12\int_0^\pi$. For a rose, calculate one petal and multiply by the number of petals.
 
+**Closed curves in one table.** Bounds and areas of the curves that you'll meet most often:
+
+| curve | once around | area |
+| --- | --- | --- |
+| $r=3$ | $0$ to $2\pi$ | $9\pi$ |
+| $r=4\sin\theta$ | $0$ to $\pi$ | $4\pi$ |
+| $r=2+2\cos\theta$ | $0$ to $2\pi$ | $6\pi$ |
+| $r=5+\sin\theta$ | $0$ to $2\pi$ | $\frac{51\pi}{2}$ |
+| $r=2\cos(3\theta)$, 3 petals | $0$ to $\pi$ | $\pi$ |
+| $r=2\cos(2\theta)$, 4 petals | $0$ to $2\pi$ | $2\pi$ |
+
+Look at the last two. A rose with an odd number has as many petals as the number and fills a quarter of the big circle ($4\pi$ here). A rose with an even number has twice as many and fills half of it. The curves $r=a+b\cos\theta$ with $a\ge b$ all have the area $\pi\left(a^2+\frac{b^2}{2}\right)$: the circle with the radius $a$ and a little more. The wobble doesn't cancel, because the bulge outside gains more area than the dent inside loses.
+
 ?? $r=3+\cos\theta$, a full turn. Use the shortcut.
 => $\frac12\left(9+0+\frac12\right)2\pi=\frac{19\pi}{2}\approx29.8$
 
@@ -253,6 +266,19 @@ Square first, then add. The average distance is 4.25, and one single sector of 1
 
 ?? All petals of $r=2\cos(3\theta)$ together. The bounds, and the area?
 => 0 to $\pi$: $\frac12\int_0^\pi4\cos^2(3\theta)\,d\theta=2\cdot\frac12\cdot\pi=\pi$
+
+**Midpoint slices on the heart.** Upper half of $r=1+\cos\theta$, four slices of $45°=\frac\pi4$, each with the radius at its middle:
+
+| middle | $r$ | $r^2$ |
+| --- | --- | --- |
+| $22.5°$ | $1.924$ | $3.701$ |
+| $67.5°$ | $1.383$ | $1.912$ |
+| $112.5°$ | $0.617$ | $0.381$ |
+| $157.5°$ | $0.076$ | $0.006$ |
+
+Sum of the squares: $6.000$. Times $\frac12\cdot\frac\pi4$: $2.356$. The exact value is $\frac{3\pi}{4}=2.356$. With four slices! For sums of sines and cosines evenly spaced slices are extraordinarily good, since the errors cancel in pairs. Don't expect that from every curve, but remember how far a sheet of paper takes you.
+
+@fig midslices | The upper half of the heart curve r = 1 + cos θ with four slices of 45 degrees, each with the radius at its middle angle.
 
 ?? Estimate with one slice in the middle: $r=1+\theta$ from 1 to 2.
 => Middle 1.5, $r=2.5$: $\frac12\cdot6.25\cdot1\approx3.13$. Exactly $\frac{27-8}{6}\approx3.17$.
