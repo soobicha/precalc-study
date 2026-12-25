@@ -1,6 +1,5 @@
 Calculus 1, unit 5, lesson 4 from scratch: relative maxima and minima
 
-Calculus 1, unit 5, lesson 4 from scratch: relative maxima and minima
 In lesson 5.2 you collected candidates: the critical points. In lesson 5.3 you learned to see where a function goes up and down. Now put both together, and you can find every hilltop and every valley from the formula alone.
 
 The one idea behind the whole lesson: **if $f'$ changes from plus to minus, there is a relative maximum. From minus to plus: a relative minimum. No change: neither.**

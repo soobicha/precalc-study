@@ -1,5 +1,4 @@
 Calculus 1, unit 5, lesson 12 from scratch: horizontal and vertical tangents of implicit curves
-In lesson 3.3 you found slopes on curves such as circles and ellipses, which are not functions. This short lesson asks one question about them: **where is the tangent line horizontal, and where is it vertical?** It has one video and one practice set.
 
 In lesson 3.3 you found slopes on curves such as circles and ellipses, which are not functions. This lesson asks one question about them: **where is the tangent line horizontal, and where is it vertical?** Khan Academy has one video and one practice set here. This guide adds the parts that the practice set needs and the video leaves out: vertical tangents, conditions that contain both letters, points where the top and the bottom are 0 at the same time, and the search for an error in somebody else's solution.
 

@@ -1,5 +1,4 @@
 Calculus 1, unit 6, lesson 1 from scratch: adding up change
-Until now you had an amount and looked for its rate of change. Now it goes the other way around: you know the **rate** (liters per minute, meters per second) and want the **total**. It turns out that the total is an area. That is the start of integral calculus.
 
 Until now you had an amount and looked for its rate of change. Now it goes the other way around: you know the **rate** (liters per minute, meters per second) and want the **total**. It turns out that the total is an area. Finding areas with a curved edge is one of the oldest problems of mathematics, and integral calculus is the answer to it. This lesson has three videos, one article and one practice set. You learn what the area under a rate means, how to find it when the graph is made of straight lines, and how it is written.
 

@@ -1,6 +1,5 @@
 Calculus 1, unit 4, lesson 2 from scratch: motion along a line
 
-Calculus 1, unit 4, lesson 2 from scratch: motion along a line
 Something moves along a straight line: a car on a road, a particle on the $x$-axis. Three functions describe it: where it is, how fast it moves, and how its velocity changes. Each one is the derivative of the one before.
 
 The one idea behind the whole lesson: **position $\to$ velocity $\to$ acceleration. Each arrow means “differentiate”.**
