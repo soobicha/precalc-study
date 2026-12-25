@@ -1,8 +1,8 @@
 from math import *
-f=lambda x:-x**4+6*x**2-2*x+1
-p=P((-3,3),(-12,17),None,step=1,ystep=5).f(f,R,-2.75,-1,lw=3.2).f(f,G,-1,1,lw=3.2).f(f,R,1,2.6,lw=3.2).pt(-1,8,'(−1, 8)',c=O,dx=-8,dy=4,ha='right').pt(1,4,'(1, 4)',c=O,dx=9,dy=-8).txt(-1.75,15.4,'cap',c=R,fs=14).txt(.62,-1.6,'cup',c=G,fs=14).txt(1.75,8.2,'cap',c=R,fs=14)
-q=signs(['−1','1'],[("$f''$",'-+-','00')],'nun',shape=True)
-fig(1,'idea',"$f(x)=-x^4+6x^2-2x+1$. The sign of $f''$ gives the bend.",[p,q],w=11,h=3.5,wr=[1,1.1])
+f=lambda x:-x**4+2*x**3+12*x**2+4
+p=P((-3.6,5.6),(-50,112),None,step=1,ystep=25).f(f,R,-3.1,-1,lw=3.2).f(f,G,-1,2,lw=3.2).f(f,R,2,4.85,lw=3.2).pt(-1,13,None,c=O).txt(-1.8,38,'(−1, 13)',c=O,fs=13.5).pt(2,52,'(2, 52)',c=O,dx=-9,dy=6,ha='right').txt(-2.05,-24,'cap',c=R,fs=14).txt(.75,28,'cup',c=G,fs=14).txt(3.35,100,'cap',c=R,fs=14)
+q=signs(['−1','2'],[("$f''$",'-+-','00')],'nun',shape=True)
+fig(1,'idea',"$f(x)=-x^4+2x^3+12x^2+4$. The sign of $f''$ gives the bend.",[p,q],w=11,h=3.5,wr=[1,1.1])
 g=lambda x:x**4/4-2*x**3+6*x**2
 a=P((-1.6,6.6),(-10,95),"$g''=3(x-2)^2$",step=1,ystep=20).f(g,G,-1.6,6.6,lw=3).pt(2,g(2),None,c=K).txt(2.2,48,'cup before,\ncup after',c=G,fs=13)
 h=lambda x:x**5-5*x**4
@@ -18,3 +18,15 @@ fig(4,'quotient','$f(x)=\\frac{3}{x-2}$. The bend changes at the gap, but there 
 e_=lambda x:exp(-x*x/2)
 t=P((-3.6,3.6),(-.12,1.25),None,step=1,ystep=.5).f(e_,G,-3.6,-1,lw=3).f(e_,R,-1,1,lw=3).f(e_,G,1,3.6,lw=3).pt(-1,e_(1),None,c=O).pt(1,e_(1),None,c=O).dash((-1,0),(-1,e_(1))).dash((1,0),(1,e_(1))).txt(1.18,.7,'inflection point',c=O,fs=13,ha='left').txt(-.45,1.1,'cap',c=R,fs=14).txt(2.3,.27,'cup',c=G,fs=14).txt(-2.3,.27,'cup',c=G,fs=14)
 fig(5,'bell','$e^{-x^2/2}$: the inflection points are at $-1$ and 1, one standard deviation from the center.',[t],w=6.8,h=3.5)
+
+dg=lambda x:1.6*sin(pi*x/2)+.5
+a=P((-.3,6.3),(-1.7,2.9),"the derivative $f'$",step=1,ystep=1).f(dg,B,0,6,lw=3).pt(1,2.1,'hilltop',c=O,dx=0,dy=10,ha='center').pt(3,-1.1,'valley',c=O,dx=0,dy=-22,ha='center').pt(5,2.1,'hilltop',c=O,dx=0,dy=10,ha='center')
+F=lambda x:3.2/pi*(1-cos(pi*x/2))+.5*x+.3
+b=P((-.3,6.3),(-.6,5.6),'the function $f$',step=1,ystep=1)
+for u,v,c in((0,1,G),(1,3,R),(3,5,G),(5,6,R)): b.f(F,c,u,v,lw=3)
+for x0 in(1,3,5): b.pt(x0,F(x0),None,c=O)
+b.txt(2.2,3.75,'cap',c=R,fs=14).txt(3.8,1.55,'cup',c=G,fs=14).txt(.75,.55,'cup',c=G,fs=14,ha='left').txt(5.35,5.3,'cap',c=R,fs=14)
+fig(0,'dgraph',"Each hilltop and each valley of $f'$ is an inflection point of $f$.",[a,b],w=10.6,h=3.6,cols=2)
+E_=lambda d:100*d*d/(d*d+48)
+c=P((0,26),(0,112),None,step=4,ystep=25,xl='d',yl='E').f(E_,G,0,4,lw=3.2).f(E_,R,4,24,lw=3.2).tan(E_,4,K,half=3.4,lw=1.5).pt(4,25,'(4, 25)',c=O,dx=10,dy=-8).dash((0,100),(25,100),K).txt(2.1,17,'cup',c=G,fs=14).txt(13,68,'cap',c=R,fs=14)
+fig(0,'dose','Up to 4 mg each milligram brings more than the one before, after that less.',[c],w=7,h=3.7)

@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 8 from scratch: almost a geometric series
-$\sum\frac{n^5}{2^n}$ is not geometric. But far out, every term is nearly half of the one before. The ratio test measures this “nearly” factor and then uses what you know from lesson 2.
+$\sum\frac{n^5}{2^n}$ is not geometric. But far out, every term is nearly half of the one before. The ratio test measures this “nearly” factor and then uses what you know from lesson 2. It is the test for factorials and for powers with $n$ in the exponent, and you will need it in every lesson from 13 on.
 
 The one idea behind the whole lesson: **find the factor from one term to the next for very large $n$. Below 1 converges, above 1 diverges, exactly 1 says nothing.**
 
@@ -24,9 +24,38 @@ $$ L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|
 => (b) 3
 => (c) $1^4=1$. Inside goes to 1.
 => (d) $\frac ab\cdot\frac dc$. Multiply by the reciprocal.
+## Step 1. From the geometric series to the idea
+In a geometric series the factor between neighbors is the same everywhere: $\frac{r^{n+1}}{r^n}=r$. If its size is below 1, the terms shrink by this factor again and again, and the sum is finite.
 
-## Step 1. The recipe
+Now look at $\sum\frac{n^8}{n!}$. Does it converge? The $n$th-term test is silent: the factorial wins, the terms go to 0. Let's calculate the factor between neighbors anyway:
 
+| from | to | factor |
+| --- | --- | --- |
+| $n=1$: 1 | $n=2$: 128 | 128 |
+| $n=5$: 3255 | $n=6$: 2333 | 0.72 |
+| $n=10$: 27.6 | $n=11$: 5.4 | 0.19 |
+| $n=20$ | $n=21$ | 0.070 |
+
+The factor isn't fixed, it depends on $n$. But it goes somewhere: to 0. Far out this series shrinks faster than any geometric series. So it should converge, and it does. The **limit of the factor** plays the role of $r$. That is the ratio test.
+
+**The factor of $\frac{n^3}{3^n}$, watched closely.**
+
+| $n$ | term | next ÷ this |
+| --- | --- | --- |
+| 1 | $0.3333$ | $2.667$ |
+| 2 | $0.8889$ | $1.125$ |
+| 3 | $1.0000$ | $0.790$ |
+| 4 | $0.7901$ | $0.651$ |
+| 5 | $0.5144$ | $0.576$ |
+| 6 | $0.2963$ | $0.529$ |
+| 100 | tiny | $0.343$ |
+
+The factor goes down to $\frac13$. At the start it's above 1, so the terms grow. From $n=3$ on it is below 1, and from then on the series behaves like a geometric one with a factor below $0.8$. A few terms at the start can't make a sum infinite.
+
+?? In a geometric series with $r=-\frac34$: what is $\left|\frac{a_{n+1}}{a_n}\right|$?
+=> $\frac34$ for every $n$. So the ratio test contains the rule of lesson 2.
+
+## Step 2. The recipe
 $\sum\frac{n^5}{2^n}$.
 
 1. **$a_{n+1}$:** replace every $n$ by $(n+1)$: $\frac{(n+1)^5}{2^{n+1}}$
@@ -46,9 +75,34 @@ $$ \left(\frac{n+1}{n}\right)^5\cdot\frac{2^n}{2^{n+1}}=\left(\frac{n+1}{n}\righ
 
 ?? $\sum\frac{n^2}{5^n}$?
 => $\left(\frac{n+1}{n}\right)^2\cdot\frac15\to\frac15$. Converges.
+**With a factorial, slowly.** $a_n=\frac{n^8}{n!}$.
 
-## Step 2. Three results
+$$ \frac{a_{n+1}}{a_n}=\frac{(n+1)^8}{(n+1)!}\cdot\frac{n!}{n^8}
 
+The algebra of factorials: $(n+1)!=(n+1)\cdot n!$. The exclamation mark only belongs to the $n$, not to the product. Now $n!$ cancels:
+
+$$ \frac{(n+1)^8}{(n+1)\,n^8}=\left(\frac{n+1}{n}\right)^8\cdot\frac{1}{n+1}\to1\cdot0=0
+
+$L=0<1$: converges.
+
+You could also compare degrees: top $(n+1)^8$ has degree 8, bottom $(n+1)n^8$ has degree 9. Limit 0. No need to multiply out.
+
+@fig cancel | The recipe on one card: write the next term, multiply by the reciprocal, cancel like with like, take the limit.
+
+!! (n+1)! is not n! + 1. | $4!=24$ and $3!+1=7$. Also $(n+1)!\ne(n+1)\cdot n$. It is $(n+1)$ times the whole $n!$.
+
+**Factorials written out.** If the exclamation marks confuse you, write the products:
+
+$$ \frac{5!}{6!}=\frac{1\cdot2\cdot3\cdot4\cdot5}{1\cdot2\cdot3\cdot4\cdot5\cdot6}=\frac16,\qquad \frac{n!}{(n+1)!}=\frac{1}{n+1}
+
+$$ \frac{(n+2)!}{n!}=(n+2)(n+1),\qquad \frac{(2n)!}{(2n+2)!}=\frac{1}{(2n+2)(2n+1)}
+
+The smaller factorial is contained in the larger one and cancels completely.
+
+?? $\sum\frac{4^n}{n!}$, with all steps?
+=> $\frac{4^{n+1}}{(n+1)!}\cdot\frac{n!}{4^n}=\frac{4}{n+1}\to0$. Converges.
+
+## Step 3. Three results
 | $L$ | Conclusion |
 | --- | --- |
 | $L<1$ | converges (even without the signs) |
@@ -63,11 +117,24 @@ $$ \left(\frac{n+1}{n}\right)^5\cdot\frac{2^n}{2^{n+1}}=\left(\frac{n+1}{n}\righ
 
 @fig line | A number line for L: left of 1 green, converges; right of 1 red, diverges; the point 1 itself with a question mark.
 
+**The proof with numbers.** Say that from $n=10$ on every ratio is at most $0.6$, and $a_{10}=4$. Then
+
+$$ a_{10}+a_{11}+a_{12}+\dots\le4+4\cdot0.6+4\cdot0.6^2+\dots=\frac{4}{1-0.6}=10
+
+The rest is at most 10, the first nine terms are nine ordinary numbers, so the sum is finite. That's a direct comparison (lesson 6) with a geometric series (lesson 2). The ratio test does it for you, without your having to look for the partner.
+
+@fig roof | Terms of a series with ratio at most 0.6 as bars from n = 10 on, under the falling curve 4 times 0.6 to the power k.
+
 ?? $L=0.98$?
 => Converges. Close to 1 is not 1.
+**Why $L>1$ means diverges.** From some place on every term is larger in size than the one before. Terms that grow can't go to 0. So the $n$th-term test stands behind this case.
 
-## Step 3. Powers disappear, exponentials stay, factorials win
+**The bars.** The test takes the absolute value of the ratio. So the signs are ignored, and $L<1$ proves even that the series converges without its signs. In lesson 9 this gets a name: *absolutely* convergent. If all terms are positive, you can leave the bars out.
 
+?? $L=\frac{7}{6}$, $L=0$, $L=\infty$?
+=> Diverges, converges, diverges.
+
+## Step 4. Powers disappear, exponentials stay, factorials win
 | Piece in $a_n$ | its ratio | limit |
 | --- | --- | --- |
 | $n^4$, or $(n+3)^4$ | $\left(\frac{n+1}{n}\right)^4$ | 1 |
@@ -83,11 +150,58 @@ $$ \sum\frac{(-1)^nn^3\,4^n}{9^n}:\quad L=1\cdot1\cdot4\cdot\frac19=\frac49
 
 !! don't lose the absolute value. | $\frac{(-1)^{n+1}}{(-1)^n}=-1$, and its size is 1. $L$ is never negative.
 
+**What each piece gives to $L$:**
+
+| piece of $a_n$ | its ratio | limit |
+| --- | --- | --- |
+| $n$ | $\frac{n+1}{n}$ | 1 |
+| $n^k$ | $\left(\frac{n+1}{n}\right)^k$ | 1 |
+| $\sqrt{n}$, $\ln n$ | about 1 | 1 |
+| $5^n$ | 5 | 5 |
+| $5^{-n}$ | $\frac15$ | $\frac15$ |
+| $5^{2n}$ | $5^2$ | 25 |
+| $(-1)^n$ | size 1 | 1 |
+| $n!$ | $n+1$ | $\infty$ |
+| $\frac{1}{n!}$ | $\frac{1}{n+1}$ | 0 |
+| a constant such as $7$ | 1 | 1 |
+
+Multiply the limits. $\frac{(-1)^n7\,n^4\,5^n}{6^{2n}}$: $1\cdot1\cdot1\cdot5\cdot\frac1{36}=\frac{5}{36}$. Converges. Only for $0\cdot\infty$ (one factorial above, one below) you have to write it out.
+
+**Eight limits to train the eye.** First cross out what becomes 1, then look at what remains:
+
+| term | $L$ | verdict |
+| --- | --- | --- |
+| $\frac{n\,4^n}{7^n}$ | $\frac47$ | converges |
+| $\frac{(-3)^n}{n^2\,2^n}$ | $\frac32$ | diverges |
+| $\frac{n^5}{1.01^n}$ | $\frac{1}{1.01}\approx0.990$ | converges |
+| $\frac{6^n}{(n+1)!}$ | $0$ | converges |
+| $\frac{n!}{10^n}$ | infinite | diverges |
+| $\frac{(n!)^2}{(2n)!}$ | $\frac14$ | converges |
+| $\frac{(2n)!}{n!\,n^n}$ | $\frac4e\approx1.47$ | diverges |
+| $\frac{n+3}{n^4}$ | $1$ | nothing |
+
+The third row is a good test of trust. At $n=100$ the term is about 3.7 billion, and still the series converges, because from about $n=500$ on every new term is smaller than the one before. The ratio test looks at the far end, not at the beginning.
+
 ?? $\sum\frac{n^{100}}{n!}$?
 => $1\cdot0=0$. Converges.
+**Four thought aloud.**
 
-## Step 4. Exponents with a factor
+$\sum(-1)^{n+1}\frac{(n+2)^5}{3^n}$. *Sign: size 1. Fifth power: 1. $\frac{1}{3^n}$: a third.* $L=\frac13$, converges.
 
+$\sum\frac{6^n}{n^6}$. *Both have a 6, but only the one with $n$ in the exponent counts.* $L=6$, diverges.
+
+$\sum\frac{n!}{7^n}$. *Factorial on top: $n+1$. Times $\frac17$.* $\frac{n+1}{7}\to\infty$, diverges.
+
+$\sum\frac{5^nn^2}{2^n\,n!}$. *$5\cdot1\cdot\frac12\cdot\frac{1}{n+1}$.* $L=0$, converges.
+
+**Written out once, to be sure.** The first one: $\left|\frac{(n+3)^5}{3^{n+1}}\cdot\frac{3^n}{(n+2)^5}\right|=\left(\frac{n+3}{n+2}\right)^5\cdot\frac13\to\frac13$. In the exam write it like this. The table is for checking.
+
+@anim ud6l8_grow | **Watch it move: a hill, then a fall.** | The terms 6ⁿ/n! grow up to n = 5 and 6, then they collapse; the ratio 6/(n+1) sinks through 1
+
+?? $\sum\frac{(-1)^n(n^2+1)8^n}{9^n}$?
+=> $1\cdot1\cdot\frac89=\frac89$. Converges.
+
+## Step 5. Exponents with a factor
 $a_n=n\left(\frac32\right)^{2n-1}$. In the exponent, $2(n+1)-1=2n+1$: **two** more than before.
 
 $$ \left|\frac{a_{n+1}}{a_n}\right|=\frac{n+1}{n}\cdot\left(\frac32\right)^2\to\frac94
@@ -100,9 +214,33 @@ Above 1: diverges.
 
 ?? $\sum\frac{n!}{(2n)!}$?
 => $\frac{n+1}{(2n+2)(2n+1)}=\frac{1}{2(2n+1)}\to0$. Converges.
+**The trap in the practice set.** For $a_n=n\left(\frac76\right)^{2n+3}$ the choices for the slip are always there. In the exponent $2(n+1)+3=2n+5$. Two more. So the factor is $\left(\frac76\right)^2=\frac{49}{36}$, not $\frac76$. Here both are above 1. But for $a_n=\frac{(\dots)}{3^{2n}}$ against $5^n$ it makes all the difference: $\frac{5^n}{3^{2n}}$ has $L=\frac59$, converges. With $\frac53$ you would say diverges.
 
-## Step 5. When it says nothing
+| exponent | next exponent | factor |
+| --- | --- | --- |
+| $r^{n}$ | $n+1$ | $r$ |
+| $r^{2n+3}$ | $2n+5$ | $r^2$ |
+| $r^{3n-1}$ | $3n+2$ | $r^3$ |
+| $r^{n/2}$ | $\frac n2+\frac12$ | $\sqrt r$ |
 
+**Double factorials step by step.** $(2n)!$ for the next $n$ is $(2(n+1))!=(2n+2)!$. Between $2n$ and $2n+2$ there are **two** new factors: $(2n+1)$ and $(2n+2)$. For $n=3$: $8!=8\cdot7\cdot6!$. Correct.
+
+$$ \sum\frac{(2n)!}{(n!)^2\,5^n}:\quad\frac{(2n+2)(2n+1)}{(n+1)^2\cdot5}\to\frac45
+
+Converges. Degree 2 over degree 2, leading numbers $4$ and $5$.
+
+**$n^n$ and the number $e$.** Take $a_n=\frac{n!}{n^n}$ slowly:
+
+$$ \frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\frac{(n+1)\,n^n}{(n+1)(n+1)^n}=\left(\frac{n}{n+1}\right)^n
+
+The numbers: $n=1$: $0.5$, $n=5$: $0.4019$, $n=100$: $0.3697$. The limit is $\frac1e\approx0.3679$, because $\left(1+\frac1n\right)^n\to e$. Below 1, converges. So $n^n$ grows faster than $n!$, by a factor of about $e$ in each step.
+
+**The sixth row with numbers.** $a_n=\frac{(n!)^2}{(2n)!}$ gives $\frac12,\;\frac16,\;\frac{1}{20},\;\frac{1}{70},\dots$ The ratios are $0.333,\;0.300,\;0.286$. The formula: new over old is $\frac{(n+1)^2}{(2n+2)(2n+1)}=\frac{n+1}{2(2n+1)}$. For $n=1$: $\frac{2}{6}$. For $n=2$: $\frac{3}{10}$. For $n\to\infty$: $\frac14$. If you calculate two or three ratios by hand, you find slips in the algebra before they cost you the whole exercise.
+
+?? $\sum\frac{(3n)!}{(n!)^3\,30^n}$?
+=> $\frac{(3n+3)(3n+2)(3n+1)}{(n+1)^3\cdot30}\to\frac{27}{30}=0.9$. Converges.
+
+## Step 6. When it says nothing
 If the terms contain **only powers** of $n$, $L$ is always 1. Don't start the ratio test there: use a p-series or a comparison.
 
 $$ \sum\frac{(-1)^n}{(n+2)(n+5)}:\quad L=1\ \text{, inconclusive}
@@ -110,6 +248,114 @@ $$ \sum\frac{(-1)^n}{(n+2)(n+5)}:\quad L=1\ \text{, inconclusive}
 (It converges, like $\sum\frac{1}{n^2}$.)
 
 **In the practice set** you give $L$ as a number, and then choose converges, diverges or inconclusive. With $L=1$ the right choice is “inconclusive”, even if you know better from another test.
+**Don't be fooled by large numbers.** $\sum\frac{1}{n^{50}}$ converges at lightning speed, and still $L=1$: $\left(\frac{n}{n+1}\right)^{50}\to1$. The ratio test is blind for powers. It only sees exponential speed.
+
+**If the limit doesn't exist.** Take the terms $\frac12,\ \frac13,\ \frac14,\ \frac19,\ \frac18,\ \frac1{27},\dots$, two geometric series mixed. The ratio jumps between small and large values. Then the ratio test can't be used, and you look for another way: here, add the two series separately.
+
+@fig blind | Ratios of neighbors for 1/n, 1/n² and 1/n⁵⁰: all three go to 1, although the first series diverges and the others converge.
+
+**When do I use which test?** Look at what the terms are made of:
+
+| you see | use |
+| --- | --- |
+| $n!$ | ratio test |
+| $c^n$ together with powers of $n$ | ratio test |
+| only $c^n$ | geometric |
+| only powers of $n$, roots | p-series, limit comparison |
+| $(-1)^n$ with powers of $n$ | alternating test |
+| $\ln n$ with $\frac1n$ | integral test |
+
+One look at the terms, then choose. Trying the ratio test on everything costs time and ends with $L=1$ in half of the cases.
+
+?? $\sum\frac{n^3}{n^5+2}$: is the ratio test useful?
+=> No, $L=1$. Compare with $\frac{1}{n^2}$: converges.
+
+**Three full answers, the way you should write them.**
+
+*First:* $\sum\frac{n^2\,2^n}{5^{n+1}}$.
+
+$$ \left|\frac{a_{n+1}}{a_n}\right|=\frac{(n+1)^2\,2^{n+1}}{5^{n+2}}\cdot\frac{5^{n+1}}{n^2\,2^n}=\frac25\left(\frac{n+1}n\right)^2\to\frac25<1
+
+Converges absolutely.
+
+*Second:* $\sum\frac{(n+1)!}{3^n\,n^2}$.
+
+$$ \left|\frac{a_{n+1}}{a_n}\right|=\frac{(n+2)!}{(n+1)!}\cdot\frac{3^n}{3^{n+1}}\cdot\frac{n^2}{(n+1)^2}=\frac{n+2}3\left(\frac{n}{n+1}\right)^2\to\infty
+
+Diverges.
+
+*Third, with a product below:* $\sum(-1)^n\frac{n!}{1\cdot3\cdot5\cdots(2n-1)}$. The next bottom has one factor more: the odd number after $2n-1$ is $2n+1$. So the ratio is $\frac{n+1}{2n+1}\to\frac12$. Converges absolutely. The first terms in size: $1,\;\frac23,\;\frac25,\;\frac{8}{35}$. Their ratios are $0.667,\;0.6,\;0.571$, on the way to $\frac12$.
+
+In all three the work is the same: write new times old turned over, put equal things below each other, cancel, and only then take the limit. Whoever takes limits piece by piece too early gets $\frac\infty\infty$.
+
+## Step 7. The practice set
+In **Ratio test** you get $a_n$, enter $L$ as a number and choose the conclusion. Three types:
+
+1. A power over an exponential, with signs: $a_n=(-1)^{n+1}\frac{(n+3)^2}{5^n}$. $L=\frac15$. Converges.
+2. An exponential with $2n+1$ above: $a_n=n\left(\frac65\right)^{2n+1}$. $L=\frac{36}{25}$. Diverges.
+3. Only powers: $a_n=\frac{(-1)^n}{(n+2)(n+6)}$. $L=1$. Inconclusive.
+
+For type 2 enter the exact fraction or decimal: $\frac{36}{25}=1.44$. For type 3, remember that the question is what **the ratio test** says.
+
+?? $a_n=\frac{(-1)^nn}{(2n+1)^3}$? And $a_n=n^2\left(\frac{2}{3}\right)^{3n}$?
+=> $L=1$, inconclusive. $L=\frac{8}{27}$, converges.
+
+## Step 8. Seven to try with the solution covered
+**1.** $\sum\frac{(n+1)^3}{2^{n+4}}$.
+
+=> $\frac12$: converges. The $+4$ only puts a fixed number in front.
+
+**2.** $\sum\frac{(-7)^n}{n^4\,6^n}$.
+
+=> $\frac76$: diverges.
+
+**3.** $\sum\frac{3^{2n}}{n!}$.
+
+=> $\frac{9}{n+1}\to0$: converges.
+
+**4.** $\sum\frac{n^n}{n!}$.
+
+=> $\frac{(n+1)^{n+1}}{(n+1)!}\cdot\frac{n!}{n^n}=\left(\frac{n+1}{n}\right)^n\to e$. $L\approx2.72$: diverges.
+
+**5.** $\sum\frac{n!}{n^n}$.
+
+=> Turned over: $L=\frac1e\approx0.37$, converges. So $n^n$ is even faster than $n!$. The ladder of lesson 1 gets one more step at the top.
+
+**6.** For which $x>0$ does $\sum\frac{x^n}{n\,4^n}$ converge, as far as the ratio test can say?
+
+=> $L=\frac x4$. Converges for $x<4$, diverges for $x>4$. At $x=4$ the test is silent: there it's the harmonic series, diverges.
+
+**7.** The terms of a series satisfy $a_{n+1}=\frac{2n+1}{5n+3}\,a_n$. Converges?
+
+=> The ratio is given! $L=\frac25$: converges. You don't even need a formula for $a_n$.
+
+Number 6 is a look ahead: with a letter in the series the ratio test tells you **for which $x$** it converges. That is the topic of lesson 13.
+
+**An epidemic as a series.** One infected person infects $R$ others on average, each of them again $R$. New cases per generation: $1,\ R,\ R^2,\dots$ With $R=0.8$ the whole outbreak has about $\frac{1}{1-0.8}=5$ cases per first case. With $R=1.2$ it grows. In real life $R$ changes from generation to generation, like our ratio. What counts in the end is whether it stays below 1.
+
+@fig outbreak | Cases per generation starting with 100: with R = 0.8 they fade out, with R = 1.2 they grow.
+
+**Adding up in practice.** $\sum\frac{n}{3^n}$ has $L=\frac13$. So from some place on the terms fall by a factor near 3, and each new term makes the result better by about half a decimal place. After 8 terms: $0.7493$. The exact sum is $\frac34$ (lesson 17 shows why). With $L=0.98$ you'd need more than a hundred terms for one more decimal place. $L$ tells you not only **if**, but also roughly **how quickly**.
+
+## Step 9. Questions that come up
+**Why $\frac{a_{n+1}}{a_n}$ and not $\frac{a_n}{a_{n+1}}$?** New over old, as with $r$. Turned over you'd get the reciprocal, and all conclusions would be reversed.
+
+**$L=0$: isn't that “inconclusive”?** No. That's the $n$th-term test, where 0 is the silent case. Here 0 is the best possible result. The silent number of the ratio test is 1.
+
+**Do I need to calculate the limit exactly?** You need it exactly enough to compare with 1. $\frac{n+1}{100}$ goes to $\infty$, that's all.
+
+**Which $n$ do I start with?** It doesn't matter, only $n\to\infty$ counts.
+
+**Can $L$ be negative?** Never, because of the bars. If you got $-\frac25$, take $\frac25$.
+
+**What if the ratio is below 1 for every $n$, but the limit is 1?** As with $\frac1n$: $\frac{n}{n+1}<1$ always. The limit counts, and it says nothing. “Each ratio is below 1” isn't enough, there must be some space below 1.
+
+**Is there a test for $\left(\dots\right)^n$, everything to the power $n$?** Yes, the root test. It's not part of this course. The ratio test does the same work with a little more writing.
+
+| test | silent if |
+| --- | --- |
+| $n$th-term test | the limit of the terms is 0 |
+| ratio test | $L=1$ |
 
 ## Summary
 
@@ -119,9 +365,9 @@ $$ \sum\frac{(-1)^n}{(n+2)(n+5)}:\quad L=1\ \text{, inconclusive}
 | only powers of $n$ | comparison, p-series |
 | alternating signs | alternating test |
 | limit not 0 | $n$th-term test |
+| $L<1$, $L>1$, $L=1$ | converges, diverges, silent |
 
 ## Check yourself
-
 1. $a_n=\frac{(n+2)^3}{6^n}$. $L$ and the conclusion?
 => $\frac16$, converges.
 
@@ -145,17 +391,25 @@ $$ \sum\frac{(-1)^n}{(n+2)(n+5)}:\quad L=1\ \text{, inconclusive}
 
 8. $a_n=\frac{(n!)^2}{(2n)!}$?
 => $\frac{(n+1)^2}{(2n+2)(2n+1)}\to\frac14$, converges.
-
-9. In question 4 the terms grow at first. Up to which $n$?
+9. The terms $\frac{10^n}{n!}$ grow at first. Up to which $n$?
 => The ratio $\frac{10}{n+1}$ is over 1 for $n<9$. From $n=10$ on they fall.
 
 10. For which is the ratio test inconclusive? Choose all. (a) $\sum\frac{1}{n^5}$ (b) $\sum\frac{n}{n^2+1}$ (c) $\sum\frac{n}{2^n}$ (d) $\sum\frac{1}{\sqrt n}$
 => (a), (b) and (d). Only powers of $n$, so $L=1$.
+11. $a_n=\frac{(2n)!}{n!\,n!\,3^n}$?
+=> $\frac{(2n+2)(2n+1)}{3(n+1)^2}\to\frac43$, diverges.
 
-11. Find the mistake. “$\frac{5^{2(n+1)}}{5^{2n}}=5$.”
+12. Find the mistake. “$\frac{5^{2(n+1)}}{5^{2n}}=5$.”
 => $5^{2n+2-2n}=5^2=25$
+13. Find the mistake. “$L=0$, so the ratio test is inconclusive.”
+=> 0 is below 1: converges. Inconclusive is only $L=1$.
 
-12. **Mixed review (unit 6, lesson 7).** $\sum(-1)^n\left(\frac{p}{3}\right)^n$ for $p=3$?
+14. $\sum\frac{(-1)^n5^n}{n\,4^n}$: $L$ and the verdict? Would the alternating series test help?
+=> $L=\frac54$, diverges. The alternating test can't be used: the sizes grow.
+15. $\sum\frac{n!}{3\cdot6\cdot9\cdots(3n)}$: what is it really?
+=> The bottom is $3^n\,n!$. So the terms are $\left(\frac13\right)^n$: geometric, the sum from $n=1$ on is $\frac12$.
+
+16. **Mixed review (unit 6, lesson 7).** $\sum(-1)^n\left(\frac{p}{3}\right)^n$ for $p=3$?
 => The size stays 1: diverges.
 
 **Ready for the practice set?** The exercise is **Ratio test**. If questions 1 to 6 went well, go ahead.

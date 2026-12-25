@@ -93,3 +93,57 @@ A('ud2l7_mean', 350, [
   'After 25 years: 4.97. The limit is 5: the mean survival time in years.',
 ], L => { const f = t => Math.exp(-.2 * t), S = t => 5 * (1 - f(t)), G = L.graph({ x: [0, 28], y: [0, 1.2], at: [44, 6, 440, 240], sx: 5, sy: .5, xl: 't', yl: 'S' }), W = [0, 5, 10, 25];
   return p => { const i = Math.min(2, Math.floor(p)), t = L.lerp(W[i], W[i + 1], Math.min(1, p - i)); return [G.axes(), G.area(f, 0, t, L.BLUE, .32), G.f(f, L.BLUE, { a: 0, b: 27, w: 3 }), G.seg([t, 0], [t, f(t)], L.RED, 2.6), L.show(p, 3, L.poly([G.P(0, 0), G.P(0, 1), G.P(5, 1), G.P(5, 0)], L.ORANGE, .12, L.ORANGE), G.t(5.4, .93, 'the same area: 5 · 1', { size: 17, c: L.ORANGE })), L.t(530, L.Y0 + 90, 'to $t=' + L.num(t, 0) + '$', { size: 19 }), L.t(530, L.Y0 + 126, 'area ' + L.num(S(t), 2), { size: 21, b: 1, c: L.BLUE })]; }; });
+A('ud2l3_four', 330, [
+  'Start with the mean: the height $\\frac38$.',
+  'Add $-\\frac12\\cos2x$. Now the hills are at the right places, but the valleys go below 0.',
+  'Add $\\frac18\\cos4x$. The sum is exactly $\\sin^4x$.',
+], L => { const G = L.graph({ x: [0, 6.4], y: [-.3, 1.15], at: [30, 10, 600, 250], sx: 1, sy: .5 });
+  return p => { const a = Math.min(1, p), b = Math.max(0, Math.min(1, p - 1)), f = x => .375 - a * .5 * Math.cos(2 * x) + b * .125 * Math.cos(4 * x); return [G.axes(), G.f(x => Math.sin(x) ** 4, L.T2, { a: 0, b: 6.28, w: 6 }), G.f(f, L.BLUE, { a: 0, b: 6.28, w: 3 }), G.hl(.375, L.ORANGE)]; }; });
+A('ud2l5_solve', 300, [
+  '$I$ is the integral you look for. After two rounds it stands on both sides.',
+  'Add $I$ on both sides. On the left there are two of them.',
+  'Divide by 2. Done, without a last integral.',
+], L => p => { const y = L.Y0 + 90, a = Math.max(0, Math.min(1, p)), b = Math.max(0, Math.min(1, p - 1));
+  return [L.box(60, y - 40, 70, 70, { c: L.BLUE, a: .25 }), L.t(95, y, '$I$', { size: 28, c: L.BLUE }), L.t(170, y, '$=$', { size: 26 }), L.t(350, y, '$e^x\\sin x-e^x\\cos x$', { size: 26 }), a < 1 ? L.t(L.lerp(540, 95, a), y + 60 * Math.sin(a * 3.14) + (a > 0 ? 70 * a : 0), a > 0 ? '$+\\,I$' : '$-\\,I$', { size: 28, c: L.RED }) : '', a >= 1 && b < .5 ? L.t(95, y + 70, '$2I=e^x(\\sin x-\\cos x)$', { size: 24, a: 'start' }) : '', b >= .5 ? L.t(95, y + 70, '$I=\\frac{1}{2}e^x(\\sin x-\\cos x)+C$', { size: 24, a: 'start', c: L.GREEN }) : '']; });
+A('ud2l6_sum', 330, [
+  'The curve $\\frac1p$. It is big when $p$ is close to 0.',
+  'Put $\\frac{1}{1-p}$ on top of it. That one is big when $p$ is close to 1.',
+  'The sum is $\\frac{1}{p(1-p)}$. Lowest in the middle, at $p=0.5$: the value is 4.',
+], L => { const G = L.graph({ x: [0, 1.05], y: [0, 12], at: [30, 10, 560, 250], sx: .5, sy: 4, xl: 'p' });
+  return p => { const b = Math.max(0, Math.min(1, p)), f = x => 1 / x, g = x => 1 / x + b / (1 - x); return [G.axes(), G.area(f, .09, .97, L.BLUE, .2), G.f(f, L.BLUE, { a: .085, b: .97, w: 2.4 }), b > 0 ? G.f(g, L.ORANGE, { a: .095, b: .9, w: 3 }) : '', p > 1.5 ? G.pt(.5, 4, L.RED) : '']; }; });
+A('ud2l7_spike', 330, [
+  'The fence stands at $a=4$. The area from 4 to 9 is $12-4\\sqrt4=4$.',
+  '$a=1$: the area is $12-4=8$.',
+  '$a=0.01$: the spike is high, but thin. The area is $12-0.4=11.6$. It gets as close to 12 as you like.',
+], L => { const G = L.graph({ x: [0, 9.6], y: [0, 6], at: [30, 10, 560, 230], sx: 1, sy: 1 }), f = x => 2 / Math.sqrt(x);
+  return p => { const a = p < 1 ? L.lerp(4, 1, p) : L.lerp(1, .01, Math.min(1, p - 1)); return [G.axes(), G.area(f, Math.max(a, .112), 9, L.GREEN, .3), a < .112 ? G.area(() => 6, a, .112, L.GREEN, .3) : '', G.f(f, L.BLUE, { a: .112, b: 9.5, w: 3 }), G.vl(a, L.RED), L.t(400, L.Y0 + 60, '$a=' + L.num(a, 2) + '$', { size: 20, c: L.RED }), L.t(400, L.Y0 + 92, 'area $=' + L.num(12 - 4 * Math.sqrt(a), 2) + '$', { size: 20, b: 1 })]; }; });
+A('ud2l1_five', 330, [
+  'The integral. Look for an inside whose derivative also stands there.',
+  'The inside is $u=x^3+4$.',
+  'Its derivative is $3x^2$. So $x^2\\,dx=\\frac13\\,du$.',
+  'Replace everything. No $x$ is left.',
+  'Integrate in $u$.',
+  'Put $x^3+4$ back in.',
+], L => { const T = [['$\\int x^2\\,(x^3+4)^5\\,dx$', L.TX], ['$u=x^3+4$', L.BLUE], ['$du=3x^2\\,dx$', L.ORANGE], ['$\\int u^5\\cdot\\frac13\\,du$', L.TX], ['$\\frac{u^6}{18}$', L.TX], ['$\\frac{(x^3+4)^6}{18}+C$', L.GREEN]], X = [30, 330, 330, 30, 30, 30], Y = [46, 46, 92, 116, 186, 256];
+  return p => T.map((s, i) => L.show(p, i, [L.t(X[i], L.Y0 + Y[i], s[0], { size: 25, c: s[1], a: 'start', b: Math.round(p) === i ? 1 : 0 }), i > 2 ? L.arr([16, L.Y0 + Y[i] - 62], [16, L.Y0 + Y[i] - 14], L.T2) : null])); });
+A('ud2l4_move', 330, [
+  '$y=\\sqrt{9-x^2}$: half a circle with radius 3 around the origin. Area $\\frac{9\\pi}{2}$.',
+  'Put $x-4$ in place of $x$: the half circle moves 4 to the right.',
+  'Now it goes from 1 to 7: $y=\\sqrt{9-(x-4)^2}=\\sqrt{8x-x^2-7}$. The area is the same.',
+], L => { const G = L.graph({ x: [-3.6, 8], y: [0, 3.6], at: [30, 10, 600, 200], sx: 1, sy: 1 });
+  return p => { const s = L.lerp(0, 4, Math.min(1, p)), f = x => Math.sqrt(Math.max(0, 9 - (x - s) * (x - s))); return [G.axes(), G.area(f, s - 3, s + 3, L.BLUE, .25), G.f(f, L.BLUE, { a: s - 3, b: s + 3, w: 3 }), G.pt(s, 0, L.RED), L.t(330, L.Y0 + 250, 'middle at $x=' + L.num(s, 1) + '$', { size: 20, b: 1 })]; }; });
+A('ud2l4_tank', 375, [
+  'Empty.',
+  'Half a meter: a quarter of the height, $19.6\\%$ of the oil.',
+  'One meter: exactly half.',
+  '1.5 meters: $80.4\\%$.',
+  'Full: 2 meters.',
+], L => { const G = L.graph({ x: [-1.1, 1.1], y: [-1.1, 1.1], at: [14, 6, 300, 300], nox: 1, noy: 1 }), K = L.graph({ x: [0, 2.3], y: [0, 1.15], at: [370, 20, 255, 270], sx: .5, sy: .5, xl: 'height', yl: 'share' }), S = h => { const y = Math.max(-1, Math.min(1, h - 1)); return (Math.asin(y) + y * Math.sqrt(1 - y * y) + Math.PI / 2) / Math.PI; };
+  return p => { const h = p / 2, y = h - 1, a = Math.asin(Math.max(-1, Math.min(1, y))), q = [], c = []; for (let i = 0; i <= 40; i++) { const u = -Math.PI - a + (2 * a + Math.PI) * i / 40; q.push(G.P(Math.cos(u), Math.sin(u))); } for (let i = 0; i <= 72; i++) c.push([Math.cos(i * Math.PI / 36), Math.sin(i * Math.PI / 36)]);
+    return [h > .01 ? L.poly(q, L.ORANGE, .45) : null, ...c.slice(1).map((z, i) => G.seg(c[i], z, L.TX, 3)), K.axes(), h > .01 ? K.f(S, L.ORANGE, { a: 0, b: h, w: 3.5 }) : null, K.pt(h, S(h), L.RED, null, { r: 6 }), L.t(470, L.Y0 + 336, L.num(100 * S(h), 1) + ' %', { size: 21, b: 1, c: L.RED })]; }; });
+A('ud2l2_shift', 330, [
+  'The table hill $\\frac{1}{1+w^2}$. The area under all of it is $\\pi$.',
+  '$\\frac{1}{x^2+9}$: three times as wide, nine times lower. The area is $\\frac{\\pi}{3}$.',
+  '$\\frac{1}{(x+2)^2+9}$: moved 2 to the left. The area stays $\\frac{\\pi}{3}$. That is the factor $\\frac13$.',
+], L => { const G = L.graph({ x: [-10, 8], y: [0, 1.15], at: [30, 10, 500, 215], sx: 2, sy: .5 });
+  return p => { const a = p < 1 ? L.lerp(1, 3, p) : 3, s = p < 1 ? 0 : L.lerp(0, 2, Math.min(1, p - 1)), f = x => 1 / ((x + s) * (x + s) + a * a); return [G.axes(), G.area(f, -10, 8, p < .5 ? L.BLUE : L.ORANGE, .3), G.f(x => 1 / (1 + x * x), L.T2, { a: -10, b: 8, w: 1.8 }), G.f(f, p < .5 ? L.BLUE : L.ORANGE, { a: -10, b: 8, w: 3 }), L.t(400, L.Y0 + 50, '$a=' + L.num(a, 1) + '$', { size: 20, b: 1 }), L.t(400, L.Y0 + 82, 'area $\\pi$/' + L.num(a, 1), { size: 18 })]; }; });

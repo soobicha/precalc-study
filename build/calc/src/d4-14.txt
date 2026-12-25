@@ -1,5 +1,5 @@
 Calculus 2, unit 4, lesson 14 from scratch: the calculator does the sum, you do the thinking
-There is no new formula here. In this second pass of the calculator lesson every question of the unit comes once, with functions that nobody can integrate by hand. Your work is to write one correct integral.
+There is no new formula here, and there are no videos, only a practice set for the calculator. In this lesson every question of the unit comes once more, with functions that nobody can integrate by hand. Your work is to write one correct integral. This guide also shows how to type it, how to see that a number can't be right, and how to write the answer.
 
 The one idea behind the whole lesson: **write the integral on paper first. Only then type. The number is the smallest part.**
 
@@ -23,7 +23,24 @@ The one idea behind the whole lesson: **write the integral on paper first. Only 
 => (c) $\int_0^5\lvert v(t)\rvert\,dt$
 => (d) Radians. Always, in calculus.
 
-## Step 1. The solution of a differential equation
+## Step 1. What the calculator really does
+
+When you type `fnInt(f, x, a, b)`, the calculator doesn't look for an antiderivative. It cuts the area into thin strips and adds them, like a Riemann sum with very clever weights, until the digits don't change any more. That has three consequences.
+
+**It can do functions that you can't.** $\sqrt{1+x^3}$, $e^{-x^2}$ and $\sin(x^2)$ have no antiderivative made of the usual functions. For the calculator they are as easy as $x^2$.
+
+**It doesn't know what you mean.** If you forget a bracket, take the wrong bounds, or use degrees, it calculates that, without a warning. It is never surprised by a result. You have to be.
+
+**It can fail at breaks.** If the function goes to infinity between the bounds, the number is worthless. Look at the graph first.
+
+So divide the work: you write the integral on paper, the calculator adds, and you check the size of the result.
+
+!! write before you type. | People who type at once can't say afterward what they typed. If the answer is marked wrong, they have nothing to look for. One line on paper costs ten seconds.
+
+?? `fnInt(cos(x^2), x, 0, 1)` shows 0.99995. What is wrong?
+=> The mode is degrees. In radians it is 0.9045. Over degrees a cosine of numbers up to 1 is nearly 1.
+
+## Step 2. The solution of a differential equation
 
 $f'(x)=\sqrt{1+x^3}$ and $f(1)=3$. Find $f(3)$ and $f(0)$.
 
@@ -38,7 +55,24 @@ $$ f(0)=3+\int_1^0\sqrt{1+x^3}\,dx=3-\int_0^1\sqrt{1+x^3}\,dx\approx1.889
 ?? $f'(x)=e^{-x^2}$, $f(2)=5$. The expression for $f(6)$?
 => $5+\int_2^6e^{-x^2}dx$
 
-## Step 2. The average
+**Where does this line come from?** The integral of $f'$ from $a$ to $b$ is the **change** $f(b)-f(a)$. Solve that for $f(b)$: start value plus change. You used the same line for position, temperature and every other amount in lessons 2 and 3. Now there is just no formula for $f$.
+
+**A second one, in both directions.** $f'(x)=\cos\frac{x^2}{3}$ and $f(1)=2$.
+
+$$ f(4)=2+\int_1^4\cos\frac{x^2}{3}\,dx\approx2-0.221=1.779
+
+The integral is negative: on the way the slope is mostly below 0, so $f$ has fallen a little. For $f(0)$:
+
+$$ f(0)=2+\int_1^0\cos\frac{x^2}{3}\,dx\approx2-0.989=1.011
+
+You may type the bounds in this order, from 1 to 0. The calculator handles the sign by itself. That is safer than turning them in your head.
+
+@fig slope | On the left the slope f′ = cos(x²/3) with areas above and below the axis from 1 to 4; on the right the solution f through (1, 2) that rises first, falls and rises again to 1.779.
+
+?? $f'(x)=\ln(1+x^2)$, $f(5)=0$. The expression for $f(2)$, and is $f(2)$ positive or negative?
+=> $0+\int_5^2\ln(1+x^2)\,dx$. The slope is positive, so $f$ was lower before: negative.
+
+## Step 3. The average
 
 The average of $e^{-x^2/2}$ on $[0,2]$: $\frac12\int_0^2e^{-x^2/2}dx\approx0.598$. Where is it reached? $e^{-c^2/2}=0.598$, $c\approx1.014$.
 
@@ -47,7 +81,14 @@ The average of $e^{-x^2/2}$ on $[0,2]$: $\frac12\int_0^2e^{-x^2/2}dx\approx0.598
 ?? The average of the same function on $[-2,2]$?
 => The same, $0.598$: twice the area, twice the width.
 
-## Step 3. Motion
+**One more, start to end.** The average of $e^{\sin x}$ on $[0,6]$. Write: $\frac{1}{6-0}\int_0^6e^{\sin x}\,dx$. Type it. The integral is 7.708, and one sixth of it is 1.285. Test: $\sin x$ lies between $-1$ and 1, so the function lies between $0.37$ and $2.72$. The average must lie there too. 1.285 does, 7.708 doesn't. So this test also finds a forgotten factor.
+
+If the interval starts at a negative number, be careful: on $[-1,3]$ the length is $3-(-1)=4$, not 2.
+
+?? The average of a function on $[-2,5]$ is 3.1. What is its integral?
+=> $3.1\cdot7=21.7$
+
+## Step 4. Motion
 
 $v(t)=3\sin\left(\frac{t^2}{4}\right)$, $s(0)=2$, from 0 to 5 seconds.
 
@@ -63,10 +104,37 @@ $v(t)=3\sin\left(\frac{t^2}{4}\right)$, $s(0)=2$, from 0 to 5 seconds.
 
 !! “farthest” is not “at the end”. | Compare the start, all turns and the end.
 
+**A complete calculator page.** $v(t)=3\cos\frac{t^2}{8}$ from 0 to 5, start $s(0)=2$.
+
+| question | what you type | screen |
+| --- | --- | --- |
+| zero of $v$ | solve $\frac{t^2}{8}=\frac\pi2$ | $3.545$ |
+| displacement | `fnInt(3cos(x²/8), x, 0, 5)` | $5.664$ |
+| position at 5 | 2 plus the last answer | $7.664$ |
+| distance | `fnInt(abs(3cos(x²/8)), x, 0, 5)` | $10.923$ |
+| average velocity | displacement divided by 5 | $1.133$ |
+| average speed | distance divided by 5 | $2.185$ |
+
+Two keys, `fnInt` and `abs`, answer five questions. The way to the right expression is yours, the calculator only does the last step. Check: distance minus displacement is $5.259$. That must be twice the way back, so the way back is $2.629$. Look at the graph if this fits.
+
+@fig page | The velocity 3cos(t²/8) from 0 to 5: a large area above the axis up to 3.545 and a smaller one below.
+
 ?? How far is the particle from its start at $t=5$, and how far did it travel?
 => $2.583$ and $8.155$
 
-## Step 4. In and out
+**Read the word, choose the integral.** This table decides nearly every motion question:
+
+| The question says | You type |
+| --- | --- |
+| displacement, change of position | $\int v\,dt$ |
+| total distance, how far it traveled | $\int\lvert v\rvert\,dt$ |
+| position at time $T$ | $s(0)+\int_0^Tv\,dt$ |
+| speed at time $T$ | $\lvert v(T)\rvert$, no integral |
+| acceleration at time $T$ | $v'(T)$, `nDeriv` |
+
+**Example with a slow turn.** $v(t)=2\cos\sqrt t$ from 0 to 10. Zero: $\sqrt t=\frac\pi2$, $t\approx2.467$. Displacement $\approx-8.261$. Distance $\approx12.827$. Until the turn the particle goes 2.283 to the right, then 10.544 to the left. Test: $2.283-10.544=-8.261$ and $2.283+10.544=12.827$. Two numbers, two tests, all in order.
+
+## Step 5. Rates in other contexts
 
 People enter a museum at $12+8\sin\frac t3$ per minute and leave at $1.8t$ per minute. At $t=0$ there are 20 people inside.
 
@@ -76,10 +144,27 @@ People enter a museum at $12+8\sin\frac t3$ per minute and leave at $1.8t$ per m
 
 @anim ud4l14_museum | **Watch it move: the rates and the number of people.** | Above the two rates, below the number of people inside; at t = 8.3 the rates cross and the number is highest at 104
 
+**A start value that belongs to the lower bound.** Always pair them: the known amount stands at the **lower** bound of the integral, the wanted time at the upper. “At $t=3$ there are 90 grams, the rate is $r(t)$, how many at $t=8$?” $90+\int_3^8r(t)\,dt$. And if the wanted time is earlier, for example $t=1$: $90+\int_3^1r(t)\,dt=90-\int_1^3r(t)\,dt$. The rule stays the same, only the integral turns around.
+
 ?? An expression for the number of people at $t=12$?
 => $20+\int_0^{12}\left(12+8\sin\frac t3-1.8t\right)dt$ (about 74)
 
-## Step 5. Area and volume
+**A start that is not at 0.** The water in a tank changes at the rate $r(t)=3\ln(t+2)\cos\frac t2$ liters per hour. At $t=2$ there are 40 liters in it. How many at $t=7$?
+
+$$ 40+\int_2^7r(t)\,dt\approx40-14.894=25.106
+
+The integral starts at 2, because the 40 belongs to $t=2$. Starting at 0 is the most common mistake in this type: it adds two hours that are already contained in the 40.
+
+**When was the tank fullest between 2 and 7?** The rate changes from plus to minus where $\cos\frac t2=0$, at $t=\pi$. Then: $40+\int_2^\pi r\,dt\approx41.404$ liters. (The logarithm is positive, it doesn't change the sign.)
+
+@anim ud4l14_tank | **Watch it move: start value plus area.** | The time runs from 2 to 7; above the rate with its area, below the amount of water, which rises to 41.4 at t = π and falls to 25.1
+
+!! the word “rate” or a unit with “per” means: integrate. | Liters per hour, degrees per minute, people per day. If the function itself is asked at one moment (“how fast at $t=3$?”), put in the number. If an amount is asked, integrate.
+
+?? A town has 5,200 people in 2010 and grows at $g(t)$ people per year, with $t$ counted from 2000. The expression for 2025?
+=> $5200+\int_{10}^{25}g(t)\,dt$
+
+## Step 6. Area, volume and length
 
 $R$ is the region between $y=\ln(x+1)$ and $y=x^2-2x$. Crossings: 0 and $b\approx2.501$. Save $b$.
 
@@ -95,7 +180,18 @@ $R$ is the region between $y=\ln(x+1)$ and $y=x^2-2x$. Crossings: 0 and $b\appro
 ?? $R$ turns around the line $y=3$. The integral?
 => $R=3-(x^2-2x)$, $r=3-\ln(x+1)$, so $\pi\int_0^b\left(R^2-r^2\right)dx$. The lower curve is far.
 
-## Step 6. Does it make sense?
+**A second region.** $S$ is bounded by the $y$-axis, $y=e^{-x^2}$ and the line $y=x-1$. The crossing comes from the calculator: $b\approx1.22370$. Store it.
+
+- Area: $\int_0^b\left(e^{-x^2}-(x-1)\right)dx\approx1.287$
+- Squares on $S$: $\int_0^b\left(e^{-x^2}-x+1\right)^2dx\approx1.803$
+- $S$ around $y=3$: the line is far, $R=3-(x-1)=4-x$, $r=3-e^{-x^2}$. $V\approx23.381$
+- $S$ around $y=-2$: now the curve is far, $R=e^{-x^2}+2$, $r=x-1+2=x+1$. $V\approx17.057$
+
+Check the two volumes with area times $2\pi$ times distance: $23.381=1.287\cdot2\pi\cdot d$ gives $d=2.89$, so the center is at the height $3-2.89=0.11$. The other: $d=2.11$, height $-2+2.11=0.11$. Both say the same. So the two volumes fit together.
+
+@fig region | The region S between the y-axis, y = e to the minus x squared and the line y = x − 1 with the crossing at x = 1.224 and its center at the height 0.11.
+
+## Step 7. Does it make sense?
 
 Three tests take ten seconds:
 
@@ -105,12 +201,78 @@ Three tests take ten seconds:
 
 And round only at the end, to three decimal places.
 
+**Five checks in ten seconds each:**
+
+1. **Sign.** Areas, volumes, lengths and distances are never negative.
+2. **Size.** Largest height times width is an upper limit for an integral of a positive function.
+3. **Unit.** Rate times time, height times width: which unit comes out?
+4. **Radians.** Is the calculator in the right mode? $\sin(30)$ shows $-0.988$ in radians, not $0.5$.
+5. **The question again.** Did they ask for the amount or for the change?
+
 ?? You get $-0.42$ for a volume. What is the most likely mistake?
 => $R$ and $r$ swapped, or the bounds.
 
-## Step 7. The practice set
+4. **A second way.** For motion: way right minus way left is the displacement, their sum is the distance. For volumes: the center.
+
+**Rounding.** “Three decimal places” means: calculate with everything the calculator has, and round once, at the very end. Store crossings in a letter. A crossing rounded to 1.2 instead of 1.2237 would change the area of $S$ only a little, to 1.287. But it would change a volume or a later step more, and you never know in advance.
+
+**What belongs on paper.** The integral with bounds, the stored numbers, the result, the unit. For the tank: “$40+\int_2^7r(t)\,dt\approx25.106$ liters”. Someone who reads this line knows everything.
+
+?? You get 25.1 liters for the tank, but you forgot the 40 and typed only the integral. Which number would you have seen, and why is it impossible as an amount?
+=> $-14.894$. An amount of water can't be negative. A change can.
+
+**Four more expressions, from four lessons.** Write each one yourself, type it, and compare:
+
+| question | expression | display |
+| --- | --- | --- |
+| average of $e^{-x^2}$ on $[0,2]$ | `fnInt(e^(-x²), x, 0, 2)/2` | $0.441$ |
+| volume of the region under it, around the $x$-axis | `π*fnInt((e^(-x²))², x, 0, 2)` | $1.969$ |
+| volume with squares as slices | `fnInt((e^(-x²))², x, 0, 2)` | $0.627$ |
+| length of $y=\ln x$ from 1 to 4 | `fnInt(√(1+(1/x)²), x, 1, 4)` | $3.343$ |
+
+Rows 2 and 3 differ only by the factor $\pi$: a disc with the radius $r$ is $\pi$ times the square with the side $r$. In row 4 you check with the straight way: from $(1,0)$ to $(4,1.386)$ it's $\sqrt{9+1.92}=3.305$. The curve must be a bit longer. It is.
+
+## Step 8. The practice set, thought aloud
 
 **Contextual and analytical applications of integration (calculator-active)** has four types: Step 1, Step 2, Step 3 and other contexts (Step 4).
+
+**Type 1.** “$f(2)=1$, $f'$ is given, find $f(6)$.” My line: $1+\int_2^6f'$. Type. Done. Nothing else is asked.
+
+**Type 2.** “Average value on $[a,b]$.” One over the length, times the integral. Test: between the smallest and the largest value.
+
+**Type 3.** “Displacement” or “distance”. Underline the word. For distance type `abs(`.
+
+**Type 4.** A story with a rate and one known value. Find the time of the known value: it is the lower bound.
+
+@anim ud4l14_road | **Watch it move: four questions, one integral each.** | For each of the four types the words of the question appear on the left and the integral on the right
+
+| Slip | What you see | Better |
+| --- | --- | --- |
+| degrees | sine curve looks like a line | radians |
+| start value forgotten | a change instead of a value | start $+\int$ |
+| lower bound 0 out of habit | wrong amount | time of the known value |
+| $\frac{1}{b-a}$ forgotten | average above the maximum | type the factor first |
+| `abs` forgotten | distance smaller than possible | read the word |
+
+## Step 9. A look back at the unit
+
+The whole unit has only one thought: **a small piece, times a small width, added up.** Only the piece changes.
+
+| Lesson | The piece | The sum |
+| --- | --- | --- |
+| 1 | height | area, divided by the length: average |
+| 2, 3 | rate | change of an amount |
+| 4 to 6 | top minus bottom | area |
+| 7, 8 | area of a slice | volume on a base |
+| 9 to 12 | $\pi r^2$ or $\pi(R^2-r^2)$ | volume of a turned region |
+| 13 | $\sqrt{1+(f')^2}$ | length |
+
+If you forget a formula in an exam, ask yourself: what is one thin piece? How large is it? Then put $\int$ in front and $dx$ behind. All the formulas of this unit can be built that way in a minute.
+
+And three questions decide which line of the table you need. Is something **counted or measured over time**? Lines 1 and 2. Is it **flat or solid**? Lines 3 to 5. Does something **turn**, or does it **stand on a base**? That separates the last volumes from each other.
+
+?? “The number of cells that died between hour 3 and hour 8, if $d(t)$ cells die per hour.” Which line, which integral?
+=> Rate, change of an amount: $\int_3^8d(t)\,dt$
 
 ## Summary
 
@@ -121,6 +283,11 @@ And round only at the end, to three decimal places.
 | displacement, distance | $\int v$, $\int\lvert v\rvert$ |
 | most, fullest, highest | in $=$ out, then start $+\int$ |
 | area, volume, length | lessons 4 to 13 |
+
+1. Paper first, then the keys. Radians. All brackets.
+2. The lower bound is the place of the known value.
+3. Test the size: between smallest and largest, a second way, the sign, the unit.
+4. Store crossings, round once at the end.
 
 ## Check yourself
 
@@ -156,10 +323,22 @@ Write the expression first, then the number if you have a calculator.
 10. For which questions do you need the absolute value? Choose all. (a) displacement (b) distance (c) sum of the areas between crossing curves (d) position (e) net change of an amount
 => (b) and (c)
 
-11. Find the mistake. “In degrees: $\int_0^5\sin(t^2)\,dt\approx0.7$.”
+11. $r(t)$ is the rate of snow in centimeters per hour. At 6 o'clock there are 12 cm. The expression for the depth at 10 o'clock ($t$ = time of day)?
+=> $12+\int_6^{10}r(t)\,dt$
+
+12. The average of $f$ on $[-1,3]$, if $\int_{-1}^3f\,dx=10$?
+=> $\frac{10}{4}=2.5$
+
+13. Find the mistake. “In degrees: $\int_0^5\sin(t^2)\,dt\approx0.7$.”
 => Wrong mode. In radians it is about $0.528$. Look at the graph before you type.
 
-12. **Mixed review (unit 3, lesson 5).** $f'(x)=\sqrt{1+x^3}$, $f(1)=3$. One Euler step with $h=2$ to $x=3$?
+14. Find the mistake. “$f(1)=3$, so $f(4)=3+\int_0^4f'(x)\,dx$.”
+=> The 3 belongs to $x=1$: $3+\int_1^4f'(x)\,dx$.
+
+15. $v(t)=2-\sqrt t\,$ on $[0,9]$. Displacement and distance, with or without the calculator?
+=> $\int_0^9(2-\sqrt t)\,dt=18-18=0$. It is back at the start. Zero at $t=4$: $\frac83$ forward, $\frac83$ back, distance $\frac{16}3\approx5.33$.
+
+16. **Mixed review (unit 3, lesson 5).** $f'(x)=\sqrt{1+x^3}$, $f(1)=3$. One Euler step with $h=2$ to $x=3$?
 => $3+2\sqrt2\approx5.83$. Far too low: the slope grows on the way.
 
-**Ready for the practice set?** The exercise is **Contextual and analytical applications of integration (calculator-active)**. If questions 1, 2, 3 and 5 went well, go ahead.
+**Ready for the practice set?** The exercise is **Contextual and analytical applications of integration (calculator-active)**. If questions 1, 2, 3, 5 and 11 went well, go ahead.

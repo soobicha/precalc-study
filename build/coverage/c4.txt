@@ -4,7 +4,7 @@
 read: every word, 2026-12-25
 V1 Interpreting the meaning of the derivative in context = S1 the sentence, moment, number and unit; S6 slope of the tangent line, value of the derivative; S4 decreasing, drained, the minus is already in the word
 P1 Analyzing problems involving rates of change in applied contexts = S2 line and curve, constant rate and changing rate; S3 output unit per input unit; S5 at a moment, not during a time; S9 calculate the rate of a drug; S8 four wrong answers
-P2 Interpreting the meaning of the derivative in context = S6 slope of the tangent line; S7 names the input, the output; S6 the value of the derivative; S8 four wrong answers
+P2 Interpreting the meaning of the derivative in context = S6 slope of the tangent line; S3 output unit, input unit; S6 the value of the derivative; S8 four wrong answers
 # added: table of units, height and average and instantaneous rate of the same trip, looking ahead with the tangent, marginal cost, unit of the second derivative, incidence with two per, dose and response, gradient, five problems from start to finish, five practice problems
 
 @c4-2
@@ -15,7 +15,7 @@ V3 Interpreting direction of motion from velocity-time graph = S5 above the axis
 V4 Interpreting change in speed from velocity-time graph = S7 velocity or speed increasing, two different questions; S8 crosses the axis, neither; S8 lowest point
 V5 Working an example: Motion problems with derivatives = S9 velocity, direction, acceleration, speed; S7 signs of v and a
 V6 Analyzing straight-line motion graphically = S12 story, initial velocity, to the right; S10 interval notation; S11 displacement and total distance
-V7 Total distance traveled with derivatives = S11 when does it turn, positions there, fractions, sum of the parts
+V7 Total distance traveled with derivatives = S11 when does it turn; S11 positions there, fractions; S11 sum of the parts
 P1 Interpret motion graphs = S16 three kinds; S4 position graph; S5 velocity graph; S8 speeding up on a velocity graph
 P2 Motion problems (differential calc) = S9 velocity and direction; S6 acceleration is the derivative of the velocity; S7 speed, same sign
 # added: sign strips for v and a, intervals of speeding up, check with small numbers, news about an epidemic, displacement in weight data, momentum, five problems from start to finish, five practice problems

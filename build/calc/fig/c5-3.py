@@ -10,3 +10,10 @@ fig(3,'touch','$f(x)=x^4-4x^3$. The slope is 0 at 0, but the sign does not chang
 h=lambda x:x+4/x
 s=P((-6,6),(-9,9),None,step=2,ystep=4).f(h,G,-6,-2,lw=3).f(h,R,-2,-.45,lw=3).f(h,R,.45,2,lw=3).f(h,G,2,6,lw=3).pt(-2,-4,'(−2, −4)',dx=0,dy=13,ha='center').pt(2,4,'(2, 4)',dx=0,dy=-14,ha='center').txt(-4.6,-6.4,'up',c=G,fs=14).txt(-1.6,-7.2,'down',c=R,fs=14,ha='right').txt(1.55,7.2,'down',c=R,fs=14,ha='left').txt(4.6,3.6,'up',c=G,fs=14)
 fig(4,'gap','$f(x)=x+\\frac{4}{x}$. The gap at 0 separates the two falling pieces.',[s],w=6.4,h=4.2)
+
+d=lambda x:-.16*(x+1)*(x-2)*(x-5)
+s=P((-2.6,6.6),(-4.6,4.4),None,step=1,ystep=2).f(d,G,-2.12,-1,lw=3.2).f(d,R,-1,2,lw=3.2).f(d,G,2,5,lw=3.2).f(d,R,5,6.05,lw=3.2).area(d,-2.12,-1,G).area(d,-1,2,R).area(d,2,5,G).area(d,5,6.05,R)
+for x0 in(-1,2,5): s.pt(x0,0,None,c=K).dash((x0,-3.6),(x0,0))
+for a,b,up in((-2.4,-1.3,1),(-.1,1.1,0),(2.9,4.1,1),(5.3,6.4,0)): s.arr((a,-4.3 if up else -3.3),(b,-3.3 if up else -4.3),G if up else R,2.6,both=False)
+s.txt(4.6,3.3,"graph of $f'$",c=K,fs=16)
+fig(0,'dgraph',"The arrows show the direction of $f$. Only above or below the axis counts.",[s],w=7.4,h=4.4)

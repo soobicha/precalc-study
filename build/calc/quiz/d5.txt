@@ -217,14 +217,14 @@ The region inside $r=5$ and outside $r=4+2\cos\theta$. Where are the bounds?
 = $\cos\theta<\frac12$: from $\frac\pi3$ around the left side to $\frac{5\pi}{3}$
 ! near(4+2*cos(pi/3),5)
 ? Plus or minus?
-The region inside $r=\sqrt3\sin\theta$ **and** inside $r=\cos\theta$ (they meet at $\theta=\frac\pi6$). Which is the area?
-+ $\frac12\displaystyle\int_0^{\pi/6}3\sin^2\theta\,d\theta+\frac12\int_{\pi/6}^{\pi/2}\cos^2\theta\,d\theta$
-- $\frac12\displaystyle\int_0^{\pi/6}\cos^2\theta\,d\theta+\frac12\int_{\pi/6}^{\pi/2}3\sin^2\theta\,d\theta$
-- $\frac12\displaystyle\int_0^{\pi/2}\left(3\sin^2\theta-\cos^2\theta\right)d\theta$
-- $\frac12\displaystyle\int_0^{\pi/6}\left(\cos^2\theta-3\sin^2\theta\right)d\theta$
+The region inside $r=\sin\theta$ **and** inside $r=\sqrt3\cos\theta$ (they meet at $\theta=\frac\pi3$). Which is the area?
++ $\frac12\displaystyle\int_0^{\pi/3}\sin^2\theta\,d\theta+\frac12\int_{\pi/3}^{\pi/2}3\cos^2\theta\,d\theta$
+- $\frac12\displaystyle\int_0^{\pi/3}3\cos^2\theta\,d\theta+\frac12\int_{\pi/3}^{\pi/2}\sin^2\theta\,d\theta$
+- $\frac12\displaystyle\int_0^{\pi/2}\left(3\cos^2\theta-\sin^2\theta\right)d\theta$
+- $\frac12\displaystyle\int_0^{\pi/3}\left(3\cos^2\theta-\sin^2\theta\right)d\theta$
 * For each angle: which curve is closer to the origin?
-= Near $\theta=0$ the sine is small, so $\sqrt3\sin\theta$ is the edge first.
-! near(sqrt(3)*sin(pi/6),cos(pi/6))
+= Near $\theta=0$ the sine is small, so $\sin\theta$ is the edge first. After $\frac\pi3$ it is $\sqrt3\cos\theta$.
+! near(sin(pi/3),sqrt(3)*cos(pi/3))
 ? Length
 Which integral gives the length of $r=e^{4\theta}$ from 0 to 1?
 + $\displaystyle\int_0^1\sqrt{17e^{8\theta}}\,d\theta$
@@ -234,11 +234,11 @@ Which integral gives the length of $r=e^{4\theta}$ from 0 to 1?
 * $r^2+(r')^2$ with $r'=4e^{4\theta}$
 = $e^{8\theta}+16e^{8\theta}=17e^{8\theta}$
 ? Calculator
-What is the area of the region between $r=\theta+\cos(3\theta)$ and the axes in the second quadrant ($\frac\pi2$ to $\pi$), rounded to two decimal places?
-A 5.33
+What is the area of the region between $r=\theta+\cos(4\theta)$ and the axes in the second quadrant ($\frac\pi2$ to $\pi$), rounded to two decimal places?
+A 4.91
 * Radians. Parentheses around the whole $r$, then the square.
-= $\frac12\int_{\pi/2}^\pi(\theta+\cos3\theta)^2d\theta$, about $5.33$
-! near(Integral((x+cos(3*x))**2,(x,pi/2,pi)).evalf()/2,5.33,1e-3)
+= $\frac12\int_{\pi/2}^\pi(\theta+\cos4\theta)^2d\theta$, about $4.91$
+! near(Integral((x+cos(4*x))**2,(x,pi/2,pi)).evalf()/2,4.914,1e-3)
 === test | Unit 5 practice test (all 10 lessons) | Parametric, polar, vector-valued | d5-10 | d5-1 d5-2 d5-3 d5-4 d5-5 d5-6 d5-7 d5-8 d5-9 d5-10
 > Fifteen questions on the whole unit. Allow about 45 minutes.
 ? A tangent line

@@ -1,5 +1,5 @@
 Calculus 2, unit 4, lesson 4 from scratch: areas with a plan
-Top minus bottom, integrate: you know that. This second pass is about what stands before the integral. Where are the bounds? Does the top change? And two tools: a formula that checks parabola areas in ten seconds, and areas with an unknown bound.
+Top minus bottom, integrate: you have met that in Calculus 1. This lesson goes through all of it once more, slowly, and then further. Why does the formula also work below the axis? Where are the bounds, if nobody tells you? Does the top change on the way? And what if the area is given and a bound is missing?
 
 The one idea behind the whole lesson: **draw, find the corners, cut where the top or the bottom changes. Then every piece is top minus bottom.**
 
@@ -23,7 +23,97 @@ The one idea behind the whole lesson: **draw, find the corners, cut where the to
 => (c) $k=8^{2/3}=4$. First the cube root: 2. Then square.
 => (d) $4+2x-2x^2$. The minus changes both signs in the bracket.
 
-## Step 1. Two crossings
+## Step 1. The area under one curve, from the beginning
+
+What does $\int_1^3 2x^2\,dx$ say, sign by sign? Picture the region under $y=2x^2$, above the $x$-axis, from $x=1$ to $x=3$. Cut it into very many upright strips. One strip stands at some $x$. Its height is the value of the function there, $2x^2$. Its width is a tiny piece of the axis, called $dx$. So the area of one strip is
+
+$$ \text{height}\cdot\text{width}=2x^2\cdot dx
+
+The long sign $\int$ is an old letter S, for sum. The numbers 1 and 3 say where the strips begin and end. Read the whole thing as a sentence: “add up height times width for all thin strips from 1 to 3.” With a few wide strips this is a Riemann sum and only roughly right. With thinner and thinner strips it becomes exact, and the integral is the name for that exact number.
+
+The notation alone calculates nothing. For that you need the fundamental theorem: find **an** antiderivative $F$, put in the upper bound, put in the lower bound, subtract.
+
+$$ \int_1^32x^2\,dx=\left[\frac{2x^3}{3}\right]_1^3=\frac{54}{3}-\frac23=\frac{52}{3}\approx17.3
+
+Is that sensible? The height grows from 2 to 18 and the width is 2, so the area lies between 4 and 36. Good.
+
+**Where does the $\frac23$ come from?** The power rule backwards. The derivative of $x^3$ is $3x^2$. That is 3 times too much for $x^2$, so divide by 3. Then the factor 2 comes along for the ride. If you are ever unsure, differentiate your result: $\left(\frac{2x^3}{3}\right)'=2x^2$. It takes five seconds.
+
+?? Why “an” antiderivative and not “the” antiderivative?
+=> $\frac{2x^3}{3}+5$ has the same derivative. A constant would be added at the top bound and taken away again at the bottom bound, so you may use the simplest one, with 0.
+
+## Step 2. Below the axis: the integral gets a minus sign
+
+Now $y=\sin x$. From 0 to $\pi$ the curve lies above the axis:
+
+$$ \int_0^\pi\sin x\,dx=\left[-\cos x\right]_0^\pi=-(-1)-(-1)=2
+
+From $\pi$ to $2\pi$ it has the same shape, but it hangs below the axis:
+
+$$ \int_\pi^{2\pi}\sin x\,dx=\left[-\cos x\right]_\pi^{2\pi}=-1-1=-2
+
+A real area is never negative. Nobody buys a carpet of $-2$ square meters. The minus sign is a message about the **place**: 2 units of area, lying below the axis. It comes in by itself, because the “height” $\sin x$ of each strip is a negative number there, while the width $dx$ stays positive.
+
+And both together?
+
+$$ \int_0^{2\pi}\sin x\,dx=2-2=0
+
+The integral gives the **net area**: what lies above minus what lies below. A result of 0 doesn't mean that there is nothing. It means that both parts are equally large. A negative result means that more lies below than above.
+
+@fig net | The sine curve from 0 to 2π. The hump above the axis is marked plus 2, the equal hump below minus 2; the integral is 0, the area is 4.
+
+!! “integral” and “area” are two different questions. | “Find $\int_0^{2\pi}\sin x\,dx$”: 0. “Find the area between the curve and the axis from 0 to $2\pi$”: $2+2=4$. For the area, cut at the zeros and take each piece as positive.
+
+?? Without calculating: is $\int_0^{3\pi/2}\sin x\,dx$ positive, negative or 0? How large is it?
+=> The hump gives $+2$, half of the next one gives $-1$. Net: $+1$, positive.
+
+## Step 3. Between a curve and the axis: three kinds of questions
+
+The first practice set has three kinds. In all of them the work before the integral decides.
+
+**Kind 1: the bounds are in the picture.** The region between $y=10+3x-x^2$ and the $x$-axis is shaded from $-2$ to 5. The curve lies above the axis there, so nothing else is needed:
+
+$$ \int_{-2}^5(10+3x-x^2)\,dx=\left[10x+\frac{3x^2}{2}-\frac{x^3}{3}\right]_{-2}^5
+
+Top: $50+37.5-\frac{125}{3}$. Bottom: $-20+6+\frac83$. Take the difference in two groups, the simple numbers and the thirds: $87.5+14=101.5$ and $-\frac{125}{3}-\frac83=-\frac{133}{3}$. So the area is $101.5-44.33\ldots=\frac{343}{6}\approx57.2$.
+
+!! two minus signs at the lower bound. | The whole lower value gets a minus. Write it in brackets first: $-\left(-20+6+\frac83\right)=20-6-\frac83$. Most wrong answers in this set are lost exactly here.
+
+**Kind 2: find the zero yourself.** The region under $y=3+3\cos x$ in the first quadrant, bounded by the two axes. One bound is the $y$-axis, so $x=0$. The other is the first place where the curve comes down to the axis: $3+3\cos x=0$, $\cos x=-1$, $x=\pi$.
+
+$$ \int_0^\pi(3+3\cos x)\,dx=\left[3x+3\sin x\right]_0^\pi=3\pi+0-0=3\pi\approx9.42
+
+**Kind 3: the area is given, a bound is missing.** That is Step 9. It looks strange at first, but it is the same line, read from right to left.
+
+?? The region between $y=4+4\sin x$ and the two axes, up to the first zero with $x>0$?
+=> $\sin x=-1$ at $x=\frac{3\pi}{2}$. $\left[4x-4\cos x\right]_0^{3\pi/2}=6\pi-0-(0-4)=6\pi+4\approx22.8$
+
+## Step 4. Between two curves: why top minus bottom always works
+
+Let $f$ lie above $g$ from $a$ to $b$. The claim: the area between them is
+
+$$ A=\int_a^b\left(f(x)-g(x)\right)dx
+
+It doesn't matter where the $x$-axis is. Let's test this in three cases with straight lines, where you can check everything with school geometry. {cases} shows them.
+
+**Case 1: both above the axis.** $f=4$ and $g=x$ from 0 to 2. Under $f$ there are 8 units, under $g$ there are 2. The piece under $g$ doesn't belong to the region, so take it away: $8-2=6$.
+
+**Case 2: the axis runs between them.** $f=2$ and $g=-x$ from 0 to 2. The integral of $f$ is $4$. The integral of $g$ is $-2$, because $g$ lies below the axis. Both parts belong to the region, so you want $4+2$. The formula does it by itself: $4-(-2)=6$. Minus a negative number is plus.
+
+**Case 3: both below the axis.** $f=-1$ and $g=-4+x$ from 0 to 2. The integral of $f$ is $-2$ and the integral of $g$ is $-6$. The formula says $-2-(-6)=4$. In the picture: from the axis down to $g$ there are 6 units. The 2 units between the axis and $f$ are too much. $6-2=4$.
+
+@fig cases | Three regions between two lines from 0 to 2: both lines above the axis, the axis between them, and both lines below the axis; the areas are 6, 6 and 4.
+
+There is an even shorter reason. The strip at $x$ reaches from the height $g(x)$ up to the height $f(x)$. Its **length** is $f(x)-g(x)$. If you push both curves down by 5, both heights lose 5, and the difference stays what it was. The axis is only the place where the heights are counted from.
+
+@anim ud4l4_cases | **Watch it move: both curves slide down.** | A region between two curves moves from above the axis to below it; the two integrals change from plus to minus, their difference stays 3.67
+
+!! $f$ above $g$ is the condition, not “$f$ positive”. | You never need to ask whether a curve is above or below the $x$-axis. You only need to know which of the two is higher.
+
+?? From 1 to 4, $\int f=-3$ and $\int g=-11$, and $f$ is above $g$ everywhere. The area between them?
+=> $-3-(-11)=8$
+
+## Step 5. Two crossings: the bounds hide in the equation
 
 Region between $y=x^2-2x$ and $y=4-x^2$. Crossings: $-1$ and $2$. Top at $x=0$: $4$ against $0$, so $4-x^2$.
 
@@ -40,7 +130,51 @@ Here: $\frac26\cdot3^3=9$. This only works between the two crossings, and only f
 ?? The area between $y=x^2$ and $y=5x-4$? Use the check formula.
 => Zeros of $x^2-5x+4$: 1 and 4. $\frac16\cdot27=4.5$
 
-## Step 2. One crossing and a given bound
+**A longer one, with powers of 4.** The region between $y=x^4-3x^2+5$ and $y=x^2+2$ around the $y$-axis. In a picture the curves seem to meet at $x=-1$ and $x=1$. A picture is a guess, so **verify** it by putting the numbers in. At $x=1$: $1-3+5=3$ and $1+2=3$. Equal, so it is a real crossing. For $x=-1$ all powers are even, so the values are the same: 3 and 3.
+
+Which is on top between them? Test $x=0$: 5 against 2. So the curve with $x^4$ is on top.
+
+$$ A=\int_{-1}^1\left(x^4-3x^2+5-(x^2+2)\right)dx=\int_{-1}^1(x^4-4x^2+3)\,dx=\left[\frac{x^5}{5}-\frac{4x^3}{3}+3x\right]_{-1}^1
+
+At 1: $\frac15-\frac43+3$. At $-1$ every sign is turned: $-\frac15+\frac43-3$. After the subtraction each number appears twice:
+
+$$ A=2\left(\frac15-\frac43+3\right)=2\cdot\frac{3-20+45}{15}=\frac{56}{15}\approx3.73
+
+**What did we use?** All powers in $x^4-4x^2+3$ are even, so the right half is the mirror image of the left half. You could have written $2\int_0^1$ from the start and saved a whole line of minus signs, because the lower bound 0 gives 0.
+
+@fig quart | The curve y = x⁴ − 3x² + 5 above and the parabola y = x² + 2 below, with crossings at (−1, 3) and (1, 3); the region between them has the area 56/15.
+
+?? $\frac{2}{3}-\frac{7}{5}+4$ as one fraction?
+=> Denominator 15: $\frac{10-21+60}{15}=\frac{49}{15}$
+
+## Step 6. End points given: one test and you can start
+
+The second practice set gives you both curves **and** both end points. Then there is no equation to solve. But you must know which curve is on top, and you should be sure that they don't change places between the end points. One test value is enough if there is no crossing in between. Four exercises, thought aloud:
+
+**A parabola and a line.** $y=x^2-3x+2$ and $y=x+2$ from 1 to 3. Test $x=2$: the parabola gives 0, the line 4. Line on top. The difference is $x+2-(x^2-3x+2)=4x-x^2$. That is zero only at 0 and 4, both outside, so nothing changes in between.
+
+$$ \int_1^3(4x-x^2)\,dx=\left[2x^2-\frac{x^3}{3}\right]_1^3=(18-9)-\left(2-\frac13\right)=\frac{22}{3}
+
+**Two parabolas.** $y=x^2+6x$ and $y=2x^2+5$ from 1 to 4. Test $x=2$: 16 against 13. The difference is $-x^2+6x-5$, zero at 1 and 5. The curves meet exactly at the left end point; that does no harm.
+
+$$ \int_1^4(-x^2+6x-5)\,dx=\left[-\frac{x^3}{3}+3x^2-5x\right]_1^4=-21+45-15=9
+
+(Here I took each term separately: $-\frac{64-1}{3}=-21$, $3(16-1)=45$, $-5(4-1)=-15$. This is often shorter than two long brackets.)
+
+**A root and a line.** $y=\sqrt{x+4}$ and $y=x-3$ from 0 to 5. Test $x=0$: 2 against $-3$. At $x=5$: 3 against 2, still the same order.
+
+$$ \int_0^5\left((x+4)^{1/2}-x+3\right)dx=\left[\frac23(x+4)^{3/2}-\frac{x^2}{2}+3x\right]_0^5=\frac23(27-8)-12.5+15=\frac{91}{6}\approx15.2
+
+**A trigonometric curve and a line.** $y=\sin x$ and $y=\frac x\pi-3$ from $\pi$ to $2\pi$. The sine never goes below $-1$. The line climbs from $-2$ to $-1$. So the sine is on top, although both are below the axis nearly everywhere.
+
+$$ \int_\pi^{2\pi}\left(\sin x-\frac x\pi+3\right)dx=-2-\frac{4\pi^2-\pi^2}{2\pi}+3\pi=\frac{3\pi}{2}-2\approx2.71
+
+!! a negative result means the wrong order. | If you get $-9$ for an area and you made no slip, you took bottom minus top. The size is right. Say so and turn the sign, or, better, write the difference the other way round. But if the curves **cross** in between, the size is wrong too.
+
+?? $y=x^2$ and $y=x$ from 0 to 2. Is one integral enough?
+=> No. They cross at 1. From 0 to 1 the line is on top, from 1 to 2 the parabola: $\frac16+\frac56=1$.
+
+## Step 7. One crossing and a given bound
 
 Region between $y=3$, $y=\frac3x$ and $x=5$. Crossing: $\frac3x=3$, $x=1$. From 1 to 5 the line is on top.
 
@@ -51,7 +185,22 @@ $$ A=\int_1^5\left(3-\frac3x\right)dx=\left[3x-3\ln x\right]_1^5=(15-3\ln5)-3=12
 ?? Between $y=e^x$ and $y=x$ from 0 to 2?
 => $\left[e^x-\frac{x^2}{2}\right]_0^2=e^2-2-1=e^2-3\approx4.39$
 
-## Step 3. If the bottom changes
+**When the curves only touch.** The region between $y=x^2-x+7$, $y=3x+3$ and $x=5$. Set them equal: $x^2-4x+4=0$, so $(x-2)^2=0$. Only one solution, $x=2$. There the line is a tangent: it touches the parabola and doesn't go through. So the region begins at 2, as a very sharp corner, and ends at the wall $x=5$.
+
+$$ \int_2^5(x-2)^2\,dx=\left[\frac{(x-2)^3}{3}\right]_2^5=9
+
+**When the bound stands where a root begins.** The region between $y=\sqrt{x-1}$, $y=7-x$ and $x=1$. Crossing: $\sqrt{x-1}=7-x$. Squaring gives $x-1=49-14x+x^2$, so $x^2-15x+50=0$ and $x=5$ or $x=10$. Test both: at 5 it says $2=2$. At 10 it says $3=-3$, wrong. Squaring made up the second solution.
+
+$$ \int_1^5\left(7-x-\sqrt{x-1}\right)dx=\left[7x-\frac{x^2}{2}-\frac23(x-1)^{3/2}\right]_1^5=28-12-\frac{16}{3}=\frac{32}{3}
+
+**With a logarithm.** The region between $y=\frac6x$ and $y=7-x$. Times $x$: $6=7x-x^2$, so $(x-1)(x-6)=0$. Both corners come from the equation. Test $x=2$: 3 against 5, line on top.
+
+$$ \int_1^6\left(7-x-\frac6x\right)dx=35-\frac{35}{2}-6\ln6\approx6.75
+
+?? After squaring you get $x=3$ and $x=12$ for $\sqrt{x+13}=\ldots$ something. What must you always do?
+=> Put both back into the equation **with the root**. Squaring can invent solutions, it never loses any.
+
+## Step 8. When the top or the bottom changes
 
 Region between $y=\sqrt x$, $y=x-2$ and the $x$-axis. The corner points: $(0,0)$, $(2,0)$, and $\sqrt x=x-2$ at $x=4$. Up to $x=2$ the bottom is the axis, after it the line. So two integrals:
 
@@ -64,7 +213,24 @@ $$ \int_0^2\sqrt x\,dx+\int_2^4\left(\sqrt x-(x-2)\right)dx
 ?? The region between $y=\sqrt x$, $y=6-x$ and the $x$-axis?
 => Cut at 4: $\frac{16}{3}+\frac{2\cdot2}{2}=\frac{22}{3}$
 
-## Step 4. An unknown bound
+**The same with a changing top.** Look at the tent in {tent}. The floor is the curve $y=\frac{x^2}{8}$ the whole way. The left roof is $y=2x$, the right roof is $y=6-x$. The region is easy to see, but no single formula describes the roof. So divide the region into two regions.
+
+First the corners. The two roofs: $2x=6-x$, $x=2$, height 4. Left roof and floor: $2x=\frac{x^2}{8}$, $x=0$ (or 16, far away). Right roof and floor: $6-x=\frac{x^2}{8}$, $x=4$: $2=2$, right.
+
+$$ A_1=\int_0^2\left(2x-\frac{x^2}{8}\right)dx=\left[x^2-\frac{x^3}{24}\right]_0^2=4-\frac13=\frac{11}{3}
+
+$$ A_2=\int_2^4\left(6-x-\frac{x^2}{8}\right)dx=\left[6x-\frac{x^2}{2}-\frac{x^3}{24}\right]_2^4=12-6-\frac{56}{24}=\frac{11}{3}
+
+Together $\frac{22}{3}\approx7.33$. Both parts have the same area, by chance. Check with a triangle: the corners $(0,0)$, $(2,4)$, $(4,2)$ span a triangle with the area 6. The floor sags below the lowest side of it, so a bit more than 6 is right.
+
+@fig tent | A region with two roofs, y = 2x on the left and y = 6 − x on the right, and one floor y = x²/8; it is cut at x = 2 into two parts with the area 11/3 each.
+
+!! cut at the **x-value** where the rule changes. | Not at the height 4, not in the middle of the region. Ask at each $x$: which curve does my strip touch at the top, and which at the bottom? When one of the two answers changes, a new integral begins.
+
+?? Floor $y=0$, left roof $y=x^2$, right roof $y=2-x$. Where do you cut, and what is the area?
+=> $x^2=2-x$ at $x=1$. $\frac13+\frac12=\frac56$
+
+## Step 9. An unknown bound
 
 The region under $y=3\sqrt x$ from 0 to $k$ has the area 16. Find $k$.
 
@@ -79,26 +245,63 @@ $$ \int_0^k3\sqrt x\,dx=\left[2x^{3/2}\right]_0^k=2k^{3/2}=16\quad\Rightarrow\qu
 ?? Under $y=2x$ from 0 to $k$ the area is 25. $k$?
 => $k^2=25$, $k=5$
 
-## Step 5. With sine and cosine
+**When the curve doesn't start at 0.** The region under $y=\sqrt{x+2}$ from its zero to $x=k$ has the area $\frac{16}{3}$. The zero is at $x=-2$, so that is the lower bound, not 0.
+
+$$ \int_{-2}^k(x+2)^{1/2}\,dx=\frac23(k+2)^{3/2}=\frac{16}{3}\quad\Rightarrow\quad(k+2)^{3/2}=8\quad\Rightarrow\quad k+2=4\quad\Rightarrow\quad k=2
+
+Undo the operations from the outside to the inside: first the factor $\frac23$, then the exponent, last the $+2$. It is the same order as in “undo the outside first” for inverse functions.
+
+## Step 10. With sine and cosine
 
 Between two neighboring crossings of $y=1+\cos x$ and $y=1-\cos x$: $2\cos x=0$, $x=\frac\pi2$ and $\frac{3\pi}{2}$. Between them (test $x=\pi$) the second is on top: $\int_{\pi/2}^{3\pi/2}(-2\cos x)\,dx=\left[-2\sin x\right]_{\pi/2}^{3\pi/2}=2+2=4$.
 
-?? The area between $y=2+2\sin x$ and the two axes up to the first zero? (Zero at $\frac{3\pi}{2}$.)
-=> $\left[2x-2\cos x\right]_0^{3\pi/2}=3\pi+2$
+**Two waves that touch.** $y=\sin x$ and $y=2-\sin x$: equal when $\sin x=1$, so at $\frac\pi2$ and next at $\frac{5\pi}{2}$. Between these points $2-\sin x$ is on top everywhere.
 
-## Step 6. The practice sets
+$$ \int_{\pi/2}^{5\pi/2}(2-2\sin x)\,dx=\left[2x+2\cos x\right]_{\pi/2}^{5\pi/2}=4\pi
 
-- **Area between a curve and the x-axis:** given bounds, find the zero, find $k$.
-- **Area between two curves given end points:** top minus bottom, no equation to solve. Test one point.
-- **Area between two curves:** first the crossings.
+“Two consecutive points” in an exercise means exactly this: neighboring crossings, with no other between them. Any neighboring pair gives the same area, because the pattern repeats.
+
+?? Consecutive crossings of $y=\sin x$ and $y=\cos x$ with $x>0$, and the area between them?
+=> $\frac\pi4$ and $\frac{5\pi}{4}$. Sine on top: $\left[-\cos x-\sin x\right]_{\pi/4}^{5\pi/4}=\sqrt2+\sqrt2=2\sqrt2$
+
+## Step 11. Questions that come up
+
+**“Do I need to draw every time?”** A rough sketch, yes. Twenty seconds are enough: corners, and which curve is higher. It doesn't need to be pretty. It protects you from the two errors that a formula never shows: the wrong order and a missed cut.
+
+**“Can I always take the absolute value at the end?”** Only if the curves don't cross between the bounds. With a crossing, plus and minus have already been mixed, and no absolute value at the end can separate them again.
+
+**“Why does $dx$ stand outside the bracket?”** Because the width multiplies the whole length of the strip, top minus bottom. Without the bracket only the last term would have a $dx$.
+
+**“Which curve do I call $f$?”** It doesn't matter. The exercise may call the lower one $f$. Names don't decide, heights do.
+
+**“My answer is $\frac{44}{6}$ and the choice says $\frac{22}{3}$.”** Same number. Reduce at the end, and compare decimals if you are not sure: both are 7.33.
+
+**“How do I check a finished area quickly?”** Put a rectangle around the region and guess what part of it is filled. For the region in Step 6 with the area 9: it is 3 wide and at most 4 high, so 12 at most, and 9 of 12 is believable.
+
+| Slip | What it gives | Better |
+| --- | --- | --- |
+| bottom without brackets | $x+3-x^2+1$ | $x+3-(x^2+1)$ |
+| bounds are heights | $\int_{-2}^{7}$ from points $(1,-2)$, $(4,7)$ | first numbers: $\int_1^4$ |
+| both solutions after squaring | a region that is not there | test in the equation with the root |
+| one integral over a crossing | too small | cut at the crossing |
+
+## Step 12. The practice sets
+
+- **Area between a curve and the x-axis:** bounds in the picture, find the intercept, or solve for $k$ (Steps 3 and 9).
+- **Area between two curves given end points:** parabola and line, two parabolas, roots, trigonometric curves (Step 6). Test one point.
+- **Area between two curves:** two crossings (Step 5), one crossing and a bound (Step 7), logarithms and waves (Steps 7 and 10). First the crossings.
+
+The third set doesn't give you a picture. Make one.
 
 ## Summary
 
-1. Draw it. Mark the corners.
-2. Top minus bottom. Bottom in parentheses.
-3. Cut where the top or the bottom changes.
-4. Take triangles away without integrating.
-5. Quadratic between two crossings: $\frac{|q|}{6}(x_2-x_1)^3$ as a check.
+1. A strip is height times $dx$. The integral adds the strips and gives the **net** area.
+2. Draw it. Mark the corners, and verify them by putting them in.
+3. Top minus bottom, bottom in parentheses. Where the axis is doesn't matter.
+4. Cut where the top or the bottom changes.
+5. Take triangles away without integrating.
+6. Quadratic between two crossings: $\frac{|q|}{6}(x_2-x_1)^3$ as a check.
+7. Unknown bound: write the area with $k$, then undo from the outside.
 
 ## Check yourself
 
@@ -132,10 +335,25 @@ Between two neighboring crossings of $y=1+\cos x$ and $y=1-\cos x$: $2\cos x=0$,
 10. For which regions is **one** integral with top minus bottom enough? Choose all. (a) $y=x^2$ and $y=x$ (b) $y=\sqrt x$, $y=x-2$, $x$-axis (c) $y=e^x$, $y=1$, $x=2$ (d) $y=\frac1x$, $y=x$, $x$-axis, $x=3$
 => (a) and (c). In (b) the bottom changes, in (d) the top.
 
-11. Find the mistake. “$\int(x+3-x^2+1)\,dx$ for question 2.”
+11. $f$ is above $g$ from 2 to 6. $\int_2^6f\,dx=5$ and $\int_2^6g\,dx=-4$. The area between them?
+=> $5-(-4)=9$
+
+12. The area between $y=x^2+1$ and $y=2x-3$ from 0 to 3?
+=> The parabola is on top: $\int_0^3(x^2-2x+4)\,dx=9-9+12=12$
+
+13. The region under $y=\sqrt{x+1}$ from its zero to $x=k$ has the area 18. $k$?
+=> $\frac23(k+1)^{3/2}=18$, $(k+1)^{3/2}=27$, $k+1=9$, $k=8$
+
+14. Floor $y=0$, roofs $y=\sqrt x$ and $y=6-x$. Which cut, which area?
+=> Cut at 4. $\frac{16}{3}+2=\frac{22}{3}$
+
+15. Find the mistake. “$\int(x+3-x^2+1)\,dx$ for question 2.”
 => The bottom needs parentheses: $x+3-(x^2+1)=x+2-x^2$.
 
-12. **Mixed review (unit 4, lesson 1).** The average height of $y=6x-x^2$ over $[0,6]$?
+16. Find the mistake. “The area between $y=\cos x$ and the $x$-axis from 0 to $\pi$ is $\int_0^\pi\cos x\,dx=0$.”
+=> That is the net area. The area is $1+1=2$, with a cut at $\frac\pi2$.
+
+17. **Mixed review (unit 4, lesson 1).** The average height of $y=6x-x^2$ over $[0,6]$?
 => $\frac{36}{6}=6$
 
-**Ready for the practice sets?** The exercises are **Area between a curve and the x-axis**, **Area between two curves given end points** and **Area between two curves**. If questions 1 to 7 went well, go ahead.
+**Ready for the practice sets?** The exercises are **Area between a curve and the x-axis**, **Area between two curves given end points** and **Area between two curves**. If questions 1 to 7, 12 and 13 went well, go ahead.

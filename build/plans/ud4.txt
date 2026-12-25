@@ -2,86 +2,86 @@ unit: What an integral can do: averages, motion, amounts, areas, volumes and len
 use: The average drug level, a total number of cases, the area under a normal curve, the length of a path through data.
 care: Draw first. Almost every mistake in this unit is made before the integral is written.
 @d4-1
-can: calculate an average value | find the place where a function has its average | combine the averages of parts
+can: calculate an average value | find the place where a function has its average | combine the averages of parts | tell the average value from the average change
 need: c8-1: the first pass | d1-6: definite integrals
-go: O S1 V1~ V2~ S2 V3 S3 S4 S5 P1 C
+go: O S1 V1~ S2 V2~ S3 P1 S4 V3 S5 S6 S7 S8 S9 S10 S11 S12 C
 slip: Divide by the width of the interval, not by the number 2.
 done: you find the average of a function made of two parts without adding the averages.
 @d4-2
-can: tell displacement, position and distance apart | find the turns | get from acceleration to position
+can: tell displacement, position and distance apart | find the turns | get from acceleration to position | say when something gets faster
 need: c8-2: the first pass | d4-1: averages
-go: O S1 V1~ V2~ V3 S2 V4 P1 / S3 S4 V5~ S5 S6 P2 P3 C
+go: O S1 S2 V1~ S3 S4 V2~ S5 V3 S6 S7 V4 P3 S8 V5~ S9 S10 P1 S11 S12 P2 C
 slip: Distance needs the absolute value. Cut at every zero of v.
 done: you give displacement and distance for a velocity with two turns.
 @d4-3
 can: put an integral into a sentence with units | solve a question with "in" and "out" | tell a rate from an amount
 need: c8-3: the first pass | d3-1: rates in words
-go: O S1 V1~ V2 V3 S2 P1 P2 / S3 V4 V5 S4 S5 P3 P4 C
+go: O S1 V1~ S2 V2 S3 S4 V4 S5 V5 S6 S7 S8 V3 P1 P2 S9 S10 S11 P3 P4 C
 slip: The integral of a rate is a change, not the amount itself.
 done: you read an integral aloud with its bounds, its amount and its unit.
 @d4-4
 can: find bounds from crossings | cut a region where the bottom changes | find an unknown bound
 need: c8-4: the first pass | c1-3: solving equations with graphs
-go: O S1 V1~ V2~ V3 S2 V4 P1 P2 / S3 V5 S4 S5 S6 P3 C
+go: O S1 V1~ S2 V2~ S3 S4 V3 S5 V4 S6 P2 S7 S8 V5 S9 P1 S10 P3 S11 S12 C
 slip: The minus goes to every term of the lower function.
 done: you find the area of a region that needs two integrals.
 @d4-5
 can: write an area with lying strips | solve for x | choose the easier direction
 need: c8-5: the first pass | d4-4: areas with upright strips
-go: O S1 V1 S2 S3 V2 S4 S5 P1 C
+go: O S1 V1 S2 S3 S4 V2 S5 S6 S7 S8 P1 S9 C
 slip: Right minus left, and bounds on the y-axis.
 done: you explain why a region needs two upright integrals but only one lying one.
 @d4-6
-can: find all crossings | calculate the area of several pieces | use symmetry
+can: find all crossings | calculate the area of several pieces | use symmetry | use bounds that are not crossings
 need: c8-6: the first pass | d4-4: area between curves
-go: O S1 S2 S3 S4 S5 P1 C
+go: O S1 S2 S3 S4 S5 S6 S7 S8 S9 P1 S10 C
 slip: Without cutting, the pieces cancel.
 done: you find an area with three crossings in one go.
 @d4-7
 can: turn a sentence about slices into an integral | use rectangles with a given height | cut perpendicular to y
 need: c8-7: the first pass | d4-4: upright strips | d4-5: lying strips
-go: O S1 V1~ V2 S2 S3 P1 / S4 V3 S5 S6 P2 C
+go: O S1 V1~ S2 S3 S4 V2 S5 S6 S7 V3 S8 S9 P1 P2 S10 S11 C
 slip: Square the length of the strip, not each function by itself.
 done: you write the integral for squares in both directions over the same base.
 @d4-8
 can: write the area of a triangle or half circle with its base | use one integral for several shapes | find the strip for a circle, an ellipse or a triangle
 need: c8-8: the first pass | d4-7: slices with squares
-go: O S1 V1~ S2 V2 S3 S4 S5 P1 C
+go: O S1 V1~ S2 V2 S3 S4 S5 S6 P1 S7 S8 S9 S10 C
 slip: The base is the diameter. The radius is half of it.
 done: you get from the squares to all other shapes by one factor.
 @d4-9
 can: turn a region around the x-axis or the y-axis | derive the formulas for ball and cone | calculate an endless solid
 need: c8-9: the first pass | d2-7: improper integrals
-go: O S1 V1~ V2~ S2 S3 V3 S4 S5 P1 C
+go: O S1 V1~ S2 V2~ S3 S4 V3 S5 S6 S7 P1 S8 S9 S10 C
 slip: Square the function first, then integrate. And keep the π.
 done: you show where the 1/3 of a cone comes from.
 @d4-10
 can: find the radius for any horizontal or vertical axis | use lines on the other side of 0 | check the radius at one end
 need: c8-10: the first pass | d4-9: discs | d2-5: integration by parts
-go: O S1 V1~ S2 V2 S3 V3~ S4 P1 C
+go: O S1 S2 V1~ S3 S4 S5 V2 V3~ S6 S7 S8 S9 P1 S10 S11 C
 slip: Larger minus smaller. Minus a negative axis is plus.
 done: you write the radius for x = −2 without a mistake in the sign.
 @d4-11
 can: tell the far curve from the near one | write a ring integral around both axes | explain why the squares are subtracted, not the radii
 need: c8-11: the first pass | d4-9: discs
-go: O S1 V1 V2~ S2 S3 S4 P1 C
+go: O S1 V1 S2 V2~ S3 S4 S5 S6 S7 P1 S8 S9 S10 C
 slip: Square each radius by itself, then subtract.
 done: you explain why the ball with a hole always keeps the same volume.
 @d4-12
 can: write both radii for any axis | decide which curve is far | check a volume without an integral
 need: c8-12: the first pass | d4-10: other axes | d4-11: rings
-go: O S1 V1~ V2~ S2 S3 / V3 V4 S4 S5 P1 C
+go: O S1 V1~ S2 V2~ S3 V3 V4 S4 S5 S6 S7 P1 S8 S9 S10 C
 slip: If the axis is above, the lower curve is the far one.
 done: you write R and r for one region and four axes.
 @d4-13
 can: explain the length formula with Pythagoras | set up a length | calculate the ones that work out
 need: d1-13: the chain rule backward | derivatives of all basic functions | the distance formula
-go: O S1 V1 S2 S3 P1 / S4 V2 S5 V3 S6 S7 C
+go: O S1 S2 V1 S3 V2 S4 S5 S6 V3 S7 S8 S9 P1 S10 S11 C
 slip: The derivative is squared, and there is a 1 under the root.
 done: you write the length integral for a product like x² ln x in three lines.
 @d4-14
 can: write one correct expression for each kind of question | use the calculator for zeros and integrals | judge a result
 need: all lessons of this unit | a graphing calculator or Desmos
-go: O S1 S2 S3 S4 S5 S6 S7 P1 C
+go: O S1 S2 S3 S4 S5 S6 S7 S8 P1 S9 C
 slip: Radians, and rounding only at the end.
 done: you write the expression on paper before you touch the calculator.

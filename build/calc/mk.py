@@ -21,6 +21,8 @@ def build(key):
             if m[1] in num: return f'Figure {num[m[1]]}'
             raise SystemExit(f'{key}: unknown figure {{{m[1]}}}')
         return ''.join(s if s.startswith('$') else re.sub(r'\{([a-z][\w-]*)\}',f,s) for s in re.split(r'((?<!\\)\$[^$]+\$)',t))
+    lone=[i+1 for i in range(1,len(L)-1) if L[i].startswith('|') and not L[i-1].startswith('|') and not L[i+1].startswith('|')]
+    if lone: raise SystemExit(f'{key}: a table row on its own, line {lone}')
     out=[f'# {L[0]}','','']; i=1
     def formula(i):
         t=[]

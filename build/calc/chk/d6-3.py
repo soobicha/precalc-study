@@ -2,3 +2,7 @@ s_=lambda f,N,a=1:sum(f(Rational(k)) for k in range(a,N+1)); n=Symbol("n",positi
 lim((2*n+1)/(5*n),oo,Rational(2,5)); lim(n/(n+7),oo,1); lim((n+1)/n**3,oo,0); lim(3*n**2/(n**2+1),oo,3); lim(3*n/(n**2+1),oo,0); lim(5**(1/n),oo,1); lim(cos(1/n),oo,1); lim(sin(1/n),oo,0); lim((1+1/n)**n,oo,E); lim((n**2+1)/n**3,oo,0); lim(4*n/sqrt(n**2+1),oo,4)
 lim((6*n**2-n)/(2*n**2+9),oo,3); lim((n+4)/(n**2*(n+1)),oo,0); lim(7**(-1/n),oo,1); lim(log((n+1)/n),oo,0); eq(gammasimp(factorial(n+2)/factorial(n)),(n+1)*(n+2)); eq(Rational(3,4)/(1-Rational(1,4)),1)
 near(s_(lambda k:(2*k+1)/(5*k),1000).evalf(),400,1e-2)
+eq(limit((5*x**3-2*x)/(4-6*x**3),x,oo),-Rational(5,6)); eq(limit((3*x+1)*(x+2)/(2*x+5)**2,x,oo),Rational(3,4)); near(log(10**6)+.5772,14.39,1e-3); near(factorial(20)/25.**10,25510,1e-3); near(factorial(40)/25.**20,8.97e19,1e-2); near(24/625.,.0384,1e-6); near(720/25.**3,.04608,1e-6); eq(limit(sqrt(x**2+3*x)-x,x,oo),Rational(3,2)); eq(limit((x+1)**2*(4*x-1)/((2*x+3)*(x**2+5)),x,oo),2); eq(limit(log((3*x+1)/(x+2)),x,oo),log(3)); near(5000/6.,833.3,1e-3)
+eq(limit((5*x+1)*(x+3)/((x+1)*(2*x+7)),x,oo),Rational(5,2))
+near(5-(1/2.+1/3.+1/4.+1/5.+1/6.),3.55,1e-9); near(10-sum(1/k for k in range(2,12)),7.98,1e-3); near(100-sum(1/k for k in range(2,102)),95.80,5e-3); near(100**.01,1.047,1e-3); near(1000**.001,1.007,1e-3); near(100*sin(.01),.99998,1e-5)
+near((4-.3)-(4-3/9.),.0333,1e-4); near(3/9900.,.0003,1e-5)

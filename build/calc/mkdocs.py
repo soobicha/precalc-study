@@ -5,10 +5,10 @@ long fraction formulas at the end of a line get a displayed line of their own (f
 import re,sys,os,json,glob
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); APP='https://soobicha.github.io/precalc-study/'
 # ---------- TeX -> tree ----------
-SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β','Phi':'Φ','varphi':'φ','Sigma':'Σ','rho':'ρ','gamma':'γ','omega':'ω','tau':'τ','nabla':'∇','partial':'∂','phi':'φ','kappa':'κ','imath':'ı','jmath':'ȷ','Vert':'‖','prime':'′','_':'_'}
+SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β','Phi':'Φ','varphi':'φ','Sigma':'Σ','rho':'ρ','gamma':'γ','omega':'ω','tau':'τ','nabla':'∇','partial':'∂','phi':'φ','kappa':'κ','imath':'ı','jmath':'ȷ','Vert':'‖','prime':'′','nu':'ν','lVert':'‖','rVert':'‖','eta':'η','chi':'χ','_':'_'}
 BIN={'cdot':'·','pm':'±','mp':'∓','times':'×','div':'÷','cup':'∪','cap':'∩','circ':'∘'}
 REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','longrightarrow':'→','ll':'≪','gg':'≫','mapsto':'↦','in':'∈'}
-FN='sin cos tan sec csc cot arcsin arccos arctan ln log max min det'.split()
+FN='cosh sinh tanh sin cos tan sec csc cot arcsin arccos arctan ln log max min det'.split()
 def tok(s): return re.findall(r'\\(?:[a-zA-Z]+|.)|\{,\}|\d+(?:(?:\.|\{,\})\d+)*|\.\d+|\s+|.',s)
 class P:
     def __init__(s,t): s.t=tok(t); s.i=0
@@ -51,7 +51,7 @@ class P:
                 r=None
                 if s.peek()=='[': s.i+=1; r=s.nodes(']')
                 return N('sqrt',a=s.group(),r=r)
-            if c in('text','mathrm'): return N('text',s.raw())
+            if c in('text','mathrm','texttt'): return N('text',s.raw())
             if c in('hat','dot','bar','vec'):
                 g=s.group(); t=g[0]['t']+{'hat':'\u0302','dot':'\u0307','bar':'\u0304','vec':'\u20d7'}[c]; return N('ord',{'ı\u0302':'î','ȷ\u0302':'ĵ','ı\u20d7':'i\u20d7'}.get(t,t),it=1)
             if c=='operatorname': return N('fn',s.raw())
@@ -241,7 +241,7 @@ def big(t):  # better on a line of its own: a fraction in a fraction, a long fra
 def T(s,m): return {'type':'text','text':s,**({'marks':m} if m else {})}
 M={'b':{'type':'bold'},'i':{'type':'italic'}}
 def inline(s,bold=False,ital=False):
-    o=[]
+    o=[]; s=re.sub(r'\$\\texttt\{([^{}$]*)\}\$',r'`\1`',s)
     for x in re.split(r'(`[^`]+`|(?<!\\)\$[^$\n]+\$|\*\*.+?\*\*|(?<![\w*])\*[^*\s](?:[^*]*[^*\s])?\*(?![\w*])|\[[^\]]+\]\([^)\s]+\))',s):
         if not x: continue
         if x[0]=='`' and len(x)>2: o.append(T(x[1:-1],[{'type':'code'}]))

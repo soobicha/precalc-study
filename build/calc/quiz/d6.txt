@@ -146,13 +146,13 @@ A 19
 = $N+1\ge20$, so $N=19$
 ! ok(1/20**2<=.0025<1/19**2)
 ? Over or under?
-$\sum\limits_{n=1}^\infty\dfrac{(-1)^{n+1}}{n^3}$ is approximated by its first 9 terms. What is true? Choose all.
+$\sum\limits_{n=1}^\infty\dfrac{(-1)^{n+1}}{n^4}$ is approximated by its first 7 terms. What is true? Choose all.
 + The first missing term is negative.
 + The approximation is an overestimate.
 - The approximation is an underestimate.
-+ The error is at most $0.001$.
-* Sign of the 10th term?
-= 10th term: $-\frac{1}{1000}$. The true value is smaller.
++ The error is at most $0.00025$.
+* Sign of the 8th term?
+= 8th term: $-\frac{1}{8^4}=-\frac{1}{4096}\approx-0.00024$. The true value is smaller.
 ? Taylor from a function
 $f(x)=(1+x)^{-3}$. What is the Maclaurin polynomial of degree 2?
 + $1-3x+6x^2$
@@ -358,11 +358,11 @@ A 2/3
 = Only $\frac23$ stays.
 ! eq(apart(2/((x+2)*(x+3)),x),2/(x+2)-2/(x+3))
 ? Epsilon
-$a_n=\dfrac{5n+1}{n}$ has the limit 5. For $\varepsilon=0.02$, which $M$ is the smallest one that works for all $n>M$?
-+ 50
-- 5
+$a_n=\dfrac{7n+3}{n}$ has the limit 7. For $\varepsilon=0.05$, which $M$ is the smallest one that works for all $n>M$?
++ 60
+- 7
 - 20
-- 250
-* $\lvert a_n-5\rvert=\frac1n$
-= $\frac1n<0.02$ exactly for $n>50$
-! eq(simplify((5*x+1)/x-5),1/x)
+- 150
+* $\lvert a_n-7\rvert=\frac3n$
+= $\frac3n<0.05$ exactly for $n>60$
+! eq(simplify((7*x+3)/x-7),3/x); near(3/60.,.05,1e-9)

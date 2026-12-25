@@ -1,5 +1,5 @@
 Calculus 2, unit 1, lesson 13 from scratch: the proof, told so that you can repeat it
-Two videos, one theorem, two parts. You don't need the proof to calculate. But unit 6 of this course is full of arguments of the same kind: “it is squeezed between two things that go to the same place”. So this is the training ground. The goal: you can tell the proof in five sentences.
+Two videos, one theorem, two parts. You don't need the proof to calculate. But unit 6 of this course is full of arguments of the same kind: “it is squeezed between two things that go to the same place”. So this is the training ground. The goal: you can tell the proof in five sentences, and you know at every sentence which earlier fact it uses.
 
 The one idea behind the whole lesson: **a thin strip is at least as large as the lowest rectangle and at most as large as the highest. When the strip gets thinner, both rectangles go to the height $f(x)$.**
 
@@ -29,18 +29,49 @@ The one idea behind the whole lesson: **a thin strip is at least as large as the
 
 **Part 2.** $F$ is any antiderivative of $f$. Then $\int_a^bf(x)\,dx=F(b)-F(a)$.
 
-Part 1 says: every continuous function has an antiderivative. Part 2 says: with it you can calculate areas. We prove part 1, and part 2 follows in three lines.
+Forget for a moment that you have used both for weeks. Before the proof, the integral sign means only one thing: **the area under the curve**, the limit of Riemann sums. Nothing in this definition speaks about derivatives. That is why the theorem is a surprise. It says that two ideas that were invented for different questions (slopes and areas) are one idea.
+
+Part 1 says: every continuous function has an antiderivative. Part 2 says: with it you can calculate areas. We prove part 1, and part 2 follows in three lines. At the end you see a second road to part 2, through a car and its speed.
+
+**What you may use and what you may not.** A proof is a chain. Each link must be something you already know. Here they are:
+
+| allowed | from |
+| --- | --- |
+| the integral is the limit of sums of strips | lesson 5 |
+| areas can be cut and put together | lesson 8 |
+| the derivative is the limit of $\frac{g(x+h)-g(x)}{h}$ | Calculus 1 |
+| squeeze | Calculus 1 |
+| mean value theorem | Calculus 1 |
+
+Not allowed: “an integral is found with the antiderivative”. That is what we want to show. Whoever uses it runs in a circle.
 
 ?? Which part do you use for $\int_1^32x\,dx=9-1$? And which for $\frac{d}{dx}\int_1^x2t\,dt=2x$?
 => First part 2, then part 1.
 
 ## Step 2. The strip
 
-Start with the definition:
+$g(x)$ is the area from $a$ to $x$. We want its derivative. We know no rule for it, so we take the definition:
 
-$$ g'(x)=\lim_{h\to0}\frac{g(x+h)-g(x)}{h}=\lim_{h\to0}\frac1h\int_x^{x+h}f(t)\,dt
+$$ g'(x)=\lim_{h\to0}\frac{g(x+h)-g(x)}{h}
 
-The integral is the thin strip in {squeeze}. So the question is: strip divided by width, where does it go?
+What is on top?
+
+- $g(x+h)$ is the area from $a$ to $x+h$, the large one.
+- $g(x)$ is the area from $a$ to $x$, the small one.
+- The difference is what the large one has more: the area from $x$ to $x+h$.
+
+In symbols, by the rule for pieces from lesson 8:
+
+$$ g'(x)=\lim_{h\to0}\frac1h\int_x^{x+h}f(t)\,dt
+
+@fig diff | Three pictures. The area from a to x + h, minus the area from a to x, leaves the strip from x to x + h.
+
+{diff} shows the subtraction. The rest is the thin strip in {squeeze}. So the question is: strip divided by width, where does it go? Area divided by width is a **height**, a kind of mean height of the strip. We expect $f(x)$. Now we have to show it.
+
+**Why is this a surprise?** Before, areas and slopes were two separate worlds. An area is found by adding many thin strips. A slope is found by dividing two tiny differences. In the line above both meet: the tiny difference **is** one thin strip. The proof needs nothing more than a good look at this strip.
+
+?? $f(t)=6$ everywhere. What is the strip divided by $h$?
+=> $\frac{6h}{h}=6$, for every $h$. For a constant function the proof is finished here.
 
 ## Step 3. The squeeze
 
@@ -54,7 +85,20 @@ $$ m\le\frac1h\int_x^{x+h}f(t)\,dt\le M
 
 Now $h\to0$. The strip shrinks to the place $x$. Because $f$ is continuous, the lowest and the highest height both go to $f(x)$. The middle is caught. So $g'(x)=f(x)$.
 
+**Go through it with one function.** $f(t)=t^2+1$, $x=1$, $h=0.1$.
+
+1. The function rises, so the lowest height is on the left: $m=f(1)=2$. The highest is on the right: $M=f(1.1)=2.21$.
+2. Low rectangle: $2\cdot0.1=0.2$. High rectangle: $2.21\cdot0.1=0.221$.
+3. The true strip: $\left[\frac{t^3}{3}+t\right]_1^{1.1}=0.2103$. It lies between them.
+4. Divided by 0.1: $2\le2.103\le2.21$.
+
+Make $h$ smaller. The lower number stays 2, the upper number falls to 2. For what is between them there is no other place to go.
+
 @anim ud1l13_squeeze | **Watch it move: the strip gets thinner, m and M meet.** | Under f(t) = t² + 1 the strip from 1 to 1 + h gets thinner; m stays 2, M falls from 5 to 2.02 and the mean height falls from 3.33 to 2.01
+
+**And with a falling function.** $f(t)=\frac{12}{t}$ at $x=2$, $h=0.5$. Now the highest height is on the left: $M=f(2)=6$, and the lowest on the right: $m=f(2.5)=4.8$. So the strip divided by $h$ lies between $4.8$ and 6. With $h=0.1$: between $5.714$ and 6. With $h=0.01$: between $5.970$ and 6. Both go to 6, which is $f(2)$. For a falling function the two ends change their parts, the rest of the proof stays word for word.
+
+**If $f$ goes up and down inside the strip,** $m$ and $M$ lie somewhere in the middle. Doesn't matter: a continuous function on a closed piece always has a lowest and a highest value (the extreme value theorem), and for small $h$ both places are close to $x$.
 
 Numbers for $f(t)=t^2+1$ at $x=1$, where $f(1)=2$:
 
@@ -66,21 +110,73 @@ Numbers for $f(t)=t^2+1$ at $x=1$, where $f(1)=2$:
 
 !! for $h<0$. | The strip then lies to the left of $x$. Dividing by a negative number turns the signs of the inequality, but the integral from right to left turns them again. The result is the same.
 
+**The squeeze gets tight.** The same $f(t)=t^2+1$ at $x=1$, where $f(1)=2$, with smaller and smaller $h$:
+
+| $h$ | lowest $m$ | area of the strip divided by $h$ | highest $M$ |
+| --- | --- | --- | --- |
+| $1$ | $2$ | $3.3333$ | $5$ |
+| $0.1$ | $2$ | $2.1033$ | $2.21$ |
+| $0.01$ | $2$ | $2.0100$ | $2.0201$ |
+| $-0.1$ | $1.81$ | $1.9033$ | $2$ |
+
+The middle column is the difference quotient of $g$. It has no choice: $m$ and $M$ both go to 2, so it goes to 2. In the last row $h$ is negative: the edge moves to the left, both the area and the width change their sign, and the quotient is again between the lowest and the highest height.
+
 ?? Where exactly did we need that $f$ is continuous?
 => Twice: so that $m$ and $M$ exist, and so that both go to $f(x)$.
 
-## Step 4. What if f has a jump?
+**Why does $M$ go to $f(x)$?** This is the heart. “Continuous at $x$” means: if $t$ is close to $x$, then $f(t)$ is close to $f(x)$. In the strip every $t$ is at most $h$ away from $x$. So all heights in the strip are close to $f(x)$, the lowest and the highest too. When $h\to0$, “close” becomes as close as you like.
+
+**The sentence with $\varepsilon$, for the curious.** You want $M$ to be closer to $f(x)$ than some small number $\varepsilon$. Continuity promises: there's a small distance $\delta$, so that $f(t)$ is within $\varepsilon$ of $f(x)$ as soon as $t$ is within $\delta$ of $x$. So take $h<\delta$. Then **every** height in the strip is within $\varepsilon$, also the lowest and the highest. That's the whole argument, and you'll read sentences of this kind in every math paper.
+
+## Step 4. The same idea with a mean height
+
+The video tells it a little differently. It uses the **mean value theorem for integrals**: a continuous function takes its mean height somewhere. In our strip there is a place $c$ between $x$ and $x+h$ with
+
+$$ f(c)=\frac1h\int_x^{x+h}f(t)\,dt
+
+In a picture: the rectangle with the height $f(c)$ and the width $h$ has exactly the area of the strip. What sticks out above on one side fills the gap on the other.
+
+@fig mean | A strip under a curve from x to x + h. A rectangle with height f(c) has the same area: the part above the curve on the left equals the part missing on the right.
+
+Now the derivative is $g'(x)=\lim_{h\to0}f(c)$. Where does $c$ go? It is caught between two places:
+
+$$ x\le c\le x+h
+
+For $h\to0$ the left side stays $x$ and the right side goes to $x$. By the squeeze theorem $c\to x$. And because $f$ is continuous, $f(c)\to f(x)$. Finished.
+
+@anim ud1l13_mean | **Watch it move: the place c walks to x.** | The strip gets thinner from h = 2 to h = 0.1; the rectangle of equal area has its height at c, and c goes from 2.08 to 1.05
+
+**With numbers.** $f(t)=t^2+1$ again, $x=1$. For $h=1$ the mean height of the strip is $\frac{10}{3}$. Where is $t^2+1=\frac{10}{3}$? At $c=\sqrt{\frac73}\approx1.53$. For $h=0.1$: mean height 2.1033, $c\approx1.050$. For $h=0.01$: $c\approx1.005$. You see $c$ walk to 1, about in the middle of the strip each time.
+
+| | Step 3 | Step 4 |
+| --- | --- | --- |
+| what is squeezed | the height, between $m$ and $M$ | the place $c$, between $x$ and $x+h$ |
+| what is used | lowest and highest value exist | a mean height is really taken |
+| where continuity helps | $m$ and $M$ go to $f(x)$ | $f(c)$ goes to $f(x)$ |
+
+**Where is $c$ exactly?** For $f(t)=t^2+1$ and $h=1$ you can calculate it: $c^2+1=\frac{10}{3}$, so $c=\sqrt{\frac73}\approx1.53$. For $h=0.1$: $c^2+1=2.1033$, so $c\approx1.050$. For $h=0.01$: $c\approx1.005$. It is always near the middle of the strip, and it runs to 1 together with the strip.
+
+Both are complete. Choose the one that you can retell.
+
+!! $c$ is not a fixed number. | For every $h$ there is another $c$. It depends on $h$. That is why you must say where it goes when $h\to0$.
+
+?? $f(t)=2t$, strip from 3 to $3+h$. At which $c$ is the mean height taken?
+=> The mean height is $6+h$. $2c=6+h$ gives $c=3+\frac h2$, the middle of the strip. It goes to 3.
+
+## Step 5. What if f has a jump?
 
 Let $f$ be 1 for $t<2$ and 3 for $t\ge2$. The area function still exists. But at 2 it has a corner: slope 1 from the left, slope 3 from the right. There $g'(2)$ does not exist.
 
 @fig corner | Left a step function that jumps from 1 to 3 at t = 2. Right its area function: a line with slope 1, then from the point (2, 2) a line with slope 3. At 2 it has a corner.
+
+**The numbers at the corner.** $g(x)=\int_0^xf\,dt$. For $x\le2$: $g(x)=x$. For $x\ge2$: $g(x)=2+3(x-2)$. The strip to the right of 2 divided by $h$: 3. The strip to the left: 1. Two different limits, so there's no derivative at 2. On each side of 2 the theorem works without a problem, since $f$ is continuous there.
 
 So the condition “continuous” is not decoration.
 
 ?? $f$ jumps at one point. Is $g$ continuous there?
 => Yes. A strip of width $h$ has an area near 0, so $g$ doesn't jump. It only has a corner.
 
-## Step 5. Part 2 in three lines
+## Step 6. Part 2 in three lines
 
 1. $g(x)=\int_a^xf(t)\,dt$ is an antiderivative, by part 1. $F$ is another one. So $F(x)=g(x)+C$.
 2. $F(b)-F(a)=\left(g(b)+C\right)-\left(g(a)+C\right)=g(b)-g(a)$.
@@ -90,8 +186,127 @@ So the condition “continuous” is not decoration.
 
 Five sentences for the whole proof: The change of $g$ is a strip. The strip lies between two rectangles. Divided by the width it lies between $m$ and $M$. For thin strips both go to $f(x)$. And any other antiderivative differs only by a constant, which cancels.
 
+**With real functions.** $f(t)=2t$ and $a=1$. Then $g(x)=\int_1^x2t\,dt=x^2-1$. Another antiderivative is $F(x)=x^2+4$. They differ by 5 everywhere. $g(3)=8$, and that is the area from 1 to 3. $F(3)-F(1)=13-5=8$. The same.
+
+**The same with another starting point.** Take $a=3$ and $f(t)=2t$: $g(x)=x^2-9$. And $F(x)=x^2+100$. $C=109$. From 3 to 5: $F(5)-F(3)=125-109=16$, and $g(5)=25-9=16$. The large constant came and went.
+
+Line 3 is short, but important. $g$ is the one antiderivative that starts with 0 at $a$. Its value at $b$ is already the area. Every other $F$ starts at some other height, $F(a)$, and this start must be subtracted.
+
+**Three antiderivatives, one answer.** For $\int_1^4 2t\,dt$:
+
+| $F(x)$ | $F(4)$ | $F(1)$ | difference |
+| --- | --- | --- | --- |
+| $x^2$ | $16$ | $1$ | $15$ |
+| $x^2-1$ | $15$ | $0$ | $15$ |
+| $x^2+100$ | $116$ | $101$ | $15$ |
+
+The second row is the special one that is 0 at the start: it is the area function itself. For the others the constant is added twice and leaves again. That's all of step 2 and step 3 of the proof, in numbers.
+
 ?? Why is step 1 allowed: how do you know that $F$ and $g$ differ only by a constant?
 => Their difference has derivative $f-f=0$. By the mean value theorem a function with derivative 0 on an interval is constant.
+
+## Step 7. A second road: a car
+
+The second video proves part 2 without any strip and squeeze. It uses a car.
+
+$s(t)$ is the position of the car on a straight road. The velocity is $v(t)=s'(t)$. **How far does the car get between the times $a$ and $b$?** There are two ways to answer.
+
+**First way: look at the positions.** At the end minus at the start:
+
+$$ \text{change of position}=s(b)-s(a)
+
+**Second way: collect from the velocity.** Cut the time from $a$ to $b$ into $n$ small pieces of length $\Delta t=\frac{b-a}{n}$. In one small piece the velocity hardly changes. So in this piece the car gets about $v(t)\cdot\Delta t$ further. That is a thin rectangle under the graph of $v$. Add all pieces: a Riemann sum. With $n\to\infty$ the sum becomes exact, and it becomes the integral:
+
+$$ \text{change of position}=\lim_{n\to\infty}\sum_{i=1}^{n}v(t_{i-1})\,\Delta t=\int_a^bv(t)\,dt
+
+Both ways answer the same question. So both results must be equal:
+
+$$ \int_a^bv(t)\,dt=s(b)-s(a)
+
+$v$ is any continuous function and $s$ any antiderivative of it. Write $f$ and $F$ instead, and this is part 2.
+
+@fig car | Left the position s(t) = t² with the climb from 1 to 9 between t = 1 and t = 3. Right the velocity v(t) = 2t with three thin rectangles under it and the area 8.
+
+**With numbers.** $s(t)=t^2$ from $t=1$ to $t=3$ ({car}). Positions: $9-1=8$. Velocity $v(t)=2t$. With four pieces of length 0.5, left heights 2, 3, 4, 5: $0.5\cdot14=7$. With 40 pieces: 7.9. In the limit 8.
+
+| Pieces | sum of rectangles | missing |
+| --- | --- | --- |
+| 4 | 7 | 1 |
+| 40 | 7.9 | 0.1 |
+| 400 | 7.99 | 0.01 |
+
+**Watch the sums get better.** For $v(t)=2t$ from 1 to 3, with left ends:
+
+| pieces | $\Delta t$ | sum of $v\,\Delta t$ | missing |
+| --- | --- | --- | --- |
+| 2 | 1 | $2+4=6$ | 2 |
+| 4 | $0.5$ | $1+1.5+2+2.5=7$ | 1 |
+| 8 | $0.25$ | $7.5$ | $0.5$ |
+| 80 | $0.025$ | $7.95$ | $0.05$ |
+
+Twice as many pieces, half the error. The limit is 8, exactly the change of position.
+
+**In the strict version** the approximation in each piece is replaced by an equation. In the piece number $i$ the car has an average velocity, $\frac{s(t_i)-s(t_{i-1})}{\Delta t}$. By the mean value theorem there's a moment $c_i$ in it at which the velocity is exactly this average. So $s(t_i)-s(t_{i-1})=v(c_i)\,\Delta t$. Add all pieces: on the left everything telescopes to $s(b)-s(a)$. On the right stands a Riemann sum with the points $c_i$. In the limit it is $\int_a^bv(t)\,dt$. No approximation is left.
+
+Which road is better? The road over part 1 is short and gives more: it also shows that an antiderivative **exists**. The road with the car shows what the theorem means. For your own understanding you want both.
+
+?? A car has $v(t)=3t^2$ and is at position 10 at $t=0$. Where is it at $t=2$? Do you need the 10 for the integral?
+=> $\int_0^23t^2\,dt=8$, so it is at 18. For the integral the 10 is not needed, only for the position.
+
+## Step 8. What the theorem has given you
+**Before the theorem** each area was a new problem. Around 250 B.C. Archimedes needed a whole book for the area under a parabola. **After it** the same area is one line: $\int_0^1x^2dx=\frac13$. Newton and Leibniz found the connection in the 17th century, independently of each other. The name “fundamental” is deserved: it holds up nearly everything that comes in this course.
+
+| later topic | where the theorem is inside |
+| --- | --- |
+| substitution and parts (unit 2) | the chain and product rule read backward |
+| differential equations (unit 3) | $y(b)=y(a)+\int_a^by'\,dt$ |
+| volumes and lengths (unit 4) | the sum becomes an integral, the integral two numbers |
+| series (unit 6) | integrating term by term |
+
+**In machine learning** part 1 stands behind every density: the density is the derivative of the cumulative distribution function. Part 2 stands behind neural differential equations: the output is the input plus the integral of a learned rate.
+
+**Three to try with the solution covered.**
+
+**1.** $f(t)=\cos t$, strip from 0 to $h$. $m$ and $M$ for a small $h>0$, and their limit?
+
+=> Cosine falls there: $M=1$, $m=\cos h$. Both go to $1=f(0)$.
+
+**2.** $g(x)=\int_2^xf\,dt$. For $h=0.1$ the strip at $x=5$ has the area $0.73$. What do you know about $f$ near 5?
+
+=> Its mean height in the strip is $7.3$. So $f(c)=7.3$ for some $c$ between 5 and $5.1$.
+
+**3.** $s'(t)=v(t)$. $s(4)=20$ and $\int_1^4v\,dt=26$. Where was the car at $t=1$?
+
+=> $20-26=-6$
+
+## Step 9. Tell it yourself
+
+A proof is yours when you can tell it without paper. Try it with these key words, first with a look at the figures, then without:
+
+1. **Change of $g$** is a strip. (Large area minus small area.)
+2. **Strip** lies between two rectangles, $mh$ and $Mh$.
+3. **Divide** by $h$: between $m$ and $M$.
+4. **Continuous**: both go to $f(x)$. So $g'(x)=f(x)$.
+5. **Any other** antiderivative is $g+C$. The $C$ cancels in $F(b)-F(a)$.
+
+Three questions that a skeptical friend could ask, with answers:
+
+- “Why don't you just say the strip **is** a rectangle?” Because it isn't. For every $h$ there is an error. We show that the error disappears in the limit.
+- “Is $0$ divided by $0$ not a problem?” We never divide by 0. We look where the quotient goes while $h$ is not 0.
+- “Where would it break without continuity?” At sentence 4. At a jump the lowest and the highest height don't meet.
+
+**The small fact behind part 2.** “If two functions have the same derivative, they differ only by a constant.” It sounds clear, but it also needs a reason. Call the two functions $F$ and $g$ and look at their difference $D=F-g$. Then $D'(x)=0$ everywhere.
+
+Suppose $D$ had two different values, for example $D(1)=4$ and $D(3)=10$. Then the mean slope between them would be $\frac{10-4}{2}=3$. By the mean value theorem of Calculus 1 there would be a place where $D'$ is exactly 3. But $D'$ is 0 everywhere. So it can't be. $D$ has the same value everywhere, a constant.
+
+| step | tool |
+| --- | --- |
+| $D'=F'-g'=f-f=0$ | sum rule, part 1 |
+| no two different values | mean value theorem |
+| $F(b)-F(a)=g(b)-g(a)$ | the constant cancels |
+| $=\int_a^bf(t)\,dt-0$ | definition of $g$ |
+
+Read the table from top to bottom: it's the whole proof of part 2. Each line names what it uses. That's how you can read any proof in a paper: ask at every line “which tool?”
 
 ## Summary
 
@@ -101,6 +316,8 @@ Five sentences for the whole proof: The change of $g$ is a strip. The strip lies
 | strip between rectangles | $m\,h$ and $M\,h$ |
 | both to $f(x)$ | continuity, squeeze |
 | part 2 | $F=g+C$ and $g(a)=0$ |
+| the other telling | $f(c)$ is the mean height, and $c\to x$ |
+| the car | positions and velocities give the same change |
 
 ## Check yourself
 
@@ -137,7 +354,19 @@ Five sentences for the whole proof: The change of $g$ is a strip. The strip lies
 11. Find the mistake. “$f$ has a value at every point, so $g'(x)=f(x)$ at every point.”
 => Having values is not enough. At a jump $g$ has a corner.
 
-12. **Mixed review (unit 1, lesson 12).** $\int_1^{e^2}\frac{3}{x}\,dx$?
+12. $f(t)=t$, strip from 2 to 2.4. Give $m$, $M$, the strip and the mean height.
+=> $m=2$, $M=2.4$, strip $\frac{2+2.4}{2}\cdot0.4=0.88$, mean height 2.2
+
+13. In {car}: what does one thin rectangle stand for, in the unit meters?
+=> About the way of the car in this small piece of time: velocity times time.
+
+14. The strip divided by $h$ is 4.1 for $h=0.1$ and 4.01 for $h=0.01$. What do you guess for $f(x)$?
+=> 4
+
+15. Put in order: (a) divide by $h$ (b) $C$ cancels (c) change of $g$ is a strip (d) both sides go to $f(x)$ (e) strip between two rectangles.
+=> c, e, a, d, b
+
+16. **Mixed review (unit 1, lesson 12).** $\int_1^{e^2}\frac{3}{x}\,dx$?
 => $3\cdot2=6$
 
-**No practice set here.** If you can say the five sentences of Step 5 without looking, you are done with unit 1.
+**No practice set here.** If you can say the five sentences of Step 9 without looking, you are done with unit 1.

@@ -7,4 +7,14 @@ p=P((-3.9,3.4),(-.7,3.2),axes=False)
 for y,l,a,b in((2.5,'$f$',1,1),(1.3,"$f'$",1,0),(.1,"$f''$",0,0)):
     p.arr((-2.9,y),(2.9,y),D,1.5,True,ms=11).seg((-2,y),(2,y),G,6).txt(-3.4,y,l,fs=19); (p.pt if a else p.hole)(-2,y,None,G,ms=13); (p.pt if b else p.hole)(2,y,None,G,ms=13)
     p.txt(-2,y-.42,'$-2$',fs=14).txt(2,y-.42,'2',fs=14)
-fig(2,'ends','The same radius, but each derivative can lose an end.',[p],w=6.8,h=3.6)
+fig(3,'ends','The same radius, but each derivative can lose an end.',[p],w=6.8,h=3.6)
+p=P((0,12.5),(0,.75),xl='terms',yl='value',step=20,ystep=.2).dash((0,2/3.),(12.4,2/3.),R)
+s=0
+for k in range(6):
+    v=.4**(k+1); p.rect(.6+k*2,0,1.0,s,'#d9dee6',D,1).rect(.6+k*2,s,1.0,v,O,O,1); s+=v; p.txt(1.1+k*2,s-v-.05 if k else s+.03,'%.3f'%s,fs=12,bg=False)
+p.txt(11.9,.715,'$\\frac{2}{3}$',c=R,fs=16)
+fig(2,'bars','Each term gives an area. Together they come to $\\frac23$.',[p],w=7.6,h=3.4)
+p=P((0,11.5),(0,.62),xl='tosses until heads',yl='share',step=1,ystep=.1)
+for n in range(1,11): p.rect(n-.35,0,.7,n/2.**n,B,B,1)
+p.txt(8,.45,'all bars together: 2',c=R,fs=16)
+fig(4,'wait','The average number of tosses is a sum of this kind.',[p],w=7.4,h=3.2)

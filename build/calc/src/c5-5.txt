@@ -1,4 +1,6 @@
 Calculus 1, unit 5, lesson 5 from scratch: absolute maxima and minima
+
+Calculus 1, unit 5, lesson 5 from scratch: absolute maxima and minima
 A hilltop is nice. But often you want the highest point of the whole region. That is an easier question than it sounds: collect a short list of candidates, compute their heights, and take the largest.
 
 The one idea behind the whole lesson: **on a closed interval the highest and the lowest value can only be at a critical point or at an end point. Compute all of them and compare.**
@@ -7,7 +9,9 @@ The one idea behind the whole lesson: **on a closed interval the highest and the
 
 @fig idea | A curve on a closed interval with four marked candidates: the two end points and two critical points. The highest is the right end point, the lowest is a critical point.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+{idea} shows a curve that starts at $x=-2$ and stops at $x=6$. There are two level places: a hilltop at $-1$ and a valley at 3. But the highest point of all isn't the hilltop. It is the right end, because the curve climbs until the last moment. The lowest point of all is the valley at 3, because both ends are higher. You can't see such a thing from the critical points alone. You have to include the ends and compare.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) What does the extreme value theorem promise?
 
@@ -17,11 +21,14 @@ The one idea behind the whole lesson: **on a closed interval the highest and the
 
 (d) What is $\lim_{x\to\infty}xe^{-x}$?
 
-=> All four answers, with the place to look if one was hard:
+(e) What happens to $x^4-100x^3$ for $x\to\infty$?
+
+=> All five answers, with the place to look if one was hard:
 => (a) Continuous on a closed interval: a highest and a lowest value exist. See lesson 5.2.
 => (b) $3x^2-6x-9=3(x-3)(x+1)$: 3 and $-1$.
 => (c) $\ln4\approx1.39$, because $4>e$.
 => (d) 0. See lesson 4.7.
+=> (e) It goes to $\infty$: the highest power wins. See lesson 1.15.
 
 ## Step 1. Three places for the highest point
 
@@ -31,9 +38,15 @@ A curve is drawn from $x=a$ to $x=b$. Where can its highest point be?
 - At the **right end**, if it climbs until the last moment.
 - **Inside.** Then it is a hilltop, and from lesson 5.2 you know: a critical point.
 
+@fig places | Four small curves on a closed interval with the highest point marked: at the left end, at the right end, at a rounded hilltop inside and at a sharp tip inside.
+
+In {places} the last two pictures are both “inside”. On the rounded hilltop $f'=0$, on the sharp tip $f'$ is undefined. Both are critical points. A fifth picture doesn't exist: at an inside place with a slope other than 0 you could go a bit higher on one side.
+
 That is all. So the list of candidates is short: two end points and a few critical points.
 
 You don't need a sign chart here. You don't have to find out what each point is. The heights tell you everything.
+
+@anim uc5l5_level | **Watch it move: a level line comes down.** | The curve y = x³ − 3x² − 9x + 5 on [−2, 4]. A level line comes down from 20 and first touches the curve at height 10; another comes up from −30 and first touches it at −22
 
 ?? $f$ is continuous on $[0,8]$ and has the critical points 2, 5 and 11. How many candidates are there?
 => Four: 0, 2, 5 and 8. 11 is outside.
@@ -61,12 +74,34 @@ So the absolute maximum value is 59, at $x=6$. The absolute minimum value is $-2
 
 At $-1$ there is a hilltop of height 10. It is only a **relative** maximum. Someone who forgets the end points answers 10.
 
+How to calculate $f(-2)$ without a slip: write each term with parentheses first. $(-2)^3=-8$. $-3\cdot(-2)^2=-3\cdot4=-12$. $-9\cdot(-2)=+18$. Then add. Most wrong answers here come from the minus signs, not from the calculus.
+
 !! two typical slips. | **1.** The end points are forgotten. **2.** The question asks for the value, and the answer is the place (or the other way round). “Maximum value” is 59. “At what $x$” is 6.
 
 ?? The same $f$ on $[-2,4]$. What is the absolute maximum value?
 => $f(4)=64-48-36+5=-15$. Now the largest is $f(-1)=10$.
 
-## Step 3. Cross out what is outside
+**A task with a fraction in it.** $f(x)=\frac{x^3}{3}-\frac{x^2}{2}-6x+4$ on $[0,6]$. $f'(x)=x^2-x-6=(x-3)(x+2)$. $-2$ is outside. Heights: $f(0)=4$, $f(3)=9-4.5-18+4=-9.5$, $f(6)=72-18-36+4=22$. Maximum 22 at the right end, minimum $-9.5$ at 3. Notice how much shorter this is than a full sign chart. Three numbers and one comparison, and both questions are answered.
+
+## Step 3. With arrows instead of a table
+
+In the review article the same task is solved with a sign chart that includes the ends. It takes a bit longer, but you see what each point is. For $f(x)=x^3-3x^2-9x+5$ on $[-2,6]$ the signs of $f'$ are $+$, $-$, $+$:
+
+| $x$ | $f(x)$ | before | after | verdict |
+| --- | --- | --- | --- | --- |
+| $-2$ | 3 | – | up | low end |
+| $-1$ | 10 | up | down | relative maximum |
+| 3 | $-22$ | down | up | relative minimum |
+| 6 | 59 | up | – | high end |
+
+A left end from which the curve goes *up* can only be a candidate for the minimum. A right end that is reached going *up* can only be a candidate for the maximum. So for the maximum you compare 10 and 59, for the minimum 3 and $-22$.
+
+Which way is better? For “find the absolute maximum” the plain table of heights is quicker. The arrows help if you also need the relative extrema, or if you want to check yourself.
+
+?? A curve starts at the left end by going down. Can this end be the absolute minimum?
+=> No. Right after it the curve is already lower. It can be the absolute maximum.
+
+## Step 4. Cross out what is outside
 
 $f(x)=x-4\sqrt x$ on $[1,9]$. $f'(x)=1-\frac{2}{\sqrt x}$. Zero for $\sqrt x=2$, so $x=4$. Undefined for $x=0$, but 0 is not in the interval.
 
@@ -76,14 +111,64 @@ Absolute minimum $-4$ at 4. Absolute maximum $-3$, and it is reached **twice**, 
 
 @fig sqrt | The curve x − 4√x from 1 to 9 with equal heights −3 at both ends and the lowest point −4 at x = 4.
 
-**With a logarithm.** $f(x)=x^2-8\ln x$ on $[1,4]$. $f'(x)=2x-\frac8x=\frac{2x^2-8}{x}$, zero for $x=2$ ($-2$ is outside). Heights: $f(1)=1$. $f(2)=4-8\ln2\approx-1.55$. $f(4)=16-8\ln4\approx4.91$. Maximum $16-8\ln4$ at 4, minimum $4-8\ln2$ at 2.
+What about a critical point that lies exactly on an end, or two that lie outside? On the end: it is in the table anyway, as an end point. Outside: forget it completely. Its height doesn't matter, even if it would be larger than all others. On $[1,9]$ nobody asks what the function does at 25.
 
-No calculator? $\ln2\approx0.69$ and $\ln4=2\ln2\approx1.39$. That is enough to compare.
+?? $f(x)=x^3-12x$ on $[0,3]$. Which candidates are there, and what is the minimum value?
+=> $3x^2-12=0$: 2 and $-2$, but $-2$ is outside. $f(0)=0$, $f(2)=-16$, $f(3)=-9$. Minimum $-16$.
+
+## Step 5. Compare without a calculator
+
+$f(x)=x^2-18\ln x$ on $[1,5]$. $f'(x)=2x-\frac{18}{x}=\frac{2(x^2-9)}{x}$. Zero for $x=3$. ($-3$ is outside. At 0 the function doesn't exist, and 0 is outside as well.)
+
+$$ f(1)=1-0=1\qquad f(3)=9-18\ln3\qquad f(5)=25-18\ln5
+
+How large are the last two? You know that $e\approx2.72$, so $\ln3$ is a bit more than 1. Then $18\ln3$ is more than 18, and $f(3)$ is less than $-9$. And $5$ lies between $e$ and $e^2\approx7.4$, a bit closer to $e^2$ on the logarithm scale, so $\ln5$ is about 1.6. $18\cdot1.6\approx29$, and $f(5)\approx-4$.
+
+So 1 is the largest and $f(3)$ the smallest. With a calculator: $f(3)\approx-10.78$, $f(5)\approx-3.97$. The estimate was enough to decide. In the choices the answer would stand in exact form: the absolute minimum value is $9-18\ln3$.
+
+!! the end can win, too. | In this example the maximum is at the left end, although $f'(1)=-16$ is far from 0. At an end point nobody asks for the slope.
+
+?? Which is larger, $4\ln2$ or 2? ($\ln2\approx0.69$)
+=> $4\ln2\approx2.77$ is larger.
+
+## Step 6. A sharp tip inside
+
+$f(x)=\sqrt[3]{x^2}$ on $[-1,8]$. $f'(x)=\frac{2}{3\sqrt[3]{x}}$. It is never 0. But it is undefined at 0, and $f(0)=0$ exists. So 0 is a critical point.
+
+| $x$ | what | $f(x)$ |
+| --- | --- | --- |
+| $-1$ | end | 1 |
+| 0 | critical ($f'$ undefined) | 0 |
+| 8 | end | 4 |
+
+Maximum 4 at 8, minimum 0 at 0.
+
+@fig tip | The curve y = x^(2/3) from −1 to 8 with its sharp lowest point at (0, 0) and the ends (−1, 1) and (8, 4).
+
+Someone who only solves $f'(x)=0$ finds nothing. They compare the ends 1 and 4 and answer “the minimum is 1”. One look at {tip} shows the mistake.
+
+?? $f(x)=\lvert x-3\rvert$ on $[0,5]$. Maximum and minimum value?
+=> Corner at 3. $f(0)=3$, $f(3)=0$, $f(5)=2$. Maximum 3, minimum 0.
+
+## Step 7. With $e$, sine and cosine
 
 ?? $f(x)=xe^{-x/2}$ on $[0,8]$. Find the absolute maximum value.
 => $f'(x)=e^{-x/2}\left(1-\frac x2\right)$: $x=2$. $f(0)=0$, $f(2)=\frac2e\approx0.74$, $f(8)=\frac{8}{e^4}\approx0.15$. The maximum is $\frac2e$.
 
-## Step 4. No end points: the whole domain
+**With a cosine.** $f(x)=x+2\cos x$ on $[0,\pi]$, in radians. $f'(x)=1-2\sin x=0$ gives $\sin x=\frac12$: in this interval $\frac\pi6$ and $\frac{5\pi}6$.
+
+| $x$ | $f(x)$ | about |
+| --- | --- | --- |
+| 0 | $0+2$ | 2 |
+| $\frac\pi6$ | $\frac\pi6+\sqrt3$ | 2.26 |
+| $\frac{5\pi}6$ | $\frac{5\pi}6-\sqrt3$ | 0.89 |
+| $\pi$ | $\pi-2$ | 1.14 |
+
+Maximum $\frac\pi6+\sqrt3$, minimum $\frac{5\pi}6-\sqrt3$. Watch the first line: $\cos0=1$, not 0. And $\frac\pi6$ is about 0.52, not 30. In the formula the angle $x$ is also added as a number, so it must be in radians.
+
+**Two places that look alike.** If two heights are close to each other, compare them exactly before you decide. Here $\frac\pi6+\sqrt3\approx2.256$ against 2: the difference is clear. But for $\sqrt[3]{9}$ and $\ln8$ you would need more digits: 2.0801 against 2.0794. A rounded 2.08 for both would hide the answer.
+
+## Step 8. No end points: the whole domain
 
 Now the question is “the absolute minimum of $f$”, without an interval. There are no end points to compute. And there is no promise that an extremum exists. $f(x)=x$ has none.
 
@@ -93,6 +178,8 @@ $f(x)=x\ln x$, domain $x>0$. $f'(x)=\ln x+1$, zero at $x=\frac1e$. Before it $f'
 
 So the absolute minimum value is $f\left(\frac1e\right)=\frac1e\cdot(-1)=-\frac1e$. There is no absolute maximum.
 
+Why “forever”? $\ln x+1$ is positive for all $x>\frac1e$, and there is no further critical point where it could turn.
+
 **Rule:** if there is only **one** critical point and the sign changes there, the relative extremum is an absolute one. (The domain must be one piece without a gap.)
 
 @fig domain | Three curves. x e^(−x/4) has a maximum at 4 and no minimum. x ln x has a minimum at 1/e and no maximum. 1/(x² + 1) has a maximum and approaches 0 without reaching it.
@@ -100,7 +187,7 @@ So the absolute minimum value is $f\left(\frac1e\right)=\frac1e\cdot(-1)=-\frac1
 ?? $f(x)=xe^{-x/4}$. Find the absolute maximum value.
 => $e^{-x/4}\left(1-\frac x4\right)$: $+$ before 4, $-$ after. Maximum at 4, value $\frac4e\approx1.47$.
 
-## Step 5. Several critical points and no ends
+## Step 9. Several critical points and no ends
 
 $f(x)=3x^4-4x^3-12x^2+10$.
 
@@ -111,6 +198,10 @@ $$ f(-1)=5\qquad f(0)=10\qquad f(2)=-22
 Instead of the end points look at the **far ends**. For $x\to\infty$ and for $x\to-\infty$ the term $3x^4$ wins: $f\to\infty$ on both sides. So there is no absolute maximum, although 10 is a hilltop. The absolute minimum is $-22$, the lowest of the three.
 
 @anim uc5l5_walk | **Watch it move: walk through the whole domain.** | A point comes from high up on the left, goes down to 5, up to 10, down to −22 and then up without end. The lowest height so far is noted
+
+@fig farends | Four small graphs: both ends go up, both ends go down, one end goes down and one up, and both ends approach a number.
+
+{farends} shows the four cases that you have to tell apart.
 
 | far ends | absolute maximum? | absolute minimum? |
 | --- | --- | --- |
@@ -123,15 +214,99 @@ Instead of the end points look at the **far ends**. For $x\to\infty$ and for $x\
 
 !! a relative maximum doesn't make an absolute one. | With $x^3-3x$ there is a hilltop at $-1$ and a valley at 1. But the ends go to $-\infty$ and $\infty$. No absolute extrema at all.
 
+For a polynomial you see the far ends from the first term. Even power and positive number in front, as in $3x^4$: both ends up. Even power and negative number, as in $-x^4$: both down. Odd power: one up, one down, so never an absolute extremum.
+
 ?? $f(x)=-x^4+8x^2+1$. Absolute maximum value?
 => $-4x(x-2)(x+2)$: heights $f(0)=1$, $f(\pm2)=-16+32+1=17$. Both ends go to $-\infty$. Maximum 17.
 
-## Step 6. The practice sets
+## Step 10. Open and half-open intervals
+
+If an end doesn't belong to the interval, look at where the values go there, but don't count that height as reached.
+
+- $f(x)=x^2$ on $(-1,2)$: the minimum 0 is inside. Toward 2 the values go to 4, but 4 isn't reached. No maximum.
+- $f(x)=\frac1x$ for $x\ge1$: maximum 1 at the included end. The values go to 0 but never reach it. No minimum.
+- $f(x)=x+\frac{16}x$ for $x>0$: at 0 and far right the values go to $\infty$. The only critical point is 4. So the minimum value is 8, and there is no maximum.
+
+| What you have | What you do |
+| --- | --- |
+| closed interval | table of heights, done |
+| an end missing | use the limit there instead of a height, “not reached” |
+| the whole domain | limits on both sides |
+
+?? $f(x)=x+\frac{16}x$ on the closed interval $[2,16]$. Maximum value?
+=> $f(2)=10$, $f(4)=8$, $f(16)=17$. The maximum is 17.
+
+## Step 11. Check with small numbers
+
+Calculate a few heights between your candidates. None of them may be larger than your maximum or smaller than your minimum. For $f(x)=x^3-3x^2-9x+5$ on $[-2,6]$, maximum 59, minimum $-22$:
+
+| $x$ | 0 | 1 | 2 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| $f(x)$ | 5 | $-6$ | $-17$ | $-15$ | 10 |
+
+All lie between $-22$ and 59. If one of them were outside, a critical point would be missing or a height would be wrong. This test takes a minute and finds almost every slip.
+
+?? You say that the maximum of $f(x)=x^4-6x^2$ on $[-1,3]$ is 0. Test with $x=3$.
+=> $81-54=27$. That is larger. You forgot the end.
+
+## Step 12. Limits in medicine and in machine learning
+
+**A dose with limits.** The effect of a drug is $E(d)=d^2(60-d)$, but because of side effects the dose may be at most 30 mg. On the whole curve the critical point is $E'(d)=120d-3d^2=3d(40-d)$, so 40 mg. It is outside $[0,30]$. So only the ends are left: $E(0)=0$ and $E(30)=27{,}000$. The best allowed dose is 30 mg, the limit itself. If the limit is raised to 50 mg, the best dose is 40 mg.
+
+**Searching for a good setting.** In machine learning you try a setting $\lambda$ in a range and measure the error. Suppose the error is $E(\lambda)=(\lambda-5)^2+3$, but you don't know this.
+
+@anim uc5l5_range | **Watch it move: the range grows.** | The error curve with its lowest point at 5. The search range from 0 grows to 2, 4, 6 and 9. The best place is at the end 2, at the end 4, and then stays at 5
+
+If the best value lies at the *end* of your range, this is a warning: outside it could be even better. Make the range larger and search again. If the best value lies inside and stays there when the range grows, you can trust it more. This is a rule that people who train models use every day.
+
+?? You searched a setting between 0 and 1. The best value was at exactly 1. What do you do?
+=> Search again with a larger range, for example 0 to 5.
+
+**The same idea backwards.** Sometimes the worst value is what you need. An engineer asks: what is the highest load on this bridge during the day? A doctor asks: what is the lowest concentration between two tablets? If it stays above the level that is needed, the patient is protected all the time. Here an absolute *minimum* on a closed interval gives a guarantee for every moment in it.
+
+## Step 13. Five problems from start to finish
+
+**Problem 1.** $f(x)=2x^3-3x^2-36x+10$ on $[-3,5]$. Both absolute extrema.
+
+$6(x-3)(x+2)$. $f(-3)=37$, $f(-2)=54$, $f(3)=-71$, $f(5)=5$. Maximum 54 at $-2$, minimum $-71$ at 3.
+
+**Problem 2.** $f(x)=\frac{x}{x^2+9}$ on $[0,6]$. Absolute maximum value?
+
+$\frac{9-x^2}{(x^2+9)^2}$: 3. $f(0)=0$, $f(3)=\frac16$, $f(6)=\frac{6}{45}=\frac2{15}$. $\frac16\approx0.167$ is larger than 0.133. Maximum $\frac16$.
+
+**Problem 3.** $f(x)=xe^{2x}$ on its whole domain. Absolute minimum value?
+
+$e^{2x}(1+2x)$: $-\frac12$, from $-$ to $+$. One critical point, so absolute. $f\left(-\frac12\right)=-\frac{1}{2e}$.
+
+**Problem 4.** $f(x)=-2x^4+16x^2-5$. Absolute maximum value?
+
+$-8x(x-2)(x+2)$. $f(0)=-5$, $f(\pm2)=-32+64-5=27$. Both ends go down. 27.
+
+**Problem 5.** For which $b>1$ is the maximum of $f(x)=x^2-4x$ on $[1,b]$ at the right end?
+
+$f(1)=-3$. The critical point 2 is a minimum. $f(b)\ge-3$ means $b^2-4b+3\ge0$, so $(b-1)(b-3)\ge0$: for $b\ge3$.
+
+?? In Problem 4, what is the absolute minimum value?
+=> There is none. Both ends go to $-\infty$.
+
+## Step 14. The practice sets
 
 - **Absolute minima and maxima (closed intervals):** always the table. Write the end points into it first, then you can't forget them.
 - **Absolute minima and maxima (entire domain):** critical points, then the far ends. The choice “has no maximum value” is sometimes right.
 
 In both sets the first line of the question matters: **value** or **$x$-value**?
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**14a.** $f(x)=x^3-6x^2+20$ on $[-2,5]$. Absolute maximum **value**? ***Answer:*** $3x(x-4)$. $f(-2)=-12$, $f(0)=20$, $f(4)=-12$, $f(5)=-5$. 20.
+
+**14b.** $g(x)=x^3-27x+2$ on $[-4,6]$. At what $x$ is the absolute **minimum**? ***Answer:*** $f(-4)=46$, $f(-3)=56$, $f(3)=-52$, $f(6)=56$. At 3.
+
+**14c.** $f(x)=-2x^3+3x^2+1$ on $[-1,2]$. Absolute maximum value? ***Answer:*** $-6x(x-1)$. $f(-1)=6$, $f(0)=1$, $f(1)=2$, $f(2)=-3$. 6, at the left end.
+
+**14d.** $f(x)=xe^{-5x}$. Absolute maximum value? ***Answer:*** $e^{-5x}(1-5x)$: $\frac15$. $\frac{1}{5e}$.
+
+**14e.** $h(x)=x^4-18x^2$. Absolute maximum value? ***Answer:*** The far ends go to $\infty$: $h$ has no maximum value. (The minimum is $-81$ at $\pm3$.)
 
 ## Summary
 
@@ -140,6 +315,12 @@ In both sets the first line of the question matters: **value** or **$x$-value**?
 | closed interval, $f$ continuous | end points and critical points inside | both always exist |
 | whole domain | critical points, compare with the far ends | not promised |
 | one critical point with change of sign | this one | absolute, if the domain is one piece |
+
+- Critical points: $f'=0$ **and** $f'$ undefined, but only those inside.
+- Compare heights, so put the numbers into $f$.
+- Without ends: look where the values go on both sides. A number that is only approached is no maximum and no minimum.
+- One highest value, maybe at several places.
+- The best value at the end of a range is a sign to look beyond, if that is allowed.
 
 ## Check yourself
 
@@ -185,13 +366,21 @@ In both sets the first line of the question matters: **value** or **$x$-value**?
 14. A penalty weight $\lambda$ may lie in $[0,4]$. The error is $E(\lambda)=\lambda^2-2\lambda+5$. Which $\lambda$ is worst?
 => $E(0)=5$, $E(1)=4$, $E(4)=13$. The worst is $\lambda=4$, an end point. (The best is 1.)
 
-15. Choose all functions that have an absolute minimum on their whole domain. (a) $x^2$. (b) $e^x$. (c) $x^3$. (d) $\lvert x-2\rvert$. (e) $\cos x$.
+15. $f(x)=\sqrt[3]{x}\,$ on $[-8,1]$. Absolute maximum and minimum value? Is the critical point one of them?
+=> $f'$ is undefined at 0. $f(-8)=-2$, $f(0)=0$, $f(1)=1$. Maximum 1, minimum $-2$. The critical point is neither.
+
+16. Choose all functions that have an absolute minimum on their whole domain. (a) $x^2$. (b) $e^x$. (c) $x^3$. (d) $\lvert x-2\rvert$. (e) $\cos x$.
 => (a), (d) and (e). $e^x$ approaches 0 but never reaches it.
 
-16. Find the mistake. “$f(x)=x^3-27x$ on $[-4,6]$. Critical points $\pm3$. $f(-3)=54$, $f(3)=-54$. So the absolute maximum is 54.”
+17. Find the mistake. “$f(x)=x^3-27x$ on $[-4,6]$. Critical points $\pm3$. $f(-3)=54$, $f(3)=-54$. So the absolute maximum is 54.”
 => The end points are missing. $f(-4)=44$, but $f(6)=216-162=54$. The value 54 is right by luck, and it is reached at two places. On $[-4,7]$ the answer would be $f(7)=154$.
 
-17. **Mixed review (unit 5, lesson 4).** $f'(x)=(x+2)^2(x-1)$. Which relative extrema has $f$?
+18. Find the mistake. “$f(x)=\frac{1}{x}$ on $[-2,2]$: no critical points. $f(-2)=-\frac12$, $f(2)=\frac12$. So the maximum is $\frac12$.”
+=> $f$ has a gap at 0, inside the interval. It isn't continuous, so the method may not be used. Near 0 the values go to $\pm\infty$: no maximum and no minimum.
+
+19. **Mixed review (unit 5, lesson 4).** $f'(x)=(x+2)^2(x-1)$. Which relative extrema has $f$?
 => Only a minimum at 1.
 
 **Ready for the practice sets?** The exercises are **Absolute minima and maxima (closed intervals)** and **Absolute minima and maxima (entire domain)**. If questions 3, 11 and 15 went well, go ahead.
+
+**Next: lesson 5.6, concavity.** The second derivative tells how the curve bends.

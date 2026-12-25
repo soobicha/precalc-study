@@ -3,3 +3,8 @@ D(integrate(3*t**2,(t,1,sqrt(Symbol('p',positive=True)))),Rational(3,2)*sqrt(Sym
 D(integrate(t**2,(t,0,cos(x))),-cos(x)**2*sin(x)); D(integrate(exp(t),(t,0,x**3)),3*x**2*exp(x**3)); D(integrate(4*t,(t,1,sin(x))),4*sin(x)*cos(x)); D(integrate(cos(t),(t,0,x**2)),2*x*cos(x**2))
 near(exp(-Rational(1,2))/sqrt(2*pi),.24,1e-2); near((1+erf(1/sqrt(2)))/2,.84,3e-3); eq(6*4-2,22); I(x,1,3,4)
 fp=Piecewise((2*t+4,t<0),(4,t<2),(8-2*t,True)); eq(integrate(fp,(t,-2,0)),4); eq(integrate(fp,(t,-2,2)),12); eq(integrate(fp,(t,-2,4)),16); eq(integrate(fp,(t,-2,5)),15); eq(integrate(fp,(t,-2,3)),15); eq(integrate(fp,(t,-2,1)),8); eq(integrate(fp,(t,-2,-1)),1)
+eq(Rational(7,2)*2,7); eq((5+3.5)/2,4.25); eq(12+3,15); D(sin(x)**2+3*sin(x)-4,(2*sin(x)+3)*cos(x)); eq(5*9-3,42); I(4-2*(t-2),2,3,3,t); I(4-2*(t-2),3,4,1,t); eq(Rational(5,2)*3,7.5); eq(26/(1+25),1)
+D(sqrt(2+x**6),3*x**5/sqrt(2+x**6)); D(sin(x**4),cos(x**4)*4*x**3)
+near((6*1.1-1.21-5)/.1,3.9,1e-9); eq(integrate(6-2*x,(x,0,3)),9); eq(integrate(2*x+1,(x,1,3)),10); eq(integrate(2*x+1,(x,2,3)),6); eq(sqrt(25),5); eq(Rational(34,17),2); eq(27+3,30)
+near(3.1**3/3-12.4,-2.470,1e-3); near(2+5*.1-5,-2.5,1e-9); eq(3.5+5.5+5+2.5,16.5); eq(cos(x)**2*(1+tan(x)**2),1)
+near(sqrt(pi),1.77,.005); near(sqrt(2*pi),2.51,.005); near(sqrt(pi/2),1.25,.005); near(1/3.-1/42.+1/1320.,.310,5e-4)

@@ -1,0 +1,64 @@
+@d5-1
+read: every word, 2026-12-25
+V1 Parametric equations intro = S1 ground when where; S1 gravity constant sideways speed table; S1 direction exact place drone; Q2 cliff land; Q3 after seconds slope
+V2 Parametric equations differentiation = S5 slope chain rule cancel; S6 tangent triangle drawing; S7 vertical; S9 point clock line
+P1 Parametric equations differentiation = S8 exponential formula sines; S8 number root minus; S8 slips upside down; Q7 cos; Q9 slope
+
+@d5-2
+read: every word, 2026-12-25
+V1 Second derivatives (parametric functions) = S1 same quantity divide slope; S3 exponents subtract simplify quotient; S3 forms negative exponent; S2 again parabola clock
+P1 Second derivatives (parametric functions) = S7 exponential powers wrong; Q3 divided; Q9 divided
+
+@d5-3
+read: every word, 2026-12-25
+V1 Parametric curve arc length = S1 straight pieces shortcut; S2 Pythagoras algebra root factors; S2 bounds times; Q1 integral
+V2 Worked example: Parametric arc length = S5 quarter circle formula geometry minus; Q6 circumference
+P1 Parametric curve arc length = S7 powers exponential; S7 cosine letters; S7 wrong choices squared; Q2 integral
+
+@d5-4
+read: every word, 2026-12-25
+V1 Vector-valued functions intro = S1 position vector origin free; S1 unit building blocks space; S2 parametric object scalar path; S2 arrow turns little; Q6 tips curve
+V2 Vector-valued functions differentiation = S3 difference change place; S3 divide limit definition; S4 length clock direction tangent; S9 short stretch divide; S10 line integrals
+P1 Vector-valued functions differentiation = S7 exponential cosine power root; S7 swapped added; Q1 sin; S5 rules part
+V3 Second derivatives (vector-valued functions) = S5 notation; S6 second velocity acceleration temperature; S5 powers constant disappears; Q2 question
+P2 Second derivatives (vector-valued functions) = S7 second root power; S7 cosine minus; Q5 question
+
+@d5-5
+read: every word, 2026-12-25
+V1 Planar motion example: acceleration vector = S1 particle position each part acceleration; S1 unit vectors both ways; Q3 acceleration
+P1 Planar motion (differential calc) = S7 velocity acceleration two magnitudes; Q2 speed; S2 arrow number; S9 given wanted
+V2 Motion along a curve: finding rate of change = S3 product chain circle; S3 sign sense test point; Q7 dy/dt
+V3 Motion along a curve: finding velocity magnitude = S4 magnitude given rate; S2 number double bars; Q8 speed
+P2 Motion along a curve (differential calc) = S7 curve one rate magnitude; S4 trap point constant; Q5 dy/dt
+V4 Planar motion (with integrals) = S5 change position start calculator; S5 displacement magnitude least part; Q10 position
+P3 Planar motion (with integrals) = S7 rounded fields displacement; S5 round; Q9 magnitude
+
+@d5-6
+read: every word, 2026-12-25
+V1 Polar functions derivatives = S1 finger distance petal; S2 derivative chain special; S2 product both signs drawing; S4 petal slope perpendicular; W cosine
+V2 Worked example: differentiating polar functions = S3 two loops backward; S3 three factors product; S3 falls crosses
+P1 Differentiate polar functions = S6 formula number graph; S3 spiral axis; Q1 formula; Q2 dx; Q8 axis
+P2 Tangents to polar curves = S6 slope equation point signs; S5 horizontal vertical interval; Q4 slope; Q6 tangent; Q9 horizontal
+
+@d5-7
+read: every word, 2026-12-25
+V1 Area bounded by polar curves = S1 sector slices radians; S1 share circle; S1 thin pieces; W pizza
+V2 Worked example: Area enclosed by cardioid = S3 heart bounds multiply; S3 identity antiderivative test; Q7 whole curve
+P1 Area bounded by polar curves intro = S6 trap half square; S2 halve before; Q1 integral; Q2 multiplied; S2 binomial three terms
+P2 Area bounded by polar curves = S4 quadrant axes rays; S6 enclosed neighboring; S5 negative test third; Q10 fourth; Q11 loop
+
+@d5-8
+read: every word, 2026-12-25
+V1 Worked example: Area between two polar graphs = S4 overlap circles closer edge; S4 symmetric identity lemon; S1 equal formulas crossing
+P1 Area between two polar curves = S6 inside smaller type; S6 outside hole squares; Q2 meet; Q3 outside; Q5 inside
+
+@d5-9
+read: every word, 2026-12-25
+V1 Arc length of polar curves = S1 outward sideways Pythagoras; S1 product square middle terms; S1 brackets left root integral; S1 compare formulas
+V2 Worked example: Arc length of polar curves = S5 petal bounds inner; S5 calculator parentheses
+P1 Arc length of polar curves = S7 exact circle interval; S7 heart middle bounds; S3 exponential doubled chain; S6 perimeter arcs; Q1 length; Q4 integral; Q9 integral; Q12 arcs
+
+@d5-10
+read: every word, 2026-12-25
+V1 Evaluating definite integral with calculator = S1 calculator integral radians session; S1 variable letter bounds; S1 typed parentheses
+P1 Area with polar functions (calculator-active) = S2 quadrant third; S3 zeros loop enclosed; S4 negative test; S5 closer crossing; S7 outer inner heart; Q1 quadrant; Q2 whole; Q4 area; Q5 inside; Q7 outside

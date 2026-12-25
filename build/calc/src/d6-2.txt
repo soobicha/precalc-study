@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 2 from scratch: the one series you can always add
-In a geometric series every term is the previous one times the same number $r$. It is the most useful series of all: one short formula gives the sum, and half of the later lessons compare something with it.
+In a geometric series every term is the previous one times the same number $r$. It is the most useful series of all: one short formula gives the sum, and half of the later lessons compare something with it. You learn to spot such a series in every disguise, to say if it converges, to add it, and to use it for medicine, bouncing balls and repeating decimals.
 
 The one idea behind the whole lesson: **if the factor is between −1 and 1, the sum is the first term divided by 1 minus the factor.**
 
@@ -24,9 +24,7 @@ $$ a+ar+ar^2+ar^3+\dots=\frac{a}{1-r}\qquad\text{only for }\lvert r\rvert<1
 => (b) $3^2=9$. Subtract exponents.
 => (c) $\left(\frac27\right)^n$
 => (d) 0. Lesson 1.
-
 ## Step 1. Find the factor
-
 Divide any term by the one **before** it: $r=\frac{\text{second}}{\text{first}}$.
 
 | Series | $a$ | $r$ |
@@ -41,8 +39,25 @@ The minus sign belongs to $r$. An alternating geometric series simply has a nega
 
 ?? $12-9+\frac{27}{4}-\dots$: $a$ and $r$?
 => $a=12$, $r=-\frac34$
+**Is it geometric at all?** Check two steps, not one. $2,\ 4,\ 6,\ 8$: from 2 to 4 the factor is 2, from 4 to 6 it's 1.5. Not geometric (it adds 2 every time, that is an **arithmetic** sequence). $10,\ \frac{10}{4},\ \frac{10}{16}$: factor $\frac14$, and again $\frac14$. Geometric.
+
+**Write it with powers.** Once you have $a$ and $r$, the whole series is $a\cdot r^0+a\cdot r^1+a\cdot r^2+\dots$ For $10+\frac{10}{4}+\frac{10}{16}+\dots$:
+
+$$ \sum_{k=0}^\infty10\left(\tfrac14\right)^k
+
+**Test it with the first three indices,** every time you write a sigma: $k=0$ gives $10\cdot1=10$, $k=1$ gives $\frac{10}{4}$, $k=2$ gives $\frac{10}{16}$. If the first one is wrong, the start index or the exponent is shifted by one.
+
+| the same series, written | first term at |
+| --- | --- |
+| $\sum_{k=0}^\infty10\left(\frac14\right)^k$ | $k=0$: 10 |
+| $\sum_{k=1}^\infty10\left(\frac14\right)^{k-1}$ | $k=1$: 10 |
+| $\sum_{k=1}^\infty40\left(\frac14\right)^{k}$ | $k=1$: 10 |
+
+?? Write $-6+2-\frac23+\dots$ in sigma notation, starting at 0.
+=> $r=\frac{2}{-6}=-\frac13$: $\sum_{k=0}^\infty(-6)\left(-\frac13\right)^k$
 
 ## Step 2. Where the formula comes from
+**First with a picture in your head.** A string is 1 meter long. You cut off half, then half of the rest, then half of that. The pieces are $\frac12,\ \frac14,\ \frac18,\dots$ However long you go on, all pieces together are never more than the string, and the rest gets as small as you like. So $\frac12+\frac14+\frac18+\dots=1$. The formula says: first term $\frac12$ over $1-\frac12$, that is 1.
 
 Take the first $n$ terms, and the same sum times $r$ below it:
 
@@ -62,11 +77,60 @@ Now $n\to\infty$. For $\lvert r\rvert<1$ the power $r^n$ goes to 0, and $\frac{a
 
 !! the formula always gives a number. | For $2+3+4.5+\dots$ it says $\frac{2}{1-1.5}=-4$. Nonsense: positive terms can't add up to $-4$. Test $\lvert r\rvert<1$ **first**.
 
+**From two terms to the sum.** Five series, always the same three questions: first term, factor, is the factor allowed?
+
+| series | $a$ | $r$ | sum |
+| --- | --- | --- | --- |
+| $9+6+4+\dots$ | $9$ | $\frac23$ | $27$ |
+| $24-18+13.5-\dots$ | $24$ | $-\frac34$ | $\frac{96}7\approx13.71$ |
+| $-5+1-\frac15+\dots$ | $-5$ | $-\frac15$ | $-\frac{25}6$ |
+| $0.7+0.07+0.007+\dots$ | $0.7$ | $\frac1{10}$ | $\frac79$ |
+| $100+101+102.01+\dots$ | $100$ | $1.01$ | none |
+
+Watch the partial sums of the second one: $24,\;6,\;19.5,\;9.375,\;16.97,\dots$ They jump over $13.71$ and under it, and each jump is three quarters of the last one. With a negative factor the sum always lies between two neighbors. That's a test you can do without the formula.
+
 ?? $6+2+\frac23+\dots$?
 => $\frac{6}{1-\frac13}=6\cdot\frac32=9$
+**A second way to see it.** Let the endless sum be $S=a+ar+ar^2+\dots$ Everything after the first term is $r$ times the whole thing again: $S=a+r\cdot S$. Solve: $S-rS=a$, $S=\frac{a}{1-r}$. Two lines. But be careful: this only makes sense if $S$ is a number at all. For $1+2+4+\dots$ the same two lines give $S=1+2S$, $S=-1$, and that's nonsense. So the careful proof with $S_n$ is not just decoration. It tells you **when** the formula may be used.
 
-## Step 3. Sigma notation
+@fig thirds | A square with an L-shape: one quarter colored, then a quarter of the remaining corner, and so on; the colored parts are one third of the square.
 
+?? $\frac14+\frac1{16}+\frac1{64}+\dots$? Look at the figure, then use the formula.
+=> $\frac{1/4}{3/4}=\frac13$. In every ring one of three equal squares is colored.
+
+## Step 3. When it diverges
+**Look at one from the inside.** $-0.2+0.8-3.2+12.8-\dots$ The factor is $-4$. The partial sums:
+
+| $n$ | term | $S_n$ |
+| --- | --- | --- |
+| $1$ | $-0.2$ | $-0.2$ |
+| $2$ | $0.8$ | $0.6$ |
+| $3$ | $-3.2$ | $-2.6$ |
+| $4$ | $12.8$ | $10.2$ |
+| $5$ | $-51.2$ | $-41.0$ |
+
+You add and subtract larger and larger numbers. The sums swing out more and more. No limit, so: **diverges**.
+
+**All cases of $r$ in one table:**
+
+| $r$ | terms | the series |
+| --- | --- | --- |
+| $r\ge1$ | grow or stay the same | diverges, runs to $\pm\infty$ |
+| $0<r<1$ | shrink | converges |
+| $-1<r<0$ | shrink, jump | converges |
+| $r=-1$ | $a,-a,a,-a$ | diverges, jumps between $a$ and 0 |
+| $r<-1$ | grow, jump | diverges |
+
+With one symbol: converges exactly for $\lvert r\rvert<1$. The bars mean “forget the sign”. For $r=-4$ the size is 4, and that is not below 1. A negative number is not automatically small!
+
+@anim ud6l2_slide | **Watch it move: turn the factor.** | Twelve partial sums as dots while the factor r moves from 0.5 up to 1.1; near 1 the sums climb higher and higher, above 1 they run away
+
+!! close to 1 still converges. | $r=\frac{13}{14}$ or $r=0.99$ are below 1. The series converges, slowly, and the sum is large. “The terms hardly shrink” is not an argument.
+
+?? Which converge: $r=-\frac{9}{8}$, $\ r=\frac{99}{100}$, $\ r=1$, $\ r=-0.3$?
+=> The second and the fourth.
+
+## Step 4. Sigma notation
 $$ \sum_{k=0}^\infty 7\left(\tfrac{2}{9}\right)^k=\frac{7}{1-\frac29}=7\cdot\frac97=9
 
 **When the sum does not start at 0,** the first term is not the number in front. Put in the first index:
@@ -79,11 +143,34 @@ Read the formula as **first term over one minus factor**. Then the start doesn't
 
 !! “a” is the first term, not the number in front. | They are the same only when the index starts at 0.
 
+**The same rule, four starts.** $\sum3\left(\frac14\right)^k$ with different first indices:
+
+| start | first term | sum |
+| --- | --- | --- |
+| $k=0$ | $3$ | $4$ |
+| $k=1$ | $\frac34$ | $1$ |
+| $k=2$ | $\frac{3}{16}$ | $\frac14$ |
+| $k=3$ | $\frac{3}{64}$ | $\frac1{16}$ |
+
+Each later start makes the sum $\frac14$ as large. That's no accident: leaving out the first term is the same as multiplying everything by $r$. If you ever forget how to treat a start, leave the formula alone and just calculate the first term by putting the start into the rule.
+
 ?? $\sum_{k=1}^\infty5\left(\frac12\right)^k$?
 => First term $\frac52$, sum $\frac{5/2}{1/2}=5$. Not 10.
+**From left to right, a routine.** For every sigma exercise:
 
-## Step 4. Series in disguise
+1. What is the factor? The thing with the exponent $k$.
+2. Is its size below 1? If not, write “diverges” and stop.
+3. What is the first term? Put in the start index.
+4. First term over one minus factor.
 
+$\sum_{k=0}^\infty3(5)^k$: line 2 stops you. The formula would give $\frac{3}{-4}$, and this number will be in the list of choices.
+
+$\sum_{k=3}^\infty8\left(-\frac12\right)^k$: factor $-\frac12$, first term $8\cdot\left(-\frac18\right)=-1$, sum $\frac{-1}{1+\frac12}=-\frac23$. In the bottom one minus **minus** a half is one **plus** a half.
+
+?? $\sum_{k=0}^\infty4\left(-\frac35\right)^k$?
+=> $\frac{4}{1+\frac35}=4\cdot\frac58=\frac52$
+
+## Step 5. Series in disguise
 Bring everything to the form $c\cdot r^n$. Two rules are enough: $x^{n+2}=x^2\cdot x^n$ and $x^n\cdot y^n=(xy)^n$.
 
 $$ 4^{n-1}\left(\tfrac15\right)^n=\frac{4^n}{4}\cdot\frac{1}{5^n}=\frac14\left(\tfrac45\right)^n
@@ -98,8 +185,43 @@ Factor $\frac32$: diverges.
 
 ?? $2^n\cdot3^{1-n}$: the factor?
 => $3\cdot\frac{2^n}{3^n}=3\left(\frac23\right)^n$. Factor $\frac23$, converges.
+**Three more, slowly.** The question is only: converges or diverges?
 
-## Step 5. Three word problems
+**First:** $\sum_{n=3}^\infty4^{n-1}(0.7)^n$. $4^{n-1}=4^n\cdot4^{-1}$. So $\frac14\cdot4^n\cdot0.7^n=\frac14(2.8)^n$. Factor 2.8: diverges. The $0.7$ alone looks harmless, but the 4 pulls it up. And the start at 3 doesn't matter for this question.
+
+**Second:** $\sum_{n=4}^\infty\left(\frac53\right)^n\cdot\frac{1}{4^{n-2}}$. $\frac{1}{4^{n-2}}=\frac{4^2}{4^n}=16\left(\frac14\right)^n$. Together $16\left(\frac53\cdot\frac14\right)^n=16\left(\frac{5}{12}\right)^n$. Factor $\frac{5}{12}$: converges, although $\frac53$ alone is larger than 1.
+
+**Third:** $\sum_{n=1}^\infty3^n\cdot\frac{1}{5^{n-1}}$. $5\left(\frac35\right)^n$: converges. And the sum? First term, $n=1$: $3$. Sum $\frac{3}{1-\frac35}=\frac{3}{2/5}=7.5$.
+
+!! moving a minus in the exponent. | $5^{-(n-1)}=5^{-n+1}=5\cdot5^{-n}$. The number comes out **on top**. Test with $n=1$: $5^0=1$ and $5\cdot\frac15=1$. Such a test takes three seconds.
+
+**Six disguises in one table,** all from $n=1$ on:
+
+| term | factor | first term | sum |
+| --- | --- | --- | --- |
+| $\frac{2^{n+1}}{5^n}$ | $\frac25$ | $\frac45$ | $\frac43$ |
+| $\frac{3^{2n}}{10^n}$ | $\frac{9}{10}$ | $\frac9{10}$ | $9$ |
+| $\frac{4^{n-1}}{6^n}$ | $\frac23$ | $\frac16$ | $\frac12$ |
+| $(-1)^n7^{1-n}$ | $-\frac17$ | $-1$ | $-\frac78$ |
+| $e^{-n}$ | $\frac1e$ | $\frac1e$ | $\frac{1}{e-1}\approx0.582$ |
+| $\frac{5^n}{2^{2n}}$ | $\frac54$ | $\frac54$ | none |
+
+The factor collects everything that is raised to the power $n$. The $+1$ or $-1$ in an exponent only changes the first term. A minus in front of the $n$ turns the base over.
+
+?? $\sum_{n=0}^\infty\frac{2^{3n}}{9^n}$: the factor and the sum?
+=> $2^{3n}=8^n$. Factor $\frac89$, first term 1, sum 9.
+
+## Step 6. Word problems
+**A picture without end.** A square with the side 4. Join the middles of its sides: a new square, turned by $45°$. Do the same with that one, and so on.
+
+- *Areas:* each new square has half the area. $16+8+4+\dots=\frac{16}{1-\frac12}=32$.
+- *Borders:* each new side is $\frac{1}{\sqrt2}$ of the last one. $16+\frac{16}{\sqrt2}+8+\dots=\frac{16}{1-\frac{1}{\sqrt2}}\approx54.6$.
+
+Two questions about one drawing, two different factors. If lengths shrink by the factor $s$, areas shrink by $s^2$. In a word problem first find out **which** quantity is asked.
+
+@fig squares | A square with side 4 and inside it squares whose corners are the middles of the sides, each half as large in area.
+
+**The recipe:** write down the first three terms as numbers, find the factor, then decide what is counted how often.
 
 **The drug level.** Right after dose number $n$ the body holds $100+60+36+\dots$ with $n$ terms. The limit is $\frac{100}{0.4}=250$ mg.
 
@@ -110,6 +232,7 @@ Factor $\frac32$: diverges.
 $$ 8+2\left(6+4.5+\dots\right)=8+2\cdot\frac{6}{1-\frac34}=8+48=56\text{ m}
 
 @fig ball | The path of a ball dropped from 8 m: peaks 6, 4.5, 3.375 and so on; the first way is one line, every later peak counts up and down.
+**The same ball in one series.** The first way (8) is the only one that isn't doubled. A nice trick: pretend it was doubled too, and take it off again. All ways doubled: $16+12+9+\dots=\frac{16}{1-\frac34}=64$. Minus the 8 that never happened: 56. The same result. Use the way you like better.
 
 **The repeating decimal.** $0.272727\dots=\frac{27}{100}+\frac{27}{10000}+\dots$ with $r=\frac{1}{100}$:
 
@@ -117,12 +240,121 @@ $$ \frac{0.27}{1-0.01}=\frac{0.27}{0.99}=\frac{27}{99}=\frac{3}{11}
 
 ?? $0.\overline{513}$, that is $0.513513\dots$, as a fraction?
 => $r=\frac{1}{1000}$: $\frac{513}{999}=\frac{19}{37}$
+**Longer blocks.** $0.\overline{2054}=0.20542054\dots$ The block has four digits, so each copy stands four places farther to the right: factor $10^{-4}=0.0001$.
 
-## Step 6. The practice set and the first quiz
+$$ \frac{0.2054}{1-0.0001}=\frac{0.2054}{0.9999}=\frac{2054}{9999}
 
-**Infinite geometric series** always asks for the sum “if it converges”, and one choice is always “The series diverges.” Look at $r$ before you calculate. Fractions close to 1, such as $\frac{13}{14}$, still converge. The sum is then large: $\frac{1}{1-13/14}=14$.
+The rule behind it: block over as many nines as the block has digits. Then try to reduce. The sum of the digits of 2054 is 11, so 3 doesn't go into it. It can't be reduced.
 
-The **article** proves the formula as in Step 2.
+**When the repeating starts later.** $0.4666\dots=0.4+0.06+0.006+\dots$ The first piece doesn't belong to the pattern. The rest: $\frac{0.06}{0.9}=\frac{1}{15}$. Together $\frac25+\frac1{15}=\frac{7}{15}$.
+
+**And $0.999\dots$?** $\frac{0.9}{1-0.1}=1$. Not almost 1. Exactly 1. If you don't believe it: what number would lie between them?
+
+?? A ball falls from 12 m and always comes back to one third of the height. The whole way?
+=> $12+2\cdot\frac{4}{2/3}=12+12=24$ m
+
+?? $0.1\overline{8}=0.1888\dots$ as a fraction?
+=> $\frac1{10}+\frac{0.08}{0.9}=\frac{1}{10}+\frac{8}{90}=\frac{17}{90}$
+
+**Achilles and the turtle.** The oldest geometric series is a riddle from about 450 B.C. Achilles runs 10 meters per second, the turtle walks 1 meter per second and has a lead of 90 meters. When Achilles reaches the place where the turtle was, it has moved on. When he reaches that place, it has moved on again, and so on without end. So he never catches it?
+
+| stage | Achilles runs | time |
+| --- | --- | --- |
+| 1 | $90$ m | $9$ s |
+| 2 | $9$ m | $0.9$ s |
+| 3 | $0.9$ m | $0.09$ s |
+| together | $\frac{90}{1-\frac1{10}}=100$ m | $\frac{9}{1-\frac1{10}}=10$ s |
+
+@anim ud6l2_race | **Watch it move: Achilles catches up.** | Two runners on a line: Achilles starts 90 meters behind the turtle; at each stage he reaches the turtle's old place, the times 9, 0.9 and 0.09 seconds add up to 10
+
+Endlessly many stages, but only 10 seconds. The mistake in the riddle: “endlessly many pieces” isn't the same as “endlessly long”. Test it with a simple equation: $10t=90+t$ gives $t=10$. 
+
+**Money that is spent again.** Somebody gets 1000 dollars and spends the part $c$ of it. The next person spends the part $c$ of what arrives, and so on. All spending together is $\frac{1000}{1-c}$, counted from the first 1000:
+
+| part $c$ | total |
+| --- | --- |
+| $0.5$ | $2000$ |
+| $0.8$ | $5000$ |
+| $0.95$ | $20000$ |
+
+Economists call $\frac1{1-c}$ the multiplier. In epidemiology it is the same formula: if each case leads to $R<1$ new cases on average, one case leads to an outbreak of $\frac{1}{1-R}$ cases. $R=0.8$ means 5, $R=0.95$ means 20. Close to 1 a small change of $R$ makes a huge difference.
+
+## Step 7. The practice set and the first quiz
+**Infinite geometric series** always asks for the sum “if it converges”, and one choice is always “The series diverges.” There are three ways the series is written:
+
+- **Sigma:** $\sum_{k=0}^\infty5(2)^k$. Factor 2: diverges.
+- **The first terms:** $1+\frac{12}{13}+\frac{144}{169}+\dots$ Factor $\frac{12}{13}$, converges. $\frac{1}{1-\frac{12}{13}}=13$. For a factor $\frac{m-1}{m}$ and the first term 1 the sum is simply $m$.
+- **Powers with signs:** $1-\frac16+\left(\frac16\right)^2-\left(\frac16\right)^3+\dots$ The factor is $-\frac16$, not $\frac16$. $\frac{1}{1+\frac16}=\frac67$. With the wrong sign you would get $\frac65$. A quick test: the sums start at 1 and go down first, so the answer must be a bit **below** 1.
+
+The **article** proves the formula as in Step 2: once with a picture, once formally with $S_n$ and the limit. AP exams don't ask for this proof, but it shows where the condition $\lvert r\rvert<1$ comes from.
+
+?? $1-\frac{10}{9}+\frac{100}{81}-\dots$?
+=> $r=-\frac{10}{9}$, its size is over 1: diverges
+
+## Step 8. Three more, done in full
+**How good is a partial sum?** After $n$ terms, what is missing is again a geometric series, with the first term $ar^n$: the rest is $\frac{ar^n}{1-r}$. For the drug: after 5 doses $250\cdot0.6^5\approx19.4$ mg are missing, so the level is about 230.6. After 10 doses only 1.5 mg are missing. Doctors say “steady state after about five half-lives” for this reason.
+
+**A series with a letter.** For which $x$ does $\sum_{n=0}^\infty\left(\frac x3\right)^n$ converge, and what is the sum? Factor $\frac x3$. $\left\lvert\frac x3\right\rvert<1$ means $-3<x<3$. Then the sum is $\frac{1}{1-\frac x3}=\frac{3}{3-x}$. Look what happened: an endless sum turned into a short function. In lessons 11 to 18 you will go the other way and turn functions into endless sums.
+
+**How far ahead does a computer program look?** In reinforcement learning a reward in $n$ steps counts with the weight $\gamma^n$ (gamma). With $\gamma=0.99$ all weights together are 100, with $\gamma=0.9$ they are 10. So people say: the program looks about $\frac{1}{1-\gamma}$ steps ahead. To double the horizon from 100 to 200 you must change $\gamma$ from 0.99 to 0.995. A tiny change of the factor near 1, a huge change of the sum.
+
+?? For which $x$ does $1+2x+4x^2+8x^3+\dots$ converge? The sum?
+=> $r=2x$: $-\frac12<x<\frac12$, sum $\frac{1}{1-2x}$
+
+## Step 9. Questions that come up
+**Why does the first term stand in the formula and not the last?** There is no last term.
+
+**Can the sum be smaller than the first term?** Yes, if $r<0$: $1-\frac12+\frac14-\dots=\frac23$.
+
+**Can I leave out the first ten terms?** For “converges or diverges”: yes, always. For the sum: no, subtract them.
+
+**What if $a=0$?** Then every term is 0 and the sum is 0, for every $r$. Nobody asks this.
+
+**Is there a formula like this for other series?** Almost never. That's why the next lessons only ask *if* a series converges and not to what. The geometric series is the lucky exception.
+
+## Step 10. Seven to try with the solution covered
+**1.** $14+\frac{14}{5}+\frac{14}{25}+\dots$ Write it in sigma notation, then add.
+
+=> $\sum_{k=0}^\infty14\left(\frac15\right)^k=\frac{14}{4/5}=\frac{35}{2}=17.5$
+
+**2.** $-0.3-0.6-1.2-\dots$ A classmate says: “first term over one minus factor, that's $\frac{-0.3}{-1}=0.3$.”
+
+=> The factor is 2, so the series diverges. And a sum of negative numbers can't be $0.3$: this sanity check catches the slip even if you forget the condition.
+
+**3.** $\sum_{n=2}^\infty6^{n-1}(0.15)^n$: does it converge? The sum?
+
+=> $\frac16(0.9)^n$: converges. First term, $n=2$: $6\cdot0.0225=0.135$. Sum $\frac{0.135}{0.1}=1.35$.
+
+**4.** $\sum_{n=1}^\infty\left(\frac74\right)^n\frac{1}{2^{n-3}}$: converges?
+
+=> $\frac{1}{2^{n-3}}=\frac{8}{2^n}$. Together $8\left(\frac78\right)^n$: converges.
+
+**5.** $0.\overline{0075}$ as a reduced fraction?
+
+=> $\frac{75}{9999}=\frac{25}{3333}$
+
+**6.** A ball is dropped from 20 m and comes back to 40% of each height. How long is the whole way, and how much of it is flown after the second bounce?
+
+=> $20+2\cdot\frac{8}{0.6}=20+\frac{80}{3}\approx46.7$ m. Up to the second bounce: $20+2\cdot8=36$ m. After it: about $10.7$ m.
+
+**7.** The sum of a geometric series is 12 and its factor is $-\frac12$. What are the first three terms?
+
+=> $\frac{a}{3/2}=12$, $a=18$. The terms: $18,\ -9,\ 4.5$.
+
+**Look back at the hard moment in each.** In 2 it is the condition. In 3 and 4 it is the number that comes out of the exponent. In 6 it is the first way, which is not doubled. If you got one wrong, do a similar one with your own numbers now, not later.
+
+**One more use: a price in the future.** A machine brings 5000 euros at the end of every year. Money in a year is worth less than money today; with 4% interest, 104 euros next year are worth 100 today, a factor $\frac{1}{1.04}$. Everything the machine will ever bring is worth today
+
+$$ \frac{5000}{1.04}+\frac{5000}{1.04^2}+\dots=\frac{5000/1.04}{1-\frac{1}{1.04}}=\frac{5000}{0.04}=125000
+
+The first term and the bottom both contain $1.04$, and it cancels. An endless stream of payments has a finite value. In health economics the benefits of a program in later years are added in exactly this way.
+
+@fig decays | How much is missing: for the factors 0.5, 0.8 and 0.95 the missing part after n terms falls quickly, slowly and very slowly.
+
+**How many terms until 99% is there?** Missing is the part $r^n$. For $r=0.5$: $0.5^n\le0.01$ from $n=7$ on. For $r=0.8$: from $n=21$ on. For $r=0.95$: from $n=90$ on. You find these with logarithms: $n\ge\frac{\ln0.01}{\ln r}$. (Both logarithms are negative, so the quotient is positive.) So the factor does not only decide *if* the series converges, but also *how fast*.
+
+?? $r=0.6$: after how many terms is 99% of the sum there?
+=> $\frac{\ln0.01}{\ln0.6}\approx9.02$, so after 10 terms.
 
 ## Summary
 
@@ -132,9 +364,10 @@ The **article** proves the formula as in Step 2.
 | test | $\lvert r\rvert<1$, else diverges |
 | sum | $\frac{\text{first term}}{1-r}$ |
 | first $n$ terms | $\frac{a(1-r^n)}{1-r}$ |
+| what is missing after $n$ terms | $\frac{ar^n}{1-r}$ |
+| repeating block | block over 9, 99, 999, … |
 
 ## Check yourself
-
 1. $9+6+4+\dots$?
 => $r=\frac23$: $\frac{9}{1/3}=27$
 
@@ -152,23 +385,32 @@ The **article** proves the formula as in Step 2.
 
 6. $\sum_{n=0}^\infty\frac{5^n}{6^{n+1}}$?
 => $\frac16\left(\frac56\right)^n$: $\frac{1/6}{1/6}=1$
-
-7. The sum of the first 5 terms of $2+6+18+\dots$?
-=> $\frac{2(1-3^5)}{1-3}=\frac{2(-242)}{-2}=242$. For finitely many terms $r$ may be anything (except 1).
-
-8. A ball falls from 5 m and comes back to 60% each time. The whole way?
+7. A ball falls from 5 m and comes back to 60% each time. The whole way?
 => $5+2\cdot\frac{3}{0.4}=5+15=20$ m
 
-9. The sum is 10 and the first term is 4. $r$?
+8. $0.\overline{36}$ as a fraction?
+=> $\frac{36}{99}=\frac{4}{11}$
+
+9. $\sum_{n=2}^\infty6^{n+1}\left(\frac17\right)^n$: converges? The factor?
+=> $6\left(\frac67\right)^n$. Factor $\frac67$, converges.
+
+10. The sum is 10 and the first term is 4. $r$?
 => $\frac{4}{1-r}=10$, so $1-r=0.4$ and $r=0.6$
 
-10. Which converge? Choose all. (a) $\sum(-0.99)^n$ (b) $\sum(-1)^n$ (c) $\sum\frac{7^n}{8^n}$ (d) $\sum100\cdot0.5^n$
+11. Which converge? Choose all. (a) $\sum(-0.99)^n$ (b) $\sum(-1)^n$ (c) $\sum\frac{7^n}{8^n}$ (d) $\sum100\cdot0.5^n$
 => (a), (c) and (d). In (b) the factor is $-1$: the sums jump between two values.
+12. The sum of the first 5 terms of $2+6+18+\dots$?
+=> $\frac{2(1-3^5)}{1-3}=\frac{2(-242)}{-2}=242$. For finitely many terms $r$ may be anything (except 1).
 
-11. Find the mistake. “$\sum_{k=1}^\infty4\left(\frac15\right)^k=\frac{4}{1-\frac15}=5$.”
+13. Find the mistake. “$\sum_{k=1}^\infty4\left(\frac15\right)^k=\frac{4}{1-\frac15}=5$.”
 => The sum starts at 1, so the first term is $\frac45$. Correct: $\frac{4/5}{4/5}=1$.
+14. Find the mistake. “$\sum4\cdot\left(\frac12\right)^n=\sum2^n$, so it diverges.”
+=> The 4 has no exponent $n$. It stays outside. Factor $\frac12$: converges.
 
-12. **Mixed review (unit 6, lesson 1).** $S_n=\frac{4n}{n+1}$. Find $a_3$.
+15. One case causes $R=0.9$ new cases on average. How large does the outbreak from one case get on average? And with $R=0.6$?
+=> $\frac{1}{0.1}=10$ and $\frac1{0.4}=2.5$.
+
+16. **Mixed review (unit 6, lesson 1).** $S_n=\frac{4n}{n+1}$. Find $a_3$.
 => $S_3-S_2=3-\frac83=\frac13$
 
 **Ready for the practice set?** The exercise is **Infinite geometric series**. If questions 1 to 6 went well, go ahead. Then **Quiz 1** covers lessons 1 and 2.
