@@ -26,10 +26,10 @@ go: O S1~ S2 S3 V1 S4 S5 V2 S6 / S7 V3* S8 S9 S10 P1 S11 S12~ C
 slip: With dx and dy it goes crosswise, also in the normal form.
 done: you find the flux of (3x, 5y) out of a region from its area alone and can say why this is possible.
 @m5-5
-can: find the boundary curve of a surface | give it the right direction | use Stokes' theorem both ways
-need: m2-10: curl in space | m4-13: flux in space | m5-2: Green's theorem
-go: O S1 V1 V2* S2 S3 V3 V4 P1 / S4 V5 S5 V6 V7 V8* V9* / S6 P2 V10* V11* C
-slip: The radius of the edge isn't the radius of the sphere.
+can: explain Stokes' theorem with tiles on a bent surface | find the boundary curve of a surface | give it the right direction | use the theorem from the line to the surface and back | say whether it applies
+need: m2-10: curl in space | m4-13: flux in space | m5-2: Green's theorem | m5-1: a loop in any direction
+go: O S1 S2 S3 V1 S4 V2 / S5 S6 V3 V4* S7 P1 S8 V5 / S9 V6 V7 V8 V9 S10 / S11 S12 P2 V10* V11* S13 S14~ C
+slip: The radius of the edge isn't the radius of the sphere, and a pot goes the other way around than a dome.
 done: you say for a dome and for an open pot which way the edge goes, with a reason.
 @m5-6
 can: exchange a surface for an easier one with the same edge | test whether a field is a curl | name the common pattern of all theorems

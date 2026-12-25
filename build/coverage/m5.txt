@@ -23,3 +23,19 @@ V1 Constructing a unit normal vector to a curve = S1 two positions difference wa
 V2 2D divergence theorem = S4 closed border arrow straight out; S4 total out minus in; S5 in front of dy Green's theorem divergence; S6 grid cells inner line cancels springs drains
 V3 Conceptual clarification for 2D divergence theorem = S7 velocity density mass per area; S7 units sides theorem; S7 normal gives direction; S7 mass that leaves each second; S7 divergence per meter; S4 length of the small piece; Q16 unit
 P1 Normal form of Green's theorem = S10 region line split integrate negatively oriented signs; S9 line region crosswise subtract; S10 not necessarily applicable condition missing; Q11 negatively oriented
+@m5-5
+read: every word, 2026-12-25
+V1 Stokes' theorem intuition = S1 five flows walks around same surface; S1 sides perpendicular where arrows against minus; S1 small stick turns flow; S1 opposite curls cancel; S1 larger part of the surface; S2 only what happens on the cloth matters; S2 dot product unit normal; S3 circulation around the edge rotation within surface
+V2 Green's and Stokes' theorem relationship = S4 flat region field with only two components every height same; S4 determinant component curl; S4 normal straight up; S4 special case flat surface; S4 strange rotation plane; S4 isn't proof
+V3 Orienting boundary with surface = S6 two unit normals two directions; S6 head direction surface left; S6 upside down hill bowl valley; Q9 hill bowl upside
+V4 Orientation and stokes = S6 bottle cap turn moves; S6 wrong sign mix; S6 positive orientation respect; S7 pressed flat pot
+P1 Orientations and boundaries = S5 cap of sphere number into the equation radius circle; S5 lying cylinder positive direction edge sphere cut; S7 pot without lid clockwise outward; S7 direction drawn oriented inward tent; S5 interval half
+V5 Conditions for stokes theorem = S8 smooth slope changes gradually never jumps; S8 cup bottom wall two pieces; S8 simple closed piecewise crosses itself figure eight; S8 square corners smooth lines; S8 crumpled every point
+V6 Stokes example part 1 = S9 pole no top no bottom plane cuts; S9 curve in which they meet
+V7 Stokes example part 2 = S9 two parameters angle distance circles fill disk; S9 height comes from plane shadow; S9 surface edge easiest
+V8 Stokes example part 3 = S9 normal cross product derivatives; S9 direction fit swap factors order free; S9 first component second third; Q15 points down
+V9 Stokes example part 4 = S9 curl surface dot product; S9 integrate sine full turn; Q23 length stretching factor
+P2 Stokes' theorem = S12 surface line component missing backwards; S12 extraneous functions disappears; S11 line surface curl components; S11 inwardly outwardly no difference; S8 necessarily apply broken condition
+V10 Evaluating line integral directly - part 1 = S10 one parameter circle plane height; S10 derivative field dot product; S10 choose hard line integral surface easy; S10 draw set up tricks
+V11 Evaluating line integral directly - part 2 = S10 antiderivative substitution derivative; S10 piece trick full turn; Q16 trick antiderivative
+

@@ -1,168 +1,497 @@
 Calculus 3, unit 5, lesson 5 from scratch: Stokes' theorem
-Green's theorem works on flat ground. Now lift the region into space and bend it like a soap film on a wire. The theorem stays the same.
+Green's theorem lives on flat ground. Now lift the region into space and bend it like a soap film on a wire. The theorem stays the same: what turns on the film, all together, is what you feel when you walk once around the wire.
 
-The one idea behind the whole lesson: **the circulation around a closed wire equals the flux of the curl through any film that hangs in the wire.**
+The one idea behind the whole lesson: **the circulation around a closed wire is the curl on any film that hangs in the wire, added up. Only the part of the curl counts that turns within the film.**
 
-**Where you will use this.** You may choose the easier side: the line around the edge, or the surface. In physics, electric generators work by exactly this law.
+**Where you will use this.** You may choose the easier side: the line around the edge, or the surface. Electric generators work by exactly this law. And it gives you a test for the arrow fields that a computer has learned.
+
+**A good place to stop.** After Step 4, when the theorem is explained. Another one is after Step 8, before the long example.
 
 @fig film | A curved surface with its boundary curve. On the surface small loops turn, along the boundary an arrow shows the direction.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) $\vec F=(z,\,2x,\,y^2)$. Find $\operatorname{curl}\vec F$.
+(a) $\vec F=(z,\;2x,\;y^2)$. Find $\operatorname{curl}\vec F$.
 
-(b) Normal vector of $z=3-x$ that points up?
+(b) Find a normal vector of the plane $z=3-x$ that points up.
 
-(c) Green's theorem in one sentence?
+(c) State Green's theorem in one sentence.
 
-(d) How large is the circle that you get when you cut the sphere $x^2+y^2+z^2=25$ at $z=3$?
+(d) You cut the sphere $x^2+y^2+z^2=25$ at the height $z=3$. How large is the circle?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)=(2y,\,1,\,2)$. See lesson 2.10.
+=> (a) $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)=(2y,\;1,\;2)$. See lesson 2.10.
 => (b) $(1,0,1)$. See lesson 4.10.
-=> (c) Circulation around the edge equals the sum of the curl inside. See lesson 5.2.
-=> (d) $x^2+y^2=16$: radius 4.
+=> (c) The circulation around a flat region is all the curl inside it, added up. See lesson 5.2.
+=> (d) $x^2+y^2=16$, so the radius is 4.
 
-## Step 1. The theorem
+## Step 1. Five flows, one walk
 
-$S$ is a surface with the normal $\hat n$, $C$ its boundary curve.
+The first video compares five flows and walks around the same surface each time. Do it with numbers. For a start the surface is a flat square with the side 4. You walk around it counterclockwise and add up $\vec F\cdot d\vec r$.
+
+@fig five | Five squares with arrows. A steady flow, a flow that changes its direction, a whirl, a flow that becomes slower only at the top, and a flow that changes its direction twice.
+
+| Flow | Bottom | Right | Top | Left | Sum |
+| --- | --- | --- | --- | --- | --- |
+| 1. steady to the right | $+4$ | 0 | $-4$ | 0 | **0** |
+| 2. to the right at the bottom, to the left at the top | $+4$ | 0 | $+4$ | 0 | **8** |
+| 3. a whirl, it goes with you on all four sides | $+4$ | $+4$ | $+4$ | $+4$ | **16** |
+| 4. steady, slower only near the top | $+4$ | 0 | $-1$ | 0 | **3** |
+| 5. it changes its direction twice | $+4$ | 0 | $-4$ | 0 | **0** |
+
+On the sides where the arrows are perpendicular to your way, you get 0. Where they point against you, you get a minus.
+
+**Now put a small stick into the water.** Does it turn?
+
+- In flow 1 it only drifts. No curl, and the sum is 0.
+- In flow 2 it turns everywhere, slowly. The curl is 0.5, on 16 squares: $0.5\cdot16=8$ ✓.
+- In flow 3 it turns twice as fast. The curl is 1: $1\cdot16=16$ ✓.
+- In flow 4 it turns only in the top strip, a quarter of the surface. The curl is 0.75 there: $0.75\cdot4=3$ ✓.
+- In flow 5 it turns to the left in the lower half and to the right in the upper half. $1\cdot8+(-1)\cdot8=0$ ✓.
+
+So the more curl there is, and the larger the part of the surface on which it happens, the larger is the sum around the edge. Opposite curls cancel.
+
+@anim um5l5_flows | **Watch it move: five flows.** | A point walks around a square, once for each of the five flows. A bar shows the sum along the edge, a second bar the curl on the surface. They are always the same
+
+?? A flow turns the stick with the curl 2, but only on a quarter of the square (4 of the 16 square units). How large is the sum around the edge?
+=> $2\cdot4=8$.
+
+## Step 2. Bend the surface: which curl counts?
+
+Now bend the square like a cloth. The water fills the whole space around it. It may do wild things above and below, but only what happens **on** the cloth matters.
+
+In space the curl is an arrow. It points along the axis of the rotation, and its length says how fast it turns (lesson 2.10). But not every rotation turns something **within** the surface. Think of a small paddle wheel whose axle stands perpendicular on the cloth. It feels only the part of the curl along its axle. That is the dot product with the unit normal:
+
+$$ (\operatorname{curl}\vec F)\cdot\hat n
+
+@fig tilt | Three small pieces of a surface with a vertical curl arrow. On the level piece all of it counts, on the slanted piece half of it, on the vertical wall nothing.
+
+**With numbers.** The curl is $(0,0,3)$, a rotation around the vertical axis.
+
+| The piece of the surface | $\hat n$ | What counts |
+| --- | --- | --- |
+| level | $(0,\;0,\;1)$ | 3 |
+| slanted by 60° | $\left(\frac{\sqrt3}2,\;0,\;\frac12\right)$ | 1.5 |
+| a vertical wall | $(1,\;0,\;0)$ | 0 |
+
+You know this from lesson 5.1, where a tilted loop measured only a part of the curl.
+
+?? $\operatorname{curl}\vec F=(0,\;0,\;6)$ and $\hat n=\left(0,\;\frac35,\;\frac45\right)$. How much of the rotation lies within the surface?
+=> $6\cdot\frac45=4.8$.
+
+## Step 3. Stokes' theorem
+
+$S$ is a surface with the unit normal $\hat n$, and $C$ is its boundary curve. Then
 
 $$ \oint_C\vec F\cdot d\vec r=\iint_S(\operatorname{curl}\vec F)\cdot\hat n\;dS
 
-**Why.** Cut $S$ into tiny, nearly flat pieces. Around each piece: circulation $\approx(\operatorname{curl}\vec F)\cdot\hat n\,dS$ (lesson 5.1, Step 5). Neighbors cancel along their common edge. Only the boundary $C$ is left. It is the same picture as in lesson 5.2, only bent.
+In words: **the circulation around the edge is the rotation within the surface, all of it added up.** Often you see the short form with $d\vec S=\hat n\,dS$:
 
-**Green is the flat case.** If $S$ lies in the $xy$-plane, then $\hat n=\hat k$, and $(\operatorname{curl}\vec F)\cdot\hat k=Q_x-P_y$. That is what the second video shows.
+$$ \oint_C\vec F\cdot d\vec r=\iint_S(\operatorname{curl}\vec F)\cdot d\vec S
 
-?? $\operatorname{curl}\vec F=\vec0$ everywhere. What does Stokes say?
-=> Every circulation around a closed curve is 0. The field is conservative.
+**Why is it true?** You already know the reason from lesson 5.3. Cut the surface into tiny pieces. A tiny piece is nearly flat. Around it the circulation is nearly $(\operatorname{curl}\vec F)\cdot\hat n$ times its area. Then add up all the pieces. Along every inner line two neighbors walk in opposite directions and cancel. Only the edge $C$ is left (Figure 1). Nothing in this reasoning needs a flat surface. An exact proof with formulas follows in lesson 5.9.
 
-## Step 2. Find the boundary curve
+**A field with curl zero.** If $\operatorname{curl}\vec F=\vec0$ everywhere, the right side is 0 for every surface. So the circulation around every closed curve is 0, and the field is conservative. That is the test from lesson 4.3, now in space.
 
-**A cap of a sphere.** $x^2+y^2+z^2=25$ with $z\ge3$. The edge is where $z=3$: $x^2+y^2=16$. So $C$: $(4\cos t,\,4\sin t,\,3)$, $0<t<2\pi$.
+?? $\iint_S(\operatorname{curl}\vec F)\cdot d\vec S=-5$. What does a boat feel on its trip around the edge?
+=> $\oint_C\vec F\cdot d\vec r=-5$. On the whole the water works against it.
 
-!! The radius of the circle isn't the radius of the sphere. | First put the given coordinate into the equation: $25-9=16$, radius 4.
+## Step 4. Green's theorem is the flat case
 
-**Not around the $z$-axis.** The cylinder $x^2+z^2=5$ for $-1\le y\le4$ has two edges. The one in the positive $y$-direction lies at $y=4$: $(\sqrt5\cos t,\,4,\,\sqrt5\sin t)$. The fixed number stands in the place of $y$.
+The second video checks whether the new theorem fits the old one. Take a region $R$ that lies flat in the $xy$-plane, and a field with only two components, which depend only on $x$ and $y$: $\vec F=(P(x,y),\;Q(x,y),\;0)$. At every height it looks the same.
+
+1. **The curl.** Write the determinant from lesson 2.10 and look at each component:
+
+$$ \operatorname{curl}\vec F=\begin{vmatrix}\hat i&\hat j&\hat k\\[2pt]\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\[2pt]P&Q&0\end{vmatrix}
+
+The first component is $0-Q_z$. But $Q$ doesn't depend on $z$, so it is 0. The second component is $P_z-0=0$ for the same reason. Only the third one is left: $Q_x-P_y$.
+
+2. **The normal.** The region is level, so $\hat n=\hat k$, straight up with the length 1.
+
+3. **The dot product.** $(\operatorname{curl}\vec F)\cdot\hat k=Q_x-P_y$. And $dS$ is simply $dA$.
+
+$$ \oint_C\vec F\cdot d\vec r=\iint_R(Q_x-P_y)\,dA
+
+That is Green's theorem! It is the **special case** of Stokes' theorem for a flat surface. And now you see where the strange $Q_x-P_y$ comes from: it is the rotation in the plane.
+
+@fig flat | A flat region in the xy-plane with its edge walked counterclockwise and a normal straight up. Above it the same region, bent.
+
+This isn't a proof of Stokes' theorem. But it is a good sign that both fit together.
+
+?? Why does the $z$-component of the field not matter for a flat region in the $xy$-plane?
+=> It stands only in the first two components of the curl. The dot product with $\hat k$ takes only the third one.
+
+## Step 5. Find the edge
+
+The first practice set shows a surface and asks for its boundary curve.
+
+**A cap of a sphere.** $S$ is the part of $x^2+y^2+z^2=25$ with $z\ge3$.
+
+1. The edge is where the surface was cut: at $z=3$.
+2. Put this number into the equation: $x^2+y^2=25-9=16$. The radius is 4.
+3. Write the circle, and put the fixed number into its place:
+
+$$ (4\cos t,\;4\sin t,\;3),\qquad0<t<2\pi
+
+!! The radius of the edge isn't the radius of the sphere. | $\sqrt{25-9}=4$, not 5. Only at $z=0$ are both the same.
 
 @anim um5l5_cut | **Watch it move: where is the edge?** | A sphere with radius 5 is cut off at different heights. The edge is a circle whose radius changes: 3, 4, 5, 4
 
-?? Sphere $x^2+y^2+z^2=20$ with $x\le2$. The boundary curve?
-=> $y^2+z^2=16$: $(2,\,4\cos t,\,4\sin t)$.
+**Which part you keep doesn't matter.** For $z\le3$ the surface is much larger, but its edge is the same circle.
 
-## Step 3. The direction
+**The cut isn't always level.** Look which letter has the fixed number:
 
-Normal and walk must fit together. **Walk along the edge with your head in the direction of $\hat n$. The surface must be on your left.** Or: right hand, thumb along $\hat n$, fingers along the walk.
+| Surface | Edge | Boundary curve |
+| --- | --- | --- |
+| cylinder $x^2+z^2=5$, $-1\le y\le4$, the edge in the positive $y$-direction | $y=4$ | $(\sqrt5\cos t,\;4,\;\sqrt5\sin t)$ |
+| sphere $x^2+y^2+z^2=20$ with $x\le2$ | $x=2$, $y^2+z^2=16$ | $(2,\;4\cos t,\;4\sin t)$ |
 
-@fig walker | A cap with upward normal and counterclockwise boundary, and an open pot with outward normal, where the boundary at the top goes clockwise.
+A tube has **two** edges, one at each end. So the question has to say which one it means.
 
-**A dome with the edge at the bottom, outward normal.** On top $\hat n$ points up. The edge goes **counterclockwise**, seen from above.
+@fig edges | Three surfaces with their edges in red: a cap of a sphere, a lying tube with two edges, and a sphere that is cut on its right side.
 
-**A pot without a lid, outward normal.** At the rim the outward normal is level. Walk with your head pointing outward and the pot, which lies below the rim, on your left. You go **clockwise**, seen from above.
+In the answers of the practice set the interval counts, too. The whole circle needs $0<t<2\pi$. With $0<t<\pi$ you get only half of it.
 
-A quick way for the pot: the bottom has the normal down. Seen from **below** the walk is counterclockwise, so from above it is clockwise.
+These questions ask only **where** the edge is. They don't ask in which direction you walk. The curve $(\cos t,\;\sin t,\;3)$ runs counterclockwise, seen from above. If you need the other direction, write $-\sin t$ instead of $\sin t$.
 
-If $\hat n$ points inward instead, the direction turns around.
+?? The cylinder $x^2+y^2=7$ with $-2\le z\le6$. Find the edge in the negative $z$-direction.
+=> $(\sqrt7\cos t,\;\sqrt7\sin t,\;-2)$, $0<t<2\pi$.
 
-?? A pot without a lid, **inward** normal. The rim from above?
-=> Counterclockwise. At the bottom the normal points up, as with the flat disk.
+## Step 6. The direction: two normals, two ways around
 
-?? A tent without a floor. Its lower edge is walked clockwise, seen from above. Is the tent oriented inward or outward?
-=> Outward would be counterclockwise. So inward.
+Each surface has two unit normals, one on each side. And you can walk around the edge in two directions. If you mix them up, your answer has the wrong sign. The rule that fits them together:
 
-## Step 4. When may you use it?
+**Walk along the edge with your head in the direction of $\hat n$. The surface must be on your left.**
 
-- $S$ is **piecewise smooth**: smooth pieces with edges, like a cube. A single sharp edge or corner is no problem.
-- $C$ is **simple, closed and piecewise smooth**.
-- $\vec F$ has **continuous derivatives**.
-- $C$ is oriented **positively** with respect to $S$.
+@fig walker | A dome with a normal that points up, and the same dome with a normal that points down. A small person walks along each edge with the head in the direction of the normal.
 
-The questions ask: “Does Stokes' theorem **necessarily** apply?” Look which condition is broken. “$C$ makes a right angle at the origin” breaks nothing: yes. “$C$ is oriented negatively” breaks the last one: no. (With a minus sign it can be repaired, but as written it doesn't hold.)
+Take a dome like a hill, with the normal **up** (outward). Your head is up. The hill is on your left if you walk **counterclockwise**, seen from above.
 
-?? “$\vec F$ is continuously differentiable everywhere, $S$ has 12 corners.” Does it apply?
-=> Yes. Corners are allowed.
+Now choose the other normal, **down** (inward). Your head points down, so you hang upside down on the edge. For you the hill looks like a bowl or a valley. The surface is on your left only if you walk the other way: **clockwise**, seen from above.
 
-## Step 5. A complete example
+Two other pictures for the same rule:
 
-$\vec F=(z,\,2x,\,y^2)$. $C$ is the curve where the plane $z=3-x$ cuts the cylinder $x^2+y^2=4$, counterclockwise seen from above.
+- **The bottle cap.** Turn the cap of a bottle counterclockwise. It comes off, it moves **up**. Turn it clockwise, and it moves **down**. The way you turn is the walk, and the way the cap moves is $\hat n$.
+- **The right hand.** Point the thumb along $\hat n$. The curved fingers show the walk.
+
+@anim um5l5_cap | **Watch it move: the bottle cap.** | A cap is turned counterclockwise and moves up along the normal. Then it is turned clockwise and moves down
+
+Such a direction is called the **positive orientation** of $C$ with respect to $S$.
+
+**Always say from where you look.** The hand of a clock turns clockwise. But if the clock is made of glass and you stand behind it, the same hand turns counterclockwise. It is the same with $C$. “Counterclockwise, seen from above” is “clockwise, seen from below”.
+
+?? You turn a bottle cap clockwise. In which direction does the normal point that fits this turn?
+=> Down, into the bottle.
+
+## Step 7. A pot, a tent and a box
+
+The practice set takes closed bodies with one side missing. “Outward” means: the normal points out of the body.
+
+**A pot without a lid, outward.** Which way does the rim go? Here is a trick. Press the surface flat in your mind, and look where the normal points. The bottom of the pot has the outward normal **down**. Bend the walls outward until everything lies flat. Now you have a disk with the normal down. So the rim goes **clockwise**, seen from above.
+
+**A tent without a floor, outward.** Press it flat from above. The normal points up. So the lower edge goes **counterclockwise**, seen from above.
+
+If the surface is oriented inward, each direction is reversed. All four cases, always seen from above:
+
+| The body is open at the | Outward | Inward |
+| --- | --- | --- |
+| **bottom** (dome, tent, bell) | counterclockwise | clockwise |
+| **top** (pot, box without a lid) | clockwise | counterclockwise |
+
+@fig pot | A tent and a pot, both with outward normals. The lower edge of the tent goes counterclockwise, the rim of the pot goes clockwise.
+
+**What if the hole is on the side?** Take a barrel that lies on the ground and is open on its right side. Its outward normals point away from the barrel, and the closed bottom, on the left, has the normal to the left. Press the barrel flat: a disk with the normal to the **left**. So stand on the left side and look at it. From there the edge goes counterclockwise. From the right side, where the opening is, it goes clockwise. It is a pot that has fallen over, and nothing else has changed.
+
+**The other way around.** Sometimes the direction of $C$ is drawn, and you have to say how $S$ is oriented. A tent without a floor has its edge walked clockwise, seen from above. Outward would be counterclockwise. So this tent is oriented **inward**.
+
+?? A box without its lid is oriented inward. In which direction does the upper edge go, seen from above?
+=> Counterclockwise. Pressed flat, the bottom has its normal up.
+
+## Step 8. When may you use it?
+
+| What | Condition | In plain words |
+| --- | --- | --- |
+| the surface $S$ | piecewise smooth | it consists of smooth pieces |
+| its edge $C$ | simple, closed, piecewise smooth | one loop that never crosses itself, corners are allowed |
+| the field $\vec F$ | continuous derivatives | no gaps and no jumps on the surface |
+| the directions | $C$ is positive with respect to $S$ | the surface is on your left |
+
+**Smooth** means that in each direction the slope changes **gradually**. It never jumps. A cup isn't smooth. If you go across its bottom and reach the wall, the slope suddenly jumps from level to vertical. But you can break the cup up into two smooth pieces, the bottom and the wall. So it is **piecewise** smooth, and that is enough. Nearly all surfaces in a calculus course are. A surface would have to be crumpled at every point, no matter how closely you look, to fall out of this rule.
+
+@fig cup | A cup without a lid. On the right it is taken apart into its bottom and its wall. Both pieces are smooth.
+
+The same holds for the edge. A square has four corners where the direction jumps. But it consists of four smooth lines. A figure eight isn't allowed, because it crosses itself. (You could take it as two simple loops.)
+
+**The practice set asks: “Does Stokes' theorem necessarily apply?”** Look for the condition that is broken.
+
+| What the text says about $S$, $C$ and $\vec F$ | Broken? | Answer |
+| --- | --- | --- |
+| $C$ has a sharp corner | no, corners are allowed | yes |
+| $\vec F$ is $\vec0$ on a whole plane | no | yes |
+| $C$ is oriented **negatively** with respect to $S$ | the direction | no |
+| $\vec F$ isn't defined at one point of $S$ | the field | no |
+| $S$ is oriented inward, and $C$ positively with respect to $S$ | no, both fit together | yes |
+
+With a wrong direction you can repair the result with a minus sign. But as the formula stands, it doesn't hold.
+
+?? “$\vec F$ has continuous derivatives everywhere. $S$ is a surface with 12 corners, made of flat pieces. $C$ is simple, closed, piecewise smooth and positive with respect to $S$.” Does the theorem apply?
+=> Yes. Corners do no harm.
+
+## Step 9. A long example: with the surface
+
+Four videos work on one example. Here is one with other numbers.
+
+**The question.** A pole stands on the ground: $x^2+y^2=4$. It has no top and no bottom. The plane $z=3-x$ cuts it on a slant. $C$ is the curve in which they meet, counterclockwise seen from above. Compute $\oint_C\vec F\cdot d\vec r$ for $\vec F=(z,\;2x,\;y^2)$.
 
 @fig pole | A cylinder cut by a slanted plane. The curve of intersection is an ellipse, and the slanted disk in it is the surface.
 
-**With Stokes.** Surface: the slanted disk $z=3-x$ over the disk with radius 2. Normal $(1,0,1)$, upward: fits counterclockwise. Curl $(2y,1,2)$. Dot product: $2y+2$.
+**1. Choose a surface.** You may take any surface with the edge $C$. The slanted disk is the easiest one.
 
-$\iint(2y+2)\,dA$: $2y$ gives 0 by symmetry. $2\cdot4\pi=8\pi$.
+**2. Describe it with two parameters.** The shadow of the disk on the ground is the inside of a circle with the radius 2. You reach all its points with an angle $\theta$ and a distance $r$. Fix $r$ and let $\theta$ run: you get one circle. Let $r$ grow from 0 to 2: the circles fill the disk. The height comes from the plane:
 
-**Directly, as a check.** $\vec r=(2\cos t,\,2\sin t,\,3-2\cos t)$, $\vec r^{\,\prime}=(-2\sin t,\,2\cos t,\,2\sin t)$. $\vec F\cdot\vec r^{\,\prime}=-6\sin t+4\sin t\cos t+8\cos^2t+8\sin^3t$. Over a full turn only $8\cos^2t$ is left: $8\pi$. The same.
+$$ \vec s(r,\theta)=(r\cos\theta,\;r\sin\theta,\;3-r\cos\theta),\qquad0\le r\le2,\quad0\le\theta\le2\pi
 
-?? Which side was less work, and why?
-=> The surface: the curl is simple, and the symmetry finishes it.
+**3. The normal** is the cross product of the two derivatives (lesson 4.13).
 
-## Step 6. The practice set: both directions
+- $\vec s_r=(\cos\theta,\;\sin\theta,\;-\cos\theta)$: it points away from the center.
+- $\vec s_\theta=(-r\sin\theta,\;r\cos\theta,\;r\sin\theta)$: it points along the circle.
+- First component: $\sin\theta\cdot r\sin\theta+\cos\theta\cdot r\cos\theta=r$.
+- Second component: $-(\cos\theta\cdot r\sin\theta-\cos\theta\cdot r\sin\theta)=0$.
+- Third component: $\cos\theta\cdot r\cos\theta+\sin\theta\cdot r\sin\theta=r$.
 
-**Line to surface.** Compute the curl. If $S$ is oriented outward or inward doesn't matter as long as $C$ is positive with respect to $S$: both turn together, the formula stays.
+$$ \vec s_r\times\vec s_\theta=(r,\;0,\;r)
 
-$\oint_C(x\sin z\,\hat\imath+3x\,\hat\jmath-2y\,\hat k)\cdot d\vec r$: curl $=(-2-0,\;x\cos z-0,\;3-0)=(-2,\;x\cos z,\;3)$.
+@fig net | On the left a rectangle with the axes r and theta. On the right the slanted disk with its net of lines, the two tangent arrows and the normal upward.
 
-**Surface to line.** The curl is given, and one component of $\vec F$ is missing.
+**Does the direction fit?** The normal points up, because the third component is positive. $C$ goes counterclockwise. That fits. If it didn't, you would swap the two factors: $\vec s_\theta\times\vec s_r$ points down. The factors must not change their places, but the order of $dr$ and $d\theta$ in the integral is free.
 
-$\iint_S\left[(3x^2+2y)\,\hat k\right]\cdot d\vec S=\oint_C(-y^2\,\hat\imath+\;?\;\hat\jmath+z\,\hat k)\cdot d\vec r$. The third component: $Q_x-P_y=Q_x+2y$ must be $3x^2+2y$. So $Q_x=3x^2$, $Q=x^3$.
+**4. The curl** is warm-up (a): $(2y,\;1,\;2)$. On the surface $y=r\sin\theta$, so it is $(2r\sin\theta,\;1,\;2)$.
 
-$\iint_S\left[6xy\,\hat\imath+(2z-3y^2)\,\hat\jmath+5\,\hat k\right]\cdot d\vec S=\oint_C(z^2\,\hat\imath+5x\,\hat\jmath+\;?\;\hat k)\cdot d\vec r$. First: $R_y-Q_z=R_y=6xy$, so $R=3xy^2$. Second: $P_z-R_x=2z-3y^2$. It fits.
+**5. The dot product.** $(2r\sin\theta,\;1,\;2)\cdot(r,\;0,\;r)=2r^2\sin\theta+2r$.
 
-?? $\operatorname{curl}(\,?\,,\,0,\,0)=(0,\,\cos z,\,-2y)$. Find the first component $P$.
-=> $P_z=\cos z$ and $-P_y=-2y$: $P=\sin z+y^2$.
+**6. Integrate,** first over $\theta$. The sine gives 0 over a full turn:
+
+$$ \int_0^2\int_0^{2\pi}(2r^2\sin\theta+2r)\,d\theta\,dr=\int_0^24\pi r\,dr=\left[2\pi r^2\right]_0^2=8\pi
+
+**A shorter way, with $x$ and $y$.** You can take $x$ and $y$ themselves as the two parameters: $\vec s(x,y)=(x,\;y,\;3-x)$. Then $\vec s_x=(1,\,0,\,-1)$ and $\vec s_y=(0,\,1,\,0)$. The cross product is $(1,\;0,\;1)$, the normal from warm-up (b). Its dot product with the curl is $2y+2$. Now integrate over the disk $D$ with $x^2+y^2\le4$:
+
+$$ \iint_D(2y+2)\,dA=0+2\cdot4\pi=8\pi
+
+The $2y$ gives 0, because every point above the $x$-axis has a partner just as far below it. The $2$ gives twice the area. The videos use $r$ and $\theta$, and for a round region that is the safer way: with $x$ and $y$ the limits are the square roots $\pm\sqrt{4-x^2}$, and only the symmetry saved you from them here.
+
+?? Why is there no extra $r$ in step 6, as in $dA=r\,dr\,d\theta$?
+=> It is already inside the cross product $(r,\,0,\,r)$. A second one would be wrong.
+
+## Step 10. The same example, directly
+
+Two more videos check the result without the theorem. For the curve one parameter is enough. $x$ and $y$ run around the circle, and the plane gives the height:
+
+$$ \vec r(t)=(2\cos t,\;2\sin t,\;3-2\cos t),\qquad0\le t\le2\pi
+
+1. **The derivative.** $\vec r^{\,\prime}=(-2\sin t,\;2\cos t,\;2\sin t)$.
+2. **The field on the curve.** $\vec F=(z,\,2x,\,y^2)=(3-2\cos t,\;4\cos t,\;4\sin^2t)$.
+3. **The dot product.**
+
+$$ \vec F\cdot\vec r^{\,\prime}=-6\sin t+4\sin t\cos t+8\cos^2t+8\sin^3t
+
+4. **Integrate,** piece by piece, from 0 to $2\pi$:
+
+| Piece | Trick | Result |
+| --- | --- | --- |
+| $-6\sin t$ | full turn | 0 |
+| $4\sin t\cos t$ | $u=\sin t$, antiderivative $2\sin^2t$ | 0 |
+| $8\cos^2t$ | $\cos^2t=\frac12(1+\cos2t)$, so $4+4\cos2t$ | $8\pi$ |
+| $8\sin^3t$ | $\sin^3t=\sin t\,(1-\cos^2t)$, antiderivative $-8\cos t+\frac83\cos^3t$ | 0 |
+
+Together $8\pi$ ✓.
+
+Do the last one slowly, because the video does the same. $8\sin^3t=8\sin t-8\sin t\cos^2t$. The first part has the antiderivative $-8\cos t$. In the second part the derivative of $\cos t$ stands next to $\cos^2t$, so it is a substitution with $u=\cos t$, and you get $+\frac83\cos^3t$. At $2\pi$ this is $-8+\frac83$, and at 0 it is $-8+\frac83$, too. The difference is 0. In the same way $4+4\cos2t$ has the antiderivative $4t+2\sin2t$. At $2\pi$ it is $8\pi$, and at 0 it is 0. So everything that is left comes from the $4t$.
+
+@anim um5l5_twice | **Watch it move: once around, once inside.** | A point walks along the slanted ellipse, and the sum grows to 8 pi. Then the slanted disk is filled from the center outward, and its sum grows to 8 pi, too
+
+**Which way was better?** Here it is a draw. The direct way was quick to set up, but the integral at the end needed several tricks. The surface needed more preparation, but the last integral was easy. That is what the theorem is good for: **you may choose.** Sometimes you are given a hard line integral, and the surface is easy. Sometimes it is the other way around.
+
+?? The plane is level now: $z=3$, with the same pole and the same field. What is $\oint_C\vec F\cdot d\vec r$?
+=> $\hat n=\hat k$, so only the third component of the curl counts: 2. Times the area $4\pi$: $8\pi$ again.
+
+## Step 11. The practice set: from line to surface
+
+The second practice set gives you a line integral and asks for the surface integral. You only have to find the curl. Write its three components with care.
+
+**Example.** $\oint_C(x\sin z\;\hat i+3x\;\hat j-2y\;\hat k)\cdot d\vec r$. So $P=x\sin z$, $Q=3x$ and $R=-2y$.
+
+| Component | Recipe | Here |
+| --- | --- | --- |
+| $\hat i$ | $R_y-Q_z$ | $-2-0=-2$ |
+| $\hat j$ | $P_z-R_x$ | $x\cos z-0=x\cos z$ |
+| $\hat k$ | $Q_x-P_y$ | $3-0=3$ |
+
+The answer is $\iint_S(-2\;\hat i+x\cos z\;\hat j+3\;\hat k)\cdot d\vec S$.
+
+**A second one, for practice.** $\oint_C(e^y\;\hat i+xz^2\;\hat j+y^3\;\hat k)\cdot d\vec r$. The first component is $3y^2-2xz$. The second one is $0-0=0$. The third one is $z^2-e^y$. So the surface integral is
+
+$$ \iint_S\bigl((3y^2-2xz)\;\hat i+(z^2-e^y)\;\hat k\bigr)\cdot d\vec S
+
+Take care with the middle component. In the determinant it gets a minus sign, and that is why it reads $P_z-R_x$ and not $R_x-P_z$.
+
+**“Inwardly” or “outwardly” oriented?** For these questions it makes no difference, if $C$ is positive **with respect to** $S$. If you turn the normal, the walk turns, too. The formula stays the same.
+
+?? $\oint_C(5y\;\hat i+xz\;\hat j+0\;\hat k)\cdot d\vec r$ as a surface integral.
+=> $(0-x,\;0-0,\;z-5)$, so $\iint_S(-x\;\hat i+(z-5)\;\hat k)\cdot d\vec S$.
+
+## Step 12. The practice set: from surface to line
+
+Now the curl is given, and one component of $\vec F$ is missing. You go backwards.
+
+**Example 1.** $\iint_S\left[(3x^2+2y)\;\hat k\right]\cdot d\vec S=\oint_C(-y^2\;\hat i+\;?\;\hat j+z\;\hat k)\cdot d\vec r$.
+
+- $Q$ is missing. Take a component of the curl with $Q$ in it: the third one, $Q_x-P_y$.
+- $P=-y^2$, so $-P_y=2y$. The equation is $Q_x+2y=3x^2+2y$.
+- So $Q_x=3x^2$, and $Q=x^3$.
+- Check another one: $R_y-Q_z=0-0=0$ ✓.
+
+**Example 2.** $\iint_S\left[6xy\;\hat i+(2z-3y^2)\;\hat j+5\;\hat k\right]\cdot d\vec S=\oint_C(z^2\;\hat i+5x\;\hat j+\;?\;\hat k)\cdot d\vec r$.
+
+- $R$ is missing. The first component: $R_y-Q_z=R_y-0=6xy$. So $R=3xy^2$.
+- The second component must fit, too: $P_z-R_x=2z-3y^2$ ✓.
+
+**Why does the text say “leave out extraneous functions”?** You could add anything to $Q$ that disappears in the derivatives, for example $+7$ or $+y^4$. The circulation stays the same. The simplest answer is without it.
+
+?? $\operatorname{curl}(\;?\;,\,0,\,0)=(0,\;\cos z,\;-2y)$. Find the first component $P$.
+=> $P_z=\cos z$ and $-P_y=-2y$. So $P=\sin z+y^2$.
+
+## Step 13. The best trick: an ugly surface with a nice edge
+
+Often the theorem helps most when a **surface** integral is given. Let $S$ be the dome $z=9-x^2-y^2$ above the ground, with the normal outward. The field is
+
+$$ \vec F=(2z-y,\;\;x+z^2,\;\;e^{xyz})
+
+Find $\iint_S(\operatorname{curl}\vec F)\cdot d\vec S$.
+
+The curl is ugly. Its first component alone is $xz\,e^{xyz}-2z$. You would have to put the whole dome into it. But look at the **edge**:
+
+1. The dome ends where $z=0$: $x^2+y^2=9$, a circle on the ground with the radius 3.
+2. The normal is outward, so up on top. The edge goes counterclockwise.
+3. On the edge $z=0$ and $dz=0$. The field becomes simple there: $(-y,\;x,\;1)$. And the third component doesn't matter, because it is multiplied by $dz=0$.
+4. So the circulation is $\oint_C-y\,dx+x\,dy$. That is twice the area (lesson 5.3): $2\cdot9\pi=18\pi$.
+
+$$ \iint_S(\operatorname{curl}\vec F)\cdot d\vec S=18\pi
+
+The exponential function never had to be integrated.
+
+@fig dome | A dome on the ground with a circle as its edge. All the terms with z disappear on this circle.
+
+?? The same field, but the dome is $z=4-x^2-y^2$.
+=> The edge is a circle with the radius 2. So $2\cdot4\pi=8\pi$.
+
+**And the other way around: a long edge with an easy surface.** $C$ is the rectangle with the corners $(0,0,1)$, $(2,0,1)$, $(2,3,1)$ and $(0,3,1)$, counterclockwise seen from above. The field is $\vec F=(x^2,\;4x+y^3,\;xyz)$.
+
+Directly you need four line integrals, one for each side, each with its own description. With the theorem you look at the surface. It is level, so only the third component of the curl counts: $Q_x-P_y=4-0=4$. The area is 6, and the circulation is $4\cdot6=24$. You haven't integrated at all.
+
+If you want to be sure, do the four sides, too. Bottom $\frac83$, right $24+\frac{81}4$, top $-\frac83$, left $-\frac{81}4$. Together 24 ✓.
+
+## Step 14. Where it works for you
+
+**The generator.** A magnetic field goes through a loop of wire and changes. Then a voltage appears in the wire. How large it is depends only on what happens on a surface that hangs in the loop: the change of the magnetic flux through it. That is Stokes' theorem, together with a law of physics. A power station turns such loops all day long.
+
+**Whirls in the heart.** A scanner measures the velocity of the blood at each point of a slice through the heart. Healthy blood forms whirls there. How strong is such a whirl? One way is to walk around it on the picture and add up the velocity along the way. The other way is to add up the curl over its area. If the curl is about 40 per second on 3 square centimeters, both give 120 square centimeters per second. Doctors like the second way, because small errors of the measurement cancel in a sum over many points.
+
+**A test for learned arrows.** Many image generators learn a field of arrows that point toward “more likely”. In theory this field is a gradient. So its curl is 0, and the sum around every closed loop must be 0. You can test the network: walk around small loops and add up. If you get 0.3 instead of 0, the arrows aren't exactly a gradient.
+
+**Which side do you take?**
+
+| Situation | Better |
+| --- | --- |
+| the curl is simple, the surface is flat | the surface |
+| the edge consists of many pieces, like a square | the surface, only one integral |
+| the curl is ugly, the edge is a circle | the line |
+| the curl is $\vec0$ | nothing to do, the answer is 0 |
+
+?? A field has $\operatorname{curl}\vec F=\vec0$ everywhere in space. How large is the circulation around a knot in a rope that is closed to a loop?
+=> 0, no matter how it winds.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| theorem | $\oint_C\vec F\cdot d\vec r=\iint_S(\operatorname{curl}\vec F)\cdot d\vec S$ |
-| direction | head along $\hat n$, surface on the left |
-| dome, outward | edge counterclockwise from above |
-| pot, outward | rim clockwise from above |
-| flat | Green's theorem |
+| the theorem | $\oint_C\vec F\cdot d\vec r=\iint_S(\operatorname{curl}\vec F)\cdot\hat n\;dS$ |
+| why the dot product | only the rotation within the surface counts |
+| flat surface | Green's theorem |
+| the edge | put the fixed number into the equation, then read the radius |
+| the direction | head along $\hat n$, surface on the left |
+| dome, outward | edge counterclockwise, seen from above |
+| pot, outward | rim clockwise, seen from above |
+| conditions | $S$ piecewise smooth, $C$ simple, closed, piecewise smooth, directions fit |
 
 ## Check yourself
 
-1. The boundary of $x^2+y^2+z^2=10$, $z\ge-1$?
-=> $(3\cos t,\,3\sin t,\,-1)$.
+1. A square with the side 4 and the flow $(1-y,\;0)$, $0\le y\le4$. Add up the four sides, counterclockwise.
+=> Bottom $+4$. Top: the flow is $-3$, you walk to the left, so $+12$. The sides give 0. Together 16.
 
-2. The boundary of the cylinder $y^2+z^2=7$, $0\le x\le6$, in the negative $x$-direction?
-=> $(0,\,\sqrt7\cos t,\,\sqrt7\sin t)$.
+2. Check question 1 with the curl.
+=> $Q_x-P_y=0-(-1)=1$, times 16 ✓.
 
-3. Sphere $x^2+y^2+z^2=12$ with $y\ge\sqrt3$. Boundary?
-=> $x^2+z^2=9$: $(3\cos t,\,\sqrt3,\,3\sin t)$.
+3. $\operatorname{curl}\vec F=(4,\;0,\;0)$ everywhere. How large is the circulation around a level disk with the area 9?
+=> $\hat n=\hat k$, the dot product is 0. So 0. The axis of the rotation lies within the disk.
 
-4. A cube without its bottom, outward normal. The lower edge, seen from above?
+4. The boundary of $x^2+y^2+z^2=10$ with $z\ge-1$.
+=> $(3\cos t,\;3\sin t,\;-1)$, $0<t<2\pi$.
+
+5. The boundary of the cylinder $y^2+z^2=7$, $0\le x\le6$, in the negative $x$-direction.
+=> $(0,\;\sqrt7\cos t,\;\sqrt7\sin t)$.
+
+6. The boundary of $x^2+y^2+z^2=12$ with $y\ge\sqrt3$.
+=> $x^2+z^2=9$, so $(3\cos t,\;\sqrt3,\;3\sin t)$.
+
+7. A box without its bottom, outward normal. The lower edge, seen from above?
 => Counterclockwise, like the dome.
 
-5. A cube without its top, inward normal. The upper edge, seen from above?
-=> Counterclockwise.
+8. A bowl, open at the top, with the normal inward. The rim, seen from above?
+=> Counterclockwise. At the bottom the normal points up.
 
-6. $\operatorname{curl}(5y\,\hat\imath+xz\,\hat\jmath+0\,\hat k)$
-=> $(0-x,\;0-0,\;z-5)=(-x,\,0,\,z-5)$.
+9. The normal of a dome points inward. A person walks with the head along it and has the surface on the left. Does the dome look like a hill or like a bowl to this person?
+=> Like a bowl. The person hangs upside down.
 
-7. $\operatorname{curl}\left((x^2+z)\,\hat\imath+\cos(xy)\,\hat\jmath+0\,\hat k\right)$
+10. $\operatorname{curl}\left((x^2+z)\;\hat i+\cos(xy)\;\hat j+0\;\hat k\right)$.
 => $(0,\;1,\;-y\sin(xy))$.
 
-8. $\iint_S(4y+1)\,\hat k\cdot d\vec S=\oint_C(-2y^2\,\hat\imath+\;?\;\hat\jmath+0\,\hat k)\cdot d\vec r$
-=> $Q_x+4y=4y+1$: $Q=x$.
+11. $\iint_S(4y+1)\;\hat k\cdot d\vec S=\oint_C(-2y^2\;\hat i+\;?\;\hat j+0\;\hat k)\cdot d\vec r$.
+=> $Q_x+4y=4y+1$, so $Q=x$.
 
-9. $\oint_C\vec F\cdot d\vec r$ with $\vec F=(-y,\,x,\,z^3)$ around $(2\cos t,\,2\sin t,\,7)$.
-=> Curl $(0,0,2)$, disk with the area $4\pi$: $8\pi$.
+12. $\iint_S(2y\;\hat i+3\;\hat k)\cdot d\vec S=\oint_C(0\;\hat i+3x\;\hat j+\;?\;\hat k)\cdot d\vec r$.
+=> $R_y-Q_z=R_y=2y$, so $R=y^2$. Check: $P_z-R_x=0$ ✓.
 
-10. $\vec F=(y,\,z,\,x)$ around the triangle $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, counterclockwise from outside.
-=> Curl $(-1,-1,-1)$. The plane $z=1-x-y$ has the normal $(1,1,1)$: dot product $-3$. Shadow $\frac12$. Result $-\frac32$.
+13. $\oint_C\vec F\cdot d\vec r$ with $\vec F=(-y,\;x,\;z^3)$ around $(2\cos t,\;2\sin t,\;7)$.
+=> The curl is $(0,0,2)$. The disk has the area $4\pi$. So $8\pi$.
 
-11. Choose all that can prevent Stokes' theorem. (a) $C$ isn't closed. (b) $S$ has an edge. (c) $\vec F$ isn't defined at a point of $S$. (d) $C$ is oriented negatively.
-=> (a), (c), (d).
+14. $\vec F=(y,\;z,\;x)$ around the triangle $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, counterclockwise seen from outside.
+=> The curl is $(-1,-1,-1)$. The plane $z=1-x-y$ has the normal $(1,1,1)$. The dot product is $-3$, the shadow has the area $\frac12$. So $-\frac32$.
 
-12. Find the mistake. “The boundary of $x^2+y^2+z^2=9$, $z\ge2$ is $(3\cos t,3\sin t,2)$.”
-=> $9-4=5$: radius $\sqrt5$.
+15. In Step 9, somebody takes $\vec s_\theta\times\vec s_r$. What is the result, and what is wrong?
+=> $-8\pi$. This normal points down and doesn't fit the counterclockwise walk.
 
-13. Find the mistake. “The surface is a pot with outward normal, so the rim goes counterclockwise from above.”
-=> For a pot it is clockwise. Counterclockwise is right for the dome.
+16. Compute $\int_0^{2\pi}\sin^3t\,dt$ with the trick from Step 10.
+=> $\sin t-\sin t\cos^2t$ has the antiderivative $-\cos t+\frac13\cos^3t$. At $0$ and $2\pi$ it is the same. So 0.
 
-14. **Mixed review (lesson 4.13).** Why do you use $(1,0,1)$ in Step 5 and not the unit vector?
-=> For flux the length cancels: $d\vec S=(\vec r_u\times\vec r_v)\,du\,dv$.
+17. **Choose all** that can prevent Stokes' theorem. (a) $C$ isn't closed. (b) $S$ has a sharp edge. (c) $\vec F$ isn't defined at a point of $S$. (d) $C$ is oriented negatively with respect to $S$.
+=> (a), (c) and (d).
 
-**Ready for the practice sets?** Two sets: **Orientations and boundaries** and **Stokes' theorem**. The videos explain the idea and the orientation, then do one example twice, once with the surface and once directly.
+18. Is a cube without its lid piecewise smooth?
+=> Yes. It consists of five flat faces.
+
+19. Around the wire of a lamp shade the circulation is 12. You replace the shade by another one with the same wire and the same direction. How large is the flux of the curl through the new shade?
+=> 12. The wire decides.
+
+20. Find the mistake. “The boundary of $x^2+y^2+z^2=9$, $z\ge2$ is $(3\cos t,\;3\sin t,\;2)$.”
+=> $9-4=5$. The radius is $\sqrt5$.
+
+21. Find the mistake. “A pot with the outward normal. So the rim goes counterclockwise, seen from above.”
+=> For a pot it is clockwise. Counterclockwise is right for a dome.
+
+22. Find the mistake. “The curl is very long on my surface, so the circulation must be large.”
+=> The direction matters, too. If the curl lies along the surface, the dot product with $\hat n$ is 0.
+
+23. **Mixed review (lesson 4.13).** Why do you take $(r,\,0,\,r)$ in Step 9 and not a unit vector?
+=> For a flux the length cancels: $d\vec S=(\vec s_r\times\vec s_\theta)\,dr\,d\theta$. The length is the stretching factor of the area.
+
+**Ready for the videos and practice sets?** **Stokes' theorem intuition** belongs to Steps 1 to 3, the relation to Green's theorem to Step 4, the two videos about orientation to Step 6. Then comes the set **Orientations and boundaries** (Steps 5 to 7) and the video about the conditions (Step 8). The four example videos and the two “directly” videos do one example in two ways (Steps 9 and 10). In between there is the set **Stokes' theorem** (Steps 8, 11 and 12).
