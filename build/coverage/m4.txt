@@ -1,0 +1,60 @@
+@m4-1
+read: every word, 2026-12-25
+V1 Introduction to the line integral = S1 walk along axis thin rectangle height width; S1 bend path tiny piece curve; S1 roof whole floor height function; S3 parameter start end; S4 Pythagoras long side short sides; S4 pull under the root; S4 not a strict proof; S5 only t is left ordinary integral
+V2 Line integral example 1 = S5 four things path speed; S6 substitution derivative factor bounds; S6 quarter circle radius; S5 garden wall half circle; Q16 bounds must change
+V3 Line integral example 2 (part 1) = S7 building walls corner pieces roof; S7 closed circle sign physics; S7 round wall arc; S6 halve square cosine; S3 more than one way simplest bounds; S7 climbs like a parabola
+V4 Line integral example 2 (part 2) = S7 down the axis speed 1; S7 along the axis; S7 add the results; S3 way down the axis
+P1 Line integrals of scalar functions = S9 line number answer; S9 parabola; S9 fraction simplify; S9 exponential function; S9 shifted circle; S9 right one of four choices; Q9 set up the integral
+
+@m4-2
+read: every word, 2026-12-25
+P1 Arc length of function graphs, introduction = S1 string pull straight ruler; S1 circle radius long; S1 replace curve straight lines table; S2 index counter range summand; S2 loose form idea strict; S3 integral area only one use; S3 value sums width goes to 0; S3 only run over one letter; S3 take of both sides; S3 give it to a computer; Q1 estimate two lines
+P2 Arc length of function graphs, examples = S5 half circle upper root; S5 walk along the axis circle above head; S5 substitution letter step bounds; S5 changes how you walk; S6 wave set up computer; S7 opens to the right bottom to the top; S7 formulas show really walk along; S4 formula every function; Q6 which one length
+P3 Arc length of parametric curves = S8 moving point loop; S8 grows tiny how much change; S8 pull out of the root; S8 same trick with chain becomes; S8 plausible straight line; S8 bounds are times; Q12 sum of the squares
+P4 Notation for integrating along a curve = S10 short name tiny step; S10 let ramp name below integral sign; S10 almost empty promise; S10 other things inside readable; S11 vector language one function; S11 writing out length root; S11 push time line point moves; S11 tangent bends away error; S11 works in space
+P5 Line integrals in a scalar field = S12 weight multiply value stand; S12 curtain hangs graph; S12 arrow tip runs along; S12 scalar single number field; S12 vector field arrow; S12 quarter circle constant speed; S13 changing speed perfect square; S13 hard part algebra; S13 tasks built real life computer; Q16 parabola
+
+@m4-3
+read: every word, 2026-12-25
+V1 Line integrals and vector fields = S1 force pull at an angle; S1 cosine shadow size times distance; S1 dot product plain number; S2 field every point its own arrow; S2 gravity electric magnetic; S2 train rails path is given; S3 tiny work field constant way straight; S3 sum of all integral; S4 velocity times time; S4 only t is left
+V2 Using a line integral to find work = S6 round pool once around counterclockwise; S6 guess the sign first arrows; S6 turns against you negative; S1 negative work lift gravity; S4 field on the path put into; S2 only the arrows on your path; Q7 counterclockwise clockwise
+P1 Line integrals in vector fields = S5 line sines by parts; S5 parabola root disappears; S5 circle fractions cancel; S5 path is called names; Q2 along; Q4 cos
+V3 Parametrization of a reverse path = S8 same curve from the end to the start; S8 replace by first moment old end; S8 grows falls opposite order; Q9 way back both ends
+V4 Scalar field line integral independent of path direction = S9 area of a curtain same; S9 length never negative; S9 minus under the root square removes; S9 full calculation swapping bounds cancel; S9 letter instead; S9 ordinary integrals axis right to left; Q10 along
+V5 Vector field line integrals dependent on path direction = S9 wind from behind front; S9 every tiny step dot product changes sign; S9 third minus derivative of the way back; S9 forward backward numbers; Q10 along
+V6 Path independence for line integrals = S10 multivariable chain rule both parts; S10 gradient as the field; S10 integral of a derivative end start; S10 mountain height uphill; S10 path independent conservative potential; S10 physics opposite sign; S10 two ways different results
+V7 Closed curve line integrals of conservative vector fields = S11 two different ways difference; S11 way back loop; S11 closed end start same point
+P2 Line integrals in conservative vector fields = S11 closed square curved sides clockwise twice; S11 from one t to another end points subtract; S11 which end comes first; Q12 runs along; Q13 edge region walked times
+V8 Example of closed line integral of conservative field = S7 without any arrow first component; S13 integrate counts as a number term with only; S13 derive compare; S14 closed circle no sine; S13 check it; S13 take each term once
+V9 Second example of line integral of conservative vector field = S14 upper half not closed potential; S14 straight walk gives the same; S14 circle itself not needed
+P3 Distinguishing conservative vector fields = S12 derive once more other letter mixed equal; S12 only x number both derivatives 0; S12 similar but not equal same function; Q14 conservative or not
+P4 Potential functions = S13 two lists each once; S13 shortcut integrate; Q15 find the potential; Q16 cos
+
+@m4-4
+read: every word, 2026-12-25
+P1 Line integrals in a vector field = S1 straight piece displacement work; S1 crooked path pieces sum becomes an integral; S1 tiny step is an arrow not a length; S1 bold letters small arrow; S1 waves disappeared potential difference in height; S2 arrow of the field at the place; S2 tiny step long if you are fast; S2 part of the field along the step tiny bit of work; S2 turns counterclockwise center not the origin; S2 positive right side long help left side against; S2 clockwise each step opposite sign
+P2 Fundamental theorem of line integrals = S3 compare theorem from Calculus 1; S3 directional derivative of the step; S3 whole change from start to end; S3 step by step looks from above; S3 not the area of a curtain; S4 long way derivatives integrated back detour; S4 short way start end; S4 proof chain rule two lines; S5 path independent only the ends count
+P3 Conservative vector fields = S5 almost any field two integrals different; S5 four ways gradient closed curve; S5 irrotational curl; S6 loop both directions opposite; S6 potential start same; S6 backward two ways reverse; S6 sign no new operation; S7 walk from the origin define function; S7 any way because all give the same; S8 gravity electric potential energy; S8 friction detour round trip; S8 endless stairs drawing Escher loop height function
+P4 Flux in two dimensions = S9 velocity net water crosses per second; S9 slanted box base height parallelogram; S9 dot product unit normal part across; S9 mass density square meter kilogram; S10 closed outside positive leaves negative comes in; S10 amount inside changes minus; S10 heat air many things flow closed; S11 normal for the circle suggestion; S11 computer integral; Q22 divergence
+P5 Constructing a unit normal vector to curve = S12 parameter curve graph; S12 tangent vector derivative; S12 swap numbers change one sign; S12 divide length root; S12 function of the same t point; S12 first minus counterclockwise left second right; S12 tiny steps dx dy; Q13 both unit normals
+
+@m4-5
+read: every word, 2026-12-25
+V1 Double integral 1 = S1 area below a curve thin rectangles; S1 surface bent sheet of paper; S1 two numbers a place on the floor height; S1 shadow sun above region; S2 stop at one value area ordinary; S2 area is a function of y; S3 sheet of cardboard tiny thickness volume; S3 add up all slices
+V2 Double integrals 2 = S2 leave the letter treat like a number; S3 inside to the outside; S4 partial derivative in reverse; S4 imagine that y is 5; S4 constant not needed bounds; S4 inner letter must be gone; S3 cubic meters; S5 no new skill
+P1 Iterated integrals = S4 inner integral polynomial $6x^2y$ bounds; S5 with e number; S5 sine cosine; S5 logarithm take out; Q1 inner outer; Q4 sin cos
+V3 Double integrals 3 = S6 stop at one value of x slice along y; S6 other slices other areas same volume; S6 bounds move with their letter; S6 best check both orders agree
+V4 Double integrals 4 = S7 tiny rectangle on the floor area dA; S7 column height volume; S7 add columns in the x-direction row slice thickness; S7 two orders of adding; S7 physics books notation region; S7 order choose other coordinates; S7 doesn't tell bounds confusing
+V5 Double integrals 5 = S8 hard part is to find the bounds; S8 floor from straight above draw only the region; S8 bump into the edge; S8 solve it for x lower bound; S8 curve needs two names right side; S9 draw one tiny square move
+V6 Double integrals 6 = S9 root in a bound gone square; S9 vertical arrow bump into the curve; S9 both orders same; S11 outer bounds always numbers result volume; S11 powers multiply the exponents
+P2 Double integrals with variable bounds = S11 bounds of x vary; S11 bounds of y vary sine; S11 average half a turn; Q7 inner outer; Q8 inner
+P3 Finding bounds of regions = S10 lower curve upper curve; S10 left curve right curve; S10 which formula belongs points test; S10 wave middle cosine; Q10 lies between below above; Q11 left right line
+P4 Switching bounds on double integrals = S12 read draw horizontal arrow; S12 curve root region; S13 line solve for x; S13 two integrals become one; S13 circles center radius; Q13 switch; Q14 switch; Q15 half circle
+
+@m4-6
+read: every word, 2026-12-25
+P1 Double integrals = S1 one slice cut roof; S1 whole expression just a constant; S1 tiny volume dy difference; S1 machine endlessly many thin things; S1 fixed walk along integrate out function of x; S2 two different calculations same number; S2 trick show that two things are equal; S2 strange functions Fubini theorem; S2 bounds belong inner; Q1 slice volume
+P2 Double integrals over non-rectangular regions = S3 rectangle slice own length stripe; S3 left end parabola right end line fin; S3 how far up curves meet corner; S3 volume slices; S3 inner integral runs along the stripe; S3 cut stripes one letter stays fixed; S4 disk vertical stripe right triangle Pythagoras; S4 substitution computer roots; S4 inner integral
+P3 Double integrals beyond volume = S5 cut area tiny pieces multiply value; S5 metal plate density kilograms; S5 density at a single point strange tiny piece; S5 treat it as constant; S5 inner bounds wide high order; S6 slices calculate tiny areas think; S6 notation region dA value; S6 short general coordinates; S7 average total divided size; S7 center of mass balance average of x; S7 half disk
+V1 Polar coordinates = S8 right up Cartesian; S8 turn direction walk far blindfold; S8 square distance never negative; S8 opposite adjacent tangent inverse; S8 cosine sine multiply hypotenuse
+P4 Double integrals in polar coordinates = S9 circles rays spider web; S9 edge angle is no length arc; S9 disk radius bounds numbers; S9 never forget area; S10 function depends only factor; S12 inner bound function of angle edge; S12 symmetry odd function cancel; S13 area no antiderivative bell; S13 multiply it by itself letter; S13 volume hill polar; S13 derivative factor missing brought; S14 round rotational $x^2+y^2$

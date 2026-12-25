@@ -3,38 +3,38 @@ use: Expected values, normal distributions with two variables, and densities und
 care: Most of the work is the set-up. Sketch the region, write down the bounds, and only then integrate. For machine learning lessons 5, 6 and 8 matter most. The surfaces at the end may go quickly.
 @m4-1
 can: set up a line integral over a curve | calculate it | say why the direction doesn't matter
-need: m2-4: speed | Calculus 1, unit 6: definite integrals
-go: O S1 V1 S2 S3 V2 / S4 P1 S5 V3* V4* S6 C
+need: m2-4: speed | c6-12: definite integrals | c6-13: substitution
+go: O S1 V1 S2* S3 S4 S5 S6 V2 / S7 V3 V4 S8 S9 P1 S10 S11* S12* C
 slip: Don't forget the factor ds. It is the speed times dt.
-done: you explain the integral as the area of a curtain.
+done: you explain the integral as the area of a wall.
 @m4-2
-can: find the length of a curve in three forms | choose the form that fits | read the notation with C, ds and vector r
-need: m4-1: ds | Calculus 1, unit 6: substitution
-go: O S1 P1 S2 P2 S3 P3 / S4 P4 S5 P5 S6 C
-slip: √(a² + b²) is not a + b.
-done: you set up the length of y = x² from 0 to 1 without a look at the formula.
+can: find the length of a curve with ds in three forms (x, y or time) | choose the letter that fits the way you walk | read the notation with C, ds and vector r | compute a line integral over a scalar field and an average along a path
+need: m4-1: ds and the curtain | m2-4: the derivative of a position vector | Calculus 1, unit 6: substitution
+go: O S1 S2 S3 P1 S4 S5 S6 S7 P2 / S8 S9* P3 S10 S11 P4 S12 S13 P5 S14* C
+slip: √(a² + b²) is not a + b. And the bounds belong to the letter that stays.
+done: you set up the length of y = x² from 0 to 1 with x and with y, without a look at the formula.
 @m4-3
-can: calculate work along a path | test whether a field is a gradient | find a potential and use only the ends
-need: m1-2: dot product | m2-2: gradient | m2-10: curl
-go: O S1 V1 S2 V2 P1 S3 S4 V3 V4* / S5 V6 V5* V7 S6 P3 / S7 P4 S8 P2 V8 V9* C
-slip: Put the curve into the field before you take the dot product.
+can: calculate the work of a field along a path | say what happens when you walk backward, for scalar functions and for fields | test whether a field is a gradient | find a potential and use only the ends
+need: m1-2: dot product | m2-2: gradient | m2-5: the multivariable chain rule | m4-2: tiny steps along a curve
+go: O S1 S2 V1 S3 S4 S5 P1 S6 V2 S7 S8 V3 S9 V4* V5* / S10 V6 S11 V7 P2 S12 P3 S13 P4 S14 V8 V9* S15* C
+slip: Put the curve into the field before you take the dot product. No square root.
 done: you calculate one integral both ways, along the path and with the potential.
 @m4-4
-can: calculate flux across a curve in the plane | build a normal | name four sentences that say “conservative”
-need: m4-3: line integrals in fields
-go: O S1 P1 S2 P2 S3 P3 / S4 S5 P4 S6 P5 C
-slip: Along the curve is circulation, across the curve is flux.
-done: you say circulation and flux of (x, y) around a circle without calculating.
+can: read a line integral in a field piece by piece | explain why conservative means four things at once | build a unit normal vector | calculate the flux across a curve in the plane
+need: m4-3: line integrals in fields | m4-1: the tiny length ds | m2-2: the gradient
+go: O S1 S2 P1 S3 S4 P2 S5 S6 S7* S8 P3 / S9 S10 S11 P4 S12 P5 S13 S14 C
+slip: Along the curve you dot with the step. Across the curve you dot with the normal, and the outward normal of a counterclockwise walk is (y′, −x′).
+done: you say circulation and flux of (x, y) and of (−y, x) around a circle without calculating.
 @m4-5
-can: calculate a double integral | find the bounds of a region | switch the order
+can: calculate a double integral as slices and as columns | find the bounds of a region with both arrows | switch the order | write a mass, a number of people or a probability as a double integral
 need: Calculus 1, unit 6: definite integrals | m2-1: one letter stands still
-go: O S1 V1 S2 V2 P1 S3 S4 / S5 V3 V4 V5* P2 P3 / S6 V6 P4 S7 C
-slip: The outer bounds are always numbers.
+go: O S1 V1 S2 S3 V2 S4 S5 P1 S6 V3 S7 V4 / S8 V5 S9 V6* S10 P3 S11 P2 S12 S13 P4 S14 C
+slip: The outer bounds are always numbers. And to switch the order, draw the region and read it again.
 done: you sketch a region, write it in both orders and get the same value.
 @m4-6
-can: use a double integral for mass and averages | switch to polar coordinates | explain where the factor r comes from
-need: m4-5: double integrals | precalculus unit 4: polar coordinates
-go: O S1 P1 P3 S2 P2 / S3 S4 V1 S5 P4 S6 S7 C
+can: read a double integral as value times tiny area | find a mass, an average and a center of mass | switch between x, y and r, θ | explain where the factor r comes from and use it for disks, rings and the bell curve
+need: m4-5: double integrals | Precalculus, unit 3: polar form
+go: O S1 S2* P1 S3 S4 P2 S5 S6 S7 P3 / S8 V1 S9 S10 S11 S12 P4 S13 S14 C
 slip: dA is r dr dθ, not dr dθ.
 done: you explain why the bell curve in two variables can be integrated and in one variable needs a trick.
 @m4-7
