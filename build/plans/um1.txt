@@ -4,7 +4,7 @@ care: Count first: how many inputs, how many outputs? The count tells you which 
 @m1-1
 can: read f(x, y) and put in two numbers | say how many inputs and outputs a function has | name the five kinds of pictures
 need: precalculus: functions, inputs and outputs
-go: O S1 S2 V1 S3 S4 S5 C
+go: O S1~ S2 V1 S3 S4 S5 / S6 S7 S8 S9 C
 slip: The order counts: (2, 5) and (5, 2) are different inputs.
 done: you see “three inputs, two outputs” in a formula without calculating.
 @m1-2

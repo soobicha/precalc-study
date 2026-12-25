@@ -1,0 +1,4 @@
+# Calculus 3, unit 1: where the ideas of every video and article are in the guides. Checked by tests/depth.py, format there.
+@m1-1
+read: every word, 2026-12-25
+V1 Multivariable functions = S2 two inputs and one output; S4 two numbers one point of the plane; S5 output list vector; S6 graph contour map parametric vector field transformation; S9 derivative every direction

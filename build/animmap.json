@@ -1164,7 +1164,9 @@
 "ud6l18_squeeze"
 ],
 "m1-1": [
-"um1l1_views"
+"um1l1_point",
+"um1l1_views",
+"um1l1_two"
 ],
 "m1-2": [
 "um1l2_dot",

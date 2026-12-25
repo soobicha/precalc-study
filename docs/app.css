@@ -199,11 +199,15 @@ body.pen-on { -webkit-user-select: none; user-select: none; -webkit-touch-callou
 .tx .ts { border: 0; background: none; color: var(--accent); font: 600 13px ui-monospace, Menlo, monospace; padding: 2px 4px; cursor: pointer; }
 ::cue { font-size: 90%; background: rgba(0,0,0,.72); }
 
-/* unit packs: home card */
+/* packs: home card */
 .packcard .packs { margin: 8px 0; }
 .packcard .packrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .packcard .packrow .ok { color: var(--green); font-weight: 700; }
 .packcard .packrow small { color: var(--muted); flex: 1; min-width: 200px; }
+.packcard .packrow.course { border-bottom: 0; padding-bottom: 0; }
+.packcard .packunits { margin: 0 0 6px 22px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.packcard .packunits summary { cursor: pointer; color: var(--accent); font-size: 14.5px; }
+.packcard #packopen { margin: 6px 0; font-weight: 600; }
 .packcard .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
 .packcard .err { color: var(--red); margin: 6px 0; }
 .packcard details.help { margin-top: 6px; }
