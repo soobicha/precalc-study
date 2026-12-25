@@ -414,14 +414,6 @@ A('ud6l15_exp', 390, [
 ], L => { const G = L.graph({ x: [-3.2, 2.7], y: [-1.6, 9.5], at: [40, 6, 440, 300], sx: 1, sy: 2 }), D = [1, 2, 3, 6], C = [L.ORANGE, L.GREEN, L.PURPLE, L.RED];
   const f = m => x => { let s = 0; for (let k = 0; k <= m; k++) s += x ** k / FAC(k); return s; };
   return p => { const k = Math.min(3, Math.floor(p + 1e-6)); return [G.axes(), G.f(Math.exp, L.TX, { a: -3.2, b: 2.22, w: 3.4 }), G.f(f(D[k]), C[k], { a: k == 2 ? -3 : k == 1 || k == 3 ? -3.2 : -2.55, b: k ? 2.22 : 2.7, w: 2.4 }), L.t(500, L.Y0 + 60, 'degree ' + D[k], { size: 19, c: C[k] }), L.t(500, L.Y0 + 96, 'at 2: ' + L.num(f(D[k])(2), 3), { size: 17, c: C[k] }), L.t(500, L.Y0 + 126, 'e² = 7.389', { size: 17 })]; }; });
-A('ud6l16_ln', 390, [
-  'One term: the line $3x$.',
-  'Two terms: the curve begins to bend.',
-  'Four terms: good up to about 0.2.',
-  'Eight terms: good up to about 0.27. The wall is at $\\frac13$.',
-], L => { const G = L.graph({ x: [-.38, .4], y: [-1, 2.6], at: [40, 6, 420, 300], sx: .1, sy: .5 }), D = [1, 2, 4, 8], C = [L.ORANGE, L.GREEN, L.PURPLE, L.RED];
-  const f = m => x => { let s = 0; for (let k = 1; k <= m; k++) s += (3 * x) ** k / k; return s; };
-  return p => { const k = Math.min(3, Math.floor(p + 1e-6)); return [G.axes(), G.seg([1 / 3, -1], [1 / 3, 2.6], L.MU, 1.4), G.f(x => -Math.log(1 - 3 * x), L.TX, { a: -.38, b: .307, w: 3.4 }), G.f(f(D[k]), C[k], { a: k ? -.36 : -.33, b: k == 3 ? .365 : .39, w: 2.4 }), L.t(480, L.Y0 + 60, D[k] + (k ? ' terms' : ' term'), { size: 19, c: C[k] }), L.t(480, L.Y0 + 96, 'at 0.3: ' + L.num(f(D[k])(.3), 3), { size: 17, c: C[k] }), L.t(480, L.Y0 + 126, '−ln 0.1 = 2.303', { size: 17 })]; }; });
 A('ud6l17_split', 380, [
   'The pieces $\\frac{2}{5}-\\frac{2}{7}$: one bar from 0.4 down to 0.286.',
   'The next one starts where the first one ends.',
@@ -430,6 +422,14 @@ A('ud6l17_split', 380, [
 ], L => { const G = L.graph({ x: [0, 21], y: [0, .46], at: [60, 6, 440, 300], sx: 5, sy: .1, xl: 'n' }), W = [1, 2, 6, 18];
   return p => { const m = WP(L, W, p), o = []; for (let i = 0; i < Math.min(18, Math.ceil(m - 1e-6)); i++) { const n = i + 3, u = 2 / (2 * n - 1), v = 2 / (2 * n + 1), q = Math.min(1, m - i); o.push(L.poly([G.P(n - .4, u), G.P(n + .4, u), G.P(n + .4, v), G.P(n - .4, v)], i % 2 ? L.ORANGE : L.BLUE, .75 * q, i % 2 ? L.ORANGE : L.BLUE)); }
     const N = Math.floor(m + 1e-6) + 2; return [G.axes(), G.hl(.4, L.T2), ...o, L.t(520, L.Y0 + 70, 'sum so far', { size: 16 }), L.t(520, L.Y0 + 100, L.num(.4 - 2 / (2 * N + 1), 3), { size: 22, c: L.RED })]; }; });
+A('ud6l16_ln', 390, [
+  'One term: the line $3x$.',
+  'Two terms: the curve begins to bend.',
+  'Four terms: good up to about 0.2.',
+  'Eight terms: good up to about 0.27. The wall is at $\\frac13$.',
+], L => { const G = L.graph({ x: [-.38, .4], y: [-1, 2.6], at: [40, 6, 420, 300], sx: .1, sy: .5 }), D = [1, 2, 4, 8], C = [L.ORANGE, L.GREEN, L.PURPLE, L.RED];
+  const f = m => x => { let s = 0; for (let k = 1; k <= m; k++) s += (3 * x) ** k / k; return s; };
+  return p => { const k = Math.min(3, Math.floor(p + 1e-6)); return [G.axes(), G.seg([1 / 3, -1], [1 / 3, 2.6], L.MU, 1.4), G.f(x => -Math.log(1 - 3 * x), L.TX, { a: -.38, b: .307, w: 3.4 }), G.f(f(D[k]), C[k], { a: k ? -.36 : -.33, b: k == 3 ? .365 : .39, w: 2.4 }), L.t(480, L.Y0 + 60, D[k] + (k ? ' terms' : ' term'), { size: 19, c: C[k] }), L.t(480, L.Y0 + 96, 'at 0.3: ' + L.num(f(D[k])(.3), 3), { size: 17, c: C[k] }), L.t(480, L.Y0 + 126, '−ln 0.1 = 2.303', { size: 17 })]; }; });
 A('ud6l18_geo', 400, [
   '$r=0.75$: $r^n$ goes to 0, the sums settle at 4.',
   '$r=-0.75$: they jump, but less and less. They settle at 0.571.',

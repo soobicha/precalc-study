@@ -23,7 +23,6 @@ The one idea behind the whole lesson: **$f$ is the derivative of $g$. A statemen
 => (c) Upward (concave up). Calculus 1, lesson 5.6.
 => (d) $2$, $-3$, $1$
 
-
 ## Step 1. Which graph is it?
 
 $g$ is the area function. By the theorem of lesson 6, $g'(x)=f(x)$. So the picture you see is not $g$. **It is the graph of $g'$.** Write that on the picture before you do anything else.
@@ -41,6 +40,17 @@ Now everything you know from Calculus 1 about a function and its derivative appl
 @fig four | Four small arcs of g: rising and bending upward, falling and bending upward, rising and bending downward, falling and bending downward, each with the matching words for f.
 
 {four} shows the four shapes. Every piece of a smooth curve is one of them.
+
+**Say it like a driver.** $f$ is the speed on the speedometer, $g$ is the number of kilometers on the counter.
+
+| speed $f$ | counter $g$ |
+| --- | --- |
+| positive, getting larger | grows, faster and faster |
+| positive, getting smaller | still grows, but slower |
+| zero | stands still for a moment |
+| negative (backward gear) | goes back |
+
+The second line is the one that people get wrong. If you brake from 100 to 60, you still move forward.
 
 ?? $f$ is above the axis and falls. Which of the four shapes does $g$ have there?
 => It rises, flatter and flatter.
@@ -60,6 +70,15 @@ Now everything you know from Calculus 1 about a function and its derivative appl
 Read {pair} with it. From 0 to 1 $f$ is positive: $g$ rises. From 1 to 4 $f$ is negative: $g$ falls. At 2.5 $f$ is lowest: $g$ changes its bend there.
 
 @anim ud1l7_trace | **Watch it move: follow both graphs at once.** | The edge moves from 0 to 6; the lower curve g rises while f is positive and falls while it is negative, with marks at 1, 2.5 and 4
+
+| $x$ from | sign of $f$ | $f$ goes | so $g$ | and bends |
+| --- | --- | --- | --- | --- |
+| 0 to 1 | $+$ | down | rises | downward |
+| 1 to 2.5 | $-$ | down | falls | downward |
+| 2.5 to 4 | $-$ | up | falls | upward |
+| 4 to 6 | $+$ | up | rises | upward |
+
+Two columns for $f$, two for $g$. Column 2 decides column 4, column 3 decides column 5. They never cross over.
 
 !! “$f$ falls” does not mean “$g$ falls”. | From 0 to 1 $f$ falls, but it is still positive. So $g$ still rises, only more slowly. Ask first: above or below the axis?
 
@@ -88,6 +107,17 @@ In the practice set all given statements about $f$ are true. But only one is the
 @fig reason | Left f(t) = 4 − t from 0 to 6. Right g(x) = 4x − x²/2: it rises until x = 4, always bends downward, and has its maximum 8 at 4.
 
 @anim ud1l7_reason | **Watch it move: positive but falling.** | f = 4 − t falls; the strips stay positive but get smaller, so g rises more and more slowly until the maximum 8 at x = 4
+
+**One question of the first type, choice by choice.** The graph of $f$ is above the axis on $(1,6)$, first rising, then falling, always bent downward. Claim: $g$ is **increasing** on $(1,6)$. Which is a calculus-based reason?
+
+| choice | true about $f$? | reason for “increasing”? |
+| --- | --- | --- |
+| $f$ is positive on $(1,6)$ | yes | **yes**: $g'>0$ |
+| $f$ is concave down on $(1,6)$ | yes | no, that is about $g'''$ |
+| $f$ is increasing on part of it | yes | no, that is about the bend of $g$ |
+| the values of $g$ get larger as $x$ grows | yes | no, it only repeats the claim |
+
+**One of the second type.** Claim: $g$ is **concave up** on $(1,3)$, where $f$ rises. The reason: $f$ is increasing on $(1,3)$. Not “$f$ is positive” and not “$f$ is concave up”. Concave up for $g$ means $g''>0$, and $g''=f'$, and $f'>0$ means that $f$ rises.
 
 ?? Claim: $g$ has a maximum at $x=4$. What is the reason?
 => $f(4)=0$, and $f$ changes from positive to negative there.
@@ -126,6 +156,15 @@ So for “$g$ has a relative minimum at $x=8$” the choices are judged like thi
 - “$f(8)=0$”: only half of the reason. In the left panel of {touch} it is zero too, without a minimum.
 - “$f$ is negative before 8 and positive after 8”: complete. First $g$ falls, then it rises.
 - “There is an interval around 8 in which $g(8)$ is the smallest value”: that is only the definition of a relative minimum. No $f$ in it.
+
+**One of the fourth type.** Claim: $g$ has a **point of inflection** at $c$, where $f$ has a relative maximum.
+
+- “$f$ changes from increasing to decreasing at $c$”: complete. $g''=f'$ changes from $+$ to $-$, so the bend changes.
+- “$f(c)$ is positive”: says only that $g$ rises there.
+- “$g$ changes its bend at $c$”: repeats the claim.
+- “$f'(c)=0$”: only half, like $f(8)=0$ above. $f$ could have a flat moment and go on rising.
+
+So an extremum of $g$ is a **sign change** of $f$. An inflection point of $g$ is a **turn** of $f$, a relative maximum or minimum.
 
 ?? $f$ goes through zero at 6 from plus to minus. What does $g$ have at 6? Give the complete reason.
 => A relative maximum, because $f$ is positive before 6 and negative after 6.
@@ -167,7 +206,56 @@ The absolute maximum is 3, at the right end $x=6$. The absolute minimum is $-1.3
 ?? If the last area were $+2$ instead of $+4.33$, where would the absolute maximum be?
 => $g(6)=-1.33+2=0.67$. That is less than 0.92, so at $x=1$.
 
-## Step 7. The practice set
+## Step 7. Draw $g$ from $f$
+A good exercise: you see only $f$ and sketch $g$. Take $f$ with straight pieces: from $(0,-2)$ up to $(2,2)$, level to $(4,2)$, down to $(6,-2)$.
+
+1. **Zeros and signs of $f$:** zero at 1 and at 5. Minus, plus, minus.
+2. **Areas:** from 0 to 1: $-1$. From 1 to 2: $+1$. From 2 to 4: $+4$. From 4 to 5: $+1$. From 5 to 6: $-1$.
+3. **Values of $g$:** $g(0)=0$, $g(1)=-1$, $g(2)=0$, $g(4)=4$, $g(5)=5$, $g(6)=4$.
+4. **Shape:** falls until 1, rises until 5, falls. Bends upward from 0 to 2, is a straight line from 2 to 4 ($f$ is constant), bends downward from 4 to 6.
+
+@fig draw | Above the graph of f from line segments, below g: minimum −1 at 1, a straight piece from 2 to 4, maximum 5 at 5.
+
+**Check with slopes.** Between 2 and 4 $g$ goes from 0 to 4: slope 2. And $f=2$ there. At $x=5$ the tangent of $g$ is flat, and $f(5)=0$.
+
+?? Same $f$. Where does $g$ rise fastest?
+=> From 2 to 4, where $f$ is largest
+
+## Step 8. Six to try with the solution covered
+**1.** $f$ is negative and falls on $(2,4)$. Describe $g$.
+
+=> Falls, bent downward: it falls faster and faster.
+
+**2.** $g(x)=\int_0^xf\,dt$, $f(t)=t^2-4t+3$. Where does $g$ have extrema for $x>0$?
+
+=> $f=(t-1)(t-3)$: plus to minus at 1 (maximum), minus to plus at 3 (minimum).
+
+**3.** The same: the inflection point?
+
+=> $f$ is lowest at 2, there it changes from falling to rising.
+
+**4.** Claim: $g$ is concave down on $(4,7)$. $f$ is positive, decreasing and concave up there. The reason?
+
+=> “$f$ is decreasing.” Concave up speaks about $f$ itself, not about $g$.
+
+**5.** $f$ has zeros at 2 and 6, areas $-3$, $+5$, $-1$ on $[0,2]$, $[2,6]$, $[6,8]$. The largest value of $g$ on $[0,8]$?
+
+=> $g$: 0, $-3$, 2, 1. The largest is 2 at $x=6$, the smallest $-3$ at $x=2$.
+
+**6.** The graph shows $g$, not $f$. $g$ is steepest at $x=5$. What does $f$ have there?
+
+=> $f=g'$ is largest there: a relative maximum.
+
+## Step 9. Questions that come up
+**How do I know which graph I am looking at?** Read the sentence above the picture. “This is the graph of $f$” is the normal case. If it said “the graph of $g$”, you'd read rising and falling directly.
+
+**Do I have to mention $g'$ in the reason?** You think “$f=g'$”, but the choices speak only about $f$. That's enough, because the connection is the theorem.
+
+**What is $g$ at 0?** With $\int_0^x$ always 0. If the lower bound is 3, $g(3)=0$. The bound does not influence where $g$ rises or bends.
+
+**Why isn't “$f$ bends upward” ever the right reason?** It is about $f''=g'''$, one level too deep. None of the four claims (rises, bends, extremum, inflection) is decided there.
+
+## Step 10. The practice set
 
 **Interpreting the behavior of accumulation functions** has four types: increasing or decreasing, bend, extremum, inflection point. Each time you choose the right reason. Work like this:
 

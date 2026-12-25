@@ -84,6 +84,18 @@ $$ \text{total amount from }a\text{ to }b=\int_a^br(t)\,dt
 | kilometers per hour | hours | kilometers |
 | milligrams per hour | hours | milligrams |
 
+**Three graphs, three questions.** Before you calculate, ask what the height means.
+
+| height | width | area |
+| --- | --- | --- |
+| liters per minute | minutes | liters |
+| new cases per week | weeks | cases |
+| kilometers per hour | hours | kilometers |
+| dollars per unit sold | units | dollars |
+| people (not a rate) | days | person-days |
+
+The last line is worth a second look. The height isn't a rate, but the area still has a meaning. 40 patients in a ward for 3 days are 120 patient-days. Epidemiology uses exactly this as the bottom of an incidence rate.
+
 ?? A rate is measured in grams per day and $t$ in days. What is the unit of $\int_0^8r(t)\,dt$?
 => $\frac{\text{g}}{\text{day}}\cdot\text{day}=$ grams. Not “grams per day”: that is the unit of the height.
 
@@ -149,6 +161,8 @@ $$ \int_0^54\sin(0.4t)\,dt=\left[-\frac{4}{0.4}\cos(0.4t)\right]_0^5=-10\cos2+10
 
 You don't have to be able to do the last line yet. Lesson 9 repeats it. What matters now: the rectangles and the integral measure the same thing, the amount in milliliters.
 
+**Better and better.** With strips of half a minute the guess gets better, with a tenth of a minute better still. The approximations close in on one number, the actual amount. That number is what the integral sign stands for. So an integral is not a new kind of adding. It is what the sums are heading for.
+
 ?? Why is $1.56\cdot1$ an amount in milliliters and not a rate?
 => The height 1.56 mL per minute is multiplied by the width of 1 minute. The minutes cancel.
 
@@ -185,6 +199,21 @@ This is the amount produced in the first 4 hours. It is **not** the average rate
 
 ?? The number of new infections per day is $c(t)$, $t$ in days. Say in words: $\int_7^{14}c(t)\,dt=350$.
 => Between day 7 and day 14, so during the second week, there were 350 new infections.
+
+**A population, with every word in its place.** A colony of bacteria grows at the rate $b(t)$ thousand per hour, $t$ in hours. What does $\int_3^5b(t)\,dt=14$ say?
+
+- The quantity: the size of the population, in thousand bacteria.
+- The interval: from hour 3 to hour 5, so during the fourth **and** the fifth hour.
+- The sentence: **between hour 3 and hour 5 the population grew by 14 thousand bacteria.**
+
+It doesn't say that there are 14 thousand bacteria at hour 5. It doesn't say that it grew by 14 thousand per hour. And it says nothing about hour 6, the future.
+
+| integral | meaning |
+| --- | --- |
+| $\int_0^1b(t)\,dt$ | growth in the first hour |
+| $\int_4^5b(t)\,dt$ | growth in the fifth hour |
+| $\int_0^5b(t)\,dt$ | growth in the first five hours |
+| $\frac15\int_0^5b(t)\,dt$ | average growth per hour in that time |
 
 ## Step 6. Change is not amount
 
@@ -243,7 +272,16 @@ That an area has anything to do with a derivative is not obvious at all. It is t
 ?? The counter of a clinic shows $A(t)$ doses. What is $A'(t)$, and what is $\int_3^5A'(t)\,dt$?
 => $A'(t)$ is the rate in doses per hour. The integral is $A(5)-A(3)$, the doses given between hour 3 and hour 5.
 
-## Step 9. The practice set
+**A look ahead.** That one number answers both questions, “how large is the area?” and “which function has this derivative?”, is the great discovery of integral calculus. The function you get backward is called an **antiderivative**. For the pump: the rate is 12, an amount with the rate 12 is $12t$. From $t=0$ to $t=5$ it changes by $60-0=60$. The rectangle said the same. For a rate that rises, $r(t)=5t$, an amount with this rate is $\frac52t^2$. From 0 to 6 it changes by 90. The triangle: $\frac12\cdot6\cdot30=90$.
+
+## Step 9. Questions that come up
+**Is the area always positive?** As a picture yes, as an integral no. Below the axis it counts with a minus, since the amount goes down there.
+
+**Why not simply multiply the average rate by the time?** You may, if you know the average. For a straight line it is the middle. For a curve you need the integral to find it.
+
+**Can I integrate something that isn't a rate?** Yes. The area under a density curve is a probability, the area under a concentration curve a total exposure. The question is always the same: what is height times width?
+
+## Step 10. The practice set
 
 **Accumulation of change** has one type of question: a graph of a rate made of straight pieces, and “how much in total?”. A routine that always works:
 
@@ -255,6 +293,17 @@ That an area has anything to do with a derivative is not obvious at all. It is t
 6. Quick check: total width times the highest rate must be **more** than your answer.
 
 For the clinic the last check says: $9\cdot30=270$, and $195<270$. Good.
+
+**One question worked in full.** A coffee machine leaks. In the first 6 minutes the rate rises in a straight line from 0 to 9 milliliters per minute. Somebody turns the valve halfway: the rate jumps to 5 and falls in a straight line to 0 during the next 8 minutes. How much coffee is lost?
+
+1. Axes: milliliters per minute and minutes. It is a rate.
+2. Corner and jump: at minute 6.
+3. Pieces: a triangle 6 wide and 9 high. Another triangle 8 wide and 5 high.
+4. $\frac12\cdot6\cdot9=27$ and $\frac12\cdot8\cdot5=20$.
+5. Together 47 milliliters.
+6. Check: $14\cdot9=126$, more than 47. Good. And about a third of it, which fits two triangles.
+
+**The usual slips:** the factor $\frac12$ is forgotten (94), the width is read as 14 instead of 8 for the second piece (62), or only the first piece is counted (27). If your answer isn't among the choices, look for one of these.
 
 ## Summary
 

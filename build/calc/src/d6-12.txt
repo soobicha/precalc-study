@@ -29,11 +29,22 @@ You replace a function $f$ by its Taylor polynomial $P_n$ around $c$. At a place
 
 $$ R_n(x)=f(x)-P_n(x)
 
-Books call it the **remainder** ($R$) or the **error** ($E$). Both mean the same: true value minus copy. It depends on $x$: at the center it is 0, and it normally grows when you walk away. In a picture it's the length of the vertical piece between the two curves.
+Books call it the **remainder** ($R$) or the **error** ($E$). Both mean the same: true value minus copy. It depends on $x$: at the center it has the size zero, and it normally grows when you walk away. In a picture it's the length of the vertical piece between the two curves.
 
 Since the copy can be above or below, we care about the size $\lvert R_n(x)\rvert$.
 
 **The problem:** to know the error exactly, you'd need the true value $f(x)$. But if you had it, you would not need a polynomial. So we want a **bound**: a number we can calculate without $f(x)$ and that is certainly not smaller than the error.
+
+**Errors you can still look up.** For $e^x$ around 0, at $x=0.7$, the calculator knows the truth: $2.01375$.
+
+| $n$ | $P_n(0.7)$ | true error | bound with $M=e^{0.7}$ |
+| --- | --- | --- | --- |
+| 1 | $1.7$ | $0.3138$ | $0.4934$ |
+| 2 | $1.945$ | $0.0688$ | $0.1151$ |
+| 3 | $2.00217$ | $0.0116$ | $0.0201$ |
+| 4 | $2.01217$ | $0.0016$ | $0.0028$ |
+
+The bound is always larger, but not by much. And it falls together with the error. In a real problem you have only the last column, and that is enough to be sure.
 
 ?? $f(x)=e^x$, $P_1(x)=1+x$. The error at $x=0.2$, if $e^{0.2}\approx1.2214$?
 => $1.2214-1.2=0.0214$. Positive: the copy is too low.
@@ -58,6 +69,19 @@ $P_2(0.3)=1-\frac{0.09}{2}=0.955$. The calculator says $0.955336$. The true erro
 ?? $\sin(0.5)$ with degree 3 at 0. The bound?
 => $\frac{0.5^4}{4!}=\frac{0.0625}{24}\approx0.0026$
 **Compare it with the Taylor term.** The next term of the polynomial would be $\frac{f^{(n+1)}(c)}{(n+1)!}(x-c)^{n+1}$. The bound has the same form. Only the derivative is not taken at the center, but at the worst place between $c$ and $x$. That's all you have to remember.
+
+**The three pieces, pictured.** Think of a walk from the center to $x$. $\lvert x-c\rvert^{n+1}$ asks: how far did you go? $M$ asks: how wild can the curve get on this way? $(n+1)!$ is a present from the $n+1$ integrations: it makes everything small, and it grows faster than any power. That's why for $e^x$, sine and cosine every distance can be reached if only the degree is high enough.
+
+| $\lvert x-c\rvert$ | $n=2$ | $n=4$ | $n=6$ |
+| --- | --- | --- | --- |
+| $0.1$ | $0.00017$ | $0.00000008$ | $0.00000000002$ |
+| $0.5$ | $0.0208$ | $0.00026$ | $0.0000016$ |
+| $1$ | $0.1667$ | $0.0083$ | $0.0002$ |
+| $2$ | $1.3333$ | $0.2667$ | $0.0254$ |
+
+(The bound for sine or cosine, $M=1$.)
+
+@fig dist | Bounds for degree 3 with M = 1 over the distance from the center: nearly 0 up to 0.5, then rising like the fourth power.
 
 **What makes it small?** Three things: a small $M$ (a calm function), a small distance $\lvert x-c\rvert$, and above all a large factorial. $5!=120$, $8!=40320$. That is why a few terms are often enough.
 
@@ -95,6 +119,14 @@ And again: $M\frac{(x-c)^3}{2\cdot3}$, then $M\frac{(x-c)^4}{2\cdot3\cdot4}$. Ea
 
 @anim ud6l12_bound | **Watch it move: true error and guarantee.** | For cos x with degree 2 the point x moves from 0 to 1.6; the red gap always stays inside the orange band x³/6
 
+**The same ladder with real numbers.** $f=\cos x$, $c=0$, $n=2$, $x=0.6$. The third derivative of the error is $\sin x$, so at most 1. Integrate from 0 to $0.6$:
+
+1. $\lvert E''(x)\rvert\le x$, at the end $0.6$.
+2. $\lvert E'(x)\rvert\le\frac{x^2}{2}$, at the end $0.18$.
+3. $\lvert E(x)\rvert\le\frac{x^3}{6}$, at the end $0.036$.
+
+The true error: $\cos0.6-0.82=0.82534-0.82=0.00534$. Below $0.036$, as promised. The promise is generous here, because the $x^3$ term of cosine is 0. With $n=3$ (the same polynomial!) you may promise $\frac{0.6^4}{24}=0.0054$, nearly exact.
+
 ?? Why does the fourth derivative of $P_3$ disappear?
 => The highest power is $x^3$. Its third derivative is constant, the fourth is 0.
 @anim ud6l12_steps | **Watch it move: from M to the bound.** | The flat line M = 1 is integrated three times from the center: x, x²/2, x³/6
@@ -124,6 +156,18 @@ Degree 4.
 
 **Without a calculator** you can still decide. For $\sin(0.6)$ and $0.01$: $n=2$: $\frac{0.216}{6}=0.036$. $n=3$: $\frac{0.1296}{24}$, that's a bit more than $\frac{0.12}{24}=0.005$ and less than $0.006$. Enough. Degree 3.
 
+**A table for all sine and cosine tasks.** The bound $\frac{d^{\,n+1}}{(n+1)!}$ with the distance $d$:
+
+| $n$ | $d=0.2$ | $d=0.7$ | $d=1$ |
+| --- | --- | --- | --- |
+| 1 | $0.02$ | $0.245$ | $0.5$ |
+| 2 | $0.00133$ | $0.0572$ | $0.1667$ |
+| 3 | $0.0000667$ | $0.0100$ | $0.0417$ |
+| 4 | $0.0000027$ | $0.0014$ | $0.0083$ |
+| 5 | tiny | $0.00016$ | $0.0014$ |
+
+Read down a column until the number is below the allowed error. For $\cos1$ and $0.01$: $n=4$. For $\sin0.7$ and $0.001$: $n=5$.
+
 ?? $\cos(0.5)$ with an error smaller than $0.001$?
 => $n=3$: $\frac{0.0625}{24}\approx0.0026$, no. $n=4$: $\frac{0.03125}{120}\approx0.00026$, yes. Degree 4.
 
@@ -141,6 +185,8 @@ All derivatives are $e^x$. Between 2 and 2.2 it is largest at $2.2$: $M=e^{2.2}\
 Degree 3.
 
 If $x$ is to the **left** of the center, as in $e^{1.8}$ around 2, the largest value is at the center: $M=e^2$.
+
+**The same task as a written answer.** “$f(x)=e^x$, so $f^{(n+1)}(x)=e^x$. On $[2,\,2.2]$ it is increasing, so $\left|f^{(n+1)}(x)\right|\le e^{2.2}=M$. By the Lagrange error bound, $\left|e^{2.2}-P_n(2.2)\right|\le\frac{e^{2.2}\cdot0.2^{n+1}}{(n+1)!}$. For $n=2$ this is $0.0120$, for $n=3$ it is $0.0006<0.001$. The least degree is 3.” Every sentence has a job: derivative, interval, $M$, formula, numbers, answer.
 
 !! $\lvert x-c\rvert$, not $x$. | Here $0.2^{n+1}$, not $2.2^{n+1}$. Take the distance to the center.
 
@@ -197,6 +243,16 @@ Degree 5.
 | $\frac{n!}{x^{n+1}}$ | falls | the left end |
 | $\pm\sin x$, $\pm\cos x$ | both | take 1 |
 
+**Why the logarithm is so slow.** The $(n+1)!$ below is used up by the $n!$ above. Only $\frac{d^{n+1}}{n+1}$ is left:
+
+| $n$ | $e^x$ type, $d=0.3$ | $\ln x$ around 1, $d=0.3$ |
+| --- | --- | --- |
+| 2 | $0.0045M$ | $0.0090$ |
+| 3 | $0.00034M$ | $0.0020$ |
+| 4 | $0.00002M$ | $0.00049$ |
+
+And at $d=1$ the bound for the logarithm is $\frac{1}{n+1}$: for $0.001$ you'd need the degree 999. That's the same slow series as in lesson 10, $1-\frac12+\frac13-\dots=\ln2$.
+
 ?? $\ln(1.3)$ around 1, error smaller than $0.001$?
 => $\frac{0.3^{n+1}}{n+1}$: $n=3$: $\frac{0.0081}{4}\approx0.0020$, no. $n=4$: $\frac{0.00243}{5}\approx0.0005$, yes. Degree 4.
 
@@ -246,6 +302,8 @@ Look at the last column. The logarithm needs a much higher degree. The factorial
 ?? $\cos(0.4)\approx1-\frac{0.16}{2}=0.92$. Which $n$ may you use, and what does the bound give?
 => $n=3$, since the $x^3$-term is 0: $\frac{0.4^4}{24}\approx0.0011$
 
+**Rounding on the safe side.** In $M$ always round **up**: for $e^{0.5}=1.6487$ write $1.65$ or 2, never $1.64$. For the finished bound also round up. A promise must not be broken by a rounding.
+
 ## Step 9. Six to try with the solution covered
 **1.** $\cos(0.8)$ around 0, error smaller than $0.01$.
 
@@ -272,6 +330,8 @@ Look at the last column. The logarithm needs a much higher degree. The factorial
 => $\frac{7.39\cdot2^{n+1}}{(n+1)!}$: $n=9$: $\frac{7.39\cdot1024}{3628800}\approx0.0021$, no. $n=10$: $0.00038$, yes. Degree 10. Far from the center it gets expensive. A better idea: $e^2=(e^{0.5})^4$, and $0.5$ is close to 0. That is what a computer does.
 
 **Why a computer first moves the number.** To find $\sin(100)$ a program first takes off full turns until the angle is small, and then uses a polynomial of a fixed degree. The factor $\lvert x-c\rvert^{n+1}$ tells you why. Near the center the error is tiny, and the same polynomial serves for all numbers.
+
+**A dose curve in a clinic.** The amount of a drug after $t$ hours is $f(t)=80e^{-0.1t}$. A nurse uses the simple line $P_1(t)=80-8t$. How wrong is it after 2 hours? $f''(t)=0.8e^{-0.1t}$, for $t\ge0$ at most $0.8=M$. Bound: $\frac{0.8\cdot2^2}{2}=1.6$ mg. The line says $64$, so the truth lies between $62.4$ and $65.6$. (True: $65.50$.) After 5 hours the bound is $10$ mg, and the line is no longer good enough. This is how you decide whether a simple rule is safe.
 
 ## Step 10. Questions that come up
 **Why “at most” and not the exact error?** The formula with “equal” exists as well: the error is exactly $\frac{f^{(n+1)}(z)}{(n+1)!}(x-c)^{n+1}$ for some $z$ between $c$ and $x$. But nobody tells you which $z$. So you take the worst.

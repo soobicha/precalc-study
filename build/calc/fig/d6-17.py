@@ -22,3 +22,10 @@ for t,g,yr,ys,cl in(('$1-\\frac{1}{N+1}$',lambda n:1-1/(n+1.),(0,1.2),.5,G),('$\
     for n in range(1,17): q.pt(n,g(n),None,cl,ms=6)
     ps.append(q)
 fig(4,'three','Settle, grow, jump. Only the first one converges.',ps,w=11.5,h=3.1,cols=3)
+b_=[3,1.9,1.3,.95,.75,.62,.54,.49]
+p=P((0,9.6),(-.25,3.5),axes=False).dash((0,.4),(9.4,.4),R,1.6).txt(8.9,.13,'limit',c=R,fs=14,bg=False)
+for i,v_ in enumerate(b_):
+    p.seg((.4+i,v_),(1.4+i,v_),B,3)
+    if i<7: p.arr((1.4+i,v_),(1.4+i,b_[i+1]),O,2)
+p.txt(.9,3.25,'$b_1$',c=B,fs=16,bg=False).txt(1.95,2.15,'$b_2$',c=B,fs=16,bg=False).txt(2.95,1.55,'$b_3$',c=B,fs=16,bg=False).txt(2.35,2.55,'$b_1-b_2$',c=O,fs=14,bg=False).arr((8.6,3),(8.6,.4),G,2.2,both=True).txt(7.1,1.9,'all steps together:\nfirst minus limit',c=G,fs=14,bg=False).dash((1.4,3),(8.6,3),D)
+fig(5,'walk','The single steps don\'t matter, only the start and the end.',[p],w=7.6,h=3.5)

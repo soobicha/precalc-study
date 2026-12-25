@@ -99,6 +99,8 @@ It holds for $\frac{x^2}{4}<1$, so $\lvert x\rvert<2$.
 
 ?? $\frac{1}{2-x}$?
 => $\frac{1/2}{1-\frac x2}=\frac12+\frac x4+\frac{x^2}{8}+\dots$ for $\lvert x\rvert<2$
+**A third form: the $x$ stands first.** $\frac{x}{3-x}$: divide by 3: $\frac{x/3}{1-\frac x3}$. First term $\frac x3$, factor $\frac x3$: $\frac x3+\frac{x^2}{9}+\frac{x^3}{27}+\dots$ for $\lvert x\rvert<3$. Test with $x=1$: $\frac12$ and $\frac13+\frac19+\frac1{27}+\frac{1}{81}\approx0.494$. Good.
+
 **All in one line each:**
 
 | $f(x)$ | divided | $a$ | $r$ |
@@ -155,6 +157,15 @@ $$ \frac{5}{1-(-2x^2)}=\frac{5}{1+2x^2}
 4. $\frac{\text{first term}}{1-\text{factor}}$, and write the interval next to it.
 
 The fourth step without the second one is only half an answer. $\frac{3}{1+4x^2}$ exists for every $x$. The series only speaks for it between $-\frac12$ and $\frac12$.
+
+**A table for the way back.** Cover the last two columns:
+
+| series | first term | factor | function | for |
+| --- | --- | --- | --- | --- |
+| $2+2x^4+2x^8+\dots$ | $2$ | $x^4$ | $\frac{2}{1-x^4}$ | $\lvert x\rvert<1$ |
+| $6-3x+\frac32x^2-\dots$ | $6$ | $-\frac x2$ | $\frac{6}{1+\frac x2}=\frac{12}{2+x}$ | $\lvert x\rvert<2$ |
+| $x^2-x^5+x^8-\dots$ | $x^2$ | $-x^3$ | $\frac{x^2}{1+x^3}$ | $\lvert x\rvert<1$ |
+| $-1+5x-25x^2+\dots$ | $-1$ | $-5x$ | $\frac{-1}{1+5x}$ | $\lvert x\rvert<\frac15$ |
 
 ?? $2x-6x^3+18x^5-\dots$: which function, where?
 => $a=2x$, $r=-3x^2$: $\frac{2x}{1+3x^2}$ for $\lvert x\rvert<\frac{1}{\sqrt3}$
@@ -217,6 +228,8 @@ $$ \ln(1+x^4)=\sum_{n=1}^\infty(-1)^{n+1}\frac{(x^4)^n}{n}\qquad-1<x<1
 
 @fig tree | Two paths that meet: the fraction 4x³/(1+x⁴) is integrated to ln(1+x⁴), its series to x⁴ − x⁸/2 + …; with C = 0 both are equal.
 
+**Is it a good approximation?** $\ln(1+x^4)$ at $x=0.5$: $0.0625-\frac{0.00390625}{2}+\frac{0.00024414}{3}=0.060628$. The calculator says $\ln1.0625=0.060625$. Three terms, five correct digits.
+
 ?? The derivative of $\ln(1-x)$, and its series?
 => $\frac{-1}{1-x}=-1-x-x^2-\dots$, so $\ln(1-x)=-x-\frac{x^2}{2}-\frac{x^3}{3}-\dots$
 **Two constants or one?** If you integrate both sides, each side gets a constant: $\ln(1+x^4)+C_1=x^4-\frac{x^8}2+\dots+C_2$. Bring them together: $C=C_2-C_1$. One constant is enough, and one value of $x$ finds it.
@@ -265,6 +278,17 @@ Put $n=0$ into the general term of a choice. You must get the first term. Then $
 **How many terms do I need?** The terms alternate and shrink, so the error is smaller than the first term you leave out (lesson 9). For $\int_0^{0.5}\frac{1}{1+x^5}dx$ with two terms the error is below $0.00005$. With three below $0.000002$. You know the quality without knowing the answer.
 
 **What about $\int_0^{2}$?** Not possible with this series: 2 lies outside $-1<x<1$. The integral exists and has a value, but you would have to find it in another way.
+
+**A table for $\arctan$ by hand.** With $x-\frac{x^3}{3}+\frac{x^5}{5}$:
+
+| $x$ | three terms | calculator |
+| --- | --- | --- |
+| $0.1$ | $0.099669$ | $0.099669$ |
+| $0.3$ | $0.291486$ | $0.291457$ |
+| $0.5$ | $0.464583$ | $0.463648$ |
+| $1$ | $0.866667$ | $0.785398$ |
+
+Near 0 perfect, at the wall poor. This picture comes back in every lesson about series.
 
 ?? $\int_0^{0.2}\frac{1}{1+x^2}\,dx$ with two terms?
 => $0.2-\frac{0.008}{3}\approx0.19733$. The calculator says $\arctan0.2\approx0.19740$.

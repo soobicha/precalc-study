@@ -38,6 +38,20 @@ Now look at $\sum\frac{n^8}{n!}$. Does it converge? The $n$th-term test is silen
 
 The factor isn't fixed, it depends on $n$. But it goes somewhere: to 0. Far out this series shrinks faster than any geometric series. So it should converge, and it does. The **limit of the factor** plays the role of $r$. That is the ratio test.
 
+**The factor of $\frac{n^3}{3^n}$, watched closely.**
+
+| $n$ | term | next ÷ this |
+| --- | --- | --- |
+| 1 | $0.3333$ | $2.667$ |
+| 2 | $0.8889$ | $1.125$ |
+| 3 | $1.0000$ | $0.790$ |
+| 4 | $0.7901$ | $0.651$ |
+| 5 | $0.5144$ | $0.576$ |
+| 6 | $0.2963$ | $0.529$ |
+| 100 | tiny | $0.343$ |
+
+The factor goes down to $\frac13$. At the start it's above 1, so the terms grow. From $n=3$ on it is below 1, and from then on the series behaves like a geometric one with a factor below $0.8$. A few terms at the start can't make a sum infinite.
+
 ?? In a geometric series with $r=-\frac34$: what is $\left|\frac{a_{n+1}}{a_n}\right|$?
 => $\frac34$ for every $n$. So the ratio test contains the rule of lesson 2.
 
@@ -77,6 +91,14 @@ You could also compare degrees: top $(n+1)^8$ has degree 8, bottom $(n+1)n^8$ ha
 
 !! (n+1)! is not n! + 1. | $4!=24$ and $3!+1=7$. Also $(n+1)!\ne(n+1)\cdot n$. It is $(n+1)$ times the whole $n!$.
 
+**Factorials written out.** If the exclamation marks confuse you, write the products:
+
+$$ \frac{5!}{6!}=\frac{1\cdot2\cdot3\cdot4\cdot5}{1\cdot2\cdot3\cdot4\cdot5\cdot6}=\frac16,\qquad \frac{n!}{(n+1)!}=\frac{1}{n+1}
+
+$$ \frac{(n+2)!}{n!}=(n+2)(n+1),\qquad \frac{(2n)!}{(2n+2)!}=\frac{1}{(2n+2)(2n+1)}
+
+The smaller factorial is contained in the larger one and cancels completely.
+
 ?? $\sum\frac{4^n}{n!}$, with all steps?
 => $\frac{4^{n+1}}{(n+1)!}\cdot\frac{n!}{4^n}=\frac{4}{n+1}\to0$. Converges.
 
@@ -94,6 +116,14 @@ You could also compare degrees: top $(n+1)^8$ has degree 8, bottom $(n+1)n^8$ ha
 !! the ratio is not the sum and not the limit of the terms. | $L=\frac12$ says: converges. It does not say what the sum is.
 
 @fig line | A number line for L: left of 1 green, converges; right of 1 red, diverges; the point 1 itself with a question mark.
+
+**The proof with numbers.** Say that from $n=10$ on every ratio is at most $0.6$, and $a_{10}=4$. Then
+
+$$ a_{10}+a_{11}+a_{12}+\dots\le4+4\cdot0.6+4\cdot0.6^2+\dots=\frac{4}{1-0.6}=10
+
+The rest is at most 10, the first nine terms are nine ordinary numbers, so the sum is finite. That's a direct comparison (lesson 6) with a geometric series (lesson 2). The ratio test does it for you, without your having to look for the partner.
+
+@fig roof | Terms of a series with ratio at most 0.6 as bars from n = 10 on, under the falling curve 4 times 0.6 to the power k.
 
 ?? $L=0.98$?
 => Converges. Close to 1 is not 1.
@@ -119,6 +149,23 @@ So you can often see $L$ without writing: multiply the limits of the pieces.
 $$ \sum\frac{(-1)^nn^3\,4^n}{9^n}:\quad L=1\cdot1\cdot4\cdot\frac19=\frac49
 
 !! don't lose the absolute value. | $\frac{(-1)^{n+1}}{(-1)^n}=-1$, and its size is 1. $L$ is never negative.
+
+**What each piece gives to $L$:**
+
+| piece of $a_n$ | its ratio | limit |
+| --- | --- | --- |
+| $n$ | $\frac{n+1}{n}$ | 1 |
+| $n^k$ | $\left(\frac{n+1}{n}\right)^k$ | 1 |
+| $\sqrt{n}$, $\ln n$ | about 1 | 1 |
+| $5^n$ | 5 | 5 |
+| $5^{-n}$ | $\frac15$ | $\frac15$ |
+| $5^{2n}$ | $5^2$ | 25 |
+| $(-1)^n$ | size 1 | 1 |
+| $n!$ | $n+1$ | $\infty$ |
+| $\frac{1}{n!}$ | $\frac{1}{n+1}$ | 0 |
+| a constant such as $7$ | 1 | 1 |
+
+Multiply the limits. $\frac{(-1)^n7\,n^4\,5^n}{6^{2n}}$: $1\cdot1\cdot1\cdot5\cdot\frac1{36}=\frac{5}{36}$. Converges. Only for $0\cdot\infty$ (one factorial above, one below) you have to write it out.
 
 ?? $\sum\frac{n^{100}}{n!}$?
 => $1\cdot0=0$. Converges.
@@ -167,6 +214,12 @@ $$ \sum\frac{(2n)!}{(n!)^2\,5^n}:\quad\frac{(2n+2)(2n+1)}{(n+1)^2\cdot5}\to\frac
 
 Converges. Degree 2 over degree 2, leading numbers $4$ and $5$.
 
+**$n^n$ and the number $e$.** Take $a_n=\frac{n!}{n^n}$ slowly:
+
+$$ \frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\frac{(n+1)\,n^n}{(n+1)(n+1)^n}=\left(\frac{n}{n+1}\right)^n
+
+The numbers: $n=1$: $0.5$, $n=5$: $0.4019$, $n=100$: $0.3697$. The limit is $\frac1e\approx0.3679$, because $\left(1+\frac1n\right)^n\to e$. Below 1, converges. So $n^n$ grows faster than $n!$, by a factor of about $e$ in each step.
+
 ?? $\sum\frac{(3n)!}{(n!)^3\,30^n}$?
 => $\frac{(3n+3)(3n+2)(3n+1)}{(n+1)^3\cdot30}\to\frac{27}{30}=0.9$. Converges.
 
@@ -183,6 +236,19 @@ $$ \sum\frac{(-1)^n}{(n+2)(n+5)}:\quad L=1\ \text{, inconclusive}
 **If the limit doesn't exist.** Take the terms $\frac12,\ \frac13,\ \frac14,\ \frac19,\ \frac18,\ \frac1{27},\dots$, two geometric series mixed. The ratio jumps between small and large values. Then the ratio test can't be used, and you look for another way: here, add the two series separately.
 
 @fig blind | Ratios of neighbors for 1/n, 1/n² and 1/n⁵⁰: all three go to 1, although the first series diverges and the others converge.
+
+**When do I use which test?** Look at what the terms are made of:
+
+| you see | use |
+| --- | --- |
+| $n!$ | ratio test |
+| $c^n$ together with powers of $n$ | ratio test |
+| only $c^n$ | geometric |
+| only powers of $n$, roots | p-series, limit comparison |
+| $(-1)^n$ with powers of $n$ | alternating test |
+| $\ln n$ with $\frac1n$ | integral test |
+
+One look at the terms, then choose. Trying the ratio test on everything costs time and ends with $L=1$ in half of the cases.
 
 ?? $\sum\frac{n^3}{n^5+2}$: is the ratio test useful?
 => No, $L=1$. Compare with $\frac{1}{n^2}$: converges.
@@ -234,6 +300,8 @@ Number 6 is a look ahead: with a letter in the series the ratio test tells you *
 
 @fig outbreak | Cases per generation starting with 100: with R = 0.8 they fade out, with R = 1.2 they grow.
 
+**Adding up in practice.** $\sum\frac{n}{3^n}$ has $L=\frac13$. So from some place on the terms fall by a factor near 3, and each new term makes the result better by about half a decimal place. After 8 terms: $0.7493$. The exact sum is $\frac34$ (lesson 17 shows why). With $L=0.98$ you'd need more than a hundred terms for one more decimal place. $L$ tells you not only **if**, but also roughly **how quickly**.
+
 ## Step 9. Questions that come up
 **Why $\frac{a_{n+1}}{a_n}$ and not $\frac{a_n}{a_{n+1}}$?** New over old, as with $r$. Turned over you'd get the reciprocal, and all conclusions would be reversed.
 
@@ -242,6 +310,10 @@ Number 6 is a look ahead: with a letter in the series the ratio test tells you *
 **Do I need to calculate the limit exactly?** You need it exactly enough to compare with 1. $\frac{n+1}{100}$ goes to $\infty$, that's all.
 
 **Which $n$ do I start with?** It doesn't matter, only $n\to\infty$ counts.
+
+**Can $L$ be negative?** Never, because of the bars. If you got $-\frac25$, take $\frac25$.
+
+**What if the ratio is below 1 for every $n$, but the limit is 1?** As with $\frac1n$: $\frac{n}{n+1}<1$ always. The limit counts, and it says nothing. “Each ratio is below 1” isn't enough, there must be some space below 1.
 
 **Is there a test for $\left(\dots\right)^n$, everything to the power $n$?** Yes, the root test. It's not part of this course. The ratio test does the same work with a little more writing.
 

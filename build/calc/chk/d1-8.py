@@ -2,3 +2,4 @@ near(-2*pi+6,-.28,1e-2); near(6-pi,2.86,1e-3); eq(5-8+4,1); I(x**5-4*x**3+2,-3,3
 import math as _m
 eq(1.5+6+3,10.5); eq(Rational(7,2)*3,10.5); I(x-4,0,6,-6); eq(4-6-6+6,-2); D(2*sin(x)-sin(x),cos(x)); I(x,2,4,6)
 D(-sqrt(x+1)**3*Rational(2,3),-sqrt(x+1)); near(-3-9*_m.pi/4+9*_m.pi/4+3,0)
+near(6-2*pi,-.28,.01); I(6-2*x,1,7,-12); near(4*pi-4,8.57,.01); eq(20-4-7,9); I(x**3-4*x+2,-5,5,20); I(Abs(x-2),0,5,Rational(13,2)); near(Integral(sqrt(1+x**4),(x,0,1)).evalf(),1.0894,1e-3)

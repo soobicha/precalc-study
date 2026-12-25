@@ -45,6 +45,17 @@ Together: $0<R_4<0.04$, and $S$ lies between $0.7986$ and $0.8386$. (It is $\fra
 
 @anim ud6l10_trap | **Watch it move: the trap gets smaller.** | After each step the true value lies between the last two partial sums; the band has the width of the next term
 
+**Bound and true error side by side.** The true sum is $\frac{\pi^2}{12}\approx0.8225$, so here we can look at both:
+
+| $N$ | $S_N$ | next term | true error |
+| --- | --- | --- | --- |
+| 4 | $0.7986$ | $+0.0400$ | $+0.0239$ |
+| 5 | $0.8386$ | $-0.0278$ | $-0.0161$ |
+| 10 | $0.8180$ | $+0.0083$ | $+0.0045$ |
+| 11 | $0.8262$ | $-0.0069$ | $-0.0038$ |
+
+Three things to see. The error always has the sign of the next term. It's always smaller. And it's a bit more than half of it.
+
 ?? $\sum\frac{(-1)^{n+1}}{n^2}$, stopped after 6 terms. The largest possible error?
 => The 7th term: $\frac{1}{49}\approx0.0204$
 **The same with exact fractions.** The common bottom of $1-\frac14+\frac19-\frac1{16}$ is 144:
@@ -75,6 +86,14 @@ It's the picture of lesson 7 again: the true value always lies between two neigh
 
 !! at most, not equal. | $\frac{1}{64}$ is not the error, it is a **bound** for it. The true error here is $0.0105$. In most cases the error is a little more than half of the next term.
 
+**The proof for any start.** Put a bracket around each pair of the remainder. If the first missing term is positive:
+
+$$ R_N=(b_{N+1}-b_{N+2})+(b_{N+3}-b_{N+4})+\dots\ge0
+
+$$ R_N=b_{N+1}-(b_{N+2}-b_{N+3})-(b_{N+4}-b_{N+5})-\dots\le b_{N+1}
+
+Each bracket is $\ge0$, only because the sizes fall. So $0\le R_N\le b_{N+1}$. If the first missing term is negative, everything changes its sign, and the size is the same. This is all there is to prove.
+
 ?? $S_7$ of an alternating series with falling sizes is $1.30$, and the 8th term is $-0.04$. Where is $S$?
 => Between $1.26$ and $1.30$.
 
@@ -95,6 +114,15 @@ In Step 1 the 5th term is $+\frac{1}{25}$: $0.7986$ is too small. Correct.
 **A line to say aloud:** “The next step goes up, so I am still below.” Or: “The next step goes down, so I'm still above.” Then you never have to remember the table.
 
 **The sign of the term with number $N+1$.** For $(-1)^{n+1}$, put in $n=N+1$: you get $(-1)^{N+2}$. If $N$ is even, that's plus. So after an **even** number of terms of a series that starts with plus, the estimate is too small. After an odd number it's too large. Check with $1-\frac12+\dots$: $S_1=1$ is above $0.693$, $S_2=0.5$ below.
+
+**Four sentences to practice.** All for sizes that fall to 0:
+
+| series | stopped at | next term | error | estimate is |
+| --- | --- | --- | --- | --- |
+| $\sum\frac{(-1)^{n+1}}{n}$ | $n=8$ | $+\frac19$ | positive | too small, under |
+| $\sum\frac{(-1)^{n+1}}{n}$ | $n=9$ | $-\frac1{10}$ | negative | too large, over |
+| $\sum\frac{(-1)^{n}}{n^3}$ | $n=5$ | $+\frac{1}{216}$ | positive | too small, under |
+| $\sum\frac{(-1)^{n}}{n^3}$ | $n=6$ | $-\frac{1}{343}$ | negative | too large, over |
 
 ?? $\sum\frac{(-1)^n}{n^2}$ (starts with minus), approximated by $S_{20}$. Over or under? Bound?
 => $n=21$: $(-1)^{21}=-1$. Negative: overestimate, by at most $\frac1{441}\approx0.0023$.
@@ -119,6 +147,8 @@ Negative: overestimate, by at most $0.0002$. (The true value is $\sin1\approx0.8
 Look twice at $(-1)^{n+1}$ and $(-1)^n$. One small $+1$ turns over both words.
 
 @fig index | Boxes for the indices 0, 1, 2, 3, 4: the first three are filled (three terms), the box with index 3 is marked as the first missing term.
+
+**A calculator from three terms.** $\sin1=1-\frac{1}{3!}+\frac{1}{5!}-\frac{1}{7!}+\dots$ Three terms: $1-0.166667+0.008333=0.841667$. The first missing term is $-\frac{1}{5040}\approx-0.0002$. So $\sin1$ lies between $0.84147$ and $0.84167$. The calculator: $0.84147$. And $\cos0.5=1-\frac{0.25}{2}+\frac{0.0625}{24}-\dots\approx0.877604$, with an error of at most $\frac{0.5^6}{720}\approx0.00002$. Where these series come from is the topic of lessons 14 and 15.
 
 ?? $\sum_{n=0}^\infty\frac{(-1)^n}{3^n\,n!}$, stopped at $n=3$: sign, word, size?
 => $n=4$: plus, underestimate, $\frac{1}{81\cdot24}=\frac{1}{1944}\approx0.00051$
@@ -161,6 +191,21 @@ A slow series! Its convergence is proved, but nobody would add it like this.
 
 !! round up for k + 1. | $k+1\ge31.6$ means $k+1=32$, not 31. After that take away one. Two small steps, and most wrong answers miss one of them.
 
+**A table for the common sizes.** Error at most $\frac{1}{1000}$:
+
+| size $b_n$ | condition | $k+1$ | terms $k$ |
+| --- | --- | --- | --- |
+| $\frac1n$ | $k+1\ge1000$ | 1000 | 999 |
+| $\frac{1}{n^2}$ | $(k+1)^2\ge1000$ | 32 | 31 |
+| $\frac{1}{n^3}$ | $(k+1)^3\ge1000$ | 10 | 9 |
+| $\frac{1}{2n+1}$ | $2(k+1)+1\ge1000$ | 500 | 499 |
+| $\frac{1}{n!}$ | $(k+1)!\ge1000$ | 7 | 6 |
+| $\frac{1}{2^n}$ | $2^{k+1}\ge1000$ | 10 | 9 |
+
+In the fourth row: $2(k+1)\ge999$, so $k+1\ge499.5$, rounded up 500. For the last two you try: $6!=720$ is too small, $7!=5040$ is enough. $2^9=512$ no, $2^{10}=1024$ yes. (The index starts at 1 in each row.)
+
+@fig stairs | Sizes 1, 1/8, 1/27, 1/64 and so on as bars on a logarithmic scale, with the allowed error 0.001 as a line; the bar for n = 10 is the first that touches it.
+
 ?? $\sum\frac{(-1)^{n+1}}{n}$, error at most $0.004$. How many terms?
 => $k+1\ge250$, so 249.
 
@@ -190,6 +235,16 @@ For $\sum\frac{1}{n^2}$ the rule is wrong. After 10 terms the next one is $\frac
 **And only if the sizes fall.** For $\sum(-1)^n\frac{1}{n+(-1)^n}$ the sizes go $1,\dots$ up and down. There the next term is no safe bound. Check the three conditions of lesson 7 each time: alternating, falling, to 0.
 
 **What about other series?** For positive falling terms you have the integral bound from lesson 4. For Taylor polynomials lesson 12 brings a third tool, the Lagrange bound. Each of them answers the same question: how wrong can it be?
+
+**Three bounds that you know, side by side:**
+
+| kind of series | what is left out is at most | from lesson |
+| --- | --- | --- |
+| geometric, factor $r$ | first missing term divided by $1-r$ (exact) | 2 |
+| positive, falling | $\int_N^\infty f(x)\,dx$ | 4 |
+| alternating, falling to 0 | first missing term | 10 |
+
+Take a geometric one with a minus: $r=-\frac12$. First missing term $\frac{1}{16}$, exact remainder $\frac{1/16}{1.5}=\frac{1}{24}$. Smaller, as promised. With $r=+\frac12$: $\frac{1/16}{0.5}=\frac18$, twice the first missing term. The signs make the difference.
 
 ?? For $\sum\frac{1}{n^2}$ after 10 terms: what does the integral bound say?
 => $\int_{10}^\infty\frac{1}{x^2}dx=0.1$. (The true error is $0.095$.)
@@ -232,6 +287,8 @@ For $\sum\frac{1}{n^2}$ the rule is wrong. After 10 terms the next one is $\frac
 
 => $\ln(k+2)\ge10$, $k+2\ge e^{10}\approx22026.5$. So $k=22025$ terms for a single decimal. With $0.01$ it would be $e^{100}$, impossible. Convergent does not mean useful.
 
+**The whole thing backwards.** You want the first three decimals of $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^3}$. Partial sums: $S_5=0.90441$, $S_6=0.89978$, $S_7=0.90270$, $S_8=0.90074$. The sum lies between the last two. Mean: $0.90172$, wrong by at most $0.001$. The true value is $0.90154$. So eight small fractions gave you almost four digits.
+
 ## Step 10. Questions that come up
 **Is the error bound itself positive or negative?** The question in the practice set means the sign of the first missing term. The size alone is always positive.
 
@@ -240,6 +297,8 @@ For $\sum\frac{1}{n^2}$ the rule is wrong. After 10 terms the next one is $\frac
 **What if the first missing term is exactly the allowed error?** Then it is enough, because of the $\le$.
 
 **What does “to within $\pm0.001$” mean?** The estimate may be up to $0.001$ too large or too small.
+
+**Is a smaller bound always better work?** It costs more terms. In practice you first ask how exact the answer has to be. For a picture on a screen three digits are plenty, for a satellite you want twelve.
 
 **Is the rounding of my calculator part of this error?** No. That is a second, separate error. With 999999 terms it can even become the larger one.
 

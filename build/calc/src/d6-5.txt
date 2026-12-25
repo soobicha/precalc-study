@@ -54,6 +54,14 @@ Ten times as many terms always add about $2.3$, that is $\ln10$. It never stops.
 ?? About how many terms does the harmonic series need to pass 12?
 => $\ln n+0.577=12$, $n=e^{11.42}\approx91000$
 
+**A pile of books.** Lay a book on the edge of a table so that it sticks out as far as possible: half its length. Put it on top of a second book and push both: the second may stick out by another quarter. The third gives a sixth, the fourth an eighth:
+
+$$ \frac12+\frac14+\frac16+\frac18+\dots=\frac12\left(1+\frac12+\frac13+\frac14+\dots\right)
+
+Half of the harmonic series. With 4 books the top one is already $1.04$ lengths beyond the edge, so it hovers completely in the air. And as the harmonic series has no limit, you could reach **any** distance with enough books. Only slowly: 31 books for a little over 2 lengths.
+
+@fig books | Four books on a table edge: the lowest sticks out 1/8, then 1/6, 1/4 and 1/2; the top one is completely beyond the edge.
+
 ## Step 2. One family for all exponents
 Raise every bottom to the same power $p$:
 
@@ -89,6 +97,19 @@ $$ \int_1^b x^{-p}\,dx=\left[\frac{x^{1-p}}{1-p}\right]_1^b=\frac{b^{1-p}-1}{1-p
 Example $p=1.5$: the area is $\frac{1}{0.5}=2$. So the sum is between 2 and 3 (it is about $2.61$).
 
 !! the border itself belongs to “diverges”. | $p=1$ is the harmonic series. “Converges for $p\ge1$” is wrong.
+
+**You can't see the border in the numbers.** Three exponents close to 1:
+
+| terms | $p=0.9$ | $p=1$ | $p=1.1$ |
+| --- | --- | --- | --- |
+| 10 | $3.24$ | $2.93$ | $2.68$ |
+| 100 | $6.42$ | $5.19$ | $4.28$ |
+| 1000 | $10.53$ | $7.49$ | $5.57$ |
+| 1 000 000 | $30.38$ | $14.39$ | $8.07$ |
+
+All three grow and grow. Yet the last one has a finite sum, about $10.58$. After a million terms $2.5$ is still missing! No calculator could tell you which of the three stops. Only the integral test can. This is why you need proofs and not only computers.
+
+**Two ways to see that $p<1$ diverges.** The integral is one. The other needs only the harmonic series: for $p<1$ the bottom $n^p$ is **smaller** than $n$, so $\frac{1}{n^p}$ is larger than $\frac1n$. A sum that is larger than an infinite one is infinite. You'll use this kind of argument all the time in lesson 6.
 
 ?? $\sum\frac{1}{n^{1.01}}$?
 => $1.01>1$: converges. The area is $\frac{1}{0.01}=100$, a large but finite number.
@@ -136,6 +157,18 @@ $\sum\left(\frac{3}{n}\right)^2$. *The square hits both: $\frac{9}{n^2}$.* $p=2$
 | $\frac{1}{n\sqrt[k]n}$ | add | $1+\frac1k$ |
 | $\frac{n^m}{n^k}$ | bottom minus top | $k-m$ |
 | $n^{-k}$ | turn it over | $k$ |
+
+**A slow list.** Say the exponent of the bottom minus the exponent of the top:
+
+| term | bottom | top | $p$ | fate |
+| --- | --- | --- | --- | --- |
+| $\frac{n}{n^4}$ | 4 | 1 | 3 | converges |
+| $\frac{\sqrt n}{n^2}$ | 2 | $\frac12$ | $\frac32$ | converges |
+| $\frac{n^2}{\sqrt{n^5}}$ | $\frac52$ | 2 | $\frac12$ | diverges |
+| $\frac{1}{n\cdot n^{0.1}}$ | $1.1$ | 0 | $1.1$ | converges |
+| $\frac{\sqrt[3]{n^2}}{\sqrt n\cdot n}$ | $\frac32$ | $\frac23$ | $\frac56$ | diverges |
+
+The last one: $\frac32-\frac23=\frac96-\frac46=\frac56$. Bring fractions to one bottom before you subtract.
 
 ?? $\sum\frac{\sqrt[3]{n}}{n}$ and $\sum\frac{1}{n^2\sqrt n}$?
 => $1-\frac13=\frac23$: diverges. $2+\frac12=\frac52$: converges.
@@ -217,6 +250,16 @@ For large $p$ almost nothing is added after the 1. In 1734 Leonhard Euler found 
 ?? Between which numbers does $\sum\frac{1}{n^{1.25}}$ lie?
 => $\frac{1}{0.25}=4$: between 4 and 5.
 
+**How many terms for a good value?** The part you leave out after $N$ terms is about the area from $N$ to infinity, $\frac{1}{(p-1)N^{p-1}}$.
+
+| $p$ | left out after 100 terms |
+| --- | --- |
+| 1.5 | about $0.2$ |
+| 2 | about $0.01$ |
+| 3 | about $0.00005$ |
+
+So a larger $p$ doesn't only make the sum finite, it also makes it easy to calculate.
+
 ## Step 9. Eight to try with the solution covered
 | Series | $p$ | result |
 | --- | --- | --- |
@@ -233,6 +276,8 @@ The last two show the whole lesson 5 in one glance: the same number $\ln2$, once
 
 **Zipf's law, with numbers.** If word number $n$ has the share $\frac{c}{n}$ and a language has 50000 words, all shares must add up to 1: $c\cdot(\ln50000+0.577)=1$. The parentheses give $11.40$, so $c\approx0.088$. The most frequent word is almost 9% of a text. (In English, “the” has about 6 to 7%.) And with twice as many words in the list $c$ falls only to $0.083$, because the harmonic series grows so slowly.
 
+**Why this border matters when a network learns.** In many training rules the step size falls like $a_n=\frac{1}{n^p}$. Two wishes: the steps together must be able to reach any place, so $\sum a_n$ must be **infinite**. But the random noise in the steps must die out, and for that $\sum a_n^2$ must be **finite**. The first wish: $p\le1$. The second: $2p>1$, so $p>\frac12$. Together $\frac12<p\le1$. These are the Robbins-Monro conditions from 1951, and you just read them with nothing but the rule for p-series.
+
 ## Step 10. Questions that come up
 **Why is the border exactly at 1 and not somewhere else?** Because $x^{1-p}$ changes its behavior when $1-p$ changes its sign. The antiderivative of $\frac1x$ is the logarithm, exactly the function that grows, but slower than every power.
 
@@ -241,6 +286,10 @@ The last two show the whole lesson 5 in one glance: the same number $\ln2$, once
 **Can $p$ be 0 or negative?** Then the terms are 1 or grow. Diverges at once.
 
 **Is $\sum\frac{(-1)^n}{n}$ a p-series?** No, a p-series has only positive terms. With alternating signs the harmonic series suddenly converges, lesson 7.
+
+**Why does the sum “care” about terms that are nearly 0?** Because there are so many. Between $n=1000$ and $n=2000$ each term of the harmonic series is below $0.001$, but there are 1000 of them, and together they give about $0.69$. The question is always: small how fast, compared with how many?
+
+**What is $\sum\frac{1}{n\ln n}$?** Not a p-series, though it looks close to $p=1$. The integral test gives $\ln(\ln x)\to\infty$: diverges, slower than anything you've seen. And $\sum\frac{1}{n(\ln n)^2}$ converges. Between “just too slow” and “just fast enough” there's always room for another one.
 
 **Do I have to learn the values such as 1.645?** No. The rule is enough.
 

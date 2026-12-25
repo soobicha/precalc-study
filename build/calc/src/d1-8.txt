@@ -1,7 +1,6 @@
 Calculus 2, unit 1, lesson 8 from scratch: areas with signs, and rules for bounds
 Many integrals can be found without an antiderivative: from a graph, from pieces that somebody already measured, from symmetry. This lesson collects all the rules for that, one after the other, each with a reason and not only a formula. At the end the variable stands on the lower bound or on both bounds, and one example has a surprise: an area that never changes.
 
-
 The one idea behind the whole lesson: **an integral is an area with a sign. Below the axis it counts minus. Walking from right to left turns the sign.**
 
 **Where you will use this.** Treatment studies compare two survival curves. The area between them is an integral of a difference, and by the sum rule it is the difference of two integrals: the average time that patients gain.
@@ -24,7 +23,6 @@ The one idea behind the whole lesson: **an integral is an area with a sign. Belo
 => (c) $e^{x^2}$. Unit 1, lesson 6.
 => (d) The function is odd: half a turn around the origin does not change the graph.
 
-
 ## Step 1. Below the axis counts minus
 
 First the most important rule of the lesson, and why it is sensible. Think of a robot in a corridor. Its velocity is $v(t)$ in meters per second. To the right is positive, to the left is negative.
@@ -41,6 +39,8 @@ $$ \int_a^bf(x)\,dx=(\text{areas above the axis})-(\text{areas below the axis}),
 ?? The area between $g$ and the axis from 0 to 3 is 7, and $g$ is below the axis there. What is $\int_0^3g(x)\,dx$?
 => $-7$. The area is 7, the integral is $-7$.
 
+**Two words that are easy to mix up.** The **area** between the graph and the axis is never negative. The **integral** is the area with a sign. If a question says “the area of the shaded region is 7” and the region lies below, then the integral is $-7$. Read the picture: is a number written next to a region an area or an integral? In the exercises it is the area.
+
 **When the sign changes inside.** A third robot drives right at 4 m/s for 3 seconds, then left at 2 m/s for 5 seconds. The areas are 12 and 10. The integral over all 8 seconds is $12-10=2$: it stands 2 m to the right of the start. The length of its way is something else, $12+10=22$ m. An integral of velocity answers “where am I now?”, not “how far did I drive?”. In unit 4 this difference gets a lesson of its own.
 
 ## Step 2. Shapes from geometry
@@ -50,6 +50,16 @@ In {geo} no formula of $f$ is given. The shapes are enough:
 $$ \int_0^8f(x)\,dx=-2\pi+6\approx-0.28
 
 And only from 2 to 8? Then a quarter circle is left: $-\pi+6\approx2.86$.
+
+**A table keeps the signs in order.** For the whole graph of {geo}:
+
+| from | shape | area | sign | adds |
+| --- | --- | --- | --- | --- |
+| 0 to 4 | half circle, $r=2$ | $2\pi$ | below | $-2\pi$ |
+| 4 to 8 | two line segments | 6 | above | $+6$ |
+| 0 to 8 | | | | $6-2\pi\approx-0.28$ |
+
+First the areas, all positive. Then the signs. Then add. Whoever does all three at once loses a minus sooner or later.
 
 !! radius, not diameter. | The half circle goes from 0 to 4. The width 4 is the diameter, so $r=2$. With $r=4$ you would get four times the area.
 
@@ -92,6 +102,15 @@ Cut into triangle, rectangle, triangle: $\frac12\cdot1\cdot3=1.5$, then $2\cdot3
 ?? A line goes from $(0,-4)$ to $(6,2)$. Where is its zero, and what is the integral from 0 to 6?
 => The line climbs 1 per step, so the zero is at 4. Areas: $\frac12\cdot4\cdot4=8$ below, $\frac12\cdot2\cdot2=2$ above. Integral: $-6$.
 
+**Lines that cross the axis.** $f$ goes from $(1,4)$ straight to $(7,-8)$. Find the integral from 1 to 7.
+
+1. Slope: $\frac{-8-4}{7-1}=-2$.
+2. Zero: from height 4 down by 2 per step, so after 2 steps, at $x=3$.
+3. Triangle above: $\frac12\cdot2\cdot4=4$. Triangle below: $\frac12\cdot4\cdot8=16$.
+4. $4-16=-12$.
+
+A shorter way for a single straight line: average height times width. The average of 4 and $-8$ is $-2$, times 6 is $-12$. The signs are included.
+
 ## Step 3. No width, no area
 
 What is $\int_4^4f(x)\,dx$? The region has a height, $f(4)$. But it has no width. It is only a line segment, and a line segment covers no area:
@@ -129,6 +148,12 @@ With {three}: $\int_0^6f\,dx=5-8=-3$ and $\int_0^9f\,dx=1$. You can also subtrac
 **When is a cut useful?** When the function changes its rule. A step function that jumps from 6 to 2 at $x=3$: $\int_0^5f\,dx=\int_0^3 6\,dx+\int_3^5 2\,dx=18+4=22$.
 
 **An area function with cuts.** Lesson 6 defined functions like $G(x)=\int_{-2}^xg(t)\,dt$. Let the areas be: $+4$ from $-2$ to 0, then $-6$ from 0 to 3, then $-6$ from 3 to 6, then $+6$ from 6 to 9. Then $G(3)=4-6=-2$. And $G(9)=4-6-6+6=-2$, the same value. Why? Between 3 and 9 one piece takes 6 away and the next one gives 6 back. If two areas cancel, you need not know them at all.
+
+**The missing piece.** Often two integrals are known and a third is asked. $\int_1^{10}f\,dx=9$ and $\int_6^{10}f\,dx=14$. What is $\int_1^6f\,dx$? Write the rule with all three:
+
+$$ \int_1^6f\,dx+\int_6^{10}f\,dx=\int_1^{10}f\,dx
+
+So $\int_1^6f\,dx=9-14=-5$. Don't guess whether to add or subtract. Write the rule, put in what you know, solve for the rest.
 
 ?? {three}: what is $\int_2^4f\,dx+\int_4^9f\,dx$?
 => Merge: $\int_2^9f\,dx=-8+4=-4$
@@ -182,6 +207,10 @@ So $g(-3)$ is negative although $f$ is positive. That surprises many. Think of $
 
 The last line needs care. There are two minus signs, one in the question and one from turning. Do them one after the other: first $\int_9^6f\,dx=-4$. Then $5-(-4)=9$.
 
+**Why the sign of the width turns.** From 2 to 6 with 4 strips: $\Delta x=\frac{6-2}{4}=1$. From 6 to 2 with 4 strips: $\Delta x=\frac{2-6}{4}=-1$. The points are the same, in the other order, and the heights as well. Each product height times width gets a minus. So the whole sum does.
+
+With numbers: heights $5,4,2,1$. Forward: $5+4+2+1=12$. Backward: $1\cdot(-1)+2\cdot(-1)+4\cdot(-1)+5\cdot(-1)=-12$.
+
 ## Step 6. Factors and sums
 
 **A constant factor.** Multiply $f$ by 3. Every height is three times as large, the widths stay. A rectangle with three times the height has three times the area. The integral is made of such rectangles, so it is three times as large too:
@@ -199,6 +228,17 @@ This is why you may integrate $x^2+\sin x$ term by term. Both rules together:
 $$ \int_a^b\left(3f(x)-g(x)\right)dx=3\int_a^bf(x)\,dx-\int_a^bg(x)\,dx
 
 If $\int_2^6f\,dx=-8$ and $\int_2^6g\,dx=10$, this is $-24-10=-34$. A constant alone is a rectangle: $\int_2^6(f(x)+5)\,dx=-8+20=12$.
+
+**With a table of heights** you see both rules at work:
+
+| strip (width 1) | $f$ | $g$ | $3f$ | $f+g$ |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 1 | 6 | 3 |
+| 2 | 4 | 3 | 12 | 7 |
+| 3 | 3 | 5 | 9 | 8 |
+| sum | 9 | 9 | 27 | 18 |
+
+$27=3\cdot9$ and $18=9+9$. And the product? $f\cdot g$ gives $2+12+15=29$, but $9\cdot9=81$. No rule.
 
 !! there is no rule for a product. | $\int f\cdot g\,dx$ is not $\int f\,dx\cdot\int g\,dx$. For products unit 2 has its own method, integration by parts.
 
@@ -233,6 +273,8 @@ $$ \int_{-3}^{3}\left(x^5-4x^3+2\right)dx=0+0+12=12
 => $2\cdot\frac83+0=\frac{16}{3}$
 
 A graph can also be symmetric around another point. If it has two regions of the same shape, one above and one below, they cancel. The last type of the third practice set is built like this: a long list of line segments from $-9$ to 9, and the answer is 0. Look before you calculate.
+
+**Moved graphs.** $\int_2^5f(x-2)\,dx$ is the same as $\int_0^3f(x)\,dx$: the graph of $f(x-2)$ is $f$, moved 2 to the right, and the bounds moved along. The area doesn't notice. Nothing is asked about this in the practice sets, but in unit 4 you'll use it without thinking.
 
 ## Step 8. The variable on the lower bound, or on both
 
@@ -272,6 +314,19 @@ So $G$ is constant! From 1 to 2, from 3 to 6, from 50 to 100: always the same ar
 ?? $\frac{d}{dx}\int_{3x}^{5}e^{t^2}dt$?
 => $-3e^{9x^2}$
 
+**All four cases on one page.** Let $f$ be continuous and $c$ a number.
+
+| integral | derivative |
+| --- | --- |
+| $\int_c^xf(t)\,dt$ | $f(x)$ |
+| $\int_x^cf(t)\,dt$ | $-f(x)$ |
+| $\int_c^{u(x)}f(t)\,dt$ | $f(u)\cdot u'$ |
+| $\int_{v(x)}^{u(x)}f(t)\,dt$ | $f(u)\cdot u'-f(v)\cdot v'$ |
+
+The last line contains all others. For a fixed bound the derivative $u'$ or $v'$ is 0.
+
+**Try it:** $\int_{\sin x}^{4x}\sqrt{1+t^2}\,dt$. Upper: $\sqrt{1+16x^2}\cdot4$. Lower: $\sqrt{1+\sin^2x}\cdot\cos x$. The derivative is the first minus the second.
+
 ## Step 9. When is an area function zero?
 
 This is the challenge problem of the lesson. The answer uses nearly all rules.
@@ -292,7 +347,41 @@ The answers are $x=-3$ and $x=6$. After 6 $F$ only grows, so there is no other i
 ?? In {chal}: what is $F(7)$?
 => $0+3\cdot1=3$
 
-## Step 10. The practice sets
+## Step 10. Six to try with the solution covered
+**1.** $f$ is a quarter circle above the axis with radius 4 from $x=0$ to 4, then a straight line from $(4,0)$ to $(8,-2)$. $\int_0^8f\,dx$?
+
+=> $\frac14\pi\cdot16=4\pi$. Triangle: $-\frac12\cdot4\cdot2=-4$. Together $4\pi-4\approx8.57$.
+
+**2.** $\int_3^8f\,dx=5$ and $\int_3^8g\,dx=-2$. $\int_8^3\left(f(x)-3g(x)\right)dx$?
+
+=> $-(5-3\cdot(-2))=-11$
+
+**3.** $\int_0^{12}f\,dx=20$, $\int_0^5f\,dx=4$, $\int_9^{12}f\,dx=7$. $\int_5^9f\,dx$?
+
+=> $20-4-7=9$
+
+**4.** $\int_{-5}^5(x^3-4x+2)\,dx$ without an antiderivative.
+
+=> $x^3$ and $4x$ are odd: 0. The 2 gives $2\cdot10=20$.
+
+**5.** $\frac{d}{dx}\int_{x^2}^{7}\ln(t+1)\,dt$.
+
+=> $-\ln(x^2+1)\cdot2x$
+
+**6.** $f(x)=|x-2|$. $\int_0^5f\,dx$?
+
+=> Two triangles, both above: $\frac12\cdot2\cdot2+\frac12\cdot3\cdot3=6.5$
+
+## Step 11. Questions that come up
+**Can an integral be 0 although $f$ is not 0?** Yes, if the areas above and below are equal. $\int_0^{2\pi}\sin x\,dx=0$.
+
+**What is $\int_a^b|f|$ good for?** It counts all areas as positive: the length of the way instead of the change of position. You must cut at each zero.
+
+**If $f\le g$ everywhere, is $\int f\le\int g$?** Yes, for $a<b$. Each strip of $f$ is at most as high as that of $g$. This is how you estimate an integral that you can't calculate: $1\le\sqrt{1+x^4}\le\sqrt2$ on $[0,1]$, so the integral lies between 1 and $1.42$.
+
+**Do the rules also hold for pieces of different functions?** Merging needs the **same** function. Adding needs the **same bounds**. Check both before you write anything.
+
+## Step 12. The practice sets
 
 1. **Finding definite integrals using area formulas**: line segments above or below the axis, half and quarter circles above or below. Use the routine of Step 2.
 2. **… using algebraic properties**: four short types. Same bounds: 0. A factor: pull it out. Bounds from large to small: turn, with a minus. A sum $f+g$ with two graphs: read one number from each and add.

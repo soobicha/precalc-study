@@ -10,7 +10,7 @@ p=P((0,17),(0,1.12),xl='n',yl='a',xt=[1,2,4,8,16],ystep=.5); C=['#d9d9d9','#cfe2
 for n in range(1,17):
     g=int(np.ceil(np.log2(n))); p.rect(n-.5,0,1,1/n,'white',K,1.2).rect(n-.5,0,1,2.**-g,C[g],K,1)
 for x,y,c in((2,.6,B),(3.5,.42,O),(6.5,.27,G),(12.5,.18,V)): p.txt(x,y,'$\\frac{1}{2}$',c=c,fs=17)
-fig(4,'oresme','Every colored group has the area $\\frac{1}{2}$. The bars of $\\frac{1}{n}$ stick out above.',[p],w=9.4,h=4)
+fig(5,'oresme','Every colored group has the area $\\frac{1}{2}$. The bars of $\\frac{1}{n}$ stick out above.',[p],w=9.4,h=4)
 p=P((0,10),(0,6.4),axes=False)
 for x,y,c,fc,a,b in((.2,3.3,G,'#e6f2e6','smaller than finite','converges'),(5.1,3.3,D,'#f2f2f2','smaller than infinite','says nothing'),(.2,.1,D,'#f2f2f2','larger than finite','says nothing'),(5.1,.1,R,'#fbe9e7','larger than infinite','diverges')):
     p.rect(x,y,4.7,2.9,fc,c,2).txt(x+2.35,y+2.45,a,fs=14,bg=False).txt(x+2.35,y+.45,b,c=c,fs=17,bg=False)
@@ -21,4 +21,9 @@ for n in range(1,41):
     d=(n*n+3)**.5; p.pt(n,n/d,None,G,ms=4.5).pt(n,n**.5/d,None,O,ms=4.5)
     if n*n/d<3.1: p.pt(n,n*n/d,None,R,ms=5)
 p.dash((0,1),(42,1),G,1.2).txt(27,1.27,'with $\\frac{1}{n}$: to 1',c=G,fs=16).txt(27,.47,'with $\\frac{1}{\\sqrt{n}}$: to 0',c=O,fs=16).txt(5,2.6,'with $\\frac{1}{n^2}$: to $\\infty$',c=R,fs=16,ha='left')
-fig(3,'partner','Only the partner $\\frac{1}{n}$ gives a positive, finite limit.',[p],w=7.4,h=3.7)
+fig(4,'partner','Only the partner $\\frac{1}{n}$ gives a positive, finite limit.',[p],w=7.4,h=3.7)
+_t=lambda n:(3*n+1.)/(n*n-2)
+p=P((0,21),(0,1.7),xl='n',yl='a',step=5,ystep=.5).f(lambda x:2/x,G,1.2,20.6,2.2).f(lambda x:4/x,O,2.4,20.6,2.2)
+for n in range(3,21): p.pt(n,_t(n),None,B,ms=6)
+p.txt(4.6,1.25,'$\\frac{4}{n}$',c=O,fs=17).txt(2.2,.45,'$\\frac{2}{n}$',c=G,fs=17).txt(13,.75,'$\\frac{3n+1}{n^2-2}$, with $L=3$',c=B,fs=15)
+fig(3,'band','From $n=4$ on the terms stay between 2 times and 4 times $\\frac{1}{n}$.',[p],w=7.4,h=3.5)

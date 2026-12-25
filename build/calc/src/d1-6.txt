@@ -23,7 +23,6 @@ The one idea behind the whole lesson: **move the right edge a little. The area g
 => (c) $2x\cos(x^2)$. The chain rule, Calculus 1, lesson 3.1.
 => (d) $\sqrt{5x+4}$. Every $t$ is replaced.
 
-
 ## Step 1. A function made by an area
 
 A function is a machine: one input, one output. You know machines with a formula, $f(x)=x^2$, and machines with cases (“if $x$ is odd, square it, otherwise take the cube”). Now a third kind: the output is an **area**.
@@ -47,6 +46,18 @@ You don't start again each time. Add the new piece to what you have:
 
 **Why are there two letters?** The $t$ runs from $-2$ to $x$. It is used up by the integral, like the counter $i$ in a sum. It could be any other letter: $\int_{-2}^xf(u)\,du$ is the same function. What stays free is $x$, the right edge. Writing $x$ for both would be confusing.
 
+**A table is the safest way.** Go piece by piece and keep a running total:
+
+| $x$ | new piece | its area | $g(x)$ |
+| --- | --- | --- | --- |
+| $-2$ | none | $0$ | $0$ |
+| $0$ | triangle | $+4$ | $4$ |
+| $2$ | rectangle | $+8$ | $12$ |
+| $4$ | triangle | $+4$ | $16$ |
+| $5$ | triangle below the axis | $-1$ | $15$ |
+
+After $x=4$ the total gets smaller, though the edge still moves to the right. So $g$ has its largest value at $x=4$, just where $f$ crosses the axis. Lesson 7 is about nothing else.
+
 !! $g(3)$ and $f(3)$ are different things. | $f(3)=2$ is a height that you read directly. $g(3)=15$ is an area that you add up. Input 3, two outputs.
 
 @anim ud1l6_sweep | **Watch it move: the edge sweeps, the value grows.** | The edge x moves from −2 to 5 under f while the point of g below traces the area 0, 4, 12, 16, 15
@@ -58,6 +69,16 @@ You don't start again each time. Add the new piece to what you have:
 
 ?? $h(x)=\int_{-2}^xf(t)\,dt$ with the $f$ of {pair}. What are $h(-2)$ and $h(3)$?
 => $h(-2)=0$, because from $-2$ to $-2$ there is no width. $h(3)=12+\frac{4+2}{2}\cdot1=15$.
+
+**When there is a formula for $g$.** Take $f(t)=6-2t$ and $g(x)=\int_0^x(6-2t)\,dt$. The region from 0 to $x$ is a trapezoid (as long as $x\le3$) with the heights 6 and $6-2x$. Its area:
+
+$$ g(x)=\frac{6+(6-2x)}{2}\cdot x=6x-x^2
+
+Put in a few numbers: $g(1)=5$, $g(2)=8$, $g(3)=9$, $g(4)=8$. So “a function defined by an integral” isn't a new, strange thing. It's a normal function, here a parabola. Only its rule is given as an area.
+
+And now look at its derivative: $g'(x)=6-2x$. That is $f$, with $x$ in place of $t$. An accident? Step 2 shows that it isn't.
+
+@fig both | Left the line 6 − 2t with the area from 0 to x shaded, right the parabola 6x − x² with the tangent at x = 1; the slope 4 equals the height of the line at 1.
 
 ## Step 2. The derivative is the height
 
@@ -83,6 +104,10 @@ What makes it so important?
 ?? An area function grows by 0.031 when the edge moves from 4 to 4.01. How high is the curve at 4, about?
 => $\frac{0.031}{0.01}=3.1$
 
+**Say the proof once with numbers.** $f(t)=6-2t$, $x=1$, $h=0.1$. The strip from 1 to $1.1$ has the heights 4 and $3.8$. Its area is between $3.8\cdot0.1$ and $4\cdot0.1$. So the quotient $\frac{g(1.1)-g(1)}{0.1}$ is between $3.8$ and 4. Exactly: $\frac{5.39-5}{0.1}=3.9$. With $h=0.01$: between $3.98$ and 4. The quotient is caught between two numbers that both go to $f(1)=4$.
+
+**Where is “continuous” used?** At the point where the height of the strip goes to $f(x)$. If $f$ jumps at $x$, the strip on the right has another height than the one on the left. Then $g$ has a corner there and no derivative.
+
 ## Step 3. Using it: put $x$ in for $t$
 
 The theorem makes ugly questions easy. Take
@@ -104,6 +129,22 @@ Nobody could find that antiderivative. You don't need it. Write the function aga
 | $\int_{0}^{x}\sqrt{8+\cos t}\,dt$ | $\sqrt{8+\cos x}$ | $g'(0)=3$ |
 
 **The lower bound plays no role.** Start at 1 or at $-7$: that adds or removes a fixed piece of area, a constant. The derivative of a constant is 0.
+
+@fig lower | Three parallel curves: the integral of 2t + 1 up to x with the lower bounds 0, 1 and 2; they differ by a constant and have the same slope at each x.
+
+Look at {lower}: $\int_0^x(2t+1)dt=x^2+x$, $\int_1^x(2t+1)dt=x^2+x-2$, $\int_2^x(2t+1)dt=x^2+x-6$. Three functions, one derivative. The lower bound only decides where the curve crosses the axis: at the bound itself, since an area of width 0 is 0.
+
+**The five kinds of the practice set** differ only in $f$:
+
+| kind | $g(x)$ | $g'(x)$ | a number |
+| --- | --- | --- | --- |
+| root | $\int_2^x\sqrt{3t+1}\,dt$ | $\sqrt{3x+1}$ | $g'(8)=5$ |
+| trig | $\int_0^x\sqrt{6+3\cos t}\,dt$ | $\sqrt{6+3\cos x}$ | $g'(0)=3$ |
+| fraction | $\int_1^x\frac{34}{1+t^2}\,dt$ | $\frac{34}{1+x^2}$ | $g'(4)=2$ |
+| quadratic | $\int_{-1}^x(3t^2+t)\,dt$ | $3x^2+x$ | $g'(3)=30$ |
+| linear | $\int_4^x(7t-5)\,dt$ | $7x-5$ | $g'(2)=9$ |
+
+In the last line the edge 2 is left of the start 4. Does that matter? No, the derivative is still the height.
 
 **From a graph** it is even shorter. In {pair}, $g'(3)=f(3)=2$. No areas are needed.
 
@@ -140,6 +181,14 @@ The five kinds of the practice set, each once:
 | trig | $\int_0^{\cos x}t^2\,dt$ | $\cos^2x\cdot(-\sin x)$ |
 | root | $\int_1^{\sqrt x}3t^2\,dt$ | $3x\cdot\frac{1}{2\sqrt x}=\frac32\sqrt x$ |
 
+**One in slow motion.** $F(x)=\int_{-4}^{x^2}\cos(3t)\,dt$.
+
+1. Name the bound: $u=x^2$. Its derivative: $u'=2x$.
+2. Put $u$ into $f$: $\cos(3x^2)$. Every $t$ becomes $x^2$.
+3. Multiply: $F'(x)=\cos(3x^2)\cdot2x$.
+
+Is there a minus sine somewhere? No. You don't differentiate the cosine. The derivative of an integral takes the integral away, and $f$ is left as it is. Only the **bound** is differentiated.
+
 **Test it once the long way.** For $F(x)=\int_1^{\sin x}(2t+3)\,dt$ you can find the antiderivative: $\left[t^2+3t\right]_1^{\sin x}=\sin^2x+3\sin x-4$. Its derivative is $2\sin x\cos x+3\cos x$. The recipe gives $(2\sin x+3)\cdot\cos x$. The same.
 
 **And a function in the lower bound?** Turn the integral around first; that changes the sign: $\int_{x}^{4}f(t)\,dt=-\int_4^{x}f(t)\,dt$. So its derivative is $-f(x)$. More about this rule in lesson 8.
@@ -152,6 +201,8 @@ The five kinds of the practice set, each once:
 ?? $F(x)=\int_{-2}^{7x}\sqrt{10-t}\,dt$. What is $F'(x)$?
 => $\sqrt{10-7x}\cdot7$
 
+**Both bounds with an $x$.** $\int_{x}^{x^2}f(t)\,dt$: cut it at a fixed place, for example 0: $\int_0^{x^2}f\,dt-\int_0^xf\,dt$. The derivative: $f(x^2)\cdot2x-f(x)$. Lesson 8 does this in detail.
+
 ## Step 5. The statistics table
 
 The bell curve is $\varphi(t)=\frac{1}{\sqrt{2\pi}}e^{-t^2/2}$. Its area up to $x$ is $\Phi(x)=\int_{-\infty}^x\varphi(t)\,dt$. No formula with known functions exists for $\Phi$, so it is in tables and in software.
@@ -163,7 +214,58 @@ But its derivative is easy: $\Phi'(x)=\varphi(x)$. At $x=1$ the slope of $\Phi$ 
 ?? Where is $\Phi$ steepest?
 => Where $\varphi$ is highest: at $x=0$.
 
-## Step 6. The practice sets
+## Step 6. A running total in real life
+You wear a step counter. $f(t)$ is your speed in steps per minute at time $t$, and $g(x)=\int_0^xf(t)\,dt$ is the number on the display at time $x$.
+
+| about $g$ | about $f$ |
+| --- | --- |
+| the display shows 4000 | the area so far is 4000 |
+| the number runs up quickly | $f$ is large |
+| the number stands still | $f=0$, you sit |
+| the slope of the display curve at noon | your speed at noon |
+
+Nobody wonders that the display grows as fast as you walk. That is the fundamental theorem.
+
+**Cumulative incidence** in epidemiology is the same display for new cases. And in machine learning the **cumulative distribution function** of a random variable is an area function of its density. That is why densities are found by differentiating the distribution function.
+
+?? The display shows 5200 at 10:00 and 5320 at 10:01. How large is $f$ at that time, about?
+=> 120 steps per minute
+
+## Step 7. Six to try with the solution covered
+**1.** $f$ goes from $(0,6)$ straight to $(3,0)$, then on to $(5,-4)$. $g(x)=\int_0^xf\,dt$. $g(3)$ and $g(5)$?
+
+=> Triangle $\frac12\cdot3\cdot6=9$. Then a triangle below: $\frac12\cdot2\cdot4=4$. $g(3)=9$, $g(5)=5$.
+
+**2.** The same $f$: $g'(1)$?
+
+=> The height at 1: $f(1)=4$.
+
+**3.** $\frac{d}{dx}\int_2^{5x-1}\sqrt{t+1}\,dt$.
+
+=> $\sqrt{5x}\cdot5$
+
+**4.** $\frac{d}{dx}\int_0^{\cos x}t^2\,dt$.
+
+=> $\cos^2x\cdot(-\sin x)$
+
+**5.** $\frac{d}{dx}\int_1^{\sqrt x}6t^3\,dt$, simplified.
+
+=> $6(\sqrt x)^3\cdot\frac{1}{2\sqrt x}=3x$. (The $\sqrt x$ cancels.)
+
+**6.** $\int_0^xf(t)\,dt=x^3-4x$ for all $x$. What is $f$?
+
+=> Differentiate both sides: $f(x)=3x^2-4$
+
+## Step 8. Questions that come up
+**Why does the book write $t$ at all?** Because $\int_0^xf(x)\,dx$ would use one letter for two things: the edge that you choose and the position that runs. Any other letter is fine.
+
+**What is $g$ to the left of the start?** The edge moves backward, so the widths count as negative. An area above the axis then gives a negative value. More in lesson 8.
+
+**Is $g'(x)=f(x)$ also true if I can't find a formula for $g$?** Yes, and there it is most useful. $\int_0^xe^{-t^2}dt$ has no formula with the usual functions, but its derivative is $e^{-x^2}$.
+
+**When do I need areas and when only the height?** A question about $g$ (its value) needs areas. A question about $g'$ (its slope) needs one height.
+
+## Step 9. The practice sets
 
 1. **Functions defined by definite integrals** gives a graph of line segments and asks for one value, such as $g(2)$. Shade from the lower bound to 2. Cut into triangles, rectangles and trapezoids. Below the axis: minus.
 2. **Finding derivative with fundamental theorem of calculus** asks for a number such as $g'(9)$. Put $x$ in for $t$, then the number. The functions are roots, fractions, trig, linear and quadratic.

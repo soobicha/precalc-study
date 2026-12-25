@@ -74,7 +74,7 @@ P1 Alternating series remainder = S8 least number terms; S8 positive negative ov
 read: every word, 2026-12-25
 V1 Taylor & Maclaurin polynomials intro (part 1) = S1 value horizontal line; S1 slope tangent; S1 second derivative wish; S1 pattern divide; S1 Maclaurin series never stop
 V2 Taylor & Maclaurin polynomials intro (part 2) = S2 center vanish blocks; S2 slope constant; S2 Taylor special
-V3 Worked example: Maclaurin polynomial = S10 power chain derivative divide; S3 root pencil
+V3 Worked example: Maclaurin polynomial = S10 power inner derivative divide; S3 root pencil
 V4 Worked example: coefficient in Maclaurin polynomial = S5 formula derivative coefficient; Q5 coefficient
 V5 Worked example: coefficient in Taylor polynomial = S5 negative center fourth derivative; S5 algebra check multiply
 P1 Taylor & Maclaurin polynomials = S8 function elimination sign; S8 values factorials; S8 coefficient half; S8 formula derivative; Q1 degree 2; Q3 7; Q4 coefficient
@@ -91,7 +91,7 @@ P1 Lagrange error bound = S7 routine three function; S7 least degree; S6 derivat
 @d6-13
 read: every word, 2026-12-25
 V1 Power series intro = S1 coefficients variable center; S2 geometric fraction inside; S2 radius half length
-V2 Worked example: interval of convergence = S3 ratio powers limit condition; S4 independent original series; S4 alternating falls ends
+V2 Worked example: interval of convergence = S3 ratio powers limit condition; S4 independent original series; S4 alternating sizes fall ends
 P1 Interval of convergence = S6 choices center wrong; S6 ends both; Q1 4; Q2 6
 
 @d6-14
@@ -135,7 +135,7 @@ V2 Divergent telescoping series = S5 partial sums oscillating odd even; S5 limit
 read: every word, 2026-12-25
 V1 Formal definition for limit of a sequence = S1 every $\varepsilon$ place distance; S1 band dots right; S1 sequence function index
 V2 Proving a sequence converges using the formal definition = S2 bars remove sign; S2 turn over flips; S2 function of recipe
-V3 Finite geometric series formula = S3 number of terms exponent one less; S3 times $-r$ column cancels; S3 count sigma terms
+V3 Finite geometric series formula = S3 number of terms exponent one less; S3 times $-r$ column cancels; S3 count terms power
 V4 Infinite geometric series formula intuition = S4 quick trick partner; S4 example number; S4 works only exists; S4 $r=1$ jumps
 V5 Proof of infinite geometric series as a limit = S4 limit finite formula; S4 size grows divides 0
 V6 Proof of p-series convergence criteria = S5 bars above larger area; S5 below smaller plus 1; S5 one converges only other; S5 power rule fails $\ln$; S5 exponent positive negative

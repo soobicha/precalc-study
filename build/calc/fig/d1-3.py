@@ -14,3 +14,10 @@ q=P((0,10),(0,5),axes=False).txt(3.6,3.3,r'$\sum$',fs=46).txt(3.6,4.4,'$3$',fs=1
 q.arr((1.8,2),(2.9,2.15),B,1.6).txt(1.7,1.95,'the counter:\n1, 2, 3',c=B,ha='right').arr((6.9,4.5),(5.15,3.75),R,1.6).txt(7,4.55,'a letter that stays',c=R,ha='left')
 q.txt(5,.7,'$(5k-2)\\;+\\;(5k-4)\\;+\\;(5k-6)$',fs=20)
 fig(3,'stay','Only the letter under the sigma sign becomes a number.',[q],w=7.2,h=3.2)
+q=P((0,9.2),(-.2,3.6),axes=False)
+for i,r in enumerate(((4,1,5),(2,6,3))):
+    for j,v in enumerate(r): q.rect(1.6+j*1.5,1.9-i*1.0,1.4,.9,'#e8f0fa',B,1.6).txt(2.3+j*1.5,2.35-i*1.0,str(v),fs=18,bg=False)
+    q.txt(7.2,2.35-i*1.0,str(sum(r)),c=O,fs=18).txt(.8,2.35-i*1.0,'row %d'%(i+1),fs=13)
+for j,s in enumerate((6,7,8)): q.txt(2.3+j*1.5,.3,str(s),c=G,fs=18).txt(2.3+j*1.5,3.2,'col %d'%(j+1),fs=13)
+q.txt(7.2,.3,'21',c=R,fs=20).txt(7.2,3.2,'row sum',c=O,fs=13).txt(.6,.3,'col sum',c=G,fs=13)
+fig(5,'double','Rows first or columns first: 21.',[q],w=7,h=2.9)

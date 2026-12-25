@@ -3,3 +3,4 @@ eq(S_(lambda n:4*n-1,1,5),55); eq(S_(lambda n:4*n+3,0,4),55); eq(S_(lambda n:n*n
 eq(2+3+4,9); eq(-4-1+2,-3); eq(8+15+24,47); eq(sum(n for n in [8,15,24,35]),82); eq(2+1+0-1,2); eq(sum((8*k-4*k*k) for k in range(1,5)),4+0-12-32); eq(sum(j*2**j for j in range(1,5)),sum((j+1)*2**(j+1) for j in range(4))); eq(sum((3*i+2)**2 for i in range(4)),4+25+64+121); eq(sum(i*i for i in range(1,7)),91)
 ok([Rational(n_,3*n_-1) for n_ in range(1,5)]==[Rational(1,2),Rational(2,5),Rational(3,8),Rational(4,11)])
 eq(Sum(5*k-2*n,(n,1,3)).doit(),15*k-12); eq(sum((n_*n_-1) for n_ in range(3,7)),82)
+eq(9+6+1-6,10); eq(12+6+4+3,25); eq(4*55-30,190); eq(sum(range(11,21)),155); near(exp(2)+exp(1)+1,11.107,1e-3); near(exp(2)/(exp(2)+exp(1)+1),.665,1e-3); eq(sum(3-5*n**2 for n in range(4)),3-2-17-42)

@@ -14,7 +14,7 @@ for k in range(6):
     v=.4**(k+1); p.rect(.6+k*2,0,1.0,s,'#d9dee6',D,1).rect(.6+k*2,s,1.0,v,O,O,1); s+=v; p.txt(1.1+k*2,s+.03,'%.3f'%s,fs=12)
 p.txt(11.9,.715,'$\\frac{2}{3}$',c=R,fs=16)
 fig(2,'bars','Each term gives an area. Together they come to $\\frac23$.',[p],w=7.6,h=3.4)
-p=P((0,11.5),(0,.62),xl='tosses until heads',yl='n over 2^n',step=1,ystep=.1)
+p=P((0,11.5),(0,.62),xl='tosses until heads',yl='share',step=1,ystep=.1)
 for n in range(1,11): p.rect(n-.35,0,.7,n/2.**n,B,B,1)
 p.txt(8,.45,'all bars together: 2',c=R,fs=16)
 fig(4,'wait','The average number of tosses is a sum of this kind.',[p],w=7.4,h=3.2)

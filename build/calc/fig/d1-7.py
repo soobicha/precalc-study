@@ -16,3 +16,8 @@ c1=lambda x:.4*(x-3)**2; C1=lambda x:.4*((x-3)**3+27)/3; c2=lambda x:.8*(x-3); C
 fig(5,'touch','Touching the axis: no extremum. Crossing it: an extremum.',[P((0,6.6),(-3.2,8),'$f$ only touches the axis',step=1,ystep=2).f(c1,B,0,6.1,lw=2.6).f(C1,G,0,6.1,lw=2.6).pt(3,0,None,R).txt(.75,3.7,'$f$',c=B,fs=16).txt(5.5,6.6,'$g$',c=G,fs=16),P((0,6.6),(-4.4,4),'$f$ crosses the axis',step=1,ystep=2).f(c2,B,0,6.1,lw=2.6).f(C2,G,0,6.1,lw=2.6).pt(3,0,None,R).pt(3,-3.6,'minimum',R,8,-6).txt(5.4,2.7,'$f$',c=B,fs=16).txt(5.7,-1.7,'$g$',c=G,fs=16)],w=9.4,h=3.8)
 z_=lambda x:5 if x<4 else 5-5*(x-4)/3 if x<7 else 0 if x<12 else -1.5*(x-12)
 fig(6,'flat','From 7 to 12 nothing is added and nothing is taken away.',[P((0,14.6),(-3.4,6),step=2,ystep=2,xl='t').area(z_,0,7,B).f(z_,K,0,14,lw=2.8).txt(2.8,2.5,'27.5',c=B,fs=17).txt(9.5,.7,'$f=0$: $g$ is constant',c=G,fs=13)],w=7.4,h=3.6)
+_x=np.array([0,2,4,6]); _y=np.array([-2,2,2,-2]); _F=lambda v: np.interp(v,_x,_y)
+_G=lambda v: np.where(v<=2,v*v-2*v,np.where(v<=4,2*(v-2),4+2*(v-4)-(v-4)**2))
+q=P((0,6.4),(-2.6,2.9),title='$f$',step=1,ystep=1).area(_F,1,5,G).area(_F,0,1,R).area(_F,5,6,R).f(_F,B,0,6,2.8)
+r=P((0,6.4),(-1.6,5.7),title='$g(x)=\\int_0^x f(t)\\,dt$',step=1,ystep=1).f(_G,O,0,6,2.8).pt(1,-1,None,K).pt(5,5,None,K).seg((4.3,5),(5.7,5),K,1.6).seg((.5,-1),(1.5,-1),K,1.6)
+fig(8,'draw','Zeros of $f$ are the turning points of $g$. A level piece of $f$ is a straight piece of $g$.',[q,r],w=9.6,h=3.6)

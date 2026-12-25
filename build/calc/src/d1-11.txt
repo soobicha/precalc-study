@@ -1,7 +1,6 @@
 Calculus 2, unit 1, lesson 11 from scratch: the table of integrals, and why ln has bars
 Everything here is the table of derivatives read from right to left. You will need the table by heart in unit 2: substitution and integration by parts end in one of these lines. New in this pass: why the bars in $\ln|x|$ are there, why the constant can be different on both sides of zero, and three more lines of the table that Khan Academy lists in its review article: $a^x$, the arcsine and the arctangent.
 
-
 The one idea behind the whole lesson: **you know the derivative, so you know the integral. If you are not sure, differentiate your answer.**
 
 **Where you will use this.** $\int\frac1x\,dx=\ln|x|$ is behind every “log”: the log-likelihood, the logit, information in bits. And $e^x$ is its own integral, which is why it appears in every growth and survival model.
@@ -24,7 +23,6 @@ The one idea behind the whole lesson: **you know the derivative, so you know the
 => (c) $\sec^2x$. Calculus 1, lesson 2.12.
 => (d) No for $\ln x$. Yes for $\ln|x|$: $\ln3$.
 
-
 ## Step 1. The gap in the power rule
 
 In lesson 10 every power had an antiderivative except one. For $x^{-1}$ the rule gives $\frac{x^0}{0}$, and that means nothing. But the function $\frac1x$ is perfectly ordinary. Under its graph there are areas. So by the fundamental theorem it must have an antiderivative.
@@ -33,7 +31,20 @@ You have met it already, from the other side: $\frac{d}{dx}\ln x=\frac1x$. So th
 
 $$ \int\frac1x\,dx=\ln|x|+C
 
+**How the gap shows itself.** Follow the powers downward:
+
+| derivative of | is |
+| --- | --- |
+| $x^2$ | $2x$ |
+| $x^1$ | $1$ |
+| $x^0=1$ | $0$, and not $x^{-1}$ |
+| $x^{-1}$ | $-x^{-2}$ |
+
+The list on the right goes $x^1,\ x^0,\ $ nothing$,\ x^{-2}$. The $x^{-1}$ is jumped over. So no power can be its antiderivative, and a completely different function has to step in: the logarithm.
+
 With a factor in front nothing changes: $\int\frac6x\,dx=6\int\frac1x\,dx=6\ln|x|+C$. Careful with a number below: $\int\frac{1}{4x}\,dx=\frac14\int\frac1x\,dx=\frac14\ln|x|+C$. The 4 belongs to the denominator, so it comes out as $\frac14$.
+
+**Three forms of the same thing.** $\int\frac{4}{3x}\,dx=\frac43\ln\lvert x\rvert+C$: the $\frac43$ goes outside, the $x$ stays. $\int\frac{x+2}{x}\,dx=\int\left(1+\frac2x\right)dx=x+2\ln\lvert x\rvert+C$. And $\int7x^{-1}\,dx=7\ln\lvert x\rvert+C$, with the exponent in disguise.
 
 !! only the power −1. | $\int\frac{1}{x^2}\,dx$ is **not** a logarithm. $\frac{1}{x^2}=x^{-2}$ follows the power rule: $-\frac1x+C$. The logarithm is for $\frac1x$ alone.
 
@@ -54,6 +65,12 @@ $$ \frac{d}{dx}\ln(-x)=\frac{1}{-x}\cdot(-1)=\frac1x
 It works. $\ln x$ on the right and $\ln(-x)$ on the left together are $\ln|x|$.
 
 @fig abs | The two branches of 1/x above and below, and the two branches of ln|x|. At x = −2 the slope of ln|x| is −0.5, at x = 2 it is 0.5.
+
+**The left side, done slowly.** For $x<0$ we have $\lvert x\rvert=-x$, a positive number. For $x=-3$ it is 3. Differentiate $\ln(-x)$ with the chain rule: outside $\frac{1}{-x}$, inside $-1$. Together
+
+$$ \frac{1}{-x}\cdot(-1)=\frac1x
+
+The two minus signs cancel. Test it at $x=-3$: the slope is $-\frac13$. The curve $\ln\lvert x\rvert$ falls toward 0 on the left side, so a negative slope fits.
 
 **See it in the picture.** The left branch is the mirror image of the right one. A mirror turns slopes around: what climbs on the right falls on the left. At $x=2$ the slope is $\frac12$, at $x=-2$ it is $-\frac12$. At $x=0.5$ it is 2, at $x=-0.5$ it is $-2$. In each case it is $\frac1x$. Close to 0 both branches are very steep, far out both are almost flat, exactly like the values of $\frac1x$.
 
@@ -88,6 +105,10 @@ $e^x$ is its own derivative. So it is its own antiderivative. In a picture: the 
 
 **A number in the exponent.** $\int e^{3x}dx=\frac13e^{3x}+C$. Test: the derivative brings a 3, the $\frac13$ takes it away. More on this in unit 2.
 
+**Why does $e$ stand out?** For each base $a^x$ the slope is proportional to the height. For base 2 the factor is $0.693$, for base 3 it is $1.099$. In between there is one base with the factor exactly 1: $e\approx2.718$. Only there are function, derivative and antiderivative the same. In a picture: the area under $e^x$ from far left up to $x$ is $e^x$ itself, the height at the edge.
+
+**Splitting first.** $\int\frac{2xe^x-5}{x}\,dx$ looks like a new kind. Divide: $2e^x-\frac5x$. So $2e^x-5\ln\lvert x\rvert+C$.
+
 **Another base.** The derivative of $a^x$ is $a^x\ln a$. The extra factor $\ln a$ must be cancelled:
 
 $$ \int a^x\,dx=\frac{a^x}{\ln a}+C
@@ -110,6 +131,15 @@ Use the circle in {ring}. Or think of the picture: from 0 the area under $\sin x
 @fig grow | The area under sin x from 0 to x, and the function 1 − cos x that measures it: 0 at 0, 1 at π/2, 2 at π.
 
 @anim ud1l11_grow | **Watch it move: the area under sine grows like 1 − cos x.** | The edge moves from 0 to π under sin x; the lower curve 1 − cos x climbs from 0 to 2
+
+| you want | you know | so |
+| --- | --- | --- |
+| $\int\cos t\,dt$ | $(\sin t)'=\cos t$ | $\sin t+C$ |
+| $\int\sin t\,dt$ | $(\cos t)'=-\sin t$ | $-\cos t+C$ |
+| $\int-\sin t\,dt$ | the same line | $\cos t+C$ |
+| $\int-\cos t\,dt$ | $(-\sin t)'=-\cos t$ | $-\sin t+C$ |
+
+**Test it with an area.** From 0 to $\pi$ sine is above the axis, so the integral must be positive. With $-\cos t$: $-\cos\pi+\cos0=1+1=2$. With the wrong sign you'd get $-2$. A quick check for tired evenings.
 
 **On the circle.** In {ring} one step clockwise is a derivative: $\sin\to\cos\to-\sin\to-\cos\to\sin$. Integrating is one step back. From $\sin$ one step back is $-\cos$. From $-\sin$ one step back is $\cos$. So $\int-\sin x\,dx=\cos x+C$. If you know this circle, you never have to guess.
 
@@ -144,6 +174,19 @@ First the names, since they are easy to forget: $\tan x=\frac{\sin x}{\cos x}$, 
 @fig pairs | Two rows of boxes. Top: tan x with an arrow down to sec² x, sec x with an arrow down to sec x tan x. Bottom, with a minus: cot x to −csc² x, csc x to −csc x cot x.
 
 **Why is one of them true?** Take $\sec x=(\cos x)^{-1}$. By the chain rule the derivative is $-1\cdot(\cos x)^{-2}\cdot(-\sin x)=\frac{\sin x}{\cos^2x}=\frac{1}{\cos x}\cdot\frac{\sin x}{\cos x}=\sec x\tan x$. The two minus signs cancel. For $\csc x=(\sin x)^{-1}$ there is only one minus, from the exponent, because $(\sin x)'=+\cos x$. That is why the “co” function keeps its minus.
+
+**The four pairs, each with a number in front.** The practice set asks one at a time:
+
+| integral | result | the slip in the choices |
+| --- | --- | --- |
+| $\int3\sec^2x\,dx$ | $3\tan x+C$ | $3\cot x$ |
+| $\int-2\csc^2x\,dx$ | $2\cot x+C$ | $-2\cot x$: the minus is used up |
+| $\int5\sec x\tan x\,dx$ | $5\sec x+C$ | $5\tan x$ |
+| $\int4\csc x\cot x\,dx$ | $-4\csc x+C$ | $4\csc x$ |
+
+The second line: $\int\csc^2x\,dx=-\cot x$. Times $-2$ gives $+2\cot x$. Write the pair without the factor first, then multiply.
+
+**Prove the first pair yourself.** $\tan x=\frac{\sin x}{\cos x}$. Quotient rule: $\frac{\cos x\cdot\cos x+\sin x\cdot\sin x}{\cos^2x}=\frac{1}{\cos^2x}=\sec^2x$. For $\cot x=\frac{\cos x}{\sin x}$ the same steps give $\frac{-\sin^2x-\cos^2x}{\sin^2x}=-\csc^2x$. That's where the minus comes from.
 
 **Hidden forms.** Sometimes the integrand hides one of these:
 
@@ -187,7 +230,51 @@ These two lines are not in the practice sets of this lesson. You need them in un
 ?? $\int\frac{1}{\sqrt{9-x^2}}\,dx$? And $\int\frac{1}{4+x^2}\,dx$?
 => $\arcsin\frac x3+C$ and $\frac12\arctan\frac x2+C$
 
-## Step 7. The practice sets
+## Step 7. Eight to try with the solution covered
+**1.** $\int\left(\frac{1}{2x}+3e^x\right)dx$.
+
+=> $\frac12\ln\lvert x\rvert+3e^x+C$
+
+**2.** $\int\frac{6-x}{x^2}\,dx$.
+
+=> $6x^{-2}-\frac1x$: $-\frac6x-\ln\lvert x\rvert+C$. One power, one logarithm.
+
+**3.** $\int(\sin x+\cos x)\,dx$.
+
+=> $-\cos x+\sin x+C$
+
+**4.** $\int\sec x\,(\tan x-\sec x)\,dx$.
+
+=> Open: $\sec x\tan x-\sec^2x$, so $\sec x-\tan x+C$
+
+**5.** $\int e^{x+3}\,dx$.
+
+=> $e^{x+3}=e^3\cdot e^x$, and $e^3$ is a number: $e^{x+3}+C$
+
+**6.** $f'(x)=\frac3x+2$ for $x>0$ and $f(1)=7$. $f$?
+
+=> $3\ln x+2x+C$, at 1: $0+2+C=7$. $f(x)=3\ln x+2x+5$.
+
+**7.** $\int\frac{\cos x}{\sin^2x}\,dx$.
+
+=> $\frac{\cos x}{\sin x}\cdot\frac{1}{\sin x}=\cot x\csc x$, so $-\csc x+C$
+
+**8.** $\int\frac{3}{\sqrt{1-x^2}}\,dx$.
+
+=> $3\arcsin x+C$
+
+## Step 8. Questions that come up
+**What is $\int\ln x\,dx$?** Not $\frac1x$, that's the derivative. It is $x\ln x-x+C$. You can check it with the product rule. How to find it comes in unit 2.
+
+**What are $\int\tan x\,dx$ and $\int\sec x\,dx$?** They aren't in this table. $\tan x=\frac{\sin x}{\cos x}$ needs substitution (lesson 14 to 16 in Calculus 1, unit 2 here): $-\ln\lvert\cos x\rvert+C$. Don't guess $\sec^2x$, that's again the derivative.
+
+**Is $\ln\lvert3x\rvert+C$ also right for $\int\frac1x\,dx$?** Yes! $\ln\lvert3x\rvert=\ln3+\ln\lvert x\rvert$, and $\ln3$ is only a constant. Two people can have different looking right answers.
+
+**In which direction do I read the table under pressure?** Say the check aloud: “the derivative of my answer is …”. If you can finish the sentence with the integrand, you're done.
+
+**What is the logarithm doing in statistics?** The log-likelihood adds logarithms of probabilities. Its derivative brings the $\frac1p$ back. In the loss of a language model, $-\ln p$, the slope is $-\frac1p$: very steep if the right word got a tiny probability.
+
+## Step 9. The practice sets
 
 1. **Indefinite integrals: $e^x$ and $1/x$**: multiple choice. Four answers that look alike. Do your own integral first, then look at the answers. If you are not sure, differentiate them as in the table of Step 3.
 2. **… sine and cosine**: you type the answer. One of $\sin$ or $\cos$ with a factor, sometimes negative. Watch the sign: $\int9\sin x\,dx=-9\cos x$, $\int-9\sin x\,dx=9\cos x$, $\int9\cos x\,dx=9\sin x$, $\int-9\cos x\,dx=-9\sin x$.

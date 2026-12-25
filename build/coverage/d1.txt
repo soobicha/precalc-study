@@ -1,3 +1,67 @@
+@d1-1
+read: every word, 2026-12-25
+V1 Introducing integral calculus = S1 thin strips limit; S1 definite integral sign strips
+V2 Introducing definite integrals = S1 width of strip; S2 rate units area
+P1 Exploring accumulation of change = S5 integral means sentence; S5 from hour to hour; S6 initial condition net change; S5 lower limit; S2 constant rate rectangle
+V3 Working an example: accumulation of change = S5 typical wrong readings; S5 derivative inside amount; S5 second hour
+P2 Accumulation of change = S10 graph straight pieces corners jumps; S3 trapezoid triangle; S10 usual slips
+
+@d1-2
+read: every word, 2026-12-25
+V1 Introducing Riemann approximations = S1 width heights rectangles; S1 left right choose
+V2 Over- and under-estimating of Riemann sums = S4 falls left edge highest; S4 overestimate underestimate
+P1 Left and right Riemann sums = S1 left sum right sum; S3 graph heights edge; S2 powers fractions; S1 subdivision partition
+V3 Working an example: finding a Riemann sum using a table = S7 table widths; S7 unequal steps; S1 five points four strips
+P2 Left and right Riemann sums = S12 table unequal; S12 equation points; S12 graph marked points
+V4 Working an example: over- and under-estimation of Riemann sums = S4 rises turned around; S4 up and down; S4 decreasing covers more
+P3 Over- and under-estimation of Riemann sums = S4 graph shape; S4 table rising falling; S12 order areas
+V5 Approximating area using midpoint sums = S5 middle of each strip; S5 table middles; S5 width middles
+V6 Approximating area using trapezoidal sums = S6 average two heights; S6 inner heights twice formula; S6 triangle height 0; S6 bend
+P4 Understanding the trapezoidal rule = S6 formula factor; S6 average left right; S6 exact expressions
+P5 Midpoint & trapezoidal sums = S12 graph trapezoid; S6 start to end heights; S7 trapezoids widths; S12 equation midpoint
+P6 Riemann sums review = S1 width; S5 midpoint; S6 trapezoids; S9 error strips
+V7 Motion problem with Riemann sum approximation = S8 distance speed time area; S8 table rectangle seconds; S8 units velocity axis; S8 brakes surely
+
+@d1-3
+read: every word, 2026-12-25
+V1 Understanding summation notation = S1 counter top number machine; S1 constant stays every term
+P1 Summation notation = S1 index letter; S1 how many terms; S5 letter fixed number
+V2 Working examples: Summation notation = S2 first term second fits; S2 test every choice; S4 other start
+P2 Summation notation = S2 choice first term; S5 letter stays; S8 two types; S3 difference factor
+
+@d1-4
+read: every word, 2026-12-25
+V1 Using Riemann sums in summation notation = S1 left border right border strips; S2 width step position; S2 height area
+P1 Riemann sums in summation notation = S2 position height width; S3 left sum counter 0; S2 right end rectangle; S3 heights each strip
+V2 Working an example: Riemann sums in summation notation = S5 parentheses whole position; S5 left sum starts ends; S5 terms check
+P2 Riemann sums in summation notation = S6 width position first point; S6 midpoint middle verdict; S12 corner touches curve
+V3 Midpoint and trapezoidal sums in summation notation = S3 middle half strip; S3 trapezoid average two heights; S4 midpoint rectangles heights
+V4 Riemann sums in summation notation: challenge problem = S5 fractions simplified; S6 hides position; S11 challenge fraction width
+
+@d1-5
+read: every word, 2026-12-25
+V1 Representing a definite integral as the limit of a Riemann sum = S1 strips number limit area; S2 height strip width notations
+P1 Definite integral as the limit of a Riemann sum = S1 definition limit exact; S2 each sign turns; S3 width position together; S4 height factor changes
+V2 Working an example: Rewriting definite integral as limit of Riemann sum = S3 $\pi$ length width; S3 position every
+V3 Working an example: Rewriting limit of Riemann sum as definite integral = S4 width start function; S4 upper border length; S5 same limit several
+P2 Definite integral as the limit of a Riemann sum = S10 cross out width $i$; S10 width start function
+
+@d1-6
+read: every word, 2026-12-25
+V1 Introducing the fundamental theorem of calculus and accumulation functions = S1 function area input output; S1 height different value; S2 continuous derivative height; S2 connects two halves
+V2 Understanding functions defined by definite integrals (accumulation functions) = S1 letters $t$ runs; S1 running total table
+P1 Functions defined by definite integrals (accumulation functions) = S1 segments triangle rectangle; S1 below the axis; S1 slanted segment two pieces
+V3 Finding derivative with fundamental theorem of calculus = S3 ugly theorem no antiderivative; S3 derivative first number; S3 lower bound no role
+P2 Finding derivative with fundamental theorem of calculus = S3 kinds root $\sqrt{3x+1}$; S3 $\cos$ trig number; S3 fraction $\frac{34}{1+x^2}$; S3 quadratic $3x^2+x$; S3 linear $7x-5$ edge left
+V4 Finding derivative with fundamental theorem of calculus: chain rule = S4 upper bound inside outside; S4 multiply derivative bound
+P3 Finding derivative with fundamental theorem of calculus: chain rule = S4 linear $4x$ bound; S4 $x^2$ bound name; S4 $x^3$ power; S4 $\sin x$ long way; S4 $\sqrt x$ bound
+
+@d1-7
+read: every word, 2026-12-25
+V1 Interpreting the behavior of accumulation functions = S1 derivative area function; S2 dictionary rises falls; S2 relative maximum sign; S2 inflection bend; S5 level adds nothing
+P1 Interpreting the behavior of accumulation functions = S3 calculus reason positive decreasing; S3 claim repeats; S4 touches zero enough; S5 positive value
+P2 Interpreting the behavior of accumulation functions = S3 increasing positive; S3 concave up $f$ rising; S4 extremum changes complete; S4 inflection turn; S10 four types
+
 @d1-8
 read: every word, 2026-12-25
 V1 Understanding definite integrals with a negative value = S1 robot velocity positive right; S1 negative below the axis; S1 change of position; S1 mix sign changes inside
