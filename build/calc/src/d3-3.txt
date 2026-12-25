@@ -1,5 +1,5 @@
 Calculus 2, unit 3, lesson 3 from scratch: a map of slopes
-You have drawn and read slope fields before. In this second pass you learn one tool that makes both faster: lines on which all slopes are equal.
+You have drawn and read slope fields before. This second pass goes through the three things you must be able to do: draw a field from an equation, find the equation for a given field, and find the field for a given equation. And you learn one tool that makes all three faster: lines on which all slopes are equal.
 
 The one idea behind the whole lesson: **look for the places where the slope is the same. They form lines, and the shape of these lines tells you the equation.**
 
@@ -23,9 +23,11 @@ The one idea behind the whole lesson: **look for the places where the slope is t
 => (c) On the line $y=x$.
 => (d) Where $x$ and $y$ have different signs: quadrants 2 and 4.
 
-## Step 1. From an equation to a field
+## Step 1. What a slope field is
 
-A field shows at many points a short line with the slope that the equation gives there. For $\frac{dy}{dx}=x-y$:
+A differential equation such as $\frac{dy}{dx}=x-y$ tells you the slope at every point. It doesn't tell you the curve. But if you know the slope at many points, you can almost see the curves.
+
+So you do this. Take a point $(x,y)$. Calculate the slope there. Draw a short mark with this slope, as if it were a tiny piece of a tangent. Then take the next point. The picture with all the marks is a **slope field**.
 
 | Point | $x-y$ | Line |
 | --- | --- | --- |
@@ -34,25 +36,70 @@ A field shows at many points a short line with the slope that the equation gives
 | $(0,1)$ | $-1$ | down, 45 degrees |
 | $(-1,2)$ | $-3$ | steep down |
 
+**What does a mark mean?** “If a solution goes through this point, it has this slope here.” It doesn't say which solution goes through. Through every point goes exactly one (in the normal case).
+
+**How steep is a slope of 3?** Slope 1 is 45 degrees, up to the right, if both axes have the same scale. Slope 2 is about 63 degrees, slope 3 about 72. Slope $\frac12$ is about 27 degrees. By eye you can tell 0, about 1, and clearly more than 1. You don't need more.
+
+@fig ruler | Seven short marks with the slopes −2, −1, −1/2, 0, 1/2, 1 and 2 next to each other, with their numbers.
+
 !! the order. | The point is $(x,y)$. For $x-y$ at $(2,1)$ it is $2-1$, not $1-2$.
 
 ?? The slope of $\frac{dy}{dx}=xy-1$ at $(-2,3)$?
 => $-6-1=-7$
 
-## Step 2. Lines of equal slope
+## Step 2. A field by hand, and curves in it
 
-Where is $x-y$ equal to 1? On the line $y=x-1$. So **all** marks on this line are parallel, with slope 1. Where is it 0? On $y=x$. A line of equal slope is called an **isocline**.
+Take $\frac{dy}{dx}=-\frac{x}{2y}$. We don't know the solutions. Make a table:
+
+| $x$ | $y$ | $-\frac{x}{2y}$ | Mark |
+| --- | --- | --- | --- |
+| 0 | 1 | 0 | horizontal |
+| 0 | 2 | 0 | horizontal |
+| 1 | 1 | $-\frac12$ | falling, flat |
+| 2 | 1 | $-1$ | falling, 45 degrees |
+| 2 | 2 | $-\frac12$ | falling, flat |
+| $-2$ | 1 | 1 | rising |
+| 2 | $-1$ | 1 | rising |
+| $-2$ | $-1$ | $-1$ | falling |
+| 2 | 0 | $\frac{-2}{0}$, undefined | vertical |
+
+The signs come from the quadrants: if $x$ and $y$ have the same sign, the slope is negative.
+
+**Undefined means vertical.** At $(2,0)$ you would divide by 0. Close to it, at $(2,0.01)$, the slope is $-100$, almost vertical. So draw it vertical.
+
+**Now the curves.** Start at $(0,1)$. The mark is horizontal, so go to the right. The marks fall more and more, so bend down. You arrive vertically at the $x$-axis. On the left it is the same in a mirror. The curve is the upper half of an ellipse. If you go on below, the whole ellipse is closed. But a whole ellipse is not a function. So strictly a solution is only the upper or only the lower half.
+
+@fig ellipse | The slope field of −x/(2y) with two ellipses that follow the marks, x² + 2y² = 4 and x² + 2y² = 9.
+
+!! marks are not connected. | Don't join the marks with each other. A curve passes between them and only has their direction. If a curve crosses the marks, it is wrong.
+
+?? In the field of $-\frac{x}{2y}$: which slope at $(-1,2)$?
+=> $-\frac{-1}{4}=\frac14$. Rising, very flat.
+
+## Step 3. Lines of equal slope
+
+Calculating every point is slow. It is faster to turn the question round: **where** is the slope 1?
+
+For $x-y$: it is 1 on the line $y=x-1$. So **all** marks on this line are parallel, with slope 1. Where is it 0? On $y=x$. Where is it $-1$? On $y=x+1$. A line of equal slope is called an **isocline**.
 
 @anim ud3l3_iso | **Watch it move: a field in four strokes.** | First all marks on y = x are drawn horizontal, then the marks on y = x − 1 with slope 1, then those on y = x + 1 with slope −1, then the rest
 
 @fig iso | The slope field of y′ = x − y with three isoclines: on y = x the marks are horizontal, on y = x − 1 they have slope 1, on y = x + 1 slope −1.
 
-Look at $y=x-1$: the marks have the slope 1, and the line itself has the slope 1. So this line is a solution. Test it with lesson 2: left 1, right $x-(x-1)=1$.
+Four or five such lines, and the whole field is there.
+
+**A gift.** Look at $y=x-1$: the marks have the slope 1, and the line itself has the slope 1. So this line runs along its own marks. It is a solution! Test it with lesson 2: left 1, right $x-(x-1)=1$. Yes. All other solutions come closer and closer to this line on the right.
+
+**The same for a sum.** $\frac{dy}{dx}=x+y$ has the slope $c$ on the line $y=c-x$. These lines fall with the slope $-1$. For $c=-1$ the line itself has the right slope. So $y=-x-1$ is a solution.
+
+**Curves, too.** For $\frac{dy}{dx}=x^2+y^2$ the slope 1 stands on the circle with radius 1, the slope 4 on the circle with radius 2. An isocline need not be straight.
 
 ?? On which line does $\frac{dy}{dx}=x+y$ have the slope 0? And the slope 2?
 => On $y=-x$, and on $y=2-x$.
 
-## Step 3. Read the equation from the pattern
+## Step 4. Which letter does the field depend on?
+
+If a field is given and you look for the equation, first look for a pattern. Which marks are parallel?
 
 | What you see | The slope depends on | Example |
 | --- | --- | --- |
@@ -61,7 +108,28 @@ Look at $y=x-1$: the marks have the slope 1, and the line itself has the slope 1
 | parallel along rays from the origin | $\frac yx$ or $\frac xy$ | $-\frac xy$ |
 | parallel along diagonals | $x+y$ or $x-y$ | $x+y$ |
 
-Then use zeros: where are the marks horizontal? And one point with a clear sign.
+**How to test it.** Go down one column. Does the slope change? If not, $y$ is not in the equation. Go along one row. Does it change? If not, $x$ is not in it.
+
+This often removes half of the choices. If the choices are $x+y$, $xy$, $-xy$, $\frac xy$, $-\frac xy$, all contain both letters. Then you need the next step.
+
+?? In a field all marks at the height $y=2$ are horizontal, at $y=1$ all rise, at $y=3$ all fall. Which letter?
+=> Only $y$. For example $y'=2-y$.
+
+## Step 5. Zeros, vertical marks and signs
+
+**Where are the marks horizontal?** There the equation is 0. **Where vertical?** There you divide by 0.
+
+| Equation | horizontal | vertical | quadrant 1 |
+| --- | --- | --- | --- |
+| $x+y$ | on $y=-x$ | nowhere | rising |
+| $x-y$ | on $y=x$ | nowhere | both |
+| $y-x$ | on $y=x$ | nowhere | both |
+| $xy$ | on both axes | nowhere | rising |
+| $-xy$ | on both axes | nowhere | falling |
+| $\frac xy$ | on the $y$-axis | on the $x$-axis | rising |
+| $-\frac xy$ | on the $y$-axis | on the $x$-axis | falling |
+
+These seven are the usual choices of the practice set. Every one has its own line in the table, except $x-y$ and $y-x$. For these two take one point below the line $y=x$, for example $(2,0)$: $x-y=2$ rises, $y-x=-2$ falls.
 
 **An example.** Vertical marks on the $x$-axis, horizontal marks on the $y$-axis, falling in quadrant 1. Vertical on the $x$-axis means: division by $y$. Horizontal on the $y$-axis means: $x$ on top. That leaves $\frac xy$ and $-\frac xy$. Falling in quadrant 1 means minus: $-\frac xy$.
 
@@ -72,18 +140,132 @@ Then use zeros: where are the marks horizontal? And one point with a clear sign.
 ?? A field has horizontal marks on both axes and rises in quadrants 1 and 3. $xy$ or $\frac xy$?
 => $xy$. For $\frac xy$ the marks on the $x$-axis would be vertical.
 
-## Step 4. From the equation to the picture
+@fig pairs | Two slope fields next to each other, y′ = xy and y′ = x/y. On the left the marks on the x-axis are horizontal, on the right vertical.
+
+## Step 6. From field to equation: one point after the other
+
+The other way is less elegant, but it always works. Take an easy point, calculate **every** choice there, and cross out.
+
+**Example.** A field shows at $(1,1)$ a mark that is clearly steeper than 45 degrees and rising. At $(-1,-1)$ it is steep and falling. Choices: $-\frac xy$, $x-y$, $y-x$, $\frac xy$, $x+y$.
+
+| Choice | at $(1,1)$ | at $(-1,-1)$ |
+| --- | --- | --- |
+| $-\frac xy$ | $-1$, out | |
+| $x-y$ | 0, out | |
+| $y-x$ | 0, out | |
+| $\frac xy$ | 1, perhaps | 1 rising, out |
+| $x+y$ | 2, fits | $-2$, fits |
+
+After the first point only two were left. By eye 1 and 2 are not easy to tell apart. So don't decide by a small difference. Look for a point where the two **signs** are different.
+
+**Then check the big picture.** For $x+y$ the slope must grow when you go to the right, and also when you go up. In the upper right corner everything is steep, in the lower left everything falls steeply. If that is what you see, you are sure.
+
+!! choose points with different $x$ and $y$. | At $(1,1)$ the choices $x-y$ and $y-x$ both give 0, and $xy$ and $\frac xy$ both give 1. At $(2,1)$ they are $1$, $-1$, $2$ and $2$. At $(1,2)$: $-1$, $1$, $2$ and $\frac12$.
+
+@anim ud3l3_out | **Watch it move: one point removes three choices.** | Five equations in a list and the field of x + y. At the point (1, 1) three are crossed out, at (−1, −1) the fourth
+
+?? At $(2,1)$ a field falls with slope about $-2$. Choices: $xy$, $-xy$, $\frac xy$, $x-y$. Which one?
+=> $-xy=-2$. The others give 2, 2 and 1.
+
+## Step 7. From the equation to the picture
 
 You have the equation and four pictures. Don't compare everything. Take one point that decides.
 
-For $\frac{dy}{dx}=2x-y$ take $(1,0)$: slope 2. And $(0,1)$: slope $-1$. And the zero line $y=2x$. Usually two of these are enough.
+**Example.** $\frac{dy}{dx}=x-y$. At $(2,2)$ the slope is 0. Look at $(2,2)$ in each of the four pictures. Usually only one or two have a horizontal mark there. Then a second point: at $(4,2)$ the slope is 2, at $(-4,-2)$ it is $-4+2=-2$. Negative numbers are where the sign mistakes happen: $-4-(-2)$.
+
+**Another one.** For $\frac{dy}{dx}=2x-y$ take $(1,0)$: slope 2. And $(0,1)$: slope $-1$. And the zero line $y=2x$: along a line that rises twice as steep as the diagonal all marks lie flat.
+
+A good first point is one where the slope is **0**. A horizontal mark is the easiest to see.
 
 ?? $\frac{dy}{dx}=y-2x$. What must the picture show at $(1,2)$ and $(0,1)$?
 => $0$ at $(1,2)$: horizontal. $1$ at $(0,1)$: up with 45 degrees.
 
-## Step 5. The practice set
+## Step 8. Single slopes: fill in the blanks
 
-**Slope fields and equations** has three types: find the equation, find the field, and calculate single slopes. For the first two write the zero line next to every choice. That removes two or three choices at once.
+The third type asks for numbers: “At the point $(-2,1)$ I would draw a short segment of slope …”. For $\frac{dy}{dx}=3y-2x$:
+
+- $(-2,1)$: $3\cdot1-2\cdot(-2)=3+4=7$
+- $(0,-1)$: $3\cdot(-1)-0=-3$
+- $(3,2)$: $6-6=0$
+
+Always write the negative number in parentheses. $-2\cdot(-2)=+4$. Without parentheses most people write $3-4=-1$.
+
+**With a product:** $\frac{dy}{dx}=xy$. At $(3,-2)$: $-6$. At $(-1,-4)$: $+4$. At $(0,17)$: 0.
+
+?? $\frac{dy}{dx}=xy$. The slopes at $(2,3)$, $(4,-1)$ and $(-5,0)$?
+=> $6$, $-4$ and $0$
+
+## Step 9. What the solutions look like
+
+You need this in the next lesson, but the eye should practice now. Three questions:
+
+**1. Where are the highest and lowest points?** Where a curve crosses the line of horizontal marks. For $x-y$ this is $y=x$. Above this line the curves fall, below they rise. So every curve that comes from above has its lowest point there.
+
+**2. Is there a line that the curves approach?** For $x-y$ it is $y=x-1$. For $x+y$ the line $y=-x-1$ is also a solution, but there the curves move **away** from it on the right.
+
+**3. Can two curves cross?** No. At the crossing point there would have to be two slopes, but the equation gives only one.
+
+@anim ud3l3_flow | **Watch it move: all curves join the line.** | In the field of x − y four points start at different heights and follow the marks; all come close to the line y = x − 1
+
+**Where you see fields in AI.** In a diffusion model the “point” is a whole picture, with a million coordinates. A network has learned an arrow for every point. A new picture is made by starting at a random point and following the arrows in small steps. The idea is the same as in your drawing with a pencil.
+
+?? For $\frac{dy}{dx}=x-y$ a curve goes through $(3,0)$. Does it rise or fall there, and toward which line does it go?
+=> Slope 3: it rises steeply, toward $y=x-1$.
+
+## Step 10. One exercise of each type, thought aloud
+
+**Type 1, find the equation.** You see a field. The choices are $x+y$, $xy$, $-xy$, $\frac xy$, $-\frac xy$.
+
+“First I look at the axes. On the $x$-axis the marks lie flat. On the $y$-axis also. So the equation is 0 on both axes. $x+y$ is not 0 at $(1,0)$, so it is out. $\frac xy$ would be vertical on the $x$-axis, so both fractions are out. $xy$ and $-xy$ are left. Now one point in quadrant 1. At $(1,1)$ the mark goes down to the right. So the slope is negative: $-xy$. I check with quadrant 2, at $(-1,1)$: $-(-1)(1)=+1$, it must rise. It does.”
+
+Three looks, and no table. The order is always the same: axes, one point, one more point as a check.
+
+**Type 2, find the field.** The equation is $\frac{dy}{dx}=2x-y$. There are six small pictures.
+
+“Where is it 0? On $y=2x$. That goes through $(1,2)$. I look at $(1,2)$ in all six pictures. In two of them the mark there is flat. The other four are out. What makes the two different? In the first the marks below the line rise, in the second they fall. Below the line, for example at $(2,0)$, my equation gives 4. So they must rise steeply. The first picture it is.”
+
+The second picture was probably $y-2x$. The wrong choices are often the mirror image: same zero line, all signs exchanged. So after the zero line you always need a sign.
+
+**Type 3, calculate slopes.** The equation is $\frac{dy}{dx}=y-3x$ with the points $(-2,-1)$, $(0,4)$ and $(1,5)$.
+
+“$x$ is the first number. At $(-2,-1)$: $-1-3\cdot(-2)=-1+6=5$. At $(0,4)$: $4-0=4$. At $(1,5)$: $5-3=2$.” Then imagine the marks: steep, almost as steep, less steep, but all rising. If you had got $-7$ for the first, the picture would be odd, because its neighbors rise.
+
+**Five fields with their portraits.** If you know these faces, type 1 takes seconds.
+
+| Equation | How it looks |
+| --- | --- |
+| $x+y$ | a flat diagonal from upper left to lower right; everything to the upper right climbs |
+| $x-y$ | a flat diagonal from lower left to upper right; everything streams toward it from both sides |
+| $xy$ | flat cross on the axes; climbing in quadrants 1 and 3, falling in 2 and 4 |
+| $\frac xy$ | vertical marks along the $x$-axis; curves that look like bowls above and below |
+| $-\frac xy$ | vertical marks along the $x$-axis; everything runs in circles around the middle |
+
+Draw each of them once by hand with nine points. It takes three minutes for each, and you will not forget them.
+
+**Questions that come up.**
+
+*“How many marks do I need?”* For a rough picture nine: $-1$, 0, 1 in both directions. A computer draws a few hundred.
+
+*“How long should a mark be?”* All the same length, and short, so that they don't touch. The length means nothing. Only the direction counts.
+
+*“Can a field have $t$ and $P$ instead of $x$ and $y$?”* Yes. In lesson 9 the time runs to the right and the population goes up. Nothing else changes.
+
+*“Does every equation have a field?”* Every equation of order 1 that can be solved for $\frac{dy}{dx}$. The spring from lesson 1 has order 2. There you would need the height and the speed, so an ordinary field in the plane of $x$ and $y$ isn't enough.
+
+*“Why not calculate the solution at once?”* Because for most equations nobody can. $\frac{dy}{dx}=x^2+y^2$ has no solution with ordinary functions. The field still shows you what the curves do.
+
+?? A field has vertical marks along the $y$-axis and flat ones along the $x$-axis. Is it $\frac xy$ or $\frac yx$?
+=> $\frac yx$. On the $y$-axis $x=0$ stands below.
+
+## Step 11. The practice set
+
+**Slope fields and equations** has three types.
+
+1. **Find the equation.** Table in Step 5: horizontal marks, vertical marks, sign in quadrant 1.
+2. **Find the field.** Step 7: a point with slope 0, then one more.
+3. **Calculate slopes.** Step 8: parentheses.
+
+For the first two write the zero line next to every choice. That removes two or three choices at once. The pictures are small on a phone. On the iPad put two fingers on the picture and make it bigger.
 
 ## Summary
 
@@ -127,7 +309,22 @@ For $\frac{dy}{dx}=2x-y$ take $(1,0)$: slope 2. And $(0,1)$: slope $-1$. And the
 11. Find the mistake. “$\frac{dy}{dx}=\frac xy$ at $(0,2)$ is vertical, because there is a 0.”
 => $\frac02=0$ is horizontal. Vertical would be at $(2,0)$.
 
-12. **Mixed review (unit 3, lesson 2).** Is $x^2+y^2=4$ a solution of $\frac{dy}{dx}=-\frac xy$?
+12. Find the mistake. “$\frac{dy}{dx}=y-2x$ at $(-3,1)$: $1-6=-5$.”
+=> $-2\cdot(-3)=+6$, so the slope is $7$.
+
+13. A field has horizontal marks on both axes and falls in quadrant 1. Which of $xy$, $-xy$, $\frac xy$, $-\frac xy$?
+=> $-xy$
+
+14. How do you tell $x-y$ and $y-x$ apart with one point?
+=> Take $(1,0)$: $1$ and $-1$. A point on $y=x$ doesn't help.
+
+15. In the field of $\frac{dy}{dx}=\frac{y}{2}$ a curve starts at $(0,2)$. Is it getting steeper or flatter to the right?
+=> Steeper. $y$ grows, and the slope is half of $y$.
+
+16. **Mixed review (unit 3, lesson 1).** “The slope at $(x,y)$ is inversely proportional to $y$.” Equation? Where would the marks be vertical?
+=> $\frac{dy}{dx}=\frac ky$. On the $x$-axis.
+
+17. **Mixed review (unit 3, lesson 2).** Is $x^2+y^2=4$ a solution of $\frac{dy}{dx}=-\frac xy$?
 => $2x+2yy'=0$. Yes. That is the circle of the animation.
 
-**Ready for the practice set?** The exercise is **Slope fields and equations**. If questions 1 to 5 went well, go ahead.
+**Ready for the practice set?** The exercise is **Slope fields and equations**. If questions 1 to 4 went well, go ahead.

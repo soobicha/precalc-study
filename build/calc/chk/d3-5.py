@@ -6,3 +6,7 @@ for h,n,v,e in((1,2,2,.677),(.5,4,2.313,.364),(.25,8,2.501,.176),(.1,20,2.608,.0
 near(E_(lambda a,b:a+b,1,2,.1,1),2.3); near(4+1.5-.5+1,6); near(2+8-6,4); near(E_(lambda a,b:a+b,3,-2,.2,2),-1.52); near(E_(lambda a,b:2*b,0,1,.5,3),8); near(exp(3),20.1,1e-3)
 near(E_(lambda a,b:2*a+3*b-1,0,.5,1,2),5); near(E_(lambda a,b:a-2*b,0,4,1,1),-4); near(E_(lambda a,b:-2*b,0,2,.1,3),1.024); near(E_(lambda a,b:-2*b,0,2,1.1,3),-3.456)
 near(E_(lambda a,b:a+b,1,2,.5,2),6); near(E_(lambda a,b:4-b,0,0,.5,3),3.5); near(E_(lambda a,b:b/a,2,1,.5,2),1.5); near(E_(lambda a,b:a-b+1,0,1,.1,2),1.01); near(E_(lambda a,b:3*a+b,0,2,1,2),11); near(1.25**4,2.44,2e-3); D(exp(x**2),2*x*exp(x**2)); near(2+.25*.2,2.05)
+def eu(m,x0,y0,h,n): return y0 if n==0 else eu(m,x0+h,y0+h*m(x0,y0),h,n-1)
+R_=Rational; eq(eu(lambda x,y:x/y,Integer(1),Integer(2),R_(1,2),2),R_(31,12)); near(sqrt(7),2.646,1e-3); f_=sqrt(x**2+3); eq(diff(f_,x),x/f_); near(1.2**5,2.488,1e-3); near(1.1**10,2.594,1e-3); near(1.01**100,2.705,1e-3)
+eq(eu(lambda x,y:4*x+y,0,k,2,2),9*k+16); eq(eu(lambda x,y:2*x+y+1,0,k,2,2),9*k+16); eq(eu(lambda x,y:x-y,Integer(2),Integer(5),R_(1,10),3),R_(4216,1000)); eq(eu(lambda x,y:y**2-x,0,1,R_(1,2),2),R_(19,8)); eq(eu(lambda x,y:3*x+2*y,-1,-2,R_(1,2),2),-R_(47,4)); near(100*exp(.9),246,.01); near(2-2*exp(-1),1.264,.001); eq(eu(lambda x,y:x*y,1,2,R_(1,5),2),R_(2976,1000)); eq(eu(lambda x,y:y,0,1,-R_(1,2),2),R_(1,4)); eq(eu(lambda x,y:2*x+3*y-1,0,R_(1,2),1,2),5)
+eq(eu(lambda x,y:2*x-3*y,0,2,1,2),10); eq(3+2*(-1+2+R_(1,2)),6)

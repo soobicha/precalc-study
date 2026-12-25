@@ -22,14 +22,15 @@ The one idea behind the whole lesson: **put the known point in as early as possi
 => (b) 1 and 5
 => (c) $y=\frac{-1}{x^2-4}=\frac{1}{4-x^2}$
 => (d) $e^y+y^2+C$
+## Step 1. Only $x$ on the right: find $C$
 
-## Step 1. Only $x$ on the right
+$f'(x)=8x^3-3$ and $f(1)=5$. Find $f(2)$. The equation gives the slope of $f$ at every $x$. The second piece of information is one point on the curve. Three moves:
 
-$f'(x)=8x^3-3$ and $f(1)=5$. Find $f(2)$.
+1. **Integrate:** $f(x)=2x^4-3x+C$. All these functions have the right slope. They differ by a shift up or down.
+2. **Use the point:** $f(1)=5$. Write 1 for every $x$: $2-3+C=5$, so $C=6$.
+3. **Answer the question:** $f(x)=2x^4-3x+6$, so $f(2)=32-6+6=32$.
 
-- $f(x)=2x^4-3x+C$
-- $5=2-3+C$, so $C=6$
-- $f(2)=32-6+6=32$
+A solution with a letter $C$ is the **general solution**. A solution with a number in its place is a **particular solution**. The known point is called the **initial condition**, also if it doesn't stand at $x=0$.
 
 **The shortcut without $C$.** The integral of the rate is the change (unit 1):
 
@@ -41,27 +42,36 @@ Here: $f(2)=5+\int_1^2(8x^3-3)\,dx=5+\left[2x^4-3x\right]_1^2=5+26-(-1)=32$.
 
 ?? $f'(x)=6x^2$, $f(1)=4$. $f(3)$?
 => $4+[2x^3]_1^3=4+54-2=56$
+@fig shift | Four curves 2x⁴ − 3x + C, shifted up and down; only the one with C = 6 goes through the point (1, 5), and its height at x = 2 is 32.
+
+!! don't forget what was asked. | $C=6$ is not the answer. The question is $f(2)$. Underline it before you begin.
 
 ## Step 2. Fractions and $e$
 
-**Fraction.** $f'(x)=-\frac{10}{x^3}$, $f(1)=7$. Then $f(x)=\frac{5}{x^2}+C$, $C=2$, and $f(5)=\frac15+2=2.2$.
+**A power below the fraction line.** $f'(x)=-\frac{10}{x^3}$, $f(1)=7$. Find $f(5)$. Write it with a negative exponent: $-10x^{-3}$. Add 1 to the exponent and divide by the new exponent: $\frac{-10x^{-2}}{-2}=5x^{-2}$. So $f(x)=\frac{5}{x^2}+C$. The point: $7=5+C$, so $C=2$. $f(5)=\frac{5}{25}+2=2.2$.
 
-**With $e$.** $f'(x)=5e^x$, $f(2)=5e^2+4$. Then $f(x)=5e^x+C$ and $C=4$, because $5e^2$ is on both sides. $f(0)=5+4=9$.
+**The step that goes wrong.** $-3+1=-2$, not $-4$. If you doubt it, differentiate: $5\cdot(-2)x^{-3}=-10x^{-3}$. Correct.
+
+**From one side of 0 to the other.** For $f'(x)=-\frac{10}{x^3}$ with $f(1)=7$ some exercises ask for $f(-1)$. They want $\frac{5}{(-1)^2}+2=7$. Be aware what is behind it: the function has a wall at $x=0$, and strictly the piece on the left could have another $C$. The exercises mean the same formula on both sides. For $f'(x)=\frac{6}{x^4}$ you get $-\frac{2}{x^3}+C$, and at $x=-1$ that is $+2+C$. An odd power keeps the minus.
+
+**With $e$.** $f'(x)=5e^x$, $f(2)=5e^2+4$. Then $f(x)=5e^x+C$. The point: $5e^2+C=5e^2+4$, so $C=4$. The number $5e^2+4$ looks frightening, but it is only a number. $f(0)=5e^0+4=9$.
 
 !! leave $e^2$ alone. | No calculator. $5e^2+4$ is chosen so that $5e^2$ cancels. And $5e^0=5$, not 0.
 
 ?? $f'(x)=-2e^x$, $f(3)=8-2e^3$. $f(0)$?
 => $C=8$. $f(0)=-2+8=6$
-
 ## Step 3. Separate, then put the point in at once
 
-$\frac{dy}{dx}=2xy^2$, $y(0)=\frac14$.
+$\frac{dy}{dx}=2xy^2$, $y(0)=\frac14$. The solution is a particular one: it must pass through $\left(0,\frac14\right)$.
 
 1. $-\frac1y=x^2+C$
 2. **Now** the point: $-4=0+C$, so $C=-4$
 3. $-\frac1y=x^2-4$, so $y=\frac{1}{4-x^2}$
 
 If you solve for $y$ first, you need $\frac14=\frac{-1}{0+C}$. That also works, but the fraction is harder.
+**The other order, once in full.** General solution first: $y=\frac{-1}{x^2+C}$. Point: $\frac14=\frac{-1}{C}$. Multiply by $C$ and by 4: $C=-4$. The same. For questions such as “give the general solution, then the one through the point” you need this order.
+
+**Then the value.** “What is $y$ when $x=1$?” $y=\frac{1}{4-1}=\frac13$. Test the point as well: $x=0$ gives $\frac14$. Good.
 
 **How long does this solution live?** At $x=2$ the bottom is 0. The curve starts at $\frac14$ and shoots up to infinity before $x=2$. It lives only on $-2<x<2$. The equation itself looks harmless there.
 
@@ -71,7 +81,6 @@ If you solve for $y$ first, you need $\frac14=\frac{-1}{0+C}$. That also works, 
 
 ?? $\frac{dy}{dx}=y^2$, $y(0)=1$. The solution, and where does it end?
 => $-\frac1y=x-1$, $y=\frac{1}{1-x}$. At $x=1$.
-
 ## Step 4. Plus or minus
 
 $\frac{dy}{dx}=\frac xy$ through $(0,-3)$. $y^2=x^2+C$, and $9=0+C$. So $y=\pm\sqrt{x^2+9}$. At $x=0$ the height must be $-3$: only **minus**.
@@ -84,6 +93,9 @@ $$ y=-\sqrt{x^2+9}
 
 ?? The same equation through $(4,5)$?
 => $25=16+C$, $C=9$, $y=+\sqrt{x^2+9}$
+**With $e$ under the root.** $\frac{dy}{dx}=\frac{x\,e^{x^2}}{y}$ through $(0,-1)$. Sort: $y\,dy=x\,e^{x^2}\,dx$. Integrate: $\frac{y^2}{2}=\frac12e^{x^2}+C$. Point: $\frac12=\frac12+C$, so $C=0$. Then $y^2=e^{x^2}$ and $y=\pm e^{x^2/2}$. (The root of $e^{x^2}$ is $e^{x^2/2}$: half of the exponent.) The point has $y=-1$, so $y=-e^{x^2/2}$.
+
+The choices in such an exercise are $e^{x^2}$, $e^{x^2/2}$, $-e^{x^2}$, $-e^{x^2/2}$ and one with a shift. Two quick tests remove most of them: the point (which sign?) and the root (is the exponent halved?).
 
 ## Step 5. If $y$ is a factor
 
@@ -95,6 +107,12 @@ General: $f(x)=Ce^{-2x}$. The quick way starts at the point: from $x=1$ on, the 
 
 ?? $\frac{dy}{dt}=4y$, $y(0)=5$. When is $y=15$?
 => $e^{4t}=3$, $t=\frac{\ln3}{4}$
+@fig factor | The curve 3 times e to the −2(x − 1), which goes through (1, 3); a second curve 3 times e to the −2x goes through (0, 3) and misses the point.
+
+!! the 3 belongs to $x=1$, not to $x=0$. | $f(x)=3e^{-2x}$ would have $f(0)=3$. With $f(1)=3$ you must write $x-1$ in the exponent, or calculate $C=3e^2$. Both give $3e^{2-2x}$.
+
+?? $f'(x)=3f(x)$ and $f(2)=7$. Find $f(5)$ as $m\,e^n$.
+=> From 2 to 5 is 3 units: $7e^{3\cdot3}=7e^9$. $m=7$, $n=9$.
 
 ## Step 6. If you can't solve for $y$
 
@@ -106,11 +124,94 @@ You never need $y=\ldots$ The question gives you $y$ and wants $x$. The curve is
 
 ?? $(1+\cos y)\frac{dy}{dx}=2x$, $y(2)=0$. Which $x^2$ belongs to $y=\pi$?
 => $y+\sin y=x^2+C$, $C=-4$. $\pi=x^2-4$, $x^2=\pi+4$
+**What was different here?** The usual question is “$x$ is given, what is $y$?”. Here $y$ is given. That is good luck: you put it into the integrated line and solve for $x$. The line $e^y+y^2=x^3$ is called an **implicit** solution.
 
-## Step 7. The practice sets
+**With a square on the $x$-side.** $(2y+\sin y)\frac{dy}{dx}=2x$, $y(3)=0$. What is $x$ when $y=\pi$? Integrate: $y^2-\cos y=x^2+C$. Point: $0-1=9+C$, so $C=-10$. $y=\pi$: $\pi^2+1=x^2-10$, so $x^2=\pi^2+11$ and $x=\pm\sqrt{\pi^2+11}\approx\pm4.57$. Give both signs, unless the question restricts $x$. A solution that starts at $x=3$ and lives to the right of it has the plus sign.
 
-- **Particular solutions to differential equations:** Steps 1 and 2.
-- **Particular solutions to separable differential equations:** five types. Choose the curve (sign!), the form $m\,e^n$, find $t$, find $y$, and Step 6.
+!! $\sin0=0$ but $\cos0=1$. | The point often has $y=0$. Then $e^y$ and $\cos y$ give 1, not 0. Write every term.
+
+@anim ud3l7_implicit | **Watch it move: from y back to x.** | The curve e^y + y² = x³; from the height y = 1 a horizontal line runs to the curve and then straight down to x = 1.55
+
+## Step 7. Which way for which question?
+
+@fig way | Decision path in three rows: only x on the right leads to f(b) = f(a) + integral; y′ = ky leads to y times e to the k(x − a); anything else that is separable leads to sort, integrate, put in the point, then solve.
+
+| Question | What you do with the integrated line |
+| --- | --- |
+| “Which curve?” | solve for $y$, choose the sign |
+| “$y$ when $x=\ldots$?” | put in $x$, solve for $y$ (the sign again) |
+| “$x$ (or $t$) when $y=\ldots$?” | put in $y$, solve for $x$ |
+| “$m$ and $n$ in $m\,e^n$?” | start value, and $k$ times the distance |
+
+You see that the first three moves are always the same: sort, integrate, point. Only the end is different.
+
+**One equation, all questions.** $\frac{dy}{dt}=\frac{t}{y}$ with $y(0)=6$. Integrated with the point: $\frac{y^2}{2}=\frac{t^2}{2}+18$, or $y^2=t^2+36$.
+
+- *Which curve?* $y=\sqrt{t^2+36}$.
+- *$y$ when $t=8$?* $\sqrt{64+36}=10$.
+- *At which positive $t$ is $y=10$?* $100=t^2+36$, so $t=8$.
+
+?? Same equation, but $y(0)=-6$. $y$ when $t=8$?
+=> $-10$. The solution stays below.
+
+## Step 8. Six more, done in full
+
+**1. A polynomial with a negative point.** $f'(x)=6x^2+4x-5$ and $f(-2)=3$. Find $f(1)$. $f(x)=2x^3+2x^2-5x+C$. At $-2$: $-16+8+10+C=2+C=3$, so $C=1$. $f(1)=2+2-5+1=0$. The three signs in the second step are where slips happen: $(-2)^3=-8$, $(-2)^2=4$, $-5\cdot(-2)=+10$.
+
+**2. The same without $C$.** $f(1)=3+\int_{-2}^{1}(6x^2+4x-5)\,dx=3+\left[2x^3+2x^2-5x\right]_{-2}^{1}=3+(-1)-2=0$. The same result, and one line less.
+
+**3. A cube root.** $\frac{dy}{dx}=\frac{x^2}{y^2}$, $y(0)=2$. $y$ when $x=\sqrt[3]{19}$? $y^2\,dy=x^2\,dx$, so $\frac{y^3}{3}=\frac{x^3}{3}+C$. Point: $\frac83=C$. So $y^3=x^3+8$. With $x^3=19$: $y^3=27$, $y=3$.
+
+**4. A product with a level.** $\frac{dy}{dx}=2(y-5)$, $y(1)=3$. Sort: $\frac{1}{y-5}\,dy=2\,dx$. Integrate: $\ln|y-5|=2x+C$. The gap $y-5$ is exponential: at $x=1$ it is $-2$. So $y-5=-2e^{2(x-1)}$ and $y=5-2e^{2(x-1)}$. The curve starts below the level and runs away downward.
+
+**5. A sum in the exponent.** $\frac{dy}{dx}=e^{2x-y}$, $y(0)=\ln3$. $e^y\,dy=e^{2x}\,dx$. $e^y=\frac12e^{2x}+C$. Point: $3=\frac12+C$, $C=\frac52$. $y=\ln\left(\frac12e^{2x}+\frac52\right)$. Test: at 0 the bracket is 3. Good.
+
+**6. When does it end?** $\frac{dy}{dx}=3y^2$, $y(0)=\frac12$. $-\frac1y=3x+C$, $-2=C$. $y=\frac{1}{2-3x}$. The bottom is 0 at $x=\frac23$. So the solution lives only for $x<\frac23$. Asked for $y(1)$, a formula would give $-1$. But the curve that starts at $\frac12$ never gets there.
+
+?? $\frac{dy}{dx}=\frac{2x}{3y^2}$, $y(1)=-1$. $y$ when $x=3$?
+=> $y^3=x^2+C$, $-1=1+C$, $C=-2$. $y^3=7$, $y=\sqrt[3]7\approx1.91$. (A cube root may be positive or negative. No choice of sign is needed. Strictly the curve passes $y=0$ with a vertical tangent.)
+
+?? $f'(x)=\frac{1}{x}$ for $x>0$ and $f(1)=5$. $f(e^2)$?
+=> $f(x)=\ln x+5$, so $7$.
+
+## Step 9. Three exercises, thought aloud
+
+**First: a value on the other side.** “$f'(x)=7e^x$ and $f(4)=7e^4-10$. Find $f(0)$.”
+
+The first thing I see is $e^4$, and I don't reach for the calculator. I integrate: $f(x)=7e^x+C$. I put in 4: $7e^4+C$. This must be $7e^4-10$. On both sides stands $7e^4$, so $C=-10$. Now the question. It wants $f(0)$, so $7\cdot1-10=-3$. A tempting wrong answer is $-10$, if you think that $7e^0$ is 0. Any number to the power 0 is 1.
+
+**Second: which curve?** “$\frac{dy}{dx}=\frac{\cos x}{y}$, through $(0,-2)$. Choices: $\sqrt{2\sin x+4}$, $-\sqrt{2\sin x+4}$, $\sqrt{2\sin x}-2$, $-\sqrt{2\sin x+2}$.”
+
+I start with the point, because that costs nothing. At $x=0$ the four choices give $2$, $-2$, $-2$ and $-\sqrt2$. Two are out already. The other two both pass through the point. Now I separate: $y\,dy=\cos x\,dx$ and $\frac{y^2}{2}=\sin x+C$. The point gives $2=0+C$. So $y^2=2\sin x+4$. The 4 is under the root, and the sign is minus. It is the second choice. The third one has the constant outside the root. That is the mistake from lesson 6.
+
+**Third: find the time.** “$\frac{dy}{dt}=0.4y$ and $y(0)=30$. When is $y=90$?”
+
+The factor is 3. I don't need the 30 any more. $e^{0.4t}=3$, so $0.4t=\ln3$ and $t=\frac{\ln3}{0.4}=2.5\ln3\approx2.75$. Does that make sense? In time $t=1$ the factor is $e^{0.4}\approx1.5$. After 2 it is about $2.2$, after 3 about $3.3$. So $2.75$ is believable. A choice such as $\frac{\ln90}{0.4}$ forgets the start, and $\frac{3}{0.4}$ forgets the logarithm.
+
+**What the three have in common.** Before you calculate, look at what the question gives and what it wants. Many choices die at the point itself. The rest is one integral and one small equation for $C$.
+
+?? $\frac{dy}{dt}=-0.1y$, $y(0)=60$. When is $y=15$?
+=> The factor is $\frac14$. $e^{-0.1t}=\frac14$, $t=10\ln4\approx13.9$.
+
+?? In the second exercise: which slope does the solution have at the point?
+=> $\frac{\cos0}{-2}=-\frac12$. It falls there.
+
+## Step 10. Questions that come up
+
+**“Is one point always enough?”** For an equation with only the first derivative yes: there is one constant, so you need one number. For the second derivative you need two, for example the start height and the start speed.
+
+**“May I put the point in after I have changed the $C$?”** Yes, but don't mix. The $C$ in $\frac{y^2}{2}=\frac{x^2}{2}+C$ and the $C$ in $y^2=x^2+C$ are different numbers. Choose one line, find $C$ there, and don't touch it again.
+
+**“$\ln|y|=3x+C$ and the point has a negative $y$. What now?”** Use $y=Ce^{3x}$. There $C$ takes the sign of $y$. The bars disappear.
+
+**“How do I check quickly?”** Two tests. Put the point in: does it fit? Differentiate at that point: does the slope agree with the equation? For $y=-\sqrt{x^2+9}$ at $(0,-3)$: slope $\frac{-x}{\sqrt{x^2+9}}=0$, equation $\frac xy=\frac{0}{-3}=0$. Good.
+
+**“Why does a solution end although the equation is harmless?”** Because $y'=2xy^2$ grows with the square of $y$. A large $y$ makes a much larger slope, that makes $y$ larger still, and so on. In finite time it is at infinity. With $y'=ky$ this doesn't happen. A model that does this is telling you that it no longer fits the world.
+
+## Step 11. The practice sets
+
+- **Particular solutions to differential equations:** Steps 1 and 2. A polynomial, a function with $e$, or a fraction with a power of $x$. Integrate, find $C$, calculate the other value.
+- **Particular solutions to separable differential equations:** five types. Choose the curve (Step 4, look at the sign), the form $m\,e^n$ (Step 5), find $t$ for a given $y$ (Steps 5 and 7), find $y$ (Step 3), and an equation that you leave implicit (Step 6).
 
 ## Summary
 
@@ -133,31 +234,43 @@ You never need $y=\ldots$ The question gives you $y$ and wants $x$. The curve is
 3. $f'(x)=4e^x$, $f(1)=4e-7$. $f(0)$?
 => $C=-7$: $-3$
 
-4. $\frac{dy}{dx}=3x^2y^2$, $y(0)=-1$. $y(1)$?
+4. $f'(x)=-\frac{8}{x^5}$, $f(1)=3$. $f(-1)$, with the same formula on both sides?
+=> $\frac{2}{x^4}+C$, $C=1$: $f(-1)=3$
+
+5. $\frac{dy}{dx}=3x^2y^2$, $y(0)=-1$. $y(1)$?
 => $-\frac1y=x^3+1$: $y=-\frac12$
 
-5. $\frac{dy}{dx}=-\frac{4x}{y}$ through $(1,-2)$?
+6. $\frac{dy}{dx}=-\frac{4x}{y}$ through $(1,-2)$?
 => $\frac{y^2}{2}=-2x^2+C$, $C=4$: $y=-\sqrt{8-4x^2}$
 
-6. $f'(x)=5f(x)$, $f(2)=-3$. $f(4)$ as $m\,e^n$?
+7. $\frac{dy}{dx}=-\frac{2x\,e^{-2x^2}}{y}$ through $(0,1)$?
+=> $\frac{y^2}{2}=\frac12e^{-2x^2}+C$, $C=0$: $y=e^{-x^2}$
+
+8. $f'(x)=5f(x)$, $f(2)=-3$. $f(4)$ as $m\,e^n$?
 => $-3e^{10}$
 
-7. $\frac{dy}{dt}=-0.2y$, $y(0)=50$. When is $y=10$?
+9. $\frac{dy}{dt}=-0.2y$, $y(0)=50$. When is $y=10$?
 => $t=5\ln5\approx8.05$
 
-8. $\frac{dy}{dx}=e^{-y}$, $y(0)=0$. $y(e-1)$?
+10. $\frac{dy}{dx}=e^{-y}$, $y(0)=0$. $y(e-1)$?
 => $e^y=x+1$, $y=\ln(x+1)$, so $1$
 
-9. $(3y^2+1)\frac{dy}{dx}=2x$, $y(0)=0$. $x$ when $y=2$?
+11. $(3y^2+1)\frac{dy}{dx}=2x$, $y(0)=0$. $x$ when $y=2$?
 => $y^3+y=x^2$: $x=\pm\sqrt{10}$
 
-10. Which statements about $y=\frac{1}{4-x^2}$ from Step 3 are true? Choose all. (a) It goes through $(0,\frac14)$. (b) It also is a solution through $(3,-\frac15)$. (c) The solution that starts at $(0,\frac14)$ can be followed to $x=3$. (d) $y(1)=\frac13$.
+12. $(2+\cos y)\frac{dy}{dx}=1$, $y(1)=0$. $x$ when $y=\pi$?
+=> $2y+\sin y=x+C$, $C=-1$: $x=2\pi+1$
+
+13. Which statements about $y=\frac{1}{4-x^2}$ from Step 3 are true? Choose all. (a) It goes through $(0,\frac14)$. (b) It also is a solution through $(3,-\frac15)$. (c) The solution that starts at $(0,\frac14)$ can be followed to $x=3$. (d) $y(1)=\frac13$.
 => (a), (b), (d). (c) is wrong: the wall at $x=2$ stands between. On the other side it is another solution with the same formula.
 
-11. Find the mistake. “$\frac{dy}{dx}=2y$, $y(3)=4$: $y=4e^{2x}$.”
+14. Find the mistake. “$\frac{dy}{dx}=2y$, $y(3)=4$: $y=4e^{2x}$.”
 => That gives $4$ at $x=0$. Correct: $4e^{2(x-3)}$.
 
-12. **Mixed review (unit 3, lesson 5).** $\frac{dy}{dx}=y^2$, $y(0)=1$, two Euler steps with $h=0.5$?
+15. Find the mistake. “$y^2=x^2+C$ through $(0,-3)$: $-9=C$.”
+=> $(-3)^2=+9$, so $C=9$.
+
+16. **Mixed review (unit 3, lesson 5).** $\frac{dy}{dx}=y^2$, $y(0)=1$, two Euler steps with $h=0.5$?
 => $1.5$, then $1.5+2.25\cdot0.5=2.625$. Euler walks through the wall at $x=1$ and doesn't notice.
 
-**Ready for the practice sets?** The exercises are **Particular solutions to differential equations** and **Particular solutions to separable differential equations**. If questions 1 to 6 went well, go ahead.
+**Ready for the practice sets?** The exercises are **Particular solutions to differential equations** and **Particular solutions to separable differential equations**. If questions 1 to 3, 6, 8, 9 and 11 went well, go ahead.
