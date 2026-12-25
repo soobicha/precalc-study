@@ -208,7 +208,9 @@ The practice set asks for the new function only. It has four types of rules.
 
 - $f=v^3+v+u^2-6u$.
 - $\det J=2u\cdot0-(3v^2+1)\cdot3=-(9v^2+3)$. That is never positive. Its size is $9v^2+3$.
-- New: $\iint_R\left(v^3+v+u^2-6u\right)\left(9v^2+3\right)du\,dv$. You don't have to multiply it out.
+- The new integral stands below. You don't have to multiply it out.
+
+$$ \iint_R\left(v^3+v+u^2-6u\right)\left(9v^2+3\right)du\,dv
 
 **Type 3, with $e$.** $f=3x+y$ with $x=e^{2u}+v$, $y=e^{2u}-3v$.
 
@@ -221,7 +223,9 @@ The practice set asks for the new function only. It has four types of rules.
 - $f=2u+\sin v-\cos v$.
 - $\det J=1\cdot\sin v-\cos v\cdot1=\sin v-\cos v$.
 - Between 0 and $\frac\pi4$ the cosine is larger than the sine. So this is negative, and its size is $\cos v-\sin v$.
-- New: $\iint_R\left(2u+\sin v-\cos v\right)\left(\cos v-\sin v\right)du\,dv$.
+- New:
+
+$$ \iint_R\left(2u+\sin v-\cos v\right)\left(\cos v-\sin v\right)du\,dv
 
 ?? $\iint_D\ln(xy)\,dx\,dy$ with $x=e^{2u+v}$, $y=e^{v}$. Find the new integral.
 => $\ln(xy)=\ln e^{2u+2v}=2u+2v$. $\det J=2e^{2u+v}\cdot e^v-e^{2u+v}\cdot0=2e^{2u+2v}$. Together $\iint_R4(u+v)\,e^{2u+2v}\,du\,dv$.
