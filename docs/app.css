@@ -247,6 +247,7 @@ input.search { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid
 .guide details.ans .answer { margin: 6px 0; }
 .choices { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 6px; }
 .choices .ch { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 16px; min-height: 44px; }
+.choices .ch .katex { pointer-events: none; } /* a fraction has invisible boxes that reach over the next choice: a tap there must count for the choice you see */
 .choices .ch.sel { border-color: var(--accent); background: var(--accent-soft); }
 .choices .ch.good { border-color: var(--green); background: #e7f4e8; }
 .choices .ch.bad { border-color: var(--red); background: #fdecea; }
