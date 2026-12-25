@@ -189,7 +189,9 @@ def runs(ns,lv=0):
             if pa: put('(')
             o.extend(runs(a,lv))
             if pa: put(')')
-            put('/'); pb=not(whole(b) or diff(b))
+            put('/')
+            if len(b)==1 and b[0]['k']=='fn' and re.fullmatch('[a-z]+',tb.strip()): put(tb.strip()); script(n,o,lv); prev='frac'; continue  # 1/tan, only the name
+            pb=not(whole(b) or diff(b))
             if pb: put('(')
             o.extend(runs(b,lv))
             if pb: put(')')
