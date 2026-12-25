@@ -1,161 +1,410 @@
 Calculus 3, unit 5, lesson 4 from scratch: the divergence theorem in the plane
-Green's theorem with a new pair of glasses. Instead of the flow along the edge, you look at the flow across it.
+Green's theorem has a twin. The form that you know watches the water that flows **along** the border. The twin watches the water that flows **across** it. You don't need a new proof. Turn every arrow by a quarter turn, and the old theorem becomes the new one.
 
-The one idea behind the whole lesson: **what flows out through the edge must come from inside. Flux through $C$ equals the divergence, added up over $R$.**
+The one idea behind the whole lesson: **what flows out through the border must have been made inside. The flux through $C$ is the divergence, added up over $R$.**
 
-**Where you will use this.** This is a balance: people who leave a city, heat that leaves a room, a drug that leaves an organ. The difference between out and in is what is produced inside.
+**Where you will use this.** It is a balance: people who leave a city, heat that leaves a room, a drug that leaves an organ. The difference between “out” and “in” is what is made inside. Weather models, models of an epidemic on a map and many image generators calculate with exactly this balance.
 
-@fig normal | A tangent arrow dx, dy at a curve, and the same arrow turned to the right by 90 degrees: dy, minus dx.
+**A good place to stop.** After Step 5. Then you have the theorem.
+
+@fig twins | The same region twice. On the left the arrows run along the border, on the right they run across it.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) Turn $(3,4)$ to the right by 90°.
+(a) Turn the arrow $(3,4)$ to the right by 90°.
 
-(b) $F=(x^2y,\,\sin y)$. Find $\operatorname{div}F$.
+(b) $\vec F=(x^2y,\;\sin y)$. Find $\operatorname{div}\vec F$.
 
-(c) $\oint_CP\,dx+Q\,dy=\;?$ (Green)
+(c) $\oint_CP\,dx+Q\,dy=\;?$ (Green's theorem)
 
-(d) Flux of $(x,y)$ out of the circle with radius 2?
+(d) What is the flux of $(x,y)$ out of the circle with the radius 2?
 
 => All four answers, with the place to look if one was hard:
 => (a) $(4,-3)$. See lesson 4.4.
 => (b) $2xy+\cos y$. See lesson 2.9.
-=> (c) $\iint_R(Q_x-P_y)\,dA$. See lesson 5.2.
-=> (d) $8\pi$. See lesson 4.4.
+=> (c) $\iint_R(Q_x-P_y)\,dA$, counterclockwise. See lesson 5.2.
+=> (d) $\vec F\cdot\hat n=2$ everywhere, times the length $4\pi$: $8\pi$. See lesson 4.4.
 
-## Step 1. The normal, once more
+## Step 1. A tiny step along the curve
 
-You walk counterclockwise along $C$. A tiny step is $(dx,\,dy)$, its length $ds$. Outside is on your right. Turn the step to the right:
+In lesson 4.4 you built a normal with derivatives. The first video builds it once more, with two positions and a drawing. This way is good to have, because it shows where each sign comes from.
 
-$$ \hat n\,ds=(dy,\,-dx)
+A curve is given with a clock: $\vec r(t)=x(t)\,\hat i+y(t)\,\hat j$. Look where the point is, wait a moment, and look again. The arrow from the first place to the second one is the difference of the two positions:
 
-As a unit vector: $\hat n=\left(\frac{dy}{ds},\,-\frac{dx}{ds}\right)$. This is what the first video derives.
+$$ \Delta\vec r=\vec r_2-\vec r_1
 
-?? At the lowest point of a circle you walk to the right: step $(dx,0)$. The normal?
-=> $(0,-dx)$: down. That is outside. Correct.
+**With numbers.** $\vec r(t)=(t^2,\;3t)$. At $t=1$ the point is at $(1,\,3)$. The derivative is $(2t,\,3)=(2,\,3)$ there.
 
-## Step 2. Flux with P and Q
+| You wait | New place | $\Delta\vec r$ | Divided by the time |
+| --- | --- | --- | --- |
+| 1 | $(4,\;6)$ | $(3,\;3)$ | $(3,\;3)$ |
+| 0.1 | $(1.21,\;3.3)$ | $(0.21,\;0.3)$ | $(2.1,\;3)$ |
+| 0.01 | $(1.0201,\;3.03)$ | $(0.0201,\;0.03)$ | $(2.01,\;3)$ |
 
-$F=(P,Q)$. Then $F\cdot\hat n\,ds=P\,dy-Q\,dx$. So the flux is a line integral:
+The shorter you wait, the better the arrow points along the **tangent**. For a tiny step you write $d\vec r$ instead of $\Delta\vec r$. It has a part to the side and a part upward:
 
-$$ \oint_CF\cdot\hat n\,ds=\oint_C-Q\,dx+P\,dy
+$$ d\vec r=dx\,\hat i+dy\,\hat j
 
-Now use Green. In front of $dy$ stands $P$: derive it by $x$. In front of $dx$ stands $-Q$: derive it by $y$ and subtract. $P_x-(-Q_y)=P_x+Q_y$. That is the divergence!
+@fig step | A curve with two positions and the arrow between them. On the right the tiny step with its two parts dx and dy.
 
-$$ \oint_CF\cdot\hat n\,ds=\iint_R\operatorname{div}F\,dA
+Each part may be negative. If you walk to the upper **left**, $dx$ is negative and $dy$ is positive.
 
-The same theorem, two readings. “Circulation form” with the curl, “normal form” with the divergence.
+?? A step is $d\vec r=(-0.03,\;0.04)$. In which direction do you walk?
+=> To the upper left: 0.03 to the left and 0.04 up.
 
-?? $F=(3x,\,5y)$, region with the area 4. Flux outward?
-=> $8\cdot4=32$.
+## Step 2. Turn the step
 
-## Step 3. What it says
+You want an arrow that stands **perpendicular** to the step. There are two of them, one to the right and one to the left. For a line you know the rule: the slope of the perpendicular line is the negative reciprocal. For arrows it means: **swap the two parts, and change one sign.**
 
-Lay a fine grid over the region. Each cell sends out $\operatorname{div}F\cdot\Delta A$. What leaves one cell enters its neighbor. Only at the outer edge does it really leave.
+- To the right: $(dy,\;-dx)$.
+- To the left: $(-dy,\;dx)$.
 
-- $\operatorname{div}F>0$ everywhere: more flows out than in.
-- $\operatorname{div}F=0$ everywhere: out and in are equal.
-- Sources and drains inside: they are added with their signs.
+The test is the dot product: $dx\cdot dy+dy\cdot(-dx)=0$ ✓.
+
+**Look at the signs in a drawing.** Take the step $(-3,\;4)$, in thousandths. Turned to the right it is $(4,\;3)$. The old height 4 became the new width. The old width 3 became the new height. And why does the new arrow point **up**, although the formula says **minus** $dx$? Because $dx$ is negative here. Minus $-3$ is $+3$.
+
+@fig normal | A region with a point on its border. A tiny step and its two parts, and the same step turned to the right: the parts have changed their places.
+
+**Why to the right?** You walk counterclockwise, so the region is on your left. Outside is on your right. The arrow $(dy,\,-dx)$ points **out** of the region.
+
+@anim um5l4_turn | **Watch it move: the step and the arrow outward.** | A point walks around an oval region. The step has the parts dx and dy. The arrow outward has the parts dy and minus dx, and it always points out
+
+?? At the lowest point of a circle you walk to the right. The step is $(dx,\,0)$. Where does the turned arrow point?
+=> $(0,\,-dx)$: straight down. That is outside ✓.
+
+## Step 3. Make its length 1
+
+The turned arrow has the right direction, but its length is tiny. How tiny? By Pythagoras
+
+$$ \sqrt{(dy)^2+(-dx)^2}=\sqrt{(dx)^2+(dy)^2}=ds
+
+The minus sign disappears in the square. And you know this root from the arc length: it is $ds$, the length of the step. So you divide by $ds$ and get the **unit normal**:
+
+$$ \hat n=\frac{dy\,\hat i-dx\,\hat j}{ds}
+
+**With numbers.** The step $(-0.003,\;0.004)$ has the length 0.005. So $\hat n=\left(\frac{0.004}{0.005},\;\frac{0.003}{0.005}\right)=(0.8,\;0.6)$. Its length is 1 ✓.
+
+Keep two things apart. $d\vec r$ is an **arrow**, it has a direction. $ds$ is a **number**, only the length, and never negative.
+
+Read the formula the other way around, and you have the form that you need soon:
+
+$$ \hat n\,ds=(dy,\;-dx)
+
+?? A step is $(0.05,\;0.12)$. Find $ds$ and the unit normal to the right.
+=> $ds=0.13$. $\hat n=\left(\frac{12}{13},\;-\frac5{13}\right)$.
+
+## Step 4. What crosses a small piece of the border
+
+The second video looks at this expression:
+
+$$ \oint_C\vec F\cdot\hat n\,ds
+
+You met it in lesson 4.4: it is the **flux**. Here is a short reminder. Stand at one point of the border and look at the arrow $\vec F$ there.
+
+1. $\vec F\cdot\hat n$ is the part of $\vec F$ that points **straight out**. The part along the border doesn't matter. Nothing crosses the border by running along it.
+2. Times $ds$, the length of the small piece, it is the amount that crosses this piece per second.
+3. The integral adds up all pieces of the closed border, once around the region.
+
+| $\vec F\cdot\hat n$ | At this place |
+| --- | --- |
+| positive | something flows out |
+| 0 | nothing crosses, or it runs along the border |
+| negative | something comes in |
+
+So the total is “out minus in”.
+
+**With numbers.** The water has $\vec F=(5,\,0)$, and the normal is $(0.8,\,0.6)$ as in Step 3. Then $\vec F\cdot\hat n=4$. Through a piece with the length 0.005 flows $4\cdot0.005=0.02$ per second.
+
+?? At another place $\hat n=(-0.6,\;0.8)$. What does the same water do there?
+=> $\vec F\cdot\hat n=-3$. It comes in.
+
+## Step 5. The old theorem gives the new one
+
+Put in $\hat n\,ds=(dy,\;-dx)$ and $\vec F=(P,\,Q)$. The $ds$ is gone:
+
+$$ \oint_C\vec F\cdot\hat n\,ds=\oint_CP\,dy-Q\,dx=\oint_C-Q\,dx+P\,dy
+
+This is a line integral with $dx$ and $dy$. Green's theorem works for **every** such integral. It says: take what stands in front of $dy$ and differentiate it by $x$. Take what stands in front of $dx$ and differentiate it by $y$. Subtract.
+
+- In front of $dy$ stands $P$. That gives $P_x$.
+- In front of $dx$ stands $-Q$. That gives $-Q_y$.
+- Subtract: $P_x-(-Q_y)=P_x+Q_y$.
+
+And $P_x+Q_y$ is an old friend, the **divergence**. So
+
+$$ \oint_C\vec F\cdot\hat n\,ds=\iint_R\operatorname{div}\vec F\,dA
+
+This is the **divergence theorem in the plane**. It is also called the **normal form** of Green's theorem, because of the normal $\hat n$. The form with the curl is called the circulation form.
+
+@fig turned | Two fields on the same circle. On the left arrows that point outward, on the right the same arrows, each turned by a quarter turn to the left. They run around the circle now.
+
+**The same thing without formulas.** Turn each arrow of the field by 90° to the left: $(P,\,Q)$ becomes $(-Q,\,P)$. An arrow that pointed out of the region now points along the border. So the flux of the old field is the circulation of the turned field. And the curl of the turned field is $P_x+Q_y$, the divergence of the old one. **One theorem, two pairs of glasses.**
+
+@anim um5l4_twist | **Watch it move: a quarter turn.** | Eight arrows of a field point out of a circle, a little slanted. They turn to the left by 90 degrees, together with the normals. At the end they run around the circle. The dot product stays 2 all the time
+
+?? $\vec F=(3x,\;5y)$, and the region has the area 4. How large is the flux out of it?
+=> The divergence is 8 everywhere. $8\cdot4=32$.
+
+## Step 6. What the theorem says
+
+Lay a fine grid over the region. From lesson 5.1 you know what leaves one tiny cell: the divergence times its area. Now add up all the cells.
+
+Look at a line between two cells. What flows out of the left cell there flows **into** the right one. The left cell counts it with plus, the right cell with minus. It cancels. This happens at every inner line. Only at the outer border does something really leave.
+
+@fig cells | A region with a grid. At an inner line the flow counts plus for one cell and minus for its neighbor. At the border the arrows are left.
+
+It is the same argument as in lesson 5.3. Only the question is new: not “with me or against me?”, but “out or in?”.
+
+| Divergence inside | Flux through the border |
+| --- | --- |
+| positive everywhere, there are springs | more flows out than in |
+| 0 everywhere | exactly as much out as in |
+| negative everywhere, there are drains | more flows in than out |
+| both | the sum decides |
+
+It doesn't matter **where** the springs are. One strong spring in the middle or a hundred weak ones all over the region: through the border flows the same total.
 
 @anim um5l4_sources | **Watch it move: the circle finds the sources.** | A circle grows around the center. Whenever it takes in a source, the flux jumps up, and at a drain it jumps down. Between them it is constant
 
-**Units.** The third video is careful here: let $F$ be density times velocity. In the plane that is $\frac{\text{kg}}{\text{m}\cdot\text{s}}$. Times $ds$ in meters: kilograms per second. That is the mass that leaves the region each second.
+**A spring in one point.** The field $\frac{(x,\,y)}{x^2+y^2}$ has the divergence 0 everywhere, except at the origin, where it doesn't exist. On a circle with the radius $R$ the arrows point straight out and have the length $\frac1R$. The circle has the length $2\pi R$. So the flux is $2\pi$, for every radius. Whatever comes out of the point has to cross every circle around it. In the animation the points are such springs.
 
-?? The flux out of a region is $-6$ kg per second, and nothing is produced or destroyed. What happens to the mass inside?
-=> It grows by 6 kg per second.
+?? In a region there are a spring with the strength 10 and a drain with the strength 4. Everywhere else the divergence is 0. How large is the flux out of the region?
+=> 6.
 
-## Step 4. Computing with it
+## Step 7. Check the units
 
-**Example.** $F=(x^2,\,3y)$, flux out of the rectangle $0\le x\le2$, $0\le y\le1$.
+The third video asks: what does $\vec F$ measure here? If you say “velocity”, you are not quite right, because then it doesn't say how **much** is moving. For a mass you need the density, too:
 
-Divergence: $2x+3$. $\int_0^1\int_0^2(2x+3)\,dx\,dy=4+6=10$.
+$$ \vec F=\rho\,\vec v
 
-**Check side by side.** Right ($x=2$): $P=4$, length 1: 4. Left ($x=0$): 0. Top ($y=1$): $Q=3$, length 2: 6. Bottom ($y=0$): 0. Together 10.
+- $\rho$ (the Greek letter “rho”) is the density. In the plane it is mass per area. It may be different at each point.
+- $\vec v=(v_1,\,v_2)$ is the velocity. It says how fast and in which direction.
 
-?? The same field, the square $0\le x,y\le1$.
-=> $1+3=4$.
+Follow the units through both sides of the theorem. The normal has no unit at all, it only gives a direction. And the divergence is a derivative by a length. So it gets one more “per meter”:
 
-## Step 5. The practice set: normal form with dx and dy
+| Part | Unit |
+| --- | --- |
+| $\rho$ | $\frac{\text{kg}}{\text{m}^2}$ |
+| $\vec v$ | $\frac{\text{m}}{\text{s}}$ |
+| $\vec F=\rho\,\vec v$ | $\frac{\text{kg}}{\text{m}^2}\cdot\frac{\text{m}}{\text{s}}=\frac{\text{kg}}{\text{m}\cdot\text{s}}$ |
+| $\hat n$ | none |
+| $\vec F\cdot\hat n\,ds$ | $\frac{\text{kg}}{\text{m}\cdot\text{s}}\cdot\text{m}=\frac{\text{kg}}{\text{s}}$ |
+| $\operatorname{div}\vec F$ | $\frac{\text{kg}}{\text{m}\cdot\text{s}}$ per meter $=\frac{\text{kg}}{\text{m}^2\cdot\text{s}}$ |
+| $\operatorname{div}\vec F\,dA$ | $\frac{\text{kg}}{\text{m}^2\cdot\text{s}}\cdot\text{m}^2=\frac{\text{kg}}{\text{s}}$ |
 
-The questions give you $\oint_CM\,dx+N\,dy$ and say “use the normal form”. Then read it as a flux: $M=-Q$ and $N=P$. The double integral is
+Both sides are kilograms per second: **the mass that leaves the region each second.** If the units on the two sides were different, you would know that something is wrong.
+
+**The same with people.** At the exit of a festival there are 0.5 persons per square meter. They walk straight out with 1.2 meters per second. The exit is 4 meters wide. Who leaves within the next second? Everybody who stands less than 1.2 meters away from the exit. That is a strip of $1.2\cdot4=4.8$ square meters, and in it there are $0.5\cdot4.8=2.4$ persons. So the flux is 2.4 persons per second.
+
+@fig exit | An exit seen from above. The strip in front of it is 4 meters wide and 1.2 meters deep. Everybody in the strip leaves within the next second.
+
+?? The flux out of a region is $-6$ kilograms per second, and inside nothing is made or destroyed. What happens to the mass inside?
+=> It grows by 6 kilograms per second.
+
+## Step 8. Calculate with it
+
+**An old example in one line.** In lesson 4.4 you found the flux of $(x+y^2,\;2y)$ out of the circle with the radius 2. It took four steps with sines and cosines. Now: the divergence is $1+2=3$, the area is $4\pi$. The flux is $12\pi$ ✓.
+
+**An old riddle.** In the same lesson the flux of $(x,\,0)$ out of an ellipse was $6\pi$, exactly the area of the ellipse. Now you know why. The divergence of $(x,\,0)$ is 1, and the double integral of 1 is the area.
+
+**A rectangle, both ways.** $\vec F=(x^2,\;3y)$ and the rectangle $0\le x\le2$, $0\le y\le1$.
+
+Inside: the divergence is $2x+3$.
+
+$$ \int_0^1\int_0^2(2x+3)\,dx\,dy=4+6=10
+
+Border, side by side:
+
+| Side | $\hat n$ | $\vec F\cdot\hat n$ there | Flux |
+| --- | --- | --- | --- |
+| right, $x=2$ | $(1,0)$ | $P=4$ | $4\cdot1=4$ |
+| top, $y=1$ | $(0,1)$ | $Q=3$ | $3\cdot2=6$ |
+| left, $x=0$ | $(-1,0)$ | $-P=0$ | 0 |
+| bottom, $y=0$ | $(0,-1)$ | $-Q=0$ | 0 |
+| **together** | | | **10** ✓ |
+
+@anim um5l4_rect | **Watch it move: out through four sides.** | The flux through the four sides of the rectangle is added: 4, then 6, then 0 and 0. Then the divergence fills the inside and gives 10, too
+
+**A triangle.** $\vec F=(xy,\;y^2)$ out of the triangle with the corners $(0,0)$, $(2,0)$ and $(0,2)$. The divergence is $y+2y=3y$, and the slanted side is $y=2-x$:
+
+$$ \int_0^2\int_0^{2-x}3y\,dy\,dx=\int_0^2\tfrac32(2-x)^2\,dx=4
+
+@fig triangle | The triangle with the arrows of the field. At the two axes nothing crosses. Everything leaves through the slanted side.
+
+On the two axes nothing crosses the border: at the bottom $y=0$, so the whole field is 0. On the left $x=0$, so the arrows point straight up, along the side. So all of the 4 leaves through the slanted side.
+
+?? $\vec F=(x^2,\;3y)$ and the square $0\le x\le1$, $0\le y\le1$.
+=> $\int_0^1\int_0^1(2x+3)\,dx\,dy=1+3=4$.
+
+## Step 9. The practice set: from line to region
+
+The questions write the integral as $\oint_CM\,dx+N\,dy$ and say: use the normal form. Compare it with $\oint_C-Q\,dx+P\,dy$. So $M=-Q$ and $N=P$, and the double integral is
 
 $$ \oint_CM\,dx+N\,dy=\iint_R\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)dA
 
-So the computation is **exactly the same** as in the circulation form. Only the meaning is different.
+Surprise: the calculation is **exactly the same** as in the circulation form. Only the meaning is a different one. So you need nothing new for these questions.
 
-**Line to region.** $\oint_Cx\cos(y^2)\,dx+e^{xy}\,dy$: $N_x=y\,e^{xy}$, $M_y=-2xy\sin(y^2)$. Result $\iint_R\left(y\,e^{xy}+2xy\sin(y^2)\right)dA$.
+**Example.** $C$ is positively oriented, $y>0$. Rewrite $\oint_Cx\ln y\,dx+e^{xy}\,dy$.
 
-**Region to line.** $\iint_R(12x^2y+3y^2)\,dA$: $N=4x^3y$ and $M=-y^3$: $\oint_C-y^3\,dx+4x^3y\,dy$. For a **negatively** oriented curve all signs change: $\oint_Cy^3\,dx-4x^3y\,dy$.
+- In front of $dy$: $e^{xy}$ by $x$ gives $y\,e^{xy}$.
+- In front of $dx$: $x\ln y$ by $y$ gives $\frac xy$.
+- Subtract: $\iint_R\left(y\,e^{xy}-\frac xy\right)dA$.
 
-**Not applicable** is right again if “simple”, “closed” or “piecewise smooth” is missing in the text.
+If the curve is **negatively** oriented (clockwise), all signs change: $\iint_R\left(\frac xy-y\,e^{xy}\right)dA$.
 
-!! Don't derive “each by its own letter”. | $\oint M\,dx+N\,dy$ is not $\iint(M_x+N_y)\,dA$. $M$ stands in front of $dx$ and is derived by $y$. The formula $P_x+Q_y$ belongs to the field $F$ in $F\cdot\hat n$.
+!! Don't differentiate “each one by its own letter”. | $\oint_CM\,dx+N\,dy$ is not $\iint_R(M_x+N_y)\,dA$. The formula $P_x+Q_y$ belongs to the field $\vec F$ in $\vec F\cdot\hat n\,ds$. As soon as you see $dx$ and $dy$, it goes crosswise.
 
 ?? $\oint_Cy^4\,dx+(x^2-y)\,dy$, positively oriented, as a double integral.
 => $\iint_R(2x-4y^3)\,dA$.
 
-## Step 6. Which form?
+## Step 10. The practice set: from region to line, and “not applicable”
 
-| You are given | Use |
+**From the region to the line.** Here the normal form really helps, because you can think of a divergence. Rewrite $\iint_R(12x^2y+3y^2)\,dA$, positively oriented.
+
+1. Split it into two parts. One becomes $P_x$, the other one $Q_y$.
+2. $P_x=12x^2y$: integrate by $x$. $P=4x^3y$.
+3. $Q_y=3y^2$: integrate by $y$. $Q=y^3$.
+4. The line integral is $\oint_C-Q\,dx+P\,dy=\oint_C-y^3\,dx+4x^3y\,dy$.
+
+So the number that comes with $dx$ is $Q$, with a minus. For a negatively oriented curve both signs change: $\oint_Cy^3\,dx-4x^3y\,dy$.
+
+There are many correct answers, because you can split in another way. If you have to **choose** one, test each answer: $N_x-M_y$ must be the given function.
+
+**“Not necessarily applicable”** is the right answer if a condition is missing. Read the first sentence word by word. It must say **simple**, **closed** and **piecewise smooth** (lesson 5.2). Then look at the direction.
+
+| The text says | What you do |
 | --- | --- |
-| $\oint F\cdot d\vec r$, work, circulation | curl |
-| $\oint F\cdot\hat n\,ds$, flux | divergence |
-| $\oint M\,dx+N\,dy$ | $N_x-M_y$, in both forms |
+| positively oriented, piecewise smooth, simple, closed | use the theorem |
+| negatively oriented, piecewise smooth, simple, closed | use it, change all signs |
+| “simple” or “closed” or “piecewise smooth” is missing | not necessarily applicable |
 
-?? $F=(-y,x)$ around the unit circle. Circulation and flux?
-=> Curl 2: circulation $2\pi$. Divergence 0: flux 0.
+?? $C$ is positively oriented. Which $M$ fits? $\iint_R(5y^4-e^x)\,dA=\oint_CM\,dx-e^x\,dy$.
+=> $N_x=-e^x$ is done. $-M_y=5y^4$, so $M=-y^5$.
+
+## Step 11. Which form do you take?
+
+| You see | It asks for | You add up |
+| --- | --- | --- |
+| $\oint_C\vec F\cdot d\vec r$, work, circulation | the flow along $C$ | the curl $Q_x-P_y$ |
+| $\oint_C\vec F\cdot\hat n\,ds$, flux, “flows out” | the flow across $C$ | the divergence $P_x+Q_y$ |
+| $\oint_CM\,dx+N\,dy$ | either one | $N_x-M_y$ |
+
+In lesson 4.4 there was a table with four fields around the unit circle, and its numbers looked like chance. Now you can fill it in without any integral. The area is $\pi$:
+
+| Field | Curl | Along $C$ | Divergence | Across $C$ |
+| --- | --- | --- | --- | --- |
+| $(x,\;y)$, a spring | 0 | 0 | 2 | $2\pi$ |
+| $(-y,\;x)$, a whirl | 2 | $2\pi$ | 0 | 0 |
+| $(x-y,\;x+y)$, a spring that turns | 2 | $2\pi$ | 2 | $2\pi$ |
+| $(1,\;0)$, a uniform stream | 0 | 0 | 0 | 0 |
+
+@fig both | Three fields with the unit circle: a spring, a whirl, and a spring that turns. Under each one stand the flow along and the flow across.
+
+?? $\vec F=(4x-y,\;3x+y)$ around a region with the area 2, counterclockwise. Find the circulation and the flux.
+=> Curl $3-(-1)=4$, so the circulation is 8. Divergence $4+1=5$, so the flux is 10.
+
+## Step 12. A balance for real life
+
+If something is made inside, there are two things that can happen to it. It leaves, or it stays:
+
+$$ \text{change inside}=\text{made inside}-\text{flux out}
+
+**An infectious disease in a city.** Today 1,200 people are infected. On this day 150 people catch the infection and 90 get well. 40 infected people leave the city, and 25 come in.
+
+- Made inside: $150-90=60$.
+- Flux out: $40-25=15$.
+- Change: $60-15=45$. Tomorrow there are 1,245.
+
+The flux alone would tell you only about the border. The divergence theorem says what the flux is worth: if the number inside stayed the same, the flux would have to be 60.
+
+**At every point.** Write the same balance for a tiny piece, per area: the density changes by “made here” minus $\operatorname{div}\vec F$. This is called the **continuity equation**. Models of the weather, of traffic and of the spreading of a disease on a map are built on it.
+
+**In machine learning** the density is a probability. Nothing is made or destroyed there, because all probabilities together are always 1. An image generator moves a cloud of points with a velocity field. Where the field has the divergence 0.1, the cloud gets thinner there, by about 10 percent per unit of time. The program follows the divergence, and so it knows how likely each image is.
+
+?? A lake gets 30 liters per second from springs on its ground. Its water level stays the same. How large is the flux through the shore?
+=> 30 liters per second flow out. Nothing stays, so everything that comes in from below has to leave.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| normal | $\hat n\,ds=(dy,-dx)$ |
-| theorem | $\oint_CF\cdot\hat n\,ds=\iint_R\operatorname{div}F\,dA$ |
-| with $dx$, $dy$ | $\oint_CM\,dx+N\,dy=\iint_R(N_x-M_y)\,dA$ |
-| meaning | out minus in = produced inside |
+| tiny step | $d\vec r=(dx,\;dy)$, its length is $ds$ |
+| outward normal | $\hat n\,ds=(dy,\;-dx)$ |
+| the theorem | $\oint_C\vec F\cdot\hat n\,ds=\iint_R\operatorname{div}\vec F\,dA$ |
+| with $dx$ and $dy$ | $\oint_C-Q\,dx+P\,dy=\iint_R(P_x+Q_y)\,dA$ |
+| in the practice set | $\oint_CM\,dx+N\,dy=\iint_R(N_x-M_y)\,dA$ |
+| in words | out minus in = made inside |
+| units | $\vec F=\rho\,\vec v$, both sides in kg per second |
 
 ## Check yourself
 
-1. Flux of $F=(4x,\,-y)$ out of the circle with radius 3.
-=> $3\cdot9\pi=27\pi$.
+1. A step is $(-0.06,\;-0.08)$. Find $ds$ and the unit normal to the right.
+=> $ds=0.1$. $(dy,\,-dx)=(-0.08,\;0.06)$, so $\hat n=(-0.8,\;0.6)$.
 
-2. Flux of $F=(y^3,\,x^3)$ out of any allowed region.
-=> Divergence 0: 0.
+2. You walk straight up, $d\vec r=(0,\,dy)$. Where does $\hat n\,ds$ point?
+=> $(dy,\,0)$: to the right.
 
-3. Flux of $F=(xy,\,y)$ out of $0\le x\le1$, $0\le y\le2$.
-=> $\iint(y+1)\,dA=2+2=4$.
+3. The flux of $\vec F=(4x,\,-y)$ out of the circle with the radius 3.
+=> The divergence is 3, the area is $9\pi$. So $27\pi$.
 
-4. Check question 3 side by side.
-=> Right: $\int_0^2y\,dy=2$. Left 0. Top: $2\cdot1=2$. Bottom 0. Together 4.
+4. The flux of $\vec F=(y^3,\;x^3)$ out of any allowed region.
+=> The divergence is 0. So 0.
 
-5. Flux of $F=(x^3,\,y^3)$ out of the unit circle.
-=> $\iint3r^2\,dA=\frac{3\pi}2$.
+5. The flux of $\vec F=(xy,\;y)$ out of $0\le x\le1$, $0\le y\le2$.
+=> $\int_0^2\int_0^1(y+1)\,dx\,dy=2+2=4$.
 
-6. $\oint_C\sin(xy)\,dx+x^2y\,dy$ as a double integral, positively oriented.
-=> $\iint_R\left(2xy-x\cos(xy)\right)dA$.
+6. Check question 5 side by side.
+=> Right: $\int_0^2y\,dy=2$. Top: $2\cdot1=2$. Left and bottom: 0. Together 4 ✓.
 
-7. $\iint_R(5y^4-e^x)\,dA$ as a line integral, positively oriented, $N=-e^x$.
-=> $-M_y=5y^4$: $M=-y^5$. $\oint_C-y^5\,dx-e^x\,dy$.
+7. The flux of $\vec F=(x^3,\;y^3)$ out of the unit circle.
+=> The divergence is $3r^2$. $\int_0^{2\pi}\int_0^13r^3\,dr\,d\theta=\frac32\pi$.
 
-8. The same, negatively oriented.
-=> $\oint_Cy^5\,dx+e^x\,dy$.
+8. The flux of $\vec F=(x^2,\;y)$ out of the region between $y=x^2$ and $y=1$.
+=> The divergence is $2x+1$. The part $2x$ cancels, because the region is symmetric. The area is $\int_{-1}^1(1-x^2)\,dx=\frac43$. So $\frac43$.
 
-9. “$C$ is a positively oriented, piecewise smooth, closed curve.” Is the normal form applicable?
+9. A field has the flux 24 out of a region with the area 8, and its divergence is constant. How large is the divergence?
+=> 3.
+
+10. $\oint_C\sin(x+y^2)\,dx+x^2y\,dy$ as a double integral, positively oriented.
+=> $\iint_R\left(2xy-2y\cos(x+y^2)\right)dA$.
+
+11. The same with a negatively oriented curve.
+=> $\iint_R\left(2y\cos(x+y^2)-2xy\right)dA$.
+
+12. $\iint_R(6x+4y^3)\,dA$ as a line integral, positively oriented. Use $P$ and $Q$.
+=> $P=3x^2$ and $Q=y^4$. $\oint_C-y^4\,dx+3x^2\,dy$.
+
+13. **Choose all** line integrals that belong to $\iint_R2x\,dA$ (positively oriented). (a) $\oint x^2\,dy$. (b) $\oint x^2\,dx$. (c) $\oint-2xy\,dx$. (d) $\oint2xy\,dy$.
+=> (a) and (c). In (b) you get 0, in (d) $2y$.
+
+14. “$C$ is a positively oriented, piecewise smooth, closed curve.” Can you use the normal form?
 => Not necessarily. “Simple” is missing.
 
-10. A region contains a source of strength 10 and a drain of strength 4, otherwise the divergence is 0. The flux outward?
-=> 6.
+15. The people at an exit have the density 0.8 per square meter and walk straight out with 1.5 meters per second. The exit is 5 meters wide. How many leave per second?
+=> $0.8\cdot1.5\cdot5=6$.
 
-11. $\hat n\,ds$ for a step straight up, $(0,dy)$?
-=> $(dy,0)$: to the right.
+16. $\vec F$ has the unit $\frac{\text{kg}}{\text{m}\cdot\text{s}}$. Which unit has $\oint_C\vec F\cdot\hat n\,ds$?
+=> $\frac{\text{kg}}{\text{s}}$.
 
-12. Choose all fields with zero flux out of every circle. (a) $(y,x)$. (b) $(x,-y)$. (c) $(x,y)$. (d) $(5,2)$.
-=> (a), (b), (d).
+17. **Choose all** fields that have the flux 0 out of every circle. (a) $(y,\,x)$. (b) $(x,\,-y)$. (c) $(x,\,y)$. (d) $(5,\,2)$.
+=> (a), (b) and (d). Their divergence is 0.
 
-13. Find the mistake. “$\oint_Cx\,dx+y\,dy$ in normal form is $\iint(1+1)\,dA$.”
-=> $N_x-M_y=0-0=0$.
+18. Around the origin the field $\frac{(x,\,y)}{x^2+y^2}$ has the flux $2\pi$. How large is its flux out of a circle with the center $(5,0)$ and the radius 1?
+=> 0. The spring lies outside. What comes in on the left goes out on the right.
 
-14. **Mixed review (lesson 4.13).** What takes the place of $ds$ and $C$ in three dimensions?
-=> $dS$ and a closed surface.
+19. In a region 80 people catch an infection today, 50 get well, 12 infected people move away and 20 move in. How does the number inside change?
+=> Made inside: 30. Flux out: $-8$. Change: $30+8=38$.
 
-**Ready for the practice set?** One set: **Normal form of Green's theorem**. Three videos. In the second one Khan Academy's own captions are not in English, so follow the pictures and Steps 1 and 2. After this lesson comes a quiz.
+20. Find the mistake. “$\oint_Cx\,dx+y\,dy$ in the normal form is $\iint_R(1+1)\,dA$.”
+=> It goes crosswise: $N_x-M_y=0-0=0$.
+
+21. Find the mistake. “The normal is $(dy,\,-dx)$. Because of the minus it always points down.”
+=> The sign depends on $dx$. If you walk to the left, $dx$ is negative and $-dx$ is positive. Then it points up.
+
+22. Find the mistake. “The divergence is 0, so nothing flows through the border.”
+=> Something may flow through. But as much comes in as goes out.
+
+23. **Mixed review (lesson 4.13).** What takes the place of $ds$ and of $C$ in space?
+=> $dS$ and a closed surface. That is where lesson 5.7 goes on.
+
+**Ready for the videos and the practice set?** Three videos: **Constructing a unit normal vector to a curve** (Steps 1 to 3), **2D divergence theorem** (Steps 4 to 6) and **Conceptual clarification for 2D divergence theorem** (Step 7). In the second one Khan Academy's captions are in Serbian and stop early, so follow the drawings and Step 5. Then the set **Normal form of Green's theorem** with three types of questions (Steps 9 and 10). After this lesson there is a quiz.

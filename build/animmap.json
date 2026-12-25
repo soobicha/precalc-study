@@ -1691,7 +1691,10 @@
 "um5l3_poly"
 ],
 "m5-4": [
-"um5l4_sources"
+"um5l4_turn",
+"um5l4_twist",
+"um5l4_sources",
+"um5l4_rect"
 ],
 "m5-5": [
 "um5l5_cut"

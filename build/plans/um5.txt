@@ -20,11 +20,11 @@ go: O S1~ S2 S3 S4 S5 P1 S6 / S7 S8 S9 S10 P2 S11 S12~ S13 S14~ C
 slip: An area from a walk is negative if you go around clockwise.
 done: you find the area of a triangle from its three corners and can say why the inner lines cancel.
 @m5-4
-can: write a flux with dx and dy | use the divergence form of Green's theorem | choose the right form
-need: m5-2: Green's theorem | m4-4: flux across a curve
-go: O S1 V1 S2 S3 V2 V3* / S4 S5 P1 S6 C
-slip: In the normal form the parts change places, and one gets a minus.
-done: you find the flux of (3x, 5y) out of a region from its area alone.
+can: build the outward unit normal from a tiny step | explain why the flux is all the divergence inside | find a flux from the inside and side by side | rewrite integrals with the normal form | say when it isn't applicable
+need: m5-2: Green's theorem | m5-3: why inner lines cancel | m4-4: flux across a curve | m2-9: divergence
+go: O S1~ S2 S3 V1 S4 S5 V2 S6 / S7 V3* S8 S9 S10 P1 S11 S12~ C
+slip: With dx and dy it goes crosswise, also in the normal form.
+done: you find the flux of (3x, 5y) out of a region from its area alone and can say why this is possible.
 @m5-5
 can: find the boundary curve of a surface | give it the right direction | use Stokes' theorem both ways
 need: m2-10: curl in space | m4-13: flux in space | m5-2: Green's theorem
