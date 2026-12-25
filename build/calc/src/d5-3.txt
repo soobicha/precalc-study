@@ -214,7 +214,7 @@ $$ L=\int_{-2}^1\sqrt{144t^4+36e^{2t}}\,dt
 ## Step 8. Three more, done in full
 **The ball from the roof.** Lesson 1: $x=2+6t$, $y=80-5t^2$ from 0 to 4 seconds. How long is its path through the air? Derivatives 6 and $-10t$. $L=\int_0^4\sqrt{36+100t^2}\,dt\approx85.6$ meters. Test: the straight line from $(2,80)$ to $(26,0)$ is $\sqrt{24^2+80^2}\approx83.5$. A little longer, as it must be. And how fast does the ball hit the ground? $\sqrt{36+1600}\approx40.4$ meters per second. The 6 to the right hardly matters anymore.
 
-**A spiral.** $x=e^t\cos t$, $y=e^t\sin t$ from 0 to $\pi$. Product rule: $x'=e^t(\cos t-\sin t)$, $y'=e^t(\sin t+\cos t)$. Square and add: $e^{2t}\left(\cos^2t-2\sin t\cos t+\sin^2t+\sin^2t+2\sin t\cos t+\cos^2t\right)$. The mixed terms cancel, and $2e^{2t}$ is left. $L=\int_0^\pi\sqrt2\,e^t\,dt=\sqrt2\left(e^\pi-1\right)\approx31.3$.
+**A spiral.** $x=e^t\cos t$, $y=e^t\sin t$ from 0 to $\pi$. Product rule: $x'=e^t(\cos t-\sin t)$, $y'=e^t(\sin t+\cos t)$. Square both: $e^{2t}\left(\cos^2t-2\sin t\cos t+\sin^2t\right)$ and $e^{2t}\left(\sin^2t+2\sin t\cos t+\cos^2t\right)$. Add them. The mixed terms cancel, and $2e^{2t}$ is left. $L=\int_0^\pi\sqrt2\,e^t\,dt=\sqrt2\left(e^\pi-1\right)\approx31.3$.
 
 **The length up to now.** Sometimes the upper bound is not a number but “now”: $s(t)=\int_0^t\sqrt{(x')^2+(y')^2}\,du$ is the odometer at the time $t$. Its derivative is the speed, by the fundamental theorem. For $x=3u$, $y=4u$: $s(t)=5t$, and $s'(t)=5$.
 

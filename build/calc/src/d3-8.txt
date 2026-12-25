@@ -36,7 +36,7 @@ $$ P=C\,e^{kt}
 
 You know this function from precalculus. There you were told: “growth is exponential”. Now you see the reason. It is not a rule about nature. It follows from one simple sentence about the rate.
 
-**What is** $C$**?** Put in $t=0$: $P(0)=C\cdot1$. So $C$ is the **start value**.
+**What is $C$?** Put in $t=0$: $P(0)=C\cdot1$. So $C$ is the **start value**.
 
 @anim ud3l8_rate | **Watch it move: the rate follows the amount.** | On the curve 10 e^(0.5t) a point climbs; next to it a bar shows the amount and a second bar shows the rate, always half as tall
 
@@ -78,7 +78,7 @@ $\frac{dy}{dx}=-3y$ and $y=5$ when $x=2$: $y=5e^{-3(x-2)}=5e^{6-3x}$. **Test:** 
 
 @fig shifted | Two curves for y′ = 2y: 5e^(2x) through (0, 5) and 5e^(2x − 2) through (1, 5), the same curve moved 1 to the right.
 
-**And if the point is at** $x=0$**?** Then it is the easiest case: $\frac{dy}{dx}=-6y$, $y=4$ when $x=0$ gives $4e^{-6x}$. Wrong choices are $4+e^{-6x}$ (at 0 that is 5) and $e^{-6x}$ (at 0 that is 1). The start value is a factor, not a term.
+**And if the point is at $x=0$?** Then it is the easiest case: $\frac{dy}{dx}=-6y$, $y=4$ when $x=0$ gives $4e^{-6x}$. Wrong choices are $4+e^{-6x}$ (at 0 that is 5) and $e^{-6x}$ (at 0 that is 1). The start value is a factor, not a term.
 
 ## Step 4. The words of the task
 
@@ -258,7 +258,7 @@ Small changes in $k$ are enormous after some weeks. If $k$ falls from $0.262$ to
 
 ## Step 10. Questions that come up
 
-**“$e^{kt}$ or factor to the power** $\frac tT$**: which one?”** They are the same function. If the task speaks of doubling, halving or percent, use the factor. If it gives a differential equation, use $e^{kt}$.
+**“$e^{kt}$ or factor to the power $\frac tT$: which one?”** They are the same function. If the task speaks of doubling, halving or percent, use the factor. If it gives a differential equation, use $e^{kt}$.
 
 **“Is $k$ negative for decay?”** Yes, if you write $y'=ky$. Some books write $y'=-ky$ with a positive $k$. Look at the sign in the equation you are given.
 
@@ -266,9 +266,9 @@ Small changes in $k$ are enormous after some weeks. If $k$ falls from $0.262$ to
 
 **“Can a real population grow like that?”** Only for some time, while there is enough food and room. The next lesson adds the limit.
 
-**“Do I round** $k$**?”** Better not. Keep $\frac{\ln3}{30}$ or the factor form until the last line. If you round $k$ to $0.04$, the result after 100 days is off by 40 percent.
+**“Do I round $k$?”** Better not. Keep $\frac{\ln3}{30}$ or the factor form until the last line. If you round $k$ to $0.04$, the result after 100 days is off by 40 percent.
 
-**“The answer must be a whole number of bacteria, but the function gives** $1396.7$**.”** The function is smooth, bacteria are not. Round at the end, as the task says.
+**“The answer must be a whole number of bacteria, but the function gives $1396.7$.”** The function is smooth, bacteria are not. Round at the end, as the task says.
 
 ## Step 11. The practice sets
 

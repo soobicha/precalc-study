@@ -70,7 +70,7 @@ const player = core.PLAYER
   .replace(/React\.useEffect\(\(\)=>\{(let (\w+)=0;let \w+=performance\.now\(\);function (\w+)\(\)\{[^}]*\}\2=requestAnimationFrame\(\3\);return\(\)=>cancelAnimationFrame\(\2\))\},\[\]\)/, 'React.useEffect(()=>{if(!(s.pl||s.p<s.t))return;$1},[(s.pl||s.p<s.t)])')
   .replace('export default()=>', 'return (inp)=>').replace('{scene(p)}', '{h(F,{},...[].concat(scene(p)))}');
 if (!player.includes('inp.s||0') || !player.includes('if(!(s.pl||s.p<s.t))return') || !player.includes('rich(l,18)') || !player.includes('scene(p)))')) throw new Error('cal.js: the player changed, a patch did not match');
-exports.PRELUDE = 'const SIGN=' + JSON.stringify(SIGN) + ';' + tex + 'window.CAL=function(CAPS,BODY,make){const Y0=30+Math.max(...CAPS.map(c=>c.length))*24;' + core.HEAD + LIB + 'const scene=make(L);' + player + '};';
+exports.PRELUDE = '(()=>{const SIGN=' + JSON.stringify(SIGN) + ';' + tex + 'window.CAL=function(CAPS,BODY,make){const Y0=30+Math.max(...CAPS.map(c=>c.length))*24;' + core.HEAD + LIB + 'const scene=make(L);' + player + '};})();';
 // captions: cut into lines of about 76 letters, never inside $...$
 exports.wrap = s => { s = s.replace(/\$[^$]*\$/g, tex); const w = s.match(/(?:\$[^$]*\$|[^\s$]+)+/g), out = []; let cur = '', n = 0; const len = t => t.replace(/[$^_{}*]/g, '').length;
   for (const t of w) { if (cur && n + 1 + len(t) > 78) { out.push(cur); cur = t; n = len(t); } else { cur = cur ? cur + ' ' + t : t; n += (n ? 1 : 0) + len(t); } } out.push(cur); return out; };

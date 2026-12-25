@@ -25,5 +25,9 @@ for (const u of units) {
     if (found.size) { bad++; console.log('FAIL', id, [...found].slice(0, 4).join(' | ')); }
   }
 }
+{ // the app loads the units one after the other into the same page: no name may be declared twice
+  const win = { React }; win.window = win; const ctx = vm.createContext(Object.assign(win, { console, performance, Math }));
+  try { for (const u of units) vm.runInContext(fs.readFileSync(path.join(dir, `u${u}.js`), 'utf8'), ctx); } catch (e) { bad++; console.log('FAIL two units on one page:', e.message); }
+}
 if (still.length) console.log(`same picture as the step before, please look (${still.length}): ${still.join(', ')}`);
 console.log(`animdraw: ${n} animations drawn at every step, ${bad} with findings`); process.exit(bad || !n ? 1 : 0);

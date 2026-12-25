@@ -237,7 +237,7 @@ All questions have the same form: the interval, with $<$ or $\le$ at each end. G
 
 @anim ud6l13_ends | **Watch it move: the same border, three verdicts.** | At the end x = 4 the partial sums for bₙ = 1, 1/n and 1/n²: straight up, slowly up, level
 
-!! never forget the ends. | Without Step 3 you only have the open interval. There are four combinations, and all four are among the choices.
+!! never forget the ends. | Without Step 4 you only have the open interval. There are four combinations, and all four are among the choices.
 
 ?? $\sum\frac{(x-4)^n}{2^n\sqrt n}$?
 => $\lvert x-4\rvert<2$. $x=6$: $\sum\frac{1}{\sqrt n}$, out. $x=2$: $\sum\frac{(-1)^n}{\sqrt n}$, in. $2\le x<6$.
