@@ -1,7 +1,8 @@
-// Offline unit packs: each lesson's videos (with captions, transcript and resume), the unit's
-// review articles and practice quizzes. A pack is one .zip file made by build/media/mkpack.py.
-// It reaches the iPad by "Import a pack file" (the file is read straight from the zip, every file is
-// checked against its SHA-256, then kept in the "precalc-media" cache) or, when a website serves
+// Offline packs: each lesson's videos (with captions, transcript and resume), the unit's review
+// articles and practice quizzes. A pack is one .zip file: a unit (build/media/mkpack.py) or a whole
+// course, which is all its units in one zip (build/media/mkcourse.py).
+// It reaches the iPad by "Import a pack file" (each file is read straight out of the zip, checked
+// against its SHA-256, then kept in the "precalc-media" cache) or, when a website serves
 // media/u<N>/, by "Download". Nothing here needs the network once a pack is saved.
 (function () {
   'use strict';
@@ -17,6 +18,14 @@
   const clock = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const MB = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB';
   const canStore = () => !App.inClaude && !!window.caches;
+  // “Calculus 1” when these are all units of the course, “2 units of Calculus 1”, or the unit's own name
+  function packName(ids) {
+    if (ids.length === 1) return uname(ids[0]);
+    return App.courses.map(c => {
+      const all = App.unitsOf(c.id), n = all.filter(u => ids.some(i => String(i) === String(u.n))).length;
+      return !n ? '' : n === all.length ? c.name : `${n} unit${n > 1 ? 's' : ''} of ${c.name}`;
+    }).filter(Boolean).join(' and ');
+  }
 
   // ---------- reading what is saved ----------
   Media.init = async function () {
@@ -49,21 +58,37 @@
   const mime = p => /\.mp4$/.test(p) ? 'video/mp4' : /\.vtt$/.test(p) ? 'text/vtt' : /\.jpg$/.test(p) ? 'image/jpeg' : /\.json$/.test(p) ? 'application/json' : 'text/html; charset=utf-8';
   const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
   // The zip's table of contents: name -> where its bytes start, and how many. Only stored (uncompressed) entries.
+  // Numbers over 4 GB (and with some programs over 2 GB) stand in the zip64 records.
   async function zipEntries(file) {
-    const tailLen = Math.min(file.size, 65557);
+    const big = (d, p) => d.getUint32(p, true) + d.getUint32(p + 4, true) * 4294967296, FULL = 0xffffffff;
+    const tailLen = Math.min(file.size, 65577);
     const tail = new DataView(await file.slice(file.size - tailLen).arrayBuffer());
     let e = -1;
     for (let i = tailLen - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { e = i; break; }
-    if (e < 0) throw new Error('this file is not a .zip pack');
-    const n = tail.getUint16(e + 10, true), cdSize = tail.getUint32(e + 12, true), cdOff = tail.getUint32(e + 16, true);
-    if (cdOff === 0xffffffff || n === 0xffff) throw new Error('this pack is too big for the app to read (zip64)');
+    if (e < 0) throw new Error('this file is not a .zip pack, or it was not copied completely');
+    let n = tail.getUint16(e + 10, true), cdSize = tail.getUint32(e + 12, true), cdOff = tail.getUint32(e + 16, true);
+    if (n === 0xffff || cdSize === FULL || cdOff === FULL) {
+      if (e < 20 || tail.getUint32(e - 20, true) !== 0x07064b50) throw new Error('the pack file is damaged (its end)');
+      const at = big(tail, e - 12), r = new DataView(await file.slice(at, at + 56).arrayBuffer());
+      if (r.byteLength < 56 || r.getUint32(0, true) !== 0x06064b50) throw new Error('the pack file is damaged (its end)');
+      n = big(r, 32); cdSize = big(r, 40); cdOff = big(r, 48);
+    }
     const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
     const dec = new TextDecoder(), out = new Map();
     let p = 0;
     for (let k = 0; k < n; k++) {
-      if (cd.getUint32(p, true) !== 0x02014b50) throw new Error('the pack file is damaged (table of contents)');
-      const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true);
-      const nl = cd.getUint16(p + 28, true), xl = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true), lho = cd.getUint32(p + 42, true);
+      if (p + 46 > cd.byteLength || cd.getUint32(p, true) !== 0x02014b50) throw new Error('the pack file is damaged (table of contents)');
+      const method = cd.getUint16(p + 10, true), nl = cd.getUint16(p + 28, true), xl = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true);
+      let csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), lho = cd.getUint32(p + 42, true);
+      if (csize === FULL || usize === FULL || lho === FULL)
+        for (let q = p + 46 + nl, end = q + xl; q + 4 <= end; q += 4 + cd.getUint16(q + 2, true)) {
+          if (cd.getUint16(q, true) !== 1) continue;
+          let x = q + 4;
+          if (usize === FULL) { usize = big(cd, x); x += 8; }
+          if (csize === FULL) { csize = big(cd, x); x += 8; }
+          if (lho === FULL) lho = big(cd, x);
+          break;
+        }
       const name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nl));
       out.set(name, { name, method, size: usize, csize, lho });
       p += 46 + nl + xl + cl;
@@ -75,62 +100,111 @@
     if (h.getUint32(0, true) !== 0x04034b50) throw new Error('the pack file is damaged at ' + ent.name);
     return ent.lho + 30 + h.getUint16(26, true) + h.getUint16(28, true);
   }
-  const job = Media.job = { running: false, done: 0, total: 0, bytes: 0, totalBytes: 0, unit: null, error: null, what: '' };
+  const job = Media.job = { running: false, looking: false, stop: false, done: 0, total: 0, bytes: 0, totalBytes: 0, wrote: 0, unit: null, units: [], step: 0, error: null, what: '' };
   function changed() { document.dispatchEvent(new CustomEvent('mediachange')); }
   async function spaceFor(bytes) {
     try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
-    if (!(navigator.storage && navigator.storage.estimate)) return;
+    if (!bytes || !(navigator.storage && navigator.storage.estimate)) return;
     const { usage, quota } = await navigator.storage.estimate();
     if (quota && quota - usage < bytes * 1.05)
       throw new Error(`not enough room: the pack needs ${MB(bytes)}, and this browser lets the app add about ${MB(Math.max(0, quota - usage))} more. Free some space on the iPad, then try again`);
   }
-  // Saves every file of a pack. get(path) returns its bytes. The index is written last, so a
-  // half-saved pack never counts as saved; files already saved with the same checksum are skipped.
-  async function savePack(index, get, what) {
-    const U = index.unit;
-    Object.assign(job, { running: true, done: 0, total: index.files.length, bytes: 0, totalBytes: index.bytes, unit: U, error: null, what }); changed();
-    const c = await caches.open(MEDIA);
-    await c.delete(key(U, 'index.json')); delete units[U];
-    const subtle = window.crypto && crypto.subtle;
-    const keep = new Set([key(U, 'index.json')]);
-    let t = 0;
-    for (const f of index.files) {
-      if (!f.path.startsWith(`media/u${U}/`) || f.path.includes('..')) throw new Error('unexpected file in pack: ' + f.path);
-      const k = abs(f.path); keep.add(k);
-      const old = await c.match(k);
-      if (!(old && old.headers.get('x-sha256') === f.sha256)) {
-        const buf = await get(f);
-        if (buf.byteLength !== f.size) throw new Error(`${f.path} has the wrong size in this copy of the pack`);
-        if (subtle && hex(await subtle.digest('SHA-256', buf)) !== f.sha256)
-          throw new Error(`${f.path} is damaged in this copy of the pack (its checksum differs). Copy the pack file to the iPad again`);
-        await c.put(k, new Response(buf, { headers: { 'Content-Type': mime(f.path), 'x-sha256': f.sha256 } }));
+  // A big pack takes minutes, and the iPad stops the app when it locks: keep the screen on meanwhile.
+  // Safari allows this only right after a tap, so the first request goes out with the tap on "Import a pack file…".
+  const wake = {
+    lock: null, want: false,
+    async on() {
+      wake.want = true;
+      if (wake.lock || !navigator.wakeLock || document.hidden) return;
+      try {
+        const l = await navigator.wakeLock.request('screen');
+        if (!wake.want || wake.lock) { l.release(); return; }
+        wake.lock = l; l.addEventListener('release', () => { if (wake.lock === l) wake.lock = null; });
+      } catch (e) {}
+    },
+    off() { wake.want = false; const l = wake.lock; wake.lock = null; if (l) l.release().catch(() => {}); }
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && wake.want) wake.on(); });
+  const sameFiles = (a, b) => !!a && a.files.length === b.files.length && a.files.every((f, i) => f.path === b.files[i].path && f.sha256 === b.files[i].sha256);
+  // Saves the packs of one or more units, unit by unit. get(file) returns its bytes as a blob. A unit's index is written after
+  // all its files, so a half-saved unit never counts as saved. Files already saved with the same checksum are skipped:
+  // an import that was interrupted goes on where it stopped, and a newer pack writes only what changed.
+  async function savePacks(packs, get, what) {
+    const sum = f => packs.reduce((a, ix) => a + f(ix), 0), subtle = window.crypto && crypto.subtle;
+    Object.assign(job, { running: true, looking: true, stop: false, done: 0, total: sum(ix => ix.files.length), bytes: 0, totalBytes: sum(ix => ix.bytes), wrote: 0, units: packs.map(ix => ix.unit), unit: packs[0].unit, step: 0, error: null, what }); changed();
+    const c = await caches.open(MEDIA), saved = new Set();
+    let need = 0, t = 0;
+    for (const ix of packs) {
+      const done = sameFiles(units[ix.unit], ix);
+      for (const f of ix.files) {
+        if (!f.path.startsWith(`media/u${ix.unit}/`) || f.path.includes('..')) throw new Error('unexpected file in pack: ' + f.path);
+        if (done) continue;
+        const old = await c.match(abs(f.path));
+        if (old && old.headers.get('x-sha256') === f.sha256) saved.add(f.path); else need += f.size;
       }
-      job.done++; job.bytes += f.size;
-      if (Date.now() - t > 400) { t = Date.now(); changed(); }
     }
-    for (const req of await c.keys()) if (req.url.includes(`/media/u${U}/`) && !keep.has(req.url)) await c.delete(req);
-    await c.put(key(U, 'index.json'), new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } }));
-    units[U] = index;
+    await spaceFor(need);
+    job.looking = false;
+    for (const ix of packs) {
+      const U = ix.unit, done = sameFiles(units[U], ix);
+      job.unit = U; job.step++;
+      if (done) { job.done += ix.files.length; job.bytes += ix.bytes; }
+      else {
+        await c.delete(key(U, 'index.json')); delete units[U];
+        const keep = new Set([key(U, 'index.json')]);
+        for (const f of ix.files) {
+          if (job.stop) throw new Error('stopped');
+          const k = abs(f.path); keep.add(k);
+          if (!saved.has(f.path)) {
+            // The bytes are read only for the check and given back at once; what is saved is the blob, which the browser reads
+            // from the file itself. A video can have 150 MB, and the iPad closes a page that holds several of them in memory.
+            const blob = await get(f);
+            if (blob.size !== f.size) throw new Error(`${f.path} has the wrong size in this copy of the pack`);
+            if (subtle) {
+              const buf = await blob.arrayBuffer(), sum = hex(await subtle.digest('SHA-256', buf));
+              if (buf.transfer) buf.transfer(0);
+              if (sum !== f.sha256) throw new Error(`${f.path} is damaged in this copy of the pack (its checksum differs). Copy the pack file to the iPad again`);
+            }
+            await c.put(k, new Response(blob, { headers: { 'Content-Type': mime(f.path), 'x-sha256': f.sha256 } }));
+            job.wrote += f.size;
+          }
+          job.done++; job.bytes += f.size;
+          if (Date.now() - t > 400) { t = Date.now(); changed(); }
+        }
+        for (const req of await c.keys()) if (req.url.includes(`/media/u${U}/`) && !keep.has(req.url)) await c.delete(req);
+      }
+      if (!done || JSON.stringify(units[U]) !== JSON.stringify(ix)) await c.put(key(U, 'index.json'), new Response(JSON.stringify(ix), { headers: { 'Content-Type': 'application/json' } }));
+      units[U] = ix; changed();
+    }
     if (!subtle) toast('Saved. (This browser could not double-check the files: only their sizes were checked.)', 6000);
   }
+  const place = id => App.course.units.findIndex(u => String(u.n) === String(id));
   Media.importFile = async function (file) {
     if (job.running) return;
+    Object.assign(job, { running: true, looking: true, stop: false, error: null, units: [], what: 'Importing' }); changed(); wake.on();
     try {
-      const z = await zipEntries(file);
-      const ie = [...z.values()].find(e => /^media\/u[a-z]?\d+\/index\.json$/.test(e.name));
-      if (!ie) throw new Error('this .zip is not a pack for this app (it has no media/u<N>/index.json)');
+      const z = await zipEntries(file), packs = [];
+      for (const e of z.values()) {
+        if (!/^media\/u[a-z]?\d+\/index\.json$/.test(e.name)) continue;
+        const s = await entryStart(file, e);
+        packs.push(JSON.parse(await file.slice(s, s + e.size).text()));
+      }
+      if (!packs.length) throw new Error('this .zip is not a pack for this app (it has no media/u<N>/index.json)');
       for (const e of z.values()) if (e.method !== 0 || e.csize !== e.size) throw new Error('the pack was compressed after it was made (' + e.name + '). Use the original pack file');
-      const is = await entryStart(file, ie);
-      const index = JSON.parse(await file.slice(is, is + ie.size).text());
-      await spaceFor(index.bytes);
-      await savePack(index, async f => {
+      if (packs.some(ix => place(ix.unit) < 0)) throw new Error('the pack has units that this version of the app does not know yet. Open the app once with internet, so that it updates itself, then import the pack again');
+      packs.sort((a, b) => place(a.unit) - place(b.unit));
+      const ids = packs.map(ix => ix.unit);
+      store.set('packopen', { file: file.name, units: ids });
+      await savePacks(packs, async f => {
         const e = z.get(f.path); if (!e) throw new Error('the pack is missing ' + f.path);
         const s = await entryStart(file, e);
-        return file.slice(s, s + e.size).arrayBuffer();
+        return file.slice(s, s + e.size);
       }, 'Importing');
-      job.running = false; changed();
-      toast(`${uname(index.unit)} pack saved: ${Object.keys(index.videos).length} videos and ${index.resources.length} quizzes and reviews.`, 5000);
-    } catch (e) { job.running = false; job.error = e.message; changed(); }
+      store.set('packopen', null);
+      const n = f => packs.reduce((a, ix) => a + f(ix), 0);
+      toast(`${packName(ids)} saved on this device: ${n(ix => Object.keys(ix.videos).length)} videos and ${n(ix => ix.resources.length)} quizzes and reviews.`, 6000);
+    } catch (e) { job.error = job.stop ? null : e.message; } // stopped: the card says how to go on
+    job.running = job.looking = false; wake.off(); changed();
   };
   // a website copy of the pack (media/u<N>/ next to the app), when there is one: files.json lists it under "packs"
   let served = null;
@@ -148,55 +222,78 @@
     try {
       const index = await Media.serverPack(u);
       if (!index) throw new Error('the website has no pack for ' + uname(u) + ', or there is no internet connection');
-      await spaceFor(index.bytes);
-      await savePack(index, async f => {
+      await savePacks([index], async f => {
         const r = await fetch(f.path + '?fresh=' + f.sha256.slice(0, 12), { cache: 'no-store' });
         if (!r.ok) throw new Error(f.path + ': ' + r.status);
-        return r.arrayBuffer();
+        return r.blob();
       }, 'Downloading');
       job.running = false; changed(); toast(`${uname(u)}: videos saved for offline.`, 4000);
-    } catch (e) { job.running = false; job.error = e.message; changed(); }
+    } catch (e) { job.running = job.looking = false; job.error = job.stop ? null : e.message; changed(); }
   };
-  Media.remove = async function (u) {
+  Media.remove = async function (ids) {
+    ids = [].concat(ids);
     const c = await caches.open(MEDIA);
-    for (const req of await c.keys()) if (req.url.includes(`/media/u${u}/`)) await c.delete(req);
-    delete units[u]; changed(); toast(`${uname(u)} pack removed from this device.`);
+    for (const u of ids) await c.delete(key(u, 'index.json')); // first, so that a half-removed unit doesn't count as saved
+    for (const req of await c.keys()) if (ids.some(u => req.url.includes(`/media/u${u}/`))) await c.delete(req);
+    const name = packName(ids); ids.forEach(u => delete units[u]); changed(); toast(`${name} removed from this device.`);
+  };
+  // the units of an import that was interrupted, or null
+  Media.unfinished = function () {
+    const o = store.get('packopen', null);
+    return o && !job.running && o.units.some(u => !units[u]) ? o : null;
   };
 
   // ---------- the "videos and quizzes for offline" card (home page) ----------
+  const open = new Set(); // courses whose list of units is unfolded
   Media.card = function () {
     const box = el('div', { class: 'notice packcard', id: 'packcard' });
     if (!canStore()) return null;
     box.append(el('b', {}, 'Videos, quizzes and reviews for offline'));
     const list = el('div', { class: 'packs' });
-    const have = Object.values(units);
-    if (!have.length) list.append(el('div', {}, 'No unit pack on this device yet.'));
-    have.forEach(ix => {
-      const u = App.unit(ix.unit);
+    const remover = (bytes, ids) => {
       let armed = false;
       const rm = el('button', { class: 'btn small', onclick: () => {
-        if (!armed) { armed = true; rm.textContent = `Tap again to remove (frees ${MB(ix.bytes)})`; return; }
-        Media.remove(ix.unit);
+        if (!armed) { armed = true; rm.textContent = `Tap again to remove (frees ${MB(bytes)})`; return; }
+        Media.remove(ids);
       } }, 'Remove');
-      list.append(el('div', { class: 'packrow' }, el('span', { class: 'ok' }, '✓'),
-        el('a', { href: `#/unit/${ix.unit}` }, `${uname(ix.unit)}: ${u ? u.title : ix.title}`),
-        el('small', {}, `${Object.keys(ix.videos).length} videos, ${ix.resources.length} quizzes and reviews · ${MB(ix.bytes)}`), rm));
+      return rm;
+    };
+    const has = ixs => `${ixs.reduce((a, ix) => a + Object.keys(ix.videos).length, 0)} videos, ${ixs.reduce((a, ix) => a + ix.resources.length, 0)} quizzes and reviews · ${MB(ixs.reduce((a, ix) => a + ix.bytes, 0))}`;
+    if (!Object.keys(units).length) list.append(el('div', {}, 'No pack on this device yet. One pack holds a whole course.'));
+    App.courses.forEach(c => {
+      const all = App.unitsOf(c.id), got = all.filter(u => units[u.n]).map(u => units[u.n]);
+      if (!got.length) return;
+      const d = el('details', { class: 'packunits', ontoggle: () => { open[d.open ? 'add' : 'delete'](c.id); } }, el('summary', {}, 'Units'),
+        ...got.map(ix => el('div', { class: 'packrow' }, el('a', { href: `#/unit/${ix.unit}` }, `Unit ${App.unit(ix.unit).no}: ${App.unit(ix.unit).title}`), el('small', {}, has([ix])), job.running ? null : remover(ix.bytes, ix.unit))));
+      d.open = open.has(c.id);
+      list.append(el('div', { class: 'packrow course' }, el('span', { class: 'ok' }, got.length === all.length ? '✓' : '◐'),
+        el('b', {}, `${c.name}: ` + (got.length === all.length ? `all ${all.length} units` : `${got.length} of ${all.length} units`)),
+        el('small', {}, has(got)), job.running ? null : remover(got.reduce((a, ix) => a + ix.bytes, 0), got.map(ix => ix.unit))), d);
     });
     box.append(list);
     if (job.running) {
       const pct = job.totalBytes ? Math.round(100 * job.bytes / job.totalBytes) : 0;
       box.append(el('div', { class: 'prog' }, el('div', { style: `width:${pct}%` })),
-        el('div', { class: 'crumb' }, `${job.what} ${uname(job.unit)}: ${job.done} of ${job.total} files (${MB(job.bytes)} of ${MB(job.totalBytes)}). Keep the app open until it finishes.`));
+        el('div', { class: 'crumb', id: 'packnow' }, job.looking ? 'Looking at the pack and at what is already saved…'
+          : `${job.what} ${packName(job.units)}: ` + (job.units.length > 1 ? `unit ${job.step} of ${job.units.length}, ` : '') + `${job.done} of ${job.total} files (${MB(job.bytes)} of ${MB(job.totalBytes)}).`),
+        el('div', { class: 'crumb' }, 'Keep the app open until it finishes. ' + (wake.lock ? 'The screen stays on by itself.' : 'Touch the screen now and then, so that the iPad doesn’t lock.')),
+        el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: () => { job.stop = true; } }, 'Stop (you can go on later)')));
     } else {
       if (job.error) box.append(el('div', { class: 'err' }, 'Not saved: ' + job.error + '.'));
-      const input = el('input', { type: 'file', class: 'hidden', onchange: () => { if (input.files[0]) Media.importFile(input.files[0]); input.value = ''; } });
-      box.append(el('div', { class: 'row' }, input, el('button', { class: 'btn small primary', onclick: () => input.click() }, 'Import a pack file…'), el('span', { class: 'dl' })));
-      box.append(el('details', { class: 'help' }, el('summary', {}, 'How to put a pack on the iPad'),
+      const left = Media.unfinished();
+      if (left) box.append(el('div', { id: 'packopen' }, `${packName(left.units)} is not finished: ${left.units.filter(u => units[u]).length} of ${left.units.length} unit${left.units.length > 1 ? 's are' : ' is'} saved. `,
+        job.error ? 'Solve that first, then import the pack again; it goes on where it stopped. ' : `Import the same file again (${left.file}), and it goes on where it stopped. `,
+        el('button', { class: 'btn small', onclick: async () => { store.set('packopen', null); job.error = null; await Media.remove(left.units.filter(u => !units[u])); } }, 'Don’t finish it')));
+      const input = el('input', { type: 'file', class: 'hidden', onchange: () => { if (input.files[0]) Media.importFile(input.files[0]); input.value = ''; }, oncancel: () => wake.off() });
+      box.append(el('div', { class: 'row' }, input, el('button', { class: 'btn small primary', onclick: () => { wake.on(); input.click(); } }, 'Import a pack file…'), el('span', { class: 'dl' })));
+      box.append(el('details', { class: 'help' }, el('summary', {}, 'How to put a course on the iPad'),
         el('ol', {},
-          el('li', {}, 'Copy the pack file (for example unit2-pack.zip) to the iPad: into iCloud Drive, OneDrive or Google Drive, or with a cable into “On My iPad” in the Files app.'),
+          el('li', {}, 'Copy the course pack (for example calculus-1-pack.zip) to the iPad: with a cable into “On My iPad” in the Files app, or through iCloud Drive, OneDrive or Google Drive. A course is 2 to 3 GB. While it is being saved, up to three times that is needed: the file, the copy that iPadOS makes for the app, and what the app saves.'),
           el('li', {}, 'Open this app from its Home Screen icon (Safari and the Home Screen app keep separate storage).'),
-          el('li', {}, 'Tap “Import a pack file…” and pick the file. Pick the .zip itself; don’t unzip it.'),
-          el('li', {}, 'Wait for the bar to finish (about a minute for 400 MB). After that the videos, captions, transcripts, quizzes and reviews work with no internet. You can delete the copy in Files afterwards.'))));
+          el('li', {}, 'Tap “Import a pack file…” and pick the .zip itself; don’t unzip it. iPadOS copies the file first, so it can take a while until the bar appears.'),
+          el('li', {}, 'Leave the app open until the bar is full. A whole course takes several minutes. If it is interrupted, import the same file again: what is saved stays, and it goes on from there.'),
+          el('li', {}, 'Then the videos, captions, transcripts, quizzes and reviews work with no internet. Delete the copy in Files, and close the app once (swipe it away) so that iPadOS deletes its own copy too.')),
+        el('p', { class: 'crumb' }, 'Packs of a single unit work the same way.')));
       // offer a website copy, if this site has one
       Media.servedPacks().then(list => list.forEach(n => {
         const u = App.unit(n);
@@ -382,7 +479,7 @@
     if (!rs.length) return;
     const here = rs.filter(r => r.attach === l.key), more = rs.filter(r => r.attach !== l.key);
     body.append(el('h3', { class: 'sec' }, 'Offline quizzes and reviews'),
-      el('p', { class: 'crumb' }, 'These are saved on this device (unit pack): they work with no internet. Write your work with the pen, then check.'));
+      el('p', { class: 'crumb' }, 'These are saved on this device: they work with no internet. Write your work with the pen, then check.'));
     const row = r => el('div', { class: 'item' },
       el('span', { class: 'tag ' + (r.kind === 'quiz' ? 'quiz' : 'rev') }, r.kind === 'quiz' ? 'Quiz' : 'Review'),
       el('span', { style: 'flex:1' }, r.title, el('small', { class: 'sub' }, r.kind === 'quiz' || r.questions ? scoreText(l.unit.n, r) : 'reference')),
@@ -401,7 +498,7 @@
     const ix = units[u], r = ix && ix.resources.find(x => x.id === id);
     const unit = App.unit(u);
     document.getElementById('title').textContent = r ? r.title : 'Not found';
-    if (!r) { p.append(el('div', { class: 'notice' }, `This page is part of a pack (${uname(u)}) that is not saved on this device. Import it from the home page.`)); return; }
+    if (!r) { p.append(el('div', { class: 'notice' }, `This page is part of the course pack (${uname(u)}), which is not saved on this device. Import it from the home page.`)); return; }
     const lesson = App.lessons.find(x => x.key === r.attach);
     p.append(el('div', { class: 'crumb' }, el('a', { href: `#/unit/${u}` }, `${uname(u)}: ${unit.title}`), ' · ', r.kind === 'quiz' ? 'Practice quiz' : 'Review article'),
       el('h1', {}, r.title), r.subtitle ? el('p', { class: 'subtitle' }, r.subtitle) : '');
@@ -473,7 +570,7 @@
     const ix = units[u];
     document.getElementById('title').textContent = `${uname(u)}: ${unit.title}`;
     p.append(el('div', { class: 'crumb' }, el('a', { href: '#/' }, 'Course map')), el('h1', {}, `${uname(u)}: ${unit.title}`));
-    if (!ix) { p.append(el('div', { class: 'notice' }, `The pack of this unit is not on this device. Import it from the home page to watch the videos and take the quizzes offline.`)); return; }
+    if (!ix) { p.append(el('div', { class: 'notice' }, `This unit’s videos and quizzes are not on this device. Import the course pack from the home page to have them offline.`)); return; }
     const vids = unit.lessons.flatMap(l => l.items.filter(i => i.kind === 'video').map(v => ({ ...v, l })));
     const watched = vids.filter(v => store.get('vdone:' + v.yt, false)).length;
     p.append(el('p', { class: 'subtitle' }, `Saved on this device: ${Object.keys(ix.videos).length} videos with captions and transcripts, ${ix.resources.length} quizzes and reviews. You have watched ${watched} of ${vids.length} videos.`));

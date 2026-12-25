@@ -104,7 +104,7 @@
     const p = $('#page'); p.innerHTML = '';
     const last = store.get('lastLesson', null);
     p.append(el('h1', {}, App.courseNames()),
-      el('p', { class: 'subtitle' }, 'Every unit and lesson in Khan Academy order. Each lesson has your from-scratch guide and animations (they work offline), its Khan Academy videos and the practice on Khan Academy. A unit pack saves that unit’s videos, quizzes and reviews on this device too.'));
+      el('p', { class: 'subtitle' }, 'Every unit and lesson in Khan Academy order. Each lesson has your from-scratch guide and animations (they work offline), its Khan Academy videos and the practice on Khan Academy. A course pack saves all videos, quizzes and reviews of a course on this device too.'));
     if (last) {
       const l = App.lessons.find(x => x.key === last);
       if (l) p.append(el('p', {}, el('a', { class: 'btn primary', href: `#/lesson/${l.key}` }, `Continue: ${App.unitName(l.unit)}, lesson ${l.n}, ${l.title}`)));

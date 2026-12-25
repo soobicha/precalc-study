@@ -74,7 +74,7 @@
       box.append(el('h2', {}, 'How you know that you have it'), el('p', {}, 'You have it when ' + p.done), el('p', { class: 'crumb' }, 'Practice sets: go on with 80% or more. With less, open the step of the guide again and try the set once more tomorrow.'));
       const after = [...p.quiz, laterItem(p)];
       box.append(el('h2', {}, 'Afterwards'), el('div', { class: 'prows' }, ...after.map(it => row(l, it, draw))));
-      if (p.quiz.length && !(window.Media && Media.has(l.unit.n))) box.append(el('p', { class: 'crumb' }, App.inClaude ? 'The quizzes are in the unit packs, which only the website version can open. Khan Academy has its own quizzes for this unit, too.' : `The quizzes are in the pack of this unit (import it on the home page). Khan Academy has its own quizzes for this unit, too.`));
+      if (p.quiz.length && !(window.Media && Media.has(l.unit.n))) box.append(el('p', { class: 'crumb' }, App.inClaude ? 'The quizzes are in the course packs, which only the website version can open. Khan Academy has its own quizzes for this unit, too.' : `The quizzes are in the course pack (import it on the home page). Khan Academy has its own quizzes for this unit, too.`));
       box.append(el('div', { class: 'pbtns', 'data-noink': '' },
         el('button', { class: 'btn small', onclick: () => { mark(l.key, 'all', !allDone(l.key)); draw(); } }, allDone(l.key) ? 'Take back “whole lesson done”' : '✓ Mark the whole lesson as done'),
         el('a', { class: 'btn small', href: `#/plan/${l.unit.n}` }, `Plan and timetable of unit ${l.unit.no}`)));

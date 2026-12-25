@@ -9,6 +9,21 @@ A('um1l1_views', 350, [
 ], L => { const G = L.graph({ x: [-3.2, 3.2], y: [-3.2, 3.2], at: [420, 10, 250, 250], sx: 1, sy: 1 }), S = SPACE(L, { x: [-3, 3], y: [-3, 3], z: [0, 9], at: [10, 0, 360, 280], tilt: 22 });
   return p => { const a = L.ease(Math.min(1, p)), b = L.ease(Math.max(0, Math.min(1, p - 1))), z = 4 * (1 - b); return [S.draw([S.floor(), S.surf(BOWL, { n: 18, op: p > 1 ? 0.35 : 0.8 }), a > 0 ? S.face([[-2.9, -2.9, 4], [2.9, -2.9, 4], [2.9, 2.9, 4], [-2.9, 2.9, 4]], L.ORANGE, 0.28 * a * (1 - b)) : null, a > 0 ? S.cur(CIR(2, z), 0, TAU, L.RED, 4 * a, { lift: 3 }) : null]), G.axes(),
     L.show(p, 2, LEVELS(L, G, BOWL, [-3.2, 3.2], [-3.2, 3.2], [4], { c: L.RED, w: 3 }), G.t(1.5, 1.6, '4', { size: 15, c: L.RED })), L.show(p, 3, LEVELS(L, G, BOWL, [-3.2, 3.2], [-3.2, 3.2], [1, 2, 6, 8], { c: L.BLUE }), ...[1, 2, 6, 8].map(k => G.t(Math.sqrt(k) * 0.707 + 0.08, Math.sqrt(k) * 0.707 + 0.12, String(k), { size: 14, c: L.BLUE, k })))]; }; });
+A('um1l1_point', 300, [
+  'Two numbers, $x = 3$ and $y = 2$, on two separate lines.',
+  'Together they are one point of the plane: 3 to the right, 2 up.',
+  'The function $f(x, y) = x^2 + y$ answers at this point: 9 + 2 = 11.',
+  'Move the point to (2, 3). The same two numbers, but another point: 4 + 3 = 7.',
+  'Move it to (−1, −1). The answer is 1 − 1 = 0.',
+], L => { const G = L.graph({ x: [-2.6, 4.6], y: [-2.6, 3.8], at: [350, 6, 300, 267], sx: 1, sy: 1, grid: 1 }), W = [[3, 2], [3, 2], [3, 2], [2, 3], [-1, -1]], X = v => 60 + (v + 2) * 38;
+  return p => { const i = Math.min(3, Math.floor(p)), t = L.ease(Math.min(1, p - i)), x = L.lerp(W[i][0], W[i + 1][0], t), y = L.lerp(W[i][1], W[i + 1][1], t), row = (h0, v, c, n) => [L.ln([X(-2.3), L.Y0 + h0], [X(4.5), L.Y0 + h0], L.AX, 1.5), ...[-2, -1, 0, 1, 2, 3, 4].map(k => L.t(X(k), L.Y0 + h0 + 22, String(k).replace('-', '−'), { size: 13, a: 'middle', c: L.T2, k: n + k })), L.dot([X(v), L.Y0 + h0], c, 7), L.t(20, L.Y0 + h0 + 5, '$' + n + '$', { size: 19, c })];
+    return [...row(50, x, L.RED, 'x'), ...row(125, y, L.GREEN, 'y'), L.show(p, 1, G.axes(), G.seg([0, 0], [x, 0], L.RED, 4), G.seg([x, 0], [x, y], L.GREEN, 4), G.pt(x, y, L.TX, null, { r: 7 })), L.show(p, 2, L.t(20, L.Y0 + 205, '$f(x, y) = x^2 + y$', { size: 19 }), L.t(20, L.Y0 + 240, 'answer: ' + L.num(x * x + y, p % 1 < 0.02 || p % 1 > 0.98 ? 0 : 1), { size: 22, b: 1, c: L.BLUE }))]; }; });
+A('um1l1_two', 330, [
+  'The function $(−y, x)$ at the point (2, 1): the output is (−1, 2).',
+  'Left: draw the output as an arrow that starts at the point. Right: let the point travel to (−1, 2).',
+  'Left: an arrow at every point, a vector field. Right: every point travels, a quarter turn.',
+], L => { const g = x0 => L.graph({ x: [-3.3, 3.3], y: [-3.3, 3.3], at: [x0, 26, 270, 270], sx: 1, sy: 1 }), G1 = g(20), G2 = g(370); return p => { const a = L.ease(Math.min(1, p)), b = L.ease(Math.max(0, Math.min(1, p - 1))), w = a * Math.PI / 2, u = b * Math.PI / 2, rot = v => (x, y) => [x * Math.cos(v) - y * Math.sin(v), x * Math.sin(v) + y * Math.cos(v)], P = rot(w)(2, 1);
+  return [L.t(155, L.Y0 + 10, 'as a vector field', { size: 16, a: 'middle', c: L.T2 }), L.t(505, L.Y0 + 10, 'as a movement', { size: 16, a: 'middle', c: L.T2 }), G1.axes(), G2.axes(), b > 0 ? FIELD(L, G1, (x, y) => [-y, x], [-3, 3], [-3, 3], 7, { grow: b, k: 0.95 }) : null, a > 0 ? G1.arr([2, 1], [2 - a, 1 + 2 * a], L.RED, 3.4) : null, G1.pt(2, 1, L.TX, '(2, 1)', { dx: 8, dy: 18 }), GRID(L, G2, rot(p > 1 ? u : 0), [-2, 2], [-2, 2], { n: 4, op: p > 1 ? 0.8 : 0.25 }), G2.pt(2, 1, L.T2, '(2, 1)', { dx: 8, dy: 18 }), G2.pt(P[0], P[1], L.RED, a > 0.98 ? '(−1, 2)' : null, { dx: -20, dy: -14, r: 7 })]; }; });
 // ---------- 1.2 vectors and matrices ----------
 A('um1l2_dot', 285, [
   'Arrow $a$ has length 2, arrow $b$ has length 3. Both point to the right: $a · b = 2 · 3 = 6$.',

@@ -47,7 +47,7 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
   try {
     await p.goto(BASE); await p.waitForTimeout(1200);
     ok(await until(() => App.offline.total && App.offline.done === App.offline.total, 120000), 'the app saves itself for offline first');
-    ok(await p.locator('#packcard').count() === 1, 'home shows the unit pack card');
+    ok(await p.locator('#packcard').count() === 1, 'home shows the pack card');
     // import the damaged copy first: nothing may count as saved
     await p.setInputFiles('#packcard input[type=file]', W + '/bad.zip');
     const e1 = await until(() => !Media.job.running && Media.job.error);
@@ -245,9 +245,9 @@ const bad = Buffer.from(fs.readFileSync(W + '/pack.zip')); bad[5000] ^= 0xff; fs
     // so that one request may fail here: a race of this test, not of the app
     switching = true; await Promise.all([net(false), ctx.setOffline(false)]); await p.waitForTimeout(300); switching = false;
     await p.goto(BASE); await p.waitForTimeout(800);
-    const rm = p.locator('#packcard .packrow button', { hasText: 'Remove' });
-    await rm.click(); ok(/Tap again/.test(await p.locator('#packcard .packrow button').textContent()), 'remove asks for a second tap');
-    await p.locator('#packcard .packrow button').click();
+    const rm = p.locator('#packcard .packrow.course button');
+    await rm.click(); ok(/Tap again/.test(await rm.textContent()), 'remove asks for a second tap');
+    await rm.click();
     ok(await until(async () => !Media.has(2) && (await (await caches.open('precalc-media')).keys()).length === 0), 'remove deletes every file of the pack');
     ok(!errs.length, 'no page errors', errs);
   } catch (e) { ok(false, 'test crashed: ' + e.stack); }
