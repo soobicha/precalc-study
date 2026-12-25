@@ -1,0 +1,60 @@
+@m3-1
+read: every word, 2026-12-25
+V1 What is a tangent plane = S1 tangent line height slope curve; S1 plane two directions; S4 choose the place height forced on you; S5 plane travels over the hill
+V2 Controlling a plane in space = S2 wall cut straight line same slope everywhere constants; S2 something without x plus a number; S3 plane through the point parentheses are 0; S3 two knobs infinitely many planes; S3 expand no longer see the point
+V3 Computing a tangent plane = S4 place height same slopes five numbers; S4 cut the hill with the wall curve tangent line; S5 recipe height slopes plug in place check; S4 number says place height slope walk
+P1 Finding tangent planes = S6 explicit fill in the blanks; S6 multiple choice signs parentheses; S9 implicit fill in the blanks scale halve; S9 multiple choice coefficients
+V4 Local linearization = S10 local one place linearization complicated replaced linear; S10 vectors gradient dot step; S10 100 inputs bold letters; S2 linear only multiplied by a number no squares roots; S12 speed no formula only measurements
+P2 Tangent planes = S1 touch not a good definition; S2 constant slopes affine linear; S3 point slopes knobs; S5 angle roots leave as they are
+P3 Local linearization = S10 simplest function same value same partial derivatives; S10 input plane without a graph contour map; S10 three inputs value gradient; S11 estimate root chain rule twice value slope step; S12 measurements backwards inverse question solve; S12 thousands of times per second
+
+@m3-2
+read: every word, 2026-12-25
+V1 What do quadratic approximations look like = S2 level plane tangent plane bent surface small step larger; S4 cut in any direction parabola upward downward; S3 six numbers constants you can tweak; S7 move the point hugs another place
+V2 Quadratic approximation formula, part 1 = S5 steps new terms are 0 height stays right; S5 slopes are 0 don't spoil; S2 height slopes second derivatives the same; S3 two variables multiplied
+V3 Quadratic approximation formula, part 2 = S5 derive twice first by then by; S5 without a half mixed; S5 six derivatives numbers at the point; S1 half the second derivative step squared
+V4 Quadratic approximation example = S6 table first six numbers apart; S6 test exact tangent plane; S5 halves forgotten at first added later; S2 computer add multiply faster; S8 far away goes wrong waves; S6 saddle; S3 order terms
+V5 The Hessian matrix = S9 second derivatives square table; S9 symmetric strange functions; S9 matrix of functions put in a point; S9 3 variables 100; S9 derive slopes by x and by y
+P1 The Hessian matrix = S10 function to the hessian four matrices choose; S10 missing entry mirror partner; S10 diagonal not enough information; Q6 hessian; Q8 hessian
+V6 Expressing a quadratic form with a matrix = S11 quadratic form nothing else; S11 order 1 dot product vector 100 variables; S11 both sides matrix; S11 matrix times column then row twice split halves; S11 three variables symmetric 6 chosen freely
+V7 Vector form of multivariable quadratic approximation = S12 gradient dot step; S12 factor half parentheses quadratic form matrix hessian; S12 one variable many variables compare; S11 transposed column laid on its side row; S12 billion
+P2 The Hessian = S9 one output; S9 matrix of functions point; S9 determinant word context; S9 first derivative gradient second matrix; S13 peak valley curving second derivative direction
+P3 Quadratic approximation = S2 order 0 level useless; S2 order 1; S3 order of a term number of variables multiplied; S4 bowl trough saddle pulled along a line; S5 height right slopes steps; S7 angle mixed term tangent plane; S12 half step hessian step parentheses; S13 programs few people by hand thinking
+
+@m3-3
+read: every word, 2026-12-25
+V1 Multivariable maxima and minima = S2 profit prices wages cost function wrong digit wrote by hand; S2 input point directly below the peak; S3 tangent plane slope direction goes up; S3 both slopes same point; S2 local global neighbors Everest; S3 gradient zero vector bold one line; S3 candidates check job
+P1 Find critical points of multivariable functions = S5 none slope number; S5 polynomials constant no role; S5 sine cosine infinitely many whole number; S5 three variables; S5 choices put them in; Q2 critical points; Q7 critical points
+V2 Saddle points = S6 both slopes level ground origin; S6 chop wall x-direction smile minimum; S6 frown maximum directions disagree neither; S6 one variable can't happen; S6 horse saddle; S8 tell the kinds apart without a picture
+P2 Visual zero gradient = S7 how many points drawn part; S7 tilted plane; S7 bump bowl saddle; S7 gutter infinitely many; S7 calculate formula outside; Q12 picture gradient
+V3 Warm up to the second partial derivative test = S1 flat second derivative concave down peak; S1 second derivative 0 tells you nothing; S8 three critical points height curves along each axis; S8 x thinks y thinks agree disagree; S8 tempting to stop not enough; S9 mixed term
+V4 Second partial derivative test = S9 both say minimum saddle knob; S9 change happens gutter; S10 negative saddle positive local minimum maximum; S10 says nothing 0; S10 knob finds change determinant
+V5 Second partial derivative test intuition = S11 product axes agree sign; S11 subtract square negative; S11 hidden saddle diagonal axes notice nothing; S11 match agreement disagreement; S11 infinitely many directions three numbers; S11 full proof comes lesson
+V6 Second partial derivative test example, part 1 = S12 find classify exam question; S12 factor two branches; S12 put branch other equation; S4 product 0 factor or
+V7 Second partial derivative test example, part 2 = S12 classify kind height point; S12 sign counts not its size; S12 without looking at the surface; S13 four points saddle minimum maximum
+P3 Classifying critical points = S14 four choices point is given; S14 minimum maximum saddle; S14 inconclusive test question; S14 mixed derivative second derivative is 0; Q13 classify; Q14 classify
+
+@m3-4
+read: every word, 2026-12-25
+P1 Maxima, minima, and saddle points = S1 maximum point input output height; S1 circle radius inside distance; S1 ball hundred variables; S1 definition minimum; S2 jump corner smooth tangent; S2 hyperplane dimensions; S2 gradient 0 no peak flat spot saddle
+P2 Second partial derivative test = S3 square add subtract determinant Hessian; S3 saddle minimum maximum not enough information; S3 larger than a square positive; S4 always positive curving; Q11 saddle point
+P3 Reasoning behind second partial derivative test = S4 one variable square never negative approximation; S4 middle part gone quadratic form vector; S4 every step goes up down both signs flat; S5 parabola crosses quadratic formula root; S5 one line enough touches at 0; S5 complete the square determinant; S6 positive definite semidefinite; S6 eigenvalues more than two variables; S6 gap proof real analysis
+P4 Examples: Second partial derivative test = S7 long example slopes both 0; S7 cases classify kind volume; S7 symmetry swap saves calculation; S8 solve one equation put into the other check each pair; S8 computer real work; S8 subtract the equations look alike; S8 only the sign counts divide
+P5 Gradient descent = S9 fog downhill steepest; S9 symbols millions of variables number not a formula; S9 value at any point formula; S9 when do you stop; S9 maximum uphill; S10 step by hand; S11 small slow large explodes diverges converges; S12 start decides valley stuck global; S12 corners differentiable; S13 momentum velocity; S14 polynomial sine coefficients least squares integral; S11 steps never
+
+@m3-5
+read: every word, 2026-12-25
+V1 Constrained optimization introduction = S1 constrained optimization allowed; S1 lift ellipse graph path high points; S2 flat plane above contour lines; S2 cuts touches misses value reached; S2 largest value tangent constraint curve
+V2 Lagrange multipliers, using tangency to solve constrained optimization = S3 gradient perpendicular contour line; S3 value doesn't change along the line; S3 constraint curve contour line too; S3 parallel, not equal lengths; S4 two equations three unknowns constraint; S4 Lagrange multiplier Laplace
+V3 Finishing the intro lagrange multiplier example = S5 divide equations candidates compare; S5 four points; S6 cancel branch allowed; S5 maximum at two points; S7 recipe
+V4 Lagrange multiplier example, part 1 = S8 hours work budget prices; S8 use every dollar; S8 touches the line contour lines; S8 powers exponent gradients; S8 same stretched components
+V5 Lagrange multiplier example, part 2 = S9 fraction name; S9 multiply both sides roots gone; S9 divide two equations; S9 into constraint; S9 spend other ways worse
+V6 The Lagrangian = S10 packed into one function curly; S10 partial derivatives variable fixed number; S10 the constraint third; S10 computer program without constraint; S10 by hand nothing new
+V7 Meaning of the Lagrange multiplier = S11 best value depends derivative; S11 budget one more dollar tests; S11 compare with 1 more budget; Q14 profit advertising; Q2 maximum grows
+V8 Proof for the meaning of Lagrange multipliers = S12 chain rule best point moves; S12 Lagrangian and the best value same; S12 fourth variable directly; S12 three ways bring nothing; S12 one input four free inputs partial derivative; S12 numbers
+
+@m3-6
+read: every word, 2026-12-25
+P1 Lagrange multipliers, introduction = S1 slanted plane circle ring highest; S1 lines parallel slide touches; S1 no common point reached; S1 write with first then find; S2 one number as output goals; S2 same inputs fixed number; S2 more than one constraint multiplier; S3 gradient three components variable; S3 plus or minus books sign; S3 leave out critical points; S5 line goes through the top; S5 ellipse shrunk to a single point; Q12 correct Lagrangians
+P2 Lagrange multipliers, examples = S6 budget dollars letters staff; S6 derivatives system computer programs; S6 plan full thousands; S7 vector length 1 largest dot product; S7 same factor multiple; S7 divide by its length; S8 why write at all by hand blackboard theories
+P3 Interpretation of Lagrange multipliers = S9 solution changes when constraint changes star; S9 best value depends derivative; S9 shadow price economics; S9 one unit less costs; S10 professor student shorter; S10 equal at the solution; S10 four inputs chain rule; S10 first three terms; S10 only at the solution shortcut

@@ -1,13 +1,27 @@
 from numpy import *
-f=lambda x,y:2.4-.35*x*x-.25*y*y+.25*x; a,b=-.6,-.6; fx=-.7*a+.25; fy=-.5*b; L_=lambda x,y:f(a,b)+fx*(x-a)+fy*(y-b)
-s=S3((-2,2),(-2,2),(0,3.6),None,ticks=False,view=(-140,26)).surf(f,n=30,al=.8); q=[(a+i,b+j,L_(a+i,b+j)) for i,j in((-1.1,-1.1),(1.1,-1.1),(1.1,1.1),(-1.1,1.1))]
-s.face3(q,fc=O,ec=O,lw=1.4,al=.35).seg3((a-1.1,b,L_(a-1.1,b)),(a+1.1,b,L_(a+1.1,b)),R,3,lift=9).seg3((a,b-1.1,L_(a,b-1.1)),(a,b+1.1,L_(a,b+1.1)),G,3,lift=9).pt(a,b,f(a,b),None,lift=10).t3(a+1.3,b,L_(a+1.3,b)+.12,'$f_x$',c=R,fs=17).t3(a,b+1.35,L_(a,b+1.35)+.15,'$f_y$',c=G,fs=17)
-fig(1,'plane','The plane has the height and both slopes of the surface at the point.',[s],w=6.6,h=5)
-g=lambda x,y:sin(1.6*x)*cos(1.3*y)+.2*x; u,v=.5,.5; gx=1.6*cos(.8)*cos(.65)+.2; gy=-1.3*sin(.8)*sin(.65); T=lambda x,y:g(u,v)+gx*(x-u)+gy*(y-v); PN=[]
-for k,t in((1.6,'zoom 1'),(.5,'zoom 3'),(.16,'zoom 10')):
-    z0=g(u,v); p=S3((u-k,u+k),(v-k,v+k),(z0-1.45*k,z0+1.45*k),t,ticks=False,box=False,view=(-62,22)).surf(g,n=26,al=.85); p.face3([(u+i*k*.9,v+j*k*.9,T(u+i*k*.9,v+j*k*.9)) for i,j in((-1,-1),(1,-1),(1,1),(-1,1))],fc=O,ec=O,lw=1.4,al=.3).pt(u,v,z0,None,c=R,lift=10); PN.append(p)
-fig(2,'zoom','Close to the point, surface and plane are the same.',PN,w=12,h=4,ws=.02)
-n=array([1,2,2])/3; e1=cross(n,[0,0,1]);e1=e1/linalg.norm(e1);e2=cross(n,e1); c=array([1,2,2.])
-s=S3((-3.2,4),(-3.2,4.5),(-3.2,4.2),None,box='axes',ticks=False,view=(20,18)).psurf(lambda t,p:(3*sin(p)*cos(t),3*sin(p)*sin(t),3*cos(p)),(0,2*pi),(0,pi),c='#9cc3e6',n=(40,24),al=.85)
+from numpy.linalg import norm
+f=lambda x,y:5-x*x-y*y/2; a,b=1,-1; T=lambda x,y:3.5-2*(x-1)+(y+1)
+def patch(s,u,v,t,k,c=O,al=.38): return s.face3([(u+i*k,v+j*k,t(u+i*k,v+j*k)) for i,j in((-1,-1),(1,-1),(1,1),(-1,1))],fc=c,ec=c,lw=1.4,al=al)
+s=S3((-2,2),(-2.2,2),(-1,6),None,ticks=False,view=(32,17),scale=(1,1,.85)).surf(f,n=30,al=.85); k=.85
+patch(s,a,b,T,k).seg3((a-k,b,T(a-k,b)),(a+k,b,T(a+k,b)),R,3.2,lift=9).seg3((a,b-k,T(a,b-k)),(a,b+k,T(a,b+k)),G,3.2,lift=9).pt(a,b,3.5,None,lift=10).t3(a+k+.05,b,T(a+k,b)-.35,'slope $f_x$',c=R,fs=16).t3(a+.35,b+k,T(a,b+k)+.75,'slope $f_y$',c=G,fs=16)
+fig(0,'plane','The plane has the height and both slopes of the hill at the point.',[s],w=7,h=5)
+L_=lambda x,y:3+2*x-y; s=S3((0,3),(0,2.6),(0,9.4),None,view=(30,24),step=(1,1,3)).surf(L_,n=12,c='#dbe6f1',al=.75,mesh=False)
+for i in(0,1,2): s.seg3((0,i,L_(0,i)),(3,i,L_(3,i)),R,2.6,lift=9)
+for i in(0,1,2): s.seg3((i+.5,0,L_(i+.5,0)),(i+.5,2.6,L_(i+.5,2.6)),G,2.2,lift=9)
+fig(0,'flat','Every red line has the slope 2, every green line the slope $-1$.',[s],w=6.6,h=4.9)
+A=P((-2.4,2.9),(-1.2,6.2),'the wall $y=-1$',step=1,ystep=1,yl='z').f(lambda x:4.5-x*x,B,-2.38,2.38,2.6).f(lambda x:3.5-2*(x-1),R,-.35,2.7,2.4).pt(1,3.5,'(1, 3.5)',dx=10,dy=6).txt(-1.35,4.6,'$4.5-x^2$',c=B,fs=15,bg=True).txt(2.2,2.45,'slope $-2$',c=R,fs=15,bg=True)
+C=P((-3.3,2.6),(-1.2,6.2),'the wall $x=1$',step=1,ystep=1,xl='y',yl='z').f(lambda x:4-x*x/2,B,-3.2,2.55,2.6).f(lambda x:3.5+(x+1),G,-3.2,1.4,2.4).pt(-1,3.5,'($-1$, 3.5)',dx=-8,dy=10,ha='right').txt(1.0,2.0,'$4-\\frac{1}{2}y^2$',c=B,fs=15,bg=True).txt(1.6,4.8,'slope 1',c=G,fs=15,bg=True)
+fig(0,'slices','The tangent plane contains both tangent lines.',[A,C],w=11,h=4.4,ws=.14)
+def lev(t,g,v): 
+    q=S3((-1.4,1.4),(-1.4,1.4),(-2,2),t,ticks=False,box=False,view=v,scale=(1,1,.62)).surf(g,n=26,al=.9); return patch(q,0,0,lambda x,y:0*x,1.25,O,.42).pt(0,0,0,None,c=R,lift=10)
+fig(0,'level','Under the plane, above the plane, on both sides.',[lev('peak',lambda x,y:-(x*x+y*y)*.5,(-60,16)),lev('valley',lambda x,y:(x*x+y*y)*.5,(-60,16)),lev('saddle',lambda x,y:(x*x-y*y)*.7,(-60,20))],w=12.4,h=3.9,ws=.02)
+n=array([1,2,2])/3; e1=cross(n,[0,0,1]);e1=e1/norm(e1);e2=cross(n,e1); c=array([1,2,2.])
+s=S3((-3.2,4),(-3.2,4.5),(-3.2,4.2),None,box=False,view=(12,20)).psurf(lambda t,p:(3*sin(p)*cos(t),3*sin(p)*sin(t),3*cos(p)),(0,2*pi),(0,pi),c='#9cc3e6',n=(40,24),al=.85)
 s.face3([tuple(c+1.7*(i*e1+j*e2)) for i,j in((-1,-1),(1,-1),(1,1),(-1,1))],fc=O,ec=O,lw=1.4,al=.4).arr3(tuple(c),tuple(c+n*2.4),R,3.6,t='$\\nabla F$',lift=9,dx=12,dy=8).pt(1,2,2,None,lift=10)
-fig(3,'sphere','The gradient is perpendicular to the level surface.',[s],w=6.4,h=5.6)
+fig(0,'sphere','The gradient is perpendicular to the sphere and to its tangent plane.',[s],w=6.4,h=5.6)
+Lv=[2,2.5,3,3.5,4,4.5,4.9]; w=((.2,1.8),(-1.8,-.2)); q=lambda t:P(*w,t,step=.5,ystep=.5,eq=True,axes=False)
+fig(0,'maps','The heights 2 to 5. Near the red point both maps are the same.',[cmap(q('the hill'),f,Lv,B,fs=12,lw=2).pt(a,b,None,c=R,ms=8),cmap(q('its linearization'),T,Lv,O,fs=12,lw=2).pt(a,b,None,c=R,ms=8)],w=10,h=5,ws=.08)
+e=P((-1.6,1.6),(-.4,5.9),None,step=.5,ystep=1,xl='h',yl='z').f(lambda h:3.5-h-1.5*h*h,B,-1.55,1.3,2.8).f(lambda h:3.5-h,O,-1.55,1.55,2.6).pt(0,3.5,None,c=K)
+for h_ in(1,-1,.5): e.seg((h_,3.5-h_),(h_,3.5-h_-1.5*h_*h_),R,3.2)
+e.txt(1.3,1.55,'error 1.5',c=R,fs=14,bg=True).txt(.62,3.5,'0.375',c=R,fs=14,bg=True).txt(-.55,4.75,'plane',c=O,fs=15,bg=True).txt(-1.1,1.9,'hill',c=B,fs=15,bg=True)
+fig(0,'error','Half the distance, a quarter of the error.',[e],w=7.4,h=4.7)

@@ -1,11 +1,11 @@
 Calculus 3, unit 3, lesson 4 from scratch: optimizing, the articles, and gradient descent
-Five articles belong to this lesson. Four of them go through lesson 3.3 again, with proofs and long examples. The fifth is new, and it is the reason why you study all this: **gradient descent**, the method that trains neural networks.
+Five articles belong to this lesson. Four of them go deeper into lesson 3.3: exact words, a proof, and long examples. The fifth one is new, and it is a main reason why you study all this: **gradient descent**, the method that trains neural networks.
 
-The one idea behind the whole lesson: **when you can't solve $\nabla f=\vec0$, walk downhill in small steps: $\vec x_{\text{new}}=\vec x-\alpha\,\nabla f(\vec x)$.**
+The one idea behind the whole lesson: **if you can solve $\nabla f=\vec0$, the quadratic approximation tells you what you have found. If you can't solve it, walk downhill in small steps: $\vec x_{\text{new}}=\vec x-\alpha\,\nabla f(\vec x)$.**
 
-**Where you will use this.** Everywhere in machine learning. $\vec x$ are the weights, $f$ is the loss, $\alpha$ is the learning rate. After this lesson you can read this line in any paper.
+**Where you will use this.** Everywhere in machine learning. $\vec x$ holds the weights, $f$ is the loss, and $\alpha$ is the learning rate. After this lesson you can read this line in any paper. You also know what “the Hessian is positive definite” means.
 
-**A good place to stop.** After Step 3. Steps 4 to 7 are gradient descent.
+**A good place to stop.** After Step 8. Steps 9 to 14 are gradient descent.
 
 @fig path | A contour map of a valley with the path of gradient descent. Many short steps, each perpendicular to the contour line, lead to the lowest point.
 
@@ -21,155 +21,365 @@ The one idea behind the whole lesson: **when you can't solve $\nabla f=\vec0$, w
 
 => All four answers, with the place to look if one was hard:
 => (a) Along $-\nabla f$. See lesson 2.2.
-=> (b) $(0,0)$, $D=4-1=3>0$, $f_{xx}=2>0$. Minimum. See lesson 3.3.
-=> (c) $(4,6)$. See lesson 2.2.
-=> (d) When $b^2-4ac<0$: no real solutions.
+=> (b) $(0,0)$, $D=4-1=3>0$, $f_{xx}=2>0$. A minimum. See lesson 3.3.
+=> (c) $(2x,\;6y)=(4,6)$. See lesson 2.2.
+=> (d) When $b^2-4ac<0$. Then there are no real solutions.
 
-## Step 1. Articles 1 and 2: what to look for
+## Step 1. Peaks and valleys, in exact words
 
-**Maxima, minima, and saddle points.** One point is worth a second look: for functions with corners, a maximum may have no gradient at all, for example $f=-|x|-|y|$ at the origin. The rule “gradient $\vec0$” is for smooth functions.
+Two things are easy to mix up:
 
-And: the test finds **local** extrema. A local minimum is lower than its surroundings. There may be a lower one elsewhere. For the **global** minimum you compare all candidates, and you check what happens far away and on the border.
+- The **local maximum point** is the input, for example $(10,15)$.
+- The **local maximum** is the output there, the height, for example 700.
 
-**Second partial derivative test.** The table from lesson 3.3, here again, because you need it now:
+And what does “nothing close by is higher” mean exactly? How close is close? Mathematicians solve this with a circle:
 
-| $D=f_{xx}f_{yy}-f_{xy}^2$ | $f_{xx}$ | the point is |
+$$ f(\vec x)\le f(\vec x_0)\quad\text{for all }\vec x\text{ with }\ \lVert\vec x-\vec x_0\rVert<r
+
+Read it in pieces. $\lVert\vec x-\vec x_0\rVert$ is the distance from $\vec x$ to the point $\vec x_0$. So $\lVert\vec x-\vec x_0\rVert<r$ says: $\vec x$ lies inside the circle with radius $r$ around $\vec x_0$. The whole line says: inside this circle nothing is higher than the center. $f$ has a **local maximum** at $\vec x_0$ if you can find such a circle with some $r>0$. It may be tiny. It only has to exist.
+
+**Example with one variable.** $f(x)=x^3-12x+2$ has a local maximum at $x=-2$, with the height 18. How large may $r$ be? $f$ reaches 18 again where $x^3-12x-16=0$. That is $(x+2)^2(x-4)=0$, so at $x=4$. The distance from $-2$ to 4 is 6. So $r=6$ works, and every smaller $r$ too. $r=7$ doesn't work: $f(4.5)\approx39$ is higher. One radius that works is enough. So it is a local maximum, although it isn't the global one.
+
+@fig ball | Left: a curve with a local maximum at x = −2. Within the distance 6 nothing is higher. Right: a contour map with a circle around a local maximum, inside of which everything is lower.
+
+With one variable the “circle” is an interval, with three variables it is a ball. With a hundred variables people still say ball.
+
+?? Write the definition of a local **minimum** in the same way.
+=> There is an $r>0$ with $f(\vec x)\ge f(\vec x_0)$ for all $\vec x$ with $\lVert\vec x-\vec x_0\rVert<r$. Only the sign $\le$ turns around.
+
+## Step 2. When “gradient 0” isn't the whole story
+
+**Sometimes the gradient is not 0 on a peak.** The rule needs a smooth function: no jumps and no corners. And it needs room on all sides. Here are three places where a maximum can hide:
+
+| Where | Example | What happens |
+| --- | --- | --- |
+| at a jump | $f(x)=\frac x2$, but one single value is changed: $f(1)=3$ | the lone point is the highest nearby, there is no tangent line |
+| at a corner | $f(x)=4-\lvert x-2\rvert$ | at $x=2$ the slope is 1 on the left and $-1$ on the right, never 0 |
+| at the border | $f(x)=x$ for $0\le x\le5$ | the highest value is at $x=5$, and the slope there is 1 |
+
+@fig rough | Three curves whose highest point has no slope 0: a line with one lifted point, a tent with a corner, and a line that ends at a border.
+
+With two variables it is the same. $f=-\lvert x\rvert-\lvert y\rvert$ looks like a pyramid. On its tip there is no tangent plane, and still it is the maximum. So the complete list of candidates is: critical points, corners, and the border.
+
+**Sometimes the gradient is 0, and it is no peak.** With one variable you know the flat spot of $x^3$. The surface $x^3+y^2$ has the same spot at the origin. And there is the saddle.
+
+**A word about dimensions.** With one input the graph lies in 2 dimensions, and its tangent is a line. With two inputs the graph lies in 3 dimensions, and its tangent is a plane. With $n$ inputs the graph lies in $n+1$ dimensions, and the tangent has $n$. It is called a **hyperplane**. You can't draw it. But the rule stays: on a smooth peak all $n$ partial derivatives are 0.
+
+?? $f(x,y)=\sqrt{x^2+y^2}$ is a cone standing on its tip. Where is the minimum, and what is the gradient there?
+=> At $(0,0)$ with the height 0. The gradient doesn't exist there, because the tip is a corner. The minimum is real anyway.
+
+## Step 3. The second partial derivative test, and how to remember it
+
+At a critical point you compute $D=f_{xx}f_{yy}-f_{xy}^2$. Do you add the square or subtract it? The Hessian matrix tells you. $D$ is its determinant, “down minus up”:
+
+$$ D=\det\begin{bmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{bmatrix}=f_{xx}f_{yy}-f_{xy}f_{yx}
+
+| $D$ | $f_{xx}$ | The point is |
 | --- | --- | --- |
 | $D<0$ | any | a saddle point |
 | $D>0$ | positive | a local minimum |
 | $D>0$ | negative | a local maximum |
-| $D=0$ | any | inconclusive |
+| $D=0$ | any | not enough information |
 
-?? $f$ has two local minima with the values 3 and 1, and it grows without bound far away. Where is the global minimum?
-=> At the one with the value 1.
+**Example.** $f=x^3+y^2-6xy$. $f_x=3x^2-6y=0$ and $f_y=2y-6x=0$. The second says $y=3x$. Then $3x^2=18x$, so $x=0$ or $x=6$. The points are $(0,0)$ and $(6,18)$. The Hessian is $\begin{bmatrix}6x&-6\\-6&2\end{bmatrix}$, so $D=12x-36$.
 
-## Step 2. Article 3: why the test works
+- $(0,0)$: $D=-36$. A saddle.
+- $(6,18)$: $D=36$ and $f_{xx}=36$. A local minimum with the height $216+324-648=-108$.
 
-At a critical point the slopes are 0. So the quadratic approximation is only height plus curving:
+?? At a critical point $D=5$ and $f_{yy}=-3$. Somebody forgot to write down $f_{xx}$. What kind of point is it?
+=> $f_{xx}\cdot(-3)$ must be larger than a square, so it is positive. So $f_{xx}$ is negative as well. A local maximum.
 
-$$ Q=f(a,b)+\tfrac12\left(f_{xx}\,\Delta x^2+2f_{xy}\,\Delta x\Delta y+f_{yy}\,\Delta y^2\right)
+## Step 4. Why it works: only the curving is left
 
-Everything depends on the sign of the quadratic form in the parentheses. Call it $A\,x^2+2B\,xy+C\,y^2$. The question is: **does it take only one sign, or both?**
+Now the reason. Start with one variable. Near a point $a$ with $f'(a)=0$ the quadratic approximation has only two parts left:
 
-Complete the square (for $A\ne0$):
+$$ f(x)\approx f(a)+\tfrac12f''(a)\,(x-a)^2
 
-$$ A\,x^2+2B\,xy+C\,y^2=A\left[\left(x+\tfrac BA\,y\right)^2+\frac{AC-B^2}{A^2}\,y^2\right]
+A square is never negative. That one fact does all the work. If $f''(a)>0$, you add something that is 0 or more, so $a$ is a minimum of the approximation. If $f''(a)<0$, you take something away, so it is a maximum. If $f''(a)=0$, the approximation is just a flat line and tells you nothing. The function hugs its approximation, so near $a$ it does the same.
 
-Look into the brackets. The first square is never negative. The second part has the sign of $AC-B^2$, and that is our $D$.
+This is also why such a point is called **stationary** or **stable**: if you move a little, almost nothing changes. Take $f=x^2+3y^2$. One step of 0.1 in the $x$-direction from the critical point $(0,0)$ changes $f$ by 0.01. The same step from $(2,1)$ changes it by 0.41.
 
-- $AC-B^2>0$: the brackets are always positive. The sign is the sign of $A$. Minimum or maximum.
-- $AC-B^2<0$: the brackets can be positive (take $y=0$) or negative (take $x=-\frac BAy$). Saddle.
-- $AC-B^2=0$: there is a direction where the brackets are 0. There the higher terms decide.
+With two variables you do the same thing. At a critical point $f_x$ and $f_y$ are 0, so the middle part is gone:
+
+$$ Q=f(a,b)+\tfrac12\left(f_{xx}\,\Delta x^2+2f_{xy}\,\Delta x\,\Delta y+f_{yy}\,\Delta y^2\right)
+
+In vector form it is $Q=f(\vec x_0)+\frac12\,\vec s^{\,T}H\,\vec s$ with the step $\vec s$. Everything depends on the second part. That is a quadratic form (lesson 3.2). Write it as $A\,x^2+2B\,xy+C\,y^2$ with $A=f_{xx}$, $B=f_{xy}$, $C=f_{yy}$. The question is: **does it always have the same sign?**
+
+- Always positive: every step goes up. A minimum.
+- Always negative: every step goes down. A maximum.
+- Both signs: up in some directions, down in others. A saddle.
+- 0 along a whole line: too flat in this direction, no answer.
 
 @fig forms | Three quadratic forms as surfaces: always positive (a bowl), both signs (a saddle), and zero along a line (a gutter).
 
+?? At a critical point the approximation is $Q=7-2\Delta x^2-3\Delta y^2$. What do you know about the point?
+=> Every step makes $Q$ smaller. It is a local maximum with the height 7.
+
+## Step 5. The rule for a quadratic form
+
+How can you see the sign from $A$, $B$ and $C$ alone?
+
+**First with a picture.** Walk along the line $y=1$. There the form is a parabola in $x$: $A\,x^2+2B\,x+C$. If it crosses the $x$-axis, it has both signs. The quadratic formula gives the crossings:
+
+$$ x=\frac{-B\pm\sqrt{B^2-AC}}{A}
+
+Only the number under the root matters.
+
+- $x^2+4xy+3y^2$: $A=1$, $B=2$, $C=3$. $B^2-AC=1>0$. It crosses at $x=-1$ and $x=-3$. In between it is negative: at $x=-2$ you get $4-8+3=-1$.
+- $x^2+2xy+3y^2$: $A=1$, $B=1$, $C=3$. $B^2-AC=-2<0$. No crossing. It stays above the axis, because $A>0$.
+
+@fig roots | Two parabolas: x² + 4x + 3 crosses the axis at −3 and −1, x² + 2x + 3 stays above it.
+
+On another line $y=y_0$ the crossings are only multiplied by $y_0$. The number under the root decides again. So one line is enough. On the line $y=0$ the parabola just touches at 0.
+
+@anim um3l4_roots | **Watch it move: the line $y=y_0$ slides through both forms.** | Two parabolas side by side while y₀ goes from 1 to 2 and to 0 and to −1. The left one always crosses the axis except at y₀ = 0, the right one never does
+
+**Then with algebra.** Complete the square (for $A\ne0$):
+
+$$ A\,x^2+2B\,xy+C\,y^2=A\left[\left(x+\tfrac BA\,y\right)^2+\frac{AC-B^2}{A^2}\,y^2\right]
+
+The first square in the brackets is never negative. The second part has the sign of $AC-B^2$. (Mathematicians turn the difference around, because $AC-B^2$ is the determinant of the matrix. For us it is $D$.)
+
+- $AC-B^2>0$: the brackets are positive everywhere except at the origin. So the whole form has the sign of $A$. Minimum or maximum.
+- $AC-B^2<0$: the brackets are positive for $y=0$, and negative for $x=-\frac BA\,y$. A saddle.
+- $AC-B^2=0$: only the first square is left. It is 0 along the whole line $x=-\frac BA\,y$. No answer.
+
+This is the second partial derivative test, line by line.
+
 ?? Does $x^2+6xy+10y^2$ take negative values?
-=> $A=1$, $B=3$, $C=10$. $AC-B^2=1>0$ and $A>0$. No. It is $(x+3y)^2+y^2$.
+=> $A=1$, $B=3$, $C=10$. $AC-B^2=10-9=1>0$ and $A>0$. No. It is $(x+3y)^2+y^2$.
 
-## Step 3. Article 4: a long example, with your own numbers
+## Step 6. The names, and more than two variables
 
-The article solves two long problems. Do this one alongside.
+These words stand in many papers. They describe the form and its matrix:
 
-$f=x^4-2x^2+y^2$.
+| Name | Values away from the origin | Example |
+| --- | --- | --- |
+| positive definite | always $>0$ | $x^2+2xy+3y^2$ |
+| negative definite | always $<0$ | $-x^2-y^2$ |
+| positive semidefinite | $\ge0$, 0 is possible | $(x+y)^2$ |
+| negative semidefinite | $\le0$, 0 is possible | $-(x-2y)^2$ |
+| indefinite | both signs | $x^2+4xy+3y^2$ |
 
-1. $f_x=4x^3-4x=4x(x-1)(x+1)$, $f_y=2y$. Critical points: $(0,0)$, $(1,0)$, $(-1,0)$.
-2. $f_{xx}=12x^2-4$, $f_{yy}=2$, $f_{xy}=0$. $D=24x^2-8$.
-3. $(0,0)$: $D=-8$, saddle. $(\pm1,0)$: $D=16$, $f_{xx}=8$, both minima with the value $-1$.
+“The Hessian is positive definite” means: here the surface is a bowl. In statistics, every covariance matrix is positive semidefinite.
 
-$f$ depends only on $x^2$. So the point $(-1,0)$ must behave like $(1,0)$. Such a look at the symmetry saves half of the work.
+**With more than two variables** the number $D$ alone is not enough. You need the **eigenvalues** of the Hessian. They come from linear algebra. Think of them as the curvings in some special directions that are perpendicular to each other. There are as many as variables. All positive: a minimum. All negative: a maximum. Some positive and some negative: a saddle. With two variables there are two eigenvalues, and $D$ is their product. So $D<0$ means: one positive, one negative.
 
-?? Between two valleys there is a saddle here. Why does that make sense?
-=> The way from one valley to the other goes over a pass. The pass is the lowest point of the ridge between them, and the highest point of the way.
+**Example.** $f=x^2+2y^2-3z^2$ at the origin. The Hessian has 2, 4, $-6$ on the diagonal and 0 elsewhere. Then these three numbers are the eigenvalues. The signs are mixed: a saddle.
 
-## Step 4. Gradient descent: the idea
+**One gap in the proof.** We said: if the approximation has a minimum, the function has one too. That is plausible, because the rest is of order 3, and close to the point it is much smaller than the quadratic part. The exact proof belongs to a course called real analysis.
 
-You stand on a foggy mountain and want to go down. You can't see the valley, but you feel the slope under your feet. So you take a small step in the steepest downhill direction. Then you feel again.
+?? The Hessian at a critical point is $\begin{bmatrix}-4&1\\1&-2\end{bmatrix}$. Which name fits, and what kind of point is it?
+=> $D=8-1=7>0$ and $-4<0$: negative definite. A local maximum.
+
+## Step 7. A long example: the largest box
+
+The fourth article solves two long problems. Here is one of the same length with other numbers. Cover the solution and try each line yourself first.
+
+**Problem.** A shop sends a box if length, width and height together are at most 3 feet. Which box holds the most?
+
+Use all 3 feet. The sides are $x$, $y$ and $3-x-y$. The volume is $V=xy(3-x-y)=3xy-x^2y-xy^2$.
+
+1. **Slopes.** $V_x=3y-2xy-y^2=y\,(3-2x-y)$. $V_y=3x-x^2-2xy=x\,(3-x-2y)$.
+2. **Both 0.** Each slope is a product with two factors. That makes $2\cdot2=4$ cases:
+
+| First factor 0 | Second factor 0 | Point |
+| --- | --- | --- |
+| $y=0$ | $x=0$ | $(0,0)$ |
+| $y=0$ | $3-x-2y=0$ | $(3,0)$ |
+| $3-2x-y=0$ | $x=0$ | $(0,3)$ |
+| $3-2x-y=0$ | $3-x-2y=0$ | subtract: $y-x=0$. So $y=x$ and $3-3x=0$: $(1,1)$ |
+
+3. **Second derivatives.** $V_{xx}=-2y$, $V_{yy}=-2x$, $V_{xy}=3-2x-2y$. $D=4xy-(3-2x-2y)^2$.
+4. **Classify.**
+
+| Point | $D$ | $V_{xx}$ | Kind | Volume |
+| --- | --- | --- | --- | --- |
+| $(0,0)$ | $-9$ | | saddle | 0 |
+| $(3,0)$ | $-9$ | | saddle | 0 |
+| $(0,3)$ | $-9$ | | saddle | 0 |
+| $(1,1)$ | $4-1=3$ | $-2$ | local maximum | 1 |
+
+5. **Is it the global one?** Real boxes have $x>0$, $y>0$ and $x+y<3$. That is a triangle. On its border one side is 0, so the volume is 0. So the highest point inside is the global maximum: a cube with sides of 1 foot.
+
+@fig box | Contour lines of the volume in the triangle x > 0, y > 0, x + y < 3. The maximum lies at (1, 1), the three saddle points are the corners.
+
+**Use the symmetry.** If you swap $x$ and $y$, $V$ stays the same. So $(0,3)$ must behave like $(3,0)$. That saves you one calculation.
+
+?? The sum may be 6 feet now. Guess the best box, and check that both slopes are 0 there.
+=> The cube with sides of 2 feet, volume 8. $V_x=y(6-2x-y)=2\cdot0=0$, and $V_y=x(6-x-2y)=2\cdot0=0$.
+
+## Step 8. When the equations get messy
+
+There is a general way. Solve one equation for $y$. Put it into the other one. Solve for $x$. Put every $x$ back and find $y$. At the end check each pair in both equations. This always starts well, but it can end in an equation of degree 4. In real work a computer does it. By hand, look for a shortcut first:
+
+- **Factor.** A product that is 0 opens simple branches.
+- **Add or subtract the equations** if they look alike. Example: $f=\frac13x^3+\frac13y^3-xy$ leads to $x^2-y=0$ and $y^2-x=0$. Subtract them: $x^2-y^2+x-y=(x-y)(x+y+1)=0$. Branch $x=y$: $x^2=x$, so $(0,0)$ and $(1,1)$. Branch $y=-x-1$: $x^2+x+1=0$ has no real solution.
+- **Use symmetry.** $f=x^2+y^2+x^2y$ doesn't change if you replace $x$ by $-x$. $f_x=2x(1+y)$ and $f_y=2y+x^2$. The critical points are $(0,0)$, $(\sqrt2,-1)$ and $(-\sqrt2,-1)$. $D=4+4y-4x^2$. At $(0,0)$ it is 4 and $f_{xx}=2$: a minimum. At $(\sqrt2,-1)$ it is $-8$: a saddle. The third point is a saddle too, without a new calculation.
+- **Only the sign counts.** If $D=36xy-9$, you may divide by 9 and look at $4xy-1$.
+
+?? $f=x^4+y^4-4xy$ has the critical points $(0,0)$, $(1,1)$ and $(-1,-1)$. Classify $(1,1)$. What do you know about $(-1,-1)$ then?
+=> $f_{xx}=f_{yy}=12$, $f_{xy}=-4$. $D=144-16=128>0$: a minimum with the height $-2$. $f(-x,-y)=f(x,y)$, so $(-1,-1)$ is a minimum too.
+
+## Step 9. Gradient descent: the idea
+
+Up to now you solved equations with symbols. For $f=x^2-6x$ that is easy: $2x-6=0$, so $x=3$. But a neural network has millions of variables and a formula that fills pages. Nobody can solve $\nabla f=\vec0$ there. So you do something else.
+
+You stand on a mountain in thick fog and want to go down. You can't see the valley, but you feel the slope under your feet. So you take a small step in the steepest downhill direction. Then you feel again, and take the next one:
 
 $$ \vec x_{n+1}=\vec x_n-\alpha\,\nabla f(\vec x_n)
 
-$\alpha$ (alpha) is a small positive number, the **learning rate**. The minus turns “steepest up” into “steepest down”.
+$\vec x_0$ is the first guess. $\alpha$ (alpha) is a small positive number, the step size or **learning rate**. The gradient points uphill. The minus turns it into downhill. You repeat this until almost nothing changes anymore. That can take thousands of steps, so a computer does it.
 
-**One step by hand.** $f=x^2+3y^2$, start $(2,1)$, $\alpha=0.1$.
+**When do you stop?** Usually when the gradient is very short, or when the loss hardly changes anymore, or after a fixed number of steps.
 
-- $\nabla f=(2x,\,6y)=(4,6)$.
+The result is a number, not a formula. For $x^2-6x$ you get something like 2.9999 instead of 3. That is good enough.
+
+**You don't even need a formula for $f$.** It is enough if somebody tells you the value at any point. Say a program gives $f(3)=7$ and $f(3.001)=7.0042$. Then the slope is about $\frac{0.0042}{0.001}=4.2$. With $\alpha=0.1$ the next point is $3-0.42=2.58$.
+
+If you want a **maximum**, leave out the minus and walk uphill. That is called gradient ascent.
+
+?? $f=x^2-6x$, start at $x_0=0$ with $\alpha=0.25$. Do two steps.
+=> $f'=2x-6$. $x_1=0-0.25\cdot(-6)=1.5$. $x_2=1.5-0.25\cdot(-3)=2.25$. It heads for 3.
+
+## Step 10. Walk down by hand
+
+$f=x^2+3y^2$, start $(2,1)$, $\alpha=0.1$.
+
+- $\nabla f=(2x,\;6y)=(4,6)$.
 - New point: $(2,1)-0.1\,(4,6)=(1.6,\;0.4)$.
 - $f$ falls from $7$ to $2.56+0.48=3.04$.
 
-The next step: $\nabla f=(3.2,\,2.4)$. New point $(1.28,\,0.16)$. $f\approx1.72$.
+Again. $\nabla f=(3.2,\;2.4)$, and the new point is $(1.28,\;0.16)$. And so on:
 
-The steps get shorter by themselves, because the gradient gets shorter near the valley floor.
+| Step | 0 | 1 | 2 | 3 | 4 | 5 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $x$ | 2 | 1.6 | 1.28 | 1.024 | 0.819 | 0.655 | 0.215 |
+| $y$ | 1 | 0.4 | 0.16 | 0.064 | 0.026 | 0.010 | 0.000 |
+| $f$ | 7 | 3.04 | 1.72 | 1.06 | 0.67 | 0.43 | 0.05 |
+| Length of the step | 0.72 | 0.40 | 0.27 | 0.21 | 0.16 | 0.13 | 0.04 |
 
-!! It is minus. | With plus you climb. That is “gradient ascent”, and it looks for a maximum.
+Two things to see. The steps get shorter by themselves, although $\alpha$ stays the same, because the ground gets flatter. And $y$ arrives much earlier than $x$, because the valley is steeper in the $y$-direction.
 
-?? $f=x^2-6x$ (one variable), start $x=0$, $\alpha=0.25$. Do two steps.
-=> $f'=2x-6$. $x_1=0+0.25\cdot6=1.5$. $x_2=1.5+0.25\cdot3=2.25$. It heads for 3.
+@anim um3l4_walk | **Watch it move: feel the slope, step, feel again.** | A contour map of x² + 3y². At each point an arrow shows the gradient uphill, and a shorter arrow the step in the opposite direction. The path bends toward the lowest point
 
-## Step 5. How large should the step be?
+!! It is minus. | With plus you climb. If your loss gets larger from step to step, check this sign first. Then check $\alpha$.
+
+?? The same function and $\alpha$, but the start is $(-1,2)$. Do one step. Does $f$ fall?
+=> $\nabla f=(-2,12)$. New point $(-1+0.2,\;2-1.2)=(-0.8,\;0.8)$. $f$ falls from 13 to $0.64+1.92=2.56$.
+
+## Step 11. How large should the step be?
+
+Take $f=x^2$. Here you can compute everything. $x_{n+1}=x_n-\alpha\cdot2x_n=(1-2\alpha)\,x_n$. So every step multiplies $x$ by the same number, $1-2\alpha$.
+
+| $\alpha$ | Factor | What happens | Steps from 1 to below 0.01 |
+| --- | --- | --- | --- |
+| 0.02 | 0.96 | right direction, but very slow | 113 |
+| 0.4 | 0.2 | quickly to 0 | 3 |
+| 0.9 | $-0.8$ | jumps from side to side, gets there slowly | 21 |
+| 1.1 | $-1.2$ | each jump is longer than the last one: it explodes | never |
 
 @anim um3l4_rate | **Watch it move: four learning rates.** | Four balls start at the same place in the same valley. With a tiny learning rate the ball creeps, with a medium one it arrives quickly, with a larger one it jumps from side to side, and with too large a one it flies out
 
-Look at $f=x^2$, where you can compute everything. $x_{n+1}=x_n-\alpha\cdot2x_n=(1-2\alpha)\,x_n$. So every step multiplies $x$ by $1-2\alpha$.
+If the steps get to the minimum, people say it **converges**. If they run away, it **diverges**. The border is where the factor is $-1$: $\alpha=1$. In general the border is $\frac2{f''}$. The more the function bends, the smaller the step has to be. With many variables, the direction with the strongest curving sets the limit.
 
-| $\alpha$ | factor | what happens |
-| --- | --- | --- |
-| 0.02 | 0.96 | right direction, very slow |
-| 0.4 | 0.2 | quickly to 0 |
-| 0.9 | $-0.8$ | jumps from side to side, gets there slowly |
-| 1.1 | $-1.2$ | each jump is longer: it explodes |
-
-The limit is where the factor reaches $-1$: $\alpha=1=\frac2{f''}$. In general, the more the function bends, the smaller the step has to be. That is what the Hessian from lesson 3.2 is good for.
+Too small is safe, but it costs time. If one step takes a second of computing, 100 steps or 100,000 steps make a difference. So in practice you try several rates, for example 0.1, 0.01 and 0.001, and look at the loss.
 
 ?? $f=5x^2$. For which $\alpha$ does gradient descent stop working?
-=> $x_{n+1}=(1-10\alpha)x_n$. The factor is $-1$ at $\alpha=0.2$. From 0.2 on it doesn't arrive anymore.
+=> $x_{n+1}=(1-10\alpha)\,x_n$. The factor is $-1$ at $\alpha=0.2$. From 0.2 on it doesn't arrive anymore. (And $\frac2{f''}=\frac2{10}$.)
 
-## Step 6. What can go wrong
+## Step 12. What can go wrong
 
-**A different start, a different valley.** Gradient descent finds *a* local minimum, not always the lowest one. With $f=x^4-2x^2+y^2$ from Step 3, a start on the right leads to $(1,0)$, a start on the left to $(-1,0)$.
+**1. The start decides where you end.** Take $f=\frac14x^4-\frac13x^3-x^2$. Then $f'=x^3-x^2-2x=x(x-2)(x+1)$. There are two valleys: at $x=-1$ with the height $-0.42$, and at $x=2$ with the height $-2.67$. Between them, at $x=0$, is a hilltop. With $\alpha=0.2$:
 
-**A long, narrow valley.** If the surface bends strongly in one direction and weakly in the other, the steep direction limits $\alpha$, and the path zigzags along the flat one.
+| Step | 0 | 1 | 2 | 3 | 4 | 5 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Start 0.5 | 0.5 | 0.725 | 1.044 | 1.452 | 1.842 | 2.007 | 2.000 |
+| Start $-0.5$ | $-0.5$ | $-0.625$ | $-0.748$ | $-0.852$ | $-0.924$ | $-0.965$ | $-1.000$ |
 
-**Saddle points.** At a saddle the gradient is $\vec0$, so the ball stops there. In practice it almost never hits the saddle exactly, but near it the steps get very short.
+The second ball is stuck in the shallow valley. Every direction leads up from there, so it stops. It can't know that there is a deeper valley. Gradient descent finds **a** local minimum, not the global one.
+
+@fig starts | The curve ¼x⁴ − ⅓x³ − x² with two valleys. A ball that starts at 0.5 rolls into the deep valley at 2, a ball that starts at −0.5 into the shallow one at −1.
+
+**2. A long, narrow valley.** If the surface bends strongly in one direction and weakly in the other, the steep direction limits $\alpha$. In the flat direction you crawl, and the path zigzags. This often happens when the inputs have very different units, for example age in years and a dose in grams. A good cure: first divide every input by its standard deviation. Then the valley gets rounder.
+
+**3. Saddle points.** At a saddle the gradient is $\vec0$, so a ball that lands there stops. In practice it almost never hits the point exactly. But near it the steps get very short (lesson 3.3, Step 6).
 
 @fig trouble | Three contour maps with paths of gradient descent. Two starts that end in two different valleys, a zigzag in a narrow valley, and a path that slows down near a saddle and then leaves it.
 
-Many training methods with names like momentum and Adam are small changes of Step 4 that help against exactly these three problems.
+**4. Corners.** The function must be differentiable. Take $f=\lvert x\rvert$, start 0.25, $\alpha=0.1$. The slope is 1 on the right and $-1$ on the left. So you get 0.25, 0.15, 0.05, $-0.05$, 0.05, $-0.05$ and so on forever. And exactly at 0 there is no slope at all.
 
-?? A ball starts exactly at $x=0$, $y=2$ with $f=x^4-2x^2+y^2$. Where does it end?
-=> $f_x=0$ on the line $x=0$, so it never leaves the line. It ends at the saddle $(0,0)$.
+?? The start is $x_0=0.1$ with the two-valley function from above. Where does the ball end? And from $x_0=0$?
+=> $f'(0.1)=0.1\cdot(-1.9)\cdot1.1<0$, so it moves to the right and ends at 2. At exactly 0 the slope is 0, so it stays on the hilltop.
 
-## Step 7. The example with the polynomial
+## Step 13. Momentum: a ball that rolls
 
-The article asks: which polynomial $p(x)=a_0+a_1x+\dots+a_5x^5$ is closest to $\sin x$ between $-3$ and $3$? Read it like this:
+Plain gradient descent has no memory. A real ball has: it keeps rolling. So you give the method a velocity $\vec v$. In each step a part $\lambda$ (lambda) of the old velocity stays, often 0.8 or 0.9:
 
-- The **inputs** of the function are the coefficients $a_0,\dots,a_5$. Six of them.
-- The **output** is one number that says how wrong $p$ is: the integral of the squared error.
-- Gradient descent changes the six numbers until the error is small.
+$$ \vec v_{n+1}=\lambda\,\vec v_n-\alpha\,\nabla f(\vec x_n)\qquad\qquad\vec x_{n+1}=\vec x_n+\vec v_{n+1}
 
-That is exactly a small training run. The coefficients are the weights, the error is the loss.
+**Two steps by hand.** $f=x^2$, $x_0=1$, $v_0=0$, $\alpha=0.1$, $\lambda=0.8$.
 
-**A tiny one to do by hand.** Model $y=w\,x$. Data: $(1,2)$ and $(2,3)$. Loss $L(w)=(w-2)^2+(2w-3)^2$. $L'(w)=2(w-2)+4(2w-3)=10w-16$. Start $w=0$, $\alpha=0.05$: $w_1=0.8$, $w_2=0.8+0.05\cdot8=1.2$, $w_3=1.4$. It heads for $1.6$, where $L'=0$.
+- $v_1=0.8\cdot0-0.1\cdot2=-0.2$, so $x_1=0.8$.
+- $v_2=0.8\cdot(-0.2)-0.1\cdot1.6=-0.32$, so $x_2=0.48$. Without momentum you would be at 0.64.
 
-?? In this tiny model, what is the largest $\alpha$ that still arrives?
-=> $L''=10$, so $\alpha<\frac2{10}=0.2$.
+On a long slope it gets faster and faster. And it can roll through a small dip. Take the two-valley function again, start $-1.8$, $\alpha=0.1$. Without momentum the ball ends at $-1$. With $\lambda=0.8$ it rolls through the shallow valley, over the hilltop, and ends at 2. That is no guarantee. Another start or another $\lambda$ can end differently.
+
+@anim um3l4_momentum | **Watch it move: with and without momentum.** | Two balls start at −1.8 on the curve with two valleys. The one without momentum stops in the shallow valley. The one with momentum rolls over the hill into the deep valley
+
+Many methods in papers, such as momentum, RMSprop and Adam, are small changes of the one line in Step 9. They help against exactly the troubles of Step 12.
+
+?? Do the third step: $x_2=0.48$, $v_2=-0.32$.
+=> $v_3=0.8\cdot(-0.32)-0.1\cdot0.96=-0.256-0.096=-0.352$. $x_3=0.128$.
+
+## Step 14. A whole training run
+
+The article asks for the polynomial of degree 5 that is closest to a sine curve. Here is a smaller problem of the same kind. **Which line $y=a+bx$ is closest to $y=e^x$ between 0 and 1?**
+
+- The **inputs** are now the coefficients $a$ and $b$. They are what you may change.
+- The **output** is one number that says how wrong the line is. At each $x$ the miss is $a+bx-e^x$. Square it, so that nothing cancels, and add up over all $x$:
+
+$$ f(a,b)=\int_0^1\left(a+bx-e^x\right)^2dx
+
+This is called **least squares**. Here is what gradient descent does with $\alpha=0.5$, starting from the line $y=0$:
+
+| Step | 0 | 1 | 2 | 10 | 50 | Exact solution |
+| --- | --- | --- | --- | --- | --- | --- |
+| $a$ | 0 | 1.718 | 1.218 | 1.131 | 0.890 | $4e-10\approx0.873$ |
+| $b$ | 0 | 1.000 | 0.808 | 1.209 | 1.659 | $18-6e\approx1.690$ |
+| Loss $f$ | 3.195 | 0.294 | 0.078 | 0.024 | 0.0040 | 0.0039 |
+
+The first step brings the most. After 10 steps the line looks good, and after 50 steps you can hardly see a difference from the best line.
+
+@anim um3l4_train | **Watch it move: a line learns to follow a curve.** | On the left the curve eˣ and a line that moves toward it. On the right the loss as a contour map over a and b with the path of the pair
+
+That is exactly a training run in small. The coefficients are the weights. The integral of the squared misses is the loss. The curve $e^x$ is the data. A large network does the same with millions of weights instead of two. And there the gradient is computed from a small random part of the data in each step, because all the data would take too long. That is called **stochastic gradient descent**, SGD for short.
+
+@fig expfit | The curve eˣ between 0 and 1 with the lines after 1, 2, 10 and 50 steps of gradient descent.
+
+?? The first step: at $a=b=0$ the gradient is $(-2(e-1),\;-2)$. Compute $a_1$ and $b_1$ with $\alpha=0.5$.
+=> $a_1=0+0.5\cdot2(e-1)=e-1\approx1.718$. $b_1=0+0.5\cdot2=1$. This is the second column of the table.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| why does $D$ decide? | complete the square: the sign of $AC-B^2$ |
-| gradient descent | $\vec x_{n+1}=\vec x_n-\alpha\nabla f(\vec x_n)$ |
-| $\alpha$ too small | very slow |
-| $\alpha$ too large | jumps out |
-| limit in one variable | $\alpha<\dfrac2{f''}$ |
+| what is a local maximum, exactly? | there is a circle around the point inside of which nothing is higher |
+| where can extrema be? | gradient $\vec0$, corners, jumps, the border |
+| why does $D$ decide? | at a critical point only the quadratic form is left; complete the square: the sign of $AC-B^2$ |
+| always positive, always negative, both | positive definite, negative definite, indefinite |
+| gradient descent | $\vec x_{n+1}=\vec x_n-\alpha\,\nabla f(\vec x_n)$ |
+| $\alpha$ too small, too large | very slow; jumps out. Limit for one variable: $\frac2{f''}$ |
 | what does it find? | a local minimum that depends on the start |
+| momentum | keeps a part of the old velocity |
 
 ## Check yourself
 
-1. Does $2x^2+4xy+3y^2$ take negative values?
-=> $A=2$, $B=2$, $C=3$: $6-4=2>0$, $A>0$. No.
+1. Does $3x^2+4xy+2y^2$ take negative values?
+=> $A=3$, $B=2$, $C=2$: $6-4=2>0$, $A>0$. No, it is positive definite.
 
-2. Does $x^2+4xy+3y^2$ take negative values?
-=> $B=2$: $3-4=-1<0$. Yes, for example at $x=-2$, $y=1$: $4-8+3=-1$.
+2. Does $2x^2+6xy+3y^2$ take negative values? Give a point.
+=> $B=3$: $6-9=-3<0$. Yes, for example at $(1,-1)$: $2-6+3=-1$.
 
 3. Find and classify the critical points of $f=y^3-3y+x^2$.
 => $(0,1)$ and $(0,-1)$. $D=2\cdot6y=12y$. $(0,1)$: minimum. $(0,-1)$: saddle.
@@ -183,34 +393,49 @@ That is exactly a small training run. The coefficients are the weights, the erro
 6. The same function and start, $\alpha=1$. What happens?
 => $(-4,2)$, and then back to $(4,-2)$. It jumps to and fro forever.
 
-7. $f=xy$, start $(1,2)$, $\alpha=0.1$. Do one step.
-=> $\nabla f=(2,1)$. $(0.8,\,1.9)$.
+7. $f=xy$, start $(1,2)$, $\alpha=0.1$. Do one step. How does $f$ change?
+=> $\nabla f=(2,1)$. New point $(0.8,\;1.9)$. $f$ falls from 2 to 1.52.
 
-8. In question 7, $f$ falls from 2 to what?
-=> $0.8\cdot1.9=1.52$.
+8. What does the linearization predict for question 7?
+=> $2-\alpha\lVert\nabla f\rVert^2=2-0.1\cdot5=1.5$. Nearly right.
 
-9. What does the linearization predict for question 7?
-=> $2-\alpha|\nabla f|^2=2-0.1\cdot5=1.5$. Nearly right.
-
-10. The gradient at the present weights is $(0.2,\,-0.5,\,0)$, $\alpha=0.01$. How do the three weights change?
+9. The gradient at the present weights is $(0.2,\,-0.5,\,0)$, $\alpha=0.01$. How do the three weights change?
 => By $-0.002$, by $+0.005$, and not at all.
 
-11. Gradient descent stops making progress. Name two possible reasons.
-=> It is near a local minimum, or near a saddle or a very flat region. (Or the learning rate is tiny.)
+10. $f=3x^2$. Below which $\alpha$ does gradient descent arrive?
+=> $f''=6$, so $\alpha<\frac13$.
 
-12. $f=3x^2$. Below which $\alpha$ does gradient descent arrive?
-=> $f''=6$, $\alpha<\frac13$.
+11. **Choose all** that are true. (A) Gradient descent always finds the global minimum. (B) A smaller learning rate is always better. (C) Each step is perpendicular to the contour line. (D) At a saddle point the step is 0.
+=> (C) and (D).
 
-13. Choose all true statements. (a) Gradient descent always finds the global minimum. (b) A smaller learning rate is always better. (c) Each step is perpendicular to the contour line. (d) At a saddle point the step is 0.
-=> (c) and (d).
+12. **Find the mistake.** “$f=x^2$, $x_0=3$, $\alpha=0.1$: $x_1=3+0.1\cdot6=3.6$.”
+=> It must be minus: $3-0.6=2.4$.
 
-14. Find the mistake. “$f=x^2$, $x_0=3$, $\alpha=0.1$: $x_1=3+0.1\cdot6=3.6$.”
-=> Minus: $3-0.6=2.4$.
-
-15. Find the mistake. “The gradient is $\vec0$, so the training has found a minimum.”
+13. **Find the mistake.** “The gradient is $\vec0$, so the training has found a minimum.”
 => It can also be a saddle or a maximum. The second derivatives decide.
 
-16. **Mixed review (unit 3, lesson 1).** Use the linearization to explain why a small step along $-\nabla f$ makes $f$ smaller.
-=> $L=f+\nabla f\cdot\Delta\vec x$ with $\Delta\vec x=-\alpha\nabla f$ gives $f-\alpha|\nabla f|^2$, and that is less than $f$.
+14. $f(x)=\lvert x-3\rvert$. Where is the minimum? Why doesn't “$f'(x)=0$” find it?
+=> At $x=3$, a corner. The slope jumps from $-1$ to 1 and is never 0.
 
-**Ready for the articles?** Five articles: **Maxima, minima, and saddle points**, **Second partial derivative test**, **Reasoning behind second partial derivative test**, **Examples: Second partial derivative test** and **Gradient descent**. The third one is optional on the first pass, the fifth one isn't. After this lesson comes a quiz.
+15. The Hessian of a function with three variables has the eigenvalues 5, 0.1 and $-2$ at a critical point. What is it?
+=> The signs are mixed: a saddle.
+
+16. $f=x^2$ is replaced by $100x^2$. What happens to the largest possible learning rate?
+=> $f''$ goes from 2 to 200, so the limit $\frac2{f''}$ goes from 1 to 0.01.
+
+17. A box without a lid has the base $x$ by $y$ and the volume 4, so its height is $\frac4{xy}$. The material is $M=xy+\frac8x+\frac8y$. Find the critical point and classify it.
+=> $M_x=y-\frac8{x^2}=0$, $M_y=x-\frac8{y^2}=0$. $x=y=2$. $M_{xx}=\frac{16}{x^3}=2$, $M_{yy}=2$, $M_{xy}=1$: $D=3>0$. A minimum, $M=12$.
+
+18. One step of momentum: $x=2$, $v=-0.5$, $f=x^2$, $\alpha=0.1$, $\lambda=0.9$.
+=> $v=-0.45-0.4=-0.85$, $x=1.15$.
+
+19. Why do you square the misses in least squares and not just add them?
+=> Positive and negative misses would cancel. A line that is far too high on the left and far too low on the right would look perfect.
+
+20. **Mixed review (lesson 3.1).** Use the linearization to explain why a small step along $-\nabla f$ makes $f$ smaller.
+=> $L=f+\nabla f\cdot\Delta\vec x$ with $\Delta\vec x=-\alpha\nabla f$ gives $f-\alpha\lVert\nabla f\rVert^2$, and that is less than $f$.
+
+21. **Mixed review (lesson 3.3).** Classify the critical point of $f=x^2-xy+y^2-3x$.
+=> $2x-y=3$ and $2y=x$: $(2,1)$. $D=4-1=3>0$, $f_{xx}=2>0$. A minimum with the height $-3$.
+
+**Ready for the articles?** Five of them: **Maxima, minima, and saddle points**, **Second partial derivative test**, **Reasoning behind second partial derivative test**, **Examples: Second partial derivative test** and **Gradient descent**. On the first pass you can skip the third one. Don't skip the fifth. After this lesson comes a quiz.
