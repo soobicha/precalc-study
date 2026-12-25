@@ -640,52 +640,76 @@
 "uc2l13_shift"
 ],
 "c3-1": [
+"uc3l1_gears",
 "uc3l1_layers",
-"uc3l1_gears"
+"uc3l1_wave",
+"uc3l1_path"
 ],
 "c3-2": [
+"uc3l2_prop",
 "uc3l2_base",
+"uc3l2_logbase",
 "uc3l2_eval"
 ],
 "c3-3": [
+"uc3l3_tag",
+"uc3l3_circle",
 "uc3l3_solve",
-"uc3l3_circle"
+"uc3l3_tilt"
 ],
 "c3-4": [
 "uc3l4_name",
-"uc3l4_ln"
+"uc3l4_fold",
+"uc3l4_ln",
+"uc3l4_logit"
 ],
 "c3-5": [
 "uc3l5_mirror",
-"uc3l5_table"
+"uc3l5_pairs",
+"uc3l5_table",
+"uc3l5_search"
 ],
 "c3-6": [
 "uc3l6_arcsin",
+"uc3l6_sum",
+"uc3l6_arctan",
 "uc3l6_chain"
 ],
 "c3-7": [
 "uc3l7_sort",
+"uc3l7_nest",
+"uc3l7_test",
 "uc3l7_short"
 ],
 "c3-8": [
 "uc3l8_onion",
-"uc3l8_plan"
+"uc3l8_plan",
+"uc3l8_three",
+"uc3l8_drug"
 ],
 "c3-9": [
 "uc3l9_slope",
-"uc3l9_implicit"
+"uc3l9_diff",
+"uc3l9_implicit",
+"uc3l9_epidemic"
 ],
 "c3-10": [
 "uc3l10_unmask",
-"uc3l10_zoom"
+"uc3l10_sin",
+"uc3l10_zoom",
+"uc3l10_wrong"
 ],
 "c3-11": [
+"uc3l11_sort",
 "uc3l11_method",
-"uc3l11_sort"
+"uc3l11_xx",
+"uc3l11_like"
 ],
 "c3-12": [
 "uc3l12_cont",
-"uc3l12_chain"
+"uc3l12_jump",
+"uc3l12_chain",
+"uc3l12_quot"
 ],
 "c4-1": [
 "uc4l1_sentence",

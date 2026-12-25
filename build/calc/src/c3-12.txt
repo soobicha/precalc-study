@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **a difference quotient of a composition s
 
 @fig idea | Two machines in a row: x goes into the first, u comes out, u goes into the second, y comes out. A small change Δx makes a change Δu, and that makes a change Δy.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+{idea} shows the chain rule as a picture. You turn the input $x$ a little. The first machine answers with a small change in $u$. The second machine gets this change and answers with a small change in $y$. If the first makes everything three times as large, and the second twice as large, both together make it six times as large. The proof below says exactly this. It only has to be careful with one word: *small*.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) What does “$f$ is continuous at $c$” mean, as a limit?
 
@@ -17,15 +19,58 @@ The one idea behind the whole lesson: **a difference quotient of a composition s
 
 (d) Write the product rule for $f\cdot g$.
 
-=> All four answers, with the place to look if one was hard:
-=> (a) $\lim_{x\to c}f(x)=f(c)$. See lesson 1.11.
+(e) What is the derivative of $\bigl(g(x)\bigr)^{-1}$?
+
+=> All five answers, with the place to look if one was hard:
+=> (a) $\lim_{x\to c}f(x)=f(c)$. See Step 1 and lesson 1.11.
 => (b) $\lim_{x\to c}\frac{f(x)-f(c)}{x-c}$. See lesson 2.3.
 => (c) The product of the two limits. See lesson 1.5.
 => (d) $f'g+fg'$. See lesson 2.10.
+=> (e) $-\bigl(g(x)\bigr)^{-2}\cdot g'(x)$. See Step 8 and lesson 3.1.
 
-## Step 1. If $f$ has a derivative at $c$, it is continuous at $c$
+## Step 1. The two words you need
 
-**Given:** $f'(c)$ exists. **To show:** $\lim_{x\to c}f(x)=f(c)$. That is the same as $\lim_{x\to c}\bigl[f(x)-f(c)\bigr]=0$.
+**Differentiable.** A function $f$ is differentiable at $c$ if the derivative exists there. That means that this limit exists and is a number:
+
+$$ f'(c)=\lim_{x\to c}\frac{f(x)-f(c)}{x-c}
+
+You take a second point at $x$. The fraction is the slope of the secant through the two points. You let $x$ walk toward $c$, and the slope settles at one number.
+
+**Continuous.** A function $f$ is continuous at $c$ if
+
+$$ \lim_{x\to c}f(x)=f(c)
+
+In words: the height to which the curve is heading is the height that is really there. This one line contains three demands. The limit exists, $f(c)$ exists, and the two are equal.
+
+@fig cont | Three small graphs at the place c. Left: continuous, the curve passes through the point. Middle: a single point is lifted off the curve. Right: a jump.
+
+Look at the three pictures of {cont}. On the left the definition holds. In the middle the curve heads for one height, but $f(c)$ is somewhere else. The limit exists, yet it is not $f(c)$. On the right the curve heads for two different heights, so there is no limit at all. In both cases the definition says correctly: not continuous.
+
+?? $f(x)=x+1$ for $x\neq2$ and $f(2)=5$. Is $f$ continuous at 2?
+=> No. The limit is 3, but $f(2)=5$. It is the picture in the middle.
+
+## Step 2. The same thing in three ways
+
+In proofs one often needs a statement in another form. Here are three ways to say “$f$ is continuous at $c$”:
+
+| Form | in words |
+| --- | --- |
+| $\lim_{x\to c}f(x)=f(c)$ | the curve heads for the right height |
+| $\lim_{x\to c}\bigl[f(x)-f(c)\bigr]=0$ | the height difference goes to 0 |
+| $\Delta x\to0$ makes $\Delta f\to0$ | a small step in gives a small step out |
+
+Why is the second the same as the first? $f(c)$ is a fixed number, for example 7. It doesn't change when $x$ moves. So you can subtract it on both sides, and take it into the limit. And the third is only another name for the second: $\Delta x=x-c$ is the step to the side, $\Delta f=f(x)-f(c)$ is the difference of the heights.
+
+Don't pass over this too quickly. Many proofs consist of nothing but such changes of form, until the statement stands there in the form you want.
+
+?? $f(x)=x^2$ and $c=3$. Write the second form for this function and check it.
+=> $\lim_{x\to3}[x^2-9]=9-9=0$ ✓.
+
+## Step 3. If the derivative exists, the function is continuous
+
+**Given:** $f'(c)$ exists.
+
+**To show:** $f$ is continuous at $c$. By Step 2 it is enough to show $\lim_{x\to c}\bigl[f(x)-f(c)\bigr]=0$.
 
 The trick is to multiply and divide by $x-c$. For $x\neq c$ that is allowed:
 
@@ -35,48 +80,122 @@ Now take the limit. The first factor goes to $f'(c)$, a fixed number. The second
 
 $$ \lim_{x\to c}\bigl[f(x)-f(c)\bigr]=f'(c)\cdot0=0
 
-Done. The proof used the existence of $f'(c)$ in one place: without it, the first factor could grow without bound, and “something infinite times 0” is no number.
+So the height difference goes to 0, and that is what had to be shown.
+
+In words: *height difference = slope times step.* The slope stays near a fixed number. The step goes to 0. So the product goes to 0.
+
+**Which fact was used where?**
+
+1. “For $x\neq c$ you may divide by $x-c$.” In a limit $x$ is never equal to $c$, so that is fine.
+2. “The limit of a product is the product of the limits.” That holds only if both limits exist.
+3. The limit of the first factor exists, because $f'(c)$ is **given**. This is the only place where the assumption is used, but without it nothing works.
 
 @anim uc3l12_cont | **Watch it move: slope times step.** | For f(x) = x² at c = 1 the point x moves toward 1. The step x − 1 gets small, the slope stays near 2, and the product, the height difference, goes to 0
 
-!! only one direction. | Continuous does not mean that there is a derivative. $\lvert x\rvert$ is continuous at 0, but has a corner there.
+**Why not simply put $x=c$ in?** One would like to say: “at $x=c$ the difference is $f(c)-f(c)=0$, done.” But that says nothing about the limit. A limit is about the places **near** $c$, not about $c$ itself. In the picture of the lifted point this calculation is also 0, and still the function is not continuous. The proof has to look at the neighbors, and that is what the slope does.
+
+?? For $f(x)=x^2$ and $c=1$ take $x=1.2$. Calculate slope, step and height difference.
+=> Slope $\frac{1.44-1}{0.2}=2.2$, step 0.2, height difference $2.2\cdot0.2=0.44$ ✓.
+
+## Step 4. What goes wrong at a jump
+
+Turn the statement around: if $f$ is **not** continuous at $c$, there can be no derivative. Let us watch it happen. Take a step: $f(x)=1$ for $x\lt2$ and $f(x)=2$ for $x\ge2$. So $f(2)=2$. Come from the left:
+
+| $x$ | 1 | 1.5 | 1.9 | 1.99 |
+| --- | --- | --- | --- | --- |
+| height difference $f(x)-f(2)$ | $-1$ | $-1$ | $-1$ | $-1$ |
+| step $x-2$ | $-1$ | $-0.5$ | $-0.1$ | $-0.01$ |
+| slope of the secant | 1 | 2 | 10 | 100 |
+
+The step shrinks, but the height difference doesn't. So the slope grows without end. There is no limit, and no derivative.
+
+@fig jump | A step function that jumps from 1 to 2 at x = 2, with three secant lines from the left through the point (2, 2), steeper and steeper.
+
+@anim uc3l12_jump | **Watch it move: secants at a jump.** | A point on the lower part of the step moves toward x = 2; the secant to the point (2, 2) gets steeper, with slopes 1, 2, 5 and 20
 
 ?? The function $f$ has a jump at 3. Can $f'(3)$ exist?
 => No. If it existed, $f$ would be continuous at 3.
 
-## Step 2. A small step in gives a small step out
+## Step 5. Only one direction
 
-Let $u$ be a function of $x$. Write $\Delta x$ for a small step in $x$ and $\Delta u=u(x+\Delta x)-u(x)$ for the step in $u$ that it makes.
+You have shown: *differentiable, so continuous.* The other direction is **not** true. A function can be continuous and still have no derivative.
 
-If $u$ is continuous at $x$, then: $\Delta x\to0$ **makes** $\Delta u\to0$. That is just the definition of continuous in other letters. From Step 1: if $u$ has a derivative, it is continuous, so this holds.
+| Function | at 0 | why there is no derivative |
+| --- | --- | --- |
+| $\lvert x\rvert$ | a corner | slope $-1$ from the left, 1 from the right |
+| $\sqrt[3]x$ | vertical tangent | the slope grows without end |
+| $\sqrt[3]{x^2}$ | a sharp point | slope to $-\infty$ from the left, $\infty$ from the right |
+
+All three curves can be drawn without lifting the pencil. In lesson 2.4 you saw them.
+
+!! “if A then B” is not “if B then A”. | If it rains, the street is wet. But a wet street doesn't prove rain. What you **may** turn around is this: if the street is dry, it doesn't rain. In the same way: not continuous, so not differentiable.
+
+In exams people like to ask for this with “choose all that are true”. Go through each sentence alone, and look for one example that breaks it. One example is enough to show that a sentence is false. A thousand examples are not enough to show that it is true.
+
+?? True or false: “$f$ has no derivative at 3, so $f$ is not continuous at 3.”
+=> False. $\lvert x-3\rvert$ has a corner at 3 and is continuous.
+
+## Step 6. A small step in, a small step out
+
+Now the chain rule comes closer. It is about a function $u$ of $x$. Write $\Delta x$ for a small step in $x$, and $\Delta u=u(x+\Delta x)-u(x)$ for the step in $u$ that it makes.
+
+If $u$ is continuous at $x$, then $\Delta x\to0$ **makes** $\Delta u\to0$. That is the third form from Step 2, nothing else.
 
 @fig steps | The curve of a function u(x). A small step Δx on the x-axis and the step Δu on the vertical axis that belongs to it. A second panel with a smaller Δx and a smaller Δu.
 
-?? $u=x^2$ at $x=3$ and $\Delta x=0.1$. Find $\Delta u$.
-=> $3.1^2-9=0.61$.
+With numbers, for $u=x^2$ at $x=3$:
 
-## Step 3. The chain rule
+| $\Delta x$ | 1 | 0.1 | 0.01 |
+| --- | --- | --- | --- |
+| $\Delta u=(3+\Delta x)^2-9$ | 7 | 0.61 | 0.0601 |
 
-**Given:** $y$ is a function of $u$, $u$ is a function of $x$, both have derivatives. **To show:** $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$.
+Both go to 0. $\Delta u$ is about six times as large as $\Delta x$, because the slope is 6. But that doesn't matter here. What matters is only: it goes to 0, too.
 
-Start with the definition, then multiply and divide by $\Delta u$:
+And from Step 3 you know: if $u$ has a derivative, it is continuous. So for every differentiable function a small step in gives a small step out. That is why this little sentence was proved first. It is a tool for the next step.
 
-$$ \frac{dy}{dx}=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}=\lim_{\Delta x\to0}\left(\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}\right)
+?? $u=5x+2$. What is $\Delta u$, if $\Delta x=0.02$? Does the 2 matter?
+=> $5\cdot0.02=0.1$. The 2 cancels in the difference.
 
-The limit of a product is the product of the limits:
+## Step 7. The chain rule
+
+**Given:** $y$ is a function of $u$, $u$ is a function of $x$, both have derivatives.
+
+**To show:** $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$.
+
+**1. The definition.** The derivative of $y$ with respect to $x$ is $\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}$.
+
+**2. The trick.** Multiply and divide by $\Delta u$. These are ordinary numbers here, so you may do it (as long as $\Delta u$ is not 0, see below):
+
+$$ \frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}
+
+**3. The limit of a product is the product of the limits:**
 
 $$ =\left(\lim_{\Delta x\to0}\frac{\Delta y}{\Delta u}\right)\cdot\left(\lim_{\Delta x\to0}\frac{\Delta u}{\Delta x}\right)
 
-The second factor is $\frac{du}{dx}$. In the first, Step 2 helps: if $\Delta x\to0$, then $\Delta u\to0$. So it is $\frac{dy}{du}$. Done.
+**4. The second factor** is $\frac{du}{dx}$, by definition.
+
+**5. The first factor** is almost $\frac{dy}{du}$. But look closely. Below the limit stands $\Delta x\to0$, and for $\frac{dy}{du}$ you need $\Delta u\to0$. Here Step 6 helps: $u$ is differentiable, so it is continuous, so $\Delta u$ goes to 0 by itself when $\Delta x$ does. Now it **is** $\frac{dy}{du}$. That completes the proof.
 
 @anim uc3l12_chain | **Watch it move: the two quotients with numbers.** | For u = x² and y = u³ at x = 1, Δx shrinks from 0.1 to 0.01 to 0.001. Δu/Δx goes to 2, Δy/Δu goes to 3, and the product goes to 6
 
-An honest remark: the proof divides by $\Delta u$. If $\Delta u$ is 0 again and again near the point, for example when $u$ is constant, that isn't allowed. Textbooks handle this case separately, and the rule stays true. If $u$ is constant, both sides are simply 0.
+| $\Delta x$ | $\frac{\Delta u}{\Delta x}$ | $\frac{\Delta y}{\Delta u}$ | product $=\frac{\Delta y}{\Delta x}$ |
+| --- | --- | --- | --- |
+| 0.1 | 2.1000 | 3.6741 | 7.7156 |
+| 0.01 | 2.0100 | 3.0607 | 6.1520 |
+| 0.001 | 2.0010 | 3.0060 | 6.0150 |
+
+The table is for $u=x^2$ and $y=u^3$ at $x=1$. In every row the product is exact. Only the limits are 2, 3 and 6.
+
+**An honest remark.** The proof divides by $\Delta u$. What if $\Delta u$ is 0 for some $\Delta x$, for example because $u$ is constant for a while? Then step 2 isn't allowed. The repair: wherever $\Delta u=0$, use the number $\frac{dy}{du}$ in place of the fraction $\frac{\Delta y}{\Delta u}$. The equation in step 2 stays true, because both sides are 0. And the first factor still goes to $\frac{dy}{du}$. So the rule holds in every case. Many books and videos leave this out. It is good to know that there is a gap, and that it can be closed.
+
+**Why is it not enough to say “$du$ cancels”?** In Leibniz notation $\frac{dy}{du}\cdot\frac{du}{dx}$ looks like two fractions in which $du$ cancels. It is a good way to remember the rule. But $\frac{dy}{du}$ is not a fraction, it is the limit of fractions. In step 2 you cancel with real fractions, *before* the limit. That is what makes the picture into a proof.
 
 ?? For $u=x^2$, $y=u^3$ at $x=1$: what does the chain rule say, and what do you get from $y=x^6$?
 => $3u^2\cdot2x=6$; and $6x^5=6$.
 
-## Step 4. The quotient rule from the product and the chain rule
+## Step 8. The quotient rule from the product and the chain rule
+
+You don't need a new limit for the quotient rule. You can build it from two rules that are already proved.
 
 Write the quotient as a product:
 
@@ -92,23 +211,103 @@ Multiply the first fraction by $\frac{g(x)}{g(x)}$ to get the common denominator
 
 $$ =\frac{f'(x)g(x)-f(x)g'(x)}{\bigl(g(x)\bigr)^2}
 
-So the minus in the quotient rule comes from the exponent $-1$. If you ever forget the quotient rule, these three lines bring it back.
+Compare it with the product rule, $f'g+fg'$. On top is the same, only with a minus. And everything is divided by the square of the bottom. The minus comes from the exponent $-1$, and so does the square: $-1$ minus 1 is $-2$. If you ever forget the quotient rule, these lines bring it back.
+
+@anim uc3l12_quot | **Watch it move: from product to quotient rule.** | The four lines from f · g⁻¹ to the quotient rule appear one after another, with a note next to each line
+
+**With numbers.** $f=x^2$, $g=x+1$ at $x=1$. $f=1$, $f'=2$, $g=2$, $g'=1$. The rule gives $\frac{2\cdot2-1\cdot1}{4}=\frac34$. The calculator: $\frac{1.001^2}{2.001}=0.50075012$, and at 1 it is 0.5. So the slope is about 0.7501 ✓.
 
 @fig map | A map of the proofs: “derivative exists” leads to “continuous”, that leads to “Δu goes to 0”, that leads to the chain rule. The product rule and the chain rule together lead to the quotient rule.
+
+{map} shows the whole lesson. Every arrow is one step, and no arrow goes backward.
 
 ?? Use this way for $\frac{1}{g(x)}$.
 => $-\bigl(g(x)\bigr)^{-2}g'(x)=-\frac{g'(x)}{(g(x))^2}$.
 
-## Step 5. How to read a proof
+## Step 9. The same trick once more: the inverse
 
-Four questions that always help:
+With $\Delta$ you can also understand the rule for inverse functions from lesson 3.5 in one line. If $y$ is a function of $x$, and you can also read $x$ as a function of $y$, then for every small step
 
-1. What is **given**, and what is **to be shown**? Write both down.
-2. Where is each given fact used? If a fact is never used, something is wrong or it wasn't needed.
-3. What is the **trick**? Here it was the same one twice: multiply and divide by the same thing.
-4. Try it with a simple example, with numbers.
+$$ \frac{\Delta x}{\Delta y}=\frac{1}{\frac{\Delta y}{\Delta x}}
 
-Then watch the videos. They show the same four parts, in the same order.
+Both functions are continuous, so $\Delta x\to0$ and $\Delta y\to0$ happen together. In the limit $\frac{dx}{dy}=\frac{1}{\frac{dy}{dx}}$. The condition is that $\frac{dy}{dx}$ is not 0.
+
+You see how much one small lemma can do. A **lemma** is a statement that is proved mainly because it is useful for the next proof. “Differentiable, so continuous” is such a lemma.
+
+?? $y=x^3$ at $x=2$. Find $\frac{dy}{dx}$ and $\frac{dx}{dy}$.
+=> 12 and $\frac1{12}$.
+
+## Step 10. How to read a proof
+
+Papers contain proofs. Nobody reads them like a novel. These questions help:
+
+1. What is **given**, and what is **to be shown**? Write both down in your own words.
+2. What do the words mean? Write the definition next to each word.
+3. What is the **trick**? Here it was the same one three times: multiply and divide by the same thing.
+4. Where is each given fact used? If a fact is never used, something is wrong or it wasn't needed.
+5. Try it with a simple example, with numbers.
+6. Remove one assumption. Where does the proof break?
+
+**Try it here.** The lines of a proof are mixed up. *Given: $f'(c)$ and $g'(c)$ exist. To show: $f+g$ is continuous at $c$.*
+
+- (A) So $\lim_{x\to c}[f(x)+g(x)]=f(c)+g(c)$, and $f+g$ is continuous at $c$.
+- (B) By Step 3, $f$ and $g$ are continuous at $c$.
+- (C) The limit of a sum is the sum of the limits.
+- (D) So $\lim_{x\to c}f(x)=f(c)$ and $\lim_{x\to c}g(x)=g(c)$.
+
+The right order is B, D, C, A. First the assumption is used, then it is translated into limits, then a rule for limits joins them, and the last line says what was to be shown.
+
+?? In Step 7, which assumption do you need so that the second factor has a limit?
+=> $u$ has a derivative with respect to $x$.
+
+## Step 11. Why this matters for medicine and for networks
+
+**A dose, a concentration, an effect.** A dose $d$ gives a concentration $c$ in the blood, and the concentration gives an effect $y$. In an experiment 4 mg more dose gave 10 units more concentration, and those gave 2 points more effect. Then
+
+$$ \frac{\Delta y}{\Delta d}=\frac{\Delta y}{\Delta c}\cdot\frac{\Delta c}{\Delta d}=\frac{2}{10}\cdot\frac{10}{4}=0.2\cdot2.5=0.5
+
+points per mg. The two quotients can be measured in two separate studies. Together they give the result for the whole path.
+
+**A deep network.** Here a change runs through many layers. Each layer gives one quotient, and all are multiplied. Suppose each factor is 0.25, the largest slope of the logistic function. After 5 layers $0.25^5\approx0.001$ is left, after 10 layers about $0.000001$. The first layers then learn almost nothing. This is called the **vanishing gradient**, and it is a direct result of the chain rule. If each factor is 2 instead, after 10 layers it is 1024, and the steps are much too large.
+
+?? How large is the product after 3 layers with the factors 0.5, 0.25 and 0.8?
+=> $0.1$.
+
+## Step 12. Five problems from start to finish
+
+**Problem 1.** Show with the definition that $f(x)=3x+1$ is continuous at every $c$.
+
+$f(x)-f(c)=3x+1-3c-1=3(x-c)$. For $x\to c$ this goes to $3\cdot0=0$. That is the second form from Step 2.
+
+**Problem 2.** $f(x)=x^2$ for $x\le1$ and $f(x)=2x+k$ for $x\gt1$. For which $k$ can $f$ have a derivative at 1, and does it have one?
+
+A derivative needs continuity first. The heights must fit: $1=2+k$, so $k=-1$. Then the slopes: $2x=2$ from the left, 2 from the right. They agree. So yes, for $k=-1$, and only then.
+
+**Problem 3.** $f(x)=x\lvert x\rvert$. Does $f'(0)$ exist?
+
+$\frac{f(x)-f(0)}{x-0}=\frac{x\lvert x\rvert}{x}=\lvert x\rvert$. For $x\to0$ this goes to 0. So $f'(0)=0$. A function with $\lvert x\rvert$ in it doesn't always have a corner.
+
+**Problem 4.** Derive the rule for $\frac{d}{dx}\bigl(f(x)\bigr)^2$ from the product rule, and compare it with the chain rule.
+
+$f\cdot f$: $f'f+ff'=2ff'$. Chain rule: $2f\cdot f'$ ✓.
+
+**Problem 5.** Derive the derivative of $\cot x$ from Step 8.
+
+$\cot x=\cos x\cdot(\sin x)^{-1}$. Product and chain: $-\sin x\cdot(\sin x)^{-1}+\cos x\cdot\bigl(-(\sin x)^{-2}\cos x\bigr)=-1-\frac{\cos^2x}{\sin^2x}=-\frac{1}{\sin^2x}=-\csc^2x$ ✓, as in lesson 2.12.
+
+?? In Problem 2, what goes wrong for $k=0$?
+=> There is a jump: from the left the height is 1, from the right 2. So no derivative, although both formulas have the slope 2.
+
+## Step 13. The four videos
+
+There is no practice set in this lesson. The videos show the same four parts, in this order:
+
+- **Differentiability implies continuity:** Steps 1 to 3, with the pictures of a lifted point and of a jump.
+- **If $u$ is continuous, a small $\Delta x$ gives a small $\Delta u$:** Step 6. Short, but the key to the chain rule.
+- **Proving the chain rule:** Step 7. Stop the video at the place where $\Delta x\to0$ becomes $\Delta u\to0$, and say why it is allowed.
+- **The quotient rule from the product and the chain rule:** Step 8. Try it on paper before you watch.
+
+A good test afterward: close everything and write the proof from Step 3 from memory. It has only three lines.
 
 ## Summary
 
@@ -118,6 +317,12 @@ Then watch the videos. They show the same four parts, in the same order.
 | $\Delta x\to0$ makes $\Delta u\to0$ | $u$ is continuous |
 | chain rule | $\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}$ |
 | quotient rule | $\frac fg=f\cdot g^{-1}$, then product and chain rule |
+
+- Continuous has three forms: the right height, height difference to 0, small step in gives small step out.
+- Not continuous, so not differentiable. But continuous is no promise of a derivative.
+- The trick in all these proofs: multiply and divide by the same thing.
+- In the chain rule, $\Delta u\to0$ is needed, and it comes from continuity.
+- One counterexample is enough to break a sentence.
 
 ## Check yourself
 
@@ -133,8 +338,8 @@ Then watch the videos. They show the same four parts, in the same order.
 4. In Step 1, why may we divide by $x-c$?
 => In a limit $x$ comes close to $c$ but is never equal to it.
 
-5. $u=5x$ and $\Delta x=0.02$. Find $\Delta u$.
-=> 0.1.
+5. $u=x^2$ at $x=5$ and $\Delta x=0.1$. Find $\Delta u$ and $\frac{\Delta u}{\Delta x}$.
+=> $5.1^2-25=1.01$, and 10.1. The derivative is 10.
 
 6. $\frac{\Delta y}{\Delta u}=4$ and $\frac{\Delta u}{\Delta x}=-3$. Find $\frac{\Delta y}{\Delta x}$.
 => $-12$.
@@ -169,7 +374,15 @@ Then watch the videos. They show the same four parts, in the same order.
 16. Find the mistake. “$\lim(f\cdot g)=\lim f\cdot\lim g$ always holds, so $\lim_{x\to0}\bigl(\frac1x\cdot x\bigr)=\lim\frac1x\cdot0=0$.”
 => The rule holds only if both limits exist. $\lim_{x\to0}\frac1x$ doesn't. The true value is 1.
 
-17. **Mixed review (unit 3, lesson 11).** Find $\frac{d}{dx}x^{4x}$.
+17. $f(x)=x^2$ for $x\le2$ and $f(x)=4x+k$ for $x\gt2$. For which $k$ does $f'(2)$ exist?
+=> Heights: $4=8+k$, so $k=-4$. Slopes: $2\cdot2=4$ and 4 ✓. So $k=-4$.
+
+18. Which part of Step 3 fails for $f(x)=\sqrt[3]x$ at 0, although the function is continuous there?
+=> The first factor, the slope, has no limit. So the proof can't be used. The function is continuous anyway, but for another reason.
+
+19. **Mixed review (unit 3, lesson 11).** Find $\frac{d}{dx}x^{4x}$.
 => $x^{4x}(4\ln x+4)$.
 
 **Ready for the videos?** There is no practice set in this lesson. After it comes the unit test: first the one in the app, with other numbers, then the one on Khan Academy.
+
+**Next: unit 4, lesson 4.1.** You use derivatives for real rates of change, with units.
