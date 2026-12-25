@@ -1,11 +1,13 @@
 Calculus 3, unit 4, lesson 9 from scratch: polar, cylindrical and spherical coordinates
-Round bodies in round coordinates. You learn to read the bounds from a picture, and you meet the two sets of coordinates for space.
+Round regions and round bodies in round coordinates. You learn to read the bounds from a picture, and you meet two new addresses for a point in space. One is made for pipes and cans, the other one for balls. Two practice sets and two articles belong to this lesson.
 
-The one idea behind the whole lesson: **choose the coordinates in which the region is a box, with numbers as bounds. Then multiply by the stretching factor: $r$ for polar and cylindrical, $\rho^2\sin\varphi$ for spherical.**
+The one idea behind the whole lesson: **choose the coordinates in which the bounds are simple, best of all just numbers. Then pay the price, the stretching factor: $r$ for polar and cylindrical coordinates, $\rho^2\sin\varphi$ for spherical ones.**
 
-**Where you will use this.** Blood vessels and pipes are cylinders, tumors and planets are nearly balls. In many dimensions, the factor $\rho^2$ becomes a high power, and that is why random points in high dimensions almost all lie far from the center.
+**Where you will use this.** Blood vessels and pipes are cylinders. Tumors, droplets and planets are nearly balls. A radiation source sends out its dose in all directions. And in data with many columns, the factor $\rho^2$ becomes a very high power. That is why random points in high dimensions almost all lie far from the center.
 
-@fig regions | Left: a part of a ring between two radii and two angles. Right: the region between the two circles r equals sine theta and r equals cosine theta.
+**A good place to stop.** After Step 3 (first practice set) and after Step 8 (first article). Spherical coordinates begin with Step 9.
+
+@fig regions | Left: a part of a ring between the radii 2 and 4 and between two angles. Right: the region inside the circle r = 2 sin θ and outside the circle r = 1, shaped like a moon.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -13,179 +15,426 @@ The one idea behind the whole lesson: **choose the coordinates in which the regi
 
 (b) Which curve is $r=3$? Which one is $\theta=\frac\pi4$?
 
-(c) Compute $\int_0^\pi\sin\varphi\,d\varphi$.
+(c) Compute $\int_0^\pi\sin t\,dt$.
 
 (d) Write $\sin\theta\cos\theta$ with the double angle.
 
 => All four answers, with the place to look if one was hard:
 => (a) $r\,dr\,d\theta$. See lesson 4.6.
-=> (b) A circle with radius 3. A ray from the center at 45°.
-=> (c) $\left[-\cos\varphi\right]_0^\pi=2$. See Calculus 1, 6.10.
+=> (b) A circle with radius 3 around the origin. A ray from the origin at 45°.
+=> (c) $\left[-\cos t\right]_0^\pi=1+1=2$. See Calculus 1, 6.12.
 => (d) $\frac12\sin2\theta$. See Precalculus, unit 2, lesson 9.
 
 ## Step 1. Read polar bounds from a picture
 
-1. Draw an arrow from the center outward. Where does it enter the region, where does it leave? These are the bounds of $r$.
-2. At which angle does the region begin, at which does it end? These are the bounds of $\theta$.
+The practice set shows a colored region and asks for the integral. Two questions are enough:
 
-**Example.** The ring part on the left of the figure: from radius 2 to radius 4, from the angle $\frac\pi6$ to $\frac{3\pi}4$. $f=x+3y$:
+1. **How far?** Draw an arrow from the origin outward through the region. Where does it enter, where does it leave? These are the bounds of $r$.
+2. **From which angle to which?** Where does the region begin if you turn counterclockwise, where does it end? These are the bounds of $\theta$.
 
-$$ \int_{\pi/6}^{3\pi/4}\int_2^4\left(r^2\cos\theta+3r^2\sin\theta\right)dr\,d\theta
+**Example.** The left part of Figure 1. The arrow enters at 2 and leaves at 4. The region begins at $\frac\pi6$ and ends at $\frac{3\pi}4$. The function is $f=x+3y$.
 
-The $r^2$: one $r$ from $x=r\cos\theta$, one $r$ from $dA$.
+$$ \iint_R(x+3y)\,dA=\int_{\pi/6}^{3\pi/4}\int_2^4\left(r\cos\theta+3r\sin\theta\right)r\,dr\,d\theta=\int_{\pi/6}^{3\pi/4}\int_2^4\left(r^2\cos\theta+3r^2\sin\theta\right)dr\,d\theta
 
-?? The same region, $f=4xy$. Write the function under the integral with $\sin2\theta$.
-=> $4r^2\cos\theta\sin\theta\cdot r=2r^3\sin2\theta$.
+Look at the $r^2$. One $r$ comes from $x=r\cos\theta$, the other one from $dA$. The four answers in the practice set often differ only in this power. So count: **the power from the function plus one.**
 
-## Step 2. Curves in polar form
+**With a product.** For $f=4xy$ you get $4r\cos\theta\cdot r\sin\theta\cdot r=4r^3\sin\theta\cos\theta=2r^3\sin2\theta$. The answers are sometimes written with the double angle.
 
-$r=\sin\theta$ is a circle that touches the origin from above, with the diameter 1. $r=\cos\theta$ is the same circle, lying to the right.
+!! Angles below the $x$-axis are negative. | A region from $-60°$ to $90°$ has the bounds $-\frac\pi3$ and $\frac\pi2$. If you wrote $\frac{5\pi}3$ to $\frac\pi2$, the lower bound would be larger than the upper one.
 
-**Inside one curve.** $r$ goes from 0 to the curve. The upper half circle $r=\sin\theta$ for $0\le\theta\le\pi$ has the area $\int_0^\pi\int_0^{\sin\theta}r\,dr\,d\theta=\frac12\cdot\frac\pi2=\frac\pi4$. That fits: radius $\frac12$.
+?? A ring part goes from the radius 1 to 3 and from the angle $\frac\pi2$ to $\pi$. $f=x^2$. Set up the integral.
+=> $\int_{\pi/2}^\pi\int_1^3r^3\cos^2\theta\,dr\,d\theta$.
 
-**Between two curves.** For $0<\theta<\frac\pi4$, $\sin\theta<\cos\theta$. The arrow enters at $r=\sin\theta$ and leaves at $r=\cos\theta$, as on the right of the figure:
+## Step 2. Inside one polar curve
 
-$\int_0^{\pi/4}\int_{\sin\theta}^{\cos\theta}f\,r\,dr\,d\theta$. With $f=1$: $\frac12\int_0^{\pi/4}(\cos^2\theta-\sin^2\theta)\,d\theta=\frac12\int_0^{\pi/4}\cos2\theta\,d\theta=\frac14$.
+Here $r$ depends on the angle. You met this with the heart in lesson 4.6.
 
-?? $f=y^2$ inside $r=\cos\theta$, $0<\theta<\frac\pi2$. Set up the integral.
-=> $y^2=r^2\sin^2\theta$. $\int_0^{\pi/2}\int_0^{\cos\theta}r^3\sin^2\theta\,dr\,d\theta$.
+$r=2\sin\theta$ is a circle. To see it, multiply by $r$: $r^2=2r\sin\theta$, so $x^2+y^2=2y$, and $x^2+(y-1)^2=1$. The center is $(0,1)$ and the radius 1. It touches the origin from above. In the same way $r=2\cos\theta$ is a circle that lies to the right, with the center $(1,0)$.
 
-## Step 3. Cylindrical coordinates
+**Example.** $R$ is the part of the circle $r=2\sin\theta$ with $0\le\theta\le\frac\pi2$, its right half. $f=xy$.
 
-Polar coordinates on the floor, and the ordinary height $z$:
+- An arrow starts at the origin and leaves at the curve. So $0\le r\le2\sin\theta$.
+- $xy\,dA=r^2\sin\theta\cos\theta\cdot r\,dr\,d\theta$.
 
-$$ x=r\cos\theta,\quad y=r\sin\theta,\quad z=z,\qquad dV=r\,dz\,dr\,d\theta
+$$ \int_0^{\pi/2}\int_0^{2\sin\theta}r^3\sin\theta\cos\theta\,dr\,d\theta=\int_0^{\pi/2}4\sin^5\theta\cos\theta\,d\theta=\left[\tfrac46\sin^6\theta\right]_0^{\pi/2}=\tfrac23
 
-@fig coords | Left: a point in cylindrical coordinates, with r and theta on the floor and the height z. Right: a point in spherical coordinates, with the distance rho, the angle phi from the z-axis and theta on the floor.
+**Which angles does the whole circle need?** From 0 to $\pi$. For angles between $\pi$ and $2\pi$ the sine is negative. So with 0 to $2\pi$ you would run around the circle twice. Check with the area: $\int_0^\pi\int_0^{2\sin\theta}r\,dr\,d\theta=\int_0^\pi2\sin^2\theta\,d\theta=\pi$ ✓.
 
-**Example, a cylinder.** Radius 2, from $z=0$ to $z=5$, $f=x^2+y^2$. $\int_0^{2\pi}\int_0^2\int_0^5r^2\cdot r\,dz\,dr\,d\theta=2\pi\cdot5\cdot4=40\pi$.
+?? $f=y^2$ inside $r=3\cos\theta$ for $0\le\theta\le\frac\pi2$. Set up the integral.
+=> $y^2=r^2\sin^2\theta$. $\int_0^{\pi/2}\int_0^{3\cos\theta}r^3\sin^2\theta\,dr\,d\theta$.
 
-**Example, a ball.** Radius 1. On the ball $r^2+z^2=1$, so $z$ goes from $-\sqrt{1-r^2}$ to $\sqrt{1-r^2}$. Volume: $2\pi\int_0^12r\sqrt{1-r^2}\,dr=2\pi\cdot\frac23=\frac{4\pi}3$.
+## Step 3. Between two polar curves
 
-If the axis of the cylinder doesn't go through the origin, move the center: axis through $(3,-1)$ means $x=3+r\cos\theta$, $y=-1+r\sin\theta$. The factor stays $r$.
+Now the moon on the right of Figure 1: inside $r=2\sin\theta$ and outside $r=1$.
 
-?? The body under $z=9-r^2$ above the floor. Find the volume.
+**Where do the curves meet?** Set them equal: $2\sin\theta=1$, so $\sin\theta=\frac12$. That gives $\theta=\frac\pi6$ and $\theta=\frac{5\pi}6$. Between these angles, the arrow enters the moon at the circle $r=1$ and leaves it at $r=2\sin\theta$:
+
+$$ \iint_Rf\,dA=\int_{\pi/6}^{5\pi/6}\int_1^{2\sin\theta}f\;r\,dr\,d\theta
+
+**Its area** ($f=1$): the inner integral is $\frac12\left(4\sin^2\theta-1\right)$. With $\sin^2\theta=\frac12(1-\cos2\theta)$ it becomes $\frac12-\cos2\theta$. So the area is $\left[\frac12\theta-\frac12\sin2\theta\right]_{\pi/6}^{5\pi/6}=\frac\pi3+\frac{\sqrt3}2\approx1.91$.
+
+@anim um4l9_moon | **Watch it move: an arrow with two ends.** | A ray turns from π/6 to 5π/6. Its orange part runs from the circle r = 1 to the circle r = 2 sin θ. Behind it the moon fills up to the area 1.91
+
+!! Which curve is the lower bound? | The one that the arrow meets **first**, the nearer one. Test one angle: at $\theta=\frac\pi2$ the curves are at 1 and 2. So 1 is below and $2\sin\theta$ above.
+
+?? The region between $r=\cos\theta$ and $r=3\cos\theta$ for $0\le\theta\le\frac\pi2$. $f=x$. Set up the integral.
+=> $\int_0^{\pi/2}\int_{\cos\theta}^{3\cos\theta}r^2\cos\theta\,dr\,d\theta$.
+
+## Step 4. Cylindrical coordinates: polar plus a height
+
+Now into space. The first new address is easy. Take polar coordinates on the floor, and add the ordinary height $z$. Three instructions lead you from the origin to a point:
+
+1. Walk $r$ far along the $x$-axis.
+2. Turn around the $z$-axis by the angle $\theta$, counterclockwise.
+3. Go up (or down) by $z$.
+
+$$ x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z
+
+$$ r^2=x^2+y^2,\qquad\tan\theta=\frac yx
+
+Here $r$ is the distance from the **axis**, not from the origin.
+
+@fig cyl | Left: a point with its three cylindrical coordinates: r and θ on the floor and the height z. Right: what you get if one coordinate is fixed: a cylinder, a half plane, a level plane.
+
+**Fix one of them,** and you see where the name comes from:
+
+| Fixed | Surface |
+| --- | --- |
+| $r=2$ | a cylinder around the $z$-axis, a pipe |
+| $\theta=\frac\pi3$ | half of an upright plane that starts at the axis, like an open door |
+| $z=1$ | a level plane |
+
+@anim um4l9_cyl | **Watch it move: walk, turn, climb.** | A point starts at the origin. It walks 2 along x, turns by 60 degrees around the z-axis and climbs to the height 1.5
+
+Some books call the same three numbers $(\rho,\varphi,z)$. The article writes $(r,\theta,z)$, because it is polar coordinates with one more letter.
+
+?? Write the point $(0,\,3,\,4)$ in cylindrical coordinates.
+=> $r=3$, $\theta=\frac\pi2$, $z=4$.
+
+## Step 5. The tiny block of a cylinder
+
+Cut space with three kinds of surfaces: pipes ($r$ fixed), doors ($\theta$ fixed), levels ($z$ fixed). You get small blocks. One is drawn below. Its inner and outer sides are slightly bent, as if it hugged a pipe. If it is tiny enough, it is as good as a box. Its edges are:
+
+| You change | Edge | Why |
+| --- | --- | --- |
+| $r$ by $dr$ | $dr$ | straight away from the axis |
+| $z$ by $dz$ | $dz$ | straight up |
+| $\theta$ by $d\theta$ | $r\,d\theta$ | an arc with the radius $r$ |
+
+$$ dV=r\,d\theta\,dr\,dz
+
+@fig block | A block cut out of a pipe. Its edges are labeled dr, dz and r times dθ.
+
+**$\theta$ is not a length.** That is the only thing to remember. An angle must be multiplied by a distance before it becomes a length. If you know $dA=r\,dr\,d\theta$, then $dV$ is just this area times the height $dz$.
+
+?? How large is the volume of a small block at $r=5$ with $dr=0.1$, $dz=0.2$ and $d\theta=0.1$?
+=> $5\cdot0.1\cdot0.1\cdot0.2=0.01$.
+
+## Step 6. Cylinders and parts of cylinders
+
+**A whole cylinder.** Radius 3, height 4, standing on the floor with its axis on the $z$-axis. $f=x^2+y^2$.
+
+All bounds are numbers: $0\le r\le3$, $0\le\theta\le2\pi$, $0\le z\le4$. And $x^2+y^2=r^2$. So
+
+$$ \int_0^4\int_0^3\int_0^{2\pi}r^2\cdot r\,d\theta\,dr\,dz=4\cdot\frac{81}4\cdot2\pi=162\pi
+
+Here you have a product over a “box” in the letters $r$, $\theta$, $z$. So you may multiply three single integrals.
+
+**A quarter of it.** The same cylinder, but only the part with $\frac\pi2<\theta<\pi$, and $f=xz$:
+
+$$ \int_0^4\int_0^3\int_{\pi/2}^\pi r\cos\theta\cdot z\cdot r\,d\theta\,dr\,dz=\int_0^4\int_0^3\int_{\pi/2}^\pi r^2z\cos\theta\,d\theta\,dr\,dz
+
+!! Match the letters. | The last integral has $d\theta$ first. So the **inner** bounds must be angles. In the practice set two answers have the same function, but the bounds of $z$ and $r$ are swapped. Read $d\theta\,dr\,dz$ from the left and the integral signs from the right.
+
+**A moved cylinder.** If its axis goes through $(3,-1)$ instead of the origin, measure from there: $x=3+r\cos\theta$, $y=-1+r\sin\theta$. The factor stays $r$, because moving doesn't stretch (lesson 4.8).
+
+?? A cylinder has the radius 2 and goes from $z=-1$ to $z=1$. $f=z^2$. Set up the integral and compute it.
+=> $\int_{-1}^1\int_0^2\int_0^{2\pi}z^2\,r\,d\theta\,dr\,dz=\frac23\cdot2\cdot2\pi=\frac{8\pi}3$.
+
+## Step 7. A ball, and a ball with a hole
+
+The article finds the volume of a ball with cylindrical coordinates. Let the ball have the radius 5 and its center at the origin.
+
+**Bounds.** Seen from above, the ball is a disk: $0\le r\le5$, $0\le\theta\le2\pi$. But the height depends on $r$. A point $(r,\theta,z)$ has the distance $\sqrt{r^2+z^2}$ from the origin, because $r^2=x^2+y^2$. On the surface this is 5. So $z^2=25-r^2$, and
+
+$$ -\sqrt{25-r^2}\le z\le\sqrt{25-r^2}
+
+The bounds of $z$ contain $r$. So $z$ must be the inner letter:
+
+$$ V=\int_0^{2\pi}\int_0^5\int_{-\sqrt{25-r^2}}^{\sqrt{25-r^2}}r\,dz\,dr\,d\theta=2\pi\int_0^52r\sqrt{25-r^2}\,dr
+
+Now the factor $r$ helps. It is almost the derivative of $25-r^2$. An antiderivative of $2r\sqrt{25-r^2}$ is $-\frac23(25-r^2)^{3/2}$. (Check it by deriving.) So $V=2\pi\cdot\frac23\cdot125=\frac{500\pi}3$ ✓.
+
+**Now drill a hole.** A drill with the radius 3 goes straight through the center. What is left looks like a napkin ring. Only one bound changes: $r$ starts at 3.
+
+$$ V=2\pi\left[-\tfrac23(25-r^2)^{3/2}\right]_3^5=2\pi\cdot\tfrac23\cdot16^{3/2}=\frac{256\pi}3\approx268
+
+@fig ring | Left: a ball with a cylindrical hole through its center, cut open. Right: a cross-section. An orange stick at the distance r runs from the lower to the upper edge of the ball.
+
+A surprise: the ring is 8 high, and $\frac{256\pi}3=\frac43\pi\cdot4^3$ is the volume of a ball with the radius 4. In general the answer depends only on the **height** of the ring. A ring of this height cut out of the Earth would have exactly the same volume.
+
+And the tool can do more than volumes. If you want the mass, put the density in front of $r\,dz\,dr\,d\theta$. The bounds stay.
+
+?? The body below $z=9-r^2$ and above the floor. Find its volume.
 => $2\pi\int_0^3(9-r^2)\,r\,dr=2\pi\left(\frac{81}2-\frac{81}4\right)=\frac{81\pi}2$.
 
-## Step 4. Spherical coordinates
+## Step 8. A body that is given in x, y and z
 
-Three numbers lead you to a point:
+Often the conditions are not in your coordinates. Translate them one by one. A piece of cheese is given by
 
-- $\rho$ (rho): the distance from the origin, $\rho\ge0$.
-- $\varphi$ (phi): the angle **down from the positive $z$-axis**, 0 to $\pi$. North pole 0, equator $\frac\pi2$, south pole $\pi$.
-- $\theta$ (theta): the angle on the floor, as in polar coordinates, 0 to $2\pi$.
+$$ x\ge0,\qquad y\ge0,\qquad x^2+y^2\le9,\qquad0\le z\le y
 
-The distance from the $z$-axis is $r=\rho\sin\varphi$. From this:
+and you want $\iiint(x^2+y^2)\,dV$.
 
-$$ x=\rho\sin\varphi\cos\theta,\quad y=\rho\sin\varphi\sin\theta,\quad z=\rho\cos\varphi
+**Why cylindrical?** The expression $x^2+y^2$ stands in a bound and in the function. That is the sign.
+
+| In $x$, $y$, $z$ | In $r$, $\theta$, $z$ |
+| --- | --- |
+| $x\ge0$ and $y\ge0$ | $0\le\theta\le\frac\pi2$ |
+| $x^2+y^2\le9$ | $0\le r\le3$ |
+| $0\le z\le y$ | $0\le z\le r\sin\theta$ |
+| $f=x^2+y^2$ | $f=r^2$ |
+| $dV$ | $r\,dz\,dr\,d\theta$ |
+
+@fig cheese | A quarter of a cylinder, cut off by the slanted plane z = y. It looks like a piece of cheese that gets higher toward the y-axis.
+
+$$ \int_0^{\pi/2}\int_0^3\int_0^{r\sin\theta}r^2\cdot r\,dz\,dr\,d\theta=\int_0^{\pi/2}\int_0^3r^4\sin\theta\,dr\,d\theta=\frac{243}5=48.6
+
+**Two more translations** that come up often. $y\le x$ in the first quadrant means $\frac yx\le1$, so $\tan\theta\le1$ and $\theta\le\frac\pi4$. And $z\le\frac yx$ means $z\le\tan\theta$.
+
+?? The volume of the piece of cheese?
+=> $\int_0^{\pi/2}\int_0^3r^2\sin\theta\,dr\,d\theta=9$.
+
+## Step 9. Spherical coordinates: distance and two angles
+
+The second address is made for balls. You know something like it from the globe. A place on the Earth has two angles. Add the distance from the center, and you can reach every point of space.
+
+- $\rho$ (rho): the distance from the **origin**, $\rho\ge0$.
+- $\varphi$ (phi): the angle **down from the positive $z$-axis**. It goes from 0 at the north pole over $\frac\pi2$ at the equator to $\pi$ at the south pole.
+- $\theta$ (theta): the angle around the $z$-axis, as before, 0 to $2\pi$.
+
+@fig sph | Left: a point with its distance ρ from the origin, the angle φ from the z-axis and the angle θ on the floor. Right: the upright triangle with the hypotenuse ρ, the side ρ cos φ along the axis and the side ρ sin φ away from it.
+
+**Back to $x$, $y$, $z$.** Look at the upright triangle on the right. The hypotenuse is $\rho$. Along the axis there is $z=\rho\cos\varphi$. The distance from the axis is $r=\rho\sin\varphi$. Then the floor works as always: $x=r\cos\theta$, $y=r\sin\theta$.
+
+$$ x=\rho\sin\varphi\cos\theta,\qquad y=\rho\sin\varphi\sin\theta,\qquad z=\rho\cos\varphi
 
 $$ x^2+y^2+z^2=\rho^2
 
-!! Two names, one distance. | The articles write $r$ for the distance from the origin, the practice set writes $\rho$. In cylindrical coordinates $r$ is the distance from the **axis**. Look first which one is meant.
+**Fix one of them:** $\rho=2$ is a sphere, $\varphi=\frac\pi4$ is a cone around the $z$-axis, $\theta=\frac\pi3$ is the open door again.
 
-?? $\rho=4$, $\varphi=\frac\pi2$, $\theta=0$. Which point is it?
-=> $(4,0,0)$: on the equator, in the direction of $x$.
+!! Look at the letters first. | The article writes $r$ for the distance from the origin. The practice set writes $\rho$. In cylindrical coordinates $r$ is the distance from the axis. And in physics $\theta$ and $\varphi$ are often swapped. Before you start, find out which one is measured from the $z$-axis.
 
-## Step 5. The tiny box in spherical coordinates
+?? $\rho=4$, $\varphi=\frac\pi2$, $\theta=\pi$. Which point is it? And $\rho=4$, $\varphi=\pi$, $\theta$ anything?
+=> $(-4,0,0)$, on the equator. And $(0,0,-4)$, the south pole. There $\theta$ doesn't matter.
 
-Its three edges:
+## Step 10. The tiny block of a ball
 
-| Change | Edge | Why |
+Cut space with spheres, cones and doors. The block now hugs a sphere. Again three edges:
+
+| You change | Edge | Why |
 | --- | --- | --- |
-| $d\rho$ | $d\rho$ | straight out |
-| $d\varphi$ | $\rho\,d\varphi$ | arc with radius $\rho$ |
-| $d\theta$ | $\rho\sin\varphi\,d\theta$ | arc with radius $\rho\sin\varphi$, the distance from the axis |
+| $\rho$ by $d\rho$ | $d\rho$ | straight out |
+| $\varphi$ by $d\varphi$ | $\rho\,d\varphi$ | an arc around the origin, radius $\rho$ |
+| $\theta$ by $d\theta$ | $\rho\sin\varphi\,d\theta$ | an arc around the **axis**, radius $\rho\sin\varphi$ |
+
+@fig sblock | A block cut out of a ball. Its edges are labeled dρ, ρ dφ and ρ sin φ dθ.
+
+Multiply the three edges:
 
 $$ dV=\rho^2\sin\varphi\;d\rho\,d\varphi\,d\theta
 
-Near the poles $\sin\varphi$ is small: circles of latitude are short there.
+The third edge is the difficult one. If only $\theta$ changes, the point runs along a circle of latitude. Its radius is not $\rho$, but the distance from the axis. At the equator the circle is large. Near the poles it is tiny. You know this from the globe: one degree of longitude is about 111 km wide at the equator, about 56 km at 60° north, and 0 at the pole.
 
-**The ball with radius $R$:** $\int_0^{2\pi}d\theta\cdot\int_0^\pi\sin\varphi\,d\varphi\cdot\int_0^R\rho^2\,d\rho=2\pi\cdot2\cdot\frac{R^3}3=\frac{4\pi}3R^3$. All bounds are numbers, so you may multiply three single integrals.
+@anim um4l9_block | **Watch it move: the block near the pole is thin.** | A block of a ball slides from the north pole to the equator and on to the south. Its steps in the three coordinates stay the same. Its width ρ sin φ dθ grows from 0 to the equator and shrinks again
 
-@anim um4l9_ball | **Watch it move: a ball from three sweeps.** | First rho draws a stick, then phi sweeps a half disk, then theta turns it into a ball
+Nobody remembers formulas like this one for long. Was it $\sin\varphi$ or $\sin\theta$? $\rho$ or $\rho^2$? The author of the article can't remember it either. **Remember the three edges,** and you can build it again in ten seconds.
 
-?? Why does $\varphi$ go only to $\pi$ and not to $2\pi$?
-=> A half circle from pole to pole, turned once around by $\theta$, already covers everything. With $2\pi$ you would count twice.
+?? A block has $\rho=10$, $d\rho=d\varphi=d\theta=0.1$. How large is its volume at the equator? And at $\varphi=\frac\pi6$?
+=> $100\cdot1\cdot0.001=0.1$. At $\varphi=\frac\pi6$ half of it, $0.05$.
 
-## Step 6. Balls, shells and moved balls
+## Step 11. The ball in three easy integrals
 
-**A shell.** Between two spheres with the radii 1 and 3, $f=\rho$: $\int_0^\pi\int_0^{2\pi}\int_1^3\rho\cdot\rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi=4\pi\cdot\frac{81-1}4=80\pi$.
+A ball with the radius $R$: all three bounds are numbers.
 
-**Change the function.** Ball with radius 5, $f=xz+y$. Put in: $xz=\rho^2\sin\varphi\cos\varphi\cos\theta$ and $y=\rho\sin\varphi\sin\theta$. Times the factor: $\rho^4\sin^2\varphi\cos\varphi\cos\theta+\rho^3\sin^2\varphi\sin\theta$.
+$$ \int_0^{2\pi}\int_0^\pi\int_0^R\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot2\cdot\frac{R^3}3=\frac43\pi R^3
 
-**A moved ball.** $x^2+(y-2)^2+z^2\le9$. The center is $(0,2,0)$. Measure from there: $y=2+\rho\sin\varphi\sin\theta$. The bounds are $0\le\rho\le3$, and $f(x,y,z)$ becomes $f(x,\,y+2,\,z)$ with the usual formulas for $x,y,z$. The factor doesn't change, because moving doesn't stretch.
+Compare with Step 7. The roots are gone. In $x$, $y$, $z$ it would be even worse.
+
+@anim um4l9_ball | **Watch it move: a ball from three sweeps.** | First ρ draws a stick, then φ sweeps a half disk from pole to pole, then θ turns it once around
+
+**Why does $\varphi$ stop at $\pi$?** A half circle from pole to pole, turned once around the axis, already covers the ball. If $\varphi$ went to $2\pi$, you would count every point twice. (Worse: the sine is negative there, so the second half would cancel the first, and you would get 0.) And if $\theta$ went only to $\pi$, half of the ball would be missing.
+
+| Body | $\varphi$ | $\theta$ |
+| --- | --- | --- |
+| whole ball | 0 to $\pi$ | 0 to $2\pi$ |
+| upper half | 0 to $\frac\pi2$ | 0 to $2\pi$ |
+| first octant | 0 to $\frac\pi2$ | 0 to $\frac\pi2$ |
+| half with $y\ge0$ | 0 to $\pi$ | 0 to $\pi$ |
+
+?? $\iiint\rho^2\,dV$ over the ball with radius 2.
+=> $4\pi\int_0^2\rho^4\,d\rho=\frac{128\pi}5$. ($2\pi\cdot2=4\pi$ is the part of both angles.)
+
+## Step 12. A function over a piece of a ball
+
+Find $\iiint(2x+z)\,dV$ over the part of the ball $x^2+y^2+z^2\le4$ in the first octant.
+
+**1. Region.** $x^2+y^2+z^2=\rho^2\le4$, so $0\le\rho\le2$. First octant: both angles from 0 to $\frac\pi2$.
+
+**2. Function.** $2x+z=\rho\left(2\sin\varphi\cos\theta+\cos\varphi\right)$. It looks worse than before. That is a small price for bounds that are numbers.
+
+**3. Everything together,** with the factor:
+
+$$ \int_0^{\pi/2}\int_0^{\pi/2}\int_0^2\rho\left(2\sin\varphi\cos\theta+\cos\varphi\right)\rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi
+
+- By $\rho$: $\int_0^2\rho^3\,d\rho=4$. It goes to the front.
+- By $\theta$: $\int_0^{\pi/2}(2\sin\varphi\cos\theta+\cos\varphi)\,d\theta=2\sin\varphi+\frac\pi2\cos\varphi$.
+- By $\varphi$: $\int_0^{\pi/2}\left(2\sin^2\varphi+\frac\pi2\sin\varphi\cos\varphi\right)d\varphi=\frac\pi2+\frac\pi4=\frac{3\pi}4$.
+
+Result: $4\cdot\frac{3\pi}4=3\pi\approx9.42$.
+
+@fig octant | The part of a ball in the first octant. A stick from the origin to the surface is drawn, with its angle from the z-axis.
+
+For the last step you need two integrals that come again and again: $\int_0^{\pi/2}\sin^2\varphi\,d\varphi=\frac\pi4$ and $\int_0^{\pi/2}\sin\varphi\cos\varphi\,d\varphi=\frac12$.
+
+?? $\iiint z\,dV$ over the upper half of the ball with radius 1.
+=> $2\pi\cdot\int_0^{\pi/2}\cos\varphi\sin\varphi\,d\varphi\cdot\int_0^1\rho^3\,d\rho=2\pi\cdot\frac12\cdot\frac14=\frac\pi4$.
+
+## Step 13. Shells, moved balls and double angles
+
+These are the types of the second practice set. It only asks for the right setup.
+
+**Two spheres with one center.** The body between the radii 1 and 3, $f=\rho$. The arrow from the origin enters at 1 and leaves at 3:
+
+$$ \int_0^\pi\int_0^{2\pi}\int_1^3\rho\cdot\rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi=4\pi\cdot\frac{81-1}4=80\pi
+
+If $f=\rho\cos\varphi$, the function becomes $\rho^3\sin\varphi\cos\varphi$. Count again: the power of $\rho$ from $f$, plus **two**. And one more $\sin\varphi$.
+
+**A moved ball.** $x^2+(y-2)^2+z^2\le9$. The center is $(0,2,0)$. Measure from there. Then $0\le\rho\le3$, and for $y$ you must add 2. So $f(x,y,z)$ becomes $f(x,\,y+2,\,z)$, where $x,y,z$ now mean the usual spherical formulas. The factor doesn't change.
+
+!! $y-2$ in the ball, $y+2$ in the function. | The ball is moved **to** $y=2$. A point near its center has $\rho\approx0$, and there the old $y$ must be 2. So you add.
+
+**With the double angle.** The ball with radius 5 and $f=4xy+2z$:
+
+- $4xy=4\rho^2\sin^2\varphi\sin\theta\cos\theta=2\rho^2\sin^2\varphi\sin2\theta$.
+- Times $\rho^2\sin\varphi$: $2\rho^4\sin^3\varphi\sin2\theta$.
+- $2z\cdot\rho^2\sin\varphi=2\rho^3\cos\varphi\sin\varphi=\rho^3\sin2\varphi$.
+
+$$ \int_0^\pi\int_0^{2\pi}\int_0^5\left(2\rho^4\sin^3\varphi\sin2\theta+\rho^3\sin2\varphi\right)d\rho\,d\theta\,d\varphi
+
+!! $\rho$ never starts below 0. | “Ball with radius 5” means 0 to 5, not $-5$ to 5. The angles already point in all directions.
 
 ?? The ball $(x+4)^2+y^2+z^2\le1$. What becomes of $f(x,y,z)$?
-=> $f(x-4,\,y,\,z)$ with $0\le\rho\le1$.
+=> $f(x-4,\,y,\,z)$ with $0\le\rho\le1$. The center is at $x=-4$.
 
-## Step 7. Which coordinates?
+## Step 14. Which coordinates? And a look at many dimensions
 
-| Region or function | Take |
+| You see | Take |
 | --- | --- |
-| box, slanted planes | $x,y,z$ |
-| disk, ring, $x^2+y^2$ | polar |
-| cylinder, cone, body that is round around an axis | cylindrical |
-| ball, shell, $x^2+y^2+z^2$ | spherical |
+| a box, slanted planes | $x,y,z$ |
+| a disk, a ring, $x^2+y^2$ in the plane | polar |
+| a cylinder, a hole, anything that is round around **one axis** | cylindrical |
+| a ball, a shell, $x^2+y^2+z^2$, anything that is round around **one point** | spherical |
+| a cone with a ball on top | spherical, because $\varphi$ is fixed on a cone |
 
-?? The first octant of a ball ($x,y,z\ge0$). Bounds of the angles?
-=> $0\le\theta\le\frac\pi2$ and $0\le\varphi\le\frac\pi2$.
+**An ice cream cone.** The part of the ball with radius $R$ inside the cone $\varphi=\varphi_0$: $\int_0^{2\pi}\int_0^{\varphi_0}\int_0^R\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=\frac{2\pi}3R^3(1-\cos\varphi_0)$. For $\varphi_0=\pi$ it is the whole ball ✓.
+
+**Radiation from a point.** A tiny source in the center of a tumor gives the dose $\frac k{\rho^2}$ at the distance $\rho$. Then $\iiint\frac k{\rho^2}\,dV=4\pi\int_0^Rk\,d\rho=4\pi kR$. The $\rho^2$ cancels. **Every shell of the same thickness gets the same amount:** the outer ones get a weaker dose, but they are larger.
+
+**Balls in many dimensions.** In 2 dimensions the factor is $r$, in 3 it is $\rho^2$, in $n$ dimensions $\rho^{n-1}$. So the volume of a ball grows like $R^n$. What part of the ball lies in its outer skin, the last 10% of the radius? It is $1-0.9^n$:
+
+| Dimension | 2 | 3 | 10 | 50 | 100 |
+| --- | --- | --- | --- | --- | --- |
+| in the outer 10% | 19% | 27% | 65% | 99.5% | 99.997% |
+
+In 100 dimensions a ball is almost only skin. This is a real problem in machine learning. If each person has 100 measured values, then nobody is near the average person, and all people are about equally far from each other. Methods that look for the “nearest neighbor” become weak. It is called the **curse of dimensionality**. The reason is the little factor of this lesson.
+
+@fig skin | A curve that rises from 10 percent to nearly 100 percent: the part of a ball in its outer 10 percent, for 1 to 60 dimensions.
+
+?? A pipe with a wall between the radii 4 and 5 and the length 10. Which coordinates, and what is the volume of the wall?
+=> Cylindrical. $2\pi\cdot10\cdot\frac{25-16}2=90\pi$.
 
 ## Summary
 
-| Coordinates | Factor | Bounds of the whole |
-| --- | --- | --- |
-| polar | $r$ | $\theta$: 0 to $2\pi$ |
-| cylindrical | $r$ | $\theta$: 0 to $2\pi$, $z$ as before |
-| spherical | $\rho^2\sin\varphi$ | $\theta$: 0 to $2\pi$, $\varphi$: 0 to $\pi$ |
+| Coordinates | Letters | Factor | The whole |
+| --- | --- | --- | --- |
+| polar | $r$ from the origin, $\theta$ | $r$ | $\theta$: 0 to $2\pi$ |
+| cylindrical | $r$ from the axis, $\theta$, $z$ | $r$ | $\theta$: 0 to $2\pi$ |
+| spherical | $\rho$ from the origin, $\varphi$ from the $z$-axis, $\theta$ | $\rho^2\sin\varphi$ | $\varphi$: 0 to $\pi$, $\theta$: 0 to $2\pi$ |
+
+| Question | Answer |
+| --- | --- |
+| bounds from a picture | arrow from the origin: enters, leaves. Then the angles |
+| two polar curves | set them equal. The nearer one is the lower bound |
+| conditions in $x,y,z$ | translate each one |
+| moved ball or cylinder | measure from its center, change $f$, keep the factor |
 
 ## Check yourself
 
-1. A ring part goes from radius 1 to 5 and from $\theta=-\frac\pi3$ to $\frac\pi2$. Set up $\iint(2x-y)\,dA$.
+1. A ring part goes from the radius 1 to 5 and from $\theta=-\frac\pi3$ to $\frac\pi2$. Set up $\iint(2x-y)\,dA$.
 => $\int_{-\pi/3}^{\pi/2}\int_1^5\left(2r^2\cos\theta-r^2\sin\theta\right)dr\,d\theta$.
 
 2. Compute $\iint x\,dA$ over $1\le r\le2$, $0\le\theta\le\frac\pi2$.
 => $1\cdot\frac{8-1}3=\frac73$.
 
-3. The area inside $r=2\cos\theta$, $-\frac\pi2\le\theta\le\frac\pi2$.
-=> $\int\frac12\cdot4\cos^2\theta\,d\theta=2\cdot\frac\pi2=\pi$. A circle with radius 1.
+3. Find the area inside $r=6\cos\theta$, $-\frac\pi2\le\theta\le\frac\pi2$.
+=> $\int\frac12\cdot36\cos^2\theta\,d\theta=18\cdot\frac\pi2=9\pi$. It is a circle with radius 3.
 
-4. $f=x-y$ between $r=\sin\theta$ and $r=\cos\theta$, $0<\theta<\frac\pi4$. Set up the integral.
-=> $\int_0^{\pi/4}\int_{\sin\theta}^{\cos\theta}r^2(\cos\theta-\sin\theta)\,dr\,d\theta$.
+4. $f=x-y$ between $r=1$ (inner) and $r=2\cos\theta$ (outer). Find the angles and set up the integral.
+=> $2\cos\theta=1$ at $\theta=\pm\frac\pi3$. $\int_{-\pi/3}^{\pi/3}\int_1^{2\cos\theta}r^2(\cos\theta-\sin\theta)\,dr\,d\theta$.
 
-5. The point $(0,3,4)$ in cylindrical coordinates.
-=> $r=3$, $\theta=\frac\pi2$, $z=4$.
+5. Write $(-2,\,2,\,7)$ in cylindrical coordinates.
+=> $r=2\sqrt2$, $\theta=\frac{3\pi}4$, $z=7$.
 
-6. The same point: find $\rho$ and $\cos\varphi$.
+6. The point $(0,3,4)$: find $\rho$ and $\cos\varphi$.
 => $\rho=5$, $\cos\varphi=\frac45$.
 
 7. $\iiint z\,dV$ over the cylinder $r\le1$, $0\le z\le4$.
 => $\pi\cdot8=8\pi$.
 
-8. A cone: $0\le z\le3-r$, $r\le3$. Find the volume.
-=> $2\pi\int_0^3(3-r)\,r\,dr=2\pi\left(\frac{27}2-9\right)=9\pi$.
+8. A cylinder with the radius 4 and the height 2 stands on the floor. Take only $\pi\le\theta\le2\pi$ and $f=yz$. Set up the integral with $d\theta\,dr\,dz$.
+=> $\int_0^2\int_0^4\int_\pi^{2\pi}r^2z\sin\theta\,d\theta\,dr\,dz$.
 
-9. $\iiint\rho^2\,dV$ over the ball with radius 2.
-=> $4\pi\cdot\frac{32}5=\frac{128\pi}5$.
+9. A cone: $0\le z\le6-2r$, $r\le3$. Find the volume.
+=> $2\pi\int_0^3(6-2r)\,r\,dr=2\pi(27-18)=18\pi$.
 
-10. The mass of a shell between the radii 2 and 3 with the density $\frac1{\rho^2}$.
+10. A ball with radius 10 gets a hole with the radius 6 through its center. Which volume is left?
+=> $2\pi\cdot\frac23\cdot(100-36)^{3/2}=\frac{4\pi}3\cdot512=\frac{2048\pi}3$. The ring is 16 high, like a ball with radius 8.
+
+11. Translate: $y\ge0$, $x^2+y^2\le16$, $x^2+y^2\le z\le16$.
+=> $0\le\theta\le\pi$, $0\le r\le4$, $r^2\le z\le16$.
+
+12. The mass of a shell between the radii 2 and 3 with the density $\frac1{\rho^2}$.
 => $4\pi\int_2^3d\rho=4\pi$.
 
-11. $\iiint z\,dV$ over the upper half of the ball with radius 1.
-=> $2\pi\cdot\int_0^{\pi/2}\cos\varphi\sin\varphi\,d\varphi\cdot\int_0^1\rho^3\,d\rho=2\pi\cdot\frac12\cdot\frac14=\frac\pi4$.
+13. Between the spheres with the radii 1 and 2, $f=\rho\sin\varphi$. Set up the integral.
+=> $\int_0^\pi\int_0^{2\pi}\int_1^2\rho^3\sin^2\varphi\,d\rho\,d\theta\,d\varphi$.
 
-12. The ball $x^2+y^2+(z-6)^2\le4$. Bounds of $\rho$, and what becomes of $f(x,y,z)$?
+14. The ball with radius 3 and $f=yz$. Write the new function with the factor.
+=> $\rho\sin\varphi\sin\theta\cdot\rho\cos\varphi\cdot\rho^2\sin\varphi=\rho^4\sin^2\varphi\cos\varphi\sin\theta$.
+
+15. The ball $x^2+y^2+(z-6)^2\le4$. Bounds of $\rho$, and what becomes of $f(x,y,z)$?
 => $0\le\rho\le2$, $f(x,\,y,\,z+6)$.
 
-13. Choose all correct statements. (a) $\varphi=\frac\pi2$ is the floor. (b) $\rho$ can be negative. (c) $r=\rho\sin\varphi$. (d) $dV=\rho\sin^2\varphi\,d\rho\,d\varphi\,d\theta$.
+16. The part of a ball with radius 3 inside the cone $\varphi\le\frac\pi3$. Find the volume.
+=> $\frac{2\pi}3\cdot27\cdot\left(1-\frac12\right)=9\pi$.
+
+17. A round tumor with the radius 1 cm has $c\,(1+\rho)$ living cells per cubic centimeter, because the inside gets little oxygen. How many cells are there?
+=> $4\pi c\int_0^1(1+\rho)\,\rho^2\,d\rho=4\pi c\left(\frac13+\frac14\right)=\frac{7\pi}3c$.
+
+18. Choose all correct statements. (a) $\varphi=\frac\pi2$ is the floor. (b) $\rho$ can be negative. (c) $r=\rho\sin\varphi$. (d) $dV=\rho\sin^2\varphi\,d\rho\,d\varphi\,d\theta$.
 => (a) and (c).
 
-14. Find the mistake. “Ball with radius 6: $\rho$ goes from $-6$ to $6$.”
+19. Find the mistake. “Ball with radius 6: $\rho$ goes from $-6$ to $6$.”
 => $\rho$ is a distance: 0 to 6. The angles cover all directions.
 
-15. Find the mistake. “Volume of a cylinder: $\int_0^{2\pi}\int_0^R\int_0^hdz\,dr\,d\theta=2\pi Rh$.”
+20. Find the mistake. “Volume of a cylinder: $\int_0^{2\pi}\int_0^R\int_0^hdz\,dr\,d\theta=2\pi Rh$.”
 => The factor $r$ is missing: $\pi R^2h$. $2\pi Rh$ is the area of the side.
 
-16. **Mixed review (lesson 4.8).** How could you find the factor $\rho^2\sin\varphi$ without a picture?
-=> As the determinant of the $3\times3$ Jacobian matrix.
+21. Find the mistake. “The whole ball: $0\le\varphi\le2\pi$ and $0\le\theta\le\pi$.”
+=> The angles are mixed up. $\varphi$ goes to $\pi$, $\theta$ to $2\pi$. For $\varphi>\pi$ the factor $\sin\varphi$ would be negative.
 
-**Ready for the practice sets?** Two sets: **Double integrals in polar** and **Integrals in spherical and cylindrical coordinates**. Both ask only for the right setup. Two articles, **Triple integrals in cylindrical coordinates** and **Triple integrals in spherical coordinates**, compute more examples.
+22. **Mixed review (lesson 4.8).** How could you find the factor $\rho^2\sin\varphi$ without a picture?
+=> As the size of the determinant of the $3\times3$ Jacobian matrix of $x$, $y$, $z$ by $\rho$, $\varphi$, $\theta$.
+
+**Ready for the practice sets?** Two sets: **Double integrals in polar** (Steps 1 to 3) and **Integrals in spherical and cylindrical coordinates** (Steps 6 and 13). Both ask only for the right setup. The article **Triple integrals in cylindrical coordinates** goes with Steps 4 to 8, the article **Triple integrals in spherical coordinates** with Steps 9 to 12.

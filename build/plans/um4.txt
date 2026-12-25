@@ -38,29 +38,29 @@ go: O S1 S2* P1 S3 S4 P2 S5 S6 S7 P3 / S8 V1 S9 S10 S11 S12 P4 S13 S14 C
 slip: dA is r dr dθ, not dr dθ.
 done: you explain why the bell curve in two variables can be integrated and in one variable needs a trick.
 @m4-7
-can: calculate a triple integral | find the bounds of a body | say what density times dV adds up to
-need: m4-5: bounds of a double integral
-go: O S1 V1 S2 V2 S3 P1 / S4 V3 S5 S6 P2 C
-slip: The inner bounds may contain both other letters, the outer ones none.
-done: you set up the volume of a pyramid with one corner at the origin.
+can: calculate a triple integral with numbers or letters as bounds | say what density times dV adds up to, and what each round gives | find the bounds of a body from its stick and its shadow, also in another order
+need: m4-5: double integrals and bounds with letters | m4-6: polar coordinates and dA | m1-4: planes
+go: O S1 V1 S2 S3 V2 S4 S5 P1 / S6 S7 V3 S8* S9 S10 S11* S12* S13* S14 P2 C
+slip: Letters in the wrong bound. The inner bounds may contain both other letters, the middle ones only the outer letter, the outer ones none.
+done: you set up the volume of a pyramid in the corner of the axes in two orders, and both give the same number.
 @m4-8
-can: change the letters in an integral | calculate the area factor | use it for a density
-need: m2-13: Jacobian determinant | m4-5: double integrals
-go: O S1 S2 P1 S3 S4 S5 / P2 S6 S7 C
-slip: The factor is the absolute value of the determinant, for the map from the new letters to the old ones.
-done: you say what happens to a density when all lengths are doubled.
+can: rewrite a curve, a function and a tiny area in new letters | calculate the area factor and decide about its sign | choose new letters so that a region or a function becomes simple | say what a map does to a probability density
+need: m2-13: Jacobian determinant | m4-5: double integrals | m4-6: polar coordinates | c6-13: u-substitution
+go: O S1 S2 S3 S4 S5 P1 / S6 S7 S8 S9 P2 S10 S11* S12* S13* S14 C
+slip: The factor is the size of the determinant for the map from the new letters to the old ones. If you derive the other way around, turn it over.
+done: you change an integral over a parallelogram to one over a square, with the right factor, and you check it with the area.
 @m4-9
-can: choose polar, cylindrical or spherical coordinates | write the bounds | use the right factor
-need: m4-6: polar coordinates | m4-7: triple integrals
-go: O S1 S2 P1 S3 P2 / S4 S5 P3 S6 P4 S7 C
-slip: In spherical coordinates the factor is ρ² sin φ.
-done: you find the volume of a ball with three bounds that are numbers.
+can: read polar bounds from a picture and between two polar curves | write points and bodies in cylindrical and spherical coordinates | build both factors from the three edges of a tiny block | choose the coordinates that make the bounds simple
+need: m4-6: polar coordinates | m4-7: triple integrals | m4-8: the stretching factor
+go: O S1 S2 S3 P1 S4 S5 S6 S7 P2 S8* / S9 S10 S11 S12 P3 S13 P4 S14* C
+slip: The factor. In cylindrical coordinates it is r, in spherical ones ρ² sin φ. Without it, far pieces count as little as near ones.
+done: you set up the volume of a ball in cylindrical and in spherical coordinates and get the same number.
 @m4-10
-can: name four surfaces from their formulas | build the doughnut | find the normal vector of a surface
-need: m2-7: tangent arrows | m1-2: cross product
-go: O S1 V1 S2 V2* S3 V3 S4 S5 C
-slip: Turn the order of the cross product around and the normal points to the other side.
-done: you find the normal of (s, t, s² + t) and say on which side it points.
+can: read a surface as a flat sheet that is placed in space | build the formula of a ring and of anything that was turned around an axis | find both arrows, the factor for tiny areas and a normal vector
+need: m1-6: surfaces from two parameters | m2-7: tangent arrows | m1-2: cross product | m2-4: derivative of a position vector
+go: O S1 S2 S3 S4* V1 S5 S6 V2 S7 / S8 S9 V3 S10 S11 S12 S13* C
+slip: b ends in the middle of the tube, not at the hole. And all of b + a cos s is turned, not only b.
+done: you write down the ring with b = 5 and a = 2, find both arrows, and say why a patch at the outer rim is larger than one at the hole.
 @m4-11
 can: calculate the area element of a surface | find a surface area | integrate a function over a surface
 need: m4-10: normal vector of a surface

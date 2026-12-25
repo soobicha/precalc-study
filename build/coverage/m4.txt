@@ -58,3 +58,29 @@ P2 Double integrals over non-rectangular regions = S3 rectangle slice own length
 P3 Double integrals beyond volume = S5 cut area tiny pieces multiply value; S5 metal plate density kilograms; S5 density at a single point strange tiny piece; S5 treat it as constant; S5 inner bounds wide high order; S6 slices calculate tiny areas think; S6 notation region dA value; S6 short general coordinates; S7 average total divided size; S7 center of mass balance average of x; S7 half disk
 V1 Polar coordinates = S8 right up Cartesian; S8 turn direction walk far blindfold; S8 square distance never negative; S8 opposite adjacent tangent inverse; S8 cosine sine multiply hypotenuse
 P4 Double integrals in polar coordinates = S9 circles rays spider web; S9 edge angle is no length arc; S9 disk radius bounds numbers; S9 never forget area; S10 function depends only factor; S12 inner bound function of angle edge; S12 symmetry odd function cancel; S13 area no antiderivative bell; S13 multiply it by itself letter; S13 volume hill polar; S13 derivative factor missing brought; S14 round rotational $x^2+y^2$
+
+@m4-7
+read: every word, 2026-12-25
+V1 Triple integrals 1 = S1 volume without calculus just to get used; S1 tiny cube order factors; S1 cubes column sheet; S1 double integral volume below flat roof nothing really new; S1 invisible 1; S2 mass spread evenly good for; S2 letter rho looks like a p; S2 other coordinates looks different
+V2 Triple integrals 2 = S3 inside to outside; S3 constant antiderivative; S3 no $z$ left; S2 scalar field number for every point; S2 divide by its volume; S7 exams often enough to set it up; S11 another order exams
+V3 Triple integrals 3 = S6 first octant; S6 plane touches the axes; S7 above the board below a flat lid; S6 solve the plane; S6 straight above shadow triangle; S7 density in front of $dz$; S14 draw hardest part; S6 near the far edge short
+P1 Triple integrals = S3 only number result; S5 one bound varies; S5 two bounds vary; Q1 inner middle outer; Q5 inner; Q6 inner
+P2 Triple integrals = S2 region in space function tiny piece; S2 almost constant density cube smaller; S4 pull out inner letter; S3 tells you column sheet; S1 round floor stack; S6 double integral over the shadow; S9 bowl slanted lid enclose; S9 closed curve meet; S9 complete the square circle; S9 horizontal stripes; S9 terrible normal; S10 bound contains inner further outside; S10 edge region inside circle; S10 cone volume; S14 order as the bounds; S5 bounds describe the shape; S2 cut up tiny piece
+
+@m4-8
+read: every word, 2026-12-25
+P1 Change of variables: Bound = S3 line put both rules tidy; S3 parabola multiply choose equations; S4 linear function sign; S4 squares multiply out; S5 polar take out; S5 root bars size sine negative; Q1 curve line; Q6 polar
+P2 Change of variables: Factor = S8 linear; S8 powers; S8 type with $e$ gone; S8 sine cosine between larger; S9 bars never negative; S9 assume conditions sign; Q10 $\sqrt{x^2+y^2}$; Q13 negative factor
+
+@m4-9
+read: every word, 2026-12-25
+P1 Double integrals in polar = S1 ring region arrow bounds; S1 double angle; S2 inside curve arrow leaves; S3 two curves equal; Q1 ring; Q4 inner outer
+P2 Triple integrals in cylindrical coordinates = S4 instructions walk turn; S4 books call the same three numbers; S5 $\theta$ is not a length; S5 inner outer sides bent hugged; S5 arc radius; S7 ball bounds seen from above disk; S7 distance from the origin surface; S7 factor almost derivative; S7 density mass bounds stay; S8 translate conditions; S8 expression stands in a bound and in the function; S8 $z\le\tan\theta$ means
+P3 Triple integrals in spherical coordinates = S9 letters article distance; S9 angle down from the positive; S10 block hugs three edges; S10 circle of latitude axis radius; S10 remember author; S11 count every point twice; S11 half of the ball missing; S12 first octant region; S12 function looks worse small price; S12 bounds numbers factor; S14 round around one point
+P4 Integrals in spherical and cylindrical coordinates = S13 moved ball center; S13 double angle; S13 two spheres one center; S6 whole cylinder; S6 quarter; Q8 cylinder; Q13 between; Q15 ball
+
+@m4-10
+read: every word, 2026-12-25
+V1 Parametrizing a surface, part 1 = S1 surface needs two letters; S2 torus skin doughnut; S2 circle turned around axis; S2 cut circle tube radius center distance; S2 above flat ring; S3 around the tube around the axis; S3 hold one letter constant straight line circle; S3 outer rim top hole bottom; S3 scaffold; S3 field quarter patch square; S3 slip three pi over four
+V2 Determining a position vector-valued function for a parametrization of two parameters = S5 three functions; S5 right triangle hypotenuse opposite; S5 height no point gets higher; S5 distance axis center further; S5 cosine negative nearer; S6 second right triangle; S6 sine cosine changed places; S6 test points; S6 position bounds; S1 position vector origin tip; S4 edges count twice
+V3 Partial derivatives of vector-valued functions = S8 hold constant push; S8 limit difference; S8 component ordinary partial derivative one number; S8 exchange the letters; S9 strict mathematicians; S9 $dy=2\,dx$ twice; S9 arrow between two neighbors on the surface; S9 other letter

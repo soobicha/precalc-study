@@ -1553,16 +1553,29 @@
 "um4l6_rings"
 ],
 "m4-7": [
-"um4l7_pyramid"
+"um4l7_build",
+"um4l7_pyramid",
+"um4l7_bowl",
+"um4l7_sum"
 ],
 "m4-8": [
-"um4l8_grid"
+"um4l8_band",
+"um4l8_map",
+"um4l8_grid",
+"um4l8_cloud"
 ],
 "m4-9": [
+"um4l9_moon",
+"um4l9_cyl",
+"um4l9_block",
 "um4l9_ball"
 ],
 "m4-10": [
-"um4l10_arrows"
+"um4l10_sheet",
+"um4l10_roll",
+"um4l10_vase",
+"um4l10_arrows",
+"um4l10_piece"
 ],
 "m4-11": [
 "um4l11_sphere"
