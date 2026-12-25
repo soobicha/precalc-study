@@ -63,6 +63,19 @@ $r(t)$ is the number of new cases per day, $t$ in days. On day 3 there were 140 
 
 !! what is under the integral? | $\int r$ is an amount. $\int r'$ is a change of the rate. If the letter under the integral already is a derivative of an amount, as in $\int c'(t)\,dt$ with $c$ = cars, you get cars.
 
+**Six rates and their sentences.** Read the unit first, then build the sentence:
+
+| rate | unit | $\int_2^5$ of it |
+| --- | --- | --- |
+| $d(t)$ deaths per week | deaths | number of deaths from week 2 to week 5 |
+| $p(t)$ kilowatts (energy per hour) | kilowatt hours | energy used between hour 2 and hour 5 |
+| $g(t)$ degrees per minute | degrees | change of the temperature |
+| $m(x)$ grams per centimeter | grams | mass of the piece from 2 cm to 5 cm |
+| $c(q)$ dollars per piece | dollars | extra cost when you make 5 pieces and not 2 |
+| $f(x)$ (a density) | none | share of values between 2 and 5 |
+
+The variable under the $d$ tells you what the numbers 2 and 5 are: weeks, hours, centimeters, pieces. Three of the six have nothing to do with time.
+
 ?? $T(t)$ is a temperature. What does $\int_0^6T'(t)\,dt=-4$ say?
 => In the first 6 hours the temperature fell by 4 degrees.
 **Read slowly: three traps in the sentences.**
@@ -114,6 +127,19 @@ The integral goes one step back to the left. $\int r'$ goes from the last box to
 
 !! the start value belongs to its own time. | 140 is the value at $t=3$, so the integral starts at 3, not at 0.
 
+**Three questions about one rate.** A town has 8000 people at $t=0$ and grows at $r(t)$ people per year.
+
+| question | expression |
+| --- | --- |
+| By how much does it grow in the first 6 years? | $\int_0^6r(t)\,dt$ |
+| How many people live there after 6 years? | $8000+\int_0^6r(t)\,dt$ |
+| How many come in the 6th year alone? | $\int_5^6r(t)\,dt$ |
+| How many were there one year **before** $t=0$? | $8000-\int_{-1}^0r(t)\,dt$ |
+
+The third row is a classic trap: the first year goes from 0 to 1, so the sixth goes from 5 to 6. And in the last row you walk backward, so you subtract.
+
+@fig years | A number line of years from 0 to 6: the first year is the piece from 0 to 1, the sixth year the piece from 5 to 6.
+
 ?? At $t=2$ a tank holds 50 liters, the rate is $r(t)$. An expression for the amount at $t=9$?
 => $50+\int_2^9r(t)\,dt$
 **Soup on the stove.** The temperature rises at $r(t)=24e^{-0.4t}$ degrees per minute. At $t=0$ the soup has 20 degrees.
@@ -147,6 +173,15 @@ Sort before you use the calculator: $\frac23(e^6-e^{1.5})-30$. With $e^6\approx4
 
 **A rate with a minus.** “Water leaks out at $-30(t-8)$ milliliters per hour.” For $t<8$ the bracket is negative, so the whole rate is positive. It is 240 at $t=0$ and gets smaller. How much leaks out from 0 to 2? $\int_0^2(240-30t)\,dt=480-60=420$ milliliters.
 
+**A falling exponential, step by step.** “A wound closes at the rate $20e^{-t/5}$ square millimeters per day. How much closes in the first 10 days?”
+
+1. Antiderivative: divide by $-\frac15$, that is, multiply by $-5$: $-100e^{-t/5}$.
+2. Bounds: $-100e^{-2}-(-100e^0)=100-100e^{-2}$.
+3. Number: $100-13.53=86.47$ square millimeters.
+4. Sense: at first 20 per day, after 10 days only $2.7$ per day. An average of $8.6$ is plausible.
+
+And if the wound had 95 square millimeters at the start, $8.5$ are still open. How large may a wound be that ever closes at this rate? $\int_0^\infty20e^{-t/5}\,dt=100$. That is an improper integral from unit 2 with a real meaning.
+
 ?? $\int_0^43e^{0.5t}\,dt$?
 => $6(e^2-1)\approx38.3$
 
@@ -166,6 +201,16 @@ $$ A(t)=30+\int_0^t(10-2u)\,du=30+10t-t^2
 
 (The letter $u$ under the integral is only a counter. The upper bound is already called $t$, so it needs another name.)
 
+**The three times of an in-and-out problem.** Take “in” $=9$ and “out” $=t$ liters per minute, 20 liters at the start. The amount is $A(t)=20+9t-\frac{t^2}{2}$.
+
+| question | condition | answer |
+| --- | --- | --- |
+| When is it fullest? | in $=$ out | $t=9$, $A=60.5$ |
+| When is the start amount back? | $\int(\text{in}-\text{out})=0$ | $9t=\frac{t^2}{2}$, $t=18$ |
+| When is it empty? | $A=0$ | $t=9+\sqrt{121}=20$ |
+
+Fullest and “back to the start” are different: at $t=9$ the *rates* are equal, at $t=18$ the *areas*. Many people mix them up, since both sound like “in balance”.
+
 ?? New infections $40$ per day, recoveries $5t$ per day, 100 sick people at $t=0$. When are most people sick, and how many?
 => $t=8$. $100+320-160=260$
 **Epidemiology in one line.** New cases per day are the inflow (incidence). Recoveries and deaths per day are the outflow. The number of people who are sick right now (prevalence) is the amount in the tank. An epidemic can slow down, with fewer new cases every day, and still the hospitals get fuller. This goes on as long as the inflow is above the outflow, even if it falls.
@@ -179,6 +224,8 @@ $\int$ also works along a length or a price. A cable has the density $\rho(x)$ g
 **A quantity that depends on a price.** “The revenue changes at a rate of $r(x)=12-0.4x$ thousand dollars per dollar of the price $x$. When $x=20$, the revenue is 60 thousand dollars. What is it when $x=35$?” There is no time in it. But the pattern is the same: known value plus the integral of the rate from the known place to the new one. $60+\int_{20}^{35}(12-0.4x)\,dx=60+\left[12x-0.2x^2\right]_{20}^{35}=60+(175-160)=75$ thousand dollars.
 
 The largest revenue is where the rate is 0: $x=30$. Above 30 dollars the rate is negative. People buy so much less that the higher price doesn't help.
+
+**Marginal cost.** A company says: “When we produce $q$ masks, one more costs about $c(q)=0.4+\frac{100}{q+50}$ dollars.” What do the masks number 51 to 150 cost together? $\int_{50}^{150}c(q)\,dq=0.4\cdot100+100\ln\frac{200}{100}=40+69.3=109.3$ dollars. Again a rate: dollars **per** mask. Along the axis run masks, not hours.
 
 ?? In this example: the revenue at $x=30$?
 => $60+(180-160)=80$ thousand dollars
@@ -215,6 +262,8 @@ A hospital ward has 40 patients at 8 in the morning ($t=0$). Patients arrive at 
 **What would help?** More discharges in the morning. The total number per day would be the same, but the peak would be lower. You see that from the integral at once: the peak depends on the area between the two rates before they cross, not on the total.
 
 @fig ward | The number of patients over 12 hours: it starts at 40, passes 60 beds at about 4.7 hours, has its peak of 64 at 8 hours and ends at 58.
+
+**A last look at the ward: two pictures of one story.** In the picture of the rates the ward is fullest where the lines cross. In the picture of the amount it is the top of the curve. If you know the rate picture, you can sketch the amount picture without a formula: as long as “in” lies above “out”, go up. The larger the distance between the lines, the steeper. At the crossing, flat. After it, down. Try it with the numbers above, before you look at the figure. This translation, from rates to amounts, is the most useful skill of the lesson, and it's the one that people get wrong when they read newspaper graphs: “new cases are falling” does **not** mean “fewer people are sick”.
 
 ?? How many patients are there at $t=4$?
 => $40+24-6=58$

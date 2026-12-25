@@ -15,3 +15,7 @@ w=P((0,12.4),(0,7),axes=False)
 for i,(a,b,c) in enumerate([('only $x$ on the right',r'$f(b)=f(a)+\int_a^b f\,\'(x)\,dx$'.replace("\\'","'"),B),(r"$y'=k\,y$",r'$y=y_a\,e^{k(x-a)}$',G),('separable','sort, integrate, point, solve',O)]):
     y=4.9-2.2*i; w.rect(.2,y,4.4,1.6,fc='#f4f6fa',ec=c,lw=2).txt(2.4,y+.8,a,fs=16).arr((4.7,y+.8),(5.8,y+.8),c).rect(5.9,y,6.3,1.6,fc='#f4f6fa',ec=c,lw=2).txt(9.05,y+.8,b,fs=16)
 fig(5,'way','Look at the right side of the equation first.',[w],w=7.6,h=4.2)
+q1=P((0,3.6),(0,6.9),'$a=6-2t$',xl='t',yl='a',step=1,ystep=2).f(lambda t:6-2*t,G,0,3,2.6).pt(0,6,None,G)
+q2=P((0,3.6),(0,15),'$v$, start 4',xl='t',yl='v',step=1,ystep=4).f(lambda t:6*t-t*t+4,O,0,3.4,2.6).pt(0,4,None,O).pt(3,13,'13',O,-10,8)
+q3=P((0,3.6),(0,50),'$s$, start 10',xl='t',yl='s',step=1,ystep=10).f(lambda t:3*t*t-t**3/3.+4*t+10,B,0,3.4,2.6).pt(0,10,None,B).pt(3,40,'40',B,-10,8)
+fig(6,'motion','Two integrations, two start values.',[q1,q2,q3],w=8.6,h=2.9)

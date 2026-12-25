@@ -5,3 +5,4 @@ f_=2*x**4-3*x+6; eq(f_.subs(x,1),5); eq(f_.subs(x,2),32); f_=5/x**2+2; D(f_,-10/
 f_=2*x**3+2*x**2-5*x+1; eq(f_.subs(x,-2),3); eq(f_.subs(x,1),0); f_=5-2*exp(2*(x-1)); eq(diff(f_,x),2*(f_-5)); eq(f_.subs(x,1),3); f_=log(exp(2*x)/2+Rational(5,2)); eq(diff(f_,x)*exp(f_),exp(2*x)); f_=1/(2-3*x); eq(diff(f_,x),3*f_**2); f_=2/x**4+1; D(f_,-8/x**5); f_=exp(-x**2); eq(diff(f_,x),-2*x*exp(-2*x**2)/f_)
 f_=-sqrt(8-4*x**2); eq(diff(f_,x),-4*x/f_); eq(f_.subs(x,1),-2); near(7**(1/3),1.91,2e-3)
 f_=-sqrt(2*sin(x)+4); eq(diff(f_,x),cos(x)/f_); eq(f_.subs(x,0),-2); near(2.5*log(3),2.75,.002); near(10*log(4),13.9,.003)
+eq(3*9-12+5,20); eq(3*9-12+1,16); eq(3*9-12-2,13); D(asin(2*x**2+Rational(1,2)),4*x/sqrt(1-(2*x**2+Rational(1,2))**2)); eq(6*Rational(3,2)**3,Rational(81,4)); near(log(1.5)/2,.203,3e-4)

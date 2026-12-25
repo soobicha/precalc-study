@@ -100,4 +100,4 @@ V3 Worked example: arc length (advanced) = S6 perfect square factor; S6 minus pl
 
 @d4-14
 read: every word, 2026-12-25
-P1 Contextual and analytical applications of integration (calculator-active) = S8 start value find; S8 average length; S4 displacement distance; S5 rate lower start value; Q11 depth
+P1 Contextual and analytical applications of integration (calculator-active) = S8 start value find; S8 average length; S4 displacement distance; S5 rate start; Q11 depth

@@ -82,6 +82,16 @@ Now square the bracket: $1-2u^2+u^4$. Integrate: $u-\frac23u^3+\frac15u^5$. So $
 
 !! square the bracket completely. | $(1-u^2)^2=1-2u^2+u^4$. The middle term is often forgotten. $1+u^4$ or $1-u^4$ is wrong.
 
+**The powers with a table of areas.** From 0 to $\pi$, all odd powers of the sine:
+
+| power | with $u=\cos x$ | area |
+| --- | --- | --- |
+| $\sin x$ | $\int_{-1}^1du$ | $2$ |
+| $\sin^3x$ | $\int_{-1}^1(1-u^2)\,du$ | $\frac43$ |
+| $\sin^5x$ | $\int_{-1}^1(1-u^2)^2\,du$ | $\frac{16}{15}$ |
+
+Each is a bit smaller than the last. That fits: $\sin x$ is at most 1, so a higher power is lower at every place except at the top. The area can never become 0, but it gets as small as you like. (The minus of $du$ has turned the bounds around: from 1 to $-1$ became from $-1$ to 1.)
+
 ?? $\int\cos^3x\,dx$?
 => $\int(1-\sin^2x)\cos x\,dx=\sin x-\frac{\sin^3x}{3}+C$
 
@@ -175,6 +185,16 @@ A shortcut for this one: $\sin x\cos x=\frac12\sin2x$. Square it, and you are at
 
 !! don't forget to double again. | In line 3 the angle was already $2x$. Doubled it is $4x$. If you write $\cos^22x=\frac{1+\cos2x}{2}$, the check with $x=\frac\pi4$ shows it: left 0, right $\frac12$.
 
+**The means of the even powers** are worth a look, since they come back in statistics and physics:
+
+| power | mean over a full wave |
+| --- | --- |
+| $\sin^2x$ | $\frac12$ |
+| $\sin^4x$ | $\frac12\cdot\frac34=\frac38$ |
+| $\sin^6x$ | $\frac12\cdot\frac34\cdot\frac56=\frac{5}{16}$ |
+
+Do you see the pattern? Each step multiplies by the next fraction (odd over even). So $\int_0^{2\pi}\sin^6x\,dx=2\pi\cdot\frac5{16}=\frac{5\pi}{8}$, without any double angle. For cosine the same numbers hold, because its curve is only shifted.
+
 ?? $\int\cos^4x\,dx$? Use the result for the sine: which sign changes?
 => Only the sign in front of $\cos2x$. So $\frac38x+\frac14\sin2x+\frac{1}{32}\sin4x+C$.
 
@@ -220,6 +240,18 @@ It is the same idea as in Step 2: put aside what you need for $du$, and trade th
 $$ \int\sin x\left(2\cos^2x-1\right)dx=-\int(2u^2-1)\,du=-\frac23\cos^3x+\cos x+C
 
 From 0 to $2\pi$ this gives 0, because the cosine has the same value at both ends. It is no accident. Over a full wave, sine and cosine waves with different whole frequencies always give 0 when you multiply and integrate them. People say they are *orthogonal*, as if they stood at a right angle. That is why you can take a signal apart into waves, one frequency at a time, without the others getting in the way. You will meet this again when you read about Fourier series and about position codes in language models.
+
+**Products of different waves, the three formulas.** From precalculus:
+
+$$ \sin a\cos b=\frac{\sin(a+b)+\sin(a-b)}{2}
+
+$$ \sin a\sin b=\frac{\cos(a-b)-\cos(a+b)}{2},\qquad\cos a\cos b=\frac{\cos(a-b)+\cos(a+b)}{2}
+
+Example: $\int\sin3x\cos2x\,dx=\frac12\int(\sin5x+\sin x)\,dx=-\frac{\cos5x}{10}-\frac{\cos x}{2}+C$. From 0 to $\pi$: $\frac{2}{10}+\frac22=\frac65$.
+
+**Why this matters: Fourier.** From 0 to $2\pi$ the product of two waves with **different** whole frequencies always gives 0, and a wave times itself gives $\pi$. So you can find out how much of the yearly wave is in the weekly numbers of a disease: multiply the data by $\sin$ of that frequency and add up. All other waves contribute nothing. This one property is the basis of sound compression, of image formats, and of the position codes in language models.
+
+@fig waves | Left sin 2x times sin 3x over a full circle: areas above and below cancel. Right sin 2x times itself: always at or above 0, area π.
 
 ?? $\int_0^{\pi/4}\sec^4x\,dx$?
 => $\left[\tan x+\frac{\tan^3x}{3}\right]_0^{\pi/4}=1+\frac13=\frac43$

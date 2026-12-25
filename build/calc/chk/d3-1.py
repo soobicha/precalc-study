@@ -1,3 +1,4 @@
 near(-.1*(80-20),-6); near(-.1*(50-20),-3); near(-.1*(5-20),1.5); near(.3*(50-10),12); eq(solve(100-Rational(5,100)*x,x)[0],2000); near(300/.004,75000); near(.004*300,1.2); near(800/.015,53333,1e-4); near(12/.3,40); near(12-.3*60,-6); ok(solve(y*(500-y),y)==[0,500]); D(log(y-20),1/(y-20),y)
 f=20+60*exp(-x/10); eq(diff(f,x),-Rational(1,10)*(f-20)); g=2000*(1-exp(-x/20)); eq(diff(g,x),100-g/20)
 y_=exp(2*x); eq(diff(y_,x,2)-7*diff(y_,x)+10*y_,0); y_=exp(5*x); eq(diff(y_,x,2)-7*diff(y_,x)+10*y_,0); y_=exp(-2*x); eq(diff(y_,x,2)+5*diff(y_,x)+6*y_,0); eq(9-21+10,-2); eq(Rational(8)/Rational(1,4),32); eq(Rational(24,400),Rational(6,100)); near(400/24,16.7); eq(Rational(4,50),Rational(8,100)); eq(8-x/4,-(x-32)/4); eq(40/Rational(5,100),800)
+near(20+60*exp(-.5),56.4,.02); near(20+60*exp(-1),42.1,.03); eq(80-5*6-5*3-5*1.5,27.5)

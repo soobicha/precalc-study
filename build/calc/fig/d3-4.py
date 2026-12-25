@@ -13,9 +13,9 @@ q=P((-.4,4.7),(-1.7,4.4),step=1,ystep=1).field(lambda x,y:x-y,[.5*k for k in ran
 for y0 in(4,2,.5,-1.6): q.f(lambda x,c=y0+1:x-1+c*np.exp(-x),B,0,4.5,lw=2.4).pt(0,y0,None,c=B)
 q.txt(3.75,1.9,'$y=x-1$',c=R,ha='left',bg=True,fs=14)
 fig(5,'slanted',"$y'=x-y$: all solutions $y=x-1+Ce^{-x}$ come close to the red line.",[q],w=6.6,h=4.7)
-ph=P((0,12),(-1.2,5.6),axes=False)
+ph=P((0,12),(-1,6.2),axes=False)
 def pl(x0,t,lv,ar):
-    ph.seg((x0,-.6),(x0,4.9),K,2).txt(x0,5.2,t,fs=14)
+    ph.seg((x0,-.6),(x0,4.9),K,2).txt(x0,5.55,t,fs=14)
     for y,s,c in lv: ph.pt(x0,y,None,c=c).txt(x0+.35,y,f'{y}: '+s,c=c,ha='left',fs=12.5)
     for a,b in ar: ph.arr((x0,a),(x0,b),O)
 pl(1.2,r"$\frac{y(3-y)}{4}$",[(0,'unstable',R),(3,'stable',G)],[(-.1,-.6),(1.1,1.9),(4.4,3.7)])

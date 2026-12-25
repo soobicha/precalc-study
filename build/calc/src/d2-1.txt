@@ -1,7 +1,6 @@
 Calculus 2, unit 2, lesson 1 from scratch: substitution, now as a habit
 Substitution is the chain rule backward. You know it from Calculus 1. In this pass you train three things that decide in practice: seeing the $u$ quickly, integrals where an $x$ is left over, and the picture behind the change of bounds. The lesson is long, because substitution is the method you will use most often in this whole course. Take it in two or three sittings. Good places to stop are the ends of Step 4 and Step 7.
 
-
 The one idea behind the whole lesson: **look for an inside function whose derivative also stands there, up to a number. Call the inside $u$. The derivative and $dx$ together become $du$.**
 
 **Where you will use this.** If a model transforms a random variable, its density gets the factor $\frac{du}{dx}$, so that the area stays 1. Models called normalizing flows do nothing else, layer after layer. {strips} shows why.
@@ -23,7 +22,6 @@ The one idea behind the whole lesson: **look for an inside function whose deriva
 => (b) $\frac{u^6}{6}+C$
 => (c) $\arctan u+C$. Calculus 1, lesson 3.6.
 => (d) From 0 to 9
-
 
 ## Step 1. The chain rule, once forward and once backward
 
@@ -79,6 +77,23 @@ With minus signs the search is the same. $\int(-10x^4-2)\sin(-2x^5-2x+7)\,dx$: t
 
 !! the derivative must be the outer one. | $\int x^2\cos(2x)\,dx$. “$2x$ is the derivative of $x^2$, so substitution works.” No. The **inside** is $2x$, and its derivative is 2. The factor $x^2$ is not the derivative of the inside. Substitution doesn't help here. This one belongs to lesson 4, integration by parts.
 
+**Eight integrands, only the first step.** Say $u$ and $du$ aloud, then look at the right side. Don't integrate.
+
+| integrand | $u$ | $du$ | what is missing |
+| --- | --- | --- | --- |
+| $x^2\sqrt{x^3+1}$ | $x^3+1$ | $3x^2\,dx$ | a 3 |
+| $\sin^3x\cos x$ | $\sin x$ | $\cos x\,dx$ | nothing |
+| $\frac{x}{(x^2+1)^2}$ | $x^2+1$ | $2x\,dx$ | a 2 |
+| $\frac{e^{1/x}}{x^2}$ | $\frac1x$ | $-\frac{1}{x^2}\,dx$ | a minus |
+| $\frac{\cos\sqrt x}{\sqrt x}$ | $\sqrt x$ | $\frac{1}{2\sqrt x}\,dx$ | a 2 |
+| $\sec^2x\,e^{\tan x}$ | $\tan x$ | $\sec^2x\,dx$ | nothing |
+| $\frac{2x+1}{x^2+x+1}$ | $x^2+x+1$ | $(2x+1)\,dx$ | nothing |
+| $x^2\cos x$ | none | | not a substitution, wait for lesson 5 |
+
+In the fourth and fifth row the derivative of the inside is a fraction. Many people don't recognize it there, because they look for something on top. Learn two pairs by heart: $\frac1x$ belongs to $-\frac{1}{x^2}$, and $\sqrt x$ belongs to $\frac{1}{2\sqrt x}$.
+
+@fig pairs | Four pairs of an inside function and its derivative as cards joined by a line: ln x and 1/x, root x and 1/(2 root x), 1/x and −1/x², arctan x and 1/(1+x²).
+
 ?? $\int(6x+5)\,e^{3x^2+5x}\,dx$. What is $u$?
 => $u=3x^2+5x$, and $du=(6x+5)\,dx$.
 
@@ -120,6 +135,8 @@ There are two ways to write the repair. Both are correct, choose one and stay wi
 
 **With fractions inside.** $\int x\sqrt{\frac14x^2+3}\,dx$. $u=\frac14x^2+3$, $du=\frac12x\,dx$, so $x\,dx=2\,du$. Then $2\int\sqrt u\,du=\frac43u^{3/2}=\frac43\left(\frac14x^2+3\right)^{3/2}+C$.
 
+**One line about notation.** Some people write a long line of integrals and change letters in the middle. Keep the two worlds apart: on the left side of your paper everything with $x$, on the right everything with $u$. In no line may both letters stand. If you see $\int x\,u^3\,du$, you are not finished with replacing.
+
 ?? $\int\frac{4x}{(1+x^2)^3}\,dx$?
 => $u=1+x^2$, $4x\,dx=2\,du$: $\int2u^{-3}du=-u^{-2}=-\frac{1}{(1+x^2)^2}+C$
 
@@ -142,6 +159,8 @@ Almost every substitution that you meet belongs to one of these. One example eac
 And the tangent from Step 2: $\int\tan x\,dx=-\int\frac{-\sin x}{\cos x}\,dx=-\int\frac{du}{u}=-\ln|\cos x|+C$. The two minus signs together are $+1$, so nothing was changed.
 
 !! bottom alone is a logarithm, bottom with a power is not. | $\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)+C$, but $\int\frac{2x}{(x^2+1)^2}\,dx=\int u^{-2}\,du=-\frac{1}{x^2+1}+C$.
+
+**When two families are mixed.** $\int\frac{e^{\sqrt{x}}}{\sqrt x\,(e^{\sqrt x}+3)}\,dx$. Look from the outside in. The bottom contains $e^{\sqrt x}+3$. Its derivative is $e^{\sqrt x}\cdot\frac{1}{2\sqrt x}$, and that stands there, except for the $\frac12$. So $u=e^{\sqrt x}+3$ and the integral is $2\int\frac{du}{u}=2\ln\left(e^{\sqrt x}+3\right)+C$. No bars: the inside is always positive. If you had chosen $u=\sqrt x$ first, you would need a second substitution. Both ways are right. The larger piece saves a round.
 
 ?? $\int\frac{3x^2+1}{(x^3+x)^4}\,dx$? And $\int\frac{3x^2+1}{x^3+x}\,dx$?
 => $-\frac{1}{3(x^3+x)^3}+C$ and $\ln|x^3+x|+C$
@@ -173,6 +192,18 @@ So $\int(2x-5)^7\,dx=\frac12\cdot\frac{(2x-5)^8}{8}=\frac{(2x-5)^8}{16}+C$, and 
 @fig squeeze | The arch of cos x from 0 to π/2 with area 1 and the arch of cos 3x from 0 to π/6 with area one third. The second is three times narrower.
 
 The picture tells you why: $\cos3x$ is the same curve, pressed together to a third of its width.
+
+**A small table for straight lines.** All of them with $a$ in front of $x$:
+
+| integral | result |
+| --- | --- |
+| $\int(ax+b)^n\,dx$ | $\frac{(ax+b)^{n+1}}{a(n+1)}$, not for $n=-1$ |
+| $\int\frac{1}{ax+b}\,dx$ | $\frac1a\ln\lvert ax+b\rvert$ |
+| $\int e^{ax+b}\,dx$ | $\frac1ae^{ax+b}$ |
+| $\int\sin(ax+b)\,dx$ | $-\frac1a\cos(ax+b)$ |
+| $\int\sec^2(ax+b)\,dx$ | $\frac1a\tan(ax+b)$ |
+
+You will use this table in nearly every lesson of the course. Dividing by $a$ is so common that later guides don't mention it any more.
 
 ?? $\int\frac{1}{4x+9}\,dx$?
 => $\frac14\ln|4x+9|+C$
@@ -207,6 +238,12 @@ With $u=x+2$ and $+C$ at the end.
 Why not $u=x+5$? Then $x-2=u-7$ and you would have $(u-7)^6$. No progress. **Take the part for $u$ that is hard to open.** Finding it is sometimes trial and error. A choice that leads nowhere costs one line. Cross it out and take the next.
 
 **A hidden square.** $\int\frac{e^x}{1+e^{2x}}\,dx$: here $u=e^x$, because $e^{2x}=u^2$. It becomes $\int\frac{1}{1+u^2}\,du=\arctan(e^x)+C$. The tempting $u=1+e^{2x}$ fails: its derivative is $2e^{2x}$, not $e^x$.
+
+**With bounds and a rest at the same time.** $\int_0^3x\sqrt{x+1}\,dx$. $u=x+1$, $x=u-1$, and the bounds become 1 and 4:
+
+$$ \int_1^4(u-1)\sqrt u\,du=\int_1^4\left(u^{3/2}-u^{1/2}\right)du=\left[\frac25u^{5/2}-\frac23u^{3/2}\right]_1^4
+
+At 4: $\frac25\cdot32-\frac23\cdot8=\frac{64}{5}-\frac{16}{3}=\frac{112}{15}$. At 1: $\frac25-\frac23=-\frac{4}{15}$. The value is $\frac{116}{15}\approx7.73$. A rough check: the integrand grows from 0 to $3\cdot2=6$, bent a little upward. A triangle with the base 3 and the height 6 has the area 9. $7.73$ is a bit less. Plausible.
 
 ?? $\int\frac{x}{\sqrt{1-x^4}}\,dx$?
 => $u=x^2$: $\frac12\int\frac{1}{\sqrt{1-u^2}}du=\frac12\arcsin(x^2)+C$
@@ -243,6 +280,17 @@ In {strips} $u=x^2$. A strip at $x$ is stretched by the factor $2x$ and gets low
 **With a number to repair.** $\int_1^{2}12x^2(x^3-3)^2\,dx$. $u=x^3-3$, $du=3x^2\,dx$, and $12x^2\,dx=4\,du$. Bounds: $1-3=-2$ and $8-3=5$. $4\int_{-2}^{5}u^2\,du=\frac43\left(125+8\right)=\frac{532}{3}$. Two places where people lose the point: they forget the 4, or they keep 1 and 2.
 
 **Bounds can turn around.** $\int_0^{1/6}\frac{9x}{\sqrt{1-9x^2}}\,dx$. $u=1-9x^2$, $du=-18x\,dx$, so $9x\,dx=-\frac12\,du$. Bounds: 0 gives 1, $\frac16$ gives $1-\frac14=\frac34$. The lower bound is now larger than the upper one. That is fine: $-\frac12\int_1^{3/4}u^{-1/2}\,du=\left[-\sqrt u\right]_1^{3/4}=1-\frac{\sqrt3}{2}\approx0.134$.
+
+**Three more with bounds, short.**
+
+| integral | $u$ | new bounds | value |
+| --- | --- | --- | --- |
+| $\int_0^2x^2\sqrt{x^3+1}\,dx$ | $x^3+1$ | 1 to 9 | $\frac13\cdot\frac23(27-1)=\frac{52}{9}$ |
+| $\int_0^{\pi/2}\sin^3x\cos x\,dx$ | $\sin x$ | 0 to 1 | $\frac14$ |
+| $\int_0^3\frac{x}{(x^2+1)^2}\,dx$ | $x^2+1$ | 1 to 10 | $\frac12\left(1-\frac1{10}\right)=0.45$ |
+| $\int_0^1\frac{2x+1}{x^2+x+1}\,dx$ | $x^2+x+1$ | 1 to 3 | $\ln3$ |
+
+In each row the four things change together: letter, integrand, $d$-part, bounds. If you check these four, a definite integral can hardly go wrong.
 
 ?? $\int_0^2xe^{x^2}\,dx$?
 => $\frac12\int_0^4e^u\,du=\frac{e^4-1}{2}\approx26.8$
@@ -305,6 +353,10 @@ Or in one step, if you see it at the start: write the fraction as $\cos(5x)\,e^{
 
 **“Do I have to write all five lines?”** At the beginning, yes. After twenty exercises you see $\int e^{7x}\,dx$ and write $\frac17e^{7x}$. For the others go on writing at least two lines: $u=\ldots$ and $du=\ldots\,dx$.
 
+**“What if I choose a wrong $u$?”** Nothing bad happens. You will notice in line 3, because an $x$ is left that you can't remove. Go back to line 1 and take another piece. With $\int x^3\sqrt{x^2+1}\,dx$ a first try $u=x^3$ leaves $\sqrt{u^{2/3}+1}$, which is worse. With $u=x^2+1$ the rest is $x^2=u-1$, and it works: $\frac12\int(u-1)\sqrt u\,du$.
+
+**“Is there a rule for which integrals can be done at all?”** Some have no answer made of the usual functions, for example $\int e^{-x^2}\,dx$ or $\int\sin(x^2)\,dx$. One small $x$ in front changes everything: $\int xe^{-x^2}\,dx$ is easy. For the others there are series, in unit 6.
+
 ?? Somebody finds $\int2\sin x\cos x\,dx=\sin^2x+C$, somebody else $-\cos^2x+C$. Who is right?
 => Both. The two differ by 1, because $\sin^2x-(-\cos^2x)=1$.
 
@@ -321,6 +373,8 @@ Or in one step, if you see it at the start: write the fraction as $\cos(5x)\,e^{
 | $x$ and $u$ in one integral | you are not finished with replacing |
 | answer still in $u$ | the question had an $x$ |
 | old bounds with $u$ | write “$x=$” or “$u=$” next to every bound |
+
+**From statistics: the change of variables.** $Z$ has the density $\varphi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$. A blood value is $X=120+15Z$. What is the density of $X$? The chance for $X$ between $a$ and $b$ is the chance for $Z$ between $\frac{a-120}{15}$ and $\frac{b-120}{15}$. Substitute $z=\frac{x-120}{15}$, $dz=\frac{1}{15}\,dx$: the density is $\frac{1}{15}\varphi\left(\frac{x-120}{15}\right)$. The $\frac1{15}$ is the $du$ of this lesson. The curve gets 15 times as wide, so it must get 15 times lower, or the total area wouldn't be 1. In machine learning the same factor, with many variables, is the heart of “normalizing flows”.
 
 ## Summary
 

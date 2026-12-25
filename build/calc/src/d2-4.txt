@@ -48,6 +48,18 @@ No root any more. The Greek letter $\theta$ (theta) is only a name for an angle.
 | 2 | $\frac12$ | $\frac\pi6$ | $\sqrt{12}\approx3.46$ | $4\cdot0.866\approx3.46$ |
 | 4 | 1 | $\frac\pi2$ | 0 | 0 |
 
+**A few values, to believe it.** $x=4\sin\theta$:
+
+| $\theta$ | $x=4\sin\theta$ | $\sqrt{16-x^2}$ | $4\cos\theta$ |
+| --- | --- | --- | --- |
+| $0$ | $0$ | $4$ | $4$ |
+| $\frac\pi6$ | $2$ | $\sqrt{12}\approx3.464$ | $3.464$ |
+| $\frac\pi4$ | $2.828$ | $\sqrt8\approx2.828$ | $2.828$ |
+| $\frac\pi3$ | $3.464$ | $\sqrt4=2$ | $2$ |
+| $\frac\pi2$ | $4$ | $0$ | $0$ |
+
+The last two columns are the same in every row. The root is not hard. It was only written in the wrong variable.
+
 ?? $x=5\sin\theta$. What is $\sqrt{25-x^2}$?
 => $5\cos\theta$
 
@@ -72,6 +84,8 @@ $$ \int\frac{\sqrt{5/3}\,\cos\theta}{\sqrt5\,\cos\theta}\,d\theta=\frac{1}{\sqrt
 Don't be afraid of roots of fractions. They are only numbers. Often they cancel, as the $\sqrt5$ does here.
 
 !! don't forget $dx$. | $dx$ is not $d\theta$. From $x=4\sin\theta$ you get $dx=4\cos\theta\,d\theta$. Without this factor everything after it is wrong.
+
+**What is allowed to be $\theta$?** We always take the angle between $-\frac\pi2$ and $\frac\pi2$ for the sine and for the tangent. In that range each $x$ has exactly one $\theta$, and $\theta=\arcsin\frac x4$ is the way back. You know this from the inverse functions in precalculus: only on a piece without a turn can you go back.
 
 ?? $\int\frac{5}{\sqrt{49-x^2}}\,dx$?
 => $5\arcsin\frac x7+C$. The 5 is a constant and waits in front.
@@ -129,6 +143,19 @@ Besides $a^2-x^2$ there are two other patterns. Each needs its own identity.
 
 If you forgot the second one: $\tan\theta=\frac{\sin\theta}{\cos\theta}$. The quotient rule gives $\frac{\cos\theta\cos\theta+\sin\theta\sin\theta}{\cos^2\theta}=\frac{1}{\cos^2\theta}=\sec^2\theta$.
 
+**Read the pattern, also when it is hidden.** Cover the last two columns:
+
+| root | pattern | substitution | root becomes |
+| --- | --- | --- | --- |
+| $\sqrt{81-x^2}$ | $a^2-x^2$, $a=9$ | $x=9\sin\theta$ | $9\cos\theta$ |
+| $\sqrt{x^2+81}$ | $a^2+x^2$, $a=9$ | $x=9\tan\theta$ | $9\sec\theta$ |
+| $\sqrt{x^2-81}$ | $x^2-a^2$, $a=9$ | $x=9\sec\theta$ | $9\tan\theta$ |
+| $\sqrt{25x^2+4}$ | $(5x)^2+2^2$ | $5x=2\tan\theta$ | $2\sec\theta$ |
+| $\sqrt{x^2-2x-8}$ | $(x-1)^2-3^2$ | $x-1=3\sec\theta$ | $3\tan\theta$ |
+| $\sqrt{11-x^2}$ | $a=\sqrt{11}$ | $x=\sqrt{11}\sin\theta$ | $\sqrt{11}\cos\theta$ |
+
+In the fourth row the $dx$ is $\frac25\sec^2\theta\,d\theta$: the 5 must not get lost.
+
 ?? Which substitution for $\int\frac{\sqrt{x^2-49}}{x}\,dx$?
 => $x=7\sec\theta$. And $a$ is 7, not 49.
 
@@ -156,6 +183,12 @@ The triangle: $\tan\theta=\frac x2$, so opposite $x$, adjacent 2, hypotenuse $\s
 
 !! the power $\frac32$. | $(4\sec^2\theta)^{3/2}$: first the root, then the cube. $2\sec\theta$, then $8\sec^3\theta$. Not $4\sec^3\theta$.
 
+**One with a power on top.** $\int_0^4\frac{x^3}{\sqrt{x^2+9}}\,dx$. With $x=3\tan\theta$ you get $\int\frac{27\tan^3\theta}{3\sec\theta}\cdot3\sec^2\theta\,d\theta=27\int\tan^3\theta\sec\theta\,d\theta$. Put $\sec\theta\tan\theta$ aside, that is the derivative of $\sec\theta$:
+
+$$ 27\int(\sec^2\theta-1)\,\sec\theta\tan\theta\,d\theta=27\left(\frac{\sec^3\theta}{3}-\sec\theta\right)
+
+At $x=0$: $\sec\theta=1$. At $x=4$: the triangle 3, 4, 5, so $\sec\theta=\frac53$. $27\left(\frac{125}{81}-\frac53\right)-27\left(\frac13-1\right)=-\frac{10}{3}+18=\frac{44}{3}$. Since an odd power stands on top, $u=x^2+9$ would have been shorter: $\frac12\int_9^{25}\frac{u-9}{\sqrt u}\,du=\frac{44}{3}$. Two ways, one number: the best check there is.
+
 ?? $x=2\tan\theta$. What is $\cos\theta$ in terms of $x$?
 => Adjacent over hypotenuse: $\frac{2}{\sqrt{x^2+4}}$
 
@@ -172,6 +205,12 @@ Back: $\cos\theta=\frac3x$, so 3 is adjacent and $x$ is the hypotenuse. The oppo
 **Here $x$ is bigger than $a$.** $\sqrt{x^2-9}$ needs $x\ge3$ (or $x\le-3$). A secant is never between $-1$ and 1, because it is one divided by a cosine. That fits again. In the exercises take $x\ge a$ and $\theta$ between 0 and $\frac\pi2$.
 
 **The cosecant.** Sometimes you meet $x=a\csc\theta$ instead of $a\sec\theta$. It is the same triangle with the angle in the other corner: $\sin\theta=\frac ax$. The legs change their names, nothing else.
+
+**A complete one with bounds.** $\int_3^6\frac{\sqrt{x^2-9}}{x}\,dx$. $x=3\sec\theta$, $dx=3\sec\theta\tan\theta\,d\theta$, root $=3\tan\theta$.
+
+$$ \int\frac{3\tan\theta}{3\sec\theta}\cdot3\sec\theta\tan\theta\,d\theta=3\int\tan^2\theta\,d\theta=3(\tan\theta-\theta)
+
+Bounds: $x=3$ means $\sec\theta=1$, $\theta=0$. $x=6$ means $\sec\theta=2$, so $\cos\theta=\frac12$ and $\theta=\frac\pi3$. The value: $3\left(\sqrt3-\frac\pi3\right)=3\sqrt3-\pi\approx2.055$.
 
 ?? $x=4\sec\theta$. Which side of the triangle is $x$, and which is 4?
 => $\cos\theta=\frac4x$: $x$ is the hypotenuse, 4 is adjacent.
@@ -216,6 +255,10 @@ A quarter of $\pi\cdot4^2$. Correct. If you do the same with $r$ instead of 4, y
 Together $\int_0^{\pi/4}81\sec^5\theta\,d\theta$. Count the powers: 3 from the bracket and 2 from $dx$ make 5. And $27\cdot3=81$.
 
 !! the new bounds are angles. | The bound 3 would be wrong, and also 45: use radians.
+
+**Half of the way into the circle.** $\int_0^3\sqrt{36-x^2}\,dx$. $x=6\sin\theta$, upper bound $\sin\theta=\frac12$, $\theta=\frac\pi6$. So $\int_0^{\pi/6}36\cos^2\theta\,d\theta=\left[18\theta+9\sin2\theta\right]_0^{\pi/6}=3\pi+\frac{9\sqrt3}{2}\approx17.22$. In the picture: a sector with the angle 30° ($\frac{1}{12}$ of the circle, $3\pi$) and a triangle with the sides 3 and $\sqrt{27}$ (area $\frac{9\sqrt3}{2}$). You could have found it with geometry alone.
+
+@fig cut | A quarter circle with radius 6; the area from 0 to 3 consists of a sector of 30 degrees and a right triangle with the sides 3 and 5.196.
 
 ?? $\int_0^{5}\frac{1}{\sqrt{100-x^2}}\,dx$. Which substitution, which bounds, which value?
 => $x=10\sin\theta$. $\sin\theta=\frac12$, so from 0 to $\frac\pi6$. The integrand becomes 1, so the value is $\frac\pi6$.
@@ -335,6 +378,8 @@ The integral is half a circle with radius 5, so no calculation is needed. In gen
 | power $\frac32$ | $a^3$ not calculated |
 | triangle | opposite and adjacent exchanged |
 | bounds | degrees, or the old bounds kept |
+
+**“When will I ever use this?”** In this course: arc length and polar areas in units 3 and 5 lead to roots like $\sqrt{1+4x^2}$. In statistics, the $t$ distribution has the density $\left(1+\frac{x^2}{\nu}\right)^{-(\nu+1)/2}$ up to a constant. With $x=\sqrt\nu\tan\theta$ it becomes a power of the cosine, and that you know from lesson 3. For $\nu=1$ this shows in one line why the constant is $\frac1\pi$: $\int_{-\pi/2}^{\pi/2}d\theta=\pi$.
 
 ?? Which $a$ belongs to $\sqrt{7-x^2}$, and what is $dx$?
 => $a=\sqrt7$, and $dx=\sqrt7\cos\theta\,d\theta$

@@ -122,6 +122,21 @@ $$ \frac x4e^{4x}-\int\frac14e^{4x}\,dx=\frac x4e^{4x}-\frac{1}{16}e^{4x}+C
 
 **A bracket instead of x.** $\int(2x+5)\cos x\,dx$: take the whole bracket as $u$. $du=2\,dx$, $v=\sin x$. $(2x+5)\sin x-\int2\sin x\,dx=(2x+5)\sin x+2\cos x+C$. You needn't multiply out first.
 
+**Eight products, only the choice.** Cover the right side:
+
+| integral | $u$ | $dv$ | why |
+| --- | --- | --- | --- |
+| $\int xe^{3x}\,dx$ | $x$ | $e^{3x}dx$ | $x$ disappears |
+| $\int x\ln x\,dx$ | $\ln x$ | $x\,dx$ | $\ln x$ can't be integrated easily |
+| $\int x^2\sin x\,dx$ | $x^2$ | $\sin x\,dx$ | two rounds |
+| $\int\arctan x\,dx$ | $\arctan x$ | $dx$ | only one factor |
+| $\int e^x\cos x\,dx$ | either | the other | the circle, Step 6 |
+| $\int x\sec^2x\,dx$ | $x$ | $\sec^2x\,dx$ | $v=\tan x$ is known |
+| $\int x^3e^{x^2}\,dx$ | $x^2$ | $xe^{x^2}dx$ | $dv$ must be integrable |
+| $\int\frac{\ln x}{x}\,dx$ | none | | substitution $w=\ln x$ |
+
+In the second to last row LIATE would say $u=x^3$. But then $dv=e^{x^2}dx$, and nobody can integrate that. So you move one $x$ to $dv$. The second wish, “I can integrate $dv$”, always comes first.
+
 ?? $\int x^5\ln x\,dx$. What is $u$?
 => $u=\ln x$ (L before A). Then $dv=x^5dx$.
 
@@ -194,6 +209,12 @@ The table works if the left side ends at 0, so for powers of $x$ times $e$, sine
 
 So $-\frac{x^2}{3}\cos3x+\frac{2x}{9}\sin3x+\frac{2}{27}\cos3x+C$. The numbers below are 3, 9, 27. If the inside number were $\pi$, they would be $\pi$, $\pi^2$, $\pi^3$. In the challenge article one of the wrong answers forgets exactly this.
 
+**Three rounds with the table.** $\int x^3e^{-x}\,dx$. Left: $x^3,\ 3x^2,\ 6x,\ 6,\ 0$. Right: $e^{-x},\ -e^{-x},\ e^{-x},\ -e^{-x},\ e^{-x}$. Signs $+,-,+,-$:
+
+$$ -x^3e^{-x}-3x^2e^{-x}-6xe^{-x}-6e^{-x}+C=-e^{-x}(x^3+3x^2+6x+6)+C
+
+All minus: the minus of the table and the minus of $e^{-x}$ work together in every row. From 0 to infinity (lesson 7) the value is 6, that is $3!$. With $x^n$ instead of $x^3$ you get $n!$. So the factorial has an integral behind it.
+
 ?? $\int x^2e^x\,dx$?
 => $x^2e^x-2xe^x+2e^x+C$
 
@@ -244,6 +265,8 @@ You can find the whole antiderivative first and put in the bounds at the end. Or
 !! the bracket also gets the bounds. | $uv$ is not left as it stands. Upper minus lower. And don't think “at 0 everything is 0”: $\cos0=1$ and $e^0=1$.
 
 **A mean time.** A waiting time has the density $f(t)=0.5e^{-0.5t}$ (time in hours). The part of the mean from the first 10 hours is $\int_0^{10}t\cdot0.5e^{-0.5t}\,dt$. $u=t$, $v=-e^{-0.5t}$: $\left[-te^{-0.5t}\right]_0^{10}+\int_0^{10}e^{-0.5t}\,dt=-10e^{-5}+2(1-e^{-5})\approx1.92$. The whole mean is 2 hours. In lesson 7 you let the 10 run to infinity.
+
+**Two more with bounds.** $\int_0^1xe^{3x}\,dx=\left[\frac x3e^{3x}-\frac19e^{3x}\right]_0^1=\frac29e^3+\frac19\approx4.575$. And $\int_1^2x^3\ln x\,dx=\left[\frac{x^4}{4}\ln x-\frac{x^4}{16}\right]_1^2=4\ln2-\frac{15}{16}\approx1.835$. Rough check for the second: the function goes from 0 to $8\cdot0.69=5.5$, strongly bent. A value below half of $5.5$ is plausible.
 
 ?? $\int_0^1xe^x\,dx$?
 => $\left[xe^x\right]_0^1-\left[e^x\right]_0^1=e-(e-1)=1$

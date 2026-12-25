@@ -60,6 +60,18 @@ The fraction form is longer, but it tells you which variable stands below, $x$ o
 
 @anim ud3l1_solve | **Watch it move: three terms that cancel.** | For y = e^(2x) the three bars y″, −7y′ and 10y change with x, but their sum stays 0
 
+**A comparison of the two worlds.**
+
+| | algebra | differential equation |
+| --- | --- | --- |
+| example | $x^2+3x+2=0$ | $y''+3y'+2y=0$ |
+| unknown | a number $x$ | a function $y(x)$ |
+| solutions | $-1$ and $-2$ | $e^{-x},\ e^{-2x}$ and mixtures of them |
+| test | put the number in | put the function **and its derivatives** in |
+| how many | two | endlessly many |
+
+Look at the numbers $-1$ and $-2$: they come back in the exponents. That is no accident. If you put $e^{rx}$ into the equation on the right, $r^2+3r+2=0$ is left. Later courses build on this.
+
 ?? Is $y=e^{3x}$ a solution of $y''-7y'+10y=0$?
 => $9-21+10=-2$, not 0. No.
 
@@ -98,6 +110,19 @@ $k$ is a number that isn't known yet. Later it is found from a measurement.
 Look at the second and the third: on the right there may be $t$ or $x$, the unknown $y$, or both. It depends on what the sentence says after “proportional to”.
 
 !! a rate is not an amount. | “$P$ grows at a rate proportional to $P$” is $\frac{dP}{dt}=kP$. In multiple choice there is always $P(t)=kt$ or $P=\frac{k}{t^2}$ as a trap. Look at the left side first: a derivative must stand there.
+
+**Six sentences, six right sides.** Cover the right side and write it yourself:
+
+| sentence | equation |
+| --- | --- |
+| The height of the water falls at a rate proportional to the square root of the height $h$. | $\frac{dh}{dt}=-k\sqrt h$ |
+| The radius $r$ of a snowball shrinks at a constant rate. | $\frac{dr}{dt}=-k$ |
+| A rumor spreads at a rate proportional to the time since it began. | $\frac{dR}{dt}=kt$ |
+| The price $p$ changes at a rate proportional to the cube of the price. | $\frac{dp}{dt}=kp^3$ |
+| The mass $m$ decreases at a rate proportional to the mass and inversely proportional to the time. | $\frac{dm}{dt}=-\frac{km}{t}$ |
+| The slope of a curve at each point equals the product of its coordinates. | $\frac{dy}{dx}=xy$ |
+
+In the last one no time appears. A differential equation can also describe a shape.
 
 ?? “The speed of a particle is inversely proportional to the distance $S$ it has traveled.” Equation?
 => The speed is the rate of the distance: $\frac{dS}{dt}=\frac kS$.
@@ -201,6 +226,8 @@ $$ \frac{dB}{dt}=0.004\,B-300
 **A drug.** A drip brings 8 mg per hour into the blood. The body removes a quarter of the amount $A$ each hour. In: 8. Out: $0.25A$. So $\frac{dA}{dt}=8-0.25A$. The equilibrium is $\frac{8}{0.25}=32$ mg. A doctor who wants 48 mg must set the drip to $0.25\cdot48=12$ mg per hour.
 
 **Compare with Step 5.** $8-0.25A=-0.25(A-32)$. So in minus out with a constant inflow **is** an approach to a level. The same equation, two stories.
+
+**Follow the coffee by hand.** Step 5 says $\frac{dT}{dt}=-0.1(T-20)$. Take steps of 5 minutes and act as if the rate stayed the same during each step. At 80 degrees: $-6$ per minute, so after 5 minutes 50. At 50: $-3$ per minute, after 10 minutes 35. Then $27.5$, then $23.75$. The falls are 30, 15, $7.5$, $3.75$: each half as large. The true values are $56.4$ after 5 minutes and $42.1$ after 10, so the steps are too large, but the shape is right: quick at first, then slower and slower. This way of calculating has a name (Euler's method) and a lesson of its own, number 5.
 
 ?? A lake has 40 fish more each month from outside, and $5\%$ of the fish are caught per month. Equation for the number $F$?
 => $\frac{dF}{dt}=40-0.05F$. Equilibrium 800.

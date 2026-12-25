@@ -48,6 +48,15 @@ Now each line slowly.
 
 @anim ud3l6_C | **Watch it move: C inside or outside the root.** | Left: curves √(x² + C) with C inside change their shape. Right: √x² + C only moves up, and its slopes don't fit the rule x/y
 
+**The four lines on a second equation:** $\frac{dy}{dx}=\frac{e^x}{y^2}$.
+
+1. **Sort.** $y^2\,dy=e^x\,dx$. The $y^2$ goes up to the left, the $dx$ up to the right.
+2. **Integrate.** $\frac{y^3}{3}=e^x+C$.
+3. **Solve.** $y^3=3e^x+3C$. Call $3C$ again $C$: $y=\sqrt[3]{3e^x+C}$. A cube root needs no $\pm$.
+4. **Test.** $3y^2y'=3e^x$, so $y'=\frac{e^x}{y^2}$. Correct.
+
+Say line 1 like this: “Everything that has a $y$ to $dy$, everything that has an $x$ to $dx$. Numbers go where I like.” And both $d$s must stand **on top**. If you see $\frac{1}{dx}$ or $\frac{y}{dy}$, you have moved something to the wrong side.
+
 ?? $\frac{dy}{dx}=\frac{3x^2}{2y}$?
 => $2y\,dy=3x^2\,dx$, $y^2=x^3+C$, $y=\pm\sqrt{x^3+C}$
 ## Step 2. With a start: one curve out of many
@@ -90,6 +99,20 @@ The $y$ in the equation decides which integral stands on the left, and what you 
 !! what stands below goes over by multiplying. | $e^{-y}$ on the right: divide both sides by $e^{-y}$, that is, multiply by $e^{y}$. Not $e^{-y}\,dy$. This is the first type of mistake in the practice set.
 
 !! turning a fraction over. | $-\frac1y=3x^2+C$ becomes $y=\frac{-1}{3x^2+C}$. Turn over the **whole** right side, not each term.
+
+**Seven sorted lines to practice,** without integrating:
+
+| equation | sorted |
+| --- | --- |
+| $y'=\frac{x^2}{y}$ | $y\,dy=x^2\,dx$ |
+| $y'=\frac{y}{x^2}$ | $\frac1y\,dy=\frac{1}{x^2}\,dx$ |
+| $y'=e^{x+y}$ | $e^{-y}\,dy=e^x\,dx$ |
+| $x\,y'=y^2$ | $\frac{1}{y^2}\,dy=\frac1x\,dx$ |
+| $y'\cos y=x$ | $\cos y\,dy=x\,dx$ |
+| $y'=(1+y^2)\ln x$ | $\frac{1}{1+y^2}\,dy=\ln x\,dx$ |
+| $y'=\frac{x-1}{3y^2+1}$ | $(3y^2+1)\,dy=(x-1)\,dx$ |
+
+In the first two rows only the places of $x$ and $y$ are exchanged, and the solutions are completely different: $y=\pm\sqrt{\frac23x^3+C}$ and $y=Ce^{-1/x}$.
 
 ?? $\frac{dy}{dx}=e^{x}y^2$?
 => $-\frac1y=e^x+C$, so $y=\frac{-1}{e^x+C}$
@@ -146,6 +169,20 @@ If the equation is not solved for $\frac{dy}{dx}$, do that first. Then look.
 @fig test | A decision path: solve for dy/dx, factor, then ask whether the right side is a factor with x times a factor with y; if yes separate, if no use a slope field or Euler.
 
 !! factor first. | $xy+3x$ looks like a sum and is a product. $xy+3$ is not. Look for a common factor before you say no.
+
+**A test list.** Product or not?
+
+| right side | factored | separable? |
+| --- | --- | --- |
+| $xy+2y$ | $y(x+2)$ | yes |
+| $xy+2$ | | no |
+| $xy+2y+x+2$ | $(x+2)(y+1)$ | yes |
+| $\frac{x+y}{x}$ | $1+\frac yx$ | no |
+| $\ln(x^y)$ | $y\ln x$ | yes |
+| $\sin(x+y)$ | | no |
+| $x^2y^2+x^2$ | $x^2(y^2+1)$ | yes |
+
+The third row is the nastiest: four terms, and still a product. Group them in pairs: $y(x+2)+1(x+2)$.
 
 ?? $\frac{dy}{dx}=3y-xy$?
 => Yes: $y(3-x)$
@@ -234,6 +271,8 @@ The mistake is in step 3. Turn the whole right side over: $y=\frac{1}{x^3+C}$. W
 
 ?? $\frac{dy}{dx}=\frac{\sqrt y}{x}$ for $x>0$. The sorted line and the integrated line?
 => $y^{-1/2}\,dy=\frac1x\,dx$, and $2\sqrt y=\ln x+C$.
+
+**7. Water runs out.** The height $h$ of the water in a tank falls with $\frac{dh}{dt}=-0.5\sqrt h$ (meters, minutes), and $h(0)=9$. Sort: $h^{-1/2}\,dh=-0.5\,dt$. Integrate: $2\sqrt h=-0.5t+C$. Start: $C=6$. So $\sqrt h=3-0.25t$ and $h=(3-0.25t)^2$. The tank is empty at $t=12$. After that the formula would let the water rise again, which is nonsense: the solution goes on as the constant solution $h=0$. The model tells you the time, you must know where it ends.
 
 ?? In example 6: what is $S$ after 5 months?
 => $e^{-0.1-0.125}=e^{-0.225}\approx0.80$

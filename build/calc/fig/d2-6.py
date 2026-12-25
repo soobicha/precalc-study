@@ -6,3 +6,7 @@ fig(4,'logit','The logit turns a share between 0 and 1 into any number.',[P((0,1
 fig(2,'ways','Two ways to the same two numbers.',[table([['put in the zeros','compare coefficients'],['$x=1$:  $6=3A$','$A+B=5$'],['$x=-2$:  $-9=-3B$','$2A-B=1$'],['$A=2,\\ B=3$','$A=2,\\ B=3$']],w=6.6,h=2.4,hl={(3,0):G,(3,1):G})],w=6.8,h=2.8)
 fig(3,'area','The area from 0 to 1 is $\\ln\\frac{9}{4}$.',[P((-.1,1.7),(-.1,1.95),step=.5,ystep=.5).area(lambda x:5/((x+3)*(2*x+1)),0,1,B,.25).f(lambda x:5/((x+3)*(2*x+1)),K,0,1.65,lw=3).txt(.42,.4,'$0.81$',c=B,fs=18).txt(.95,1.15,r'$\frac{5}{(x+3)(2x+1)}$',fs=19)],w=5.4,h=3.4)
 fig(5,'three','Two zeros, one zero, no zero below.',[P((-5.2,1.2),(-3,4),r'$\frac{1}{x^2+4x+3}$',step=1,ystep=2).f(lambda x:1/(x*x+4*x+3),B,-5,-3.08,lw=2.4).f(lambda x:1/(x*x+4*x+3),B,-2.8,-1.2,lw=2.4).f(lambda x:1/(x*x+4*x+3),B,-.88,1,lw=2.4).dash((-3,-3),(-3,4),R).dash((-1,-3),(-1,4),R),P((-5.2,1.2),(-3,4),r'$\frac{1}{x^2+4x+4}$',step=1,ystep=2).f(lambda x:1/(x+2)**2,O,-5,-2.5,lw=2.4).f(lambda x:1/(x+2)**2,O,-1.5,1,lw=2.4).dash((-2,-3),(-2,4),R),P((-5.2,1.2),(-3,4),r'$\frac{1}{x^2+4x+5}$',step=1,ystep=2).f(lambda x:1/(x*x+4*x+5),G,-5,1,lw=2.8)],w=10.4,h=3)
+_y=lambda t:1/(1+99*np.exp(-.6*t))
+q1=P((0,17),(0,1.12),'share $y$',xl='day',step=5,ystep=.5).f(lambda t:_y(t),B,0,16.6,2.6).pt(7.66,.5,'50% on day 7.7',O,8,-10)
+q2=P((0,17),(-5.4,5.6),'logit of $y$',xl='day',step=5,ystep=2).f(lambda t:-4.595+.6*t,B,0,16.6,2.6).pt(7.66,0,None,O)
+fig(6,'epi','The S-curve becomes a straight line when you look at the logit.',[q1,q2],w=8,h=3.1)

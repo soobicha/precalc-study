@@ -18,4 +18,8 @@ l.txt(4.6,3.95,'derivative',fs=14).txt(9.5,3.95,'derivative',fs=14).txt(4.6,.7,'
 fig(4,'ladder','To the right the derivative, to the left the integral.',[l],w=8.6,h=2.9)
 N_=lambda t:40+6*t-.375*t*t
 w=P((-.3,13),(30,69),step=2,yt=[(40,'40'),(50,'50'),(60,'60')],xl='t',yl='patients').area(N_,8-3.266,8+3.266,R,.2,g=lambda t:60+0*t).seg((0,60),(12.4,60),O,2.2).f(N_,B,0,12,lw=3.2).pt(8,64,'peak 64',c=R,dx=0,dy=12,ha='center').pt(0,40,None,c=B).pt(12,58,'58',c=B,dx=8,dy=-4).txt(.3,61.3,'60 beds',c=O,ha='left',fs=14)
-fig(5,'ward','Fullest at $t=8$, where arrivals and discharges are equally fast.',[w],w=7,h=3.8)
+fig(6,'ward','Fullest at $t=8$, where arrivals and discharges are equally fast.',[w],w=7,h=3.8)
+p=P((-.4,6.6),(-1.1,1.5),axes=False).seg((0,0),(6.3,0),K,2.2).rect(0,-.12,1,.24,'#bfe6cf',G,1.4).rect(5,-.12,1,.24,'#fbe3c4',O,1.4)
+for i in range(7): p.seg((i,-.14),(i,.14),K,1.8).txt(i,-.45,str(i),fs=15,bg=False)
+p.txt(.5,.55,'first year',c=G,fs=15,bg=False).txt(5.5,.55,'sixth year',c=O,fs=15,bg=False).txt(3,1.2,'$t=0$ is the start, $t=6$ is after six years',c=D,fs=14,bg=False).txt(3,-.9,'$\\int_0^1$ and $\\int_5^6$',c=D,fs=16,bg=False)
+fig(5,'years','The sixth year ends at 6 and begins at 5.',[p],w=7.2,h=2.5)

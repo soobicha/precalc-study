@@ -20,7 +20,7 @@ P1 Slope fields and equations = S11 find the equation; S11 find the field; S11 c
 @d3-4
 read: every word, 2026-12-25
 V1 Approximating solution curves in slope fields = S1 test table slope depends only on height; S2 parallel marks curve through a point flat; S2 constant solutions horizontal lines; S3 stable unstable floors
-V2 Working an example: range of solution curve from slope field = S4 range start wall not reach; S4 all $x$ to the left
+V2 Working an example: range of solution curve from slope field = S4 range start height not reach; S4 all $x$ to the left
 P1 Reasoning using slope fields = S9 general solution of a field; S9 range of a solution curve; Q11 family; Q5 range
 
 @d3-5

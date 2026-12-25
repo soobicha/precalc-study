@@ -100,6 +100,18 @@ So **1 attracts** from both sides, it is **stable**. **4 repels**, it is **unsta
 
 **Read it as a story.** Let $y$ be the number of fish in a lake, in thousands, and $\frac{dy}{dt}=\frac{(y-1)(4-y)}{3}$. At 4 the lake is full, and 4 is stable. At 1 is a dangerous level, it is unstable: if fewer than 1000 fish are left, the fish die out. The numbers near the unstable level decide everything.
 
+**A quick test for each level.** Take a number a little above and a little below the level and look at the signs of the slope:
+
+| equation | level | just below | just above | kind |
+| --- | --- | --- | --- | --- |
+| $y'=y(3-y)$ | $3$ | $+$ | $-$ | stable |
+| $y'=y(3-y)$ | $0$ | $-$ | $+$ | unstable |
+| $y'=(y-2)^2$ | $2$ | $+$ | $+$ | half stable |
+| $y'=-y^3$ | $0$ | $+$ | $-$ | stable |
+| $y'=\cos y$ | $\frac\pi2$ | $+$ | $-$ | stable |
+
+“Plus below, minus above” means: both sides lead back. There's also a shortcut with the derivative: if the right side $f(y)$ falls at the level ($f'<0$), it is stable. For $y(3-y)$: $f'(y)=3-2y$, at 3 it's $-3$, at 0 it's $+3$.
+
 ?? $\frac{dy}{dx}=y(6-y)$. Which levels, and which one is stable?
 => 0 and 6. Between them the slope is positive, above 6 negative. So 6 is stable, 0 is unstable.
 

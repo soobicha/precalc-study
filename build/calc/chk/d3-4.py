@@ -8,3 +8,4 @@ f_=3/(1+2*exp(-3*x/4)); eq(diff(f_,x),e.subs(y,f_)); eq(f_.subs(x,0),1); f_=C*ex
 e=y*(6-y)/8; eq(g(e,2),1); eq(g(e,8),-2); e=(y-1)**2*(4-y); eq(g(e,0),4); eq(g(e,2),2); f_=C*x**2; eq(diff(f_,x),2*f_/x)
 A0=(3-4)/Integer(3-1); f_=(4-A0*exp(x))/(1-A0*exp(x)); eq(diff(f_,x),(f_-1)*(f_-4)/3); eq(f_.subs(x,0),3)
 f_=1+sin(x); eq(diff(f_,x),cos(x)); f_=x**2/2-3; eq(diff(f_,x),x)
+eq(diff(x*(3-x),x).subs(x,3),-3)

@@ -57,6 +57,8 @@ You know this function from precalculus. There you were told: “growth is expon
 
 **Simplify it.** $e^{\ln3}=3$, so $e^{\frac{\ln3}{30}t}=3^{t/30}$. The same function is $P(t)=40\cdot3^{t/30}$. Read it as a sentence: start with 40, times 3 every 30 days. This form is easier for word problems.
 
+**Another pair, not starting at 0.** After 2 hours there are 150 cells, after 5 hours 1200. Then the factor for 3 hours is $\frac{1200}{150}=8=2^3$, so they double every hour. Back to the start: $150\div2^2=37.5$. $P(t)=37.5\cdot2^t$, and $k=\ln2$. With letters: $150=Ce^{2k}$, $1200=Ce^{5k}$. **Divide the second equation by the first**, then $C$ is gone: $8=e^{3k}$. That step is worth remembering. Two unknowns, one division.
+
 !! divide first, then the logarithm. | From $120=40e^{30k}$ you may not write $\ln120=40\cdot30k$. The 40 is a factor in front of $e$ and must go first.
 
 ?? $P(0)=6$ and $P(4)=30$. $k$?
@@ -119,6 +121,18 @@ The last two rows give no factor. You make it yourself: **new divided by old**. 
 
 !! “loses a fifth” is not the factor $\frac15$. | What is left counts: $1-\frac15=\frac45$. “Grows by 8 percent” is $1+0.08$.
 
+**The rule of 70.** How long until something doubles that grows by $p$ percent per year? About $\frac{70}{p}$ years, because $\ln2\approx0.693$:
+
+| growth | exact | $\frac{70}{p}$ |
+| --- | --- | --- |
+| 1% | $69.7$ years | $70$ |
+| 2% | $35.0$ | $35$ |
+| 5% | $14.2$ | $14$ |
+| 7% | $10.2$ | $10$ |
+| 10% | $7.3$ | $7$ |
+
+You can do this in your head while somebody else looks for the calculator. For daily case numbers with 7% growth per day: doubled in 10 days.
+
 ?? “The value falls by 30 percent every 4 years.” Factor and time? The value after 6 years, if it was 1000?
 => $0.7$ and 4 years. $1000\cdot0.7^{1.5}\approx586$.
 
@@ -162,6 +176,8 @@ Coffee: 80 degrees, room 20, after 5 minutes 60 degrees. After 15 minutes?
 
 @fig cooling | Temperature curve of the coffee falling from 80 toward the room temperature 20; the gaps 60, 40 and 17.8 are marked at 0, 5 and 15 minutes.
 
+**When is it drinkable?** Coffee as above: gap 60 at the start, 40 after 5 minutes. The factor per 5 minutes is $\frac23$. When is it 45 degrees? The gap must be 25: $60\left(\frac23\right)^{t/5}=25$, so $\frac t5=\frac{\ln(25/60)}{\ln(2/3)}\approx2.16$ and $t\approx10.8$ minutes. The gap follows all rules of this lesson. The temperature itself doesn't: from 80 to 45 is not “a factor”.
+
 ?? Juice of 5 degrees stands in the same room. After 10 minutes it has 14 degrees. After 20 minutes?
 => Gap $15\to6$, factor $0.4$. Then $2.4$. Temperature $17.6$ degrees.
 ## Step 8. Six more, done in full
@@ -182,6 +198,8 @@ Coffee: 80 degrees, room 20, after 5 minutes 60 degrees. After 15 minutes?
 
 ?? A price falls from 50 to 32 in 2 years. After 1 year?
 => Factor $\frac{32}{50}=0.64$, root $0.8$: 40.
+
+**7. A price war.** “The number of customers falls by 12% each month. 200 at the start. How many after 5 months, and when is half gone?” Factor $0.88$ per month. After 5: $200\cdot0.88^5\approx105.5$, about 106. Half: $\frac{\ln0.5}{\ln0.88}\approx5.4$ months. Both answers fit together: after 5 months a little more than half is left.
 
 ?? A half-life of 3 days. When are $5$ percent left?
 => $3\cdot\frac{\ln0.05}{\ln0.5}\approx13.0$ days

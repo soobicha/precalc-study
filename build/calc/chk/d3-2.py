@@ -7,3 +7,4 @@ for_=[(4*y/x,x**4,1),(4*y/x,4*x,0),(4*y/x,-3*x**4,1),(y-2*x,2*x+2,1),(y-2*x,2*x,
 [ok((abs(N((diff(g_,x)-(f_.subs(y,g_))).subs(x,Rational(13,10))))<1e-9)==bool(w_)) for f_,g_,w_ in for_]
 g_=x*exp(x); eq(diff(g_,x,2)-2*diff(g_,x)+g_,0); g_=exp(-x)+2*x; eq(diff(g_,x,2)+diff(g_,x),2); eq(-2*sin(x)+8*sin(x),6*sin(x)); near(diff(sqrt(12-x),x).subs(x,3),-1/6)
 f_=4*x-3*y+2; g_=Rational(4,3)*x+Rational(2,9); eq(diff(g_,x),f_.subs(y,g_)); f_=x+2*y-2; g_=-x/2+Rational(3,4); eq(diff(g_,x),f_.subs(y,g_)); g_=20+60*exp(-x/10); eq(diff(g_,x),(20-g_)/10); g_=2*exp(x**4); eq(diff(g_,x),4*x**3*g_); near(1.1+.005,1.105,1e-6)
+eq(solve(x**2-x-6,x)[0]+solve(x**2-x-6,x)[1],1)

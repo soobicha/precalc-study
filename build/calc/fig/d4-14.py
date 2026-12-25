@@ -17,4 +17,8 @@ fig(2,'slope','Start value plus area. To the left of the start the area is taken
 up=lambda x:np.exp(-x*x)
 b_=1.2237
 p=P((-.5,2.5),(-1.3,1.4),step=1,ystep=1).area(up,0,b_,B,.22,g=lambda x:x-1).f(up,B,-.4,2.3,lw=3).f(lambda x:x-1,O,-.2,2.3,lw=3).seg((0,-1),(0,1),K,3).pt(b_,b_-1,'$b=1.2237$',dx=8,dy=16).pt(.45,.11,None,c=K,ms=5).txt(1.05,.75,'$y=e^{-x^2}$',c=B,fs=15,ha='left').txt(1.05,-.45,'$y=x-1$',c=O,fs=15,ha='left')
-fig(4,'region','The dot is the center. It lies at the height 0.11.',[p],w=6,h=3.9)
+fig(5,'region','The dot is the center. It lies at the height 0.11.',[p],w=6,h=3.9)
+p=P((0,5.6),(-3.6,3.8),xl='t',yl='v',step=1,ystep=1)
+_w=lambda t:3*np.cos(t*t/8.)
+p.area(_w,0,3.5449,G,.28).area(_w,3.5449,5,R,.28).f(_w,B,0,5.1,2.7).pt(3.5449,0,'3.545',K,8,10).txt(1.7,1.3,'8.29',c=G,fs=17,bg=False).txt(4.45,-1.15,'2.63',c=R,fs=16,bg=False)
+fig(4,'page','Displacement $8.29-2.63=5.66$, distance $8.29+2.63=10.92$.',[p],w=6.6,h=3.5)

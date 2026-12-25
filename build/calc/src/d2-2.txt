@@ -1,7 +1,6 @@
 Calculus 2, unit 2, lesson 2 from scratch: tidy up a fraction before you integrate
 A fraction of two polynomials looks hard. Often one step of algebra makes it easy: divide, or complete the square. In this pass you also learn to decide **which** of them, and to split one integral into a logarithm and an arctangent. There is almost no new calculus in this lesson. All the work is in rewriting, so each kind of rewriting gets its own step.
 
-
 The one idea behind the whole lesson: **is the top at least as strong as the bottom? Then divide. Is the bottom a square that can't be factored? Then complete the square and get an arctangent.**
 
 **Where you will use this.** The density $\frac{1}{\pi(1+x^2)}$ is the Cauchy distribution, the t distribution with one degree of freedom. Its table is an arctangent. And arctan was one of the first “activation functions”.
@@ -23,7 +22,6 @@ The one idea behind the whole lesson: **is the top at least as strong as the bot
 => (b) $x^2+4x+4$. The middle term is twice the product.
 => (c) $\frac{1}{1+x^2}$ and $\frac{1}{\sqrt{1-x^2}}$. Calculus 1, lesson 3.6.
 => (d) $\ln|x+1|+C$. Unit 2, lesson 1.
-
 
 ## Step 1. Line over line
 
@@ -76,6 +74,12 @@ $$ \int\ldots\,dx=\frac{x^3}{3}+\frac32x^2+3x-\ln|x-1|+C
 **Test before you integrate:** put in $x=2$. Left: $\frac{8+8-4}{1}=12$. Right: $4+6+3-1=12$. Correct.
 
 !! subtract the whole line. | When you subtract $x^3-x^2$ from $x^3+2x^2$, you get $3x^2$, because $2-(-1)=3$. This minus is the most common mistake in long division.
+
+**When the bottom has degree 2.** $\frac{3x^3+2x}{x^2+1}$. $x^2$ into $3x^3$ goes $3x$ times. Multiply back: $3x^3+3x$. Subtract: $2x-3x=-x$. The rest $-x$ has degree 1, less than 2. Stop. So
+
+$$ \frac{3x^3+2x}{x^2+1}=3x-\frac{x}{x^2+1},\qquad\int=\frac32x^2-\frac12\ln(x^2+1)+C
+
+And $\frac{x^4}{x^2+4}$: $x^2$ times, rest $-4x^2$, then $-4$ times, rest 16. So $x^2-4+\frac{16}{x^2+4}$, and the last part is an arctangent: $\frac{x^3}{3}-4x+8\arctan\frac x2+C$. The rest decides which kind of function comes at the end.
 
 ?? $\frac{x^2+1}{x+1}$ divided?
 => $x-1+\frac{2}{x+1}$. Test with $x=1$: $1=0+1$.
@@ -150,6 +154,14 @@ $$ \int\frac{1}{3x^2-6x+15}\,dx=\frac13\cdot\frac12\arctan\frac{x-1}{2}=\frac16\
 !! $a$ is the root. | From $+9$ you read $a=3$. Then the 3 stands twice: in front as $\frac13$, and below $x+2$.
 
 **Check one of them.** Is $\frac16\arctan\frac{x-1}{2}$ right? The derivative of $\arctan w$ is $\frac{1}{1+w^2}\cdot w'$. With $w=\frac{x-1}{2}$ and $w'=\frac12$: $\frac16\cdot\frac{1}{1+\frac{(x-1)^2}{4}}\cdot\frac12$. Multiply top and bottom by 4: $\frac{1}{12}\cdot\frac{4}{4+(x-1)^2}=\frac{1}{3\left((x-1)^2+4\right)}$. And opened: $3x^2-6x+3+12=3x^2-6x+15$. Correct. The check is longer than the integral. For multiple choice it is still the safest way when two answers differ only by the factor.
+
+**With bounds.** $\int_3^8\frac{1}{x^2-6x+34}\,dx$. Half of $-6$ is $-3$: $(x-3)^2+25$. So $\left[\frac15\arctan\frac{x-3}{5}\right]_3^8=\frac15(\arctan1-\arctan0)=\frac{\pi}{20}\approx0.157$. The bounds in such exercises are nearly always chosen so that the arctangent gets 0, 1, $\sqrt3$ or $\frac{1}{\sqrt3}$. If you get $\arctan0.37$, check your square first.
+
+**A table for the arctangent values:**
+
+| $w$ | $0$ | $\frac{1}{\sqrt3}$ | $1$ | $\sqrt3$ | $w\to\infty$ |
+| --- | --- | --- | --- | --- | --- |
+| $\arctan w$ | $0$ | $\frac\pi6$ | $\frac\pi4$ | $\frac\pi3$ | $\frac\pi2$ |
 
 ?? $\int\frac{1}{x^2-10x+29}\,dx$?
 => $(x-5)^2+4$, so $\frac12\arctan\frac{x-5}{2}+C$
@@ -232,6 +244,23 @@ Use the chart {which}. Four fractions with almost the same look, and four differ
 **Can the bottom be factored?** Calculate $b^2-4c$ for $x^2+bx+c$. Negative: no zeros, the square has a plus behind it, arctangent. Positive: two zeros, factor it. For $x^2+4x+13$: $16-52=-36$. For $x^2+4x-5$: $16+20=36$, and $(x+5)(x-1)$.
 
 What if it is 0? $x^2+6x+9=(x+3)^2$ is a complete square already. Then $\int\frac{1}{(x+3)^2}\,dx=-\frac{1}{x+3}+C$, just the power rule.
+
+**Sort ten fractions.** Only the first word, no calculation:
+
+| fraction | first step |
+| --- | --- |
+| $\frac{x+9}{x-2}$ | divide |
+| $\frac{4}{x-2}$ | logarithm at once |
+| $\frac{4}{(x-2)^2}$ | power rule |
+| $\frac{4x}{x^2+3}$ | substitution, logarithm |
+| $\frac{4}{x^2+3}$ | arctangent |
+| $\frac{4x^2}{x^2+3}$ | divide, then arctangent |
+| $\frac{4}{x^2+6x+13}$ | square, then arctangent |
+| $\frac{4}{x^2+6x+5}$ | factor, lesson 6 |
+| $\frac{4x+5}{x^2+3}$ | split: logarithm plus arctangent |
+| $\frac{4}{\sqrt{3-x^2}}$ | arcsine |
+
+The differences are tiny: one $x$, one square, one root. Look for ten seconds, then start.
 
 ?? Which way for $\int\frac{x+3}{x^2+6x+10}\,dx$?
 => The top is half the derivative of the bottom, $2x+6$. So $\frac12\ln(x^2+6x+10)+C$.

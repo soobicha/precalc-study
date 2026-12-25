@@ -64,6 +64,19 @@ Does 11 make sense? The function has the heights $f(-1)=11$, $f(0)=5$, $f(1)=11$
 
 !! don't forget the factor in front. | The integral 18 is the area. Many wrong choices are simply the area without $\frac{1}{b-a}$.
 
+**Four small ones in a table.** Always three columns: width, integral, average.
+
+| function | interval | width | integral | average |
+| --- | --- | --- | --- | --- |
+| $\sqrt x$ | $[0,9]$ | $9$ | $18$ | $2$ |
+| $x^2$ | $[-3,3]$ | $6$ | $18$ | $3$ |
+| $\frac1x$ | $[1,5]$ | $4$ | $\ln5\approx1.609$ | $\frac{\ln5}{4}\approx0.402$ |
+| $x^3$ | $[-2,2]$ | $4$ | $0$ | $0$ |
+
+Look at the first row. $\sqrt x$ goes from 0 to 3. The middle of 0 and 3 is $1.5$, but the average is 2: the root rises quickly at first and is high most of the time. A curve that bends downward has an average **above** the middle of its end values, a curve that bends upward one **below**. The second row: from 0 up to 9, and the average is only 3.
+
+@fig bend | Left the root of x on 0 to 9 with its average 2 above the middle 1.5. Right x² on 0 to 3 with its average 3 below the middle 4.5.
+
 ?? The average of $4x^3$ on $[0,3]$?
 => $\frac13\left[x^4\right]_0^3=\frac{81}{3}=27$
 
