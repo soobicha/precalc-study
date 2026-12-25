@@ -1,240 +1,546 @@
 Calculus 3, unit 4, lesson 3 from scratch: line integrals in vector fields
-You walk along a curve, and a wind blows. Sometimes it pushes you, sometimes it holds you back. How much did it help in total? That is a line integral in a vector field.
+You walk along a curve, and a wind blows. Sometimes it pushes you, sometimes it holds you back, sometimes it comes from the side. How much did it help in total? That is a line integral in a vector field.
 
-The one idea behind the whole lesson: **at every tiny step, take the dot product of the field with the step, and add: $\int_CF\cdot d\vec r$. If the field is a gradient, only the start and the end count.**
+The one idea behind the whole lesson: **at every tiny step, take the dot product of the field with the step, and add everything: $\int_C\vec F\cdot d\vec r$. And if the field is a gradient, only the start and the end count.**
 
-**Where you will use this.** Work in physics. And in machine learning: walk through the space of weights from one place to another. The change of the loss is the integral of its gradient along the way, for **any** way.
+**Where you will use this.** Work and energy in physics. In machine learning, you walk through the space of weights. The change of the loss is the integral of its gradient along the way, for **any** way. The same rule explains which input made a network say what it said (Step 15).
 
-**A good place to stop.** After Step 4. The conservative fields start in Step 5.
+**A good place to stop.** After Step 9. Steps 1 to 9 are about any field. Steps 10 to 15 are about fields that are gradients.
 
-@fig wind | A curve through a vector field. At several points you see the step along the curve and the arrow of the field. Where both point the same way the product is positive, where they are opposed it is negative.
+@fig wind | A curve through a vector field. At several points you see the step along the curve and the arrow of the field. Where both point about the same way, the product is positive. Where they are opposed, it is negative.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Compute $(2,3)\cdot(4,-1)$. What does the sign tell you?
 
-(b) $\vec r(t)=(t^2,\,3t)$. Find $\vec r^{\,\prime}(t)$.
+(b) $\vec r(t)=(t^2,\;3t)$. Find $\vec r^{\,\prime}(t)$.
 
 (c) $f=x^2y$. Find $\nabla f$.
 
 (d) $P=x^2y$. Find $P_y$. $Q=xy^2$. Find $Q_x$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $5>0$: they point more or less the same way. See lesson 1.2.
-=> (b) $(2t,\,3)$. See lesson 2.4.
-=> (c) $(2xy,\,x^2)$. See lesson 2.2.
-=> (d) $x^2$ and $y^2$. See lesson 2.7.
+=> (a) $8-3=5>0$. The two arrows point more or less the same way. See lesson 1.2.
+=> (b) $(2t,\;3)$. See lesson 2.4.
+=> (c) $(2xy,\;x^2)$. See lesson 2.2.
+=> (d) $P_y=x^2$ and $Q_x=y^2$. See lesson 2.1.
 
 ## Step 1. Work: only the part along the way counts
 
-You pull a sled with the force $\vec F$ and move it by $\vec d$. The work is $\vec F\cdot\vec d$. Only the part of the force along the way counts: if you pull upward at an angle of 60°, only $\cos60°=\frac12$ of the force helps.
+In physics, work is force times distance. That is true if you push exactly in the direction in which the thing moves. **But what if you pull at an angle?**
 
-With 10 newtons, 60° and 5 meters: $10\cdot\frac12\cdot5=25$ joules.
+You pull a sled with a rope. The rope goes up to your hand, so the force is $\vec F=(40,\,30)$ newtons: 40 forward and 30 upward. Its size is $\sqrt{1600+900}=50$. The sled moves 10 meters forward, $\vec d=(10,\,0)$. Only the forward part of the force does something for the way: $40\cdot10=400$ newton meters. One newton meter is also called one **joule**.
 
-Now the force changes from place to place (a field $F$), and the way is curved. So cut the way into tiny steps $d\vec r$. On each of them everything is nearly straight and constant:
+There are two ways to get this number:
 
-$$ \int_CF\cdot d\vec r
+- **With the angle:** size of the force, times the cosine of the angle between force and way, times the distance. $50\cdot0.8\cdot10=400$. The part $50\cdot0.8=40$ is the shadow of the force on the way.
+- **With the dot product:** $\vec F\cdot\vec d=40\cdot10+30\cdot0=400$.
 
-Each tiny product can be positive (tailwind), negative (headwind) or 0 (crosswind).
+$$ W=|\vec F|\,|\vec d|\cos\theta=\vec F\cdot\vec d
+
+The result is a plain number, not an arrow. Now keep the force and change the way. It is always 10 meters long:
+
+| Way $\vec d$ | $\vec F\cdot\vec d$ | What happens |
+| --- | --- | --- |
+| $(10,\;0)$, forward | 400 | a part of the force helps |
+| $(8,\;6)$, exactly like the force | 500 | all of it helps |
+| $(-6,\;8)$, across the force | 0 | it doesn't help and doesn't hurt |
+| $(-10,\;0)$, backward | $-400$ | the force works against you |
+
+@fig sled | The same force four times, with four different ways. The shadow of the force on the way is long, full, zero and backward.
+
+**Negative work** sounds strange, but you know it. You lift a suitcase with a weight of 200 newtons by 1.5 meters. Your force points up, so it does $+300$ joules. Gravity points down, against the motion. It does $-300$ joules.
+
+?? $\vec F=(3,\,-2)$ and $\vec d=(4,\;5)$. Find the work. Does the force help?
+=> $12-10=2$. It helps a little. Force and way are almost perpendicular.
+
+## Step 2. A field: one arrow at every place
+
+In real life the force isn't the same everywhere. A wind is strong on the hill and weak in the valley. **A vector field gives every point its own arrow** (lesson 1.5):
+
+$$ \vec F(x,y)=\bigl(P(x,y),\;Q(x,y)\bigr)=P(x,y)\,\hat\imath+Q(x,y)\,\hat\jmath
+
+$P$ is the part to the right, $Q$ the part up. $\hat\imath$ is the arrow $(1,0)$ and $\hat\jmath$ is $(0,1)$. Both ways of writing mean the same. The arrows can be a wind, a current in water, gravity, or an electric or magnetic field.
+
+An example that we need in the next steps is a river. It flows to the right between the banks $y=0$ and $y=4$. Near the banks the water is slow, in the middle it is fast:
+
+$$ \vec F(x,y)=\bigl(4y-y^2,\;0\bigr)
+
+| $y$ | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| arrow | $(0,0)$ | $(3,0)$ | $(4,0)$ | $(3,0)$ | $(0,0)$ |
+
+Two things are important:
+
+- **Only the arrows on your path count.** What the wind does somewhere else never touches you.
+- **You don't have to go where the field pushes.** A train stays on its rails, whatever the wind does. The path is given, and the field is given. The question is only how well they fit together.
+
+?? $\vec F(x,y)=(y,\;x-1)$. Which arrow stands at $(3,\,-2)$?
+=> $(-2,\;2)$. It points to the upper left.
+
+## Step 3. Cut the way into small steps
+
+A swimmer crosses this river along the straight line from $(0,0)$ to $(4,4)$. **How much does the current help?**
+
+The arrow is different at every place, so one dot product is not enough. Cut the way into 4 equal steps. Each step is $\Delta\vec r=(1,\,1)$. For each one take the arrow in its middle:
+
+| Step | Middle | Current there | Dot product with $(1,\,1)$ |
+| --- | --- | --- | --- |
+| 1 | $(0.5,\;0.5)$ | $(1.75,\;0)$ | 1.75 |
+| 2 | $(1.5,\;1.5)$ | $(3.75,\;0)$ | 3.75 |
+| 3 | $(2.5,\;2.5)$ | $(3.75,\;0)$ | 3.75 |
+| 4 | $(3.5,\;3.5)$ | $(1.75,\;0)$ | 1.75 |
+
+Together 11. That is an estimate. With more and shorter steps it gets better. In the limit each step is a tiny arrow $d\vec r$. On it the way is straight and the field is constant, so the tiny work is $dW=\vec F\cdot d\vec r$, just as in Step 1. The sum of all of them is the integral:
+
+$$ W=\int_C\vec F\cdot d\vec r
+
+Read it as: along the curve $C$, add up all dot products of field and step. Each of them can be positive (the wind comes from behind), negative (from the front) or 0 (from the side).
+
+@fig river | A river that flows to the right, fast in the middle. The swimmer crosses it on a slanted line in four steps. At each step the current is drawn as a red arrow.
 
 ?? The field pushes exactly sideways at every place of the way. What is the integral?
 => 0. The dot product of perpendicular arrows is 0.
 
-## Step 2. The recipe
+## Step 4. The recipe
 
-$d\vec r=\vec r^{\,\prime}(t)\,dt$: a tiny step is velocity times time. So
+To calculate, describe the way with a parameter: $\vec r(t)=(x(t),\,y(t))$. In lesson 4.2 you saw that a tiny step is velocity times time:
 
-$$ \int_CF\cdot d\vec r=\int_a^bF\bigl(\vec r(t)\bigr)\cdot\vec r^{\,\prime}(t)\,dt
+$$ \frac{d\vec r}{dt}=\vec r^{\,\prime}(t)\qquad\Rightarrow\qquad d\vec r=\vec r^{\,\prime}(t)\,dt=\bigl(x^{\,\prime}(t)\,dt,\;y^{\,\prime}(t)\,dt\bigr)
 
-1. Parametrize: $\vec r(t)$, bounds.
-2. Put $x(t)$, $y(t)$ into $F$. You get a vector.
-3. Derive: $\vec r^{\,\prime}(t)$. Another vector.
-4. **Dot product.** You get an ordinary function of $t$.
-5. Integrate.
+Put it in and take the dot product:
 
-**Example.** $F=(y,\,x^2)$ along $\vec r=(t,\,2t)$, $0\le t\le3$. $F(\vec r)=(2t,\,t^2)$, $\vec r^{\,\prime}=(1,2)$. Dot product: $2t+2t^2$. $\int_0^3(2t+2t^2)\,dt=9+18=27$.
+$$ \int_C\vec F\cdot d\vec r=\int_a^b\vec F\bigl(\vec r(t)\bigr)\cdot\vec r^{\,\prime}(t)\,dt=\int_a^b\Bigl(P\,x^{\,\prime}(t)+Q\,y^{\,\prime}(t)\Bigr)dt
 
-!! No square root here. | For scalar functions you needed the speed $|\vec r^{\,\prime}|$. Here you need the whole arrow $\vec r^{\,\prime}$, with its direction. Nothing to do with Pythagoras.
+Only $t$ is left. It is an ordinary integral. Always do the same five things:
 
-?? $F=(x,\,2)$ along the parabola $\vec r=(t^2,\,t)$, $0\le t\le2$.
-=> $(t^2,2)\cdot(2t,1)=2t^3+2$. $\left[\frac{t^4}2+2t\right]_0^2=12$.
+1. **Path:** write $\vec r(t)$ and its bounds.
+2. **Field on the path:** put $x(t)$ and $y(t)$ into $\vec F$. You get a vector with $t$.
+3. **Velocity:** find $\vec r^{\,\prime}(t)$. Another vector.
+4. **Dot product:** now you have one ordinary function of $t$.
+5. **Integrate** from $a$ to $b$.
 
-## Step 3. A circle
+These are the paths that you need most, each with its velocity:
 
-$F=(-y,\,x)$ turns counterclockwise. Walk once around the unit circle, counterclockwise: $\vec r=(\cos t,\,\sin t)$.
-
-$F(\vec r)=(-\sin t,\,\cos t)$, $\vec r^{\,\prime}=(-\sin t,\,\cos t)$. Dot product: $\sin^2t+\cos^2t=1$. Integral: $2\pi$.
-
-The wind pushes from behind all the time. That is why you come back to the start and still have gained $2\pi$.
-
-@anim um4l3_walk | **Watch it move: with the wind, against it, and across.** | A point walks around the unit circle in three fields. In (−y, x) every step adds something. In (x, y) the wind blows across the way and nothing is added. In (1, 0) the first half and the second half cancel
-
-**Other notation.** $\int_CP\,dx+Q\,dy$ means the same: $F=(P,Q)$ dotted with $d\vec r=(dx,dy)$.
-
-?? $\int_Cy\,dx-x\,dy$ around the unit circle, counterclockwise.
-=> $F=(y,-x)$ is the field from above with the opposite sign: $-2\pi$.
-
-## Step 4. Now the direction matters
-
-If you walk the same curve backwards, every step $d\vec r$ points the other way. Tailwind becomes headwind:
-
-$$ \int_{-C}F\cdot d\vec r=-\int_CF\cdot d\vec r
-
-| | scalar $\int_Cf\,ds$ | vector $\int_CF\cdot d\vec r$ |
+| Path | $\vec r(t)$ | $\vec r^{\,\prime}(t)$ |
 | --- | --- | --- |
-| picture | area of a curtain | help from the wind |
-| uses | the speed $|\vec r^{\,\prime}|$ | the velocity $\vec r^{\,\prime}$ |
-| backwards | the same | the sign changes |
+| straight line from $A$ to $B$, $0\le t\le1$ | $A+t\,(B-A)$ | $B-A$ |
+| circle, radius $R$, counterclockwise | $(R\cos t,\;R\sin t)$ | $(-R\sin t,\;R\cos t)$ |
+| circle, radius $R$, clockwise | $(R\cos t,\;-R\sin t)$ | $(-R\sin t,\;-R\cos t)$ |
+| graph $y=g(x)$ | $(t,\;g(t))$ | $(1,\;g^{\,\prime}(t))$ |
+| to the right at the height $c$ | $(t,\;c)$ | $(1,\;0)$: only $P$ counts |
+| up at the place $x=c$ | $(c,\;t)$ | $(0,\;1)$: only $Q$ counts |
 
-To walk $\vec r(t)$, $a\le t\le b$, backwards, use $\vec r(a+b-t)$ with the same bounds. Or simply keep $\vec r$ and swap the bounds.
+**The swimmer, exactly.**
 
-?? Along $C$ the integral is 8. Then you walk back on the same way. What is the total?
+1. $\vec r=(t,\,t)$ with $0\le t\le4$.
+2. $\vec F(\vec r(t))=(4t-t^2,\;0)$.
+3. $\vec r^{\,\prime}=(1,\,1)$.
+4. $4t-t^2$.
+5. $\int_0^4(4t-t^2)\,dt=\left[2t^2-\frac13t^3\right]_0^4=32-\frac{64}3=\frac{32}3\approx10.67$.
+
+The estimate 11 was close.
+
+@anim um4l3_swim | **Watch it move: the current helps.** | The swimmer crosses the river. At each moment you see the step, the current and their dot product. The sum grows slowly at first, then fast, then slowly again, up to 10.67
+
+!! There is no square root here. | For a scalar function you needed the speed $\left|\vec r^{\,\prime}\right|$, a number. Here you need the whole arrow $\vec r^{\,\prime}$ with its direction. If you see Pythagoras in such a task, you are using the formula of lesson 4.1.
+
+?? $\vec F=(x,\,2)$ along $\vec r=(t^2,\;t)$ with $0\le t\le2$.
+=> $(t^2,\,2)\cdot(2t,\,1)=2t^3+2$. $\left[\frac12t^4+2t\right]_0^2=8+4=12$.
+
+## Step 5. Three kinds of paths
+
+The first practice set has lines, parabolas and circles. Here is one example of each. Cover the lines and try them first.
+
+**A line, with sines.** $\vec F=(y\sin x,\;x\sin y)$ along $\vec r=(t,\,2t)$ with $0\le t\le\pi$.
+
+- $\vec F(\vec r)=(2t\sin t,\;t\sin2t)$ and $\vec r^{\,\prime}=(1,\,2)$.
+- Dot product: $2t\sin t+2t\sin2t$.
+- You need $\int t\sin t\,dt=\sin t-t\cos t$. (Derive it, and you see that it is right. It comes from integration by parts.) In the same way $\int t\sin2t\,dt=\frac14\sin2t-\frac12t\cos2t$.
+- $2\,\bigl[\sin t-t\cos t\bigr]_0^\pi+2\left[\frac14\sin2t-\frac12t\cos2t\right]_0^\pi=2\pi-\pi=\pi$.
+
+**A parabola, with a root.** $\vec F=(\sqrt y,\;x)$ along $\vec r=(t,\;t^2)$ with $0\le t\le2$.
+
+- $\vec F(\vec r)=(\sqrt{t^2},\;t)=(t,\,t)$. The root disappears, because $t$ isn't negative. $\vec r^{\,\prime}=(1,\,2t)$.
+- Dot product: $t+2t^2$.
+- $\left[\frac12t^2+\frac23t^3\right]_0^2=2+\frac{16}3=\frac{22}3$.
+
+**A circle, with fractions.** $\vec F=\left(\frac{x^2}y,\;\frac{3y^2}x\right)$ along $\vec r=(\cos t,\;\sin t)$ with $0<t<\frac\pi2$.
+
+- $\vec F(\vec r)=\left(\frac{\cos^2t}{\sin t},\;\frac{3\sin^2t}{\cos t}\right)$ and $\vec r^{\,\prime}=(-\sin t,\;\cos t)$.
+- Dot product: $-\cos^2t+3\sin^2t$. The denominators cancel. That is no accident. Tasks with fractions are built like this.
+- Over a quarter turn, $\sin^2t$ and $\cos^2t$ both have the integral $\frac\pi4$ (they have the average $\frac12$). So the result is $-\frac\pi4+\frac{3\pi}4=\frac\pi2$.
+
+In the practice set the path is called $\alpha(t)$ instead of $\vec r(t)$, and the integral $\int_Cf\cdot d\alpha$. Only the names are different.
+
+?? $\vec F=(4,\;x+y)$ along $\vec r=(2t,\;t+1)$ with $0\le t\le1$.
+=> $(4,\;3t+1)\cdot(2,\,1)=8+3t+1=9+3t$. $\int_0^1(9+3t)\,dt=10.5$.
+
+## Step 6. Once around a circle
+
+In a round pool the water turns counterclockwise. At $(x,y)$ the current is
+
+$$ \vec F(x,y)=\left(-\tfrac12y,\;\tfrac12x\right)
+
+A toy boat goes once around on a circle with radius 4, also counterclockwise.
+
+1. $\vec r=(4\cos t,\;4\sin t)$ with $0\le t\le2\pi$.
+2. $\vec F(\vec r)=(-2\sin t,\;2\cos t)$.
+3. $\vec r^{\,\prime}=(-4\sin t,\;4\cos t)$.
+4. $8\sin^2t+8\cos^2t=8$.
+5. $\int_0^{2\pi}8\,dt=16\pi\approx50.3$.
+
+You can see why the dot product is always 8. The current points exactly along the way, all the time. It has the size 2, the boat's velocity has the size 4, and $2\cdot4=8$.
+
+@fig pool | A round pool with turning water and the circle with radius 4. At six points the step of the boat and the current point in the same direction.
+
+**Always guess the sign first.** Draw three or four arrows and compare them with the walk:
+
+| Field on the circle, walk counterclockwise | Guess | Result |
+| --- | --- | --- |
+| $\left(-\frac12y,\;\frac12x\right)$, turns with you | positive | $16\pi$ |
+| $\left(\frac12y,\;-\frac12x\right)$, turns against you | negative | $-16\pi$ |
+| $(x,\;y)$, blows straight out | 0, always from the side | 0 |
+| $(3,\;0)$, blows to the right | helps on one half, hurts on the other | 0 |
+
+The first result is remarkable. The boat is back where it started, and still the current has helped it all the way. Keep this in mind for Step 10.
+
+@anim um4l3_walk | **Watch it move: with the wind, across it, and half and half.** | A point walks around a circle in three fields. In the turning field every step adds something. In the field that blows out nothing is added. In the constant field the first half takes something away, and the second half gives it back
+
+?? $\vec F=(-3y,\;3x)$ once around the circle with radius 2, but clockwise. Guess the sign, then find the value.
+=> The field turns counterclockwise, you go clockwise: negative. Size of the field 6, speed 2, product $-12$. Times $2\pi$: $-24\pi$.
+
+## Step 7. The same integral in other clothes
+
+Often a line integral is written without any arrow:
+
+$$ \int_CP\,dx+Q\,dy
+
+It looks new, but it is the same thing. The tiny step is $d\vec r=(dx,\,dy)$. So $P\,dx+Q\,dy$ is just the dot product of $(P,Q)$ and $(dx,dy)$. **What stands before $dx$ is the first component of the field, what stands before $dy$ is the second.**
+
+**Example.** $\int_Cy^2\,dx+x\,dy$ along $\vec r=(3t,\;2t)$ with $0\le t\le1$. The field is $(y^2,\;x)$. With $dx=3\,dt$ and $dy=2\,dt$:
+
+$$ \int_0^1(2t)^2\cdot3\,dt+3t\cdot2\,dt=\int_0^1(12t^2+6t)\,dt=4+3=7
+
+You will meet all of these:
+
+| Written | What it means |
+| --- | --- |
+| $\int_C\vec F\cdot d\vec r$ | the standard form |
+| $\int_CP\,dx+Q\,dy$ | the same with $\vec F=(P,Q)$ |
+| $\int_Cf\cdot d\alpha$ | the same. The field is called $f$, the path $\alpha$ |
+| $\int_C\nabla\varphi\cdot ds$ | the same with the field $\nabla\varphi$. Here $ds$ is a small **arrow**, not a length |
+| $\oint_C\vec F\cdot d\vec r$ | the path is closed |
+
+?? Which field belongs to $\int_Cx^3\,dy-2y\,dx$? Look carefully at the order.
+=> $-2y$ stands before $dx$, $x^3$ before $dy$. So $\vec F=(-2y,\;x^3)$.
+
+## Step 8. Walk a path backward
+
+Now turn around. You want the same curve, but from the end to the start. It is called $-C$. How do you write it?
+
+Take the old functions and replace $t$ by $a+b-t$:
+
+$$ \vec r(t),\;a\le t\le b\qquad\longrightarrow\qquad\vec r(a+b-t),\;a\le t\le b
+
+**Why does this work?** At the first moment, $t=a$, you get $\vec r(a+b-a)=\vec r(b)$, the old end. At the last moment, $t=b$, you get $\vec r(a)$, the old start. When $t$ grows, $a+b-t$ falls from $b$ to $a$. So you visit the same places in the opposite order.
+
+**Example.** $\vec r(t)=(t^2,\;3t)$ with $1\le t\le4$ goes from $(1,3)$ to $(16,12)$. Here $a+b=5$. So the way back is
+
+$$ \bigl((5-t)^2,\;3(5-t)\bigr),\qquad1\le t\le4
+
+Test it: $t=1$ gives $(16,12)$, and $t=4$ gives $(1,3)$ ✓. A place in between: the old path is at $(4,6)$ when $t=2$. The new one is there when $5-t=2$, so at $t=3$ ✓.
+
+?? Write the way back for $\vec r(t)=(\cos t,\;\sin t)$, $0\le t\le\pi$.
+=> $(\cos(\pi-t),\;\sin(\pi-t))$ with $0\le t\le\pi$. It starts at $(-1,0)$ and ends at $(1,0)$.
+
+## Step 9. Does the direction matter?
+
+For a scalar function it doesn't. For a field it does. **Here is why, first with pictures.**
+
+- **Scalar function:** you measure the area of a curtain. The curtain is the same, from whichever end you start. Each strip has the width $ds$, and a length is never negative.
+- **Vector field:** you measure how much the wind helps. If you turn around, the wind from behind becomes a wind from the front. Every tiny step $d\vec r$ becomes $-d\vec r$, so every dot product changes its sign.
+
+**Now with the formula.** The way back is $\vec r(a+b-t)$. The chain rule gives its derivative: $-\vec r^{\,\prime}(a+b-t)$. The inside $a+b-t$ has the derivative $-1$, and that is where the minus comes from. In the scalar integral it stands under the root, $\sqrt{(-x^{\,\prime})^2+(-y^{\,\prime})^2}$, and the square removes it. In the dot product nothing removes it.
+
+$$ \int_{-C}f\,ds=\int_Cf\,ds\qquad\qquad\int_{-C}\vec F\cdot d\vec r=-\int_C\vec F\cdot d\vec r
+
+**The full calculation, as in the videos.** Put $u=a+b-t$ into the integral along $-C$. Then $du=-dt$. And $t=a$ gives $u=b$, $t=b$ gives $u=a$:
+
+$$ \int_{-C}f\,ds=\int_a^bf\bigl(\vec r(a+b-t)\bigr)\left|\vec r^{\,\prime}(a+b-t)\right|dt=-\int_b^af\bigl(\vec r(u)\bigr)\left|\vec r^{\,\prime}(u)\right|du=\int_a^bf\bigl(\vec r(u)\bigr)\left|\vec r^{\,\prime}(u)\right|du
+
+One minus comes from $dt=-du$, the other from swapping the bounds. They cancel. What is left is the integral along $C$, only with the letter $u$ instead of $t$. For a vector field there is a third minus, from the derivative of the way back. Two of them cancel, one stays.
+
+**Check it with numbers.** $C$ is the line from $(0,0)$ to $(2,4)$, so $\vec r=(t,\,2t)$ with $0\le t\le2$. The way back is $(2-t,\;4-2t)$, and its derivative is $(-1,\,-2)$. Take $\vec F=(y,\,2)$ and $f=y$.
+
+| | Forward | Backward |
+| --- | --- | --- |
+| $\vec F\cdot\vec r^{\,\prime}$ | $(2t,\,2)\cdot(1,\,2)=2t+4$ | $(4-2t,\,2)\cdot(-1,\,-2)=2t-8$ |
+| $\int\vec F\cdot d\vec r$ | $4+8=12$ | $4-16=-12$ |
+| $f$ times speed | $2t\sqrt5$ | $(4-2t)\sqrt5$ |
+| $\int f\,ds$ | $4\sqrt5$ | $4\sqrt5$ |
+
+@fig back | The same piece of a curve with the same field arrow twice. On the left the step goes to the right, and the shadow of the field points along it. On the right the step goes to the left, and the shadow points against it.
+
+@anim um4l3_back | **Watch it move: there and back.** | A point walks from (0, 0) to (2, 4) in the field (y, 2) and then back on the same line. The sum climbs to 12 and falls back to 0. Next to it, the area of the curtain grows on both ways
+
+You know the minus from ordinary integrals too: $\int_b^a=-\int_a^b$. There you walk along the $x$-axis from right to left, and each $dx$ is negative.
+
+?? Along $C$ the integral of a field is 8. Then you walk back on the same way. What is the total?
 => $8-8=0$.
 
-## Step 5. If the field is a gradient, only the ends count
+## Step 10. If the field is a gradient, only the ends count
 
-Suppose $F=\nabla f$. By the chain rule (lesson 2.5), $\nabla f(\vec r)\cdot\vec r^{\,\prime}$ is the derivative of $f(\vec r(t))$. And the integral of a derivative is the difference at the ends:
+This is the most important step of the lesson. Take a function $f(x,y)$ and use its gradient as the field: $\vec F=\nabla f=(f_x,\,f_y)$. Then the integral contains
 
-$$ \int_C\nabla f\cdot d\vec r=f(\text{end})-f(\text{start})
+$$ \nabla f\cdot\vec r^{\,\prime}=f_x\,x^{\,\prime}(t)+f_y\,y^{\,\prime}(t)
 
-This is the **fundamental theorem of line integrals**. The way in between doesn't matter at all. That is called **path independence**.
+You have seen this before. It is the **multivariable chain rule** (lesson 2.5). In a tiny time $f$ can change because $x$ changes and because $y$ changes, and the rule adds both parts. So the expression is the derivative of $f(\vec r(t))$. And the integral of a derivative is the difference between the end and the start:
 
-@fig paths | A contour map of a hill with three different ways from A to B. On all three ways the change of height is the same.
+$$ \int_C\nabla f\cdot d\vec r=\int_a^b\frac d{dt}\,f(\vec r(t))\,dt=f(\text{end})-f(\text{start})
 
-Think of a mountain: $f$ is the height, and each step adds a bit of height. In the end, the sum is the height difference, whichever way you took.
+This is the **fundamental theorem of line integrals**. The way in between has disappeared.
 
-**Example.** $f=x^2+y^3$, $C$ is some wild curve from $(1,0)$ to $(2,2)$. $f(2,2)-f(1,0)=12-1=11$. Done.
+**Picture a mountain.** $f$ is the height. $\nabla f$ points uphill, and the steeper it is, the longer is the arrow. Each step adds the height that you gain on this step. At the end of the walk you have added up your total gain. It is the height at the end minus the height at the start, whether you took the short steep way or the long flat one.
 
-**Example with $t$.** $f=xy$, $\vec r=(t^2,\;t^3-1)$ from $t=1$ to $t=2$. Start $(1,0)$, end $(4,7)$. $28-0=28$. You don't derive anything.
+@fig paths | A contour map of a mountain with three different ways from A to B. On all three ways the change of height is the same.
 
-**A closed curve** ends where it began. So:
+**Test it.** Take $f=x^2y+y$, so $\nabla f=(2xy,\;x^2+1)$. Walk from $(1,1)$ to $(3,2)$. The theorem says: $f(3,2)-f(1,1)=20-2=18$. Now two real ways:
+
+- **First right, then up.** To the right $y=1$, and only $dx$ counts: $\int_1^32x\,dx=8$. Then up with $x=3$: $\int_1^210\,dy=10$. Together 18 ✓.
+- **Straight.** $\vec r=(1+2t,\;1+t)$. $2(1+2t)(1+t)\cdot2+\left((1+2t)^2+1\right)\cdot1=6+16t+12t^2$. $\int_0^1=6+8+4=18$ ✓.
+
+Do the same two ways with the turning field $(-y,\,x)$. First right, then up: $-1\cdot2+3\cdot1=1$. Straight: $-(1+t)\cdot2+(1+2t)\cdot1=-1$, so the integral is $-1$. **The two ways give different results.** This field is not a gradient.
+
+@anim um4l3_climb | **Watch it move: two ways up, one height.** | On the contour map of f = x²y + y two walkers start at (1, 1). One goes straight, the other first right and then up. Both sums end at 18
+
+**Three words for it.** A field that is the gradient of some $f$ is called **conservative**. The function $f$ is its **potential**. And the integral is **path independent**: it depends on the two ends, not on the path. (In physics the potential often has the opposite sign. That is only a habit.)
+
+?? $f=xy^2$. Compute $\int_C\nabla f\cdot d\vec r$ along some wild curve from $(1,2)$ to $(2,3)$.
+=> $f(2,3)-f(1,2)=18-4=14$.
+
+## Step 11. Around a loop
+
+A closed curve ends where it began. End and start are the same point. So for a gradient field
 
 $$ \oint_C\nabla f\cdot d\vec r=0
 
-!! End minus start. | And read the direction of the walk: “from $t=\pi$ to $t=0$” means that the end is at $t=0$.
+**Here is another way to see it.** Take two different ways $C_1$ and $C_2$ from $A$ to $B$. Both integrals are equal, so their difference is 0. Subtracting $C_2$ is the same as adding $-C_2$, the way back (Step 9). First $C_1$, then $-C_2$: that is a loop from $A$ over $B$ back to $A$. So the integral around the loop is 0. And you can cut every loop into two such ways.
 
-?? $f=e^{x}\sin y$, $C$ is a triangle, walked twice. What is $\oint_C\nabla f\cdot d\vec r$?
+@fig loop | Two ways from A to B. On the right the second way is turned around, and both together make a loop.
+
+**Where does the name come from?** Gravity near the ground pulls a stone of about 2 kilograms with the field $(0,\,-20)$, in newtons. Its potential is $f=-20y$. If you carry the stone from $(0,0)$ to a shelf at $(3,5)$, gravity does the work $-100-0=-100$ joules. It is the same over a ladder, a ramp or a long detour. And if you bring the stone back, gravity gives you all 100 joules back. Nothing is lost on the round trip. The energy is **conserved**. The turning water of Step 6 is different: every round brings a new gain.
+
+The second practice set has two kinds of questions. In both of them you never parametrize:
+
+- **The curve is closed.** The answer is 0. It doesn't matter whether it is a square, a figure with curved sides or an ellipse, whether you go clockwise or not, once or twice, or how terrible $f$ looks. $f=\cos(x^2y^5)$ around a triangle: 0.
+- **The curve goes from one $t$ to another.** Find the two end points and subtract.
+
+**Example.** $f=x^2-y$ along $(t^3-t,\;2t^2)$ from $t=1$ to $t=2$. The start is $(0,2)$, the end is $(6,8)$. $f(6,8)-f(0,2)=(36-8)-(0-2)=30$.
+
+!! It is end minus start. | Read which end comes first. “From $t=\pi$ to $t=0$” means that the walk starts at $t=\pi$ and ends at $t=0$, although 0 is the smaller number.
+
+?? $f=e^x\sin y$. $C$ is the edge of a square, walked twice. What is $\oint_C\nabla f\cdot d\vec r$?
 => 0. Closed is closed, also twice.
 
-## Step 6. Is the field a gradient? The test
+## Step 12. Is this field a gradient? The test
 
-A field that is the gradient of some $f$ is called **conservative**, and $f$ is its **potential**.
+Somebody gives you $\vec F=(P,Q)$ and no $f$. Is there one? Suppose there is. Then $P=f_x$ and $Q=f_y$. Derive once more, each by the **other** letter: $P_y=f_{xy}$ and $Q_x=f_{yx}$. The two mixed derivatives are always equal (lesson 2.1). So:
 
-If $P=f_x$ and $Q=f_y$, then $P_y=f_{xy}$ and $Q_x=f_{yx}$. These are equal. So:
+$$ \vec F=(P,Q)\text{ is conservative}\qquad\Longleftrightarrow\qquad P_y=Q_x
 
-$$ F=(P,Q)\text{ is conservative}\quad\Longleftrightarrow\quad P_y=Q_x
+| $P$ | $Q$ | $P_y$ | $Q_x$ | Conservative? |
+| --- | --- | --- | --- | --- |
+| $2xy$ | $x^2+1$ | $2x$ | $2x$ | yes |
+| $4x^3+e^x$ | $7$ | 0 | 0 | yes |
+| $x^2y^3$ | $x^3y^2$ | $3x^2y^2$ | $3x^2y^2$ | yes |
+| $-y$ | $x$ | $-1$ | 1 | no |
+| $\cos y$ | $\sin x$ | $-\sin y$ | $\cos x$ | no |
+| $xy^2+1$ | $x^2y^2$ | $2xy$ | $2xy^2$ | no |
 
-(This holds for fields without holes in their domain, as in the practice set. It says that the curl from lesson 2.10 is 0.)
+Look at the second line. If $P$ has only $x$ and $Q$ has only $y$ or is a number, both derivatives are 0. Such a field is always conservative. And look at the last one: $2xy$ and $2xy^2$ are similar, but not equal. They must be the same function.
 
-| $F$ | $P_y$ | $Q_x$ | conservative? |
+**Why does the test work?** Walk counterclockwise around the small square with the corners $(1,1)$, $(2,1)$, $(2,2)$ and $(1,2)$. Do it in two fields:
+
+| Side | Field $(-y,\;x)$ | Field $(2xy,\;x^2+1)$ |
+| --- | --- | --- |
+| bottom, to the right, $y=1$ | $-1$ | $\int_1^22x\,dx=3$ |
+| right side, up, $x=2$ | 2 | 5 |
+| top, to the left, $y=2$ | 2 | $-\int_1^24x\,dx=-6$ |
+| left side, down, $x=1$ | $-1$ | $-2$ |
+| together | **2** | **0** |
+
+@fig square | A small square that you walk around counterclockwise, with the results of the four sides, once in the turning field and once in the gradient field.
+
+Bottom and top don't cancel, because $P$ changes when you go up. That change is $P_y$. The right and the left side don't cancel, because $Q$ changes when you go to the right. That is $Q_x$. If both changes are equal, they cancel each other, and the loop gives 0. In unit 5 this idea grows into Green's theorem.
+
+The difference $Q_x-P_y$ is the **curl** of lesson 2.10. So the test says: a field is a gradient if it doesn't turn anywhere. The water in the pool turns, and so a loop can bring a gain.
+
+(One condition: the field must be defined everywhere, without a hole. All fields in the practice set are like that. Lesson 4.4 shows what a hole can do.)
+
+!! $P$ by $y$ and $Q$ by $x$. | If you compute $P_x$ and $Q_y$ instead, you get the parts of the divergence. They say nothing about this question.
+
+?? $\vec F=(3x^2y^2,\;2x^3y)$. Is it conservative?
+=> $P_y=6x^2y$ and $Q_x=6x^2y$. Yes.
+
+## Step 13. Find the potential
+
+The test said yes. Now find $f$ with $f_x=P$ and $f_y=Q$. You go backward: you integrate.
+
+**Example.** $\vec F=(2xy+3,\;x^2-4y)$. The test: $P_y=2x=Q_x$ ✓.
+
+1. **Integrate $P$ by $x$.** $y$ counts as a number: $f=x^2y+3x+g(y)$. In place of the usual constant stands $g(y)$. A term with only $y$ in it would have disappeared when you derived by $x$. So it may be there.
+2. **Derive this by $y$ and compare with $Q$.** $x^2+g^{\,\prime}(y)=x^2-4y$. So $g^{\,\prime}(y)=-4y$ and $g=-2y^2$.
+3. **Write it down:** $f=x^2y+3x-2y^2+C$.
+4. **Check it.** $f_x=2xy+3$ ✓ and $f_y=x^2-4y$ ✓.
+
+**And if there is no potential?** Try the same with $(y,\,-x)$. From $P$ you get $f=xy+g(y)$. Derived by $y$ that is $x+g^{\,\prime}(y)$, and it should be $-x$. So $g^{\,\prime}(y)=-2x$. But $g$ may only contain $y$. That is impossible. If you forget the test, this is the place where you notice it.
+
+**A shortcut with two lists.** Integrate $P$ by $x$ and $Q$ by $y$. Write both results next to each other. Then take every term that you see, but each one only once:
+
+| $\vec F$ | $\int P\,dx$ | $\int Q\,dy$ | $f$ |
 | --- | --- | --- | --- |
-| $(2xy,\;x^2+1)$ | $2x$ | $2x$ | yes |
-| $(-y,\;x)$ | $-1$ | $1$ | no |
-| $(\cos x,\;y^5)$ | $0$ | $0$ | yes |
+| $(2xy+3,\;x^2-4y)$ | $x^2y+3x$ | $x^2y-2y^2$ | $x^2y+3x-2y^2$ |
+| $(6x+5y,\;5x-8y)$ | $3x^2+5xy$ | $5xy-4y^2$ | $3x^2+5xy-4y^2$ |
+| $(12x^2y^3+\frac13,\;12x^3y^2)$ | $4x^3y^3+\frac13x$ | $4x^3y^3$ | $4x^3y^3+\frac13x$ |
+| $(\sin y,\;x\cos y+e^{-y})$ | $x\sin y$ | $x\sin y-e^{-y}$ | $x\sin y-e^{-y}$ |
 
-!! $P$ by $y$, $Q$ by $x$. | Each component by the **other** letter. If you compute $P_x$ and $Q_y$ you get the divergence, and that says nothing here.
+@fig reverse | From f down to P and Q by deriving, and back up by integrating.
 
-?? $F=(3x^2y^2,\;2x^3y)$. Conservative?
-=> $P_y=6x^2y$, $Q_x=6x^2y$. Yes.
+@anim um4l3_terms | **Watch it move: every term once.** | The field (2xy + 3, x² − 4y). First the list from P, then the list from Q. The common term x²y goes into f once, then the two others follow
 
-## Step 7. Find the potential
+!! Every term only once. | $x^2y$ is in both lists, but only once in $f$. If you add the lists, you get $2x^2y$, and $f_x$ would be $4xy+3$.
 
-Given $F=(P,Q)$, find $f$ with $f_x=P$ and $f_y=Q$. Work backwards, in three steps.
+?? Find the potential of $\vec F=(y\,e^{xy},\;x\,e^{xy}+2)$.
+=> $\int P\,dx=e^{xy}$. $\int Q\,dy=e^{xy}+2y$. So $f=e^{xy}+2y+C$.
 
-**Example.** $F=(2xy+3,\;x^2-4y)$.
+## Step 14. Which way is the shortest?
 
-1. Integrate $P$ by $x$. $y$ counts as a constant: $f=x^2y+3x+g(y)$. The “constant” may contain $y$, so it is a function $g(y)$.
-2. Derive this by $y$ and compare with $Q$: $x^2+g'(y)=x^2-4y$. So $g'(y)=-4y$, $g=-2y^2$.
-3. $f=x^2y+3x-2y^2+C$.
+When you see a line integral of a field, ask two questions **before** you write anything with $t$:
 
-**Check:** $f_x=2xy+3$, $f_y=x^2-4y$. Correct.
+| Conservative? | Closed curve? | Do this |
+| --- | --- | --- |
+| yes | yes | the answer is 0 |
+| yes | no | find $f$. $f(\text{end})-f(\text{start})$ |
+| no | either | the recipe of Step 4 |
 
-**A shortcut:** integrate $P$ by $x$, integrate $Q$ by $y$, and take every term **once**. $P$ gives $x^2y+3x$, $Q$ gives $x^2y-2y^2$. Together: $x^2y+3x-2y^2$.
+**Problem 1.** $\oint_C(2xy+3)\,dx+(x^2-4y)\,dy$ once around the circle with radius 2.
 
-@fig reverse | The two partial derivatives as arrows down from f to P and Q, and the way back up by integrating.
+It looks frightening. But the field is $(2xy+3,\;x^2-4y)$, and that is conservative. The curve is closed. So the answer is **0**. No sine, no cosine.
 
-!! Every term once. | $x^2y$ appears in both, but only once in $f$. Adding both lists would give $2x^2y$.
+**Problem 2.** The same field, but only the upper half of the circle, from $(2,0)$ to $(-2,0)$.
 
-?? Find the potential of $F=(y\,e^{xy},\;x\,e^{xy}+2)$.
-=> $P$ by $x$: $e^{xy}$. $Q$ by $y$: $e^{xy}+2y$. $f=e^{xy}+2y+C$.
+Not closed, so you can't say 0. But the potential is known: $f=x^2y+3x-2y^2$. $f(-2,0)-f(2,0)=-6-6=-12$. The circle itself was not needed. A straight walk along the $x$-axis gives the same: $\int_2^{-2}3\,dx=-12$ ✓.
 
-## Step 8. Put it together
+**Problem 3.** $\int_C2xy\,dx+(x^2+x)\,dy$ on the same upper half.
 
-**Problem.** $\int_C(2xy+3)\,dx+(x^2-4y)\,dy$ along $\vec r=(\cos t,\,\sin t)$ from $t=0$ to $t=\pi$.
+$P_y=2x$, but $Q_x=2x+1$. Not conservative. A small extra term $x$ is enough to spoil it. You can still save work: split the field into $(2xy,\;x^2)$, which is the gradient of $x^2y$, and the rest $(0,\;x)$. The first part gives $0-0=0$. The rest needs the recipe: $\int_0^\pi2\cos t\cdot2\cos t\,dt=4\cdot\frac\pi2=2\pi$. Together $2\pi$.
 
-1. Test: $P_y=2x$, $Q_x=2x$. Conservative.
-2. Potential from Step 7: $f=x^2y+3x-2y^2$.
-3. Ends: start $(1,0)$, $f=3$. End $(-1,0)$, $f=-3$.
-4. $-3-3=-6$.
+?? $\int_Cy\,dx+(x+2y)\,dy$ along any curve from $(0,0)$ to $(3,1)$.
+=> $P_y=1=Q_x$. $f=xy+y^2$. $f(3,1)-f(0,0)=4$.
 
-**Always test first.** It takes ten seconds and can save a page of trigonometry.
+## Step 15. Two uses in machine learning
 
-?? The same field once around the whole circle?
-=> 0. Conservative and closed.
+**The loss along the training path.** The loss is a function $L$ of the weights, and training moves the weights along a path. So
+
+$$ \int_C\nabla L\cdot d\vec w=L(\text{end})-L(\text{start})
+
+It doesn't matter which path the training took. Two runs that end at the same weights have changed the loss by the same amount.
+
+**Which input was responsible?** A model gives a risk score $f=x_1^2+x_1x_2$ from two inputs. A person has $x_1=2$ and $x_2=3$, so the score is 10. At the point $(0,0)$ it is 0. How much of the 10 comes from $x_1$, and how much from $x_2$? Walk on a straight line from $(0,0)$ to $(2,3)$ and keep the two parts of the dot product apart:
+
+- $\vec r=(2t,\;3t)$ and $\nabla f=(2x_1+x_2,\;x_1)=(7t,\;2t)$.
+- Part of $x_1$: $\int_0^17t\cdot2\,dt=7$.
+- Part of $x_2$: $\int_0^12t\cdot3\,dt=3$.
+
+$7+3=10$. The parts add up to the whole score. That is no luck, it is the theorem of Step 10. This method is called **integrated gradients** and is used to explain the answers of neural networks. The split does depend on the path. The sum doesn't.
+
+?? A network has the loss 0.9 at the start of training and 0.2 at the end. What is $\int_C\nabla L\cdot d\vec w$ along its training path?
+=> $0.2-0.9=-0.7$, whatever the path looked like.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| meaning | work, help from the field along the way |
-| recipe | $\int_a^bF(\vec r(t))\cdot\vec r^{\,\prime}(t)\,dt$ |
-| backwards | the sign changes |
+| meaning | work, the help of the field along the way |
+| recipe | $\int_a^b\vec F(\vec r(t))\cdot\vec r^{\,\prime}(t)\,dt$ |
+| other form | $\int_CP\,dx+Q\,dy$ |
+| way back | $\vec r(a+b-t)$. The sign of the integral changes |
+| conservative field | $\vec F=\nabla f$, the function $f$ is the potential |
 | test | $P_y=Q_x$ |
-| conservative | $f(\text{end})-f(\text{start})$ |
-| closed curve, conservative | 0 |
-| potential | integrate $P$ by $x$, repair with $g(y)$ |
+| conservative, open curve | $f(\text{end})-f(\text{start})$ |
+| conservative, closed curve | 0 |
+| find the potential | integrate $P$ by $x$ and $Q$ by $y$, take each term once |
 
 ## Check yourself
 
-1. $F=(2,\,x+y)$ along $\vec r=(t,\,2t+1)$, $0\le t\le1$.
-=> $(2,\,3t+1)\cdot(1,2)=2+6t+2$. $\left[4t+3t^2\right]_0^1=7$.
+1. A force $(6,\,-8)$ moves a box along $(5,\;0)$, then along $(0,\;5)$. Find the work for each part and together.
+=> $30$ and $-40$. Together $-10$.
 
-2. $F=(y,\,\sqrt x)$ along $\vec r=(t^2,\,t)$, $0\le t\le3$.
-=> $(t,\,t)\cdot(2t,1)=2t^2+t$. $18+4.5=22.5$.
+2. $\vec F=(2,\;x+y)$ along $\vec r=(t,\;2t+1)$, $0\le t\le1$.
+=> $(2,\;3t+1)\cdot(1,\,2)=6t+4$. $3+4=7$.
 
-3. $F=(x^2,\,y)$ along the quarter circle $(\cos t,\sin t)$, $0\le t\le\frac\pi2$.
+3. $\vec F=(y,\;\sqrt x)$ along $\vec r=(t^2,\;t)$, $0\le t\le3$.
+=> $(t,\,t)\cdot(2t,\,1)=2t^2+t$. $18+4.5=22.5$.
+
+4. $\vec F=(\cos x,\;y)$ along $\vec r=(t,\;t^2)$, $0\le t\le\pi$.
+=> $\cos t+2t^3$. $0+\frac12\pi^4\approx48.7$.
+
+5. $\vec F=(x^2,\;y)$ along the quarter circle $(\cos t,\;\sin t)$, $0\le t\le\frac\pi2$.
 => $-\cos^2t\sin t+\sin t\cos t$. $-\frac13+\frac12=\frac16$.
 
-4. Solve question 3 with a potential.
-=> $f=\frac{x^3}3+\frac{y^2}2$. $f(0,1)-f(1,0)=\frac12-\frac13=\frac16$.
+6. Solve question 5 again with a potential.
+=> $f=\frac13x^3+\frac12y^2$. $f(0,1)-f(1,0)=\frac12-\frac13=\frac16$.
 
-5. $F=(-2y,\,2x)$ once around $(3\cos t,3\sin t)$ counterclockwise.
-=> $18\sin^2t+18\cos^2t=18$. $36\pi$.
+7. $\vec F=(-2y,\;2x)$ once around $(3\cos t,\;3\sin t)$, first counterclockwise, then clockwise.
+=> $18\sin^2t+18\cos^2t=18$, so $36\pi$. Clockwise $-36\pi$.
 
-6. The same as question 5, but clockwise.
-=> $-36\pi$.
+8. Write $\int_Cxy\,dx-y^2\,dy$ with a field. Compute it along $\vec r=(2t,\;t)$, $0\le t\le3$.
+=> $\vec F=(xy,\;-y^2)$. $(2t^2,\;-t^2)\cdot(2,\,1)=3t^2$. The result is 27.
 
-7. $f=x^2-xy$. Compute $\int_C\nabla f\cdot d\vec r$ along $(2t,\;t^2)$ from $t=0$ to $t=3$.
-=> $(0,0)\to(6,9)$. $36-54=-18$.
+9. Write the way back for $\vec r(t)=(t+1,\;t^3)$, $2\le t\le5$, and check both ends.
+=> $(8-t,\;(7-t)^3)$, $2\le t\le5$. $t=2$ gives $(6,125)$, the old end. $t=5$ gives $(3,8)$, the old start.
 
-8. $f=y\cos x$. $C$ runs along $(\cos t,\sin t)$ from $t=\frac\pi2$ to $t=\frac{3\pi}2$. Compute $\int_C\nabla f\cdot d\vec r$.
-=> $(0,1)\to(0,-1)$. $-1-1=-2$.
+10. $\int_Cf\,ds=5$ and $\int_C\vec F\cdot d\vec r=5$. What do you get for both along $-C$?
+=> 5 and $-5$.
 
-9. Is $F=(\sin y,\;x\cos y)$ conservative?
-=> $P_y=\cos y=Q_x$. Yes.
+11. $f=x^2-xy$. Compute $\int_C\nabla f\cdot d\vec r$ along $(2t,\;t^2)$ from $t=0$ to $t=3$.
+=> From $(0,0)$ to $(6,9)$: $36-54=-18$.
 
-10. Is $F=(x^2y,\;xy)$ conservative?
-=> $P_y=x^2$, $Q_x=y$. No.
+12. $f=y\cos x$. $C$ runs along $(\cos t,\;\sin t)$ from $t=\frac\pi2$ to $t=\frac{3\pi}2$. Compute $\int_C\nabla f\cdot d\vec r$.
+=> From $(0,1)$ to $(0,-1)$: $-1-1=-2$.
 
-11. Find the potential of $F=(6x+y,\;x-3y^2)$.
+13. $\varphi=\ln(1+x^4y^2)$. $C$ is the edge of the region between $y=x^2$ and $y=4$, walked three times clockwise. Find $\int_C\nabla\varphi\cdot ds$.
+=> 0. The curve is closed, and the field is a gradient.
+
+14. Conservative or not? (a) $(\sin y,\;x\cos y)$. (b) $(x^2y,\;xy)$. (c) $(e^x,\;\ln(1+y^2))$. (d) $(y,\;-x)$.
+=> (a) $\cos y=\cos y$: yes. (b) $x^2\ne y$: no. (c) $0=0$: yes. (d) $1\ne-1$: no.
+
+15. Find the potential of $\vec F=(6x+y,\;x-3y^2)$.
 => $3x^2+xy-y^3+C$.
 
-12. Find the potential of $F=(\cos(x+y)+1,\;\cos(x+y))$.
+16. Find the potential of $\vec F=(\cos(x+y)+1,\;\cos(x+y))$.
 => $\sin(x+y)+x+C$.
 
-13. $F=(4x^3y^3,\;3x^4y^2)$ from $(0,0)$ to $(1,2)$ along any way.
+17. $\vec F=(4x^3y^3,\;3x^4y^2)$. Find the work from $(0,0)$ to $(1,2)$ along any way.
 => $f=x^4y^3$. $8-0=8$.
 
-14. Choose all that are 0 for every closed curve. (a) $\oint\nabla f\cdot d\vec r$. (b) $\oint ds$. (c) $\oint3\,dx+5\,dy$. (d) $\oint x\,dy$.
-=> (a) and (c). (3x + 5y is a potential.)
+18. **Choose all** that are 0 for every closed curve. (A) $\oint\nabla f\cdot d\vec r$. (B) $\oint ds$. (C) $\oint3\,dx+5\,dy$. (D) $\oint x\,dy$.
+=> (A) and (C). In (C) the potential is $3x+5y$. (B) is the length of the curve. (D) belongs to $(0,x)$ with $P_y=0$ and $Q_x=1$.
 
-15. Find the mistake. “$F=(2x,\,2x)$: $f=x^2+x^2=2x^2$.”
-=> Test first: $P_y=0$, $Q_x=2$. Not conservative, there is no potential.
+19. **Find the mistake.** “$\vec F=(2x,\;2x)$: the potential is $x^2+x^2=2x^2$.”
+=> Test first: $P_y=0$, but $Q_x=2$. The field isn't conservative, so there is no potential.
 
-16. Find the mistake. “$f_x=2x+y$, so $f=x^2+y$.”
-=> The integral of $y$ by $x$ is $xy$: $f=x^2+xy+g(y)$.
+20. **Find the mistake.** “$f_x=2x+y$, so $f=x^2+y$.”
+=> $y$ counts as a number. Its integral by $x$ is $xy$: $f=x^2+xy+g(y)$.
 
-17. **Mixed review (unit 3, lesson 4).** The loss is 0.9 at the start of training and 0.2 at the end. What is the line integral of the gradient of the loss along the path of the weights?
-=> $0.2-0.9=-0.7$, whatever the path looked like.
+21. **Find the mistake.** “$\vec F=(y,\,x)$ along $(3t,\;4t)$, $0\le t\le1$: $\int_0^1(4t+3t)\cdot5\,dt=17.5$.”
+=> That multiplies with the speed 5 as in lesson 4.1. Take the dot product: $(4t,\;3t)\cdot(3,\,4)=24t$. The integral is 12. (Check: $f=xy$, $3\cdot4-0=12$.)
 
-**Ready for the practice sets?** Four sets: **Line integrals in vector fields**, **Line integrals in conservative vector fields**, **Distinguishing conservative vector fields** and **Potential functions**. In the second one never parametrize: only the ends count.
+22. **Find the mistake.** “The curve is closed, so the integral of $(-y,\,x)$ is 0.”
+=> That is only true for conservative fields. Here $P_y=-1$ and $Q_x=1$.
+
+23. **Mixed review (lesson 2.5).** $f=x^2+y^2$ and $\vec r=(t,\;t^2)$. Find $\frac d{dt}f(\vec r(t))$ at $t=1$ with the chain rule.
+=> $\nabla f\cdot\vec r^{\,\prime}=(2,\,2)\cdot(1,\,2)=6$. Check: $f=t^2+t^4$ has the derivative $2t+4t^3=6$ ✓.
+
+**Ready for the videos and the practice sets?** Nine videos: the idea and one example with a circle, three videos about the way back, two about gradients, two examples. The two long ones about the way back do the calculation of Step 9 with letters. Four practice sets: **Line integrals in vector fields**, **Line integrals in conservative vector fields**, **Distinguishing conservative vector fields** and **Potential functions**. In the second one, never parametrize. In the last one, always check your $f$ by deriving it twice.

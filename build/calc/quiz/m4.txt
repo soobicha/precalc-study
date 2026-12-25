@@ -52,13 +52,13 @@ A 11
 ! eq(4*3-1,11)
 ? Conservative?
 Which fields are conservative in the whole plane? Choose all.
-+ $(2xy,\;x^2+1)$
++ $(3x^2y,\;x^3-2)$
 + $(e^x,\;y)$
 - $(xy,\;x)$
 - $(-y,\;x)$
 * $P_y=Q_x$?
-= First: $2x=2x$. Second: $0=0$. Third: $x$ and $1$. Fourth: $-1$ and $1$.
-! eq(diff(2*x*y,y)-diff(x**2+1,x),0); eq(diff(x*y,y),x)
+= First: $3x^2=3x^2$. Second: $0=0$. Third: $x$ and $1$. Fourth: $-1$ and $1$.
+! eq(diff(3*x**2*y,y)-diff(x**3-2,x),0); eq(diff(x*y,y),x)
 ? Potential
 Which function is a potential of $(2xy,\;x^2+3y^2)$?
 + $x^2y+y^3$
@@ -77,14 +77,14 @@ You walk with the step $(dx,dy)$ counterclockwise around a region. Which vector 
 * At the right end of a circle you walk up: $(0,1)$.
 = $(1,0)$ points to the right, that is outside.
 ? Along or across
-$\vec F=(x,y)$ and the circle with radius 2 around the origin. What are circulation and flux outward?
-+ $0$ and $8\pi$
-- $8\pi$ and $0$
-- $0$ and $4\pi$
-- $8\pi$ and $8\pi$
-* $\vec F$ points straight outward and has the length 2 on the circle.
-= Along: 0. Across: $2\cdot4\pi=8\pi$.
-! eq(VI((x,y),(2*cos(t),2*sin(t)),0,2*pi),0); eq(FL((x,y),(2*cos(t),2*sin(t))),8*pi)
+$\vec F=(x,y)$ and the circle with radius 5 around the origin. What are circulation and flux outward?
++ $0$ and $50\pi$
+- $50\pi$ and $0$
+- $0$ and $25\pi$
+- $50\pi$ and $50\pi$
+* $\vec F$ points straight outward and has the length 5 on the circle.
+= Along: 0. Across: $5\cdot10\pi=50\pi$.
+! eq(VI((x,y),(5*cos(t),5*sin(t)),0,2*pi),0); eq(FL((x,y),(5*cos(t),5*sin(t))),50*pi)
 === quiz2 | Practice quiz 2 (lessons 5 and 6) | Double integrals, bounds, polar coordinates | m4-6 | m4-5 m4-6
 > Ten questions on lessons 5 and 6. Sketch every region.
 ? A rectangle
@@ -434,14 +434,14 @@ A 1
 = $x+z=x+1-x=1$, over an area of 1.
 ! eq(it(V(x,0,1-x).dot(V(1,0,1)),(x,0,1),(y,0,1)),1)
 ? A closed surface
-The flux of $(x,y,z)$ outward through the sphere with radius 2 is ...
-+ $32\pi$
-- $16\pi$
-- $8\pi$
+The flux of $(x,y,z)$ outward through the sphere with radius 3 is ...
++ $108\pi$
+- $36\pi$
+- $27\pi$
 - $0$
-* On the sphere, $\vec F\cdot\hat n=2$.
-= $2\cdot4\pi\cdot4=32\pi$.
-! eq(FX((x,y,z),SPH(2),(0,pi),(0,2*pi),ph,th),32*pi)
+* On the sphere, $\vec F\cdot\hat n=3$.
+= $3\cdot4\pi\cdot9=108\pi$.
+! eq(FX((x,y,z),SPH(3),(0,pi),(0,2*pi),ph,th),108*pi)
 ? Which integral?
 You want to know how much heat flows out through the skin of a body per second. Which integral is it?
 + a flux integral of a vector field over a surface

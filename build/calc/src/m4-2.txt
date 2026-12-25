@@ -1,180 +1,515 @@
 Calculus 3, unit 4, lesson 2 from scratch: arc length and line integrals, the articles
-Five articles take $ds$ apart: first for the graph of a function, then for any moving point, and at last with a function to add up. This guide follows them and shows which of the forms to use when.
+In lesson 4.1 you added up a height along a path. These five articles go slower. They look at the smallest part of that sum, the tiny length $ds$. First they measure only the curve itself: the graph of a function, then the path of a moving point. Then they explain the short way to write all this. The last article puts the function back in.
 
-The one idea behind the whole lesson: **$ds=\sqrt{dx^2+dy^2}$ is always the same Pythagoras. Then you replace $dx$ and $dy$ until only one letter is left.**
+The one idea behind the whole lesson: **a tiny piece of a curve is almost straight. It goes $dx$ to the right and $dy$ up, so its length is always $ds=\sqrt{dx^2+dy^2}$. The rest is replacing. You exchange $dx$ and $dy$ until only one letter is left.**
 
-**Where you will use this.** Length is the first thing one asks about a curve: a road, a blood vessel, the path of a training run through the space of weights.
+**Where you will use this.** The length of a blood vessel in a scan, of a road, or of a strand of DNA. The dose that a person collects on a route. And in machine learning, the length of the way that the weights take during training.
 
-@fig polygon | The parabola y = x² with a chain of 4 straight pieces and a chain of 10. The finer chain is nearly the curve.
+**A good place to stop.** After Step 7. Steps 1 to 7 are about graphs (articles 1 and 2). Steps 8 to 14 are about moving points, the notation and line integrals (articles 3 to 5).
+
+@fig polygon | A ramp in the form of a parabola, three times. It is replaced by 1, by 2 and by 4 straight pieces. With 4 pieces you can hardly see the difference.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) How long is the straight line from $(1,1)$ to $(4,5)$?
 
-(b) $y=x^{3/2}$. Find $dy$ in terms of $dx$.
+(b) Find the derivative of $y=\sqrt{4-x^2}$.
 
 (c) Compute $\int_0^3\sqrt{1+x}\,dx$.
 
-(d) Write $ds$ for $\vec r(t)=(t^2,\,t^3)$.
+(d) $\vec r(t)=(t^2,\;t^3)$. Find $\vec r^{\,\prime}(t)$ and $\left|\vec r^{\,\prime}(t)\right|$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $\sqrt{9+16}=5$. Pythagoras.
-=> (b) $dy=\frac32\sqrt x\,dx$. See Calculus 1, 2.6.
+=> (a) 3 to the right, 4 up: $\sqrt{9+16}=5$. See Precalculus, 6.3.
+=> (b) The chain rule: $\frac{-2x}{2\sqrt{4-x^2}}=\frac{-x}{\sqrt{4-x^2}}$. See Calculus 1, 3.1.
 => (c) $\left[\frac23(1+x)^{3/2}\right]_0^3=\frac23(8-1)=\frac{14}3$. See Calculus 1, 6.13.
-=> (d) $\sqrt{4t^2+9t^4}\,dt$. See lesson 4.1.
+=> (d) $(2t,\;3t^2)$, with the length $\sqrt{4t^2+9t^4}$. See lesson 2.4.
 
-## Step 1. Article 1: measure a curve with straight pieces
+## Step 1. Measure a curve with straight lines
 
-You can only measure straight lines. So put points on the curve and connect them. For $y=x^2$ between $x=0$ and $x=2$:
+Lay a piece of string along a curve and cut it at both ends. Then pull it straight and hold a ruler next to it. The number that you read is the **arc length** of the curve. You know one such number already: a circle with radius $r$ is $2\pi r$ long.
 
-- 1 piece: from $(0,0)$ to $(2,4)$: $\sqrt{20}\approx4.472$.
-- 2 pieces: $\sqrt2+\sqrt{10}\approx4.576$.
-- 4 pieces: $4.627$.
-- The true length: $4.647$.
+What about other curves? A ruler and Pythagoras only work for straight lines. **So replace the curve by straight lines.** Put points on it and connect them.
 
-Each finer chain is a bit longer, because straight pieces cut the corners. In the limit the sum becomes an integral:
+A ramp has the form $y=\frac12x^2$. It starts at $(0,0)$ and ends at $(4,8)$, in meters. How long is it?
 
-$$ \text{length}=\int\sqrt{dx^2+dy^2}
+- **One line** from the bottom to the top: 4 to the right, 8 up. $\sqrt{16+64}=8.944$.
+- **Two lines** with a corner at $(2,2)$: $\sqrt{4+4}+\sqrt{4+36}=2.828+6.325=9.153$.
+- **Four lines:** the table shows each of them. $\Delta x$ is the change to the right, $\Delta y$ the change up.
 
-?? Can a chain of straight pieces ever be longer than the curve?
-=> No. The straight line is the shortest way between two points.
+| Line | From | To | $\Delta x$ | $\Delta y$ | Length $\sqrt{(\Delta x)^2+(\Delta y)^2}$ |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $(0,\;0)$ | $(1,\;0.5)$ | 1 | 0.5 | 1.118 |
+| 2 | $(1,\;0.5)$ | $(2,\;2)$ | 1 | 1.5 | 1.803 |
+| 3 | $(2,\;2)$ | $(3,\;4.5)$ | 1 | 2.5 | 2.693 |
+| 4 | $(3,\;4.5)$ | $(4,\;8)$ | 1 | 3.5 | 3.640 |
 
-## Step 2. Articles 1 and 2: the graph of a function
+The sum is 9.253. All four lines are equally wide, but the upper ones are longer, because the ramp is steeper there. With 16 lines you get 9.291. The sums run to 9.294.
 
-For a graph $y=f(x)$, $dy=f'(x)\,dx$. Put it in and take $dx$ out of the root:
+Each chain is a little too short, never too long. A straight line is the shortest way between two points, so it always cuts the corner a bit.
 
-$$ \int\sqrt{dx^2+\left(f'(x)\,dx\right)^2}=\int_a^b\sqrt{1+f'(x)^2}\;dx
+@anim um4l2_chain | **Watch it move: more and shorter lines.** | A chain of straight lines on the ramp, first 1, then 2, 4, 8 and 16 pieces. Its length climbs from 8.944 to 9.291, and the gap to 9.294 closes
 
-**Example that works out.** $y=\frac23x^{3/2}$ from $0$ to $3$. $f'=\sqrt x$. $\int_0^3\sqrt{1+x}\,dx=\frac{14}3\approx4.67$.
+?? Replace the parabola $y=x^2$ between $(1,1)$ and $(3,9)$ by two lines with a corner at $(2,4)$. How long is this chain?
+=> $\sqrt{1+9}+\sqrt{1+25}=3.162+5.099=8.261$.
 
-**Example that doesn't.** $y=x^2$ from $0$ to $2$: $\int_0^2\sqrt{1+4x^2}\,dx$. The set-up is easy, the integral isn't. A computer gives $4.647$. The articles are honest about this: most arc length integrals can only be computed numerically.
+## Step 2. Two ways to write a sum
 
-**Up instead of right.** If the curve is given as $x=g(y)$, use $y$ as the letter: $\int\sqrt{1+g'(y)^2}\,dy$, with bounds for $y$.
+The calculation in words: for every little line take $\Delta x$ and $\Delta y$, compute the root, and add everything. The articles write it like this:
 
-!! The bounds belong to the letter that is left. | With $dx$ at the end, the bounds are $x$-values. With $dy$, they are $y$-values.
+$$ \sum_{\text{all little lines}}\sqrt{(\Delta x)^2+(\Delta y)^2}
 
-?? Set up the length of $y=\cos x$ from $0$ to $\pi$.
-=> $\int_0^\pi\sqrt{1+\sin^2x}\,dx$.
+You may know the sum sign from strict formulas such as
 
-## Step 3. Article 3: a moving point
+$$ \sum_{n=1}^4n^2=1+4+9+16=30
 
-$$ \int_a^b\sqrt{x'(t)^2+y'(t)^2}\;dt
+Compare the parts:
 
-The article has an example in which the root disappears. Here is one like it, with other numbers.
+| Part | In the strict sum | In the loose sum |
+| --- | --- | --- |
+| the counter (index) | $n$ | there is none |
+| its range | from 1 to 4 | only words: “all little lines” |
+| what is added (summand) | $n^2$, a formula with $n$ | the length of one line. You must know from the text which line is meant |
 
-**Example.** $x=t^2$, $y=t-\frac{t^3}3$, from $t=0$ to $t=3$.
+The strict way is possible here too. Number the points with $i$: $x_0=0$, $x_1=1$, up to $x_4=4$, and $y_i=\frac12x_i^2$. Then the four lines are
 
-- $x'=2t$, $y'=1-t^2$.
-- $x'^2+y'^2=4t^2+1-2t^2+t^4=1+2t^2+t^4=(1+t^2)^2$.
-- Length: $\int_0^3(1+t^2)\,dt=3+9=12$.
+$$ \sum_{i=1}^4\sqrt{(x_i-x_{i-1})^2+(y_i-y_{i-1})^2}\approx9.253
 
-**The trick:** look for a perfect square under the root. Exercises are often built so that one appears.
+Both are useful. The loose form shows the idea. The strict form is what a computer needs. In this unit you will meet integrals that are written loosely in the same way: without bounds, only with a name for the curve. That is not a mistake. It says: fill in the details when you calculate.
 
-@anim um4l2_length | **Watch it move: speed and length.** | A point moves along the curve (t², t − t³/3). The length of the way so far is written down. On the right is the speed 1 + t² over time, and the area under it is the same number
+?? Write out and compute $\displaystyle\sum_{k=1}^4(2k+1)$.
+=> $3+5+7+9=24$.
 
-A check: the way from $(0,0)$ to $(9,-6)$ is $\sqrt{117}\approx10.8$ as the crow flies. The curve is longer, 12. That is plausible.
+## Step 3. From the sum to an integral
 
-?? $x=3t$, $y=4t$ from $t=0$ to $t=2$. Compute the length in two ways.
-=> $\int_0^25\,dt=10$. Straight line from $(0,0)$ to $(6,8)$: 10.
+You add a very large number of very small things, and the result gets better the smaller they are. **That is exactly what an integral does.** You may have learned the integral as the area under a curve. There the small things were thin rectangles, $f(x)\,dx$. But area is only one use. An integral can add small pieces of anything: of mass, of cost, of volume. Here it adds small pieces of length:
 
-## Step 4. Article 4: the notation
+$$ \sum\sqrt{(\Delta x)^2+(\Delta y)^2}\qquad\longrightarrow\qquad\int\sqrt{dx^2+dy^2}
 
-All these say the same. You will see all of them in books:
+It doesn't stop at one fixed small width. It gives the value that the sums run to when the width goes to 0.
 
-| notation | meaning |
+@fig zoom | Left: the ramp with a small part marked. Right: this part under a magnifying glass, almost straight, with the short sides dx and dy and the long side ds.
+
+**One problem is left.** There are two tiny things inside, $dx$ and $dy$. An integral can only run over one letter. But the two depend on each other. The ramp decides how far you must go up when you go to the right:
+
+$$ y=\tfrac12x^2\qquad\Rightarrow\qquad\frac{dy}{dx}=x\qquad\Rightarrow\qquad dy=x\,dx
+
+Say it in words. You stand on the ramp at $x=3$. You take a tiny step to the right, $dx=0.01$. To be on the ramp again, you must go up $3\cdot0.01=0.03$. (The articles “take $d$ of both sides”: $d(y)=d(\frac12x^2)$, so $dy=x\,dx$. That is the same.)
+
+Now replace $dy$, and pull $dx$ out of the root:
+
+$$ \sqrt{dx^2+dy^2}=\sqrt{dx^2+(x\,dx)^2}=\sqrt{(1+x^2)\,dx^2}=\sqrt{1+x^2}\;dx
+
+Only $x$ is left. So the bounds are the first and the last $x$ of the ramp:
+
+$$ \text{length}=\int_0^4\sqrt{1+x^2}\;dx\approx9.294
+
+**How do you calculate this?** It looks harmless, but by hand it is long. The articles say openly: set it up, then give it to a computer. For example, type “integrate sqrt(1+x^2) from 0 to 4” into Wolfram Alpha. Most lengths are like that. What the computer can't do for you is the set-up. That is what you practice here.
+
+?? You stand on the curve $y=x^3$ at $x=2$ and step $0.01$ to the right. How far up must you step? How long is this step along the curve?
+=> $dy=3x^2\,dx=12\cdot0.01=0.12$. $ds=\sqrt{0.01^2+0.12^2}\approx0.1204$.
+
+## Step 4. The formula for every graph
+
+The same works for any function $f$. The derivative gives $dy=f^{\,\prime}(x)\,dx$. Replace $dy$, pull out $dx$:
+
+$$ \text{length}=\int_a^b\sqrt{1+f^{\,\prime}(x)^2}\;dx
+
+Every part has a reason. The 1 comes from the step to the right. The $f^{\,\prime}(x)^2$ comes from the step up. $a$ and $b$ are the $x$-values of the left and the right end. If you keep only $\sqrt{dx^2+dy^2}$ in mind, you can build the formula in one line whenever you need it.
+
+**Test it on a straight line.** $y=3x+1$ from $x=0$ to $x=2$. The slope is 3, so the length is $\int_0^2\sqrt{1+9}\,dx=2\sqrt{10}\approx6.325$. With Pythagoras: from $(0,1)$ to $(2,7)$ it is $\sqrt{4+36}=\sqrt{40}=2\sqrt{10}$ ✓.
+
+**A curve that works by hand.** $y=\frac23x^{3/2}$ from 0 to 3. The slope is $\sqrt x$, and its square is $x$. So the length is $\int_0^3\sqrt{1+x}\,dx=\frac{14}3\approx4.667$, as in warm-up (c). The straight line between the ends is 4.583 long. A little shorter, as it must be ✓.
+
+**A hanging chain.** A chain or a power line between two poles hangs in this form:
+
+$$ y=\tfrac12\left(e^x+e^{-x}\right),\qquad-1\le x\le1
+
+1. The slope is $f^{\,\prime}=\frac12\left(e^x-e^{-x}\right)$.
+2. Its square is $\frac14\left(e^{2x}-2+e^{-2x}\right)$, because $e^x\cdot e^{-x}=1$.
+3. Add 1, that is $\frac44$. The $-2$ becomes $+2$: $\frac14\left(e^{2x}+2+e^{-2x}\right)$. This is the square of $\frac12\left(e^x+e^{-x}\right)$.
+4. The root disappears: $\int_{-1}^1\frac12\left(e^x+e^{-x}\right)dx=\frac12\bigl[e^x-e^{-x}\bigr]_{-1}^1=e-\frac1e\approx2.350$.
+
+The poles are 2 meters apart, and the chain is 2.35 meters long.
+
+@fig hanging | A chain between two poles with a sagging curve. The straight distance is 2, the chain is 2.35 long.
+
+Remember what happened in line 3. **A minus in the middle turns into a plus, and a perfect square appears.** Tasks that come out nicely are built like this.
+
+!! Under the root stands the slope, not the height. | Typical slips are $\sqrt{1+f(x)^2}$, $\sqrt{1+f^{\,\prime}(x)}$ without the square, and $\sqrt{x^2+f^{\,\prime}(x)^2}$. Test your formula with the flat line $y=5$ from 0 to 3. Its slope is 0, so $\int_0^3\sqrt{1+0}\,dx=3$ ✓. The first slip would give $3\sqrt{26}\approx15.3$.
+
+?? Set up the length of $y=\cos3x$ from $0$ to $\pi$.
+=> The slope is $-3\sin3x$. $\int_0^\pi\sqrt{1+9\sin^23x}\;dx$.
+
+## Step 5. A half circle, and what a substitution means
+
+Take the upper half of the circle with radius 2. You know its length: half of $4\pi$, so $2\pi$. **Then why calculate it?** To see whether the method works, and to see what a substitution really does.
+
+1. On the circle $x^2+y^2=4$. So the upper half is $y=\sqrt{4-x^2}$.
+2. $dy=\frac{-x}{\sqrt{4-x^2}}\,dx$, from warm-up (b).
+3. Under the root: $1+\frac{x^2}{4-x^2}=\frac{4-x^2+x^2}{4-x^2}=\frac4{4-x^2}$.
+4. The length is $\int_{-2}^2\frac2{\sqrt{4-x^2}}\,dx$.
+
+Look at this integral before you solve it. You walk along the $x$-axis, and above your head is the circle. At each step you measure the piece of circle above you. In the middle, at $x=0$, the integrand is 1: the circle is flat there. Near $x=2$ it grows without a limit: the circle is vertical, and a tiny step to the right needs a huge step down. So equal steps to the right belong to very unequal pieces of the circle.
+
+@fig walkers | Two half circles with ten steps each. On the left the steps are equal on the x-axis, and the arcs at the ends are long. On the right the angles are equal, and all arcs are equal too.
+
+**Choose a better way to walk.** Walk on the circle itself. Let the angle $\theta$ grow from the left end to the right end. Then your place on the $x$-axis is
+
+$$ x=-2\cos\theta
+
+A substitution always changes three things:
+
+- **the letter:** $\sqrt{4-x^2}=\sqrt{4-4\cos^2\theta}=2\sin\theta$, because $\sin^2\theta+\cos^2\theta=1$, and the sine isn't negative here.
+- **the tiny step:** $dx=2\sin\theta\,d\theta$.
+- **the bounds:** $x=-2$ means $\cos\theta=1$, so $\theta=0$. $x=2$ means $\cos\theta=-1$, so $\theta=\pi$.
+
+$$ \int_{-2}^2\frac2{\sqrt{4-x^2}}\;dx=\int_0^\pi\frac2{2\sin\theta}\cdot2\sin\theta\,d\theta=\int_0^\pi2\,d\theta=2\pi
+
+Everything cancels. What is left, $2\,d\theta$, is just a tiny arc on a circle with radius 2: radius times angle, in radians. **The substitution is not a magic trick. It changes how you walk.** An integral gets easy if you walk in the way that fits the curve.
+
+@anim um4l2_walkers | **Watch it move: two ways to walk along a half circle.** | On the left somebody takes equal steps on the x-axis, and the pieces of the circle are 2.09, 1.05, 1.05 and 2.09 long. On the right the angle takes equal steps, and all pieces are 1.57 long
+
+?? You walk on a circle with radius 5 with the angle $\theta$. What is $ds$? How long is the piece from $\theta=0$ to $\theta=\frac\pi3$?
+=> $ds=5\,d\theta$. The piece is $\frac{5\pi}3\approx5.24$ long.
+
+## Step 6. Set it up, let the computer calculate
+
+From here on, setting up is the skill. A wavy metal roof has the form $y=2\cos x$, in centimeters. You look at one wave, from $x=0$ to $x=2\pi$. How wide was the flat sheet before it was bent?
+
+1. **Write $dy$ with $dx$:** $dy=-2\sin x\,dx$.
+2. **Put it in:** $\sqrt{dx^2+4\sin^2x\,dx^2}=\sqrt{1+4\sin^2x}\;dx$.
+3. **Add the bounds:** $\int_0^{2\pi}\sqrt{1+4\sin^2x}\;dx\approx10.54$. This number comes from a computer.
+
+So for 6.28 cm of roof you need 10.54 cm of flat metal, two thirds more.
+
+**Check the number without a computer.** A curve is at least as long as the way across, and at least as long as the way up and down. And it is never longer than both together. The wave goes 6.28 across. It goes 4 down and 4 up, together 8. So the length must lie between 8 and 14.28. 10.54 fits ✓.
+
+Three more to practice. Cover the last two columns:
+
+| Curve | $dy$ | Length |
+| --- | --- | --- |
+| $y=\ln x$ from 1 to 5 | $\frac1x\,dx$ | $\int_1^5\sqrt{1+\frac1{x^2}}\;dx$ |
+| $y=e^{-x}$ from 0 to 3 | $-e^{-x}\,dx$ | $\int_0^3\sqrt{1+e^{-2x}}\;dx$ |
+| $y=5x-x^2$ from 0 to 5 | $(5-2x)\,dx$ | $\int_0^5\sqrt{1+(5-2x)^2}\;dx$ |
+
+?? Set up the length of $y=\sin(\pi x)$ from $x=0$ to $x=2$.
+=> $dy=\pi\cos(\pi x)\,dx$. $\int_0^2\sqrt{1+\pi^2\cos^2(\pi x)}\;dx$.
+
+## Step 7. Walk up instead of to the right
+
+The mirror in a headlight has the form $x=\frac14y^2$, up to $x=4$. It opens to the right. How long is this curve?
+
+It isn't the graph of one function of $x$. Above each $x$ there are two points, $y=2\sqrt x$ and $y=-2\sqrt x$. You could take two integrals. But look at it from the side: to each $y$ belongs only one $x$. **So walk from the bottom to the top, and let $y$ be the letter that stays.**
+
+1. $x=\frac14y^2$, so $dx=\frac12y\,dy$.
+2. $\sqrt{dx^2+dy^2}=\sqrt{\frac14y^2\,dy^2+dy^2}=\sqrt{\frac14y^2+1}\;dy$.
+3. The bounds are $y$-values now. $x=4$ means $y^2=16$, so $y=-4$ at the bottom and $y=4$ at the top.
+
+$$ \text{length}=\int_{-4}^4\sqrt{\tfrac14y^2+1}\;dy\approx11.83
+
+@fig reflector | A parabola that opens to the right. On the left picture you need an upper and a lower half. On the right picture one walk from the bottom to the top is enough.
+
+With $x$ it would be $2\int_0^4\sqrt{1+\frac1x}\,dx$. The number is the same, but there are two halves, and at $x=0$ the integrand grows without a limit. The rule from the article is worth keeping: **the formulas should show how you would really walk along the curve.**
+
+| You walk | The letter that stays | $ds$ | Bounds |
+| --- | --- | --- | --- |
+| to the right | $x$ | $\sqrt{1+f^{\,\prime}(x)^2}\;dx$ | $x$-values |
+| up | $y$ | $\sqrt{g^{\,\prime}(y)^2+1}\;dy$ | $y$-values |
+| around a circle with radius $R$ | $\theta$ | $R\,d\theta$ | angles |
+
+!! The bounds belong to the letter that stays. | With $dx$ at the end, the bounds are $x$-values. With $dy$ at the end they are $y$-values. For the headlight, $\int_0^4\sqrt{\frac14y^2+1}\,dy$ would give only the upper half.
+
+?? Set up the length of $x=y^3-y$ from $y=0$ to $y=2$.
+=> $dx=(3y^2-1)\,dy$. $\int_0^2\sqrt{(3y^2-1)^2+1}\;dy$.
+
+## Step 8. The path of a moving point
+
+A graph can't turn back, and it can't cross itself. A moving point can do both. Take
+
+$$ x(t)=t^2,\qquad y(t)=t^3-3t,\qquad-2\le t\le2
+
+The point starts at $(4,-2)$, runs to the left through a loop, crosses its own path at $(3,0)$ and ends at $(4,2)$.
+
+@fig loop | A curve with a loop. The places for t = −2, −1, 0, 1 and 2 are marked. At t = 1.5 a small step has the sides dx and dy.
+
+You begin again with $\int\sqrt{dx^2+dy^2}$. But now both $dx$ and $dy$ come from the time $t$. Ask: **if $t$ grows by a tiny $dt$, how much do $x$ and $y$ change?** The two derivatives answer it:
+
+$$ dx=2t\,dt\qquad\qquad dy=(3t^2-3)\,dt
+
+For example at $t=1.5$: $dx=3\,dt$ and $dy=3.75\,dt$. With $dt=0.01$ the point goes 0.03 to the right and 0.0375 up. Replace both, and pull $dt$ out of the root:
+
+$$ \int_{-2}^2\sqrt{(2t)^2+(3t^2-3)^2}\;dt=\int_{-2}^2\sqrt{9t^4-14t^2+9}\;dt\approx15.21
+
+Again a computer had to help. The bounds are times now, not places. In general:
+
+$$ \text{length}=\int_a^b\sqrt{x^{\,\prime}(t)^2+y^{\,\prime}(t)^2}\;dt
+
+**One that works by hand.** $x=\frac43t^{3/2}$ and $y=t-\frac12t^2$ from $t=0$ to $t=4$.
+
+- $x^{\,\prime}=2\sqrt t$ and $y^{\,\prime}=1-t$.
+- $x^{\,\prime2}+y^{\,\prime2}=4t+1-2t+t^2=1+2t+t^2=(1+t)^2$. The same trick as with the chain: $-2t$ becomes $+2t$.
+- The length is $\int_0^4(1+t)\,dt=\left[t+\frac12t^2\right]_0^4=4+8=12$.
+
+Is 12 plausible? The point starts at $(0,0)$ and ends at $(10.67,\,-4)$. In a straight line that is 11.39. The path is a bit longer ✓.
+
+@anim um4l2_speed | **Watch it move: the length is an area.** | A point moves along the curve, and the way so far is written down. Next to it is the graph of the speed 1 + t. The area under it is the same number, at the end 12
+
+?? $x=5t$ and $y=12t$ from $t=0$ to $t=3$. Find the length with the integral. Then check it with Pythagoras.
+=> $\int_0^3\sqrt{25+144}\,dt=\int_0^313\,dt=39$. The straight line from $(0,0)$ to $(15,36)$ is $\sqrt{225+1296}=39$ long ✓.
+
+## Step 9. A lamp on a wheel
+
+The root $\sqrt{x^{\,\prime2}+y^{\,\prime2}}$ is the **speed** of the point. So the last formula says: length is speed times time, added up over all tiny pieces of time.
+
+A wheel with radius 1 rolls along a road. A small lamp sits on its edge. At the start the lamp is at the bottom. When the wheel has turned by the angle $t$, the lamp is at
+
+$$ x=t-\sin t,\qquad y=1-\cos t
+
+**How far does the lamp travel during one full turn,** $0\le t\le2\pi$?
+
+1. $x^{\,\prime}=1-\cos t$ and $y^{\,\prime}=\sin t$.
+2. $x^{\,\prime2}+y^{\,\prime2}=1-2\cos t+\cos^2t+\sin^2t=2-2\cos t$.
+3. Use the rule $1-\cos t=2\sin^2\frac t2$ (Calculus 1, 6.15, with half the angle). Then $2-2\cos t=4\sin^2\frac t2$, and the speed is $2\sin\frac t2$.
+4. $\int_0^{2\pi}2\sin\frac t2\,dt=\left[-4\cos\frac t2\right]_0^{2\pi}=4+4=8$.
+
+@fig wheel | A wheel on a road in three positions and the path of the lamp on its edge, a row of arches. One arch is 8 long, the way on the road is 6.28.
+
+The wheel moves $2\pi\approx6.28$ along the road, the lamp exactly 8. A bicycle wheel has a radius of about 0.34 m. So its lamp travels $8\cdot0.34=2.72$ m per turn, while the bicycle travels 2.14 m. Look at the speed too. At the bottom it is 0: the lamp stands still for a moment. At the top it is 2, twice as fast as the bicycle.
+
+@anim um4l2_wheel | **Watch it move: the lamp on the wheel.** | The wheel rolls to the right, and the lamp draws an arch. Two counters show the way of the bicycle and the way of the lamp, at the end 6.28 and 8
+
+!! The integral counts every meter that the point walks. | $(3\cos t,\;3\sin t)$ with $0\le t\le3\pi$ has the length $\int_0^{3\pi}3\,dt=9\pi$. But the circle is only $6\pi$ long. The point went around one and a half times. If you want the length of the curve, choose bounds that visit each place only once.
+
+?? The speed of a point is $2+6t$ from $t=0$ to $t=3$. How long is its path? Is it a straight line?
+=> $\left[2t+3t^2\right]_0^3=33$. Nobody can know whether it is straight. The speed says nothing about the direction.
+
+## Step 10. The short way to write it
+
+Until now each integral showed the whole root. That gets long. So there is a short name: **$ds$ is a tiny step along the curve,** just as $dx$ is a tiny step in the $x$-direction and $dy$ in the $y$-direction.
+
+What about the bounds? As long as no letter is chosen, you can't write numbers. So give the curve a name: “Let $C$ be the ramp $y=\frac12x^2$ from $(0,0)$ to $(4,8)$.” Then put the name below the integral sign:
+
+$$ \text{length of }C=\int_Cds
+
+You read it as “the integral over $C$ of $ds$”. It says only: add up all tiny steps along $C$. That is almost empty. It is a promise: look up what $C$ is, choose a letter, fill in the bounds. The advantage comes later. In lesson 4.3 and in unit 5 there will be other things inside the integral, and a short $ds$ keeps them readable.
+
+| Written | What it says |
 | --- | --- |
-| $\int_Cds$ | add up all the tiny lengths along $C$ |
-| $\int\sqrt{dx^2+dy^2}$ | with Pythagoras |
-| $\int_a^b\left|\vec r^{\,\prime}(t)\right|dt$ | speed times time |
-| $\oint_Cds$ | the same, and $C$ is closed |
+| $\int_Cds$ | add all tiny steps along $C$. Nothing is chosen yet |
+| $\int\sqrt{dx^2+dy^2}$ | the same, with Pythagoras |
+| $\int_a^b\sqrt{1+f^{\,\prime}(x)^2}\,dx$ | the letter $x$ is chosen |
+| $\int_a^b\left|\vec r^{\,\prime}(t)\right|dt$ | the letter $t$ is chosen, see Step 11 |
+| $\oint_Cds$ | $C$ is closed: it ends where it began |
 
-$\int_Cds$ is a promise: “add the lengths, I don't say yet how”. To compute, you must choose a parametrization.
+**One curve, three ways to keep the promise.** For the ramp:
 
-?? What is $\oint_Cds$ if $C$ is a circle with radius 5?
-=> $10\pi$. No integral needed.
+- with $x$: $\int_0^4\sqrt{1+x^2}\,dx$.
+- with $y$: $x=\sqrt{2y}$ and $dx=\frac{dy}{\sqrt{2y}}$, so $\int_0^8\sqrt{\frac1{2y}+1}\,dy$.
+- with a parameter: $(2t,\;2t^2)$ for $0\le t\le2$, so $\int_0^2\sqrt{4+16t^2}\,dt$.
 
-## Step 5. Article 5: with a function
+A computer gives 9.294 for all three. The length belongs to the curve, not to the letter.
 
-$$ \int_Cf\,ds=\int_a^bf\bigl(\vec r(t)\bigr)\left|\vec r^{\,\prime}(t)\right|dt
+?? $C$ is the edge of a rectangle with the sides 3 and 8. What is $\oint_Cds$?
+=> $3+8+3+8=22$. You don't need an integral.
 
-The article's first example is $x+y$ on a quarter circle. Do this one: $f=x^2y$ on $(3\cos t,\,3\sin t)$, $0\le t\le\frac\pi2$.
+## Step 11. $ds$ with vectors
 
-1. $ds=3\,dt$.
-2. $f=9\cos^2t\cdot3\sin t=27\cos^2t\sin t$.
-3. $\int_0^{\pi/2}81\cos^2t\sin t\,dt=81\left[-\frac{\cos^3t}3\right]_0^{\pi/2}=27$.
+In vector language one function describes the whole curve: $\vec r(t)=(x(t),\,y(t))$. Its derivative is $\vec r^{\,\prime}(t)=(x^{\,\prime}(t),\,y^{\,\prime}(t))$. Then
 
-**The average.** Divide by the length, and you get the average value of $f$ along the way: $\frac{27}{3\pi/2}=\frac{18}\pi\approx5.73$. This is often the number that you really want: the average exposure, the average temperature.
+$$ ds=\left|\vec r^{\,\prime}(t)\right|dt
 
-@fig average | A curtain over a straightened curve and a rectangle of the same area. The height of the rectangle is the average.
+**Check it by writing it out.** The length of the vector is a root, and $dt$ goes into the root as $dt^2$:
 
-?? The length of $C$ is 8 and $\int_Cf\,ds=20$. What is the average of $f$ on $C$?
-=> $2.5$.
+$$ \left|\vec r^{\,\prime}(t)\right|dt=\sqrt{x^{\,\prime}(t)^2+y^{\,\prime}(t)^2}\;dt=\sqrt{\bigl(x^{\,\prime}(t)\,dt\bigr)^2+\bigl(y^{\,\prime}(t)\,dt\bigr)^2}=\sqrt{dx^2+dy^2}
 
-## Step 6. Which form do I use?
+**Check it with a picture.** Think of a line for the time. You push $t$ a little to the right, by $dt$. Then the point on the curve moves by the vector $\vec r^{\,\prime}(t)\,dt$. The length of this vector is the size of the step.
 
-- Curve given as $y=f(x)$: $\int\sqrt{1+f'(x)^2}\,dx$.
-- Curve given as $x=g(y)$: $\int\sqrt{1+g'(y)^2}\,dy$.
-- Everything else (circles, loops, space curves): parametrize, $\int|\vec r^{\,\prime}|\,dt$.
-- A straight line or a part of a circle: use geometry for the length.
+@fig nudge | Left: a time line with a small push from t to t + dt. Right: a circle with a step along the tangent. Its tip is a little outside the circle.
 
-?? Which form for the ellipse $\frac{x^2}4+y^2=1$?
-=> Parametrize: $(2\cos t,\,\sin t)$. $\int_0^{2\pi}\sqrt{4\sin^2t+\cos^2t}\,dt$.
+Strictly speaking, this step goes along the **tangent**, and the curve bends away from it. How bad is that? Take the circle $(2\cos t,\;2\sin t)$ and start at $(2,0)$. There $\vec r^{\,\prime}=(0,2)$.
+
+| $dt$ | Step along the tangent | Its tip is off the circle by |
+| --- | --- | --- |
+| 0.5 | 1 | 0.236 |
+| 0.1 | 0.2 | 0.010 |
+| 0.01 | 0.02 | 0.0001 |
+
+A step that is 10 times shorter has an error that is 100 times smaller. You need 10 times as many steps, but all errors together still go to 0. So in an integral the two steps count as the same.
+
+**It works in space too.** There is only one more square under the root. A strand of DNA winds around an axis at a distance of about 1 nanometer. With each full turn it climbs about 3.4 nanometers:
+
+$$ \vec r(t)=\left(\cos t,\;\sin t,\;\tfrac{3.4}{2\pi}\,t\right),\qquad0\le t\le2\pi
+
+$\vec r^{\,\prime}=(-\sin t,\;\cos t,\;0.541)$. Its length is $\sqrt{1+0.293}=1.137$, always the same. So one turn is $2\pi\cdot1.137\approx7.14$ nanometers long. The strand is about twice as long as the piece of DNA is high.
+
+?? $\vec r(t)=(2t,\;3t,\;6t)$ with $0\le t\le2$. Find the length.
+=> $\left|\vec r^{\,\prime}\right|=\sqrt{4+9+36}=7$. The length is 14.
+
+## Step 12. Put the function back
+
+So far you added only the sizes of the steps. Now each step gets a weight. **While you walk along $C$ in tiny steps, look at the value of $f$ where you stand, and multiply the step by it:**
+
+$$ \int_Cf\,ds=\int_a^b\underbrace{f\bigl(\vec r(t)\bigr)}_{\text{value where you stand}}\;\underbrace{\left|\vec r^{\,\prime}(t)\right|dt}_{\text{size of the step}}
+
+This is the line integral of lesson 4.1, the area of a curtain that hangs from the graph of $f$ down to the curve. Now you can read each part:
+
+| Part | The question that it answers |
+| --- | --- |
+| $\vec r(t)$ with $a\le t\le b$ | Where am I at the time $t$? The tip of the arrow $\vec r(t)$ runs along $C$. |
+| $f(\vec r(t))$ | What is the value there? Put $x(t)$ and $y(t)$ into $f(x,y)$. |
+| $\left|\vec r^{\,\prime}(t)\right|dt$ | How large is my step? |
+
+The articles call $f$ a **scalar field**. A scalar is a single number. So the plane is like a field with a number at every place, for example the temperature. Somebody walks along a path and collects these numbers. In lesson 4.3 there will be an arrow at every place instead. That is a **vector field**.
+
+**A ride through dusty air.** Distances are in kilometers. At $(x,y)$ the air has $f=2x+y$ micrograms of fine dust per cubic meter. A cyclist rides on a ring road, a quarter circle with radius 5, from $(5,0)$ to $(0,5)$.
+
+1. The path: $\vec r(t)=(5\cos t,\;5\sin t)$ with $0\le t\le\frac\pi2$.
+2. The step: $\vec r^{\,\prime}=(-5\sin t,\;5\cos t)$, so $ds=5\,dt$. The speed is constant. That makes circles easy.
+3. The value: $f(\vec r(t))=10\cos t+5\sin t$.
+4. The integral:
+
+$$ \int_0^{\pi/2}(10\cos t+5\sin t)\cdot5\,dt=\bigl[50\sin t-25\cos t\bigr]_0^{\pi/2}=50+25=75
+
+What does 75 tell you? By itself not much. Divide it by the length of the ride, $\frac{5\pi}2\approx7.85$ km, and you get the **average** over the way: $\frac{75}{7.85}\approx9.55$ micrograms. It lies between the lowest value, 5, and the highest, about 11.2 ✓. In studies about air pollution, this average is often the number that people want.
+
+@fig road | Left: a map colored by the amount of dust, with the ring road as a quarter circle. Right: the dust along the ride as a curve, and the average 9.55 as a dashed line.
+
+@anim um4l2_road | **Watch it move: collect dust on the way.** | The cyclist rides along the quarter circle. The value of f at this place, the way so far, the sum and the average are written next to it. At the end the sum is 75 and the average 9.55
+
+?? A curve is 8 long, and $\int_Cf\,ds=20$. What is the average of $f$ on the curve?
+=> $\frac{20}8=2.5$.
+
+## Step 13. An example with a changing speed
+
+$C$ is given by $\vec r(t)=\left(\frac12t^2-\ln t,\;2t\right)$ with $1\le t\le2$. The function is $f(x,y)=y^2$. Take a pencil.
+
+1. **The derivative:** $\vec r^{\,\prime}=\left(t-\frac1t,\;2\right)$.
+2. **The speed:** $\left(t-\frac1t\right)^2+2^2=t^2-2+\frac1{t^2}+4=t^2+2+\frac1{t^2}=\left(t+\frac1t\right)^2$. So $ds=\left(t+\frac1t\right)dt$.
+3. **The value:** $f(\vec r(t))=(2t)^2=4t^2$. Only $y$ is needed.
+4. **The integral:** $\int_1^24t^2\left(t+\frac1t\right)dt=\int_1^2(4t^3+4t)\,dt=\bigl[t^4+2t^2\bigr]_1^2=24-3=21$.
+
+**Check it.** The length of $C$ is $\int_1^2\left(t+\frac1t\right)dt=\frac32+\ln2\approx2.19$. So the average of $f$ is $\frac{21}{2.19}\approx9.6$. On the curve $y$ runs from 2 to 4, so $f$ runs from 4 to 16. It fits ✓.
+
+What was hard here? Not the new idea. The three parts were quickly written down. The hard part is the algebra under the root. **How do you see a perfect square?** Look for two squares at the ends. Then the middle must be twice the product of their roots:
+
+| Under the root | Squares at the ends | Middle | Result |
+| --- | --- | --- | --- |
+| $t^2+2+\frac1{t^2}$ | $t$ and $\frac1t$ | $2\cdot t\cdot\frac1t=2$ ✓ | $t+\frac1t$ |
+| $9t^4+6t^2+1$ | $3t^2$ and 1 | $2\cdot3t^2=6t^2$ ✓ | $3t^2+1$ |
+| $t^4+t^2+1$ | $t^2$ and 1 | it should be $2t^2$ ✗ | the root stays |
+| $4t^2+9t^4$ | none, but $t^2$ is in both | | $t\sqrt{4+9t^2}$ |
+
+Tasks are built so that this works. With a curve from real life the root almost always stays, and a computer finishes the work.
+
+?? $f=x$ on $\vec r(t)=\left(t,\;\frac23t^{3/2}\right)$ with $0\le t\le3$. Set up the integral. Then compute it with $u=1+t$.
+=> $\left|\vec r^{\,\prime}\right|=\sqrt{1+t}$. $\int_0^3t\sqrt{1+t}\,dt=\int_1^4(u-1)\sqrt u\,du=\left[\frac25u^{5/2}-\frac23u^{3/2}\right]_1^4=\frac{62}5-\frac{14}3=\frac{116}{15}\approx7.73$.
+
+## Step 14. The same sum in machine learning
+
+During training the weights of a model move in small steps. With two weights, the model is a point in a plane. With a million weights it is a point in a space with a million directions. Its path is a chain of straight lines, just as in Step 1. So its length is a sum of roots.
+
+| Training step | $\Delta w_1$ | $\Delta w_2$ | Length of the step |
+| --- | --- | --- | --- |
+| 1 | 0.7 | $-2.4$ | 2.5 |
+| 2 | 0.5 | 1.2 | 1.3 |
+| 3 | 0.9 | $-1.2$ | 1.5 |
+| 4 | 0.6 | 0.8 | 1.0 |
+| 5 | 0.3 | $-0.4$ | 0.5 |
+
+The path is 6.8 long. But from the start to the end the weights moved only 3 to the right and 2 down. That is $\sqrt{9+4}\approx3.61$ in a straight line.
+
+@fig winding | A zigzag path of five steps from the start to the end, and a dashed straight line between both. The path is 6.8 long, the line 3.61.
+
+The path is almost twice as long as the straight way. This ratio tells how much the training runs back and forth. A large ratio can mean that the learning rate is too large, so that the weights jump from one side of a valley to the other (lesson 3.4). In a million dimensions nothing changes, except that a million squares stand under the root.
+
+?? The weights take the step $(3,\;4)$ and then the step $(-3,\;-4)$. How long is the path? How far is the end from the start?
+=> $5+5=10$. The distance is 0. A path can be long and lead nowhere.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| basic form | $ds=\sqrt{dx^2+dy^2}$ |
-| graph $y=f(x)$ | $\sqrt{1+f'(x)^2}\,dx$ |
-| moving point | $\left|\vec r^{\,\prime}(t)\right|dt$ |
-| trick | look for a perfect square under the root |
+| tiny step along a curve | $ds=\sqrt{dx^2+dy^2}$ |
+| graph $y=f(x)$ | $ds=\sqrt{1+f^{\,\prime}(x)^2}\;dx$, bounds are $x$-values |
+| graph $x=g(y)$ | $ds=\sqrt{g^{\,\prime}(y)^2+1}\;dy$, bounds are $y$-values |
+| moving point | $ds=\left|\vec r^{\,\prime}(t)\right|dt$, bounds are times |
+| circle with radius $R$ | $ds=R\,d\theta$ |
+| length of $C$ | $\int_Cds$ |
+| line integral of $f$ | $\int_Cf\,ds=\int_a^bf(\vec r(t))\left|\vec r^{\,\prime}(t)\right|dt$ |
 | average of $f$ on $C$ | $\int_Cf\,ds$ divided by the length |
+| nice tasks | a perfect square under the root |
+| all other tasks | set up, then use a computer |
 
 ## Check yourself
 
-1. Estimate the length of $y=x^3$ from $x=0$ to $x=2$ with two pieces.
-=> $(0,0),(1,1),(2,8)$: $\sqrt2+\sqrt{50}\approx8.49$.
+1. Estimate the length of $y=x^3$ from $x=0$ to $x=2$ with two lines and a corner at $x=1$.
+=> $(0,0)$, $(1,1)$, $(2,8)$: $\sqrt2+\sqrt{50}\approx8.49$. (The exact length is about 8.63.)
 
-2. Find the length of $y=2x^{3/2}$ from $0$ to $1$.
-=> $f'=3\sqrt x$. $\int_0^1\sqrt{1+9x}\,dx=\frac2{27}\left(10^{3/2}-1\right)\approx2.27$.
+2. Why is every estimate with straight lines too small, and never too large?
+=> Between two points on the curve, the straight line is the shortest way. The curve is at least as long.
 
-3. Set up the length of $y=\ln x$ from $1$ to $5$.
-=> $\int_1^5\sqrt{1+\frac1{x^2}}\,dx$.
+3. $y=5x-2$. Write $dy$ and $ds$ with $dx$.
+=> $dy=5\,dx$. $ds=\sqrt{1+25}\,dx=\sqrt{26}\,dx$.
 
-4. Set up the length of $x=y^2+1$ from $y=0$ to $y=3$.
-=> $\int_0^3\sqrt{1+4y^2}\,dy$.
+4. Find the length of $y=2x^{3/2}$ from $0$ to $1$.
+=> The slope is $3\sqrt x$. $\int_0^1\sqrt{1+9x}\,dx=\frac2{27}\left(10^{3/2}-1\right)\approx2.27$.
 
-5. Find the length of $x=t^3$, $y=\frac32t^2$ from $t=0$ to $t=1$.
-=> $x'=3t^2$, $y'=3t$. $\int_0^13t\sqrt{t^2+1}\,dt=\left[(t^2+1)^{3/2}\right]_0^1=2\sqrt2-1\approx1.83$.
+5. Find the length of $y=\frac14x^2-\frac12\ln x$ from 1 to 3. Look for a perfect square.
+=> $f^{\,\prime}=\frac x2-\frac1{2x}$. $1+f^{\,\prime2}=\frac{x^2}4+\frac12+\frac1{4x^2}=\left(\frac x2+\frac1{2x}\right)^2$. $\left[\frac{x^2}4+\frac12\ln x\right]_1^3=2+\frac12\ln3\approx2.55$.
 
-6. Find the length of $x=e^t\cos t$, $y=e^t\sin t$ from $0$ to $\pi$.
-=> $x'^2+y'^2=2e^{2t}$. $\int_0^\pi\sqrt2\,e^t\,dt=\sqrt2\,(e^\pi-1)\approx31.3$.
+6. **Which one** is the length of $y=g(x)$ from 2 to 7? (A) $\int_2^7\sqrt{1+g(x)^2}\,dx$. (B) $\int_2^7\sqrt{1+g^{\,\prime}(x)}\,dx$. (C) $\int_2^7\sqrt{1+g^{\,\prime}(x)^2}\,dx$. (D) $\int_2^7\sqrt{x^2+g^{\,\prime}(x)^2}\,dx$.
+=> (C). The 1 comes from $dx^2$, the square from $dy^2$.
 
-7. Which straight line would you compare question 5 with?
-=> From $(0,0)$ to $(1,\,1.5)$: about 1.80. The curve is a bit longer.
+7. Set up the length of $x=y^3$ from $y=-1$ to $y=2$.
+=> $dx=3y^2\,dy$. $\int_{-1}^2\sqrt{9y^4+1}\;dy$.
 
-8. $f=y^2$ on $(2\cos t,\,2\sin t)$, $0\le t\le2\pi$. Compute $\int_Cf\,ds$. ($\int_0^{2\pi}\sin^2t\,dt=\pi$.)
-=> $\int4\sin^2t\cdot2\,dt=8\pi$.
+8. The curve $y=\pm\sqrt{3x}$ for $0\le x\le12$ opens to the right. Set up one single integral for its length.
+=> $x=\frac13y^2$, $dx=\frac23y\,dy$. $x=12$ means $y=\pm6$. $\int_{-6}^6\sqrt{\frac49y^2+1}\;dy$.
 
-9. Find the average of $f$ in question 8.
-=> $8\pi/4\pi=2$.
+9. A quarter of the circle with radius 6 goes from $(0,6)$ to $(6,0)$. Set up the length with $x$. Then find the value without an integral.
+=> $\int_0^6\frac6{\sqrt{36-x^2}}\,dx$. It is a quarter of $12\pi$, so $3\pi\approx9.42$.
 
-10. The speed of a point is $3+2t$ from $t=0$ to $t=4$. How long is its path?
-=> $\left[3t+t^2\right]_0^4=28$.
+10. In question 9 you put in $x=6\sin\theta$. What are $dx$ and the new bounds, and what is left of the integral?
+=> $dx=6\cos\theta\,d\theta$, from 0 to $\frac\pi2$. $\int_0^{\pi/2}6\,d\theta=3\pi$.
 
-11. Is the path in question 10 a straight line?
-=> You can't know. The speed says nothing about the direction.
+11. Find the length of $x=3t^2$, $y=2t^3$ from $t=0$ to $t=1$.
+=> $x^{\,\prime}=6t$, $y^{\,\prime}=6t^2$. $\int_0^16t\sqrt{1+t^2}\,dt=\left[2(1+t^2)^{3/2}\right]_0^1=4\sqrt2-2\approx3.66$.
 
-12. Choose all that equal the length of $y=x^2$ from $0$ to $1$. (a) $\int_0^1\sqrt{1+4x^2}\,dx$. (b) $\int_0^1x^2\,dx$. (c) $\int_0^1\sqrt{4t^2+1}\,dt$. (d) $\sqrt2$.
-=> (a) and (c). (b) is the area under the curve, (d) the straight distance.
+12. Find the length of $x=e^t\cos t$, $y=e^t\sin t$ from $0$ to $\pi$.
+=> $x^{\,\prime}=e^t(\cos t-\sin t)$, $y^{\,\prime}=e^t(\sin t+\cos t)$. The sum of the squares is $2e^{2t}$. $\int_0^\pi\sqrt2\,e^t\,dt=\sqrt2\,(e^\pi-1)\approx31.3$.
 
-13. Find the mistake. “$\sqrt{1+4x^2}=1+2x$.”
-=> A root of a sum can't be split. $(1+2x)^2=1+4x+4x^2$.
+13. Find the length of $\vec r(t)=\left(t,\;t^2,\;\frac23t^3\right)$ for $0\le t\le3$.
+=> $\left|\vec r^{\,\prime}\right|=\sqrt{1+4t^2+4t^4}=1+2t^2$. $\int_0^3(1+2t^2)\,dt=3+18=21$.
 
-14. Find the mistake. “The length of $y=5$ from 0 to 3: $\int_0^3\sqrt{1+25}\,dx$.”
-=> $f'=0$, not 5. $\int_0^31\,dx=3$.
+14. Say in one sentence what $\int_Cds$ means, and what you have to do before you can calculate it.
+=> Add up all tiny steps along $C$. Then look up what $C$ is, choose a letter, write $ds$ with it and fill in the bounds.
 
-15. **Mixed review (unit 2, lesson 6).** What does the curvature need that the length doesn't?
-=> The second derivative. Length only needs the speed.
+15. $f=y^2$ on the circle $(2\cos t,\;2\sin t)$, $0\le t\le2\pi$. Find $\int_Cf\,ds$ and the average of $f$.
+=> $\int_0^{2\pi}4\sin^2t\cdot2\,dt=8\pi$. The average is $\frac{8\pi}{4\pi}=2$.
 
-**Ready for the articles?** Five articles: **Arc length of function graphs, introduction**, **Arc length of function graphs, examples**, **Arc length of parametric curves**, **Notation for integrating along a curve** and **Line integrals in a scalar field**. If you did Calculus 1 or 2 recently, the first two are quick.
+16. $f=6x$ on the parabola $\vec r(t)=(t,\;t^2)$, $0\le t\le1$. Find $\int_Cf\,ds$.
+=> $\int_0^16t\sqrt{1+4t^2}\,dt=\left[\frac12(1+4t^2)^{3/2}\right]_0^1=\frac{5\sqrt5-1}2\approx5.09$.
+
+17. **Choose all** that equal the length of $y=x^2$ from 0 to 1. (A) $\int_0^1\sqrt{1+4x^2}\,dx$. (B) $\int_0^1x^2\,dx$. (C) $\int_0^1\sqrt{4t^2+1}\,dt$. (D) $\int_0^1\sqrt{\frac1{4y}+1}\,dy$. (E) $\sqrt2$.
+=> (A), (C) and (D). (B) is the area under the curve. (E) is the straight distance.
+
+18. **Find the mistake.** “$\sqrt{1+4x^2}=1+2x$.”
+=> The root of a sum can't be split. $(1+2x)^2=1+4x+4x^2$, not $1+4x^2$.
+
+19. **Find the mistake.** “The curve $x=y^2+1$ goes from $(1,0)$ to $(10,3)$. Its length is $\int_1^{10}\sqrt{4y^2+1}\,dy$.”
+=> The letter is $y$, so the bounds must be $y$-values: $\int_0^3\sqrt{4y^2+1}\,dy$.
+
+20. **Find the mistake.** “$(\cos t,\;\sin t)$ with $0\le t\le4\pi$ has the length $4\pi$. So the unit circle is $4\pi$ long.”
+=> The point goes around twice. The circle is $2\pi$ long.
+
+21. **Find the mistake.** “On $\vec r(t)=(3t,\;4t)$, $ds=3\,dt+4\,dt=7\,dt$.”
+=> The two sides are not added. It is the long side of the triangle: $\sqrt{9+16}\,dt=5\,dt$.
+
+22. **Mixed review (lesson 2.6).** What does the curvature need that the length doesn't?
+=> The second derivative, so how the direction changes. The length only needs the speed.
+
+23. **Mixed review (lesson 3.1).** $z=x^2y$. You stand at $(1,2)$ and step $dx=0.1$, $dy=0.2$. About how much does $z$ change?
+=> $dz=2xy\,dx+x^2\,dy=4\cdot0.1+1\cdot0.2=0.6$. The derivative ties tiny steps together, here three of them.
+
+**Ready for the articles?** Five articles: **Arc length of function graphs, introduction** measures a parabola. **Arc length of function graphs, examples** has a half circle, a sine curve and a parabola that opens to the right. **Arc length of parametric curves** has two loops, the second one with a perfect square. **Notation for integrating along a curve** explains $ds$, $C$ and $\vec r^{\,\prime}(t)$. **Line integrals in a scalar field** has two examples. The second one ends with such long numbers that the article itself reaches for a calculator. If you know arc length from Calculus 2, the first two are quick.

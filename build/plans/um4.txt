@@ -3,85 +3,85 @@ use: Expected values, normal distributions with two variables, and densities und
 care: Most of the work is the set-up. Sketch the region, write down the bounds, and only then integrate. For machine learning lessons 5, 6 and 8 matter most. The surfaces at the end may go quickly.
 @m4-1
 can: set up a line integral over a curve | calculate it | say why the direction doesn't matter
-need: m2-4: speed | Calculus 1, unit 6: definite integrals
-go: O S1 V1 S2 S3 V2 / S4 P1 S5 V3* V4* S6 C
+need: m2-4: speed | c6-12: definite integrals | c6-13: substitution
+go: O S1 V1 S2* S3 S4 S5 S6 V2 / S7 V3 V4 S8 S9 P1 S10 S11* S12* C
 slip: Don't forget the factor ds. It is the speed times dt.
-done: you explain the integral as the area of a curtain.
+done: you explain the integral as the area of a wall.
 @m4-2
-can: find the length of a curve in three forms | choose the form that fits | read the notation with C, ds and vector r
-need: m4-1: ds | Calculus 1, unit 6: substitution
-go: O S1 P1 S2 P2 S3 P3 / S4 P4 S5 P5 S6 C
-slip: √(a² + b²) is not a + b.
-done: you set up the length of y = x² from 0 to 1 without a look at the formula.
+can: find the length of a curve with ds in three forms (x, y or time) | choose the letter that fits the way you walk | read the notation with C, ds and vector r | compute a line integral over a scalar field and an average along a path
+need: m4-1: ds and the curtain | m2-4: the derivative of a position vector | Calculus 1, unit 6: substitution
+go: O S1 S2 S3 P1 S4 S5 S6 S7 P2 / S8 S9* P3 S10 S11 P4 S12 S13 P5 S14* C
+slip: √(a² + b²) is not a + b. And the bounds belong to the letter that stays.
+done: you set up the length of y = x² from 0 to 1 with x and with y, without a look at the formula.
 @m4-3
-can: calculate work along a path | test whether a field is a gradient | find a potential and use only the ends
-need: m1-2: dot product | m2-2: gradient | m2-10: curl
-go: O S1 V1 S2 V2 P1 S3 S4 V3 V4* / S5 V6 V5* V7 S6 P3 / S7 P4 S8 P2 V8 V9* C
-slip: Put the curve into the field before you take the dot product.
+can: calculate the work of a field along a path | say what happens when you walk backward, for scalar functions and for fields | test whether a field is a gradient | find a potential and use only the ends
+need: m1-2: dot product | m2-2: gradient | m2-5: the multivariable chain rule | m4-2: tiny steps along a curve
+go: O S1 S2 V1 S3 S4 S5 P1 S6 V2 S7 S8 V3 S9 V4* V5* / S10 V6 S11 V7 P2 S12 P3 S13 P4 S14 V8 V9* S15* C
+slip: Put the curve into the field before you take the dot product. No square root.
 done: you calculate one integral both ways, along the path and with the potential.
 @m4-4
-can: calculate flux across a curve in the plane | build a normal | name four sentences that say “conservative”
-need: m4-3: line integrals in fields
-go: O S1 P1 S2 P2 S3 P3 / S4 S5 P4 S6 P5 C
-slip: Along the curve is circulation, across the curve is flux.
-done: you say circulation and flux of (x, y) around a circle without calculating.
+can: read a line integral in a field piece by piece | explain why conservative means four things at once | build a unit normal vector | calculate the flux across a curve in the plane
+need: m4-3: line integrals in fields | m4-1: the tiny length ds | m2-2: the gradient
+go: O S1 S2 P1 S3 S4 P2 S5 S6 S7* S8 P3 / S9 S10 S11 P4 S12 P5 S13 S14 C
+slip: Along the curve you dot with the step. Across the curve you dot with the normal, and the outward normal of a counterclockwise walk is (y′, −x′).
+done: you say circulation and flux of (x, y) and of (−y, x) around a circle without calculating.
 @m4-5
-can: calculate a double integral | find the bounds of a region | switch the order
+can: calculate a double integral as slices and as columns | find the bounds of a region with both arrows | switch the order | write a mass, a number of people or a probability as a double integral
 need: Calculus 1, unit 6: definite integrals | m2-1: one letter stands still
-go: O S1 V1 S2 V2 P1 S3 S4 / S5 V3 V4 V5* P2 P3 / S6 V6 P4 S7 C
-slip: The outer bounds are always numbers.
+go: O S1 V1 S2 S3 V2 S4 S5 P1 S6 V3 S7 V4 / S8 V5 S9 V6* S10 P3 S11 P2 S12 S13 P4 S14 C
+slip: The outer bounds are always numbers. And to switch the order, draw the region and read it again.
 done: you sketch a region, write it in both orders and get the same value.
 @m4-6
-can: use a double integral for mass and averages | switch to polar coordinates | explain where the factor r comes from
-need: m4-5: double integrals | precalculus unit 4: polar coordinates
-go: O S1 P1 P3 S2 P2 / S3 S4 V1 S5 P4 S6 S7 C
+can: read a double integral as value times tiny area | find a mass, an average and a center of mass | switch between x, y and r, θ | explain where the factor r comes from and use it for disks, rings and the bell curve
+need: m4-5: double integrals | Precalculus, unit 3: polar form
+go: O S1 S2* P1 S3 S4 P2 S5 S6 S7 P3 / S8 V1 S9 S10 S11 S12 P4 S13 S14 C
 slip: dA is r dr dθ, not dr dθ.
 done: you explain why the bell curve in two variables can be integrated and in one variable needs a trick.
 @m4-7
-can: calculate a triple integral | find the bounds of a body | say what density times dV adds up to
-need: m4-5: bounds of a double integral
-go: O S1 V1 S2 V2 S3 P1 / S4 V3 S5 S6 P2 C
-slip: The inner bounds may contain both other letters, the outer ones none.
-done: you set up the volume of a pyramid with one corner at the origin.
+can: calculate a triple integral with numbers or letters as bounds | say what density times dV adds up to, and what each round gives | find the bounds of a body from its stick and its shadow, also in another order
+need: m4-5: double integrals and bounds with letters | m4-6: polar coordinates and dA | m1-4: planes
+go: O S1 V1 S2 S3 V2 S4 S5 P1 / S6 S7 V3 S8* S9 S10 S11* S12* S13* S14 P2 C
+slip: Letters in the wrong bound. The inner bounds may contain both other letters, the middle ones only the outer letter, the outer ones none.
+done: you set up the volume of a pyramid in the corner of the axes in two orders, and both give the same number.
 @m4-8
-can: change the letters in an integral | calculate the area factor | use it for a density
-need: m2-13: Jacobian determinant | m4-5: double integrals
-go: O S1 S2 P1 S3 S4 S5 / P2 S6 S7 C
-slip: The factor is the absolute value of the determinant, for the map from the new letters to the old ones.
-done: you say what happens to a density when all lengths are doubled.
+can: rewrite a curve, a function and a tiny area in new letters | calculate the area factor and decide about its sign | choose new letters so that a region or a function becomes simple | say what a map does to a probability density
+need: m2-13: Jacobian determinant | m4-5: double integrals | m4-6: polar coordinates | c6-13: u-substitution
+go: O S1 S2 S3 S4 S5 P1 / S6 S7 S8 S9 P2 S10 S11* S12* S13* S14 C
+slip: The factor is the size of the determinant for the map from the new letters to the old ones. If you derive the other way around, turn it over.
+done: you change an integral over a parallelogram to one over a square, with the right factor, and you check it with the area.
 @m4-9
-can: choose polar, cylindrical or spherical coordinates | write the bounds | use the right factor
-need: m4-6: polar coordinates | m4-7: triple integrals
-go: O S1 S2 P1 S3 P2 / S4 S5 P3 S6 P4 S7 C
-slip: In spherical coordinates the factor is ρ² sin φ.
-done: you find the volume of a ball with three bounds that are numbers.
+can: read polar bounds from a picture and between two polar curves | write points and bodies in cylindrical and spherical coordinates | build both factors from the three edges of a tiny block | choose the coordinates that make the bounds simple
+need: m4-6: polar coordinates | m4-7: triple integrals | m4-8: the stretching factor
+go: O S1 S2 S3 P1 S4 S5 S6 S7 P2 S8* / S9 S10 S11 S12 P3 S13 P4 S14* C
+slip: The factor. In cylindrical coordinates it is r, in spherical ones ρ² sin φ. Without it, far pieces count as little as near ones.
+done: you set up the volume of a ball in cylindrical and in spherical coordinates and get the same number.
 @m4-10
-can: name four surfaces from their formulas | build the doughnut | find the normal vector of a surface
-need: m2-7: tangent arrows | m1-2: cross product
-go: O S1 V1 S2 V2* S3 V3 S4 S5 C
-slip: Turn the order of the cross product around and the normal points to the other side.
-done: you find the normal of (s, t, s² + t) and say on which side it points.
+can: read a surface as a flat sheet that is placed in space | build the formula of a ring and of anything that was turned around an axis | find both arrows, the factor for tiny areas and a normal vector
+need: m1-6: surfaces from two parameters | m2-7: tangent arrows | m1-2: cross product | m2-4: derivative of a position vector
+go: O S1 S2 S3 S4* V1 S5 S6 V2 S7 / S8 S9 V3 S10 S11 S12 S13* C
+slip: b ends in the middle of the tube, not at the hole. And all of b + a cos s is turned, not only b.
+done: you write down the ring with b = 5 and a = 2, find both arrows, and say why a patch at the outer rim is larger than one at the hole.
 @m4-11
-can: calculate the area element of a surface | find a surface area | integrate a function over a surface
-need: m4-10: normal vector of a surface
-go: O S1 V1 S2 P1 S3 P2 / S4 V2 V3* V4* S5 V5 V6* V7* / S6 V8 V9 V10* V11* V12* V13* C
-slip: First the cross product, then its length. The length comes with a square root.
-done: you find the area of a plane piece over the unit square and check it with a drawing.
+can: find the arrow and the factor of a sphere, a cylinder and a plane | find the area of a surface | integrate a function over a sphere, a graph and a body with several sides | see when symmetry saves you the integral
+need: m4-10: address of a surface and its two arrows | m1-2: cross product | m4-9: spherical coordinates | m4-6: polar coordinates
+go: O S1 S2 S3 V1 S4 S5 P1 S6 V2 V3 V4 S7 S8 P2 / S9 S10 S11 V5 V6 V7 S12 V8 V9 S13 V10 V11 S14 V12 V13 S15 S16* C
+slip: First the cross product, then its length. Square each component before you add, and take the area of the sheet, not of the shadow.
+done: you find the area of the cone z = r up to the height 1 with an address and two arrows, and you get the root of 2 times pi.
 @m4-12
-can: go the five steps of a surface integral | use the shortcut for graphs | check the size of the result
-need: m4-11: area element
-go: O S1 P1 S2 P2 / S3 S4 P3 S5 S6 P4 C
-slip: Estimate first. A surface can't be smaller than its shadow.
-done: you name the five steps without looking.
+can: chop, measure and add for any address | find the tiny area without a cross product when the two arrows form a right angle | add up a function over a sphere, step by step
+need: m4-11: tiny area and surface integral | m4-9: angles on a sphere | m1-2: cross product
+go: O S1 S2 S3 S4 S5 S6 P1 S7 P2 S8* / S9 S10 P3 S11 S12 S13 P4 S14 S15* S16* C
+slip: “Length times length” needs a right angle between the two arrows. Compute their dot product first.
+done: you set up the area of the ring with b = 5 and a = 2 without looking.
 @m4-13
-can: explain flux through a surface | build the normal | say why the two lengths cancel
-need: m4-11: area element | m4-4: flux in the plane
-go: O S1 V1 S2 S3 V2 S4 V3 S5 C
-slip: A field along the surface has flux 0, however strong it is.
-done: you say the flux of (0, 0, 3) through a level square with side 2.
+can: say what a flux through a surface means, with its units and its sign | build the unit normal of a surface | calculate a flux without a square root
+need: m4-11: tiny area and surface integral | m4-4: flux in the plane | m4-10: cross product of the two tangent arrows
+go: O S1~ S2 S3 S4 S5 S6 V1 / S7 S8 S9 V2* S10 S11 V3 S12 S13 C
+slip: A strong flow along the surface has the flux 0. Only the part along the normal counts.
+done: you say the flux of (0, 0, 3) through a level square with side 2, and through a tent over the same square.
 @m4-14
-can: choose the side of a surface | calculate a flux in steps | say what a flux through a closed surface means
-need: m4-13: flux in space
-go: O S1 P1 S2 S3 P2 / S4 P3 S5 S6 C
-slip: On a closed surface the normal points outward, so at the bottom it points down.
-done: you say which of the integrals of this unit give a number for a curve, a region, a body and a surface.
+can: build the unit normal of a surface and choose its side | explain why the flux out of a closed surface is out minus in | calculate a whole flux integral, from the address to the number
+need: m4-13: flux in space | m4-12: the same steps for a function on a surface | m4-6: integrals over a disk in polar coordinates | m2-9: divergence
+go: O S1 S2 S3 P1 S4 S5 S6 S7 P2 / S8 S9 S10 S11 P3 S12~ S13~ S14 C
+slip: On a closed surface the normal points outward. So on the floor of a dome it points down.
+done: you say for a curve, a region, a body and a surface which integrals this unit has, and which of them need a direction or a side.

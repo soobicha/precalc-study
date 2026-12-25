@@ -1,9 +1,11 @@
 Calculus 3, unit 4, lesson 8 from scratch: change of variables
-In one dimension you know this as u-substitution. In two dimensions the new letters come with a new grid, and every small square of that grid is stretched. The stretching factor is a determinant.
+In one dimension you know this as u-substitution. In two dimensions the new letters come with a new grid, and every small square of that grid is stretched. How much? The answer is a determinant. Khan Academy has two practice sets here, but no video and no article. So this guide explains everything from the beginning.
 
-The one idea behind the whole lesson: **replace $x$ and $y$ everywhere by the new letters, and multiply by the factor that says how much the new grid stretches areas: $|\det J|$.**
+The one idea behind the whole lesson: **replace $x$ and $y$ everywhere by the new letters, and multiply by the factor that says how much the new grid stretches areas: $dx\,dy=|\det J|\,du\,dv$.**
 
-**Where you will use this.** Many generative models in machine learning turn simple random numbers into pictures by a chain of such maps. To know the probability of a picture you need exactly this factor. The $r$ in $r\,dr\,d\theta$ is the same factor, too.
+**Where you will use this.** The $r$ in $r\,dr\,d\theta$ is such a factor. The formula of the normal distribution with two correlated values contains one. And many generative models in machine learning turn simple random numbers into pictures by a chain of such maps. To know the probability of a picture, they need exactly this factor.
+
+**A good place to stop.** After Step 5. Steps 1 to 5 are about curves and functions in new letters (first practice set). Steps 6 to 9 are about the factor (second practice set). Steps 10 to 14 show what it is good for.
 
 @fig grids | Left: the square grid of u and v with one colored square. Right: the same grid in the xy-plane, now slanted. The colored square became a parallelogram.
 
@@ -18,178 +20,431 @@ The one idea behind the whole lesson: **replace $x$ and $y$ everywhere by the ne
 (d) Simplify $\sqrt{\cos^2\theta}$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) 6. Every area becomes 6 times as large. See Precalculus 7.7 and lesson 2.13.
+=> (a) 6. Every area becomes 6 times as large. See lesson 2.13.
 => (b) $2uv$ and $u^2$. See lesson 2.1.
 => (c) $\int_1^2u^3\,du=\frac{15}4$. See Calculus 1, 6.13.
 => (d) $|\cos\theta|$. A root is never negative.
 
-## Step 1. A map with two inputs
+## Step 1. One letter first: a rubber band
+
+You know how to substitute. In $\int_0^9\sqrt x\,dx$ put $x=u^2$. Then $dx=2u\,du$, and the bounds 0 and 9 become 0 and 3:
+
+$$ \int_0^9\sqrt x\,dx=\int_0^3u\cdot2u\,du=\left[\tfrac23u^3\right]_0^3=18
+
+But what does $2u$ mean? Think of a rubber band that lies from $u=0$ to $u=3$. Cut marks into it, so that you get 6 pieces of the length $0.5$. Now the rule $x=u^2$ pulls it to the length 9. The marks move, and the pieces are no longer equal:
+
+| Piece of $u$ | Its place on $x$ | New length | New length divided by old |
+| --- | --- | --- | --- |
+| 0 to 0.5 | 0 to 0.25 | 0.25 | 0.5 |
+| 1 to 1.5 | 1 to 2.25 | 1.25 | 2.5 |
+| 2.5 to 3 | 6.25 to 9 | 2.75 | 5.5 |
+
+Look at the last column. It is always $2u$, taken in the middle of the piece. So **$\frac{dx}{du}$ is a stretching factor.** A piece $du$ of the old band becomes a piece $\frac{dx}{du}\,du$ of the new one.
+
+@anim um4l8_band | **Watch it move: a band is stretched.** | A rubber band from 0 to 3 is pulled by the rule x = u². The pieces near 0 get shorter, the pieces at the end get much longer. The factor is 2u
+
+That is the whole idea of this lesson. In two dimensions there are areas instead of lengths. The rest is the same.
+
+?? With $x=5u$: how long is the new piece that belongs to $du=0.1$?
+=> $0.5$. The factor is 5 everywhere.
+
+## Step 2. Two letters in, two letters out
+
+Now you have two rules:
 
 $$ x=X_1(u,v),\qquad y=X_2(u,v)
 
-For each pair $(u,v)$ you get a point $(x,y)$. The names $X_1$ and $X_2$ are only a way of saying “the rule for $x$” and “the rule for $y$”.
+The practice sets write it like this. $X_1$ is only a name for “the rule for $x$”, and $X_2$ for “the rule for $y$”. For each pair $(u,v)$ you get one point $(x,y)$. The region where $(u,v)$ lives is called $R$. The region where $(x,y)$ lives is called $D$. So the rules carry $R$ onto $D$.
 
-**Example.** $x=2u+v$, $y=u-v$. The point $(u,v)=(1,0)$ goes to $(2,1)$, the point $(0,1)$ goes to $(1,-1)$.
+**Example.** $x=2u+v$, $y=u-v$.
 
-?? Where does $(u,v)=(1,1)$ go in the example?
-=> To $(3,0)$, the sum of the two.
+| $(u,v)$ | $(x,y)$ |
+| --- | --- |
+| $(0,0)$ | $(0,0)$ |
+| $(1,0)$ | $(2,1)$ |
+| $(0,1)$ | $(1,-1)$ |
+| $(1,1)$ | $(3,0)$ |
 
-## Step 2. A curve in new letters
+These are the four corners of the orange square in Figure 1. It has become a parallelogram.
+
+**What to change in an integral?** An integral $\iint_Df(x,y)\,dx\,dy$ has three places where $x$ and $y$ stand:
+
+1. the **region** $D$, so the curves at its edge (Step 3),
+2. the **function** $f$ (Steps 4 and 5),
+3. the **tiny area** $dx\,dy$ (Steps 6 to 8).
+
+Miss one of them, and the result is wrong.
+
+?? With $x=u+3v$ and $y=2v$: which point $(x,y)$ belongs to $(u,v)=(1,2)$? And which $(u,v)$ belongs to $(x,y)=(5,2)$?
+=> $(7,4)$. For the other direction: $2v=2$, so $v=1$, and $u=5-3=2$.
+
+## Step 3. A curve in new letters
 
 Put in the rules for $x$ and $y$ and tidy up. That is all.
 
-**A line.** $y=3x-2$ with $x=\frac u2+\frac v3$, $y=\frac u2-v$:
+**A line.** The line $y=3x-2$, with $x=\frac u2+\frac v3$ and $y=\frac u2-v$. Put both in:
 
-$\frac u2-v=\frac{3u}2+v-2$, so $0=u+2v-2$, or $u+2v=2$.
+$$ \frac u2-v=3\left(\frac u2+\frac v3\right)-2=\frac{3u}2+v-2
+
+Bring the letters to one side: $2=u+2v$. So the curve is $u+2v=2$, again a line.
+
+@fig curve | Left: the line y = 3x − 2 in the xy-plane with two marked points. Right: the same line in the uv-plane, u + 2v = 2, with the two points that belong to them.
+
+**Check it with a point.** $(u,v)=(2,0)$ is on $u+2v=2$. The rules give $x=1$, $y=1$. And $3\cdot1-2=1$ ✓. One such test finds nearly every slip.
 
 **A parabola.** $y^2=6x$ with $x=\frac u3+\frac v6$, $y=\frac v2$:
 
-$\frac{v^2}4=2u+v$, so $v^2=8u+4v$.
+$$ \frac{v^2}4=6\left(\frac u3+\frac v6\right)=2u+v
+
+Multiply by 4: $v^2=8u+4v$. The practice set asks you to choose from four such equations. They can look different from yours although they are the same: $2v^2=16u+8v$ is also right. So multiply all fractions away before you compare.
 
 !! Use parentheses. | In $3x$ the 3 multiplies **both** parts of $x$. Forgotten parentheses are the usual reason why no answer fits.
 
 ?? $x+y=6$ with $x=u-2v$, $y=3u+v$.
-=> $4u-v=6$.
+=> $u-2v+3u+v=6$, so $4u-v=6$.
 
-## Step 3. A function in new letters
+?? $y^2=4x$ with $x=\frac u2+\frac v8$, $y=\frac v3$.
+=> $\frac{v^2}9=2u+\frac v2$. Multiply by 18: $2v^2=36u+9v$.
 
-**Linear.** $f=4x-2y$ with $x=\frac u4+v$, $y=\frac u6-\frac v2$: $f=u+4v-\frac u3+v=\frac{2u}3+5v$.
+## Step 4. A function in new letters
 
-**Squares.** $f=x^2-y^2$ with $x=u+v$, $y=u-v$. Think first: $x^2-y^2=(x+y)(x-y)=2u\cdot2v=4uv$.
+The same thing with $f$. You get a new formula for the same heights.
 
-**Polar.** Look for $x^2+y^2$ first. It becomes $r^2$.
+**Linear.** $f=4x-2y$ with $x=\frac u4+v$, $y=\frac u6-\frac v2$:
 
-- $f=x^2y+y^3=y\,(x^2+y^2)=r\sin\theta\cdot r^2=r^3\sin\theta$.
-- $f=\sqrt{x^2+y^2}\,\sqrt{1-\frac{x^2}{x^2+y^2}}$. Inside: $\frac{x^2}{x^2+y^2}=\cos^2\theta$. So $f=r\sqrt{1-\cos^2\theta}=r\,|\sin\theta|$.
+$$ f=4\left(\frac u4+v\right)-2\left(\frac u6-\frac v2\right)=u+4v-\frac u3+v=\frac{2u}3+5v
 
-?? $f=\dfrac{xy}{x^2+y^2}$ in polar coordinates.
-=> $\dfrac{r^2\cos\theta\sin\theta}{r^2}=\cos\theta\sin\theta$. It doesn't depend on $r$.
+Mind the last sign: $-2\cdot\left(-\frac v2\right)=+v$.
 
-## Step 4. The area factor
+**Squares.** $f=x^2-y^2$ with $x=u+v$, $y=u-v$. You could multiply out. But look first: $x^2-y^2=(x+y)(x-y)$. Here $x+y=2u$ and $x-y=2v$. So $f=4uv$. Many changes of letters are made exactly for this: a long expression becomes short.
 
-Now the tiny area. A small rectangle $du$ by $dv$ in the $uv$-plane becomes a small parallelogram in the $xy$-plane. Its edges are:
+**If only one letter gets new parts,** nothing can cancel, so just multiply out: $f=x^2+xy$ with $x=\frac u3$, $y=\frac u3+v$ gives $\frac{u^2}9+\frac{u^2}9+\frac{uv}3=\frac{2u^2}9+\frac{uv}3$.
 
-- for $du$: $\left(\frac{\partial x}{\partial u},\,\frac{\partial y}{\partial u}\right)du$,
-- for $dv$: $\left(\frac{\partial x}{\partial v},\,\frac{\partial y}{\partial v}\right)dv$.
+?? $f=2x+5y$ with $x=\frac u6-v$, $y=\frac u3+\frac v5$.
+=> $\frac u3-2v+\frac{5u}3+v=2u-v$.
+
+## Step 5. A function in polar coordinates
+
+Here $x=r\cos\theta$ and $y=r\sin\theta$. **Look for $x^2+y^2$ first.** It becomes $r^2$, and most of the formula is gone.
+
+- $f=x^2y+y^3$. Take $y$ out: $y\,(x^2+y^2)=r\sin\theta\cdot r^2=r^3\sin\theta$.
+- $f=\dfrac{xy}{x^2+y^2}=\dfrac{r^2\cos\theta\sin\theta}{r^2}=\cos\theta\sin\theta$. There is no $r$ left: along each ray from the origin, the height doesn't change.
+- $f=\sqrt{x^2+y^2}\cdot\sqrt{1-\dfrac{x^2}{x^2+y^2}}$. The first root is $r$. In the second one, $\frac{x^2}{x^2+y^2}=\cos^2\theta$, and $1-\cos^2\theta=\sin^2\theta$. So $f=r\,\sqrt{\sin^2\theta}=r\,|\sin\theta|$.
+
+Why the bars? $\sin\theta$ is negative below the $x$-axis. A root never is. So $\sqrt{\sin^2\theta}$ is the **size** of the sine.
+
+!! $\sqrt{a^2}=|a|$, not $a$. | Test it with $a=-3$: $\sqrt9=3$. In the practice set two of the answers differ only in what stands between the bars, so check whether it is $\sin$ or $\cos$.
+
+?? $f=x^4+x^2y^2$ in polar coordinates.
+=> $x^2(x^2+y^2)=r^2\cos^2\theta\cdot r^2=r^4\cos^2\theta$.
+
+## Step 6. The area factor
+
+Now the third place, the tiny area. Take a small rectangle in the $uv$-plane, $du$ wide and $dv$ high. Where does it go?
+
+- One step $du$ to the right moves $x$ by $\frac{\partial x}{\partial u}\,du$ and $y$ by $\frac{\partial y}{\partial u}\,du$. That is the blue arrow.
+- One step $dv$ up moves $x$ by $\frac{\partial x}{\partial v}\,dv$ and $y$ by $\frac{\partial y}{\partial v}\,dv$. That is the red arrow.
 
 @fig factor | A small rectangle du by dv, and the parallelogram that it becomes. The edges are the partial derivatives times du and dv.
 
-These are the columns of the Jacobian matrix from lesson 2.13. The area of the parallelogram is the size of the determinant.
+If the rectangle is tiny, the bent grid is as good as straight. So the image is a **parallelogram** with these two arrows as edges. You know its area from lesson 2.13: the size of the determinant. The matrix is the **Jacobian matrix** $J$:
 
-$$ dx\,dy=\left|\det J\right|du\,dv,\qquad\det J=\frac{\partial x}{\partial u}\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\frac{\partial y}{\partial u}
+$$ J=\begin{pmatrix}\dfrac{\partial x}{\partial u}&\dfrac{\partial x}{\partial v}\\[6pt]\dfrac{\partial y}{\partial u}&\dfrac{\partial y}{\partial v}\end{pmatrix}\qquad\det J=\frac{\partial x}{\partial u}\,\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\,\frac{\partial y}{\partial u}
 
-**Example.** $x=2u+v$, $y=u-v$. $\det J=2\cdot(-1)-1\cdot1=-3$. Factor $|-3|=3$. Each square becomes three times as large.
+$$ dx\,dy=\left|\det J\right|\,du\,dv
 
-**Polar.** $x=r\cos\theta$, $y=r\sin\theta$. $\det J=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\cdot\sin\theta=r$. That is the $r$ from lesson 4.6.
+**The example of Step 2.** $x=2u+v$, $y=u-v$. The rows are $(2,\,1)$ and $(1,\,-1)$. $\det J=2\cdot(-1)-1\cdot1=-3$. The factor is $|-3|=3$. The square in Figure 1 has the area 1, the parallelogram the area 3 ✓.
 
-@anim um4l8_grid | **Watch it move: the grid is bent.** | The uv-grid turns into the polar grid. One small square is followed, and its area grows with the distance from the center
+@anim um4l8_map | **Watch it move: the grid is turned over.** | The square grid turns into the slanted grid of x = 2u + v, y = u − v. On the way the marked square becomes flat for a moment, area 0. Then it opens again on the other side, up to the area 3
 
-!! The factor belongs to the **old** letters written with the new ones. | You need the derivatives of $x$ and $y$ by $u$ and $v$, not the other way around.
+What does the minus sign say? The square was **turned over**, like a page. Before, the red arrow was to the left of the blue one. Afterwards it is to the right. For an area that doesn't matter, so you take the size.
+
+!! Which derivatives? | You need $x$ and $y$ derived by $u$ and $v$, the old letters by the new ones. Not the other way around.
 
 ?? $x=\frac u3$, $y=\frac v5$. Find the factor.
-=> $\det J=\frac13\cdot\frac15-0=\frac1{15}$. $u$ and $v$ are larger than $x$ and $y$, so the area shrinks on the way back.
+=> $\det J=\frac13\cdot\frac15-0\cdot0=\frac1{15}$. Both directions are pressed together.
 
-## Step 5. The complete change
+## Step 7. The factor can change from place to place
 
-$$ \iint_Df(x,y)\,dx\,dy=\iint_Rf\bigl(X_1(u,v),\,X_2(u,v)\bigr)\left|\det J\right|du\,dv
+In the example the factor was 3 everywhere, because all four derivatives were numbers. With curved rules it depends on the place.
+
+**Polar coordinates.** $x=r\cos\theta$, $y=r\sin\theta$:
+
+$$ \det J=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\cdot\sin\theta=r\left(\cos^2\theta+\sin^2\theta\right)=r
+
+There it is, the $r$ of lesson 4.6. There you found it with an arc. Now it comes out of a formula that works for **every** change of letters.
+
+@anim um4l8_grid | **Watch it move: the grid is bent.** | The grid of r and θ turns into the polar grid. One small square is followed. Its area grows with the distance from the center
+
+**Another one.** $x=u^2-v^2$, $y=2uv$.
+
+$$ \det J=2u\cdot2u-(-2v)\cdot2v=4u^2+4v^2
+
+@fig places | Left: the grid of u and v with three equal small squares. Right: their images under x = u² − v², y = 2uv. The further from the origin, the larger the image.
+
+**Test the formula with a real piece.** Take the small square from $(2,1)$ to $(2.1,\,1.1)$. Its area is $0.01$. In the middle, at $(2.05,\,1.05)$, the factor is $4\cdot(4.2025+1.1025)=21.22$. So the image should have the area $0.2122$. The true area is $0.2123$ ✓.
+
+?? For $x=u^2-v^2$, $y=2uv$: how much larger is a tiny square at $(3,0)$ after the map? And at the origin?
+=> At $(3,0)$: 36 times. At the origin the factor is 0: there everything is pressed together.
+
+## Step 8. The complete change
+
+$$ \iint_Df(x,y)\,dx\,dy=\iint_Rf\bigl(X_1(u,v),\,X_2(u,v)\bigr)\left|\det J\right|\,du\,dv
 
 1. Put the rules into $f$.
-2. Compute $\det J$.
-3. Decide on the sign: if $\det J$ is never negative, leave out the bars. If it is always negative, change the sign.
+2. Write the four derivatives into a square and take the determinant.
+3. Decide on the sign (Step 9).
 4. Multiply.
 
-**Example 1, linear.** $\iint_D(x+3y)\,dx\,dy$ with $x=\frac u2+\frac v4$, $y=\frac u2-\frac v4$. $f=2u-\frac v2$. $\det J=-\frac18-\frac18=-\frac14$, size $\frac14$. New: $\iint_R\left(\frac u2-\frac v8\right)du\,dv$.
+The practice set asks for the new function only. It has four types of rules.
 
-**Example 2, with a power.** $f=x-2y$, $x=v^3+v+u^2$, $y=3u$. $\det J=2u\cdot0-(3v^2+1)\cdot3=-(9v^2+3)$. It is always negative, so the factor is $9v^2+3$. New: $\iint_R(v^3+v+u^2-6u)(9v^2+3)\,du\,dv$.
+**Type 1, linear.** $\iint_D(x+3y)\,dx\,dy$ with $x=\frac u2+\frac v4$, $y=\frac u2-\frac v4$.
 
-**Example 3, with $e$.** $f=x+y$, $x=e^u+v$, $y=e^u-v$. $f=2e^u$. $\det J=-e^u-e^u=-2e^u$. Factor $2e^u$. New: $\iint_R4e^{2u}\,du\,dv$.
+- $f=\frac u2+\frac v4+\frac{3u}2-\frac{3v}4=2u-\frac v2$.
+- $\det J=\frac12\cdot\left(-\frac14\right)-\frac14\cdot\frac12=-\frac14$. Its size is $\frac14$.
+- New: $\iint_R\left(2u-\frac v2\right)\frac14\,du\,dv=\iint_R\left(\frac u2-\frac v8\right)du\,dv$.
 
-**Example 4, with sine and cosine.** $x=u+\sin v$, $y=u-\cos v$, $0<v<\frac\pi4$. $\det J=1\cdot\sin v-\cos v\cdot1=\sin v-\cos v$. Between 0 and $\frac\pi4$ the cosine is larger, so the factor is $\cos v-\sin v$.
+**Type 2, with powers.** $f=x-2y$ with $x=v^3+v+u^2$, $y=3u$.
+
+- $f=v^3+v+u^2-6u$.
+- $\det J=2u\cdot0-(3v^2+1)\cdot3=-(9v^2+3)$. That is never positive. Its size is $9v^2+3$.
+- The new integral stands below. You don't have to multiply it out.
+
+$$ \iint_R\left(v^3+v+u^2-6u\right)\left(9v^2+3\right)du\,dv
+
+**Type 3, with $e$.** $f=3x+y$ with $x=e^{2u}+v$, $y=e^{2u}-3v$.
+
+- $f=3e^{2u}+3v+e^{2u}-3v=4e^{2u}$. The $v$ is gone.
+- $\det J=2e^{2u}\cdot(-3)-1\cdot2e^{2u}=-8e^{2u}$. Its size is $8e^{2u}$.
+- New: $\iint_R4e^{2u}\cdot8e^{2u}\,du\,dv=\iint_R32\,e^{4u}\,du\,dv$.
+
+**Type 4, with sine and cosine.** $f=x+y$ with $x=u+\sin v$, $y=u-\cos v$ and $0<v<\frac\pi4$.
+
+- $f=2u+\sin v-\cos v$.
+- $\det J=1\cdot\sin v-\cos v\cdot1=\sin v-\cos v$.
+- Between 0 and $\frac\pi4$ the cosine is larger than the sine. So this is negative, and its size is $\cos v-\sin v$.
+- New:
+
+$$ \iint_R\left(2u+\sin v-\cos v\right)\left(\cos v-\sin v\right)du\,dv
 
 ?? $\iint_D\ln(xy)\,dx\,dy$ with $x=e^{2u+v}$, $y=e^{v}$. Find the new integral.
-=> $\ln(xy)=2u+2v$. $\det J=2e^{2u+v}\cdot e^v-e^{2u+v}\cdot0=2e^{2u+2v}$. $\iint_R4(u+v)\,e^{2u+2v}\,du\,dv$.
+=> $\ln(xy)=\ln e^{2u+2v}=2u+2v$. $\det J=2e^{2u+v}\cdot e^v-e^{2u+v}\cdot0=2e^{2u+2v}$. Together $\iint_R4(u+v)\,e^{2u+2v}\,du\,dv$.
 
-## Step 6. Why do it?
+## Step 9. When do the bars go away?
 
-Two reasons: the region becomes simple, or the function does.
+The practice set says: if the expression between the bars is never negative, don't write bars at all. So you have to decide.
 
-**Example.** The area of the ellipse $\frac{x^2}9+\frac{y^2}4\le1$. With $x=3u$, $y=2v$ it becomes $u^2+v^2\le1$, the unit disk. Factor 6. Area $6\pi$.
+| $\det J$ | What you know | Factor |
+| --- | --- | --- |
+| $-6$ | a negative number | $6$ |
+| $4u^2+4v^2$ | squares are never negative | $4u^2+4v^2$ |
+| $-e^{2u}$ | $e$ to any power is positive | $e^{2u}$ |
+| $r$ | a distance, $r\ge0$ | $r$ |
+| $-9u$ with $u<0$ | minus times minus | $-9u$ |
+| $(v-u)\,e^{u}$ with $v>u$ | $v-u$ is positive | $(v-u)\,e^u$ |
+| $2u$, nothing known | it can have both signs | $\lvert2u\rvert$ |
 
-**A slanted region.** $D$ is the parallelogram with the corners $(0,0)$, $(2,1)$, $(3,0)$, $(1,-1)$. With the map of Step 1 it comes from the square $0\le u,v\le1$. $\iint_Dx\,dx\,dy=\int_0^1\int_0^1(2u+v)\cdot3\,du\,dv=3\left(1+\frac12\right)=4.5$. In the old letters you would have to cut $D$ into three parts.
+The fifth line looks strange, because the factor has a minus sign. But if $u$ is negative, then $-9u$ is positive. Test it with $u=-1$: $-9\cdot(-1)=9$. Such a line is in the practice set.
 
-?? Find the area of the ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1$.
-=> $x=au$, $y=bv$, factor $ab$: $\pi ab$.
+**Where does it come from?** $x=3u\sin v$, $y=3u\cos v$, with $u<0$. $\det J=3\sin v\cdot(-3u\sin v)-3u\cos v\cdot3\cos v=-9u\left(\sin^2v+\cos^2v\right)=-9u$ ✓.
 
-## Step 7. Probability under a map
+!! Read the conditions under the question. | “Assume $u<0$” or “assume $v>u$” is there for one reason only: it decides about the sign.
 
-A density $p(u,v)$ says how much probability lies on a unit of area. If a map stretches the area by $|\det J|$, the same probability is spread over more area and gets thinner:
+?? $x=u\cos v$, $y=2u\sin v$ and $u>0$. Find the factor. And what if $u<0$?
+=> $\cos v\cdot2u\cos v+u\sin v\cdot2\sin v=2u$. For $u>0$ the factor is $2u$, for $u<0$ it is $-2u$.
+
+## Step 10. The new bounds: a region becomes simple
+
+So far you didn't need any bounds. But if you want a number, you need the region $R$. The rule is: **edges go to edges.** Translate every edge of $D$ as in Step 3.
+
+**An ellipse.** Find the area of $\frac{x^2}9+\frac{y^2}4\le1$. With $x=3u$ and $y=2v$ the edge becomes $u^2+v^2=1$, the unit circle. The factor is $3\cdot2=6$. So the area is
+
+$$ \iint_D1\,dx\,dy=\iint_R6\,du\,dv=6\cdot\pi
+
+@fig ellipse | Left: the unit disk in the uv-plane. Right: the ellipse with the half axes 3 and 2. All areas are 6 times as large.
+
+In general an ellipse with the half axes $a$ and $b$ has the area $\pi ab$.
+
+**A parallelogram.** $D$ has the corners $(0,0)$, $(2,1)$, $(3,0)$ and $(1,-1)$. Those are the images from Step 2. So with $x=2u+v$, $y=u-v$, the region $R$ is just the square $0\le u,v\le1$. Then
+
+$$ \iint_Dx\,dx\,dy=\int_0^1\int_0^1(2u+v)\cdot3\,du\,dv=3\left(1+\tfrac12\right)=4.5
+
+In $x$ and $y$ you would have to cut $D$ into three parts. (The check: area 3 times the average of $x$. The center of $D$ is at $x=1.5$, and $3\cdot1.5=4.5$ ✓.)
+
+?? $D$ is the ellipse $\frac{x^2}9+\frac{y^2}4\le1$. Write $\iint_Dx^2\,dx\,dy$ as an integral over the unit disk, and find its value. (Over the unit disk, $\iint u^2\,du\,dv=\frac\pi4$.)
+=> $x^2=9u^2$, factor 6: $54\cdot\frac\pi4=\frac{27\pi}2\approx42.4$.
+
+## Step 11. Choose your own letters
+
+In the practice sets the rules are given. In real problems you choose them. **Take as new letters the expressions that stand in the edges or in the function.**
+
+**A square on its tip.** $D$ has the corners $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$. Its edges are $x+y=\pm1$ and $x-y=\pm1$. So choose
+
+$$ u=x+y,\qquad v=x-y
+
+Then $R$ is the square $-1\le u,v\le1$. To find the factor you need $x$ and $y$: add both equations to get $x=\frac{u+v}2$, subtract them to get $y=\frac{u-v}2$. $\det J=\frac12\cdot\left(-\frac12\right)-\frac12\cdot\frac12=-\frac12$. The factor is $\frac12$.
+
+@fig diamond | Left: a square standing on its tip, with its four edges labeled. Right: the same region in the letters u = x + y and v = x − y, a square with level and upright edges.
+
+$$ \iint_D(x+y)^2\,dx\,dy=\int_{-1}^1\int_{-1}^1u^2\cdot\tfrac12\,du\,dv=\tfrac12\cdot\tfrac23\cdot2=\tfrac23
+
+**A shortcut for the factor.** The way back does the opposite: if the map stretches areas by 3, the inverse map shrinks them to $\frac13$. So you may derive $u$ and $v$ by $x$ and $y$ and then **turn the factor over**. Here: $u_x=1$, $u_y=1$, $v_x=1$, $v_y=-1$, determinant $-2$, size 2, turned over $\frac12$ ✓.
+
+**A curved region.** $D$ lies between the curves $xy=1$ and $xy=4$ and between the lines $y=x$ and $y=3x$. Choose $u=xy$ and $v=\frac yx$. Then $R$ is a rectangle: $1\le u\le4$, $1\le v\le3$. For the factor use the shortcut:
+
+$$ u_xv_y-u_yv_x=y\cdot\frac1x-x\cdot\left(-\frac y{x^2}\right)=\frac{2y}x=2v
+
+Turned over: $dx\,dy=\frac1{2v}\,du\,dv$. The area of $D$ is $\int_1^3\int_1^4\frac1{2v}\,du\,dv=\frac32\ln3\approx1.65$. Without new letters this would be three integrals.
+
+?? Which new letters would you try for $\iint_De^{(x-2y)/(x+y)}\,dx\,dy$?
+=> $u=x-2y$ and $v=x+y$. Then the function is simply $e^{u/v}$.
+
+## Step 12. A new center, and a third letter
+
+**Polar coordinates around another point.** In lesson 4.7 you used polar coordinates around $(0,1)$. The rules are $x=s\cos\theta$ and $y=1+s\sin\theta$. The 1 disappears in the derivatives. So the factor is again $s$. **Moving never changes areas.**
+
+**Three letters.** Everything works in space, too. A tiny box $du\,dv\,dw$ becomes a slanted box. Its volume is the size of a 3 by 3 determinant with nine derivatives:
+
+$$ dx\,dy\,dz=\left|\det J\right|\,du\,dv\,dw
+
+The easiest case: $x=2u$, $y=3v$, $z=5w$. Each direction is stretched by its own number, so the factor is $2\cdot3\cdot5=30$. The unit ball has the volume $\frac43\pi$. The egg-shaped body $\frac{x^2}4+\frac{y^2}9+\frac{z^2}{25}\le1$ has 30 times as much: $40\pi$.
+
+In the next lesson you get two such changes for free, for cylinders and for balls. Their factors are $r$ and $\rho^2\sin\varphi$.
+
+?? All lengths of a body are doubled. What is the factor for the volume?
+=> $2\cdot2\cdot2=8$.
+
+## Step 13. Probability under a map
+
+This is the reason why people in machine learning care.
+
+A density $p(u,v)$ says how much probability lies on a unit of area. If a map stretches an area by $|\det J|$, the same probability is spread over more area. So it gets thinner:
 
 $$ p_{\text{new}}(x,y)=\frac{p(u,v)}{\left|\det J\right|}
 
-**Example.** $u,v$ are spread evenly over the unit square, density 1. The map $x=2u+v$, $y=u-v$ makes a parallelogram with the area 3. The new density is $\frac13$. Total probability: $3\cdot\frac13=1$.
+**A small example.** $u$ and $v$ are spread evenly over the unit square, with the density 1. The map $x=2u+v$, $y=u-v$ makes a parallelogram with the area 3. The new density is $\frac13$. Total probability: $3\cdot\frac13=1$ ✓.
+
+**Two correlated values.** Body weight and blood pressure are not independent. If you measure both in standard units, a simple model is: take two independent normal numbers $u$ and $v$ and set
+
+$$ x=u,\qquad y=0.6u+0.8v
+
+$x$ and $y$ are both normal, and their correlation is $0.6$. The factor is $1\cdot0.8-0\cdot0.6=0.8$. The density of the pair $(u,v)$ in the center is $\frac1{2\pi}\approx0.159$. So the new density in the center is $\frac{0.159}{0.8}\approx0.199$. The round cloud is pressed to an ellipse, and it gets denser.
+
+@fig normal | Left: a round cloud of points with circles around the center. Right: the same points after the map. The circles have become slanted ellipses.
+
+@anim um4l8_cloud | **Watch it move: a round cloud becomes a slanted one.** | 300 random points move from the round cloud of u and v to the cloud of x and y. First with the correlation 0.6, then with 0.9. The area inside the ring shrinks, so the density in the center grows
+
+In books the formula of the two-dimensional normal distribution starts with $\frac1{2\pi\sqrt{1-c^2}}$, where $c$ is the correlation. Now you know what the root is: with $c=0.6$ it is $\sqrt{1-0.36}=0.8$, **the area factor**. For many dimensions the formula has $\sqrt{\det\Sigma}$ at this place. It means the same.
+
+**Normalizing flows.** A family of generative models starts with such a round cloud in thousands of dimensions. Then many maps follow each other. Every map has its factor, and the factors multiply. In the logarithm they add up:
+
+$$ \ln p_{\text{new}}=\ln p-\ln|\det J_1|-\ln|\det J_2|-\ldots
+
+The maps are built in such a way that their determinants are easy to calculate. That is the main difficulty in designing them.
 
 ?? A map has $|\det J|=0.5$ at a place. What happens to the density there?
-=> It doubles. The area shrinks, the probability is packed more closely.
+=> It doubles. The area shrinks, and the same probability is packed more closely.
+
+## Step 14. The plan
+
+1. **Look at the region and the function.** Which expressions would make good letters?
+2. **Write $x$ and $y$** with the new letters.
+3. **Translate the edges.** Draw $R$.
+4. **Translate $f$.**
+5. **Determinant** of the four derivatives, take the size.
+6. **Calculate** the new integral with the new bounds.
+7. **Check** with $f=1$: do you get the area of $D$?
+
+| Region or function | Try |
+| --- | --- |
+| disk, ring, $x^2+y^2$ | polar coordinates |
+| ellipse | $x=au$, $y=bv$, then polar |
+| parallelogram, or $x+y$ and $x-y$ | those expressions as letters |
+| between $xy=1$ and $xy=4$ | $u=xy$ |
+
+?? An integral over a parallelogram with new letters gives the area 12, but you know that the area is 3. The bounds are right. What is a likely mistake?
+=> The factor. For example 2 instead of $\frac12$: the factor was not turned over.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| curve or function | put in $x=X_1$, $y=X_2$, tidy up |
-| tiny area | $dx\,dy=\left|\det J\right|du\,dv$ |
+| three things to change | region, function, tiny area |
+| curve or function | put in $x=X_1(u,v)$, $y=X_2(u,v)$, tidy up |
+| tiny area | $dx\,dy=\lvert\det J\rvert\,du\,dv$ |
 | $\det J$ | $x_u\,y_v-x_v\,y_u$ |
 | polar | factor $r$ |
-| negative determinant | take the size |
-| density | divide by $\left|\det J\right|$ |
+| negative determinant | the grid is turned over. Take the size |
+| you know $u$ and $v$ by $x$ and $y$ | same determinant, then turn it over |
+| moving | factor 1 |
+| density | divide by $\lvert\det J\rvert$ |
 
 ## Check yourself
 
 1. $y=2x+3$ with $x=\frac u4-v$, $y=\frac u2+v$. Find the curve in $u$ and $v$.
-=> $\frac u2+v=\frac u2-2v+3$, so $3v=3$, $v=1$. The line became level.
+=> $\frac u2+v=\frac u2-2v+3$, so $3v=3$ and $v=1$. The line became level.
 
-2. $y^2=4x$ with $x=\frac u2+\frac v8$, $y=\frac v3$.
-=> $\frac{v^2}9=2u+\frac v2$, so $2v^2=36u+9v$.
+2. $x^2=8y$ with $x=\frac u2$, $y=\frac u4-\frac v{16}$.
+=> $\frac{u^2}4=2u-\frac v2$, so $u^2=8u-2v$.
 
-3. $f=2x+5y$ with $x=\frac u6-v$, $y=\frac u3+\frac v5$.
-=> $\frac u3-2v+\frac{5u}3+v=2u-v$.
+3. $f=6x-y$ with $x=\frac u3-\frac v2$, $y=u+4v$.
+=> $2u-3v-u-4v=u-7v$.
 
 4. $f=x^2+y^2$ with $x=u-v$, $y=u+v$.
-=> $2u^2+2v^2$.
+=> $2u^2+2v^2$. The mixed terms cancel.
 
-5. $f=x^4+x^2y^2$ in polar coordinates.
-=> $x^2(x^2+y^2)=r^4\cos^2\theta$.
+5. $f=xy^2+x^3$ in polar coordinates.
+=> $x(x^2+y^2)=r^3\cos\theta$.
 
-6. $f=\dfrac{x^2+y^2}{\sqrt{x^2+y^2}}$ in polar coordinates.
-=> $r$.
+6. $f=\dfrac{x^2+y^2}{\sqrt{x^2+y^2}}\cdot\sqrt{1-\dfrac{y^2}{x^2+y^2}}$ in polar coordinates.
+=> $r\,\sqrt{1-\sin^2\theta}=r\,|\cos\theta|$.
 
 7. $\iint_D(10x+3y)\,dx\,dy$ with $x=\frac u5$, $y=\frac v3$. New integral?
-=> $\iint_R\frac{2u+v}{15}\,du\,dv$.
+=> $f=2u+v$, factor $\frac1{15}$: $\iint_R\frac{2u+v}{15}\,du\,dv$.
 
 8. $\iint_D(x-y)\,dx\,dy$ with $x=3u+v$, $y=u-2v$.
 => $f=2u+3v$. $\det J=-6-1=-7$. $\iint_R7(2u+3v)\,du\,dv$.
 
 9. $\iint_Dy\,dx\,dy$ with $x=u^2-v^2$, $y=2uv$.
-=> $\det J=2u\cdot2u-(-2v)\cdot2v=4u^2+4v^2$. $\iint_R8uv\,(u^2+v^2)\,du\,dv$.
+=> $\det J=4u^2+4v^2$. $\iint_R8uv\,(u^2+v^2)\,du\,dv$.
 
-10. $\iint_D(x+y)\,dx\,dy$ with $x=v^2+u$, $y=u-v^2$, $v>0$.
+10. $\iint_D\sqrt{x^2+y^2}\,dx\,dy$ with $x=2uv$, $y=u^2-v^2$.
+=> $x^2+y^2=(u^2+v^2)^2$, so $f=u^2+v^2$. $\det J=2v\cdot(-2v)-2u\cdot2u=-4(u^2+v^2)$. Together $\iint_R4(u^2+v^2)^2\,du\,dv$.
+
+11. $\iint_D(x+y)\,dx\,dy$ with $x=v^2+u$, $y=u-v^2$ and $v>0$.
 => $f=2u$. $\det J=1\cdot(-2v)-2v\cdot1=-4v$. $\iint_R8uv\,du\,dv$.
 
-11. $x=u\cos v$, $y=2u\sin v$, $u>0$. Find the factor.
-=> $\cos v\cdot2u\cos v+u\sin v\cdot2\sin v=2u$.
+12. $x=v\,e^{u}$, $y=e^{u}$. Find the factor.
+=> $\det J=v\,e^u\cdot0-e^u\cdot e^u=-e^{2u}$. The factor is $e^{2u}$.
 
-12. A region $R$ has the area 5. The map has $\det J=-4$ everywhere. How large is the image?
+13. $\iint_De^{x^2+y^2}\,dx\,dy$ with $x=2u\cos v$, $y=2u\sin v$ and $u<0$.
+=> $x^2+y^2=4u^2$. $\det J=4u$, and $u$ is negative, so the factor is $-4u$. $\iint_R-4u\,e^{4u^2}\,du\,dv$.
+
+14. A region $R$ has the area 5. The map has $\det J=-4$ everywhere. How large is the image?
 => 20.
 
-13. Choose all maps with the factor 1. (a) $x=u+3$, $y=v$. (b) $x=2u$, $y=\frac v2$. (c) $x=v$, $y=u$. (d) $x=u+v$, $y=u-v$.
+15. $D$ is the square with the corners $(2,0)$, $(0,2)$, $(-2,0)$, $(0,-2)$. Find $\iint_D(x-y)^2\,dx\,dy$.
+=> $v=x-y$ and $u=x+y$ both go from $-2$ to 2, factor $\frac12$. $\frac12\cdot4\cdot\frac{16}3=\frac{32}3$.
+
+16. Choose all maps with the factor 1. (a) $x=u+3$, $y=v$. (b) $x=2u$, $y=\frac v2$. (c) $x=v$, $y=u$. (d) $x=u+v$, $y=u-v$.
 => (a), (b), (c). In (d) it is 2.
 
-14. Find the mistake. “$x=3u$, $y=3v$, so $dx\,dy=3\,du\,dv$.”
-=> Both sides are stretched: 9.
+17. Find the mistake. “$x=3u$, $y=3v$, so $dx\,dy=3\,du\,dv$.”
+=> Both sides are stretched: the factor is $3\cdot3=9$.
 
-15. Find the mistake. “$\det J=-5$, so the integral gets the factor $-5$.”
+18. Find the mistake. “$\det J=-5$, so the integral gets the factor $-5$.”
 => An area is never negative: $|-5|=5$.
 
-16. **Mixed review (unit 2, lesson 13).** What do the columns of the Jacobian matrix tell you?
+19. Find the mistake. “In $f=x-2y$ with $y=u-3v$ the last part becomes $-2u-6v$.”
+=> $-2(u-3v)=-2u+6v$. The minus multiplies both parts.
+
+20. Two independent normal numbers $u$, $v$ have the density $0.159$ in the center. $x=2u$, $y=2v$. What is the density of $(x,y)$ in the center?
+=> The factor is 4: about $0.040$.
+
+21. Compute $\iint_D\left(\frac{x^2}4+y^2\right)dx\,dy$ over the ellipse $\frac{x^2}4+y^2\le1$.
+=> $x=2u$, $y=v$, factor 2. In polar coordinates: $2\cdot2\pi\int_0^1r^2\cdot r\,dr=\pi$.
+
+22. **Mixed review (unit 2, lesson 13).** What do the columns of the Jacobian matrix tell you?
 => Where a small step in $u$ and a small step in $v$ go.
 
-**Ready for the practice sets?** Two sets: **Change of variables: Bound** and **Change of variables: Factor**. Khan Academy has no video or article in this lesson, so take your time with Steps 4 and 5. After this lesson comes a quiz.
+**Ready for the practice sets?** Two sets: **Change of variables: Bound** (Steps 3 to 5: a curve, a linear function, a function in polar coordinates) and **Change of variables: Factor** (Steps 6 to 9: linear, with powers, with $e$, with sine and cosine). After this lesson comes a quiz.

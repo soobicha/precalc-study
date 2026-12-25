@@ -1,17 +1,19 @@
 Calculus 3, unit 4, lesson 6 from scratch: double integrals beyond volume, and polar coordinates
-A double integral does more than volumes: it adds up any small amounts over an area. And if the area is round, round coordinates make the work much shorter.
+Four articles and one video. The first two articles repeat lesson 4.5 with new pictures. The third shows that a double integral can add up much more than volumes. Then come round coordinates, and at the end one of the most beautiful results of calculus: the area below the bell curve.
 
 The one idea behind the whole lesson: **$dA$ is a tiny piece of area. Multiply it by what lies on it, and add up. In polar coordinates the tiny piece is not $dr\,d\theta$, but $r\,dr\,d\theta$.**
 
-**Where you will use this.** Mass from density, people from population density, probability from a probability density. At the end you compute the area under the bell curve, the reason for the $\sqrt{2\pi}$ in the normal distribution.
+**Where you will use this.** Mass from density, people from population density, probability from a probability density, the average of anything over an area. The bell curve explains the $\sqrt{2\pi}$ in the formula of the normal distribution.
 
-@fig plate | A metal plate 3 wide and 2 high, colored by its density. A grid cuts it into small rectangles. One of them is marked: density times area is its mass.
+**A good place to stop.** After Step 7. Steps 1 to 7 stay with $x$ and $y$ (articles 1 to 3). Step 8 begins with polar coordinates.
+
+@fig plate | A metal plate 2 wide and 4 high, colored by its density. A grid cuts it into small rectangles. One of them is marked: density times area is its mass.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) A point has the polar coordinates $r=2$, $\theta=\frac\pi6$. Find $x$ and $y$.
 
-(b) What is $x^2+y^2$ in polar coordinates?
+(b) What is $\sin^2\theta+\cos^2\theta$? And what is $(r\cos\theta)^2+(r\sin\theta)^2$?
 
 (c) How long is the arc of a circle with radius $r$ and the angle $\theta$?
 
@@ -19,174 +21,460 @@ The one idea behind the whole lesson: **$dA$ is a tiny piece of area. Multiply i
 
 => All four answers, with the place to look if one was hard:
 => (a) $x=2\cos\frac\pi6=\sqrt3$, $y=2\sin\frac\pi6=1$. See Precalculus, unit 3, polar form.
-=> (b) $r^2$, by Pythagoras.
+=> (b) 1, and $r^2$. It is the theorem of Pythagoras.
 => (c) $r\theta$, in radians. See Precalculus, unit 2, lesson 1.
 => (d) Inner: $3x^2$. Outer: 1. See lesson 4.5.
 
-## Step 1. Any amount, not only volume
+## Step 1. Sweep the body once more
 
-$$ \iint_Rf\,dA
+The first article repeats slices. Do it with a new roof: $f(x,y)=2+x\cos y$ above $0\le x\le3$, $0\le y\le\frac\pi2$.
 
-$R$ is the region, $dA$ a tiny piece of its area. Read it as: cut $R$ into tiny pieces, multiply each piece by the value of $f$ there, add up.
+**1. One slice.** Cut at $y=\frac\pi3$. There $\cos y=\frac12$, so the roof is the line $2+\frac12x$. The slice has the area $\int_0^3\left(2+\frac12x\right)dx=6+2.25=8.25$.
+
+**2. Any slice.** For the integral by $x$, the whole expression $\cos y$ is just a constant:
+
+$$ \int_0^3(2+x\cos y)\,dx=\left[2x+\tfrac12x^2\cos y\right]_{x=0}^{x=3}=6+4.5\cos y
+
+Put in $y=\frac\pi3$ and you get 8.25 again ✓.
+
+**3. A little depth.** $6+4.5\cos y$ is an area. $(6+4.5\cos y)\,dy$ is a tiny volume. That is the difference that $dy$ makes.
+
+**4. Sweep.** $\int_0^{\pi/2}(6+4.5\cos y)\,dy=\left[6y+4.5\sin y\right]_0^{\pi/2}=3\pi+4.5\approx13.9$.
+
+You can think of the integral sign as a machine. It takes endlessly many endlessly thin things and adds them.
+
+?? Which integral is the area of a slice with fixed $x$: (A) $\int_0^3f\,dx$ or (B) $\int_0^{\pi/2}f\,dy$?
+=> (B). If $x$ is fixed, you walk along $y$. Some people say: you “integrate $y$ out”. What is left is a function of $x$.
+
+## Step 2. Two directions, and what they are good for
+
+With fixed $x$: $\int_0^{\pi/2}(2+x\cos y)\,dy=\pi+x$. Then $\int_0^3(\pi+x)\,dx=3\pi+4.5$. The same volume.
+
+That is no surprise, because it is the same body. But look at the two calculations. They have almost nothing in common. **Two really different calculations give the same number.** Mathematicians use this as a trick: to show that two things are equal, show that both come from the same double integral.
+
+**Here is one from medicine.** Let $p(t)$ be the density of the survival time in years. The mean survival time is $\int_0^\infty t\,p(t)\,dt$. Now write $t$ as an integral itself: $t=\int_0^t1\,ds$. So the mean is
+
+$$ \int_0^\infty\int_0^tp(t)\,ds\,dt
+
+The region is $0<s<t$, half of the quarter plane. Change the order. For a fixed $s$, $t$ goes from $s$ to infinity:
+
+$$ \int_0^\infty\int_s^\infty p(t)\,dt\,ds=\int_0^\infty S(s)\,ds
+
+The inner integral is the part of the patients who live **longer than $s$**. That is the survival curve $S(s)$. So **the mean survival time is the area below the survival curve.** Nobody can see that from the first formula.
+
+@fig survival | Left: the region 0 < s < t, with one vertical and one horizontal arrow. Right: a survival curve that falls from 1, with the colored area below it. The area is the mean survival time, 4 years.
+
+Check it with $p(t)=\frac14e^{-t/4}$. Its mean is 4 years. The survival curve is $e^{-t/4}$, and $\int_0^\infty e^{-t/4}dt=4$ ✓.
+
+!! May you always change the order? | For all functions that you meet in practice, yes. There are a few strange functions for which the two orders give different numbers. The rule that says when it is allowed is called **Fubini's theorem**. You don't have to worry about it here.
+
+?? Which is right for the roof of Step 1: (A) $\int_0^3\left(\int_0^{\pi/2}f\,dx\right)dy$ or (B) $\int_0^3\left(\int_0^{\pi/2}f\,dy\right)dx$?
+=> (B). The bounds 0 and $\frac\pi2$ belong to $y$, so they need the inner $dy$.
+
+## Step 3. Stripes in a region with curved edges
+
+The second article: if the region isn't a rectangle, each slice has its own length. Look only at the floor. A slice stands on a **stripe**.
+
+**A region like a fin.** It is given by $x\ge y^2$, $x\le2y+3$ and $y\ge0$. Take a horizontal stripe at the height $y$. Its left end is on the parabola, its right end on the line:
+
+$$ y^2\le x\le2y+3
+
+How far up do the stripes go? The curves meet where $y^2=2y+3$, so $y^2-2y-3=(y-3)(y+1)=0$. The upper corner is at $y=3$, $x=9$. So $y$ goes from 0 to 3.
+
+@fig fin | The fin: on the left the parabola x = y squared, on the right the line x = 2y + 3, below the x-axis. A horizontal stripe is marked with its two ends.
+
+**The volume below $f=2x+y$.**
+
+- One slice: $\left[x^2+xy\right]_{x=y^2}^{x=2y+3}=(2y+3)^2+y(2y+3)-y^4-y^3$. Multiply out: $6y^2+15y+9-y^4-y^3$.
+- All slices: $\left[2y^3+\frac{15}2y^2+9y-\frac15y^5-\frac14y^4\right]_0^3=54+67.5+27-48.6-20.25=79.65$.
+
+**Why not vertical stripes?** Try it. For $x$ between 0 and 3 the lower end is on the $x$-axis. For $x$ between 3 and 9 it is on the slanted line. You would need two integrals. The horizontal way needs only one. Compare them for the area of the fin:
+
+- Horizontal: $\int_0^3(2y+3-y^2)\,dy=9+9-9=9$.
+- Vertical: $\int_0^3\sqrt x\,dx+\int_3^9\left(\sqrt x-\frac{x-3}2\right)dx$. The roots together give $\int_0^9\sqrt x\,dx=18$, the slanted part takes away 9. Again 9 ✓.
+
+So before you calculate, look at both directions.
+
+**The steps for every region:**
+
+1. Cut it into stripes in one direction. For that one letter stays fixed.
+2. Write both ends of a stripe as functions of the fixed letter.
+3. The inner integral runs along the stripe, the outer one over all stripes.
+
+?? Take the stripe at $y=1$ in the fin. From where to where does it go, and how long is it?
+=> From $x=1$ to $x=5$. It is 4 long.
+
+## Step 4. A disk in x and y is hard work
+
+$D$ is the disk with radius 2 around the origin, $x^2+y^2\le4$. The roof is $f=2+x+y^2$.
+
+Take a vertical stripe at $x$. Its upper end, the point $(x,0)$ and the origin form a right triangle with the hypotenuse 2. By Pythagoras, the height is $\sqrt{4-x^2}$. So $y$ goes from $-\sqrt{4-x^2}$ to $\sqrt{4-x^2}$.
+
+@fig stripe | A disk with radius 2 and a vertical stripe at x. A right triangle with the hypotenuse 2 shows why the stripe ends at the root of 4 minus x squared.
+
+Inner integral: $\left[(2+x)y+\frac13y^3\right]=2(2+x)\sqrt{4-x^2}+\frac23\left(4-x^2\right)^{3/2}$.
+
+Outer integral: $\int_{-2}^2\left(2(2+x)\sqrt{4-x^2}+\frac23\left(4-x^2\right)^{3/2}\right)dx$.
+
+It is possible, with the substitution $x=2\sin u$ or with a computer. The three parts are:
+
+| Part of the roof | Volume |
+| --- | --- |
+| $2$, a flat plate over the disk | $2\cdot4\pi=8\pi$ |
+| $x$, a tilted plate | 0 |
+| $y^2$, a gutter that is open at the top | $4\pi$ |
+| together | $12\pi\approx37.7$ |
+
+The first line is only area times height. The third one is long: $\int_{-2}^2\frac23(4-x^2)^{3/2}dx$ needs the substitution and then $\cos^4u$. The reason is clear: a round region was forced into square coordinates. All the roots come from there. Keep the number $12\pi$. In Step 10 you get it in two lines.
+
+?? Why does the $x$ in $f=2+x+y^2$ contribute nothing?
+=> For each place on the right there is one on the left with $-x$. They cancel.
+
+## Step 5. Any amount, not only volume
+
+The third article opens the door. A double integral is right whenever you have this feeling: **cut an area into tiny pieces, multiply each piece by some value, add up.**
+
+**A metal plate.** It is 2 meters wide and 4 meters high. It isn't equally heavy everywhere. Its density is $\sigma(x,y)=3x^2+y$ kilograms per square meter. (The letter $\sigma$ is usual for a density on a surface.) Look at Figure 1.
+
+A density at a single **point** sounds strange, because a point has no area and no mass. Read it like this: it is the density of a tiny piece around the point. At $(1,2)$ it is $3+2=5$. A piece there of 1 cm by 1 cm has the area $0.0001$ square meters, so its mass is $5\cdot0.0001=0.0005$ kilograms, half a gram. In a piece so small, the density hardly changes. So you may treat it as constant.
+
+$$ \text{mass of a piece}=\sigma(x,y)\,dx\,dy
+
+$$ \text{mass of the plate}=\int_0^4\int_0^2(3x^2+y)\,dx\,dy=\int_0^4(8+2y)\,dy=32+16=48\text{ kilograms}
+
+**Try it with a few large pieces first.** Cut the plate into 8 squares of 1 square meter and take the density in the middle of each. The sum is 46 kilograms. With 32 smaller squares it is 47.5. The finer you cut, the closer you come to 48.
+
+The same recipe works for many things:
 
 | $f$ is | $f\,dA$ is | the integral is |
 | --- | --- | --- |
 | height | volume of a thin column | volume |
 | density (kg per square meter) | mass of the piece | mass |
 | people per square km | people on the piece | population |
+| cases per square km and year | new cases on the piece | all new cases |
 | probability density | probability of the piece | probability |
 | 1 | the area of the piece | area of $R$ |
 
-**Example.** A plate, $0\le x\le3$, $0\le y\le2$, with the density $\sigma=x^2+y$ kg per square meter. Its mass:
+!! Watch the order of the bounds. | The plate is 2 wide and 4 high. With $dx$ inside, the **inner** bounds are 0 and 2. $\int_0^2\int_0^4\sigma\,dx\,dy$ would be a plate that lies on its side.
 
-$\int_0^2\int_0^3(x^2+y)\,dx\,dy=\int_0^2(9+3y)\,dy=18+6=24$ kg.
+?? The same plate has the density 5 everywhere. What is its mass?
+=> $5\cdot8=40$ kilograms. If $f$ is constant, multiply by the area.
 
-?? The same plate has the density 5 everywhere. What is the mass?
-=> $5\cdot6=30$ kg. If $f$ is constant, multiply by the area.
+## Step 6. Two ways to think, one notation
 
-## Step 2. The average over an area
+You now have two pictures of a double integral:
 
-As in lesson 4.2: total divided by size.
+- **Slices.** One integral, then another one across it. That is how you **calculate**.
+- **Tiny areas.** Many small pieces, each with its value, all added at once. That is how you **think** when you set something up.
 
-$$ \text{average of }f=\frac{\iint_Rf\,dA}{\text{area of }R}
+The calculation is the same. But the second picture is better for new situations. For all the topics that follow, ask first: “What happens on one tiny piece?” The notation for it is
 
-The plate in Step 1: $\frac{24}6=4$ kg per square meter on average.
+$$ \iint_Rf\,dA
 
-?? The average temperature on a plate with the area 10 is 21. What is $\iint_RT\,dA$?
-=> 210.
+| Symbol | Meaning |
+| --- | --- |
+| $R$ | the region. You name it first and find the bounds later |
+| $dA$ | the area of a tiny piece. $dx\,dy$, or $dy\,dx$, or something else in other coordinates |
+| $f$ | what you multiply the area by: density, height, value |
 
-## Step 3. A disk in x and y is hard work
+It has two advantages. It is **short**: you can write an idea down before you fight with bounds. And it is **general**: it doesn't decide which coordinates you will take. In Step 9 you will use that.
 
-The volume below $f=3+y-x^2$ over the unit disk. Vertical arrows: $y$ from $-\sqrt{1-x^2}$ to $\sqrt{1-x^2}$.
+?? You want the total amount of rain on a county. You know the rain in liters per square meter at each place. What are $R$, $f$ and $f\,dA$?
+=> $R$ is the county, $f$ the rain per square meter, $f\,dA$ the liters that fall on one tiny piece.
 
-Inner: $\left[(3-x^2)y+\frac12y^2\right]=2(3-x^2)\sqrt{1-x^2}$. The part with $y^2$ is the same at both ends and disappears.
+## Step 7. Averages and the center of mass
 
-Outer: $\int_{-1}^12(3-x^2)\sqrt{1-x^2}\,dx$. It is possible (result $\frac{11\pi}4\approx8.64$), but long. The square roots come from forcing a round region into square coordinates.
+**The average** is total divided by size, as for a curve in lesson 4.2:
 
-?? Why does the $y$ in $f$ not contribute anything?
-=> The disk is symmetric. For each $y$ there is a $-y$, and both cancel.
+$$ \text{average of }f=\frac1{\text{area of }R}\iint_Rf\,dA
 
-## Step 4. Round coordinates
+For the plate: $\frac{48}8=6$ kilograms per square meter on average.
 
-$$ x=r\cos\theta,\qquad y=r\sin\theta,\qquad x^2+y^2=r^2
+**The center of mass** is the point on which you can balance a flat piece. It has a simple meaning: its $x$ is the **average of $x$** over all pieces, and its $y$ is the average of $y$. If the piece is equally heavy everywhere, then
 
-A disk with radius 2 is now simply $0\le r\le2$, $0\le\theta\le2\pi$. All bounds are numbers.
+$$ \bar x=\frac1{\text{area}}\iint_Rx\,dA\qquad\bar y=\frac1{\text{area}}\iint_Ry\,dA
 
-But the tiny piece changes its shape. It has two edges:
+In words for $\bar x$: cut the region into tiny pieces, multiply the area of each piece by its $x$, add up, divide by the area.
 
-- away from the center: length $dr$,
-- around the center: an arc with radius $r$ and angle $d\theta$, length $r\,d\theta$.
+**A triangle** with the corners $(0,0)$, $(6,0)$ and $(0,3)$. Its area is 9. The slanted edge is $y=3-\frac12x$, or $x=6-2y$.
 
-@fig piece | A small piece between two circles and two rays. One edge has the length dr, the other r times d theta. Further out the piece is larger.
+- $\iint x\,dA=\int_0^6\int_0^{3-x/2}x\,dy\,dx=\int_0^6\left(3x-\frac12x^2\right)dx=54-36=18$. So $\bar x=\frac{18}9=2$.
+- $\iint y\,dA=\int_0^3\int_0^{6-2y}y\,dx\,dy=\int_0^3(6y-2y^2)\,dy=27-18=9$. So $\bar y=1$.
 
-$$ dA=r\,dr\,d\theta
+@fig balance | The triangle with the center of mass at (2, 1). Vertical stripes on the left are long, those on the right are short. So the center lies left of the middle.
 
-The extra $r$ says: far from the center the same angle covers more area.
+Is it plausible? The $x$-values go from 0 to 6, but the center is at 2, not at 3. The long stripes are on the left, so more of the area is there.
 
-!! Never forget the $r$. | A test: the area of a disk with radius $R$. With $r$: $\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=2\pi\cdot\frac{R^2}2=\pi R^2$. Without $r$ you would get $2\pi R$, which isn't an area.
+**If the piece isn't equally heavy,** multiply by the density, too, and divide by the mass. Take the plate of Step 5 with $\sigma=3x^2+y$ and the mass 48:
+
+- $\bar x=\frac1{48}\int_0^4\int_0^2x(3x^2+y)\,dx\,dy=\frac1{48}\int_0^4(12+2y)\,dy=\frac{64}{48}\approx1.33$
+- $\bar y=\frac1{48}\int_0^4\int_0^2y(3x^2+y)\,dx\,dy=\frac1{48}\int_0^4(8y+2y^2)\,dy\approx2.22$
+
+The middle of the plate is $(1,2)$. The heavy right side pulls the point to the right, and the heavier top pulls it up a little.
+
+Census offices find the **center of population** of a country in this way. There the density is people per square kilometer.
+
+In statistics this is nothing new either. If $\sigma$ is a probability density, the “mass” is 1, and $\bar x$ is the **mean** of $x$.
+
+?? For a half disk that lies to the right of the $y$-axis, which of the two numbers $\bar x$ and $\bar y$ do you know without calculating?
+=> $\bar y=0$, because the upper and the lower half are equal. $\bar x$ is a little less than half of the radius.
+
+## Step 8. A second address for a point
+
+The video starts from zero. So far you gave the address of a point like this: 5 to the right, 12 up. That is $(5,12)$ in **Cartesian coordinates**. You can also say: “Turn in this direction, then walk this far.” Imagine a person with a blindfold. You turn them by the angle $\theta$, counted from the $x$-axis counterclockwise. Then you say: “Walk $r$ steps.” They end at the same point. The pair $(r,\theta)$ is called **polar coordinates**.
+
+**From $(5,12)$ to polar.** 5, 12 and $r$ are the sides of a right triangle.
+
+- By Pythagoras the square of the distance is $r^2=5^2+12^2=169$, so $r=13$. A distance is never negative.
+- You know the opposite side 12 and the adjacent side 5. That is the tangent: $\tan\theta=\frac{12}5$. So $\theta=\tan^{-1}(2.4)\approx67.4°$, or $1.18$ radians. ($\tan^{-1}$ is the inverse function, not $\frac1{\tan}$.)
+
+**Back again.** Now you know $r$ and $\theta$ and want $x$ and $y$. The cosine is adjacent over hypotenuse: $\cos\theta=\frac xr$. The sine is opposite over hypotenuse: $\sin\theta=\frac yr$. Multiply both by $r$:
+
+$$ x=r\cos\theta\qquad y=r\sin\theta\qquad r^2=x^2+y^2\qquad\tan\theta=\frac yx
+
+@fig address | One point with both addresses: 5 to the right and 12 up, or the angle 67.4 degrees and the distance 13.
+
+@anim um4l6_address | **Watch it move: turn, then walk.** | An arrow at the origin turns by an angle and then grows to the length r. Next to it stand x = r cos θ and y = r sin θ. First for the point (3.75, 2), then for a point on the left side, (−3, 3)
+
+!! The calculator knows only half of the directions. | For $(-3,3)$ it says $\tan^{-1}(-1)=-45°$. But the point lies up on the left. Add 180°: $\theta=135°$. Always draw the point first. If $x$ is negative, add 180°.
+
+?? Write $(-2,\,0)$ and $(0,\,7)$ in polar coordinates.
+=> $r=2$, $\theta=\pi$. And $r=7$, $\theta=\frac\pi2$. No calculator needed.
+
+## Step 9. The tiny piece in polar coordinates
+
+A disk with radius 2 is now simply $0\le r\le2$ and $0\le\theta\le2\pi$. All four bounds are numbers! But what is $dA$?
+
+Don't cut the disk into squares. Cut it along circles ($r$ is constant) and along rays ($\theta$ is constant). You get a pattern like a spider web. Look at one piece of it. It is a little curved, but if it is tiny enough, it is as good as a rectangle:
+
+- The edge **away from the center** has the length $dr$.
+- The edge **around the center** is an arc. Its length is **not** $d\theta$, because an angle is no length. An arc with the radius $r$ and the angle $d\theta$ is $r\,d\theta$ long.
+
+$$ dA=dr\cdot r\,d\theta=r\,dr\,d\theta
+
+@fig piece | A disk cut like a spider web. One piece is enlarged: one edge has the length dr, the other r times d theta.
+
+**Check it with numbers.** Take $dr=0.1$ and $d\theta=0.1$:
+
+| Piece at | True area | $r\,dr\,d\theta$ | $dr\,d\theta$ |
+| --- | --- | --- | --- |
+| $r=2$ | 0.0205 | 0.02 | 0.01 |
+| $r=4$ | 0.0405 | 0.04 | 0.01 |
+
+The same step in the angle covers twice as much area at twice the distance. The factor $r$ says exactly this. Without it you would count all pieces as equally large.
+
+@anim um4l6_piece | **Watch it move: the same angle, a larger piece.** | A piece of the spider web moves away from the center. The steps dr and dθ stay the same, but the area grows with r. Near the center it is almost 0
+
+!! Never forget the $r$. | Test yourself with the area of a disk with the radius $R$. With $r$: $\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=2\pi\cdot\frac{R^2}2=\pi R^2$ ✓. Without $r$ you get $2\pi R$. That isn't even an area.
 
 ?? Write $\iint_D(x^2+y^2)\,dA$ over the disk with radius 3 in polar coordinates and compute it.
 => $\int_0^{2\pi}\int_0^3r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac{81}4=\frac{81\pi}2$.
 
-## Step 5. The disk again, with half the work
+## Step 10. The disk again, in two lines
 
-$f=3+y-x^2$ over the unit disk: $\int_0^{2\pi}\int_0^1(3+r\sin\theta-r^2\cos^2\theta)\,r\,dr\,d\theta$.
+Back to Step 4: $f=2+x+y^2$ over the disk with radius 2. Three things change:
 
-Inner: $\frac32+\frac13\sin\theta-\frac14\cos^2\theta$. Outer: $3\pi+0-\frac14\pi=\frac{11\pi}4$.
+1. In $f$: $x$ becomes $r\cos\theta$, $y$ becomes $r\sin\theta$.
+2. $dA$ becomes $r\,dr\,d\theta$.
+3. The bounds become $0\le r\le2$ and $0\le\theta\le2\pi$.
 
-You need $\int_0^{2\pi}\cos^2\theta\,d\theta=\pi$ very often. It is worth remembering, for $\sin^2$ too: together they are 1, so each gets half of $2\pi$.
+$$ \int_0^{2\pi}\int_0^2\left(2+r\cos\theta+r^2\sin^2\theta\right)r\,dr\,d\theta=\int_0^{2\pi}\left(4+\tfrac83\cos\theta+4\sin^2\theta\right)d\theta=8\pi+0+4\pi=12\pi
 
-**A part of a disk.** Only the angle bounds change. Quarter disk in the first quadrant: $0\le\theta\le\frac\pi2$. Ring between radius 1 and 2: $1\le r\le2$.
+No roots, no computer. For the last step you need these, again and again:
 
-?? $\iint x\,dA$ over the quarter disk with radius 2 in the first quadrant.
-=> $\int_0^{\pi/2}\int_0^2r\cos\theta\cdot r\,dr\,d\theta=\frac83\cdot1=\frac83$.
+$$ \int_0^{2\pi}\cos\theta\,d\theta=\int_0^{2\pi}\sin\theta\,d\theta=0\qquad\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\sin^2\theta\,d\theta=\pi
 
-## Step 6. The inner bound can depend on the angle
+The second line is easy to remember. $\cos^2$ and $\sin^2$ together are 1, that gives $2\pi$. Each of them gets half.
 
-A flower has the edge $r=\cos2\theta$. At the angle $\theta$, $r$ runs from 0 to the edge.
+**A small dictionary** for step 1:
 
-@fig flower | A flower with four petals, r equals cosine of two theta. A ray from the center to the edge at one angle.
+| In $x$ and $y$ | In $r$ and $\theta$ |
+| --- | --- |
+| $x^2+y^2$ | $r^2$ |
+| $\sqrt{x^2+y^2}$, the distance from the origin | $r$ |
+| $xy$ | $r^2\sin\theta\cos\theta$ |
+| $\frac yx$ | $\tan\theta$ |
+| the circle $x^2+y^2=25$ | $r=5$ |
+| the vertical line $x=2$ | $r=\frac2{\cos\theta}$ |
 
-Area of the petal on the right, $-\frac\pi4\le\theta\le\frac\pi4$:
+You see where polar coordinates help and where they don't: circles become simple, straight lines become ugly.
 
-$\int_{-\pi/4}^{\pi/4}\int_0^{\cos2\theta}r\,dr\,d\theta=\int_{-\pi/4}^{\pi/4}\frac12\cos^22\theta\,d\theta=\frac\pi8$.
+**If the function depends only on $r$,** the integral by $\theta$ is just the factor $2\pi$. The volume below $z=9-x^2-y^2$ and above the floor: the edge is where $9-r^2=0$, so $r=3$. $2\pi\int_0^3(9-r^2)\,r\,dr=2\pi\left(\frac{81}2-\frac{81}4\right)=\frac{81\pi}2$.
 
-?? How large is the whole flower with four equal petals?
-=> $4\cdot\frac\pi8=\frac\pi2$, half of the unit disk.
+?? $\iint_Dx^2\,dA$ over the disk with radius 1.
+=> $\int_0^{2\pi}\cos^2\theta\,d\theta\cdot\int_0^1r^3\,dr=\frac\pi4$.
 
-## Step 7. The bell curve
+## Step 11. Rings, quarters and pieces of cake
 
-The most important curve of statistics is $e^{-x^2/2}$. How large is the area below it? In one dimension nobody can write down an antiderivative. In two dimensions it is easy, because of the extra $r$.
+For a part of a disk only the bounds change:
 
-Call $I=\int_{-\infty}^\infty e^{-x^2}\,dx$. Multiply $I$ by itself, once with the letter $x$ and once with $y$:
+| Region | $r$ | $\theta$ | Area |
+| --- | --- | --- | --- |
+| quarter disk, first quadrant, radius 2 | 0 to 2 | 0 to $\frac\pi2$ | $\pi$ |
+| ring between the radii 2 and 5 | 2 to 5 | 0 to $2\pi$ | $21\pi$ |
+| left half of the disk with radius 1 | 0 to 1 | $\frac\pi2$ to $\frac{3\pi}2$ | $\frac\pi2$ |
+| piece of cake, 60°, radius 3 | 0 to 3 | 0 to $\frac\pi3$ | $\frac{3\pi}2$ |
 
-$I^2=\int_{-\infty}^\infty\int_{-\infty}^\infty e^{-x^2}e^{-y^2}\,dx\,dy=\iint e^{-(x^2+y^2)}\,dA$
+@fig parts | Four regions with simple bounds in polar coordinates: a quarter disk, a ring, a left half disk and a piece of cake.
 
-In polar coordinates: $\int_0^{2\pi}\int_0^\infty e^{-r^2}\,r\,dr\,d\theta=2\pi\left[-\frac12e^{-r^2}\right]_0^\infty=\pi$.
+**The center of mass of a quarter disk** with radius 3. Its area is $\frac{9\pi}4$. $\iint x\,dA=\int_0^{\pi/2}\int_0^3r\cos\theta\cdot r\,dr\,d\theta=1\cdot9=9$. So $\bar x=9:\frac{9\pi}4=\frac4\pi\approx1.27$, and $\bar y$ is the same. Compare: with roots it would be a long page.
 
-So $I=\sqrt\pi$. With $\frac{x^2}2$ instead of $x^2$ it is $\sqrt{2\pi}\approx2.507$. That is why the normal density is $\frac1{\sqrt{2\pi}}e^{-x^2/2}$: the total probability must be 1.
+Note the two $r$ in $r\cos\theta\cdot r$. One comes from $x$, the other from $dA$.
 
-@anim um4l6_rings | **Watch it move: a hill from rings.** | Rings around the center are added one by one. A ring at the distance r contributes 2 pi r times e to the minus r squared. The sum approaches pi
+?? The density of a ring between the radii 1 and 2 is $\frac1r$. Find its mass.
+=> $\int_0^{2\pi}\int_1^2\frac1r\cdot r\,dr\,d\theta=2\pi$.
 
-?? The point $r=0$ is the highest place of the hill. Why does the ring there contribute almost nothing?
-=> A ring near the center has almost no area: $2\pi r\,dr$ with $r\approx0$.
+## Step 12. The inner bound can depend on the angle
+
+As in $x$ and $y$, an inner bound may be a function. Now it is a function of $\theta$: how far can you walk in this direction until you bump into the edge?
+
+**A heart** has the edge $r=1+\cos\theta$. In the direction 0 you can walk 2 far, in the direction $\frac\pi2$ only 1, in the direction $\pi$ not at all.
+
+@fig heart | The curve r = 1 + cos θ, a heart lying on its side. A ray from the origin to the edge is drawn at one angle.
+
+$$ \text{area}=\int_0^{2\pi}\int_0^{1+\cos\theta}r\,dr\,d\theta=\int_0^{2\pi}\tfrac12(1+\cos\theta)^2\,d\theta=\tfrac12(2\pi+0+\pi)=\tfrac{3\pi}2
+
+@anim um4l6_heart | **Watch it move: a ray sweeps over the heart.** | A ray turns once around the origin. It always ends at the edge r = 1 + cos θ. Behind it the area fills up to 4.71
+
+**A circle through the origin.** $r=4\cos\theta$ for $-\frac\pi2\le\theta\le\frac\pi2$. Multiply by $r$: $r^2=4r\cos\theta$, so $x^2+y^2=4x$. That is the circle with the center $(2,0)$ and the radius 2. The area is $\int_{-\pi/2}^{\pi/2}8\cos^2\theta\,d\theta=4\pi$ ✓.
+
+**Look for symmetry before you calculate.** What is $\iint y\,dA$ over the heart? The inner step gives $\frac13(1+\cos\theta)^3\sin\theta$. That is an odd function: with $-\theta$ it changes only its sign. The upper and the lower half cancel, and the result is 0. No antiderivative needed.
+
+!! The outer bounds stay numbers. | $\int_0^{1+\cos\theta}\int_0^{2\pi}\ldots\,d\theta\,dr$ makes no sense. The inner bound may contain the outer letter, never the other way around.
+
+?? A spiral region: $0\le r\le\theta$ for $0\le\theta\le\pi$. Find its area.
+=> $\int_0^\pi\frac12\theta^2\,d\theta=\frac{\pi^3}6\approx5.17$.
+
+## Step 13. The bell curve
+
+The most important curve of statistics is $e^{-x^2/2}$. How large is the area below it? There is no antiderivative that you can write down. In one dimension you are stuck. **In two dimensions it is easy**, because of the extra $r$.
+
+First an estimate. Take the heights at $-3,-2,\ldots,3$ and make columns of width 1: $0.011+0.135+0.607+1+0.607+0.135+0.011=2.506$. So the area is about 2.5. Which number is that exactly?
+
+Call it $I=\int_{-\infty}^\infty e^{-x^2/2}\,dx$. Multiply it by itself, once with the letter $x$ and once with the letter $y$. The shortcut for products (lesson 4.5) works backward here: $e^{-y^2/2}$ is a constant for the integral by $x$, so the inner integral gives $e^{-y^2/2}\cdot I$, and the outer one gives $I\cdot I$.
+
+$$ I^2=\int_{-\infty}^\infty\int_{-\infty}^\infty e^{-x^2/2}\,e^{-y^2/2}\,dx\,dy=\iint e^{-(x^2+y^2)/2}\,dA
+
+That is the volume below a round hill. In polar coordinates:
+
+$$ I^2=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}\,r\,dr\,d\theta=2\pi\left[-e^{-r^2/2}\right]_0^\infty=2\pi(0+1)=2\pi
+
+The derivative of $-\frac{r^2}2$ is $-r$. This factor was missing before, and now $dA$ has brought it. So
+
+$$ I=\sqrt{2\pi}\approx2.507
+
+@fig bell | The round hill over the plane with one ring colored. In front the bell curve, whose area is the square root of 2 pi.
+
+That is why the density of the normal distribution is $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. The total probability must be 1, so you divide by the area. A circle hides in the bell curve, and $\pi$ comes out.
+
+The article does the same for $e^{-x^2}$. There the volume is $\pi$ and the area is $\sqrt\pi\approx1.772$. For any number $a>0$: $\int_{-\infty}^\infty e^{-ax^2}dx=\sqrt{\frac\pi a}$. With $a=\frac12$ you get $\sqrt{2\pi}$ again ✓.
+
+@anim um4l6_rings | **Watch it move: a hill from rings.** | Rings around the center are added one by one. A ring at the distance r contributes 2πr times e to the minus r²/2. The sum approaches 2π, about 6.28
+
+**A surprise.** The hill is highest at the center. But if you shoot at a target and your misses are normal in both directions, most hits are **not** at the center. The ring at $r=1$ gets the most, because $r\,e^{-r^2/2}$ is largest there. A ring near the center is high, but it has almost no area. In data with hundreds of columns this effect is so strong that nearly no point lies near the middle. That is worth remembering in machine learning.
+
+?? What part of the hits lies within the distance 1?
+=> $\frac1{2\pi}\cdot2\pi\int_0^1r\,e^{-r^2/2}\,dr=1-e^{-1/2}\approx0.39$.
+
+## Step 14. When is polar a good idea?
+
+In one sentence: when there is a **rotational symmetry**, in the region or in the function. That means: you can turn the picture around the origin, and it looks the same.
+
+| Take polar coordinates if | Example |
+| --- | --- |
+| the region is a disk, a ring, a sector | all within 5 km of a hospital |
+| $x^2+y^2$ stands in the function | $e^{-(x^2+y^2)/2}$, $\sqrt{x^2+y^2}$ |
+| **Stay with $x$ and $y$ if** | |
+| the edges are straight lines or parabolas | the fin, the triangle |
+
+**People around a hospital.** In a round town the density at the distance $r$ is $2000\,e^{-r/3}$ people per square kilometer. How many live within 5 km? $2\pi\int_0^52000\,e^{-r/3}\,r\,dr$. By parts, $\int r\,e^{-r/3}dr=-3(r+3)e^{-r/3}$. So the integral is $9-24e^{-5/3}\approx4.467$, and there are about $56{,}100$ people. If you forgot the $r$, you would get $30{,}600$ and plan much too few beds.
+
+?? Which coordinates for $\iint\sqrt{x^2+y^2}\,dA$ over the square $0\le x,y\le1$?
+=> No clear winner. The function likes polar, the region likes $x$ and $y$. Here a computer helps, or a mix with bounds that depend on $\theta$.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
 | meaning of $\iint_Rf\,dA$ | value times tiny area, added up |
+| stripes | both ends as functions of the fixed letter |
 | average | integral divided by the area |
-| polar | $x=r\cos\theta$, $y=r\sin\theta$ |
+| center of mass | the average of $x$ and the average of $y$ |
+| polar | $x=r\cos\theta$, $y=r\sin\theta$, $r^2=x^2+y^2$, $\tan\theta=\frac yx$ |
 | tiny area | $dA=r\,dr\,d\theta$ |
 | when polar? | disk, ring, sector, or $x^2+y^2$ in $f$ |
-| bell curve | $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$ |
+| often needed | $\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\sin^2\theta\,d\theta=\pi$ |
+| bell curve | $\int_{-\infty}^\infty e^{-x^2/2}dx=\sqrt{2\pi}$ |
 
 ## Check yourself
 
-1. A plate $0\le x\le1$, $0\le y\le4$ has the density $6x^2y$. Find the mass.
-=> $2\cdot8=16$.
+1. The roof is $f=4+y\sin x$ over $0\le x\le\pi$, $0\le y\le2$. Find the area of the slice at a fixed $y$, then the volume.
+=> $\int_0^\pi(4+y\sin x)\,dx=4\pi+2y$. Volume: $8\pi+4$.
 
-2. Find the average of $f=x+y$ on the square $0\le x,y\le2$.
+2. Find the area of the slice at a fixed $x$ for the same roof.
+=> $\int_0^2(4+y\sin x)\,dy=8+2\sin x$. Check: $\int_0^\pi(8+2\sin x)\,dx=8\pi+4$ ✓.
+
+3. The survival curve of a group is $S(t)=1-\frac t{10}$ for $0\le t\le10$ years. What is the mean survival time?
+=> The area of the triangle: 5 years.
+
+4. A region is given by $x\ge y^2-1$ and $x\le1-y$ and $y\ge0$. Write the area as a double integral and compute it.
+=> The curves meet at $y=1$. $\int_0^1\int_{y^2-1}^{1-y}dx\,dy=\int_0^1(2-y-y^2)\,dy=\frac76$.
+
+5. The volume below $f=6xy$ over the triangle with the corners $(0,0)$, $(1,0)$ and $(1,2)$.
+=> $y$ from 0 to $2x$. Inner: $12x^3$. Outer: 3.
+
+6. A plate $0\le x\le1$, $0\le y\le4$ has the density $6x^2y$. Find the mass and the average density.
+=> $2\cdot8=16$. The area is 4, so the average is 4.
+
+7. Find the average of $f=x+y$ on the square $0\le x,y\le2$.
 => Integral 8, area 4, average 2.
 
-3. The volume below $f=xy^2$ over the triangle $0\le x\le1$, $0\le y\le x$.
-=> Inner: $\frac13x^4$. Outer: $\frac1{15}$.
+8. Find the center of mass of the triangle with the corners $(0,0)$, $(4,0)$ and $(4,2)$.
+=> Area 4. $\iint x\,dA=\int_0^4\frac12x^2dx=\frac{32}3$, so $\bar x=\frac83$. $\iint y\,dA=\int_0^4\frac18x^2dx=\frac83$, so $\bar y=\frac23$.
 
-4. Write the point $(3,3)$ in polar coordinates.
-=> $r=3\sqrt2$, $\theta=\frac\pi4$.
+9. Write the points $(3,3)$ and $(-1,\sqrt3)$ in polar coordinates.
+=> $r=3\sqrt2$, $\theta=\frac\pi4$. And $r=2$, $\theta=\frac{2\pi}3$, because the point lies on the left.
 
-5. $\int_0^{2\pi}\int_0^1r^4\,dr\,d\theta$
-=> $\frac{2\pi}5$.
+10. Write $r=4$, $\theta=\frac{5\pi}6$ in $x$ and $y$.
+=> $x=4\cdot\left(-\frac{\sqrt3}2\right)=-2\sqrt3$, $y=2$.
 
-6. Which function $f(x,y)$ was integrated in question 5?
-=> One $r$ belongs to $dA$. $f=r^3=(x^2+y^2)^{3/2}$.
+11. $\int_0^{2\pi}\int_0^1r^4\,dr\,d\theta$. Which function $f(x,y)$ was integrated?
+=> $\frac{2\pi}5$. One $r$ belongs to $dA$. So $f=r^3=(x^2+y^2)^{3/2}$.
 
-7. The area of the ring between the radii 2 and 5.
-=> $2\pi\cdot\frac{25-4}2=21\pi$.
-
-8. The volume below $z=4-x^2-y^2$ and above the floor.
+12. The volume below $z=4-x^2-y^2$ and above the floor.
 => The edge is $r=2$. $2\pi\int_0^2(4-r^2)\,r\,dr=2\pi(8-4)=8\pi$.
 
-9. $\iint y\,dA$ over the upper half disk with radius 3.
-=> $\int_0^\pi\sin\theta\,d\theta\cdot\int_0^3r^2\,dr=2\cdot9=18$.
+13. $\iint y\,dA$ over the upper half disk with radius 3. Where is the center of mass?
+=> $\int_0^\pi\sin\theta\,d\theta\cdot\int_0^3r^2\,dr=2\cdot9=18$. Area $\frac{9\pi}2$. $\bar x=0$, $\bar y=\frac4\pi$.
 
-10. In a round town the population density is $\frac{1000}{r}$ people per square km at the distance $r$. How many people live within 4 km?
+14. In a round town the population density is $\frac{1000}{r}$ people per square km at the distance $r$. How many people live within 4 km?
 => $2\pi\int_0^4\frac{1000}r\,r\,dr=8000\pi\approx25{,}133$.
 
-11. Compute $\int_{-\infty}^\infty e^{-3x^2}\,dx$ with $u=\sqrt3\,x$.
-=> $\frac{\sqrt\pi}{\sqrt3}=\sqrt{\frac\pi3}\approx1.02$.
+15. Find the area inside $r=3+\cos\theta$.
+=> $\frac12\int_0^{2\pi}(9+6\cos\theta+\cos^2\theta)\,d\theta=\frac12(18\pi+\pi)=\frac{19\pi}2$.
 
-12. Choose all regions for which polar coordinates are a good idea. (a) A quarter disk. (b) A rectangle. (c) A ring. (d) The region between $y=x^2$ and $y=x$.
-=> (a) and (c).
+16. Compute $\int_{-\infty}^\infty e^{-3x^2}\,dx$.
+=> $\sqrt{\frac\pi3}\approx1.02$.
 
-13. Find the mistake. “The area of the disk with radius 3: $\int_0^{2\pi}\int_0^3dr\,d\theta=6\pi$.”
+17. A normal curve with the spread $\sigma$ is $e^{-x^2/(2\sigma^2)}$. Which number must stand in front?
+=> $a=\frac1{2\sigma^2}$, so the area is $\sqrt{2\pi\sigma^2}=\sigma\sqrt{2\pi}$. In front: $\frac1{\sigma\sqrt{2\pi}}$.
+
+18. **Choose all** regions for which polar coordinates are a good idea. (A) A quarter disk. (B) A rectangle. (C) A ring. (D) The region between $y=x^2$ and $y=x$.
+=> (A) and (C).
+
+19. **Find the mistake.** “The area of the disk with radius 3: $\int_0^{2\pi}\int_0^3dr\,d\theta=6\pi$.”
 => The $r$ is missing: $\int_0^{2\pi}\int_0^3r\,dr\,d\theta=9\pi$.
 
-14. Find the mistake. “$\iint x\,dA=\int\int r\cos\theta\,dr\,d\theta$.”
+20. **Find the mistake.** “$\iint x\,dA=\iint r\cos\theta\,dr\,d\theta$.”
 => $x$ became $r\cos\theta$, but $dA$ needs its own $r$: $r^2\cos\theta\,dr\,d\theta$.
 
-15. **Mixed review (unit 3, lesson 2).** Where is the largest value of $e^{-(x^2+y^2)}$, and what is the gradient there?
+21. **Find the mistake.** “For $(-1,-1)$: $\tan\theta=1$, so $\theta=45°$.”
+=> The point lies down on the left. $\theta=225°$.
+
+22. **Mixed review (unit 3, lesson 2).** Where is the largest value of $e^{-(x^2+y^2)/2}$, and what is the gradient there?
 => At $(0,0)$, value 1. The gradient is $(0,0)$.
 
-**Ready for the articles?** One video, **Polar coordinates**, and four articles: **Double integrals**, **Double integrals over non-rectangular regions**, **Double integrals beyond volume** and **Double integrals in polar coordinates**. After this lesson comes a quiz.
+23. **Mixed review (lesson 4.4).** Find the flux of $\vec F=(x,\,y)$ out of the disk with radius 2, and compare it with $\iint_D2\,dA$.
+=> Both are $8\pi$. It is no accident. See lesson 5.4.
+
+**Ready for the articles?** Four articles and one video: **Double integrals** (Steps 1 and 2), **Double integrals over non-rectangular regions** with a disk and a shark fin (Steps 3 and 4), **Double integrals beyond volume** (Steps 5 to 7), the video **Polar coordinates** (Step 8) and **Double integrals in polar coordinates** with a flower and the bell curve (Steps 9 to 13). After this lesson comes a quiz.

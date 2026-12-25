@@ -1,168 +1,547 @@
-Calculus 3, unit 4, lesson 12 from scratch: surface integrals, second pass
-The same integrals once more, with a fixed plan, a shortcut for graphs, and ways to check the result without computing it twice.
+Calculus 3, unit 4, lesson 12 from scratch: surface integrals (articles)
+Four articles go through lesson 4.11 a second time, slowly, with other letters and other surfaces. This is your chance to make it firm. You will measure a roof made of straight beams, roll out a ring, find the average temperature of a planet, and add up a function over a sphere, step by step.
 
-The one idea behind the whole lesson: **five steps, always the same: map, two derivatives, cross product, length, double integral. And before you start, ask what size the answer should have.**
+The one idea behind the whole lesson: **chop the surface into tiny pieces, measure each piece with two arrows, multiply by the value that sits there, and add up. The tiny area is the hard part.**
 
-**Where you will use this.** In practice a computer does the integral. Your part is the setup and the judgment whether the number can be right.
+**Where you will use this.** The average temperature or the average air pollution of the whole earth. The load on a curved roof, the paint on a car. Computer graphics cuts every body into small polygons with the same thoughts. And when a model learns from scanned bodies, it needs points that are spread evenly over a surface.
 
-@fig shadow | A slanted square over its shadow on the floor. The steeper it stands, the larger it is compared with the shadow.
+**A good place to stop.** After Step 6 (first article), after Step 8 (second article) and after Step 10 (third article).
+
+@fig roof | Left: a square sheet with blue lines in one direction and red lines in the other. Right: a saddle roof over it. Both families of lines are still straight, although the roof is curved.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) What is $dS$ in words?
+(a) Compute $(1,1,s)\times(1,-1,t)$.
 
-(b) $z=3x+4y$. Find a normal vector.
+(b) Do the arrows $(-2,1,0)$ and $(1,2,5)$ form a right angle?
 
-(c) The area of a sphere with radius $R$?
+(c) Compute $\int_0^{2\pi}(10+4\cos s)\,ds$.
 
-(d) Compute $\int_0^{2\pi}\int_0^1r\sqrt{1+4r^2}\,dr\,d\theta$.
+(d) Which surface is $(R\cos t\sin s,\;R\sin t\sin s,\;R\cos s)$?
 
 => All four answers, with the place to look if one was hard:
-=> (a) The area of a tiny piece of the surface: $\left|\vec r_u\times\vec r_v\right|du\,dv$. See lesson 4.11.
-=> (b) $(-3,-4,1)$. See lesson 4.10.
-=> (c) $4\pi R^2$.
-=> (d) $2\pi\cdot\frac18\cdot\frac23\left(5^{3/2}-1\right)=\frac\pi6(5\sqrt5-1)\approx5.33$. See lesson 4.6 and Calculus 1, 6.13.
+=> (a) $\bigl(1\cdot t-s\cdot(-1),\;\;s\cdot1-1\cdot t,\;\;1\cdot(-1)-1\cdot1\bigr)=(t+s,\;s-t,\;-2)$. See lesson 1.2.
+=> (b) The dot product is $-2+2+0=0$. So yes. See lesson 1.2.
+=> (c) $\left[10s+4\sin s\right]_0^{2\pi}=20\pi$. See Calculus 1, 6.12.
+=> (d) A sphere with the radius $R$. Here $s$ is the angle down from the pole. See lesson 4.9.
 
-## Step 1. The plan
+## Step 1. Chop, measure, add
 
-1. **Map:** $\vec r(u,v)$ and its bounds.
-2. **Two derivatives:** $\vec r_u$ and $\vec r_v$.
-3. **Cross product.**
-4. **Length.** Look for $\cos^2+\sin^2=1$ before you multiply out.
-5. **Double integral,** with $f(\vec r(u,v))$ if there is a function.
+The first article puts the plan into three steps:
 
-**Example.** $\vec r(t,s)=(t^2,\,ts,\,s)$, $0\le t\le1$, $0\le s\le2$. $\vec r_t=(2t,\,s,\,0)$, $\vec r_s=(0,\,t,\,1)$. Cross product $(s,\,-2t,\,2t^2)$. Length $\sqrt{s^2+4t^2+4t^4}$. The area is $\int_0^2\int_0^1\sqrt{s^2+4t^2+4t^4}\,dt\,ds\approx3.43$, by computer. Most surface integrals end like this. The setup is the mathematics.
+1. **Chop** the surface into tiny pieces.
+2. **Measure** the area of each piece.
+3. **Add** all these areas.
 
-?? In which step does the function $f$ come in?
-=> Only in the last one. Steps 1 to 4 describe the surface and can be reused for every $f$.
+You know this plan from the length of a curve, from double integrals and from triple integrals. Nobody really chops anything. The integral looks at finer and finer pieces and gives you the number that the sums run to. So its result is exact, and no estimate.
 
-## Step 2. The shortcut for graphs
+The articles use other letters than the videos. This guide takes the letters of the articles, so that you can read them easily:
 
-For $z=f(x,y)$ the cross product is always $(-f_x,-f_y,1)$. So:
+| | In lesson 4.11 | In the articles and here |
+| --- | --- | --- |
+| Flat sheet | $R$, with $u$ and $v$ | $T$, with $t$ and $s$ |
+| Address on the surface | $\vec r(u,v)$ | $\vec v(t,s)$ |
+| Tiny area | $dS$ | $d\Sigma$ |
+| Its value | $\lvert\vec r_u\times\vec r_v\rvert\,du\,dv$ | $\left\lvert\dfrac{\partial\vec v}{\partial t}\times\dfrac{\partial\vec v}{\partial s}\right\rvert dt\,ds$ |
 
-$$ dS=\sqrt{1+f_x^2+f_y^2}\;dx\,dy
+To save space, this guide writes $\vec v_t$ for the long $\frac{\partial\vec v}{\partial t}$. The sheet $T$ is also called the **parameter space**. It is the place where the points $(t,s)$ live, the domain of the rule.
 
-**Example.** The bowl $z=x^2+y^2$ up to the height 1. $\sqrt{1+4x^2+4y^2}$ over the unit disk. In polar coordinates: $\int_0^{2\pi}\int_0^1\sqrt{1+4r^2}\;r\,dr\,d\theta\approx5.33$, the warm-up. The disk itself has the area 3.14.
+**You always need two things:** the rule $\vec v(t,s)$ **and** the region $T$. The rule alone doesn't tell you where the surface ends.
 
-**Meaning.** The factor is 1 for a level surface and grows with the slope. $\sqrt{f_x^2+f_y^2}$ is the length of the gradient, so the factor is $\sqrt{1+|\nabla f|^2}$.
+?? The rule $(\cos t,\,\sin t,\,s)$ with $0\le t\le2\pi$ and $0\le s\le1$ gives the side of a can. What do you get with $0\le t\le\pi$ and $0\le s\le3$?
+=> Half of the side of a can, three times as high. The rule is the same, and the region is another one.
+
+## Step 2. A roof made of straight beams
+
+Here is the surface for the next steps:
+
+$$ \vec v(t,s)=(t+s,\;\;t-s,\;\;ts)\qquad-1\le t\le1,\quad-1\le s\le1
+
+What does it look like? Put in the four corners of the sheet and the middle:
+
+| $(t,s)$ | Point on the roof |
+| --- | --- |
+| $(1,1)$ | $(2,\,0,\,1)$ |
+| $(-1,-1)$ | $(-2,\,0,\,1)$ |
+| $(1,-1)$ | $(0,\,2,\,-1)$ |
+| $(-1,1)$ | $(0,\,-2,\,-1)$ |
+| $(0,0)$ | $(0,\,0,\,0)$ |
+
+Two corners are high and two are low. From above you see a square that stands on its tip. In the middle the roof is a saddle: it goes up along the $x$-axis and down along the $y$-axis.
+
+Architects like this roof for one reason. **It is curved, and still you can build it from straight beams.** Hold $s$ and let $t$ run. Then all three components are linear in $t$, so you walk along a straight line. The same is true if you hold $t$. Those are the blue and the red lines in {roof}.
+
+?? You have $x=t+s$ and $y=t-s$. Find $t$ and $s$ from them. What is $z$ in terms of $x$ and $y$?
+=> Add and subtract: $t=\frac{x+y}2$ and $s=\frac{x-y}2$. So $z=ts=\frac14(x^2-y^2)$, a saddle.
+
+## Step 3. The derivative is a velocity
+
+The first article reads a partial derivative as a velocity. Put an ant on the sheet. It walks in the direction of $t$ with the speed 1, so in each second $t$ grows by 1. While it walks, its picture walks on the roof. The arrow $\vec v_t$ is the velocity of this picture:
+
+$$ \vec v_t=\frac{\partial\vec v}{\partial t}=(1,\;1,\;s)\qquad\qquad\vec v_s=\frac{\partial\vec v}{\partial s}=(1,\;-1,\;t)
+
+**With numbers.** Take $(t,s)=\left(\frac12,\frac12\right)$. The point on the roof is $\left(1,0,\frac14\right)$. There $\vec v_t=\left(1,1,\frac12\right)$, and its length is $\sqrt{1+1+\frac14}=1.5$. So the picture is faster than the ant: it moves with the speed 1.5.
+
+The ant doesn't walk for a whole second. It walks for the tiny time $dt$. And velocity times time is the way:
+
+$$ \text{arrow from the old point to the new point}=\frac{\partial\vec v}{\partial t}\,dt
+
+Test it with $dt=0.1$. The arrow is $(0.1,\,0.1,\,0.05)$. And really, $\vec v(0.6,\,0.5)=(1.1,\,0.1,\,0.3)$. Minus the old point $(1,\,0,\,0.25)$, that is $(0.1,\,0.1,\,0.05)$ ✓.
+
+@fig speed | Left: the sheet with a point and two short arrows of the same length, one to the right and one up. Right: the roof with the picture of the point and the two velocity arrows, which run along the beams.
+
+@anim um4l12_walk | **Watch it move: the ant and its picture.** | An ant walks over the sheet with the speed 1. Its picture walks along a straight beam of the roof. The velocity arrow keeps its direction, and its length is always 1.5
+
+!! The derivative alone is too long. | $\vec v_t$ is the way of a whole second. It doesn't know how wide your tiny field is. Only the factor $dt$ makes the arrow as short as the edge of the piece. In the article you choose between answers with and without $dt$, and between $\vec v_t$ and $\vec v_s$. Look at both.
+
+?? The upper left corner of a tiny field lies $ds$ above the lower left corner. Which arrow connects their pictures? (a) $\vec v_s$. (b) $\vec v_t\,ds$. (c) $\vec v_s\,ds$.
+=> (c). Up on the sheet means that $s$ grows. And the way is the velocity times $ds$.
+
+## Step 4. One tiny piece
+
+Two arrows start in the same corner: $\vec v_t\,dt$ and $\vec v_s\,ds$. They are the edges of a tiny parallelogram. Its area is the length of their cross product. $dt$ and $ds$ are only lengths, plain numbers. So you may take them out:
+
+$$ d\Sigma=\left|\frac{\partial\vec v}{\partial t}\,dt\times\frac{\partial\vec v}{\partial s}\,ds\right|=\left|\frac{\partial\vec v}{\partial t}\times\frac{\partial\vec v}{\partial s}\right|dt\,ds
+
+For the roof, the cross product is the one from warm-up (a): $(t+s,\;s-t,\;-2)$. Its length:
+
+$$ \sqrt{(t+s)^2+(s-t)^2+4}=\sqrt{4+2t^2+2s^2}
+
+The mixed terms $2ts$ and $-2ts$ cancel. In the middle of the roof the factor is 2, in the corners it is $\sqrt8\approx2.83$. So each field grows to at least twice its size, and more near the corners.
+
+**How good is the parallelogram?** The real piece is a little curved. Compare both for a field with its lower left corner in the middle of the sheet:
+
+| Field | Parallelogram | Real piece | Mistake |
+| --- | --- | --- | --- |
+| $1\times1$ | 2.000 | 2.302 | 13% |
+| $0.5\times0.5$ | 0.500 | 0.520 | 4% |
+| $0.1\times0.1$ | 0.02000 | 0.02003 | 0.2% |
+
+The smaller the field, the smaller the mistake, even in percent. This is why the integral is exact in the end.
+
+@fig piece | Three pictures of a piece of the roof and the flat parallelogram at the same corner. The first field is 1 wide, the second 0.5, the third 0.1. Each picture is enlarged to the same size. The curved piece comes closer and closer to the flat one.
+
+?? One answer in the article is $|\vec a\cdot\vec b|$, with a dot product. Why can't this be the area of the parallelogram?
+=> For a rectangle the dot product is 0, but the area isn't. The length of the cross product is right: edge times edge times the sine of the angle between them.
+
+## Step 5. An integral that nobody wants to do by hand
+
+Now add up all the pieces of the roof:
+
+$$ \text{area}=\int_{-1}^1\int_{-1}^1\sqrt{4+2t^2+2s^2}\;dt\,ds
+
+By hand this gets very long. The example in the article ends in the same way: the integral is set up, and then a calculator gives the number. What does the calculator do?
+
+**It makes a sum.** It cuts $T$ into equal fields, takes the factor in the middle of each field, multiplies it by the area of the field, and adds. With 16 fields you can do this yourself. Each field is $\frac12$ wide and $\frac12$ high. The middles lie at $\pm\frac14$ and $\pm\frac34$:
+
+| Middle of the field | Factor | How many fields |
+| --- | --- | --- |
+| both numbers $\pm\frac14$ | $\sqrt{4+0.25}\approx2.06$ | 4 |
+| one $\pm\frac14$, the other $\pm\frac34$ | $\sqrt{4+1.25}\approx2.29$ | 8 |
+| both numbers $\pm\frac34$ | $\sqrt{4+2.25}=2.50$ | 4 |
+
+$$ \left(4\cdot2.06+8\cdot2.29+4\cdot2.50\right)\cdot\tfrac14\approx9.14
+
+A computer simply takes more fields:
+
+| Fields | 1 | 4 | 16 | 64 | 256 | exact |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sum | 8.00 | 8.94 | 9.14 | 9.19 | 9.21 | 9.21 |
+
+@fig fields | Left: the sheet with 16 fields. In each field stands its factor, 2.06 in the middle, 2.29 at the edges and 2.50 in the corners. Right: the same 16 pieces on the roof in the same colors.
+
+@anim um4l12_fields | **Watch it move: 16 pieces, one after the other.** | The fields of the sheet are put on the roof one by one. Each time the area of the piece is added, and the sum grows to 9.14
+
+**Does the number make sense?** The shadow of the roof is a square with the diagonal 4. Its area is $\frac{4\cdot4}2=8$. The roof is slanted, so it must be larger than 8. But it isn't steep, so 9.21 fits.
+
+?? With only one field the sum is 8.00, exactly the shadow. Why?
+=> The one middle is $(0,0)$, where the roof is level. The sum treats the whole roof as if it were level, and a level roof is as large as its shadow.
+
+## Step 6. Where the work is
+
+The article is honest: this is a lot of work. It says that one such area takes as much time as ten exercises of Calculus 1. So don't be surprised if you need two pages of paper. Work in stages, and test each stage before you go on:
+
+| Stage | How much it is | A quick test |
+| --- | --- | --- |
+| 1. Rule and region | sometimes given, sometimes you must find them | put in the corners of $T$ |
+| 2. Two derivatives | two arrows with three components, so **six** partial derivatives | a component without the letter gives 0 |
+| 3. Cross product | three components | its dot product with both arrows is 0 |
+| 4. Length | squares, sum, root | a positive number in the middle of $T$ |
+| 5. Double integral | two integrals, sometimes over a region that is no rectangle | not smaller than the shadow |
+
+**The test for stage 3 is the best one.** For the roof the cross product is $(t+s,\;s-t,\;-2)$:
+
+- With $\vec v_t=(1,1,s)$: $t+s+s-t-2s=0$ ✓
+- With $\vec v_s=(1,-1,t)$: $t+s-s+t-2t=0$ ✓
+
+It takes twenty seconds, and it finds almost every wrong sign.
+
+And if stage 5 is too hard, you are still done with the mathematics. The integral with the right factor and the right bounds is the solution. The number is work for a machine.
+
+?? For the arrows $(1,0,2t)$ and $(0,1,3)$ somebody finds the cross product $(-2t,\;3,\;1)$. Test it.
+=> With the second arrow: $0+3+3=6$, and not 0. So there is a mistake. The middle component must be $-3$.
+
+## Step 7. A ring, and two arrows at a right angle
+
+The second article finds the area of a ring with the whole long cross product. Do this once with paper, because it is good practice. Here is the shortcut that the article mentions in a side note.
+
+Take a bagel. Its tube has the radius 2 cm, and the middle of the tube is 5 cm away from the axis:
+
+$$ \vec v(t,s)=\bigl((5+2\cos s)\cos t,\;\;(5+2\cos s)\sin t,\;\;2\sin s\bigr)\qquad0\le t\le2\pi,\;\;0\le s\le2\pi
+
+Think of two walks, each with the speed 1 on the sheet:
+
+- **$t$ grows.** You walk around the axis, on a level circle with the radius $5+2\cos s$. So the length of $\vec v_t$ is $5+2\cos s$.
+- **$s$ grows.** You walk around the tube, on a circle with the radius 2. So the length of $\vec v_s$ is 2.
+- **The two ways cross at a right angle.** The dot product shows it. $\vec v_t$ is a multiple of $(-\sin t,\;\cos t,\;0)$, and $\vec v_s=2\,(-\sin s\cos t,\;-\sin s\sin t,\;\cos s)$. You get $\sin t\sin s\cos t-\cos t\sin s\sin t+0=0$.
+
+**Two arrows at a right angle span a rectangle. Then the area is length times length,** and you need no cross product:
+
+$$ d\Sigma=(5+2\cos s)\cdot2\;dt\,ds=(10+4\cos s)\,dt\,ds
+
+There is no $t$ in this factor. The pieces keep their size when you go around the axis. Only $s$ counts: the pieces are large at the outer rim and small at the hole.
+
+@fig rect | A ring with a net of lines. One piece of the net is colored, and its two edge arrows form a right angle. The pieces at the outer rim are larger than the pieces at the hole.
+
+$$ \int_0^{2\pi}\int_0^{2\pi}(10+4\cos s)\,dt\,ds=2\pi\int_0^{2\pi}(10+4\cos s)\,ds=2\pi\cdot20\pi=40\pi^2\approx395\text{ square cm}
+
+The inner integral is over $t$. For $t$, the whole bracket is a constant, so you only multiply by $2\pi$. The rest is warm-up (c).
+
+**The bounds.** Both letters are angles, and each one goes around once. If $t$ ran up to $6\pi$, you would walk over the whole ring three times and count everything three times.
+
+**Roll it out.** Cut the ring open and lay it flat, and you expect a rectangle with the sides $2\pi\cdot5$ and $2\pi\cdot2$. Its area is $40\pi^2$ too. This is a little strange, because the rolling isn't gentle:
+
+| | Length on the ring | Length in the rectangle |
+| --- | --- | --- |
+| outer rim, radius 7 | 44.0 cm | 31.4 cm, squeezed |
+| middle line, radius 5 | 31.4 cm | 31.4 cm |
+| inner rim, radius 3 | 18.8 cm | 31.4 cm, stretched |
+
+The squeezing outside and the stretching inside cancel exactly. You see it in the term $4\cos s$: over a full turn it adds nothing.
+
+!! The shortcut needs the right angle. | For the roof of Step 2, $\vec v_t\cdot\vec v_s=(1,1,s)\cdot(1,-1,t)=ts$. This isn't 0. In the corner $(1,1)$ both arrows have the length $\sqrt3$, and the product would be 3. The true factor there is $\sqrt8\approx2.83$. So compute the dot product first.
+
+?? A cylinder: $\vec v(t,s)=(4\cos t,\;4\sin t,\;s)$. Find $d\Sigma$ without a cross product.
+=> Around the axis you have the speed 4, upward the speed 1, and the two ways form a right angle. So $d\Sigma=4\,dt\,ds$.
+
+## Step 8. Everything that is turned around an axis
+
+The same thought works for a vase, a lampshade, a sphere and a ring. All of them come from one curve that is turned around the $z$-axis. Let $R(s)$ be the distance of the curve from the axis, and $h(s)$ its height:
+
+$$ \vec v(t,s)=\bigl(R(s)\cos t,\;\;R(s)\sin t,\;\;h(s)\bigr)
+
+- Around the axis you walk on a circle with the radius $R$. The speed is $R$.
+- Along the curve the speed is $\sqrt{(R')^2+(h')^2}$. You know this root from the length of a curve (lesson 4.1).
+- The first way is level and goes around. The second one stays in a plane through the axis. So there is always a right angle.
+
+$$ d\Sigma=R\,\sqrt{(R')^2+(h')^2}\;ds\,dt
+
+**In words:** the length $2\pi R$ of a circle times a tiny step along the curve, and then add up all the circles.
+
+**Example, a lampshade.** Its upper rim has the radius 10 cm, its lower rim the radius 20 cm, and it is 24 cm high. The side line is $\sqrt{10^2+24^2}=26$ cm long. Along this line the radius grows evenly from 10 to 20, so on average it is 15. The area is
+
+$$ 2\pi\cdot15\cdot26=780\,\pi\approx2{,}450\text{ square cm}
+
+@fig lamp | A lampshade: a cone without its tip. The radius is 10 at the top, 15 at the middle circle and 20 at the bottom. The side line is 26 long.
+
+| Surface | Circle | Step along the curve | Area |
+| --- | --- | --- | --- |
+| cylinder | $2\pi R$ | $dz$ | $2\pi R\,H$ |
+| lampshade | $2\pi$ times the average radius | side line $L$ | $2\pi\cdot\frac{R_1+R_2}2\cdot L$ |
+| sphere | $2\pi R\sin s$ | $R\,ds$ | $4\pi R^2$ |
+| ring | $2\pi(b+a\cos s)$ | $a\,ds$ | $4\pi^2ab$ |
+
+?? A party hat is a cone. Its rim has the radius 6 cm, and its side line is 20 cm long. How much paper is it?
+=> The radius goes evenly from 0 to 6, on average 3. The area is $2\pi\cdot3\cdot20=120\pi\approx377$ square cm.
+
+## Step 9. Put a function on the surface
+
+The third article adds a function. First remember the flat case. $\iint_Rf(x,y)\,dA$ gives you
+
+- the **mass** of a metal sheet, if $f$ is its density,
+- the **average** temperature of a region, if $f$ is the temperature and you divide by the area at the end.
+
+Now why should the region be flat? The wing of an airplane is curved, and so is the earth. The thought stays the same: chop, multiply each tiny area by the value that sits there, and add up. But $f$ needs three numbers now, because the points lie in space:
+
+$$ \iint_Sf(x,y,z)\,d\Sigma
+
+**Why $d\Sigma$ and not $dA$?** Both mean a tiny piece of area. The new letter is a warning. On a curved surface you can't write $dx\,dy$ for a tiny area. You have to go back to the flat sheet $T$:
+
+$$ \iint_Sf(x,y,z)\,d\Sigma=\iint_Tf\bigl(\vec v(t,s)\bigr)\,\left|\frac{\partial\vec v}{\partial t}\times\frac{\partial\vec v}{\partial s}\right|dt\,ds
+
+| Part | What it says |
+| --- | --- |
+| $\iint_T$ | walk over the flat sheet, and not over the surface |
+| $f(\vec v(t,s))$ | see where $(t,s)$ lands on the surface, and read the value there |
+| $\lvert\vec v_t\times\vec v_s\rvert$ | how much a tiny piece of the sheet grows on its way to the surface |
+| $dt\,ds$ | the tiny piece of the sheet |
+
+You have seen this step before. An integral for the length of a curve becomes a line integral when you put a function into it. An integral for an area becomes a surface integral in the same way.
+
+**Example, a green roof.** On the roof from Step 2 lies a layer of soil. It has slid down a little, so it is thicker where the roof is low: $f=3-z$. Look at what you already have. The rule, the derivatives, the cross product and its length describe the roof, and they don't change:
+
+$$ \iint_S(3-z)\,d\Sigma=\int_{-1}^1\int_{-1}^1(3-ts)\,\sqrt{4+2t^2+2s^2}\;dt\,ds
+
+If you change $t$ to $-t$, the root stays the same, but $ts$ changes its sign. So for each piece there is another one of the same size, and the parts with $ts$ cancel. What remains is 3 times the area: $3\cdot9.21\approx27.6$.
+
+?? On the same roof, what are $\iint_Sz\,d\Sigma$ and $\iint_Sz^2\,d\Sigma$? For the second one only say whether it is 0.
+=> The first one is 0, by the same symmetry. The second one is larger than 0, because $z^2$ is never negative and nothing can cancel.
+
+## Step 10. The average temperature of a planet
+
+The article asks for the average temperature of the earth. An average is the integral divided by the area:
+
+$$ \text{average of }f=\frac{\iint_Sf\,d\Sigma}{\iint_S1\,d\Sigma}
+
+Take a very simple model. The temperature depends only on the height $z$ on a globe with the radius 1, and it is $f=27-40z^2$ degrees Celsius. At the equator ($z=0$) you have 27 degrees, at the poles ($z=\pm1$) you have $-13$.
+
+With $z=\cos s$ and the factor $\sin s$ of the unit sphere:
+
+$$ \int_0^{2\pi}\int_0^\pi\left(27-40\cos^2s\right)\sin s\,ds\,dt=2\pi\left[-27\cos s+\tfrac{40}3\cos^3s\right]_0^\pi=2\pi\cdot\tfrac{82}3
+
+The area of the unit sphere is $4\pi$. So the average is $\frac{41}3\approx13.7$ degrees. The real average of the earth is about 15 degrees. For such a simple model, that is quite close.
+
+**The wrong way.** You have a table with one temperature for each degree of latitude, and you take the average of the table. This gives only 7 degrees, almost 7 degrees too cold. Where is the mistake? In the table the ring at 80° north counts as much as the ring at the equator. In reality it is almost 6 times shorter.
+
+@fig earth | Left: a globe with color bands, warm at the equator and cold at the poles. Right: the temperature over the latitude. A dashed line shows the wrong average 7, a solid line the fair average 13.7.
+
+@anim um4l12_earth | **Watch it move: give every ring its fair weight.** | A bar chart of the temperature with one bar for each 10 degrees of latitude. The bars near the poles become narrow, the bars at the equator become wide, and the average line rises from 7 to 13.7
+
+?? On the unit sphere, $f=8+6z^2$. Find its average. (The average of $z^2$ is $\frac13$, because $x^2+y^2+z^2=1$ and all three squares have the same average.)
+=> $8+6\cdot\frac13=10$.
+
+## Step 11. A sphere: look at the function first
+
+The fourth article goes through one whole integral, in six steps. Here is a relative of it, with other numbers: the sphere with the radius 3 around the origin, and
+
+$$ f(x,y,z)=(x+1)^2+(y-2)^2+z^2
+
+**Before you calculate, multiply out:**
+
+$$ f=x^2+y^2+z^2+2x-4y+5
+
+On this sphere $x^2+y^2+z^2=9$, at every single point. So there you may write
+
+$$ f=9+2x-4y+5=14+2x-4y
+
+This is much shorter, and later the parts with $x$ and $y$ will even disappear.
+
+**Is this allowed?** The two forms aren't the same in all of space. At the origin $f=1+4+0=5$, and the short form gives 14. But the integral visits only points of the sphere, and there both are equal.
+
+!! Use the equation of the surface only on the surface. | In a triple integral over the whole ball you may **not** replace $x^2+y^2+z^2$ by 9. Inside the ball it is smaller.
+
+?? Simplify $f=2x^2+2y^2+3z^2$ on the sphere $x^2+y^2+z^2=4$.
+=> $2(x^2+y^2+z^2)+z^2=8+z^2$.
+
+## Step 12. Find the address: freeze one letter
+
+There is no recipe for an address, and the article says openly that it is hard. But there is a good way to **read** one: freeze one letter, and let the other one run. Here are two candidates for the sphere with the radius 3:
+
+- **A:** $(3\cos t\sin s,\;\;3\sin t\sin s,\;\;3\cos s)$
+- **B:** $(3\cos t\sin s,\;\;3\sin t\cos s,\;\;3\cos s)$
+
+**Read A.** Freeze $s$. Then $z$ is fixed, and $(x,y)=3\sin s\cdot(\cos t,\,\sin t)$ is a level circle around the $z$-axis. For the whole circle, $t$ runs from 0 to $2\pi$.
+
+Now freeze $t$, for example $t=0$. You get $(3\sin s,\;0,\;3\cos s)$, a circle through both poles. From $s=0$ to $s=\pi$ it is the half circle from the north pole to the south pole.
+
+Put both together. For each $s$, let $t$ draw its whole circle. When $s$ goes from 0 to $\pi$, these circles sweep over the sphere from top to bottom, once. If $s$ went on to $2\pi$, you would cover everything a second time.
+
+@fig freeze | Two spheres. Left: s is frozen, and you see level circles around the axis. Right: t is frozen, and you see half circles from pole to pole.
+
+@anim um4l12_freeze | **Watch it move: freeze one letter, then let both run.** | First t draws a level circle, then s draws a half circle from pole to pole. At the end the level circles sweep over the whole sphere from top to bottom
+
+**Test with the equation.** For A: $9\sin^2s\,(\cos^2t+\sin^2t)+9\cos^2s=9$ ✓, for all $t$ and $s$. For B try $t=\frac\pi2$, $s=0$. The point is $(0,3,3)$, and its distance from the origin is $\sqrt{18}$, not 3. **One bad point is enough to throw out an address. One good point proves nothing.**
+
+?? Take A with $0\le t\le\pi$ and $0\le s\le\pi$. Which part of the sphere is it?
+=> $y=3\sin t\sin s$ is never negative there. So it is the half with $y\ge0$.
+
+## Step 13. The long calculation
+
+**Derivatives.**
+
+$$ \vec v_t=(-3\sin t\sin s,\;\;3\cos t\sin s,\;\;0)\qquad\vec v_s=(3\cos t\cos s,\;\;3\sin t\cos s,\;\;-3\sin s)
+
+**Cross product,** one component at a time:
+
+- First: $3\cos t\sin s\cdot(-3\sin s)-0=-9\cos t\sin^2s$
+- Second: $0-(-3\sin t\sin s)\cdot(-3\sin s)=-9\sin t\sin^2s$
+- Third: $-9\sin^2t\sin s\cos s-9\cos^2t\sin s\cos s=-9\sin s\cos s$
+
+The third one looks the worst. But pull out $-9\sin s\cos s$, and $\sin^2t+\cos^2t=1$ is left in the bracket.
+
+**Length.** Under the root, use the same rule two times:
+
+$$ \sqrt{81\sin^4s\,(\cos^2t+\sin^2t)+81\sin^2s\cos^2s}=\sqrt{81\sin^2s\,(\sin^2s+\cos^2s)}=9\,\lvert\sin s\rvert
+
+Exactly speaking, there are bars. But $s$ runs only from 0 to $\pi$, and there the sine is never negative. So the factor is $9\sin s$.
+
+**A quick check with Step 7.** Around the axis you walk on a circle with the radius $3\sin s$. Along the half circle you walk with the speed 3. There is a right angle. Length times length: $9\sin s$ ✓.
+
+**The function in the new letters.** $14+2x-4y=14+6\cos t\sin s-12\sin t\sin s$.
+
+**The integral.**
+
+$$ \int_0^\pi\int_0^{2\pi}\left(14+6\cos t\sin s-12\sin t\sin s\right)\cdot9\sin s\;dt\,ds
+
+Split it into three. The inner integral runs over $t$, once around. For it, everything with $s$ is a constant, and $\cos t$ and $\sin t$ give 0 over a full turn. So two of the three parts are 0. One part is left:
+
+$$ 126\int_0^\pi\int_0^{2\pi}\sin s\,dt\,ds=126\cdot2\pi\cdot\left[-\cos s\right]_0^\pi=126\cdot2\pi\cdot2=504\,\pi\approx1{,}583
+
+**Check:** the parts with $x$ and $y$ cancel, so the average of $f$ is 14. The area of the sphere is $4\pi\cdot9=36\pi$. And $14\cdot36\pi=504\pi$ ✓.
+
+?? Which of these functions give 0 over this whole sphere? (a) $x$. (b) $xy$. (c) $z^2$. (d) $y^3$.
+=> (a), (b) and (d). Each time there is a mirror point with the opposite value. $z^2$ is never negative.
+
+## Step 14. What the number means
+
+Look at $f=(x+1)^2+(y-2)^2+z^2$ once more. This is the squared distance from the point $Q=(-1,2,0)$. So you have found the **average squared distance** from $Q$ to the points of the sphere. It is 14. And $14=9+5$: the 9 is $R^2$, and the 5 is the squared distance $d^2=1+4$ of $Q$ from the center.
+
+$$ \text{average squared distance}=R^2+d^2
+
+**Why?** Look at two opposite points, for example $(3,0,0)$ and $(-3,0,0)$. Their squared distances from $Q$ are $16+4=20$ and $4+4=8$. The average is 14 ✓. It is the same for every such pair, because $2x-4y$ changes its sign on the other side.
+
+@fig pairs | The sphere seen from above, as a circle with the radius 3. The point Q lies inside. Two lines run from Q to two opposite points. Their squared lengths are 20 and 8, the average is 14.
+
+**You will meet this formula again in statistics.** The predictions of a model scatter around their own average, with the typical distance $R$. And this average itself is off by $d$ from the truth. Then the mean squared error is $R^2+d^2$: **the variance plus the square of the bias.** Every book about machine learning has this formula, and now you have calculated a case of it with a surface integral.
+
+?? A sphere has the radius 5, and $Q$ is 12 away from its center. What is the average squared distance from $Q$ to the sphere?
+=> $25+144=169$.
+
+## Step 15. Slopes, shadows and equations
+
+Often nobody gives you an address, only an equation like $x^2+y^2+z^2=9$. There are two ways.
+
+**Way 1: solve for $z$.** Then the surface is a graph $z=g(x,y)$, and lesson 4.11 gave you the factor $\sqrt{1+g_x^2+g_y^2}$. Here is another way to see it. Let $\alpha$ be the angle between the surface and the floor. The slope is $\tan\alpha$. So the factor is $\sqrt{1+\tan^2\alpha}=\frac1{\cos\alpha}$:
+
+$$ d\Sigma=\frac{dx\,dy}{\cos\alpha}
+
+| Angle $\alpha$ | 0° | 30° | 45° | 60° |
+| --- | --- | --- | --- | --- |
+| Factor | 1 | 1.15 | 1.41 | 2 |
+
+**Example.** A house has a floor of 80 square meters, and its roof has an angle of 30° everywhere. The roof has $\frac{80}{\cos30°}\approx92.4$ square meters. It doesn't matter how many sides the roof has.
+
+@fig shadow | The same square shadow three times. The plate above it is level, then slanted by 30 degrees, then by 60 degrees. Its area is 1, then 1.15, then 2.
 
 @anim um4l12_tilt | **Watch it move: same shadow, more area.** | A plate over a fixed square is tilted. The slope grows from 0 to 2, the area from 1 to 2.24
 
-?? The roof $z=5-\frac34x$ over a house with a floor of 80 square meters. How large is the roof?
-=> Factor $\sqrt{1+\frac9{16}}=\frac54$. 100 square meters.
+**Way 2: don't solve at all.** Write the surface as $F(x,y,z)=c$. The gradient $\nabla F$ stands perpendicular on it (lesson 3.1). So the angle between $\nabla F$ and the vertical is also $\alpha$, and its cosine is $\lvert F_z\rvert$ divided by the length of $\nabla F$:
 
-## Step 3. A torus, step by step
+$$ d\Sigma=\frac{\left|\nabla F\right|}{\left|F_z\right|}\,dx\,dy
 
-The article uses the torus with $b=3$ and $a=1$. Here is $b=4$, $a=1$.
+For the sphere, $\nabla F=(2x,2y,2z)$. Its length is $2\cdot3=6$, so the factor on the upper half is $\frac6{2z}=\frac3z$. At the pole ($z=3$) it is 1, because the sphere is level there. Near the equator $z$ goes to 0, and the factor grows without end. The sphere is vertical there, and a vertical wall has no shadow.
 
-1. Call $w=4+\cos s$. Then $\vec r=(w\cos t,\;w\sin t,\;\sin s)$.
-2. $\vec r_t=(-w\sin t,\;w\cos t,\;0)$, $\vec r_s=(-\sin s\cos t,\;-\sin s\sin t,\;\cos s)$.
-3. Take the common factor $w$ out of $\vec r_t$ first. $\vec r_t\times\vec r_s=w\,(\cos t\cos s,\;\sin t\cos s,\;\sin s)$.
-4. The bracket has the length 1. So the length is $4+\cos s$.
-5. $\int_0^{2\pi}\int_0^{2\pi}(4+\cos s)\,ds\,dt=16\pi^2\approx158$.
+**Three tests for the size.** Use them for every result:
 
-!! Take out common factors before the cross product. | It is allowed, because the cross product is linear in each factor. It saves most of the work, and most of the mistakes.
+- The area is at least as large as the shadow.
+- $\iint_Sf\,d\Sigma$ lies between the smallest $f$ times the area and the largest $f$ times the area.
+- If all lengths double, the area becomes 4 times as large. If one unit of the roof from Step 2 means 3 meters, its area is $9\cdot9.21\approx83$ square meters.
 
-?? Why may you leave out the bars in $|4+\cos s|$?
-=> $4+\cos s$ is at least 3, never negative.
+?? A surface has the area 10, and on it $f$ lies between 2 and 5. Somebody gets $\iint_Sf\,d\Sigma=60$. Is this possible?
+=> No. The integral lies between 20 and 50.
 
-## Step 4. A function on a sphere
+## Step 16. Polygons and random points
 
-$f=(x-1)^2+z$ on the sphere with radius 2, $S$: use symmetry before computing.
+The first article ends with computer graphics. A body on a screen is a net of many small polygons. For each of them the program takes the cross product of two edges. Its length gives the size, and its direction tells how the polygon is turned to the light. So the program uses your cross product a million times for each picture, without a single integral.
 
-- Multiply out: $x^2-2x+1+z$.
-- $x$ and $z$ are odd: for each point there is one opposite. Their integrals are 0.
-- $x^2$ has the average $\frac{R^2}3=\frac43$.
-- 1 has the average 1.
+**Random points on a surface.** Programs that learn from scanned bodies, such as organs or cars, often don't get the whole net. They get a cloud of random points, spread evenly over the surface. How do you make one?
 
-Area $16\pi$. Result: $16\pi\cdot\frac73=\frac{112\pi}3\approx117$.
+- **On a net:** pick each triangle with a probability that is proportional to its area. Three triangles with the areas 5, 3 and 2 get 500, 300 and 200 of 1,000 points. If each of them got the same number, the small one would be crowded.
+- **On a surface with an address:** pick $(t,s)$ evenly on the sheet. Then keep the point only with the probability
 
-With the five steps you get the same, with $dS=4\sin\varphi\,d\varphi\,d\theta$. The article does this for a similar function.
+$$ \frac{\text{factor at this place}}{\text{largest factor}}
 
-?? $\iint_S(xy+3)\,dS$ on the unit sphere?
-=> $xy$ gives 0, by symmetry. $3\cdot4\pi=12\pi$.
+On the roof the largest factor is $\sqrt8$, in the corners. There you keep every point. In the middle the factor is 2, so you keep only $\frac2{\sqrt8}\approx71\%$. It is fair: a field in a corner grows more, so it needs more points. This trick is called **rejection sampling**, and you will meet it again wherever computers work with probabilities.
 
-## Step 5. A surprise on the sphere
-
-Cut a sphere into slices of the same height, like an orange. Which slice has the most peel?
-
-All the same. The peel between $\varphi_1$ and $\varphi_2$ is $2\pi R^2(\cos\varphi_1-\cos\varphi_2)$, and $R(\cos\varphi_1-\cos\varphi_2)$ is just the height $h$ of the slice.
-
-$$ \text{area of a zone}=2\pi R\,h
-
-@fig zones | A sphere cut into four slices of equal height. The top slice is small but slanted, the middle slice is wide but steep. All four have the same surface.
-
-Near the pole the ring is short but lies flat, at the equator it is long but stands upright. Both effects cancel exactly. This gives a good way to choose random points on a sphere: choose $z$ evenly between $-R$ and $R$, and $\theta$ evenly.
-
-?? What part of the earth's surface lies north of $30°$ latitude?
-=> $z=R\sin30°=\frac R2$. The height of the cap is $\frac R2$, out of $2R$. One quarter.
-
-## Step 6. Check the size
-
-Three quick tests for your result:
-
-- The area of a graph is at least the area of its shadow.
-- $\iint_Sf\,dS$ lies between (smallest $f$) times area and (largest $f$) times area.
-- Double all lengths: the area must become 4 times as large.
-
-?? Someone finds 2.9 for the area of the bowl in Step 2. Possible?
-=> No. The shadow is a disk with the area $\pi\approx3.14$, and the bowl must be larger.
+?? On the unit sphere the factor is $\sin s$, and its largest value is 1. You pick $t$ and $s$ evenly. Which part of the points at $s=30°$ do you keep?
+=> $\sin30°=\frac12$, so one half. Near the poles you throw almost all of them away. That repairs the crowd of points from lesson 4.11.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| plan | map, derivatives, cross product, length, integral |
-| graph | $dS=\sqrt{1+f_x^2+f_y^2}\,dx\,dy$ |
-| sphere, symmetry | odd functions give 0, $x^2$ averages $\frac{R^2}3$ |
-| zone of a sphere | $2\pi Rh$ |
-| check | shadow, smallest and largest value, doubling |
+| The plan | chop, measure, add |
+| Edge of a tiny piece | velocity times time: $\vec v_t\,dt$ |
+| Tiny area | $d\Sigma=\lvert\vec v_t\times\vec v_s\rvert\,dt\,ds$ |
+| Right angle between the arrows | length times length |
+| Turned around an axis | $R\sqrt{(R')^2+(h')^2}\;ds\,dt$ |
+| The integral is too hard | set it up, then add the middles of many fields |
+| A function on $S$ | $f(\vec v(t,s))$ times the factor |
+| Average | integral of $f$ divided by the area |
+| Slanted by the angle $\alpha$ | $dx\,dy$ divided by $\cos\alpha$ |
+| Equation $F=c$ | $\lvert\nabla F\rvert$ divided by $\lvert F_z\rvert$, times $dx\,dy$ |
+
+**The six steps on a sphere:** look at the function, address with bounds, two derivatives, cross product, length, integral.
 
 ## Check yourself
 
-1. The area of $z=2x+2y$ over the square $0\le x,y\le3$.
-=> Factor 3. Area 27.
+1. $\vec v(t,s)=(2t,\;s,\;t-s)$. Which arrow belongs to a tiny step $dt$?
+=> $\vec v_t\,dt=(2,0,1)\,dt$.
 
-2. The area of the cone $z=\sqrt{x^2+y^2}$ up to $z=2$.
-=> The gradient has the length 1, factor $\sqrt2$. $4\pi\sqrt2\approx17.8$.
+2. Find the area of this surface for $0\le t\le2$ and $0\le s\le3$.
+=> $(2,0,1)\times(0,1,-1)=(-1,2,2)$ with the length 3. The sheet has the area 6. So 18.
 
-3. The area of $z=x^2+y^2$ up to $z=4$.
-=> $\frac\pi6\left(17^{3/2}-1\right)\approx36.2$.
+3. $\vec v(t,s)=(t,\;ts,\;s)$. Find $d\Sigma$.
+=> $(1,s,0)\times(0,t,1)=(s,-1,t)$. $d\Sigma=\sqrt{1+s^2+t^2}\;dt\,ds$.
 
-4. Set up the area of $z=\sin x\cos y$ over a region $D$.
-=> $\iint_D\sqrt{1+f_x^2+f_y^2}\;dx\,dy$ with $f_x^2=\cos^2x\cos^2y$ and $f_y^2=\sin^2x\sin^2y$.
+4. Take the surface of question 3 with $0\le t\le2$ and $0\le s\le2$. Estimate its area with one field, and then with four fields.
+=> One field: the middle is $(1,1)$, so $\sqrt3\cdot4\approx6.93$. Four fields with the area 1: $\sqrt{1.5}+2\sqrt{3.5}+\sqrt{5.5}\approx7.31$.
 
-5. $\vec r=(u,\;uv,\;v)$. Find the factor.
-=> $(1,v,0)\times(0,u,1)=(v,\,-1,\,u)$. $\sqrt{1+u^2+v^2}$.
+5. The arrows are $(1,0,-3)$ and $(0,1,2t)$. Test with dot products whether $(3,-2t,1)$ can be their cross product.
+=> $3+0-3=0$ ✓ and $0-2t+2t=0$ ✓. So yes.
 
-6. The area of the torus with $b=2$, $a=\frac12$.
-=> $4\pi^2\approx39.5$.
+6. $\vec v(t,s)=(t,\;t^2,\;s)$. May you use the shortcut “length times length”? Find the factor.
+=> $(1,2t,0)\cdot(0,0,1)=0$, so yes. The factor is $\sqrt{1+4t^2}\cdot1$.
 
-7. $\iint_S(x^2+y^2)\,dS$ on the sphere with radius 1.
-=> $2\cdot\frac13\cdot4\pi=\frac{8\pi}3$.
+7. A ring has $b=7$ and $a=2$. Find its area, and the sides of the rectangle that you get when you roll it out.
+=> $4\pi^2\cdot14=56\pi^2\approx553$. The sides are $14\pi$ and $4\pi$.
 
-8. $\iint_S(z+2)\,dS$ on the sphere with radius 3.
-=> $0+2\cdot36\pi=72\pi$.
+8. A bucket has the radius 10 cm at the bottom and 15 cm at the top. Its side line is 30 cm long. How much metal does the side need?
+=> $2\pi\cdot12.5\cdot30=750\pi\approx2{,}356$ square cm.
 
-9. The average height $z$ on the upper half of the unit sphere.
-=> By the zones, all heights are equally frequent: $\frac12$.
+9. The curve $R(s)=s$, $h(s)=2s$ with $0\le s\le3$ is turned around the $z$-axis. Find $d\Sigma$ and the area.
+=> $d\Sigma=s\sqrt{1+4}\;ds\,dt$. The area is $2\pi\cdot\sqrt5\cdot\frac92=9\sqrt5\,\pi\approx63.2$.
 
-10. A cap of a ball with radius 6 is 2 high. Its curved area?
-=> $2\pi\cdot6\cdot2=24\pi$.
+10. The lampshade with $780\pi$ square cm is made of cloth with 0.05 grams per square cm. How heavy is it?
+=> $39\pi\approx123$ grams.
 
-11. A surface has the area 10, and $2\le f\le5$ on it. What can you say about $\iint_Sf\,dS$?
-=> Between 20 and 50.
+11. How many partial derivatives do you need for one $d\Sigma$? Why?
+=> Six. There are two letters, and each arrow has three components.
 
-12. A model of a statue is made 3 times as large. How much more paint is needed?
-=> 9 times.
+12. Freeze one letter at a time in $(2\cos t,\;2\sin t,\;s)$. Which curves do you get? Which surface is it?
+=> $s$ frozen: a level circle with the radius 2. $t$ frozen: a vertical line. It is the side of a cylinder.
 
-13. Choose all functions whose integral over the sphere $x^2+y^2+z^2=1$ is 0. (a) $x$. (b) $x^2$. (c) $x^3$. (d) $yz$.
-=> (a), (c), (d).
+13. Which part of the sphere is $(3\cos t\sin s,\;3\sin t\sin s,\;3\cos s)$ with $0\le t\le2\pi$ and $0\le s\le\frac\pi2$?
+=> The upper half, because $z=3\cos s$ is never negative.
 
-14. Find the mistake. “$z=4x$ over a square with side 1: $dS=(1+4)\,dx\,dy$, area 5.”
-=> $\sqrt{1+16}=\sqrt{17}\approx4.12$.
+14. Simplify $f=(x-3)^2+y^2+z^2$ on the sphere $x^2+y^2+z^2=4$. Then find its integral.
+=> $f=13-6x$. The part with $x$ gives 0. $13\cdot16\pi=208\pi\approx653$.
 
-15. **Mixed review (unit 2, lesson 2).** How are $|\nabla f|$ and the steepest slope of the surface connected?
-=> They are the same number. So the factor $\sqrt{1+|\nabla f|^2}$ depends only on the steepest slope.
+15. What is the average of $x^2$ on a sphere with the radius 6?
+=> The three squares add up to 36, and all have the same average. So 12.
 
-**Ready for the articles?** Four articles: **Surface area integrals**, **Surface area example** (the torus), **Surface integrals** and **Surface integral example** (a sphere). After this lesson comes a quiz.
+16. A planet has the temperature $30-45z^2$ on the unit sphere. Find the fair average.
+=> $30-45\cdot\frac13=15$ degrees.
+
+17. A sphere has the radius 4 and its center in the origin. Find the average squared distance from $Q=(3,0,4)$ to its points.
+=> $16+25=41$.
+
+18. A roof has an angle of 45° everywhere. The floor below it has 50 square meters. How large is the roof?
+=> $50\sqrt2\approx70.7$ square meters.
+
+19. The surface is $x^2+y^2-z=0$. Find the factor with the gradient.
+=> $\nabla F=(2x,2y,-1)$. The factor is $\frac{\sqrt{4x^2+4y^2+1}}1$, the same as for the graph $z=x^2+y^2$.
+
+20. A triangle has the area 0.6, the whole net has 12. How many of 2,000 random points does the triangle get?
+=> $\frac{0.6}{12}=5\%$, so about 100.
+
+21. Find the mistake. “The arrows have the lengths 3 and 4. So $d\Sigma=12\,dt\,ds$.”
+=> This is only true if they form a right angle. Otherwise the area is smaller than 12.
+
+22. Find the mistake. “On the sphere with the radius 3 we have $x^2+y^2+z^2=9$. So the triple integral of $x^2+y^2+z^2$ over the ball is 9 times its volume.”
+=> Inside the ball the sum is smaller than 9. The right value is $\int_0^3\rho^2\cdot4\pi\rho^2\,d\rho=\frac{972\pi}5\approx611$. Nine times the volume would be $324\pi\approx1{,}018$.
+
+23. **Mixed review (lesson 4.9).** The factor of a sphere is $R^2\sin s$. Where have you seen it in a triple integral?
+=> In $dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$. A thin shell has the volume “area times thickness”: the area piece $\rho^2\sin\varphi\,d\varphi\,d\theta$ times $d\rho$.
+
+**Ready for the articles?** Four articles: **Surface area integrals** (Steps 1 to 6), **Surface area example** with a ring (Steps 7 and 8), **Surface integrals** (Steps 9 and 10) and **Surface integral example** on a sphere (Steps 11 to 14). In the second and the fourth article you type in long answers yourself, component by component. Have a lot of paper ready. After this lesson comes a quiz.
