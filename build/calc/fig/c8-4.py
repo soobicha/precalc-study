@@ -16,3 +16,17 @@ r=sqrt; l=lambda x:6-x
 a=P((0,6.8),(0,6.8),'up to the y-axis',step=1,ystep=2).area(l,0,4,B,g=r).f(r,G,0,6.5,lw=3).f(l,B,0,6,lw=3).pt(4,2,None).txt(1.35,3,r'$\frac{32}{3}$',c=B,fs=22)
 b=P((0,6.8),(0,6.8),'down to the x-axis',step=1,ystep=2).area(r,0,4,G).area(l,4,6,O).f(r,G,0,6.5,lw=3).f(l,B,0,6,lw=3).dash((4,0),(4,2),K).pt(4,2,None).txt(2.6,.72,r'$\frac{16}{3}$',c=G,fs=18).txt(4.55,.6,'2',c=O,fs=17).txt(2.6,4.5,r'$6-x$',c=B,fs=15).txt(6.0,3.0,r'$\sqrt{x}$',c=G,fs=15)
 fig(5,'corner','The same two curves, two different regions.',[a,b],w=8.6,h=4)
+_F=lambda x:3+.9*sin(.9*x); _G=lambda x:1+.25*x
+_p=[]
+for _t,_k in (('under the top curve',0),('under the bottom curve',1),('what is left',2)):
+    _q=P((0,5),(0,4.8),_t,step=9,ystep=9,xt=[(.8,'a'),(4,'b')])
+    if _k==0: _q.area(_F,.8,4,B)
+    elif _k==1: _q.area(_G,.8,4,R)
+    else: _q.area(_F,.8,4,G,g=_G)
+    _q.f(_F,B,.3,4.6,lw=3).f(_G,G,.3,4.6,lw=3).txt(4.75,3.0,'$f$',c=B,fs=16).txt(4.8,2.25,'$g$',c=G,fs=16)
+    _p.append(_q)
+fig(0,'subtract','The area under $f$ minus the area under $g$ is the area between them.',_p,w=9.6,h=3.1)
+_f4=lambda x:2-x**4; _g4=lambda x:x*x
+fig(0,'fourth','Even powers only: the right half counts twice.',[P((-1.7,1.9),(-.4,2.6),None,step=1,ystep=1).area(_f4,-1,0,B,g=_g4).area(_f4,0,1,G,g=_g4).f(_f4,B,-1.22,1.22,lw=3).f(_g4,G,-1.5,1.5,lw=3).pt(-1,1,None).pt(1,1,None).txt(.42,1.05,r'$\frac{22}{15}$',c=G,fs=20).txt(1.5,.35,'$2-x^4$',c=B,fs=15).txt(1.62,1.75,'$x^2$',c=G,fs=15)],w=6,h=3.8)
+fig(0,'wall','The wall $x=3$ closes the region on the right.',[P((0,4.2),(0,7.6),None,step=1,ystep=2).area(lambda x:6,1,3,B,g=lambda x:6/x).f(lambda x:6/x,G,.83,4,lw=3).seg((0,6),(3.9,6),B,3).seg((3,0),(3,7),O,2.6).pt(1,6,None).txt(2.2,4.6,r'$12-6\ln3$',c=B,fs=17).txt(3.35,6.5,'$x=3$',c=O,fs=15).txt(3.75,2.25,r'$\frac{6}{x}$',c=G,fs=20)],w=6,h=3.8)
+fig(0,'corners','At $x=1$ the top changes. So there are two integrals.',[P((0,2.7),(0,2.6),None,step=1,ystep=1).area(lambda x:2*x,0,1,B,g=lambda x:x/2).area(lambda x:3-x,1,2,O,g=lambda x:x/2).f(lambda x:2*x,B,0,1.2,lw=3).f(lambda x:3-x,O,.7,2.5,lw=3).f(lambda x:x/2,G,0,2.5,lw=3).dash((1,.5),(1,2),K).pt(0,0,None).pt(1,2,None).pt(2,1,None).txt(.7,.82,r'$\frac{3}{4}$',c=B,fs=20).txt(1.33,1.12,r'$\frac{3}{4}$',c=O,fs=20).txt(.38,1.5,'$2x$',c=B,fs=16).txt(1.85,1.55,'$3-x$',c=O,fs=16).txt(2.3,.85,r'$\frac{x}{2}$',c=G,fs=19)],w=6,h=4)

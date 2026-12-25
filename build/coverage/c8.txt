@@ -19,3 +19,93 @@ V4 Working an example: motion problems (with definite integrals) = S1 differenti
 P3 Motion problems (with integrals) = S18 how far; S18 position; S18 $a(t)=4$; S13 zeros, pieces
 V5 Finding the average acceleration over interval = S12 average acceleration, only the position is given; S12 differentiate once; S12 differentiate twice, average value
 # # added: five words with units and signs, area as a triangle, velocity graph with three questions, farthest point and return, meaning of the wrong choices, ball from a roof, several turning points, the same questions for a tank and a ward, five one-second steps, step counter, errors of a model, five problems from start to finish, eight practice problems
+
+@c8-3
+read: every word, 2026-12-25
+V1 Determining area under rate function gives the net change = S1 rate, change, time, rectangle; S1 two rectangles; S2 unit, minutes, liters; S3 strips become an amount
+V2 Interpreting definite integral as net change = S3 short pieces, thin strip; S4 three parts, one sentence; S4 lower bound; S5 wrong, every hour
+V3 Working examples: interpreting definite integrals in context = S7 start, change of the amount; S8 rate, average, amount; S11 start too much
+P1 Interpreting definite integrals in context = S5 wrong sentences; S7 look for the prime; S8 number of loaves; S19 The change of the flow rate; S7 the amount at
+V4 Analyzing problems involving definite integrals = S10 how high, start; S9 fourth hour, 3 to 4; S11 by how much, lower bound
+P2 Analyzing problems involving definite integrals = S12 warm up, how warm; S11 three classical mistakes; S10 derivative, integral; S9 bounds
+P3 Analyzing problems involving definite integrals = S10 change, start; S14 price, falls; S19 at the end of the 9th month; S18 depth, radians
+V5 Working an example: problem involving definite integral (algebraic) = S13 the lower bound 0; S12 inner factor, minus; S18 a town grows, people
+P4 Problems involving definite integrals (algebraic) = S19 colony; S19 oil leaks; S13 leaks out
+# # added: constant rate as a rectangle, net rate with a fullest moment, sentences when the amount has a name, a start counted twice, tea water with a limit, rates per centimeter and per dollar, going backward in time, five strips as a check, epidemic curve, person-years, energy, five problems from start to finish, eight practice problems
+
+@c8-4
+read: every word, 2026-12-25
+V1 Calculating area between a curve and the x-axis = S1 thin upright strips, rectangle; S1 stretched S, sum; S1 square units
+V2 Calculating area between a curve and the x-axis: negative area = S5 integral, bank balance; S5 real area; S4 below the axis
+P1 Area between a curve and the x-axis = S2 ends are the zeros; S2 y-axis; S3 looking for the end, k; S19 First zero
+V3 Calculating the area between curves = S6 cut away; S6 sum rule; S8 both below; S8 $f$ above, $g$ below
+P2 Area between two curves given end points = S10 end points are given, test; S10 a parabola and a line; S11 two parabolas; S19 between, ends
+V4 Working an example: area between curves = S12 fourth powers, meet; S11 ends, top; S12 even powers
+P3 Area between two curves = S11 meet, difference; S13 one meeting point, line; S13 ln; S19 two neighboring meeting points
+V5 Calculating the composite area between curves = S15 top changes, bottom; S15 two; S14 corner
+# # added: a check of size for every area, shifted root with an unknown end, table of net and real area, the three positions of the axis as numbers, what a negative result means, two parabolas with a negative bound, symmetry shortcut, a wall as an end, a triangle with a changing top checked by geometry, two thirds rule for parabolas, survival curves, ROC curve, five problems from start to finish, eight practice problems
+
+@c8-5
+read: every word, 2026-12-25
+V1 Calculating area between a curve and the 𝘺-axis = S4 y-axis, solve first; S4 no $x$ left; S3 multiply by $x$, divide by $y$; S5 logarithm
+V2 Calculating horizontal area between curves = S7 where do they meet, on the right; S2 thickness, right minus left; S8 two parabolas, divide; S8 bounds, second
+P1 Horizontal areas between curves = S16 y-axis, from; S16 which expression, heights; S11 substitution; S13 bounds, negative
+# # added: a table for solving a curve for x, the area under a logarithm by a rectangle, a curve left of the y-axis, the same region with upright strips to compare, three typical mistakes, two thirds rule, mean survival time from lying bars, median as the end of a strip, five problems from start to finish, six practice problems
+
+@c8-6
+read: every word, 2026-12-25
+P1 Area between curves that intersect at more than two points (calculator-active) = S9 radians, find the crossings, store; S6 between, ends are not crossings; S12 shift; S16 four crossings; S10 change of sign
+# # added: a table with one test number for each piece, three tools for finding crossings by hand, crossing or touching, given ends beyond the last crossing, a table of the antiderivative and its steps, how a calculator hunts for a zero, a crossing outside the window, size checks for calculator answers, crossing survival curves, total variation distance, five problems from start to finish, six calculator problems
+
+@c8-7
+read: every word, 2026-12-25
+V1 Introducing volume with cross sections = S1 thin slices, volume; S3 length of the strip, area of the slice; S6 with a calculator, square; S2 base, cross section
+P1 Volumes with cross sections: squares and rectangles (intro) = S5 subtract first, then square; S9 rectangles with the height; S7 letters, meet at the points; S7 $\pi$ belongs to circles
+V2 Exploring volume with cross sections: squares and rectangles (no graph) = S8 no picture, ends; S8 strip times height; S2 perpendicular to the x-axis; S9 height $x$
+V3 Exploring volume with cross sections perpendicular to y-axis = S11 perpendicular to the y-axis, lying; S11 solve; S11 rectangles with the height $y$
+P2 Volumes with cross sections: squares and rectangles = S17 between, height; S8 ends; S17 first quadrant, perpendicular to the y-axis; S16 checklist, direction
+# # added: area and volume side by side, a pyramid as a test of the method, squares with e by hand, bounds when points have letters, table of texts for the height, one base cut in two directions, 3 to 24 slices, tumor volume from a scan, marginal density, five problems from start to finish, a checklist, eight practice problems
+
+@c8-8
+read: every word, 2026-12-25
+V1 Exploring volume with cross sections: semicircle = S3 diameter, radius, half circle; S3 where does the base end; S4 fixed number, in front of the integral; S7 formula for a ball
+V2 Exploring volume with cross sections: triangle = S2 hypotenuse, legs, Pythagoras; S5 letters, bounds; S5 isosceles right triangles; S1 strip, lower edge
+P1 Volumes with cross sections: triangles and semicircles = S10 parabola, lying strip; S6 circle, whole circle; S11 ellipse, divide; S3 triangle between the line and both axes; S9 exponential; S5 half circles, number
+# # added: a half cone checked with the school formula, one integral for five shapes, a proof of the ball formula, bases with sine, both directions for an ellipse, more shapes and their numbers, two thirds check, narrow vessels, tumor growth with d squared and d cubed, five problems from start to finish, six practice problems
+
+@c8-9
+read: every word, 2026-12-25
+V1 Using the disc method around x-axis = S1 coin, disc; S2 height times width; S3 Riemann sum, thickness; S4 trumpet, radius, square
+V2 Generalizing the disc method around x-axis = S5 better not to learn it by heart; S5 any curve, from $a$ to $b$
+V3 Using the disc method around y-axis = S10 lies, x-value; S11 solve for x, radius must be written with $y$; Q7 y-axis
+P1 Disc method: revolving around x- or y-axis = S17 around the x-axis; S9 multiple choice, bounds; S11 $y=\sqrt{25-x^2}$; S11 $r=x=\ln y$; S13 test in this order
+# # added: left and right coins that close in on the volume, where the volume of a trumpet sits, the cone formula and the ball volume proved, a cap of a ball, a table of squares, one curve with two solids, four wrong choices, a cylinder as check, the method of disks with real steps, balls in many dimensions, five problems from start to finish, six practice problems
+
+@c8-10
+read: every word, 2026-12-25
+V1 Using the disc method: rotation around horizontal line = S1 begins at the axis; S5 curve is above the axis; S5 common denominator; S2 move the whole picture; S5 subtract the whole lower value
+V2 Using the disc method: rotation around vertical line = S8 minus a minus; S9 solve for $x$; S9 radius, set-up
+V3 Calculating integral: disc around vertical line = S9 antiderivative, substitution; S9 at 0, at $-4$
+P1 Disc method: revolving around other axes = S17 $y=5$, r^2=2x; S6 enclosed, crossings; S17 $x=2$, right half; S13 $\ln y+2$; S13 choose the integral
+# # added: moving the axis to zero, bounds from crossings, expanding table, a curve that crosses the axis, four wrong choices, three quick checks, the mean gives the smallest solid and the squared loss, center line of a vessel, five problems from start to finish, six practice problems
+
+@c8-11
+read: every word, 2026-12-25
+V1 Finding the solid of revolution between two functions (leading up to the washer method) = S4 outer solid, cone; S4 difference; S4 curves meet at 0; S4 discs only
+V2 Generalizing the washer method = S5 washer, thickness; S5 outer curve; S5 don't have to; S3 far curve, near curve
+P1 Washer method: revolving around x- or y-axis = S17 around the x-axis; S17 around the y-axis; S10 far: the line; S9 solved for $x$; S8 test one point
+# # added: a ring cut open, what the wrong formula leaves out, both squares with a middle term, a cylinder without a bowl, cube roots, a ball with a hole, five choices, the balance point rule, heart muscle, walls far out, shells in many dimensions, five problems from start to finish, six practice problems
+
+@c8-12
+read: every word, 2026-12-25
+V1 Using the washer method: rotating around horizontal line (not x-axis), part 1 = S3 set-up, test point; S3 far, near; S3 bounds
+V2 Using the washer method: rotating around horizontal line (not x-axis), part 2 = S4 multiply each with each; S4 every sign; S4 antiderivative, whole numbers first
+V3 Using the washer method: rotating around vertical line (not y-axis), part 1 = S9 solve for $x$; S9 bounds in $y$; S8 axis $x=3$; S9 distances from 5
+V4 Using the washer method: rotating around vertical line (not y-axis), part 2 = S9 common denominator; S7 $\sqrt y+1$; S9 difference
+P1 Washer method: revolving around other axes = S17 $R=9$; S10 a sine, far side; S17 $R=4y+1$; S10 an arccosine, line; S12 offered expression
+# # added: one region with six axes, a multiplication table for three terms, the strip times its middle, three positions of the axis, testing an integral with one number, the balance point for every axis, a tire, a wall in a scan, R squared of a model, five problems from start to finish, six practice problems
+
+@c8-13
+read: every word, 2026-12-25
+P1 Contextual and analytical applications of integration (calculator-active) = S5 known, forwards; S6 average value, the whole integral; S7 displacement; S9 rate, per hour; S18 temperature changes with the rate; S15 three decimals
+# # added: what the calculator does with strips, degree mode as a picture, start values that are not at zero, where a function has its average value, six more questions about one motion, a tank with inflow and outflow, five solids from one region, typing slips with their wrong numbers, AUC of a drug, Monte Carlo, five problems from start to finish, six practice problems, a look back at the course

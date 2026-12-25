@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **both radii begin at the axis. $R$ is the
 
 @fig idea | Left: the region between y = 2x and y = x², and the line y = 4 above it. Two arrows go down from the line: a long one to the parabola, a short one to the straight line. Right: the solid with a ring.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Follow the two arrows in {idea}. Both start at the red line. The one to the parabola is longer, although the parabola is the **lower** curve. This is the only trap of the lesson: far and near depend on where the axis is.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $(4-x^2)^2$ in full?
 
@@ -17,13 +19,16 @@ The one idea behind the whole lesson: **both radii begin at the axis. $R$ is the
 
 (d) How far is it from $x=-1$ to $x=\frac y2$?
 
-=> All four answers, with the place to look if one was hard:
+(e) At $x=1$ two curves have the heights 2 and 1. They turn around $y=5$. Which area does the ring have?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $16-8x^2+x^4$
 => (b) $16-16x+4x^2$
 => (c) $x^4-12x^2+16x$. The minus changes every sign in the second parentheses.
 => (d) $\frac y2-(-1)=\frac y2+1$. Lesson 8.10.
+=> (e) The distances are 3 and 4, so $\pi(16-9)=7\pi$. Lesson 8.11.
 
-## Step 1. One region, four axes
+## Step 1. One region, many axes
 
 In this lesson we keep one region all the time: between $y=2x$ and $y=x^2$, from $(0,0)$ to $(2,4)$. Only the axis changes. So you see what depends on it.
 
@@ -51,7 +56,56 @@ The arrow from $y=4$ down to the parabola is longer than the one to the line. So
 ?? The region between $y=x$ and $y=x^3$ (0 to 1), axis $y=1$. $R$ and $r$?
 => $R=1-x^3$, $r=1-x$
 
-## Step 3. A horizontal axis below: y = −1
+## Step 3. Set it up: a region that goes below the x-axis
+
+The region between $y=2x$ and $y=x^2-x$ turns around the line $y=7$.
+
+@fig three | Left: the region between the line and the parabola, from x = 0 to 3, a small part lies below the x-axis. The line y = 7 is above. Two arrows from the line down. Right: the solid looks like a vase that lies on its side.
+
+1. **Bounds:** $x^2-x=2x$, so $x^2-3x=0$, $x=0$ and $x=3$.
+2. **Test point** $x=1$: heights 2 and 0. Distances from 7: 5 and 7. So the parabola is far.
+3. **Far:** $R=7-(x^2-x)=7-x^2+x$
+4. **Near:** $r=7-2x$
+5. **Set-up:** $V=\pi\int_0^3\left(\left(7+x-x^2\right)^2-\left(7-2x\right)^2\right)dx$
+
+In line 3 the parentheses around the curve are important. The minus reaches **both** terms: $-(x^2-x)=-x^2+x$.
+
+That a part of the region lies below the x-axis doesn't matter at all. The x-axis has nothing to do with this solid. Only the distance to $y=7$ counts, and it is always “7 minus height”, also for negative heights: $7-(-0.25)=7.25$.
+
+!! the curve goes into parentheses. | Write $7-(x^2-x)$ first, then remove the parentheses. Most wrong results in this lesson start with $7-x^2-x$.
+
+?? Axis $y=3$ above, curve $y=x^2-4x$. The distance?
+=> $3-(x^2-4x)=3-x^2+4x$
+
+## Step 4. Calculate it: the square of three terms
+
+$\left(7+x-x^2\right)^2$ has three terms. Multiply each with each, that makes nine products. A table helps you not to forget one:
+
+@fig table | A square of three by three boxes. Along the edges 7, x and −x². In the boxes the nine products: 49, 7x, −7x², 7x, x², −x³, −7x², −x³, x⁴.
+
+Collect the boxes that belong together:
+
+- $49$
+- $7x+7x=14x$
+- $-7x^2-7x^2+x^2=-13x^2$
+- $-x^3-x^3=-2x^3$
+- $x^4$
+
+So $R^2=x^4-2x^3-13x^2+14x+49$. The other square is $r^2=4x^2-28x+49$. Subtract, every sign of $r^2$ changes:
+
+$$ R^2-r^2=x^4-2x^3-17x^2+42x
+
+The 49 falls out. If the two pure numbers don't cancel, look for a mistake: both radii begin at the same axis.
+
+1. **Antiderivative:** $\frac{x^5}{5}-\frac{x^4}{2}-\frac{17x^3}{3}+21x^2$
+2. **At 3:** $\frac{243}{5}-\frac{81}{2}-153+189$. **At 0:** 0.
+3. **Whole numbers first:** $-153+189=36$. Then $48.6-40.5=8.1$.
+4. **Volume:** $44.1\pi=\frac{441\pi}{10}\approx138.5$
+
+?? $\left(5+x-x^2\right)^2$: which number stands in front of $x^2$?
+=> $-5-5+1=-9$
+
+## Step 5. A horizontal axis below: y = −1
 
 @fig below | The same region with the line y = −1. The arrows go up: the long one to the line y = 2x, the short one to the parabola.
 
@@ -68,7 +122,25 @@ The arrow from $y=4$ down to the parabola is longer than the one to the line. So
 ?? Curve heights 5 and 3, axis $y=-2$. $R$, $r$ and the area of the ring?
 => $R=7$, $r=5$, $\pi(49-25)=24\pi$
 
-## Step 4. Vertical axes
+## Step 6. A shortcut that also explains
+
+For two squares there is $R^2-r^2=(R-r)(R+r)$. In this lesson both factors mean something:
+
+- $R-r$ is the **length of the strip**. It doesn't depend on the axis.
+- $R+r$ is twice the distance from the axis to the **middle of the strip**.
+
+Step 2: $R-r=2x-x^2$ and $R+r=8-2x-x^2$. Multiply:
+
+$$ (2x-x^2)(8-2x-x^2)=16x-4x^2-2x^3-8x^2+2x^3+x^4=x^4-12x^2+16x
+
+The same as with two squares ✓ This is often shorter, and it is a good second way to check.
+
+Now you also see what happens when the axis moves away: the strip stays, but the way of its middle gets longer. So the volume grows evenly with the distance.
+
+?? $R=9-x$ and $r=9-3x$. $R^2-r^2$ with the shortcut?
+=> $2x\cdot(18-4x)=36x-8x^2$
+
+## Step 7. Vertical axis on the left
 
 Now everything with $y$. The line is $x=\frac y2$, the parabola is $x=\sqrt y$, and $y$ goes from 0 to 4. At $y=1$: the line has 0.5, the parabola has 1.
 
@@ -78,6 +150,8 @@ Now everything with $y$. The line is $x=\frac y2$, the parabola is $x=\sqrt y$, 
 
 1. $R^2-r^2=\left(y+2\sqrt y+1\right)-\left(\frac{y^2}{4}+y+1\right)=2\sqrt y-\frac{y^2}{4}$
 2. $V=\pi\int_0^4\left(2\sqrt y-\frac{y^2}{4}\right)dy=\pi\left(\frac{32}{3}-\frac{16}{3}\right)=\frac{16\pi}{3}\approx16.8$
+
+## Step 8. Vertical axis on the right
 
 **Axis $x=3$ (on the right).** Far: the line. $R=3-\frac y2$, $r=3-\sqrt y$.
 
@@ -89,7 +163,157 @@ The same volume. This is because the region is on average equally far away from 
 ?? The curves $x=1$ and $x=y^2+2$, axis $x=0$. Which one is far?
 => $x=y^2+2$. Its distance to 0 is at least 2.
 
-## Step 5. The practice set
+## Step 9. A vertical example from the beginning
+
+The region between $y=\sqrt x$ and $y=\frac x2$ turns around $x=5$.
+
+@fig right | Left: the region between y = √x and y = x/2, from (0, 0) to (4, 2), with the axis x = 5. Two arrows from the axis to the left. Right: the solid with a ring. The hole gets narrower towards the top.
+
+1. **Solve for $x$:** $x=y^2$ and $x=2y$
+2. **Bounds in $y$:** $y^2=2y$, so $y=0$ and $y=2$. (Not 0 and 4. Those are the x-values.)
+3. **Test point** $y=1$: $x=1$ and $x=2$. Distances from 5: 4 and 3. So $x=y^2$ is far.
+4. **Radii:** $R=5-y^2$, $r=5-2y$
+5. **Squares:** $R^2=25-10y^2+y^4$, $r^2=25-20y+4y^2$
+6. **Difference:** $y^4-14y^2+20y$
+7. **Integral:** $\pi\left[\frac{y^5}{5}-\frac{14y^3}{3}+10y^2\right]_0^2=\pi\left(\frac{32}{5}-\frac{112}{3}+40\right)$
+8. **Common denominator 15:** $\frac{96-560+600}{15}\pi=\frac{136\pi}{15}\approx28.5$
+
+@anim uc8l12_right | **Watch it move: rings around x = 5.** | A lying ring rises from y = 0 to y = 2. R goes to the curve x = y², r to the line x = 2y, both measured from x = 5
+
+!! the names “top” and “bottom” don't help here. | In the picture $\sqrt x$ is the upper curve. For the axis $x=5$ you only ask: which one is farther to the left at the same height?
+
+?? The same region around $x=-2$. $R$ and $r$?
+=> Now $x=2y$ is far: $R=2y+2$, $r=y^2+2$
+
+## Step 10. With sine, arccosine and logarithm
+
+**A sine.** The region between $y=\sin x$ and the x-axis, from 0 to $\pi$, turns around $y=2$. The far side is the **x-axis**: $R=2$. Near is the curve: $r=2-\sin x$.
+
+$$ R^2-r^2=4-\left(4-4\sin x+\sin^2x\right)=4\sin x-\sin^2x
+
+$V=\pi\left(8-\frac\pi2\right)\approx20.2$, because $\int_0^\pi\sin x\,dx=2$ and $\int_0^\pi\sin^2x\,dx=\frac\pi2$ (lesson 6.15).
+
+**An arccosine.** The region lies between the line $y=x+2$, the curve $y=2\cos x$ and the x-axis, and it turns around $x=-2$.
+
+@fig arc | The region under the line y = x + 2 on the left and under y = 2cos x on the right, over the x-axis from −2 to π/2. The axis x = −2 stands at the left corner. A lying strip goes from the line to the cosine curve.
+
+1. The strip lies between the two curves, so everything is written with $y$, from 0 to 2.
+2. Line: $x=y-2$. Curve: $\cos x=\frac y2$, so $x=\arccos\frac y2$.
+3. $r=(y-2)-(-2)=y$ and $R=\arccos\frac y2+2$
+4. $V=\pi\int_0^2\left(\left(\arccos\frac y2+2\right)^2-y^2\right)dy$
+
+Here only the set-up is asked. Test at $y=0$: $\arccos0=\frac\pi2\approx1.57$ (an angle in radians, and here also a place on the x-axis). So $R\approx3.57$, $r=0$ ✓
+
+!! arccos, not cos. | “Solve for $x$” turns the cosine around. $\cos\left(\frac y2\right)$ would be another curve. And the bounds are the heights 0 and 2, not $-2$ and $\frac\pi2$.
+
+?? $y=e^x$, axis $x=-3$: the distance from the axis to the curve, written with $y$?
+=> $\ln y+3$
+
+## Step 11. Three positions of the axis
+
+| Axis | Solid | Formula |
+| --- | --- | --- |
+| with a gap to the region | with a hole | $\pi\int(R^2-r^2)$ |
+| touches the region along its whole edge | full | $r=0$, only $\pi\int R^2$ |
+| cuts through the region | the parts cover each other | not in this lesson |
+
+The line $y=4$ in Step 2 touches the region only in the corner $(2,4)$. That is not a whole edge, so there is a hole everywhere else.
+
+?? The region under $y=x^2$ from 0 to 2 turns around $x=2$. Hole or not?
+=> No hole. The edge $x=2$ lies on the axis.
+
+## Step 12. Test an offered integral with one number
+
+The region between $y=x$ and $y=x^2$ turns around $y=2$. At $x=0.5$ the heights are 0.5 and 0.25, the distances 1.5 and 1.75. So the right expression must give $1.75^2-1.5^2=0.8125$.
+
+| Offered expression | At $x=0.5$ | |
+| --- | --- | --- |
+| $(2-x)^2-(2-x^2)^2$ | $-0.8125$ | $R$ and $r$ swapped |
+| $(x-x^2)^2$ | $0.0625$ | first subtracted |
+| $x^2-x^4$ | $0.1875$ | axis $y=0$ |
+| $(2-x^2)^2$ | $3.0625$ | hole forgotten |
+| $(x^2-2)^2-(x-2)^2$ | $0.8125$ | right |
+
+The last one looks unusual, because the differences are turned around. The squares don't care.
+
+?? The same region, axis $y=-1$, at $x=0.5$. Which number must come out?
+=> Distances 1.5 and 1.25: $2.25-1.5625=0.6875$
+
+## Step 13. The way of the balance point
+
+In lesson 8.11 you met the rule: volume $=$ area times the way of the balance point. Now it shows its strength. The region between $y=2x$ and $y=x^2$ has the area $\frac43$, and its balance point is $(1,\,1.6)$. If the distance to the axis is $d$, then
+
+$$ V=\frac43\cdot2\pi d=\frac{8\pi}{3}\,d
+
+| Axis | $d$ | $V$ |
+| --- | --- | --- |
+| $y=0$ | $1.6$ | $\frac{64\pi}{15}$ ✓ |
+| $y=4$ | $2.4$ | $\frac{32\pi}{5}$ ✓ |
+| $y=-1$ | $2.6$ | $\frac{104\pi}{15}$ ✓ |
+| $x=0$ | $1$ | $\frac{8\pi}{3}$ ✓ |
+| $x=-1$ and $x=3$ | $2$ | $\frac{16\pi}{3}$ ✓ |
+
+@fig center | The region with its balance point at (1, 1.6) and dashed distances to the axes y = 4, y = −1, x = −1 and x = 3.
+
+@anim uc8l12_away | **Watch it move: the axis goes away.** | The axis y = k moves up from 4 to 8. The distance to the balance point grows, and the volume grows evenly with it
+
+You don't have to know how to find a balance point (that is a later topic). But for a rectangle or a circle it is the middle, and then the rule gives you volumes without an integral.
+
+?? A circle with the radius 1 turns around a line that is 5 away from its center. It makes a ring like a tire. Volume?
+=> $\pi\cdot2\pi\cdot5=10\pi^2\approx98.7$
+
+## Step 14. Check with small numbers
+
+Step 2 again: $R^2-r^2=x^4-12x^2+16x$ in the middles of four strips of width 0.5.
+
+| $x$ | 0.25 | 0.75 | 1.25 | 1.75 |
+| --- | --- | --- | --- | --- |
+| $R^2-r^2$ | 3.25 | 5.57 | 3.69 | 0.63 |
+
+Sum $13.14$, times $0.5$ is $6.57$, times $\pi$ about $20.6$. The exact value is $20.1$ ✓ Every value in the table is positive. If one were negative, $R$ and $r$ would be swapped there.
+
+?? Why is the value 0 at $x=0$ and at $x=2$?
+=> There the curves meet, so $R=r$, and the ring has no width.
+
+## Step 15. Where you meet it
+
+**A wall in a scan.** In an image the center line of a vessel lies at $y=12$ mm. The wall reaches from $y=14$ to $y=14.5$ mm. $R=2.5$, $r=2$: the cut through the wall has the area $\pi(6.25-4)=2.25\pi$. A piece of 30 mm has $67.5\pi\approx212$ mm$^3$ of wall. With 14.5 and 14 as radii you would get $\pi(210.25-196)=14.25\pi$ per cut, more than six times too much.
+
+**How good is a model?** Three patients have the values 4, 6 and 11, the mean is 7. Distances to the mean, squared: $9+1+16=26$. A model says 5, 6 and 10. Distances to the model, squared: $1+0+1=2$. The mean leaves 26, the model leaves 2. The part that is explained:
+
+$$ R^2=\frac{26-2}{26}\approx0.92
+
+Two sums of squares, one subtracted from the other: squared first, then subtracted, as in the ring. (The $R^2$ of statistics is only a name. It has nothing to do with our outer radius.)
+
+?? Total 80, rest after the model 20. $R^2$?
+=> $\frac{60}{80}=0.75$
+
+## Step 16. Five problems from start to finish
+
+**16a.** First quadrant, between the y-axis, $y=4$ and $y=x^2$, around $y=-2$.
+
+$R=6$, $r=x^2+2$. $\pi\int_0^2\left(32-4x^2-x^4\right)dx=\pi\left(64-\frac{32}{3}-\frac{32}{5}\right)=\frac{704\pi}{15}\approx147.4$
+
+**16b.** The same region around $y=6$.
+
+$R=6-x^2$, $r=2$. $\pi\int_0^2\left(32-12x^2+x^4\right)dx=\pi\left(64-32+\frac{32}{5}\right)=\frac{192\pi}{5}\approx120.6$
+
+**16c.** Between $y=e^x$ and $y=1$, from 0 to 1, around $y=-1$.
+
+$R=e^x+1$, $r=2$. $\pi\int_0^1\left(e^{2x}+2e^x-3\right)dx=\pi\left(\frac{e^2}{2}+2e-\frac{11}{2}\right)\approx11.4$
+
+**16d.** Between $y=x^2$ and $y=x^3$, around $x=2$.
+
+$R=2-\sqrt y$, $r=2-y^{1/3}$. $\pi\int_0^1\left(-4\sqrt y+y+4y^{1/3}-y^{2/3}\right)dy=\pi\left(-\frac83+\frac12+3-\frac35\right)=\frac{7\pi}{30}\approx0.73$
+
+**16e.** The rectangle from $x=1$ to 3 and from $y=0$ to 5, around $x=-1$.
+
+$R=4$, $r=2$. $\pi\cdot12\cdot5=60\pi$. With the balance point: area 10, distance 3, $10\cdot6\pi=60\pi$ ✓
+
+?? 16d: why is $\sqrt y$ the far one?
+=> Between 0 and 1 the square root is smaller than the cube root. So $x=\sqrt y$ lies farther left, away from $x=2$.
+
+## Step 17. The practice set
 
 Most questions ask only for the integral. This order protects you from mistakes:
 
@@ -100,6 +324,20 @@ Most questions ask only for the integral. This order protects you from mistakes:
 5. $\pi\int(R^2-r^2)$. Only now multiply out, if at all.
 
 With the test point you can also check a choice: put the number into the offered expression. At $x=1$ with the axis $y=4$ it must be $3^2-2^2=5$.
+
+**Six problems like the ones you will meet.** Cover the answers.
+
+**17a.** Between the y-axis, $y=8$ and $y=x^3$, around $y=-1$. ***Answer:*** $R=9$, $r=x^3+1$, $\pi\int_0^2(80-2x^3-x^6)\,dx=\frac{936\pi}{7}\approx420.1$.
+
+**17b.** Between $y=\sin x$ and the x-axis, from 0 to $\pi$, around $y=3$. Which integral? ***Answer:*** $\pi\int_0^\pi\left(6\sin x-\sin^2x\right)dx$.
+
+**17c.** Between $y=\sqrt x$ and $y=\frac x4$, around $x=-1$. ***Answer:*** $R=4y+1$, $r=y^2+1$, $\pi\int_0^4(14y^2+8y-y^4)\,dy=\frac{2368\pi}{15}\approx495.9$.
+
+**17d.** Between $y=x+3$, $y=3\cos x$ and the x-axis, around $x=-3$. Which integral? ***Answer:*** $\pi\int_0^3\left(\left(\arccos\frac y3+3\right)^2-y^2\right)dy$.
+
+**17e.** Between $y=x$ and $y=x^2$, around $y=3$. ***Answer:*** $\pi\int_0^1(x^4-7x^2+6x)\,dx=\frac{13\pi}{15}$.
+
+**17f.** Between $y=x^2$, the x-axis and $x=2$, around $x=4$. ***Answer:*** $R=4-\sqrt y$, $r=2$, $\pi\int_0^4\left(12-8\sqrt y+y\right)dy=\frac{40\pi}{3}\approx41.9$.
 
 ## Summary
 
@@ -113,6 +351,12 @@ With the test point you can also check a choice: put the number into the offered
 | $x=3$ | $3-\frac y2$ | $3-\sqrt y$ | $\frac{16\pi}{3}$ |
 
 The farther the axis is away, the larger the volume.
+
+- Both radii begin at the axis. Test one point: the larger distance is $R$.
+- Put the curve into parentheses before you subtract it.
+- The pure numbers of $R^2$ and $r^2$ cancel. If not, look for a mistake.
+- Vertical axis: solve for $x$, bounds in $y$.
+- Second way: length of the strip times twice the distance to its middle.
 
 ## Check yourself
 
@@ -152,19 +396,30 @@ The farther the axis is away, the larger the volume.
 12. The same region, axis $x=6$?
 => Washer. $R=6-y^2$, $r=2$, $\pi\int_0^2\left((6-y^2)^2-4\right)dy$
 
-13. **Health.** A ring-shaped cushion has square cross sections: between $x=8$ and $x=12$ (cm) and between $y=0$ and $y=4$. It turns around the y-axis. What is its volume?
+13. A region has the area 3 and the balance point $(2,1)$. Volume around $y=-2$ and around $x=7$?
+=> $3\cdot2\pi\cdot3=18\pi$ and $3\cdot2\pi\cdot5=30\pi$
+
+14. **Health.** A ring-shaped cushion has square cross sections: between $x=8$ and $x=12$ (cm) and between $y=0$ and $y=4$. It turns around the y-axis. What is its volume?
 => $\pi\int_0^4(144-64)\,dy=320\pi\approx1005$ cm$^3$
 
-14. **Machine learning.** For each $x$ the values are $y$, their mean is $m$ and the prediction is $\hat y$. Which one is usually larger: $(y-m)^2$ added up, or $(y-\hat y)^2$ added up? What does it mean if both are the same?
+15. **Machine learning.** For each $x$ the values are $y$, their mean is $m$ and the prediction is $\hat y$. Which one is usually larger: $(y-m)^2$ added up, or $(y-\hat y)^2$ added up? What does it mean if both are the same?
 => The first one, if the model is any good. If both are the same, the model is no better than always saying the mean. The difference divided by the first one is called $R^2$.
 
-15. **Choose all that apply.** The region between $y=2x$ and $y=x^2$, axis $y=5$. Which are right? (A) $\pi\int_0^2\left((5-x^2)^2-(5-2x)^2\right)dx$ (B) $\pi\int_0^2\left((5-2x)^2-(5-x^2)^2\right)dx$ (C) $\pi\int_0^2(2x-x^2)^2\,dx$ (D) $\pi\int_0^2\left((x^2-5)^2-(2x-5)^2\right)dx$ (E) $\pi\int_0^2\left(4x^2-x^4\right)dx$
+16. **Choose all that apply.** The region between $y=2x$ and $y=x^2$, axis $y=5$. Which are right? (A) $\pi\int_0^2\left((5-x^2)^2-(5-2x)^2\right)dx$ (B) $\pi\int_0^2\left((5-2x)^2-(5-x^2)^2\right)dx$ (C) $\pi\int_0^2(2x-x^2)^2\,dx$ (D) $\pi\int_0^2\left((x^2-5)^2-(2x-5)^2\right)dx$ (E) $\pi\int_0^2\left(4x^2-x^4\right)dx$
 => A and D. In D the signs inside are turned around, but the squares are the same.
 
-16. **Find the mistake.** “Axis $y=-1$: $R=2x-1$, $r=x^2-1$.”
+17. **Find the mistake.** “Axis $y=-1$: $R=2x-1$, $r=x^2-1$.”
 => The distance to $-1$ is $2x-(-1)=2x+1$ and $x^2+1$.
 
-17. **Mixed review (unit 8, lesson 10).** The region between $y=x^2$ and $y=4$ around $y=4$, from $-2$ to 2. Set up.
+18. **Find the mistake.** “$(4-x^2)^2-(4-2x)^2=16-8x^2+x^4-16-16x+4x^2$.”
+=> The minus reaches every term of the second square: $\ldots-16+16x-4x^2$.
+
+19. The region between $y=2x$ and $y=x^2-2x$: bounds, and $R$ and $r$ for the axis $y=10$?
+=> $x=0$ and $x=4$. $R=10-x^2+2x$, $r=10-2x$
+
+20. **Mixed review (unit 8, lesson 10).** The region between $y=x^2$ and $y=4$ around $y=4$, from $-2$ to 2. Set up.
 => $\pi\int_{-2}^2(4-x^2)^2\,dx$. A disc, because the region touches the axis.
 
 **Ready for the practice set?** You need one test point and two distances.
+
+**Next: lesson 8.13.** The last lesson of Calculus 1 takes the calculator to help: areas and volumes that can't be found by hand.

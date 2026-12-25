@@ -989,47 +989,67 @@
 ],
 "c8-3": [
 "uc8l3_fill",
-"uc8l3_hours"
+"uc8l3_net",
+"uc8l3_hours",
+"uc8l3_tea"
 ],
 "c8-4": [
+"uc8l4_net",
 "uc8l4_strip",
-"uc8l4_shift"
+"uc8l4_shift",
+"uc8l4_split"
 ],
 "c8-5": [
 "uc8l5_strip",
-"uc8l5_flip"
+"uc8l5_flip",
+"uc8l5_mean"
 ],
 "c8-6": [
 "uc8l6_swap",
-"uc8l6_fold"
+"uc8l6_ends",
+"uc8l6_fold",
+"uc8l6_hunt"
 ],
 "c8-7": [
 "uc8l7_build",
-"uc8l7_heights"
+"uc8l7_heights",
+"uc8l7_thin"
 ],
 "c8-8": [
 "uc8l8_shapes",
-"uc8l8_circle"
+"uc8l8_cone",
+"uc8l8_circle",
+"uc8l8_hill"
 ],
 "c8-9": [
 "uc8l9_spin",
-"uc8l9_disc"
+"uc8l9_disc",
+"uc8l9_coins",
+"uc8l9_bowl"
 ],
 "c8-10": [
 "uc8l10_disc",
-"uc8l10_axis"
+"uc8l10_axis",
+"uc8l10_gum",
+"uc8l10_mean"
 ],
 "c8-11": [
 "uc8l11_ring",
-"uc8l11_run"
+"uc8l11_run",
+"uc8l11_minus",
+"uc8l11_yring"
 ],
 "c8-12": [
 "uc8l12_run",
-"uc8l12_axis"
+"uc8l12_axis",
+"uc8l12_right",
+"uc8l12_away"
 ],
 "c8-13": [
+"uc8l13_strips",
 "uc8l13_back",
-"uc8l13_dist"
+"uc8l13_dist",
+"uc8l13_tank"
 ],
 "d1-1": [
 "ud1l1_thin",
