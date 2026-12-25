@@ -2,9 +2,9 @@ unit: Sine and cosine as the coordinates of a turning point. First the circle, t
 use: Waves describe seasons in disease data and the position codes inside a transformer. Cosine is the number behind "how similar are these two vectors".
 care: Lessons 2, 3 and 7 carry the unit. Lessons 4 to 6 are shorter and are a good rest between them.
 @2-1
-can: draw the two special triangles from memory | give sine, cosine and tangent of π/6, π/4 and π/3 | find a side of a special triangle of any size
+can: draw the two special triangles from memory | give sine, cosine and tangent of π/6, π/4 and π/3 | find a side of a special triangle of any size | tell a question about a ratio from a question about a length
 need: the Pythagorean theorem, and √(3/4) = √3/2
-go: O S1-2~ S3 S4 V1 S5 V2 SP P1 C
+go: O S1-2~ S3 S4 V1 S5 V2 S6 S7 SP P1 C
 slip: Say which side you mean before you divide: opposite, next to, or longest. On the unit circle the longest side is 1, so cosine is simply x and sine is y.
 done: you draw both triangles on an empty page and fill the table of nine values from them, not from memory.
 @2-2
@@ -32,9 +32,9 @@ go: O S1-3~ S4 S5 V1 S6 V2 S8 P1 S7 V3* C
 slip: The side alone on the left is the side across from your angle. It is not "the longest side", as it was in the Pythagorean theorem.
 done: you find one side and one angle, and you can say why a 90° angle turns the formula into the Pythagorean theorem.
 @2-6
-can: decide at a glance which law fits | turn a word problem into a labelled triangle | carry a word problem through to an answer with units
+can: decide at a glance which law fits | turn a word problem into a labelled triangle | carry a word problem through to an answer with units | finish the whole triangle and check it
 need: 2-4: law of sines | 2-5: law of cosines
-go: O S1~ S2 S3 S4 V1 S5 P2* S6 P1 C
+go: O S1~ S2 S3 S4 V1 S5 P2* S6 S7 P1 C
 slip: SOH CAH TOA works only in a right triangle. In any other triangle there is no hypotenuse.
 done: for four quick sketches you name the right law within ten seconds each.
 @2-7
@@ -44,9 +44,9 @@ go: O S1-3~ S4 V1 P1 S5 S9 V5 S6 V2 S8 V4 S7 V3 S10 P2 C
 slip: The + 2πn belongs to whatever is inside the sine or cosine. Add it first and divide afterwards, so that it is divided, too.
 done: you solve one equation with a number in front of x and list its solutions between 0 and 2π without missing one.
 @2-8
-can: read the middle, the height and the period out of a formula | say what a solution means in the story | choose the right solution, not just the first one
+can: read the middle, the height and the period out of a formula | say where the wave starts and which way it goes first | say what a solution means in the story | tell when the answer is the calculator's angle and when it is the partner
 need: 2-7: solving sine and cosine equations
-go: O S1~ S2 S3 V1 P1 S5~ S4 V2 S6 P2 P3* C
+go: O S1~ S2 S3 S4 V1 P1 S7~ S5 S6 V2 S8 P2 P3* C
 slip: The calculator gives one time. The question may ask for the second time, the next day or how long the value stays above a line.
 done: you take one formula from the guide and tell its whole story: lowest value, highest value, and when each happens.
 @2-9

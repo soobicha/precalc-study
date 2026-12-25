@@ -11,6 +11,8 @@ WID=re.compile(r'^\*Diagram: Step-by-step animation \((.*)\)\*\s*$')
 FILENO={('2-2',8):'7b',('2-2',9):'8',('2-2',10):'9',('2-2',11):'10',
         ('7-15',3):'4',('7-15',4):'3',
         ('9-4',5):'6',('9-4',6):'5'}
+if os.path.exists(f'{B}/figfiles.json'):  # the same for the figures of December 25, 2026 (written by the script that drew them)
+    for k,d in json.load(open(f'{B}/figfiles.json')).items(): FILENO.update({(k,int(n)):v for n,v in d.items()})
 report=[];nfig=0
 unesc=lambda t: re.sub(r'\\([\\`*_{}\[\]()#+\-.!|<>~])', r'\1', t)  # markdown escapes left in alt text
 for f in sorted(glob.glob(f'{B}/md/*.md')):

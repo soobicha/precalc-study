@@ -22,7 +22,7 @@ done: you write a formula with one hole at x = 2 and one asymptote at x = −1.
 @4-4
 can: sketch a rational function from its formula | match a graph to a formula with missing parts | use test points to decide above or below the axis
 need: 4-2: end behavior | 4-3: zeros, holes, asymptotes
-go: O S1-3~ S4 V1 S5 V2 V3 V4* V5* S6 P1 C
+go: O S1-3~ S4 V1 S5 V2 V3 V4* V5* S6 S7 P1 C
 slip: Collect the features in a fixed order: zeros, asymptotes, y-intercept, ends. Then draw.
 done: you sketch one graph from its formula, and a calculator shows the same shape.
 @4-5

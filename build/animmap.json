@@ -172,8 +172,10 @@
 ],
 "2-8": [
 "u2l8_build",
+"u2l8_starts",
 "u2l8_bar",
-"u2l8_spring"
+"u2l8_spring",
+"u2l8_halves"
 ],
 "2-9": [
 "u2l9_stack",
@@ -198,7 +200,8 @@
 ],
 "3-4": [
 "u3l4_trick",
-"u3l4_zeros"
+"u3l4_zeros",
+"u3l4_signs"
 ],
 "3-5": [
 "u3l5_mod",
@@ -207,7 +210,8 @@
 ],
 "3-6": [
 "u3l6_stretch",
-"u3l6_est"
+"u3l6_est",
+"u3l6_closest"
 ],
 "3-7": [
 "u3l7_quarter",
@@ -241,23 +245,28 @@
 ],
 "4-4": [
 "u4l4_build",
-"u4l4_elim"
+"u4l4_elim",
+"u4l4_copies"
 ],
 "4-5": [
 "u4l5_tank",
-"u4l5_rates"
+"u4l5_rates",
+"u4l5_salt"
 ],
 "4-6": [
 "u4l6_hole",
-"u4l6_divide"
+"u4l6_divide",
+"u4l6_three"
 ],
 "4-7": [
 "u4l7_minus",
-"u4l7_lcd"
+"u4l7_lcd",
+"u4l7_reduce"
 ],
 "5-1": [
 "u5l1_tilt",
-"u5l1_hug"
+"u5l1_hug",
+"u5l1_name"
 ],
 "5-2": [
 "u5l2_slide",
@@ -285,12 +294,14 @@
 "u5l6_line"
 ],
 "6-1": [
+"u6l1_trip",
 "u6l1_compass",
 "u6l1_equal"
 ],
 "6-2": [
 "u6l2_split",
-"u6l2_endminus"
+"u6l2_endminus",
+"u6l2_back"
 ],
 "6-3": [
 "u6l3_squares",

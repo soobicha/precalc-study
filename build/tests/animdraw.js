@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), dir = __dirname + '/../app/animpack';
 const el = (t, p, ...c) => typeof t === 'function' ? t({ ...p, children: c }) : { t, p: p || {}, c };
 const React = { createElement: el, Fragment: 'frag', useState: v => [typeof v === 'function' ? v() : v, () => {}], useEffect() {}, useLayoutEffect() {}, useRef: v => ({ current: v }), useMemo: f => f(), useCallback: f => f };
-const want = process.argv.slice(2), units = fs.readdirSync(dir).map(f => (/^u([a-z]\d+)\.js$/.exec(f) || [])[1]).filter(u => u && (!want.length || want.includes(u)));
+const want = process.argv.slice(2), units = fs.readdirSync(dir).map(f => (/^u([a-z]?\d+)\.js$/.exec(f) || [])[1]).filter(u => u && (!want.length || want.includes(u)));
 let n = 0, bad = 0; const still = [];  // still: steps whose picture is the same as the one before (allowed, but worth a look)
 for (const u of units) {
   const win = { React }; win.window = win; const ctx = vm.createContext(Object.assign(win, { console, performance, Math }));
