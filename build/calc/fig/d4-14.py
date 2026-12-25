@@ -4,4 +4,17 @@ p=P((-3.5,3.7),(-.02,.46),xt=[-1.96,-1,1,1.96],yt=[.1,.2,.3,.4],xl='z').area(h,-
 fig(1,'normal','No antiderivative, but the areas are known to every statistician.',[p],w=7.2,h=3.7)
 v=lambda t:3*np.sin(t*t/4); z=2*np.sqrt(np.pi)
 q=P((-.1,5.6),(-3.5,3.6),step=1,ystep=1,xl='t',yl='v').area(v,0,z,B,.28).area(v,z,5,R,.25).f(v,B,0,5.1,lw=3).pt(z,0,'3.545',c=K,dx=10,dy=11).txt(2.45,1.1,'5.369',c=B,fs=17).txt(4.35,-1.05,'$-2.786$',c=R,fs=16)
-fig(2,'motion','Displacement $5.369-2.786=2.583$. Distance $5.369+2.786=8.155$.',[q],w=6.8,h=3.9)
+fig(3,'motion','Displacement $5.369-2.786=2.583$. Distance $5.369+2.786=8.155$.',[q],w=6.8,h=3.9)
+fp=lambda x:np.cos(x*x/3)
+xs=np.linspace(0,4,801)
+Fs=np.concatenate([[0],np.cumsum((fp(xs[1:])+fp(xs[:-1]))/2*np.diff(xs))])
+Fs=Fs-np.interp(1,xs,Fs)+2
+F_=lambda x:np.interp(x,xs,Fs)
+z1,z2=sqrt(3*pi/2),sqrt(9*pi/2)
+a=P((-.2,4.6),(-1.3,1.4),title='the slope $f\'$',step=1,ystep=1).area(fp,1,z1,B,.28).area(fp,z1,z2,R,.25).area(fp,z2,4,B,.28).f(fp,B,0,4.1,lw=3)
+b=P((-.2,4.6),(0,3.1),title='the solution $f$',step=1,ystep=1).f(F_,G,0,4,lw=3.2).pt(1,2,'start $(1,2)$',c=K,dx=12,dy=-12).pt(4,F_(4),'1.779',c=R,dx=-2,dy=12,ha='center').pt(0,F_(0),'1.011',c=R,dx=10,dy=-12)
+fig(2,'slope','Start value plus area. To the left of the start the area is taken away.',[a,b],w=10,h=3.7)
+up=lambda x:np.exp(-x*x)
+b_=1.2237
+p=P((-.5,2.5),(-1.3,1.4),step=1,ystep=1).area(up,0,b_,B,.22,g=lambda x:x-1).f(up,B,-.4,2.3,lw=3).f(lambda x:x-1,O,-.2,2.3,lw=3).seg((0,-1),(0,1),K,3).pt(b_,b_-1,'$b=1.2237$',dx=8,dy=16).pt(.45,.11,None,c=K,ms=5).txt(1.05,.75,'$y=e^{-x^2}$',c=B,fs=15,ha='left').txt(1.05,-.45,'$y=x-1$',c=O,fs=15,ha='left')
+fig(4,'region','The dot is the center. It lies at the height 0.11.',[p],w=6,h=3.9)

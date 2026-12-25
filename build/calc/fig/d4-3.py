@@ -5,4 +5,17 @@ fig(1,'inout','The amount grows as long as more flows in than out. Where the rat
 r=lambda t:12+4*t
 Q=[P((0,9.6),(0,52),title=t,xt=[3,5,8],yt=[24,32,44],xl='t',yl='r').f(r,B,0,9.2,lw=2.8) for t in('$r(5)=32$ cases per day','$\\int_3^8 r\\,dt=170$ cases',"$\\int_3^8 r'\\,dt=20$ cases per day")]
 Q[0].seg((5,0),(5,32),R,3.4).pt(5,32,None,c=R).dash((0,32),(5,32)); Q[1].area(r,3,8,B,.3).txt(5.6,14,'170',c=B,fs=19); Q[2].dash((0,24),(8,24)).dash((0,44),(8,44)).arr((8,24),(8,44),O,2.6).txt(8.25,33,'20',c=O,ha='left',fs=18)
-fig(2,'words','A height, an area, a difference of heights.',Q,w=12.4,h=3.6)
+fig(3,'words','A height, an area, a difference of heights.',Q,w=12.4,h=3.6)
+a=P((0,5.8),(0,7.6),title='constant',step=1,ystep=2,xl='t',yl='r').rect(0,0,4,5,fc='#cfe2f5',ec=B,lw=2).txt(2,2.5,'20',c=B,fs=20)
+b=P((0,5.8),(0,7.6),title='two steps',step=1,ystep=2,xl='t',yl='r').rect(0,0,3,2,fc='#cfe6cf',ec=G,lw=2).rect(3,0,2,6,fc='#cfe2f5',ec=B,lw=2).txt(1.5,1,'6',c=G,fs=20).txt(4,3,'12',c=B,fs=20)
+rr=lambda t:1.5+.22*t*t
+c=P((0,5.8),(0,7.6),title='changing all the time',step=1,ystep=2,xl='t',yl='r').bars(rr,0,5,14,'mid',O).f(rr,B,0,5,lw=3)
+fig(2,'pump','The area under the rate is the amount, for every kind of rate.',[a,b,c],w=11,h=3.4)
+l=P((0,14.4),(0,4.6),axes=False)
+for i,(t1,t2,k) in enumerate((('amount','liters',B),('rate','liters per minute',G),('change of the rate','L per min per min',O))): l.rect(.2+4.9*i,1.3,3.9,2,fc='#f4f6fa',ec=k,lw=2.2).txt(2.15+4.9*i,2.65,t1,c=k,fs=16).txt(2.15+4.9*i,1.8,t2,fs=13)
+for i in(0,1): l.arr((4.15+4.9*i,2.75),(5.05+4.9*i,2.75),K,2).arr((5.05+4.9*i,1.8),(4.15+4.9*i,1.8),R,2)
+l.txt(4.6,3.95,'derivative',fs=14).txt(9.5,3.95,'derivative',fs=14).txt(4.6,.7,'integral',c=R,fs=14).txt(9.5,.7,'integral',c=R,fs=14)
+fig(4,'ladder','To the right the derivative, to the left the integral.',[l],w=8.6,h=2.9)
+N_=lambda t:40+6*t-.375*t*t
+w=P((-.3,13),(30,69),step=2,yt=[(40,'40'),(50,'50'),(60,'60')],xl='t',yl='patients').area(N_,8-3.266,8+3.266,R,.2,g=lambda t:60+0*t).seg((0,60),(12.4,60),O,2.2).f(N_,B,0,12,lw=3.2).pt(8,64,'peak 64',c=R,dx=0,dy=12,ha='center').pt(0,40,None,c=B).pt(12,58,'58',c=B,dx=8,dy=-4).txt(.3,61.3,'60 beds',c=O,ha='left',fs=14)
+fig(5,'ward','Fullest at $t=8$, where arrivals and discharges are equally fast.',[w],w=7,h=3.8)

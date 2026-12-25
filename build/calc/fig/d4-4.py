@@ -4,4 +4,17 @@ c=P((-.2,5),(-.5,2.7),title='the bottom changes',step=1,ystep=1).area(sqrt,0,2,G
 fig(1,'plan','Left: solve for both corners. Middle: solve for one. Right: cut at $x=2$.',[a,b,c],w=13,h=3.9)
 a=P((0,5.4),(0,7.2),title='area 16, find $k$',step=1,ystep=2).area(lambda x:3*sqrt(x),0,4,B,.22).f(lambda x:3*sqrt(x),B,0,5.1,lw=2.8).seg((4,0),(4,6),R,3).txt(4,-1.05,'$k=4$',c=R,fs=15).txt(2.4,2,'16',fs=19).txt(1.3,5.2,'$y=3\\sqrt{x}$',c=B,fs=15)
 b=P((0,6.6),(-.2,2.5),title='between two crossings',ystep=1,xt=[(pi/2,'$\\frac{\\pi}{2}$'),(pi,'$\\pi$'),(3*pi/2,'$\\frac{3\\pi}{2}$')]).area(lambda x:1-cos(x),pi/2,3*pi/2,O,.25,g=lambda x:1+cos(x)).f(lambda x:1+cos(x),B,0,6.4,lw=2.8).f(lambda x:1-cos(x),O,0,6.4,lw=2.8).txt(pi,1,'4',fs=19).txt(1.05,2.1,'$1+\\cos x$',c=B,fs=14,ha='left').txt(4.4,2.1,'$1-\\cos x$',c=O,fs=14,ha='left')
-fig(2,'more','Left: a bound that you must find. Right: the crossings lie at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$.',[a,b],w=10.4,h=3.7)
+fig(6,'more','Left: a bound that you must find. Right: the crossings lie at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$.',[a,b],w=10.4,h=3.7)
+a=P((-.3,6.8),(-1.35,1.45),ystep=1,xt=[(pi,'$\\pi$'),(2*pi,'$2\\pi$')]).area(lambda x:sin(x),0,pi,B,.25).area(lambda x:sin(x),pi,2*pi,R,.22).f(lambda x:sin(x),B,0,6.6,lw=3).txt(pi/2,.42,'$+2$',c=B,fs=21).txt(3*pi/2,-.45,'$-2$',c=R,fs=21)
+fig(2,'net','Integral: $2-2=0$. Area: $2+2=4$.',[a],w=6.6,h=3.2)
+a=P((-.3,2.8),(-4.6,4.9),title='both above: 8 − 2 = 6',step=1,ystep=2,yl='').area(lambda x:4+0*x,0,2,B,.22,g=lambda x:x).f(lambda x:4+0*x,B,-.2,2.5,lw=3).f(lambda x:x,O,-.2,2.5,lw=3).dash((2,0),(2,4))
+b=P((-.3,2.8),(-4.6,4.9),title='axis between: 4 − (−2) = 6',step=1,ystep=2,yl='').area(lambda x:2+0*x,0,2,B,.22,g=lambda x:-x).f(lambda x:2+0*x,B,-.2,2.5,lw=3).f(lambda x:-x,O,-.2,2.5,lw=3).dash((2,-2),(2,2))
+c=P((-.3,2.8),(-4.6,4.9),title='both below: −2 − (−6) = 4',step=1,ystep=2,yl='').area(lambda x:-1+0*x,0,2,B,.22,g=lambda x:x-4).f(lambda x:-1+0*x,B,-.2,2.5,lw=3).f(lambda x:x-4,O,-.2,2.5,lw=3).dash((2,-2),(2,-1))
+fig(3,'cases','Blue minus orange is the height of the strip in all three pictures.',[a,b,c],w=11.4,h=3.8)
+u=lambda x:x**4-3*x*x+5
+v=lambda x:x*x+2
+a=P((-1.9,1.9),(0,6.3),step=1,ystep=1).area(u,-1,1,B,.22,g=v).f(u,B,-1.75,1.75,lw=3).f(v,O,-1.75,1.75,lw=3).pt(1,3,'$(1,3)$',dx=6,dy=-20).pt(-1,3,'$(-1,3)$',dx=-4,dy=-20,ha='right').txt(.42,3.4,'$\\frac{56}{15}$',fs=20)
+fig(4,'quart','The corners are guessed from the picture and verified by putting them in.',[a],w=6,h=4)
+fl=lambda x:x*x/8
+a=P((-.4,6.4),(-.4,4.8),step=1,ystep=1).area(lambda x:2*x,0,2,G,.28,g=fl).area(lambda x:6-x,2,4,B,.22,g=fl).f(lambda x:2*x,G,-.1,2.2,lw=3).f(lambda x:6-x,B,1.7,6.2,lw=3).f(fl,O,-.2,5.5,lw=3).dash((2,.5),(2,4)).pt(2,4,'$(2,4)$',dx=10,dy=4).pt(4,2,'$(4,2)$',dx=10,dy=4).txt(1.35,1.35,'$\\frac{11}{3}$',c=G,fs=19).txt(2.8,2.1,'$\\frac{11}{3}$',c=B,fs=19)
+fig(5,'tent','One floor, two roofs, one cut at $x=2$.',[a],w=6.6,h=4.2)

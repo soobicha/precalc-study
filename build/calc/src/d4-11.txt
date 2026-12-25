@@ -1,5 +1,5 @@
 Calculus 2, unit 4, lesson 11 from scratch: a hole in the middle
-If there is a gap between the region and the axis, the solid has a hole, and the slices are rings. In this second pass: one region around both axes, and a famous surprise about a ball with a hole.
+If there is a gap between the region and the axis, the solid has a hole, and the slices are rings. This lesson reaches the ring formula in two ways, first as “large solid minus small solid”, then slice by slice. After that come both axes, a famous surprise about a ball with a hole, and the exercises of the practice set.
 
 The one idea behind the whole lesson: **ring = large disc minus small disc. So $\pi\left(R^2-r^2\right)$: square each one, then subtract.**
 
@@ -23,7 +23,63 @@ The one idea behind the whole lesson: **ring = large disc minus small disc. So $
 => (c) $\sqrt{25-x^2}$
 => (d) $\sqrt x$. Test $x=0.25$: $0.5$ and $0.0625$.
 
-## Step 1. Around the $x$-axis
+## Step 1. Scoop out the middle
+
+Take the two curves $y=2\sqrt x$ and $y=x$. They meet where $2\sqrt x=x$. Square: $4x=x^2$, so $x(x-4)=0$ and $x=0$ or $x=4$. Between these points the root is on top (test $x=1$: 2 against 1).
+
+Now turn the region **between** them around the $x$-axis. What comes out? Go in two steps.
+
+**Step one: the outside.** Forget the line for a moment. Turn everything under the root around the axis. That is a full solid with a round nose, like a thimble that lies on its side. All coins have the radius $2\sqrt x$.
+
+$$ V_{\text{out}}=\pi\int_0^4\left(2\sqrt x\right)^2dx=\pi\int_0^44x\,dx=\pi\left[2x^2\right]_0^4=32\pi
+
+**Step two: the inside.** The part under the line doesn't belong to the region. Turned around, it is a cone with its tip at the origin. It must be scooped out, like ice cream out of a cone. Its coins have the radius $x$.
+
+$$ V_{\text{in}}=\pi\int_0^4x^2\,dx=\pi\cdot\frac{64}{3}
+
+**What is left:**
+
+$$ V=32\pi-\frac{64\pi}{3}=\frac{96\pi-64\pi}{3}=\frac{32\pi}{3}\approx33.5
+
+A wall is left, thin at the nose and thin at the open end, thicker in between. The cone can be checked with school geometry: $\frac13\pi\cdot4^2\cdot4=\frac{64\pi}{3}$.
+
+That is already everything. No new idea is needed for solids with a hole: calculate the full one, take the hole away.
+
+@fig scoop | Three pictures: the full solid under y = 2√x, the cone under y = x that is scooped out, and the hollow solid that is left.
+
+?? The outside has the volume $50\pi$, the hole is a cylinder with the radius 2 and the length 3. How much is left?
+=> $50\pi-12\pi=38\pi$
+
+## Step 2. Slice by slice: the ring
+
+Now the same thing for one thin slice. Look at the strip at the place $x$. It doesn't start at the axis. It starts at the lower curve and ends at the upper one. When it turns, its lower end draws a small circle and its upper end a large one. Between them lies a **ring**, a coin with a hole. Mechanics call it a washer: the flat metal ring that you put under a screw. That is where the name “washer method” comes from.
+
+The area of the ring: the large circle minus the small circle.
+
+$$ A=\pi R^2-\pi r^2=\pi\left(R^2-r^2\right)
+
+$R$ is the **outer radius**, from the axis to the far end of the strip. $r$ is the **inner radius**, from the axis to the near end. Both start at the axis. Neither of them is the length of the strip.
+
+Times the thickness $dx$, and added up from $a$ to $b$:
+
+$$ V=\pi\int_a^b\left(\left(f(x)\right)^2-\left(g(x)\right)^2\right)dx
+
+Try it with Step 1: $R=2\sqrt x$, $r=x$.
+
+$$ V=\pi\int_0^4(4x-x^2)\,dx=\pi\left[2x^2-\frac{x^3}{3}\right]_0^4=\pi\left(32-\frac{64}{3}\right)=\frac{32\pi}{3}
+
+The same as before. It must be the same: one integral of a difference is the difference of two integrals. The ring way is only shorter to write.
+
+The bounds needn't be the crossings. If the exercise says “from $x=1$ to $x=3$”, you use 1 and 3, and the solid has open ends with a visible wall.
+
+@anim ud4l11_out | **Watch it move: outside minus inside.** | A ring runs from x = 0 to 4; the volume of the full solid, the volume of the cone and their difference are counted: 32π, 64π/3 and 32π/3
+
+?? At $x=1$ in this example: $R$, $r$ and the area of the ring?
+=> 2, 1, $\pi(4-1)=3\pi$
+
+## Step 3. The one mistake everybody makes
+
+The region between $y=\sqrt x$ and $y=x^2$ from 0 to 1, around the $x$-axis.
 
 Far curve (large radius $R$): $\sqrt x$. Near curve (small radius $r$): $x^2$.
 
@@ -36,7 +92,21 @@ $$ V=\pi\int_0^1\left(\left(\sqrt x\right)^2-\left(x^2\right)^2\right)dx=\pi\int
 ?? The region between $y=x$ and $y=x^3$ from 0 to 1, $x$-axis?
 => $\pi\int_0^1(x^2-x^6)dx=\frac{4\pi}{21}$
 
-## Step 2. Around the $y$-axis
+**Why do so many people write $(R-r)^2$?** Because for areas it was “top minus bottom”, and for square slices it was “top minus bottom, squared”. There the strip itself was the side of the square. Here the strip is only a piece of a radius. A piece 1 cm long makes a small ring when it is near the axis, and a huge ring when it is far away. The length of the strip alone doesn't tell you the area. You need to know **where** it is.
+
+| $R$ | $r$ | $R-r$ | Ring $\pi(R^2-r^2)$ | Wrong disc $\pi(R-r)^2$ |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 1 | $\pi$ | $\pi$ |
+| 2 | 1 | 1 | $3\pi$ | $\pi$ |
+| 5 | 4 | 1 | $9\pi$ | $\pi$ |
+| 10 | 9 | 1 | $19\pi$ | $\pi$ |
+
+The strip is always 1 long. The ring grows and grows. By the way, $R^2-r^2=(R-r)(R+r)$ shows both influences: the length of the strip times how far out it is.
+
+?? A ring has $R=7$ and $r=3$. Its area?
+=> $\pi(49-9)=40\pi$
+
+## Step 4. Around the $y$-axis
 
 **The same region.** With $y$: far from the $y$-axis is $x=\sqrt y$ (this is $y=x^2$), near is $x=y^2$. $\pi\int_0^1(y-y^4)dy=\frac{3\pi}{10}$. The same number, because the region is symmetric: swapping $x$ and $y$ doesn't change it.
 
@@ -51,7 +121,20 @@ $$ V=\pi\int_0^9\left(3^2-\left(\sqrt y\right)^2\right)dy=\pi\int_0^9(9-y)\,dy=\
 ?? The region between the $y$-axis, $y=x^2$ and $y=9$, around the $y$-axis: ring or disc?
 => Disc: it touches the axis. $\pi\int_0^9y\,dy=\frac{81\pi}{2}$. The two together fill the cylinder $81\pi$.
 
-## Step 3. The ball with a hole
+**A region that touches at two points.** Between $y=x^3$ and $y=4x$ with $x\ge0$, around the $y$-axis. Crossings: $x^3=4x$, so $x=0$ and $x=2$. Their heights are 0 and 8. These heights are the bounds.
+
+Both curves solved for $x$: $x=\sqrt[3]y$ and $x=\frac y4$. Which one is far from the $y$-axis? Test $y=1$: $1$ and $\frac14$. So $R=\sqrt[3]y$, $r=\frac y4$.
+
+$$ V=\pi\int_0^8\left(y^{2/3}-\frac{y^2}{16}\right)dy=\pi\left[\frac35y^{5/3}-\frac{y^3}{48}\right]_0^8=\pi\left(\frac{96}{5}-\frac{32}{3}\right)=\frac{128\pi}{15}\approx26.8
+
+($8^{5/3}$: cube root 2, to the power 5 is 32.)
+
+!! “upper curve” is not the same as “far curve” here. | Around the $y$-axis far means **large $x$**. $y=4x$ is the upper curve, but the lower curve $y=x^3$ lies farther to the right at the same height. Always test with one height.
+
+?? The region between $y=x^2$ and $y=5x$, around the $y$-axis. $R$, $r$ and the bounds?
+=> $\sqrt y$, $\frac y5$, from 0 to 25
+
+## Step 5. The ball with a hole
 
 A hole with the radius 3 is drilled through the middle of a ball with the radius 5. $R^2=25-x^2$, $r^2=9$. The ball's surface meets the hole where $25-x^2=9$: $x=\pm4$.
 
@@ -64,9 +147,116 @@ This is exactly the volume of a ball with the radius **4**, half of the length o
 ?? A hole of the length 6 in a ball. How much is left?
 => $\frac43\pi\cdot27=36\pi$
 
-## Step 4. The practice set
+## Step 6. Ring or disc? Read the picture
+
+Go from the axis straight toward the region, at right angles to the axis. Two things can happen.
+
+1. You are in the region at once. Then the strip starts at the axis: a disc, one radius.
+2. First you cross empty space, then you enter the region at the near curve and leave it at the far curve. Then it is a ring, two radii.
+
+It can also change on the way: for some $x$ the region touches the axis, for others it doesn't. Then you need two integrals. **Example:** the region between $y=\sqrt x$, $y=x-2$ and the $x$-axis (lesson 4), around the $x$-axis. From 0 to 2 the strip starts at the axis: discs with the radius $\sqrt x$. From 2 to 4 it starts at the line: rings with $R=\sqrt x$, $r=x-2$.
+
+$$ V=\pi\int_0^2x\,dx+\pi\int_2^4\left(x-(x-2)^2\right)dx=2\pi+\pi\left(6-\frac83\right)=\frac{16\pi}{3}
+
+Or in one stroke: everything under the root, $8\pi$, minus the cone under the line (radius 2, length 2), $\frac{8\pi}{3}$. That is $\frac{16\pi}{3}$ too. Look for cones and cylinders before you integrate.
+
+@fig change | The region between √x, x − 2 and the x-axis with two strips: the left one starts at the axis and gives a disc, the right one starts at the line and gives a ring.
+
+?? The region under $y=\sqrt x$ from 0 to 4, once around the $x$-axis and once around the $y$-axis. Disc or ring?
+=> $x$-axis: disc, it touches the axis. $y$-axis: ring, from the curve $x=y^2$ to the wall $x=4$.
+
+## Step 7. The practice set, thought aloud
 
 **Washer method: revolving around x- or y-axis**. Three lines before every integral: $R=\ldots$, $r=\ldots$, bounds. Then $\pi\int(R^2-r^2)$. If the answers are only integrals, look for $(\ldots)^2-(\ldots)^2$ and remove every choice with one square around a difference.
+
+**Type 1, around the $x$-axis.** “$R$ is enclosed by $y=5$ and $y=x^2+1$.” Crossings $\pm2$. Far from the axis: the line, $R=5$. Near: $r=x^2+1$.
+
+$$ V=\pi\int_{-2}^2\left(25-(x^2+1)^2\right)dx=2\pi\int_0^2\left(24-x^4-2x^2\right)dx=2\pi\left(48-\frac{32}{5}-\frac{16}{3}\right)=\frac{1088\pi}{15}\approx228
+
+Watch the square of a sum: $(x^2+1)^2=x^4+2x^2+1$. The $25-1$ gives the 24.
+
+**Type 2, around the $y$-axis.** “Enclosed by the positive $x$-axis, $y=x^2$ and $x=4$.” The strip at the height $y$ runs from the curve to the wall. Near: $\sqrt y$. Far: 4. Heights from 0 to $4^2=16$. $V=\pi\int_0^{16}(16-y)\,dy=128\pi$.
+
+When you choose between integrals, use this list to throw out wrong ones:
+
+- one square around a difference: out,
+- small square minus large square: out (it would be negative),
+- around the $y$-axis with $dx$ and rings: out,
+- bounds from the wrong axis: out,
+- no $\pi$: out.
+
+Usually only one is left.
+
+?? “$\pi\int_0^2\left((2x)^2-(x^2)^2\right)dx$.” Which region, which axis?
+=> Between $y=2x$ and $y=x^2$ from 0 to 2, around the $x$-axis
+
+## Step 8. Three more, done in full
+
+**First: a bowl made of clay.** Outside the bowl has the shape of $y=\frac14x^2$, inside $y=\frac14x^2+1$, all turned around the $y$-axis, up to the height $y=9$ (in centimeters). How much clay is it? Outside: $x^2=4y$, from 0 to 9. Inside: $x^2=4(y-1)$, from 1 to 9. The hole begins higher than the bowl, because the bottom is 1 cm thick. So use “outside minus inside”, with different bounds:
+
+$$ V=\pi\int_0^94y\,dy-\pi\int_1^94(y-1)\,dy=162\pi-128\pi=34\pi\approx107\text{ cm}^3
+
+One single integral with rings from 0 to 9 would be wrong here: below the height 1 there is no hole.
+
+**Second: two exponential functions.** Between $y=e^x$ and $y=e^{-x}$ from 0 to 1, around the $x$-axis. $e^x$ is on top. $R^2=e^{2x}$, $r^2=e^{-2x}$.
+
+$$ V=\pi\left[\frac{e^{2x}}{2}+\frac{e^{-2x}}{2}\right]_0^1=\pi\left(\frac{e^2+e^{-2}}{2}-1\right)\approx8.68
+
+The plus in the bracket comes from the inner derivative $-2$: $-\frac{e^{-2x}}{-2}=+\frac{e^{-2x}}{2}$.
+
+**Third: a pipe with a changing wall.** $R=3$ all along, $r=2+\frac{x}{10}$ from $x=0$ to 10. At the left end the wall is 1 thick, at the right end 0.
+
+$$ V=\pi\int_0^{10}\left(9-\left(2+\frac x{10}\right)^2\right)dx=\pi\left(90-\left[\frac{10}{3}\left(2+\frac x{10}\right)^3\right]_0^{10}\right)=\pi\left(90-\frac{190}{3}\right)=\frac{80\pi}{3}
+
+@fig clay | A cut through the clay bowl: outside y = x²/4, inside y = x²/4 + 1, filled between them up to the height 9; the hole begins at the height 1.
+
+?? For the clay bowl: how much soup fits in, up to the edge?
+=> The hole: $128\pi\approx402\text{ cm}^3$
+
+## Step 9. Questions that come up
+
+**“Is it $R^2-r^2$ or $r^2-R^2$ if the region is below the $x$-axis?”** Far minus near, always. Below the axis the **lower** curve is far. For $y=-1$ and $y=-3$: $R=3$, $r=1$.
+
+**“What if the region lies on both sides of the axis?”** Then the two parts overlap when they turn. Fold the lower part up in your mind and take only the larger distance at each place. This rarely comes in exercises.
+
+**“May I calculate the two volumes separately?”** Yes, always. If the bounds are different, you even have to. Most people make fewer slips that way.
+
+**“Why does the $\pi$ stand in front only once?”** It is a common factor of both circles: $\pi R^2-\pi r^2$.
+
+## Step 10. Four more, thought aloud
+
+For each one write three lines first: $R=$, $r=$, bounds. Then compare.
+
+**First.** “The region between $y=\sqrt x+1$ and $y=1$, from 0 to 4, turns around the $x$-axis.” The strip is $\sqrt x$ long, and it is tempting to write $\pi\int x\,dx$. Stop: the axis is the $x$-axis, and the region floats 1 above it. So there is a hole with the radius 1, all the way through. $R=\sqrt x+1$, $r=1$.
+
+$$ V=\pi\int_0^4\left((\sqrt x+1)^2-1\right)dx=\pi\int_0^4\left(x+2\sqrt x\right)dx=\pi\left(8+\frac{32}{3}\right)=\frac{56\pi}{3}\approx58.6
+
+With the tempting line you would get $8\pi\approx25$, the volume of the same region around the line $y=1$. The middle term $2\sqrt x$ is the price for being farther out.
+
+**Second.** “The region between $x=y^2$ and $x=9$ turns around the $y$-axis.” Everything is given with $y$ already. The curves meet at $y=\pm3$. $R=9$, $r=y^2$.
+
+$$ V=\pi\int_{-3}^3(81-y^4)\,dy=2\pi\left(243-\frac{243}{5}\right)=\frac{1944\pi}{5}\approx1221
+
+From outside it looks like a plain cylinder with the radius 9 and the height 6 ($486\pi$). Inside, a shape like an hourglass is missing: wide at the top and bottom, a point in the middle.
+
+**Third.** “The region between $y=\cos x$ and $y=\sin x$ from 0 to $\frac\pi4$ turns around the $x$-axis.” At $x=0$ the cosine is 1 and the sine 0; at $\frac\pi4$ they meet. $R=\cos x$, $r=\sin x$.
+
+$$ V=\pi\int_0^{\pi/4}\left(\cos^2x-\sin^2x\right)dx=\pi\int_0^{\pi/4}\cos2x\,dx=\pi\left[\frac{\sin2x}{2}\right]_0^{\pi/4}=\frac\pi2
+
+The identity $\cos^2x-\sin^2x=\cos2x$ saves all the work. When you see squares of sine and cosine with a minus between them, think of it.
+
+**Fourth.** “The region under $y=\ln x$, above the $x$-axis, up to $x=e$, turns around the $y$-axis.” Vertical axis, so $dy$. The curve: $x=e^y$. Walk from the axis to the right: first empty space, then the curve $x=e^y$, then the region, then the wall $x=e$. $R=e$, $r=e^y$, heights from 0 to 1.
+
+$$ V=\pi\int_0^1\left(e^2-e^{2y}\right)dy=\pi\left(e^2-\frac{e^2-1}{2}\right)=\frac{\pi(e^2+1)}{2}\approx13.2
+
+Notice that $e^2$ is a plain number here, a constant. Its integral from 0 to 1 is $e^2\cdot1$.
+
+@fig threecuts | Three regions with their two arrows from the axis: √x + 1 above y = 1, the region between x = y² and x = 9, and the region under ln x up to x = e.
+
+!! a constant radius is still squared. | $R=9$ gives 81, $R=e$ gives $e^2$, $r=1$ gives 1. Writing $9-y^4$ instead of $81-y^4$ is a slip that you can't see in the picture.
+
+?? “Between $y=x^2+2$ and $y=2$ from 0 to 1, around the $x$-axis.” $R$, $r$, volume?
+=> $x^2+2$, 2. $\pi\int_0^1(x^4+4x^2)\,dx=\pi\left(\frac15+\frac43\right)=\frac{23\pi}{15}$
 
 ## Summary
 
@@ -78,6 +268,11 @@ This is exactly the volume of a ball with the radius **4**, half of the length o
 | around the $x$-axis | $dx$, heights |
 | around the $y$-axis | $dy$, $x$-values |
 
+1. Full solid minus hole, or ring by ring: the same calculation.
+2. Both radii start at the axis. Square each one, then subtract.
+3. Touches the axis: disc. Gap: ring.
+4. Around the $y$-axis solve both curves for $x$ and test one height.
+
 ## Check yourself
 
 1. $y=3x$ and $y=x^2$, $x$-axis?
@@ -86,8 +281,8 @@ This is exactly the volume of a ball with the radius **4**, half of the length o
 2. The same region, $y$-axis?
 => $R=\sqrt y$, $r=\frac y3$, 0 to 9: $\pi\left(\frac{81}{2}-27\right)=\frac{27\pi}{2}$
 
-3. $y=4$ and $y=x^2$ from $-2$ to 2, $x$-axis?
-=> $\pi\int_{-2}^2(16-x^4)dx=\frac{256\pi}{5}$
+3. $y=3$ and $y=x^2-1$ from $x=1$ to $x=2$, $x$-axis?
+=> $\pi\int_1^2\left(9-(x^2-1)^2\right)dx=\pi\left(9-\frac{38}{15}\right)=\frac{97\pi}{15}$
 
 4. $y=2$, $y=1$, $x=0$, $x=5$, $x$-axis?
 => $\pi(4-1)\cdot5=15\pi$. A tube.
@@ -110,10 +305,19 @@ This is exactly the volume of a ball with the radius **4**, half of the length o
 10. Around the $x$-axis, for which regions is there a hole? Choose all. (a) $y=x$, $y=x^2$ (b) $y=\sqrt x$, $x$-axis, $x=4$ (c) $y=5$, $y=x^2+1$ (d) $y=4-x^2$ and the $x$-axis
 => (a) and (c)
 
-11. Find the mistake. “$\pi\int_0^1(\sqrt x-x^2)^2dx$.”
+11. Between $y=4\sqrt x$ and $y=2x$, $x$-axis?
+=> Crossings 0 and 4: $\pi\int_0^4(16x-4x^2)\,dx=\pi\left(128-\frac{256}{3}\right)=\frac{128\pi}{3}$
+
+12. Under $y=x^2$, right end $x=5$, around the $y$-axis. $R$, $r$, bounds?
+=> 5, $\sqrt y$, 0 to 25
+
+13. Find the mistake. “$\pi\int_0^1(\sqrt x-x^2)^2dx$.”
 => Square each radius by itself: $x-x^4$.
 
-12. **Mixed review (unit 4, lesson 4).** The area between $y=\sqrt x$ and $y=x^2$?
+14. Find the mistake. “Between $y=x^3$ and $y=4x$ around the $y$-axis: $R=\frac y4$, because $4x$ is on top.”
+=> Far means large $x$. At $y=1$: $\sqrt[3]1=1$ is farther than $\frac14$. $R=\sqrt[3]y$.
+
+15. **Mixed review (unit 4, lesson 4).** The area between $y=\sqrt x$ and $y=x^2$?
 => $\frac23-\frac13=\frac13$
 
-**Ready for the practice set?** The exercise is **Washer method: revolving around x- or y-axis**. If questions 1 to 3 and 6 went well, go ahead.
+**Ready for the practice set?** The exercise is **Washer method: revolving around x- or y-axis**. If questions 1 to 3, 6 and 11 went well, go ahead.

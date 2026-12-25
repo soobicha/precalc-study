@@ -6,4 +6,17 @@ fig(1,'lines','One region, four axes, and the volume for each. The black dot is 
 t=np.linspace(0,1,100); h=.4; a,b=h*h,sqrt(h)
 q=P((-1.6,3.7),(-.12,1.25),step=1,ystep=.5).op(lambda ax:ax.fill_betweenx(t,t*t,np.sqrt(t),color=B,alpha=.18,lw=0)).f(sqrt,B,0,1.3,lw=2.6).f(lambda x:x*x,O,0,1.1,lw=2.6).rect(a,h-.02,b-a,.04,'#fbe3cd',G,2).seg((-1,-.12),(-1,1.2),R,2.4).seg((3,-.12),(3,1.2),R,2.4)
 q.arr((-1,.3),(a,.3),D,2).txt(-.62,.235,'near',c=D,fs=13).arr((-1,.55),(b,.55),V,2).txt(-.5,.62,'far',c=V,fs=13).arr((3,.3),(b,.3),D,2).txt(2,.235,'near',c=D,fs=13).arr((3,.55),(a,.55),V,2).txt(2,.62,'far',c=V,fs=13).txt(-1,1.29,'$x=-1$',c=R,fs=14).txt(3,1.29,'$x=3$',c=R,fs=14)
-fig(2,'arrows','From the left the root curve $x=y^2$ is near. From the right it is far.',[q],w=7.6,h=3.9)
+fig(4,'arrows','From the left the root curve $x=y^2$ is near. From the right it is far.',[q],w=7.6,h=3.9)
+lo=lambda x:x*x-3*x
+p=P((-.7,5),(-3,6),step=1,ystep=1).area(lambda x:x,0,4,B,.2,g=lo).f(lambda x:x,B,-.3,4.6,lw=3).f(lo,O,-.3,4.5,lw=3).seg((-.5,5),(4.9,5),R,2.8).arr((1.9,5),(1.9,1.9),D,3).arr((2.15,5),(2.15,lo(2.15)),V,3).txt(1.75,3.5,'$r=5-x$',c=D,fs=16,ha='right').txt(2.27,4.35,'$R=5-(x^2-3x)$',c=V,fs=13.5,ha='left').txt(.75,5.4,'axis $y=5$',c=R,fs=14)
+fig(2,'vase','Both arrows start at the axis. The parabola is the far curve.',[p],w=6.8,h=4.6)
+hh=np.linspace(0,2,90)
+p=P((-.5,7),(-.35,2.6),step=1,ystep=1).op(lambda ax:ax.fill_betweenx(hh,hh*hh,2*hh,color=B,alpha=.2,lw=0)).par(lambda s:s*s,lambda s:s,0,2.2,B,3).par(lambda s:2*s,lambda s:s,0,2.3,O,3).seg((6,-.3),(6,2.5),R,2.8).arr((6,.95),(1.9,.95),D,3).arr((6,1.15),(1.15**2,1.15),V,3).txt(4,.7,'$r=6-2y$',c=D,fs=16).txt(4.4,1.45,'$R=6-y^2$',c=V,fs=16).txt(6.08,2.35,'$x=6$',c=R,fs=14,ha='left').txt(1.6,1.75,'$x=y^2$',c=B,fs=15,ha='right').txt(4.65,2,'$x=2y$',c=O,fs=15)
+fig(3,'ringy','From the right you meet the line first, then the root curve.',[p],w=7.4,h=3.9)
+to=lambda x:10-x*x/4
+p=P((-6,6),(-1,11.6),step=2,ystep=3).area(to,-2,2,'#c9971c',.6,g=lambda x:9+0*x).f(to,O,-2,2,lw=3).seg((-2,9),(2,9),O,3).seg((-6,0),(6,0),R,2.8).arr((-3.2,0),(-3.2,9),D,2.4).dash((-3.2,9),(-2,9)).txt(-3.4,4.5,'$r=9$',c=D,fs=16,ha='right').arr((2.9,0),(2.9,10),V,2.4).dash((2.9,10),(0,10)).txt(3.1,4.5,'$R=10-\\frac{x^2}{4}$',c=V,fs=16,ha='left').txt(-4.8,.55,'axis',c=R,fs=14)
+fig(5,'finger','Only the thin golden region turns around the axis. Inside there is room for the finger.',[p],w=6.4,h=4.2)
+a=P((-.4,2.8),(-1.6,4.6),title='axis $y=-1$',step=1,ystep=1).area(lambda x:4-x*x,0,2,B,.2).f(lambda x:4-x*x,B,0,2.2,lw=3).seg((-.3,-1),(2.7,-1),R,2.8).arr((.8,-1),(.8,3.36),V,2.8).arr((1.15,-1),(1.15,0),D,2.8).txt(.7,1.2,'$R$',c=V,fs=17,ha='right').txt(1.28,-.5,'$r$',c=D,fs=17,ha='left')
+b=P((-.4,3.8),(-.4,2.4),title='axis $y=2$',step=1,ystep=1).area(lambda x:1+0*x,1,3,B,.2,g=lambda x:1/x).f(lambda x:1/x,B,.45,3.6,lw=3).seg((.2,1),(3.6,1),O,3).seg((-.3,2),(3.7,2),R,2.8).dash((3,0),(3,1)).arr((2.3,2),(2.3,1/2.3),V,2.8).arr((1.8,2),(1.8,1),D,2.8).txt(2.42,1.5,'$R$',c=V,fs=17,ha='left').txt(1.68,1.5,'$r$',c=D,fs=17,ha='right')
+c=P((-.3,3.6),(-.15,1.35),title='axis $x=3$',step=1,ystep=1).area(lambda x:x**3,0,1,B,.25).f(lambda x:x**3,B,0,1.08,lw=3).seg((1,0),(1,1),O,3).seg((3,-.1),(3,1.3),R,2.8).arr((3,.55),(.55**(1/3),.55),V,2.8).arr((3,.3),(1,.3),D,2.8).txt(2,.65,'$R$',c=V,fs=17).txt(2,.18,'$r$',c=D,fs=17)
+fig(6,'three','Straight edges give radii too: the $x$-axis, the lid $y=1$, the wall $x=1$.',[a,b,c],w=12,h=4)

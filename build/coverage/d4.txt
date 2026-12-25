@@ -1,0 +1,103 @@
+@d4-1
+read: every word, 2026-12-25
+V1 Calculating average value over a closed interval = S1 rectangle same area height width; S1 divide by the width formula
+V2 Calculating average value of function over interval = S2 width integral divide between smallest largest; S4 reached somewhere $c$
+P1 Average value of a function = S3 sine cosine signs width; S2 polynomials; Q1 average; Q2 $\cos$
+V3 Exploring the mean value theorem for integrals = S4 slopes tangent average slope; S4 same sentence fundamental theorem; S4 at least one $c$
+
+@d4-2
+read: every word, 2026-12-25
+V1 Solving motion problems with integrals: displacement vs. distance = S2 displacement where at the end; S2 distance whole way absolute folds; S1 positive right negative left
+V2 Analyzing motion problems: position = S4 position known place starts at 2; S5 velocity at one moment wrong choices
+V3 Analyzing motion problems: total distance traveled = S5 information you don't need; S5 total distance; S5 acceleration at this moment
+P1 Motion problems (with definite integrals) = S1 speed without sign; S2 meters per second times seconds; S4 initial condition; S5 displacement distance position sentences; S10 areas trip
+P2 Analyzing motion problems (integral calculus) = S5 displacement; S5 total distance; S5 position; S12 underline three; Q10 expression
+V4 Working an example: motion problems (with definite integrals) = S7 integrate constant two; S7 first forgets second; S4 $C$ formula for all times
+P3 Motion problems (with integrals) = S3 no zero one piece distance; S4 position formula; S7 acceleration two constants
+V5 Finding the average acceleration over interval = S8 position only average acceleration; S8 directly shorter
+
+@d4-3
+read: every word, 2026-12-25
+V1 Determining area under rate function gives the net change = S1 rate times time area units rectangle; S1 two rectangles; S1 thin rectangles curve
+V2 Interpreting definite integral as net change = S1 nothing about the time before; S2 third hour not each; S2 rate grew
+V3 Working examples: interpreting definite integrals in context = S4 start plus total; S8 number in front total; S3 amount prime rate; S8 cars amount
+P1 Interpreting definite integrals in context = S2 integral of rate; S3 derivative of an amount; S8 number in front; Q1 weight; Q7 calls
+V4 Analyzing problems involving definite integrals = S4 only the increase wrong choices; S2 fourth minute from 3 to 4; S4 nobody lived year 0
+P2 Analyzing problems involving definite integrals = S4 soup warmer; S4 how warm after start; S4 amount rate differentiate integrate; S8 third minute from 2
+P3 Analyzing problems involving definite integrals = S11 net change without start; S7 price; S4 years; S8 bridge tide; Q4 people
+V5 Working an example: problem involving definite integral (algebraic) = S5 divide inside $e$; S5 population at; S5 sort brackets minus
+P4 Problems involving definite integrals (algebraic) = S5 leaks rate minus; S5 $e$; S11 calculate
+
+@d4-4
+read: every word, 2026-12-25
+V1 Calculating area between a curve and the x-axis = S1 strip height width; S1 fundamental antiderivative; S1 power rule backwards
+V2 Calculating area between a curve and the x-axis: negative area = S2 below axis minus; S2 net area; S1 constant antiderivative
+P1 Area between a curve and the x-axis = S3 bounds in the picture; S3 find the zero; S9 unknown bound area; Q13 zero
+V3 Calculating the area between curves = S4 both above; S4 axis runs between; S4 both below the axis
+V4 Working an example: area between curves = S5 crossing verify; S5 $x^4$; S5 minus signs
+P2 Area between two curves given end points = S6 parabola line; S6 parabolas; S6 root; S6 trigonometric sine
+P3 Area between two curves = S5 crossings; S7 given bound touch; S7 logarithm; S10 consecutive
+V5 Calculating the composite area between curves = S8 changing top divide; S8 floor two regions; Q14 roofs cut
+
+@d4-5
+read: every word, 2026-12-25
+V1 Calculating area between a curve and the 𝘺-axis = S1 lying strip $y$-axis; S1 length written with $y$; S1 $\ln e^2$ power; Q11 region
+V2 Calculating horizontal area between curves = S4 meet expressions equal; S4 right left test; S4 integrate; Q12 bounds
+P1 Horizontal areas between curves = S2 substitution bounds; S8 axis bounds given; S4 curves second; S5 wall strange curve
+
+@d4-6
+read: every word, 2026-12-25
+P1 Area between curves that intersect at more than two points (calculator-active) = S6 crossing calculator regions; S7 bounds given pieces; S5 absolute value; S9 decimal places; Q12 area
+
+@d4-7
+read: every word, 2026-12-25
+V1 Introducing volume with cross sections = S1 square tile strip side; S1 thickness $dx$ volume; S5 calculator parentheses
+P1 Volumes with cross sections: squares and rectangles (intro) = S9 squares; S3 rectangles whose height; S8 letters picture
+V2 Exploring volume with cross sections: squares and rectangles (no graph) = S4 crossings without picture meet; S4 rectangle high; Q11 rectangles
+V3 Exploring volume with cross sections perpendicular to y-axis = S7 perpendicular height; S7 solve step; Q12 quadrant
+P2 Volumes with cross sections: squares and rectangles = S9 graph; S9 end point; S7 perpendicular
+
+@d4-8
+read: every word, 2026-12-25
+V1 Exploring volume with cross sections: semicircle = S1 half circles strip; S1 diameter radius; S1 thinner discs integral
+V2 Exploring volume with cross sections: triangle = S2 right isosceles hypotenuse; S2 Pythagoras; S2 volume letters $f$; Q13 volume
+P1 Volumes with cross sections: triangles and semicircles = S5 parabola; S5 circle; S5 ellipse; S5 triangle; S5 exponential function; S6 letters
+
+@d4-9
+read: every word, 2026-12-25
+V1 Using the disc method around x-axis = S1 coin radius height rectangle; S1 thickness $dx$; S1 limit integral; Q13 coin
+V2 Generalizing the disc method around x-axis = S2 any curve coin radius; S2 formula by heart picture
+V3 Using the disc method around y-axis = S4 flat coins; S4 solve $x$ root; S4 upward $dy$
+P1 Disc method: revolving around x- or y-axis = S7 number exact; S7 choose sine; S4 ball quadrant; S7 around the $y$-axis choose
+
+@d4-10
+read: every word, 2026-12-25
+V1 Using the disc method: rotation around horizontal line = S2 curve above axis coin; S1 distance axis height; S2 square middle term; Q11 integral
+V2 Using the disc method: rotation around vertical line = S5 vertical axis two parts; S5 flat $dy$
+V3 Calculating integral: disc around vertical line = S5 square antiderivative; S6 fractions common denominator
+P1 Disc method: revolving around other axes = S9 horizontal number; S9 choose crossings; S9 vertical solve; S9 $\ln y$ plus
+
+@d4-11
+read: every word, 2026-12-25
+V1 Finding the solid of revolution between two functions (leading up to the washer method) = S1 region between curves around axis; S1 outside full solid cone; S1 between points meet; Q11 crossings
+V2 Generalizing the washer method = S2 ring washer; S2 outer radius inner radius; S2 bounds needn't crossings
+P1 Washer method: revolving around x- or y-axis = S7 around the $x$-axis; S7 around the $y$-axis; Q12 around
+
+@d4-12
+read: every word, 2026-12-25
+V1 Using the washer method: rotating around horizontal line (not x-axis), part 1 = S1 bounds meet; S1 radii axis parabola; S1 full circle minus cut
+V2 Using the washer method: rotating around horizontal line (not x-axis), part 2 = S2 square of three terms multiply; S2 fractions denominator whole numbers; S2 lower bound 0 gives
+V3 Using the washer method: rotating around vertical line (not y-axis), part 1 = S3 vertical flat rings stacked; S3 walk left first; Q12 around
+V4 Using the washer method: rotating around vertical line (not y-axis), part 2 = S3 difference integral; S3 bounds heights
+P1 Washer method: revolving around other axes = S7 horizontal number; S7 $\sin x$ far edge choose; S7 vertical number; S7 $\arccos$ curve; Q11 around
+
+@d4-13
+read: every word, 2026-12-25
+V1 Arc length intro = S1 thread cut small parts; S2 right angles triangle; S2 derivative bounds; Q12 set
+V2 Worked example: arc length = S3 differentiate square; S5 substitution bounds; Q11 calculate
+P1 Arc length = S9 wrong choice squared; S3 bounds; S9 product rule
+V3 Worked example: arc length (advanced) = S6 perfect square factor; S6 minus plus; S6 bracket powers
+
+@d4-14
+read: every word, 2026-12-25
+P1 Contextual and analytical applications of integration (calculator-active) = S8 start value find; S8 average length; S4 displacement distance; S5 rate lower start value; Q11 depth
