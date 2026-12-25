@@ -11,7 +11,9 @@ $$ x^2+y^2=25\quad\Longrightarrow\quad2x+2y\cdot\frac{dy}{dx}=0\quad\Longrightar
 
 In {idea} two points have the same $x=3$ and different slopes. That is why the answer contains $y$ as well: you need the whole point.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+You can check the slopes with a ruler and some geometry. The radius to $(3,4)$ goes 3 across and 4 up, so its slope is $\frac43$. A tangent line of a circle is at a right angle to the radius, so its slope is $-\frac34$. The calculus of this lesson gives the same number, and it also works for curves that are not circles.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Find $\frac{d}{dx}(\sin x)^2$ and $\frac{d}{dx}(g(x))^2$.
 
@@ -21,19 +23,41 @@ In {idea} two points have the same $x=3$ and different slopes. That is why the a
 
 (d) Is the point $(3,-4)$ on the circle $x^2+y^2=25$?
 
-=> All four answers, with the place to look if one was hard:
-=> (a) $2\sin x\cos x$ and $2g(x)\cdot g'(x)$. See Step 1.
-=> (b) $g(x)+x\,g'(x)$. See Step 2.
-=> (c) $7m=3$, $m=\frac37$. See Step 3.
-=> (d) Yes: $9+16=25$. See Step 4.
+(e) Take out the common factor: $xm+3y^2m$.
 
-## Step 1. Why $\frac{dy}{dx}$ appears
+=> All five answers, with the place to look if one was hard:
+=> (a) $2\sin x\cos x$ and $2g(x)\cdot g'(x)$. See Step 2.
+=> (b) $g(x)+x\,g'(x)$. See Step 3.
+=> (c) $7m=3$, $m=\frac37$. See Step 5.
+=> (d) Yes: $9+16=25$. See Step 7.
+=> (e) $(x+3y^2)m$. See Step 5.
 
-**Explicit** means solved for $y$: $y=3x+1$. **Implicit** means that $x$ and $y$ are tangled up in one equation: $x^2+y^2=25$. Near one point of the curve, $y$ is still a function of $x$. We just don't write down which.
+## Step 1. Explicit and implicit
 
-So $y^2$ is really $\bigl(y(x)\bigr)^2$: a function inside a function. The chain rule says:
+**Explicit** means solved for $y$: $y=3x+1$ or $y=\sqrt{x-2}$. You put in $x$ and get the height. All curves so far were like that.
+
+**Implicit** means that $x$ and $y$ are tangled up in one equation: $x^2+y^2=25$, or $x^2+xy+y^3=11$. The equation does not calculate anything. It is a **test**: put in a pair of numbers, and it says yes or no. All pairs that pass the test make up the curve.
+
+Such a curve is often not the graph of a function. On the circle, $x=3$ belongs to two heights, 4 and $-4$. For a circle there is a way out: solve for $y$ and get two functions, one for the upper half and one for the lower half.
+
+$$ y=\sqrt{25-x^2}\qquad\text{and}\qquad y=-\sqrt{25-x^2}
+
+@fig halves | Two graphs side by side. Left: the upper half of the circle, y = √(25 − x²), with the point (3, 4). Right: the lower half, y = −√(25 − x²), with the point (3, −4). Each half is the graph of a function.
+
+Each half in {halves} is a normal function, and you can differentiate it with the chain rule. The upper one gives $\frac{-2x}{2\sqrt{25-x^2}}=-\frac{x}{\sqrt{25-x^2}}$, at 3 this is $-\frac34$. The lower one gives $+\frac{x}{\sqrt{25-x^2}}$, at 3 this is $\frac34$.
+
+It works, but it is twice the work. And for $x^2+xy+y^3=11$ you can't solve for $y$ in any reasonable way. So here is the new idea: *don't solve. Only know that near one point of the curve, $y$ depends on $x$.* If you walk a little along the curve, $x$ changes, and $y$ changes with it. That is all you need for a derivative.
+
+?? Is $y=x^2-5x$ explicit or implicit? And $xy+y^2=6$?
+=> The first is explicit, $y$ stands alone. The second is implicit.
+
+## Step 2. Why $\frac{dy}{dx}$ appears
+
+If $y$ depends on $x$, then $y^2$ is really $\bigl(y(x)\bigr)^2$: a function inside a function. You don't know a formula for the inside, but the chain rule doesn't ask for one. Outer derivative at the unchanged inside, times the derivative of the inside:
 
 $$ \frac{d}{dx}\,y^2=2y\cdot\frac{dy}{dx}
+
+The last factor stays as it is, because you don't know it yet. It is the thing you are looking for. This is the only new idea of the lesson, and it is just the chain rule. Compare it with something you know: $\frac{d}{dx}(\sin x)^2=2\sin x\cdot\cos x$. Put $y$ in the place of $\sin x$, and $\frac{dy}{dx}$ in the place of $\cos x$.
 
 Compare: $\frac{d}{dx}x^2=2x\cdot\frac{dx}{dx}=2x\cdot1$. The factor is there too, but it is 1.
 
@@ -41,21 +65,63 @@ Compare: $\frac{d}{dx}x^2=2x\cdot\frac{dx}{dx}=2x\cdot1$. The factor is there to
 | --- | --- | --- | --- | --- | --- |
 | $\frac{d}{dx}$ | $3x^2$ | $3y^2\frac{dy}{dx}$ | $\cos y\frac{dy}{dx}$ | $e^y\frac{dy}{dx}$ | 0 |
 
+Read the table column by column. Pieces with only $x$: as always. Pieces with $y$: the usual derivative, and then the factor $\frac{dy}{dx}$. Plain numbers: 0.
+
+@anim uc3l3_tag | **Watch it move: who gets the factor?** Every piece with $y$ gets one, no other piece does. | The equation x³ + y³ − sin y = 4 is differentiated piece by piece; each piece with y gets the factor y′ in green, x³ gets none and the number 4 becomes 0
+
+You can write $y'$ for $\frac{dy}{dx}$. It is shorter, and you make fewer slips. Many people even write $m$, because it is a slope.
+
 ?? Find $\frac{d}{dx}(5y^4)$.
 => $20y^3\frac{dy}{dx}$.
 
-## Step 2. Products of $x$ and $y$
+?? Find $\frac{d}{dx}\ln y$ and $\frac{d}{dx}\sqrt y$.
+=> $\frac1y\cdot\frac{dy}{dx}$ and $\frac{1}{2\sqrt y}\cdot\frac{dy}{dx}$.
 
-$xy$ is a product of two functions of $x$. Product rule:
+## Step 3. Products of $x$ and $y$
+
+$xy$ is a product of two functions of $x$. One of them is $x$ itself, the other one is $y$. So you need the product rule: *first one differentiated times the second, plus the first times the second one differentiated.*
 
 $$ \frac{d}{dx}(xy)=1\cdot y+x\cdot\frac{dy}{dx}\qquad\frac{d}{dx}(x^2y^3)=2x\cdot y^3+x^2\cdot3y^2\frac{dy}{dx}
 
+Go through the second example slowly:
+
+- First factor $x^2$, derivative $2x$. Times the second factor: $2x\cdot y^3$. No $\frac{dy}{dx}$ here, because $y^3$ was not differentiated.
+- Second factor $y^3$, derivative $3y^2\frac{dy}{dx}$. Times the first factor: $x^2\cdot3y^2\frac{dy}{dx}$.
+
 !! two rules at the same time. | In $x^2y^3$ the product rule makes two terms, and the chain rule puts $\frac{dy}{dx}$ into the second one. Both are needed.
+
+A minus sign in front of a product belongs to **both** terms. $\frac{d}{dx}(-x^2y)$ is $-(2xy+x^2y')=-2xy-x^2y'$. Write the parentheses first and open them in the next line. This is the most frequent slip in the practice set.
 
 ?? Find $\frac{d}{dx}(x^3y)$.
 => $3x^2y+x^3\frac{dy}{dx}$.
 
-## Step 3. The full recipe
+?? Find $\frac{d}{dx}(5-4xy)$.
+=> $-(4y+4xy')=-4y-4xy'$. The 5 gives 0, and the minus goes to both terms.
+
+## Step 4. The circle, line by line
+
+Now a whole equation: $x^2+y^2=25$. An equation says that both sides are the same number, for every point of the curve. So when you walk along the curve, both sides must change equally fast. That is why you may differentiate both sides.
+
+1. **Differentiate both sides:** $\ 2x+2y\cdot y'=0$. The right side is always 25, it doesn't change, so its derivative is 0.
+2. **Move** $2x$ to the right: $\ 2y\cdot y'=-2x$.
+3. **Divide** by $2y$: $\ y'=-\frac{2x}{2y}=-\frac xy$.
+
+The answer contains $x$ **and** $y$. That is new, but it is an advantage. One short formula covers the upper and the lower half at once:
+
+- At $(3,4)$: $-\frac34$.
+- At $(3,-4)$: $-\frac{3}{-4}=\frac34$.
+- At $(-4,3)$: $-\frac{-4}{3}=\frac43$.
+
+If you want an answer with only $x$ for the upper half, put $\sqrt{25-x^2}$ in for $y$: you get $-\frac{x}{\sqrt{25-x^2}}$, the same as in Step 1.
+
+@anim uc3l3_circle | **Watch it move: slope around the circle.** $-\frac xy$ at every point. | A point goes around the circle of radius 5; the tangent line turns and the value −x/y is shown; at the left and right end the tangent is vertical
+
+?? On the circle $x^2+y^2=2$, what is the slope at $(1,1)$? And at $(-1,1)$?
+=> $-1$ and $1$. The radius does not appear in the formula $-\frac xy$. Only the point counts.
+
+## Step 5. The full recipe
+
+A curve with a product and a third power:
 
 $$ x^2+xy+y^3=11
 
@@ -66,50 +132,194 @@ $$ x^2+xy+y^3=11
 
 From step 2 on it is only algebra: $\frac{dy}{dx}$ is an unknown like $m$ in the warm-up.
 
+Three hints for the algebra:
+
+- Collect **all** terms with $y'$, even if there are three or four. They must all be on one side before you factor.
+- When a term changes sides, its sign changes. The terms without $y'$ go right, with the opposite sign.
+- Taking out the common factor $y'$ is what makes the solving possible. Until then, $y'$ stands in several places.
+
 @anim uc3l3_solve | **Watch it move: collect, factor, divide.** The green terms travel to one side. | The equation 2x + y + x·y′ + 3y²·y′ = 0 is solved for y′ step by step
 
 @fig curve | The curve x² + xy + y³ = 11 with the tangent line at the point (1, 2), slope −4/13.
 
-!! the right side is differentiated too. | The derivative of 11 is 0. Leaving the 11 there is a common slip.
+You may also collect everything with the opposite signs and get $\frac{-2x-y}{x+3y^2}$. That is the same fraction. In multiple choice, compare your answer with the options by moving a minus: $\frac{a}{b}=\frac{-a}{-b}$.
+
+!! the right side is differentiated too. | The derivative of 11 is 0. Leaving the 11 there is a common slip. And if there is an $x$ or a $y$ on the right side, it is differentiated like everything else.
 
 ?? Find $\frac{dy}{dx}$ for $x^2-y^2=7$.
 => $2x-2y\frac{dy}{dx}=0$, so $\frac{dy}{dx}=\frac xy$.
 
-## Step 4. The slope at a point
+?? Find $y'$ for $2x^2-x^2y+y^3=5$.
+=> $4x-(2xy+x^2y')+3y^2y'=0$. Collect: $(3y^2-x^2)y'=2xy-4x$. So $y'=\frac{2xy-4x}{3y^2-x^2}$.
 
-The point $(1,2)$ is on the curve of Step 3: $1+2+8=11$. Put both coordinates in:
+## Step 6. When a bracket contains both letters
+
+Look at $(2x-y)^2=x+3y$. The bracket is one inner function, $u=2x-y$. Its derivative is $2-y'$. So the chain rule gives
+
+$$ 2(2x-y)\cdot(2-y')=1+3y'
+
+Now $y'$ is hidden inside a product. Multiply out first, carefully:
+
+1. $2(2x-y)=4x-2y$. So the left side is $(4x-2y)(2-y')$.
+2. Times 2: $8x-4y$. Times $-y'$: $-(4x-2y)y'$.
+3. The equation is now $8x-4y-(4x-2y)y'=1+3y'$.
+4. Collect the $y'$ terms on the right side, where they are positive: $8x-4y-1=(4x-2y)y'+3y'$.
+5. Factor and divide: $y'=\frac{8x-4y-1}{4x-2y+3}$.
+
+The calculus was one line. The rest is algebra, and that is where most mistakes happen. So write one small step per line.
+
+It doesn't matter on which side you collect. Choose the side where you get fewer minus signs.
+
+A quick test with a point: $(4,4)$ is on the curve, because $(8-4)^2=16$ and $4+12=16$. The slope there is $\frac{32-16-1}{16-8+3}=\frac{15}{11}$.
+
+?? Differentiate $(x+y)^3$ with respect to $x$.
+=> $3(x+y)^2\cdot(1+y')$. The inner derivative is $1+y'$, with parentheses.
+
+## Step 7. The slope at a point
+
+The point $(1,2)$ is on the curve of Step 5: $1+2+8=11$. Put both coordinates into the formula:
 
 $$ \frac{dy}{dx}=-\frac{2\cdot1+2}{1+3\cdot4}=-\frac{4}{13}
 
-**A shortcut:** put in the numbers right after differentiating, before solving. $2+2+m+12m=0$ gives $13m=-4$.
+**A shortcut:** put in the numbers right after differentiating, before solving. Then there are no letters left except the slope $m$. For our curve: $2x+y+xy'+3y^2y'=0$ becomes $2+2+m+12m=0$. So $13m=-4$ and $m=-\frac{4}{13}$. No factoring, no big fractions. If the question asks only for a number, always do it this way.
 
-**If $y$ isn't given**, find it first from the original equation. $x^2+(y-x)^3=28$ at $x=1$: $(y-1)^3=27$, so $y=4$. Then $2x+3(y-x)^2(m-1)=0$ becomes $2+27(m-1)=0$, so $m=\frac{25}{27}$.
+But never put in the numbers **before** differentiating. Then the equation would contain only constants, and every derivative would be 0.
 
-@anim uc3l3_circle | **Watch it move: slope around the circle.** $-\frac xy$ at every point. | A point goes around the circle of radius 5; the tangent line turns and the value −x/y is shown; at the left and right end the tangent is vertical
+**If $y$ isn't given**, find it first from the original equation. Take $x^2+(y-x)^3=12$ at $x=2$:
+
+1. Put in $x=2$: $4+(y-2)^3=12$, so $(y-2)^3=8$, so $y-2=2$ and $y=4$. The point is $(2,4)$.
+2. Differentiate: $2x+3(y-x)^2(y'-1)=0$.
+3. Put in the point: $4+3\cdot4\cdot(m-1)=0$, so $12(m-1)=-4$.
+4. Solve: $m-1=-\frac13$, so $m=\frac23$.
 
 ?? Find the slope of the circle $x^2+y^2=25$ at $(-4,3)$.
 => $-\frac{-4}{3}=\frac43$.
 
-## Step 5. Where the tangent is level or vertical
+?? $x+3xy-y^2=1$. Check that $(1,3)$ is on the curve, and find the slope there.
+=> $1+9-9=1$ ✓. Differentiate: $1+3y+3xy'-2yy'=0$, so $1+9+3m-6m=0$ and $m=\frac{10}3$.
+
+## Step 8. Check it with a neighbor
+
+How can you be sure that $-\frac4{13}\approx-0.308$ is right, if there is no formula for $y$? Find a second point close by, with a calculator. Take $x=1.01$ in $x^2+xy+y^3=11$ and try heights near 2:
+
+| $y$ | $1.01^2+1.01y+y^3$ | |
+| --- | --- | --- |
+| 2.0000 | 11.0401 | too large |
+| 1.9960 | 10.9882 | too small |
+| 1.9969 | 10.9998 | very close |
+
+So the curve goes from $(1,2)$ to about $(1.01,1.9969)$. The slope between the two points is $\frac{1.9969-2}{0.01}=-0.31$. ✓
+
+That is what $\frac{dy}{dx}$ means here: *if $x$ goes up a little, how much must $y$ change, so that the equation stays true?* When $x$ grows, the left side gets larger. So $y$ must go down to bring it back to 11. That is why the slope is negative.
+
+This also gives you the tangent line. Through $(1,2)$ with slope $-\frac4{13}$: $y=2-\frac{4}{13}(x-1)$.
+
+?? For the curve $xy=12$ at $(3,4)$: if $x$ goes up a little, must $y$ go up or down?
+=> Down, because the product must stay 12. So the slope is negative. Exactly: $-\frac yx=-\frac43$.
+
+## Step 9. Where the tangent is level or vertical
+
+The slope is a fraction. A fraction is 0 when the **top** is 0. It has no value when the **bottom** is 0, and there the tangent line is vertical.
 
 - Level: the numerator is 0 (and the denominator is not). On the circle: $x=0$, at the top and bottom.
 - Vertical: the denominator is 0. On the circle: $y=0$, at the left and right end.
 
+For other curves you need the original equation as well. Take $x^2-xy+y^2=12$. Differentiating gives $2x-y-xy'+2yy'=0$, so $y'=\frac{y-2x}{2y-x}$.
+
+- Level: $y-2x=0$, so $y=2x$. Put this into the curve: $x^2-2x^2+4x^2=3x^2=12$, so $x=\pm2$. The points are $(2,4)$ and $(-2,-4)$.
+- Vertical: $2y-x=0$, so $x=2y$. Then $4y^2-2y^2+y^2=3y^2=12$, so $y=\pm2$. The points are $(4,2)$ and $(-4,-2)$.
+
+@fig tilt | The tilted ellipse x² − xy + y² = 12. Level tangent lines at (2, 4) and (−2, −4), vertical tangent lines at (4, 2) and (−4, −2).
+
+@anim uc3l3_tilt | **Watch it move: around the tilted curve.** Top and bottom of the fraction reach 0 at different places. | A point travels along the ellipse x² − xy + y² = 12; the top y − 2x and the bottom 2y − x are shown; the tangent is level at (2, 4), vertical at (4, 2), level at (−2, −4)
+
+If top and bottom are both 0 at the same point, the formula tells you nothing about that point. This is rare. It happens where a curve crosses itself.
+
 ?? $\frac{dy}{dx}=\frac{x-1}{y+2}$. At which $x$ is the tangent level?
 => At $x=1$, for points with $y\neq-2$.
 
-## Step 6. Does it agree with the old way?
+## Step 10. Does it agree with the old way?
 
-$x\sqrt y=1$ can be solved: $y=\frac{1}{x^2}$, so $\frac{dy}{dx}=-\frac{2}{x^3}$.
+If you can solve for $y$, both ways must give the same slope. A test: $x\sqrt y=3$.
 
-Implicitly: $\sqrt y+x\cdot\frac{1}{2\sqrt y}\cdot\frac{dy}{dx}=0$, so $\frac{dy}{dx}=-\frac{2y}{x}$. With $y=\frac1{x^2}$ this is $-\frac{2}{x^3}$. The same.
+**Explicit.** Divide by $x$ and square: $\sqrt y=\frac3x$, so $y=\frac{9}{x^2}=9x^{-2}$. The power rule gives $\frac{dy}{dx}=-18x^{-3}=-\frac{18}{x^3}$.
+
+**Implicit.** The left side is a product, and the second factor is a root of $y$:
+
+$$ 1\cdot\sqrt y+x\cdot\frac{1}{2\sqrt y}\cdot\frac{dy}{dx}=0
+
+Move $\sqrt y$ to the right and multiply by $\frac{2\sqrt y}{x}$: $\frac{dy}{dx}=-\sqrt y\cdot\frac{2\sqrt y}{x}=-\frac{2y}{x}$.
+
+At first the two answers look different. One has only $x$ in it, the other has $x$ and $y$. But you know that $y=\frac{9}{x^2}$. Put it in: $-\frac{2}{x}\cdot\frac{9}{x^2}=-\frac{18}{x^3}$. The same.
+
+So an implicit answer may look unfamiliar and still be right. If you can solve for $y$, replace it and compare.
 
 ?? $xy=6$. Find $\frac{dy}{dx}$ both ways.
 => Implicit: $y+x\frac{dy}{dx}=0$, so $-\frac yx$. Explicit: $y=\frac6x$, so $-\frac{6}{x^2}$, which is $-\frac yx$ with $y=\frac6x$.
 
-## Step 7. The practice set
+## Step 11. Pairs with the same effect
 
-- **Implicit differentiation:** half of the questions ask for the formula, half for a number at a point. For a number, use the shortcut of Step 4.
+In medicine and in statistics, an implicit equation often describes **all pairs that give the same result**.
+
+Two painkillers are given together. Suppose the pain relief is the same for all doses $x$ of drug A and $y$ of drug B (in mg) with
+
+$$ x+y+0.5xy=13
+
+The product term is there because the drugs strengthen each other. If you raise A a little, how much of B can you save? That is $\frac{dy}{dx}$:
+
+$$ 1+y'+0.5(y+xy')=0\quad\Longrightarrow\quad y'=-\frac{1+0.5y}{1+0.5x}
+
+@fig doses | The curve x + y + 0.5xy = 13 with dose A across and dose B up. Tangent lines at (1, 8) with slope −3.33 and at (4, 3) with slope −0.83.
+
+- At $(1,8)$: $1+8+4=13$ ✓. Slope $-\frac{5}{1.5}\approx-3.33$. One extra bit of A saves more than three times as much of B.
+- At $(4,3)$: $4+3+6=13$ ✓. Slope $-\frac{2.5}{3}\approx-0.83$. Now the same extra bit of A saves less than its own amount of B.
+
+Such curves have many names: lines of equal height on a map, of equal pressure on a weather chart, of equal error in machine learning. The method is always the same.
+
+?? At the point $(4,3)$, A is raised from 4 to 4.1 mg. About how much B is still needed?
+=> $3-0.83\cdot0.1\approx2.92$ mg.
+
+## Step 12. Five problems from start to finish
+
+**Problem 1.** Find $\frac{dy}{dx}$ for $x^3+4y^2=9x$.
+
+Differentiate: $3x^2+8yy'=9$. The right side is not a constant this time, its derivative is 9. So $8yy'=9-3x^2$ and $y'=\frac{9-3x^2}{8y}$.
+
+**Problem 2.** Find $\frac{dy}{dx}$ for $xy^2-5y=x^2$.
+
+Product rule for the first term: $y^2+2xyy'-5y'=2x$. Collect: $(2xy-5)y'=2x-y^2$. Divide: $y'=\frac{2x-y^2}{2xy-5}$.
+
+**Problem 3.** Find the slope of $3x^2-2xy+y^2=9$ at $(2,3)$.
+
+Is the point on the curve? $12-12+9=9$ ✓. Differentiate, with the minus for both parts: $6x-2y-2xy'+2yy'=0$. Numbers: $12-6-4m+6m=0$, so $2m=-6$ and $m=-3$.
+
+**Problem 4.** Find the tangent line to $\sqrt x+\sqrt y=5$ at $(4,9)$.
+
+$2+3=5$ ✓. Differentiate: $\frac{1}{2\sqrt x}+\frac{1}{2\sqrt y}y'=0$. Numbers: $\frac14+\frac16m=0$, so $m=-\frac14\cdot6=-\frac32$. Line: $y=9-\frac32(x-4)$.
+
+**Problem 5.** For a gas at constant temperature, pressure times volume is constant: $PV=600$, with $P$ in kPa and $V$ in liters. Find $\frac{dP}{dV}$ at $V=3$, and say what it means for the lungs.
+
+Here $P$ plays the part of $y$ and $V$ the part of $x$. Product rule: $\frac{dP}{dV}\cdot V+P\cdot1=0$, so $\frac{dP}{dV}=-\frac PV$. At $V=3$: $P=200$, so the slope is $-\frac{200}{3}\approx-66.7$ kPa per liter. If the volume grows by 0.01 liters, the pressure falls by about 0.67 kPa. That is how you breathe in: the chest widens, the pressure inside falls, and air flows in.
+
+?? In Problem 3, a friend writes $6x-2y+2xy'+2yy'=0$. What went wrong?
+=> The minus of $-2xy$ was given only to the first part of the product rule. Correct: $-2y-2xy'$.
+
+## Step 13. The practice set
+
+- **Implicit differentiation** has two kinds of questions. Half ask for the formula, with $x$ and $y$ in it. Half ask for a number at a point. For a number, use the shortcut of Step 7: put in the point right after differentiating.
+- The wrong options contain typical slips: the product rule with only one term, a forgotten factor, a wrong sign, the fraction upside down.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**13a.** $x^2+3xy+y^2=4$. Find $\frac{dy}{dx}$. ***Answer:*** $2x+3y+3xy'+2yy'=0$, so $y'=-\frac{2x+3y}{3x+2y}$.
+
+**13b.** $5x-xy^2+y^3=2$. Find $\frac{dy}{dx}$. ***Answer:*** $5-y^2-2xyy'+3y^2y'=0$, so $y'=\frac{y^2-5}{3y^2-2xy}$.
+
+**13c.** $x^3+x^2y+y^2=7$. Find the slope at $(1,2)$. ***Answer:*** $1+2+4=7$ ✓. $3x^2+2xy+x^2y'+2yy'=0$. Numbers: $3+4+m+4m=0$, so $m=-\frac75$.
+
+**13d.** $x^2-4xy+y^2=6$. Find the slope at $(-1,1)$. ***Answer:*** $1+4+1=6$ ✓. $2x-4y-4xy'+2yy'=0$: $-2-4+4m+2m=0$, so $m=1$.
+
+**13e.** $x-3xy+y^2=5$. Find the slope at $(1,-1)$. ***Answer:*** $1+3+1=5$ ✓. $1-3y-3xy'+2yy'=0$. Numbers: $1+3-3m-2m=0$, so $m=\frac45$. Mind the signs: $-3y$ is $+3$ here, and $2y$ is $-2$.
 
 ## Summary
 
@@ -120,6 +330,12 @@ Implicitly: $\sqrt y+x\cdot\frac{1}{2\sqrt y}\cdot\frac{dy}{dx}=0$, so $\frac{dy
 | 3 | collect $\frac{dy}{dx}$ on one side |
 | 4 | factor, divide |
 | 5 | for a number: put in $x$ **and** $y$ |
+
+- $y$ depends on $x$. So each piece with $y$ is a function inside a function.
+- A minus in front of $xy$ belongs to both terms of the product rule.
+- Never put in numbers before differentiating. Afterwards you may do it at once.
+- Level: the top of the fraction is 0. Vertical: the bottom is 0.
+- An answer with $x$ and $y$ is complete. You don't have to replace the $y$.
 
 ## Check yourself
 
@@ -159,19 +375,30 @@ Implicitly: $\sqrt y+x\cdot\frac{1}{2\sqrt y}\cdot\frac{dy}{dx}=0$, so $\frac{dy
 12. Where is the tangent of $x^2+4y^2=16$ vertical?
 => $\frac{dy}{dx}=-\frac{x}{4y}$, vertical at $y=0$: $(4,0)$ and $(-4,0)$.
 
-13. A body mass index of exactly 25 means $w=25h^2$ ($w$ in kg, $h$ in m). Use implicit differentiation with respect to $w$ to find $\frac{dh}{dw}$ at $h=1.8$.
+13. Find $\frac{dy}{dx}$ for $(x-3y)^2=2x$.
+=> $2(x-3y)(1-3y')=2$, so $1-3y'=\frac{1}{x-3y}$ and $y'=\frac13\left(1-\frac{1}{x-3y}\right)$.
+
+14. A body mass index of exactly 25 means $w=25h^2$ ($w$ in kg, $h$ in m). Use implicit differentiation with respect to $w$ to find $\frac{dh}{dw}$ at $h=1.8$.
 => $1=50h\frac{dh}{dw}$, so $\frac{1}{90}\approx0.011$ m per kg: one more kg belongs to about 1.1 cm more height.
 
-14. A model's error is the same for all pairs of weights on the curve $u^2+2v^2=9$. At $(1,2)$: how must $v$ change when $u$ goes up a little, to keep the error the same?
+15. A model's error is the same for all pairs of weights on the curve $u^2+2v^2=9$. At $(1,2)$: how must $v$ change when $u$ goes up a little, to keep the error the same?
 => $2u+4v\frac{dv}{du}=0$, $\frac{dv}{du}=-\frac{u}{2v}=-\frac14$. For each small step up in $u$, $v$ goes down by a quarter of it.
 
-15. Choose all that are correct. (a) $\frac{d}{dx}y^2=2y$. (b) $\frac{d}{dx}y^2=2y\frac{dy}{dx}$. (c) $\frac{d}{dx}(xy)=\frac{dy}{dx}$. (d) $\frac{d}{dx}(7)=0$. (e) $\frac{d}{dx}(xy)=y+x\frac{dy}{dx}$.
+16. Choose all that are correct. (a) $\frac{d}{dx}y^2=2y$. (b) $\frac{d}{dx}y^2=2y\frac{dy}{dx}$. (c) $\frac{d}{dx}(xy)=\frac{dy}{dx}$. (d) $\frac{d}{dx}(7)=0$. (e) $\frac{d}{dx}(xy)=y+x\frac{dy}{dx}$.
 => (b), (d) and (e).
 
-16. Find the mistake. “$x^2+y^2=25$, so $2x+2y\frac{dy}{dx}=25$.”
+17. Find the mistake. “$x^2+y^2=25$, so $2x+2y\frac{dy}{dx}=25$.”
 => The derivative of 25 is 0.
 
-17. **Mixed review (unit 3, lesson 2).** Find $\frac{d}{dx}\log_2(x^2+4)$.
+18. Find the mistake. “$x^2-3xy=4$, so $2x-3y+3xy'=0$.”
+=> The minus belongs to both terms: $2x-3y-3xy'=0$.
+
+19. Which of these is $\frac{dy}{dx}$ for $y^3+y=x$? (a) $3y^2+1$. (b) $\frac{1}{3y^2+1}$. (c) $\frac{1}{3y^2}$.
+=> (b). $3y^2y'+y'=1$, so $(3y^2+1)y'=1$.
+
+20. **Mixed review (unit 3, lesson 2).** Find $\frac{d}{dx}\log_2(x^2+4)$.
 => $\frac{2x}{(x^2+4)\ln2}$.
 
 **Ready for the practice set?** The exercise is **Implicit differentiation**. If questions 6, 8 and 16 went well, go ahead.
+
+**Next: lesson 3.4, harder examples.** The same recipe with exponentials, trigonometric functions and roots of $x$ and $y$ together.

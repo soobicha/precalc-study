@@ -1,0 +1,167 @@
+# Calculus 1, unit 1: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c1-1
+read: every word, 2026-12-25
+V1 Introducing limits = S1 undefined for the input 3; S1 the note for x ≠ belongs to the answer; S4 outputs that do not move; S4 parabola with one point moved; S5 calculator rounds the display; S6 from the left and from the right
+P1 Limits intro = S2 close in from both sides; S3 function after lim, input under the arrow; S3 three wrong versions; S4 limit and value are separate; S5 infinitely close, no largest whole number; S5 name any distance; S6 jump, hole, corner, moved dot; S7 table, graph, algebra
+P2 Limits intro = S9 graph with an open circle; S9 table read inward from both ends; S9 two sides differ, the limit doesn't exist
+# added: 0/0 and piecewise rules from scratch, parts of the notation, moved point, constant outputs, the promise as a game, no compromise value, four places on one graph, three tools on one limit, the falling ball line by line, three practice problems
+
+@c1-2
+read: every word, 2026-12-25
+V1 Estimating limit values from graphs = S3 both one-sided limits must be the same; S5 value but no limit at a jump; S5 no value does not mean no limit; S4 the graph cannot tell 0.41 from 0.4123; S6 unbounded on both sides
+V2 Examining unbounded limits = S6 squaring removes the sign, both sides run up; S6 two sides do not share a direction; S6 the word unbounded
+V3 Estimating one-sided limits from graphs = S2 small minus or plus sign tells the side; S2 inputs such as 1.9 and 1.99; S3 two-sided limit exists when both agree; S4 finger on the target, walk along the curve
+V4 Estimating one-sided limits from graphs: asymptote = S6 one side can run away while the other side behaves; S6 infinity is not a number; S10 unbounded from the left, limit from the right
+V5 Connecting limits and graphical behavior = S8 one limit, many graphs; S8 limit at every input, not only at broken places; S8 the limit at every input, at π − 3
+V6 Connecting limits and graphical behavior (more examples) = S9 judging statements, which side; S9 cover the side that is not asked for; S8 on an unbroken piece read the height; Q12 the value does not count as a side
+P1 Estimating limit values from graphs = S1 filled dot and open circle; S4 zoom in gives more digits, never all; S5 fraction whose bottom is 0; S5 a fraction whose graph runs into a hole at height 1; S5 is the limit always f(a)? only for the unbroken graph
+P2 Estimating limit values from graphs = S5 moved dot; S6 vertical asymptote; S5 jump; S1 heights between the grid lines
+P3 One-sided limits from graphs = S2 the filled dot takes no part; S2 left piece, right piece; S10 unbounded; S10 open circle at height −4 from the right
+P4 Connecting limits and graphical behavior = S8 which graphs fit a statement; S10 which statements agree with the graph
+# added: reading points between the grid lines, the rule in signs, zooming in, four combinations of limit and value, why 1/x runs away, endless swings animation, judging statements, three practice problems
+
+@c1-3
+read: every word, 2026-12-25
+V1 Approximating limits using tables = S3 first the target itself: 0/0; S3 one column at a time from the left; S1 left has nothing to do with negative; S1 add nines, add zeros, come closer; S3 estimate from the innermost outputs
+V2 Estimating limits from tables = S5 the value in the middle is not on the way; S5 a limit that is not neat, 3.68; S5 what a table lets you say
+V3 Estimating one-sided limits from tables = S6 the small sign does not mean −1; S6 two minus signs with two jobs; S6 unbounded downward −20, −200; S5 you say about, exactly says too much
+P1 Using tables to approximate limit values = S2 both sides, shrinking distances; S2 constant steps never come close; S5 undefined at the target; S5 increases everywhere except at one input; S1 left has nothing to do with negative; S7 evidence, not proof; Q20 conclusions a table supports; S5 do not round to a whole number
+P2 Creating tables for approximating limits = S2 which table is best; S2 appropriate or not, and the reason
+P3 Estimating limits from tables = S5 two sides at different pace; S5 not neat 3.68; S9 the two sides disagree
+P4 One-sided limits from tables = S6 one side only; S9 unbounded, ten times larger
+# added: distance and order on the number line, three checks for a table, first column line by line, fractions for decimals, sides at different pace, estimate from an increasing function, unbounded or a large limit, second list as a test, three practice problems
+
+@c1-4
+read: every word, 2026-12-25
+V1 Exploring the formal definition of limits Part 1: intuition review = S3 as x approaches c, f(x) approaches L; S3 the loose version is a good picture, enough for calculating
+V2 Exploring the formal definition of limits Part 2: building the idea = S3 as close to L as you want; S3 a game with a skeptic, a range of inputs around c; S3 a hole and a kink, outputs within 0.5, answer 0.25; S3 the skeptic is not satisfied: within 0.05
+V3 Exploring the formal definition of limits Part 3: the definition = S4 epsilon is the demand, delta is your answer; S5 the definition: for every epsilon there is a delta; S1 distance is an absolute value; S2 the interval as a band
+V4 Exploring the formal definition of limits Part 4: using the definition = S7 the function 2x with a moved point at 5; S6 move by move until the distance appears; S1 pull out the factor from the absolute value; S6 a machine: put in epsilon, out comes delta; S10 inputs between 4.75 and 5.25
+# added: pulling factors out of absolute values, what one may do to an inequality, three versions of the definition, a kink where the smaller distance counts, game and definition side by side, three moves, negative slope, why the smaller of 1 and ε/7, the middle candidate loses, three problems worked out
+
+@c1-5
+read: every word, 2026-12-25
+V1 Introducing properties of limits = S2 sum and difference; S2 product as the area of a rectangle; S2 constant multiple; S2 quotient; S2 power may be a fraction, a root
+V2 Determining limits of combined functions = S3 read both limits from the graphs; S3 hole, not the dot; S4 a number near 4 divided by a number near 0
+V3 Determining limits of combined functions: piecewise functions = S5 neither has a limit, the sum does; S5 one jump alone cannot be cancelled; S5 a factor that heads for 0 can save a product
+V4 Examining the theorem for limits of composite functions = S6 two conditions of the theorem: inside has a limit, outside unbroken there; S6 a missing k(3) does not matter
+V5 Examining the theorem for limits of composite functions: when conditions aren't met = S7 the outside is not continuous, the limit may still exist; S7 above and below; S7 inside climbs through the jump, no limit
+V6 Determining limits of composite functions: internal limit doesn't exist = S7 the inside jumps, take the sides one at a time; S7 two arrivals, both the same height
+V7 Determining limits of composite functions: external limit doesn't exist = S7 the outside jumps, the inside comes from one side only; Q14 from below on both sides
+P1 Limits of combined functions: sums and differences = S3 5p(x) for a graph with a hole; S9 the difference doesn't exist, one graph jumps; S5 both jump and the sum has a limit; Q6 two heights
+P2 Limits of combined functions: products and quotients = S4 bottom heads for 0; S9 product at a jump, 0 on both sides; S5 left and right products; Q9 the limit uses the height, the value uses the dot
+P3 Limits of composite functions = S9 outside and inside from two graphs; S7 an asymptote inside, doesn't exist; S7 outside has a vertical asymptote
+# added: combining functions from scratch, why the sum and product rules hold (rectangle), fractional powers, hole against dot, numbers for 4/0, two patterns with jumps, two conditions in order, arriving from above or below, inside that climbs through a jump, asymptotes, one table for all cases, three practice problems
+
+@c1-6
+read: every word, 2026-12-25
+V1 Finding limits by direct substitution = S2 continuous: the limit equals the value; S2 polynomial, defined for every number; S1 negative number in parentheses
+V2 Examining undefined limits by direct substitution = S4 top heads for 4, bottom for ln 1 = 0; S4 b/0, the limit does not exist; S4 0/0 is not finished
+V3 Determining limits of trigonometric functions = S5 sine and cosine continuous everywhere; S5 tangent at π and at π/2; S5 cotangent at π not in the domain, vertical asymptote; S5 which bottom is which
+V4 Determining limits of piecewise functions = S6 boundary from the left and from the right; S6 target not at the boundary; S6 sin(x + 1) and 2^x at −1; S1 negative exponents
+V5 Determining limits of piecewise functions: absolute value = S7 absolute value, two cases; S7 graph with the heights −1 and 1; S7 test it with numbers
+P1 Limits by direct substitution = S2 polynomials; S3 fractions; S3 square root
+P2 Direct substitution with limits that don't exist = S9 bottom not 0, limit exists; S9 bottom 0, doesn't exist; S4 square in the bottom
+P3 Limits of trigonometric functions = S5 sine and cosine, always substitute; S9 cot at π/6, limit exists; S5 bad ending, does not exist; Q9 csc
+P4 Limits of piecewise functions = S6 two-sided, sides agree; S6 ln 3 and 3 ln 3 differ; S6 one-sided; S6 only the first rule matters
+# added: signs with negative inputs, why polynomials are continuous, squares and logarithms in the bottom, how to remember the bottoms, rule at the point against rule on the side, where the bars switch, plan as a flow chart, four practice problems
+
+@c1-7
+read: every word, 2026-12-25
+V1 Determining limits by factoring = S3 substitute first, then factor and cancel; S3 equal for all x near a except a; S4 check with a table; S1 two numbers with the right product and sum
+V2 Determining limits by rationalizing = S5 conjugate, difference of squares; S6 root below; S6 multiply top and bottom, the factor is 1; S3 two different functions, the hole; S9 indeterminate form
+V3 Using the Pythagorean identity to determine trig limits = S7 theorem of Pythagoras in the unit circle; S7 difference of squares; S11 cancel the cosine factor; S2 a 1 stays on top
+V4 Using double angle identities to determine trig limits = S7 identities for sin(2x) and cos(2x); S8 form that contains the top, with √2 sin x; S3 rule behind all three tools; Q14 the point at −π/2
+P1 Limits by factoring = S4 degree 3 or 4: common factor first; S11 cancel, then 9/6; S4 two factors cancelled
+P2 Limits using conjugates = S6 root on top, with a number in front of x; S11 root below, the 2 stays
+P3 Limits using trig identities = S11 theta is just another letter; S8 cos(2x) with the root of 2
+# added: finding the two numbers, opposite factors, the 1 that stays, a cubic with two holes, the limit rule written out, identity chart, example with √2 sin x, chart of the three tools, limits with the letter h, a check with a number, three practice problems, average speed
+
+@c1-8
+read: every word, 2026-12-25
+V1 Exploring strategies to find limits = S2 value equals the limit only where the function is continuous, probably; S2 vertical asymptote, put in two numbers; S2 bottom 0 for every x; S1 0/0 nothing yet; S3 factor and cancel; S4 conjugate; S5 sin(2x) and the sine cancels; S6 make a table
+P1 Strategy in finding limits = S1 factoring possible and useless; S8 six limits, box and tool; S2 probably an asymptote; S6 L’Hôpital’s rule in unit 4; S9 order of the cards
+P2 Conclusions from direct substitution (finding limits) = S1 a real number with a root; S1 top 6, bottom 0, no limit; S9 the root is there to tempt you
+P3 Next steps after indeterminate form (finding limits) = S8 a root minus a number, tool F; S8 squares of the cosine, tool G; S9 root minus a number: conjugates; S5 squares of a double angle; S3 polynomials with a factor x
+P4 Strategy in finding limits = S1 box B and box C; S3 paths A, D, E, C and A, D, E, B; S9 cards in order; S4 A root plus or minus a number; S5 double angle; S6 box H, exponent and logarithm; S6 a table never proves it, but gives an estimate
+# added: the two cautions "probably" explained with a piecewise function and a moved dot, box B with test numbers, counting the zeros, sine of a double angle squared, how to recognize box H, three practice problems
+
+@c1-9
+read: every word, 2026-12-25
+V1 Introducing the squeeze theorem = S2 the idea without any formula: three hikers; S2 order and same limit; S2 sandwich, slices of bread; S2 no value at a
+V2 Determining the limit of sin(x)/x as x approaches 0 = S5 height sin x, height tan x; S5 sector as a fraction of the circle; S6 three areas, each contains the one before; S6 divide by sin x, reciprocal turns the direction; S6 fourth quadrant, both negative
+V3 Determining the limit of (1-cos(x))/x as x approaches 0 = S7 multiply top and bottom by 1 + cos x; S7 first factor heads for 1, the second for 0
+P1 Squeeze theorem = S4 bounds that work, absolute values and even powers; S4 crossing lines, and odd powers, change places; S4 same shape, limits 0.5 and 1.5; S9 three possible answers, first the limits, then the order
+# added: inequalities from scratch, why the theorem is true, recipe with a swinging factor, sector and tangent from scratch, numbers for the second limit, limit of (1 − cos x)/x², order of work in the practice set, three practice problems
+
+@c1-10
+read: every word, 2026-12-25
+V1 Exploring types of discontinuities = S2 pencil test and the equation; S3 point discontinuity, the limit exists; S3 no value, or a wrong one; S4 both one-sided limits exist but differ; S5 asymptotic, unbounded on one or both sides; S5 infinity is not a number
+P1 Classify discontinuities = S7 one graph, a walk from left to right; S7 a list of all breaks, jump at −1 and at 5; S9 jump: only −4, not 0 and not 3; S9 removable with and without a dot; S9 infinite at the dashed line; S7 dashed lines and circles in the pictures
+# added: four questions at one input, corner is no break, why no dot closes a jump, one side unbounded, types from a formula and from a piecewise rule, reading the pictures, building a function with given breaks, what to do with a break in practice, oscillation, three practice questions
+
+@c1-11
+read: every word, 2026-12-25
+V1 Exploring continuity at a point = S1 pencil test and the exact version, if and only if; S1 the limit equals the value; S1 value and limit at different heights; S1 limit does not exist, demand 2 fails
+V2 Working an example: Continuity at a point (graphical) = S2 four statements, one after the other; S2 asymptote on the left, open circle on the right; S2 infinity is not a height; S2 is there a filled dot
+V3 Working an example: point where a function is continuous = S5 logarithm, left and right agree; S3 border into both rules; S4 full solution with left, right, value
+V4 Working an example: point where a function isn't continuous = S5 left and right: is one number the other the same number; S3 the value belongs to one rule; S4 the second rule belongs to the border
+P1 Continuity at a point (graphical) = S8 two open circles, only the first statement; S2 every kind of point, a staircase; S2 one graph, four points; S2 none of the statements is correct; Q14 asymptote with a filled dot; Q13 jump with a closed dot
+P2 Continuity at a point (algebraic) = S8 e and −e, positive and negative; S8 a sharp tip is no break; S8 left, right and value at 0; S6 three rules, two borders; S5 the angle π in radians
+# added: definition checked on four panels, looking with two fingers, one-sided asymptote, why the border may go into both rules, one graph with four points, a full written solution, more borders (root, bars, three rules, tax), examples with logarithms and powers, three practice questions
+
+@c1-12
+read: every word, 2026-12-25
+V1 Exploring continuity over an interval = S2 open interval, every point of it; S2 closed interval, only from the inside at the ends; S2 one jump, two verdicts; S3 slide the finger, breaks inside; S1 round and square brackets
+V2 Determining if functions are continuous on all real numbers = S5 defined for all real numbers; S5 square root and cube root of negative numbers; S5 defined for all x: polynomials, exponentials
+V3 Determining if functions are continuous at specific x-values = S6 graphs moved 3 units to the right; S7 put in the number; S6 value 1 at x = 3
+P1 Continuity over an interval = S4 two graphs, one interval; S3 one graph, a list of intervals; S10 jump with the dot on the left piece
+P2 Continuity and common functions = S5 continuous for all real numbers; S10 one function only, or both; S7 table of functions at 4
+# added: interval notation, the strip of paper, breaks compared with the interval, two graphs over a shaded strip, why cube roots and logarithms behave differently, testing one number, four worked examples with intervals, three practice questions
+
+@c1-13
+read: every word, 2026-12-25
+V1 Removing discontinuities (factoring) = S3 common factor first, do not lose it on the way; S3 two breaks, only one can be removed; S2 the second rule puts one point back; S1 what value should be assigned
+V2 Removing discontinuities (rationalization) = S4 conjugate, the top becomes the factor below; S1 continuous means the limit is k; S2 the same work in five lines, as on a test
+P1 Removable discontinuities = S2 factor, k is the limit; S6 factor, two holes with two heights; S9 factor and wrong choices; S9 root above and root below; S4 the condition for the root has nothing to do with k
+# added: k as a fixed number, other wordings, a formula with two breaks, a table of limits behind k, a swinging curve with a hole, two unknown numbers, four problems from start to finish, three practice problems
+
+@c1-14
+read: every word, 2026-12-25
+V1 Introducing infinite limits = S2 without bound, three ways to say it; S3 the two models at 0; S3 both sides run up you write
+V2 Exploring infinite limits and asymptotes = S6 vertical against horizontal; S6 0.91 gives −22.2; S6 the curve swings around the height and crosses it
+V3 Connecting limits at infinity notation and graph = S7 finger from the right toward the dashed line; S7 left limit up, right limit down
+V4 Analyzing unbounded limits: rational function = S4 minus in front of the whole fraction; S1 squares of small numbers; S4 test each side with a number close to the target
+V5 Analyzing unbounded limits: mixed function = S5 cosine at most 1, bottom positive on both sides; S5 what happens to the inside, moved sideways; S5 top about 3 is positive
+P1 Infinite limits: graphical = S7 graph agrees with a given limit; S7 from the graph to the symbols
+P2 Infinite limits: algebraic = S9 square in the bottom, top negative; S9 both one-sided limits; S5 bottoms with sine and cosine; S9 sine of a small angle
+# added: dividing by small numbers, sign rules, ceilings, models at 0, a longer sign example, exponential in the bottom, two kinds of asymptotes, reading a right branch, table of sign tests, four problems from start to finish, three practice problems
+
+@c1-15
+read: every word, 2026-12-25
+V1 Introducing limits at infinity = S1 the arrow does not mean arrives; S1 two ends, two questions; S1 horizontal asymptote
+V2 Exploring functions with same limit at infinity = S2 infinitely many functions have this limit; S2 one comes quickly, one slowly, one swings; S2 early values, a thin strip
+V3 Determining limits at infinity of quotients (Part 1) = S3 strongest term counts, same degree; S4 look at the sign of the strongest term
+V4 Determining limits at infinity of quotients (Part 2) = S3 roots and logarithms are weak; S4 a bottom that wins, 0 on both sides; S3 the top is stronger, unbounded
+V5 Determining limits at infinity of quotients with square roots (odd power) = S5 the strongest term under the root is not always x; S5 two ends with two heights; S5 sign check
+V6 Determining limits at infinity of quotients with square roots (even power) = S5 fourth power, the same limit on both sides; S5 the whole division, both roots become one
+V7 Limits at infinity of quotients with trig = S6 swinging top over a growing bottom, squeeze; S6 both outer functions go to 0
+V8 Limits at infinity of quotients with trig (limit undefined) = S6 asymptotes, first positive, then negative, not infinity; S6 one with a constant top
+V9 Limit at infinity of a difference of functions = S7 conjugate, fixed top; S7 a first feeling, the conjugate proves it
+P1 Limits at infinity: graphical = S9 far left and far right of a graph; S9 give both limits
+P2 Limits at infinity of quotients = S3 same degree; S3 top is stronger; S3 bottom is stronger
+P3 Limits at infinity of quotients with square roots = S5 on the right; S5 sixth power, left; S9 same numbers, different signs
+P4 Limits at infinity of quotients with trig = S6 does not exist; S6 the limit is 0 for a swinging top; S6 swinging term next to a growing term
+# added: reading both ends of one graph, a table of strength from logarithm to exponential, tables of huge inputs, strips, weak terms, sign table at minus infinity, table of roots of powers, three cases with cosine, difference of roots with 6x, registry example, decision table, four practice problems
+
+@c1-16
+read: every word, 2026-12-25
+V1 Discovering the intermediate value theorem = S2 two ways of saying it; S2 a start point and an end point, the line in between; S2 one promised, three crossing points; S1 drawn without lifting the pencil
+V2 Working an example: using the intermediate value theorem = S3 four sentences, the trap is the third line; S3 between the first coordinates, between the second coordinates; S3 outside you know nothing at all
+V3 Applying the intermediate value theorem: table = S4 0 is between two values; S4 not forced; S5 bring everything to one side
+V4 Applying the intermediate value theorem: equation = S7 not continuous, no promise; S7 another interval, the same function is fine; S5 three parts of a justification
+P3 Intermediate value theorem review = S4 from neighbor to neighbor; S2 words you can remember
+P1 Using the intermediate value theorem = S10 a guaranteed sentence for one height; S4 intervals of a table
+P2 Justification with the intermediate value theorem = S6 lacks the continuity; S6 lacks the end values; S6 a true conclusion does not make it complete
+# added: list of continuous functions, meaning of between, try to break it, larger intervals in a table, difference of two curves, silence is not a no, halving, five worked examples with data and a fixed point, three practice problems

@@ -11,6 +11,8 @@ $$ c\,x^n\ \longrightarrow\ (c\cdot n)\,x^{n-1}
 
 {idea} shows a cubic and its derivative with the same $x$-axis. Where the curve is level, the derivative is 0. Where the curve falls, the derivative is negative.
 
+Follow the two pictures from left to right. Up to $x=1$ the curve on top climbs, and the derivative below is positive, though it becomes smaller and smaller. At $x=1$ the curve is at the top of a hill. There the derivative goes through 0. Between 1 and 3 the curve falls, and the derivative is negative. At 3 the curve is at the bottom of a valley: 0 again. After that it climbs.
+
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Find $\frac{d}{dx}(7x^4)$.
@@ -23,11 +25,13 @@ $$ c\,x^n\ \longrightarrow\ (c\cdot n)\,x^{n-1}
 
 => All four answers, with the place to look if one was hard:
 => (a) $28x^3$. See Step 1.
-=> (b) $2x^{-3}$. See Step 3.
-=> (c) $\frac1{16}$ and −8. See Steps 2 and 3.
-=> (d) $-9=-8+b$, so $b=-1$. See Step 4.
+=> (b) $2x^{-3}$. See Step 4.
+=> (c) $\frac1{16}$ and −8. See Steps 3 and 4.
+=> (d) $-9=-8+b$, so $b=-1$. See Step 5.
 
-## Step 1. Polynomials
+## Step 1. Polynomials at full speed
+
+A **polynomial** is a sum of terms (number) · $x^{\text{power}}$, where the powers are whole numbers 0, 1, 2 and so on. The largest power is its **degree**. The number in front of a power is called its **coefficient**.
 
 $$ f(x)=x^3-6x^2+9x+1\qquad f'(x)=3x^2-12x+9
 
@@ -35,26 +39,63 @@ Term by term in your head: $1\cdot3$, $6\cdot2$, then $9x$ becomes 9, and the 1 
 
 @anim uc2l8_poly | **Watch it move: multiply and lower.** Coefficient times exponent, exponent minus one. | The terms x⁵, 4x³, −x² and 6 change one by one into 5x⁴, 12x², −2x and 0
 
-If there are brackets, multiply out first: $x^2(3x-4)=3x^3-4x^2$, with derivative $9x^2-8x$. If everything is divided by one power, split it: $\frac{x^4+5x}{x}=x^3+5$ for $x\neq0$, with derivative $3x^2$.
+For each term you say one short sentence: “4 times 3 is 12, one less is 2.” So $4x^3$ becomes $12x^2$. Two terms have no sentence. $9x$ becomes 9, because $x^1$ gives $1\cdot x^0=1$. And a number alone becomes 0.
 
-!! products are not done factor by factor. | For $x^2(3x-4)$, “$2x\cdot3=6x$” is wrong. Multiply out, then differentiate.
+The coefficient can be invisible, negative or a fraction:
+
+| Term | Think | Derivative |
+| --- | --- | --- |
+| $x^6$ | $1\cdot6$ | $6x^5$ |
+| $-x^3$ | $-1\cdot3$ | $-3x^2$ |
+| $\frac34x^4$ | $\frac34\cdot4=3$ | $3x^3$ |
+| $\frac{x^5}{2}$ | $\frac12\cdot5$ | $\frac52x^4$ |
+| $-7x$ | the $x$ goes | $-7$ |
+
+Check two things when you are done. The degree must have dropped by one. And there must be one term less than before if the polynomial had a constant.
 
 ?? Find $f'(x)$ for $f(x)=2x^4+x^3-8x^2+x-3$.
 => $8x^3+3x^2-16x+1$.
 
-## Step 2. The value at a point
+?? Find $\frac{d}{dx}\left(\frac{x^6}{3}-\frac12x^2+5x\right)$.
+=> $2x^5-x+5$.
+
+## Step 2. First make it a sum of powers
+
+The rule $c\,x^n\to(c\cdot n)x^{n-1}$ is for terms. If you see brackets or one long fraction, you have to make terms first.
+
+**Brackets: multiply out.** $x^2(3x-4)=3x^3-4x^2$, with derivative $9x^2-8x$. And $(x-5)^2=x^2-10x+25$, with derivative $2x-10$. The middle term $-10x$ is easy to forget. Write $(x-5)(x-5)$ if you are not sure.
+
+**One power below everything: split.** $\frac{x^4+5x}{x}=\frac{x^4}{x}+\frac{5x}{x}=x^3+5$ for $x\neq0$, with derivative $3x^2$. Every term on top gets the denominator.
+
+!! products are not done factor by factor. | For $x^2(3x-4)$, “$2x\cdot3=6x$” is wrong. Multiply out, then differentiate.
+
+!! only a single power below can be split. | $\frac{x+1}{x}=1+\frac1x$ is right. But $\frac{x}{x+1}$ is not $\frac xx+\frac x1$. A sum in the denominator cannot be taken apart. It needs the quotient rule of lesson 2.11.
+
+?? Find the derivative of $(2x+3)(x-1)$ and of $\frac{x^5-4x^3}{x^2}$.
+=> $2x^2+x-3$, derivative $4x+1$. And $x^3-4x$, derivative $3x^2-4$.
+
+## Step 3. The value at a point
 
 $f(x)=x^4-2x^3+5x$. Find $f'(-2)$.
 
 - Derivative: $4x^3-6x^2+5$.
 - Put in −2 with brackets: $4(-2)^3-6(-2)^2+5=4\cdot(-8)-6\cdot4+5=-32-24+5=-51$.
 
-The notation $\frac{d}{dx}(\dots)$ **at** $x=-2$ asks for the same.
+**Why the brackets?** Without them $4\cdot-2^3$ is easy to misread. $-2^2$ means $-(2^2)=-4$, but $(-2)^2=4$. An **even** power of a negative number is positive, an **odd** power is negative.
+
+The result −51 says that the graph falls very steeply at $x=-2$: for a small step to the right it falls about 51 times as much.
+
+There are two ways to ask for the same number:
+
+- “Let $f(x)=x^4-2x^3+5x$. Find $f'(-2)$.”
+- “What is the value of $\frac{d}{dx}(x^4-2x^3+5x)$ at $x=-2$?”
+
+In both cases: derivative first, number second. If you put the number in first, you get $f(-2)$, a constant, and its derivative would be 0. In multiple choice, $f(-2)$ itself is a favorite wrong choice, too: here $f(-2)=16+16-10=22$.
 
 ?? Find the value of $\frac{d}{dx}(x^3-7x)$ at $x=3$.
 => $3x^2-7$, at 3: 20.
 
-## Step 3. Negative powers in the mix
+## Step 4. Negative powers in the mix
 
 $$ g(x)=\frac{2}{x^3}-\frac1{x}+x^2
 
@@ -65,6 +106,10 @@ $$ g(x)=\frac{2}{x^3}-\frac1{x}+x^2
 
 @fig mixed | The curve y = 2/x³ − 1/x + x² for x > 0 with its tangent line at x = 2, where the slope is 3.875.
 
+Compare the steps with the picture. At $x=2$ the curve rises quite steeply, and the slope $3\frac78$ is a bit less than 4. The slope of $x^2$ alone would be 4 there. The two fractions change little, because they are small at 2.
+
+How do you add the fractions at the end? $-\frac{6}{16}=-\frac38$ and $\frac14=\frac28$. Together $-\frac18$. And $4-\frac18=3\frac78$.
+
 A number in the denominator stays there: $\frac{1}{5x^2}=\frac15x^{-2}$, with derivative $-\frac25x^{-3}=-\frac{2}{5x^3}$.
 
 !! two minus signs meet. | A negative coefficient times a negative exponent is positive. Say it aloud: “minus one times minus one is plus one”. Then lower the exponent: from −1 to −2.
@@ -72,13 +117,15 @@ A number in the denominator stays there: $\frac{1}{5x^2}=\frac15x^{-2}$, with de
 ?? Find $h'(x)$ for $h(x)=\frac{3}{x^2}-\frac{4}{x^5}$.
 => $3x^{-2}-4x^{-5}$ gives $-6x^{-3}+20x^{-6}=-\frac{6}{x^3}+\frac{20}{x^6}$.
 
-## Step 4. The tangent line
+## Step 5. The tangent line
 
 Find the tangent line to $f(x)=x^3-6x^2+9x+1$ at $x=2$.
 
 - **Height:** $f(2)=8-24+18+1=3$. Point $(2,3)$.
 - **Slope:** $f'(2)=12-24+9=-3$.
 - **Line:** $y-3=-3(x-2)$. With $b$: $3=-3\cdot2+b$, so $b=9$ and $y=-3x+9$.
+
+The $b$ way in detail: a line $y=mx+b$ with $m=-3$ must go through $(2,3)$. Put in $x=2$ and $y=3$. The only unknown is $b$.
 
 @fig tangent | The cubic with its tangent line y = −3x + 9 at (2, 3). The line crosses the curve there and is the steepest falling direction.
 
@@ -91,7 +138,11 @@ You need **both** functions: $f$ for the point and $f'$ for the slope.
 ?? Find the tangent line to $y=x^2-5x$ at $x=1$.
 => Point $(1,-4)$, slope $2-5=-3$: $y=-3x-1$.
 
-## Step 5. Backwards: where is the slope …?
+@anim uc2l8_walk | **Watch it move: the tangent line at every place.** The point slides along the cubic, and the equation of the line changes. | The curve y = x³ − 6x² + 9x + 1 with a moving tangent line; height, slope and intercept b are shown for x = 0.5, 1, 2, 3 and 3.5
+
+**In multiple choice.** Which is a tangent line to $f(x)=x^3-2x^2$ at $x=3$? (A) $y=15x-36$. (B) $y=9x-18$. (C) $y=15x+9$. (D) $y=9x+15$. Height: $27-18=9$. Slope: $f'(x)=3x^2-4x$, $f'(3)=27-12=15$. So (A) or (C). Put in 3: $45-36=9$, right. $45+9=54$, wrong. The answer is (A). In (B) and (D) the height 9 was taken for the slope. In (C) the height was taken for $b$.
+
+## Step 6. Backwards: where is the slope …?
 
 **Where is the tangent line level?** Set $f'(x)=0$:
 
@@ -104,11 +155,79 @@ At those places the curve in {idea} is level, at the heights $f(1)=5$ and $f(3)=
 ?? Where does $y=x^2-8x+3$ have slope 2?
 => $2x-8=2$, so $x=5$.
 
-## Step 6. The practice sets
+@fig places | The parabola y = 3x² − 12x + 9 with a level line at height 9. The line meets the parabola at x = 0 and x = 4. The x-axis meets it at 1 and 3.
 
-- **Differentiate polynomials:** term by term. For a value, use brackets around negative numbers.
-- **Differentiate integer powers (mixed positive and negative):** rewrite first. Watch the double minus.
-- **Tangents of polynomials:** in multiple choice, first test which lines go through the point, then which have the slope.
+In {places} you see both questions at once. “Level tangent” asks where the derivative has height 0. “Slope 9” asks where it has height 9. Usually there are two places, because the derivative of a cubic is a parabola. There can also be one or none: the lowest height of this parabola is −3 (at $x=2$). So the slope −3 is there once, and the slope −5 nowhere.
+
+@anim uc2l8_level | **Watch it move: how many places have this slope?** A level line moves down over the graph of the derivative. | The parabola y = 3x² − 12x + 9 and a horizontal line at height 9, then 0, then −3, then −4; the number of crossing points goes 2, 2, 1, 0
+
+?? Where does $y=x^3+x$ have a level tangent line?
+=> $3x^2+1=0$ has no solution. The slope is always at least 1. There is none.
+
+## Step 7. Read a whole curve from its derivative
+
+With the derivative you can describe a curve before you draw it. Take $y=x^3-12x+4$.
+
+1. **Derivative:** $3x^2-12=3(x-2)(x+2)$.
+2. **Level places:** $x=-2$ and $x=2$.
+3. **Signs in between.** Test one number from each part. At −3: $27-12=15$, positive, so the curve rises. At 0: −12, negative, so it falls. At 3: 15, so it rises again.
+4. **Heights at the level places:** at −2: $-8+24+4=20$. At 2: $8-24+4=-12$.
+
+| Part | left of −2 | at −2 | between | at 2 | right of 2 |
+| --- | --- | --- | --- | --- | --- |
+| Slope | positive | 0 | negative | 0 | positive |
+| Curve | rises | top, height 20 | falls | bottom, height −12 | rises |
+
+@fig signs | The curve y = x³ − 12x + 4 in three colors: green and rising up to the top at (−2, 20), red and falling to the bottom at (2, −12), green and rising after that.
+
+Now you know the shape in {signs} without a table of values: up to 20, down to −12, up again. Unit 5 makes a whole chapter out of this idea. Here it is a good way to test whether your derivative is right. If the graph on a screen falls where your derivative is positive, one of them is wrong.
+
+?? Where does $y=x^2-6x+1$ fall?
+=> The derivative $2x-6$ is negative for $x<3$. There it falls. At 3 it is at the bottom, with height −8.
+
+## Step 8. Check a derivative without an answer key
+
+You have a derivative and want to know whether it is right. Take $f(x)=2x^3-\frac{4}{x}$ and your result $f'(x)=6x^2+\frac{4}{x^2}$. Choose an easy place, $x=1$. Your result says: slope 10.
+
+Now calculate two heights close together with a calculator. $f(1)=2-4=-2$. $f(1.01)\approx2.0606-3.9604=-1.8998$. The slope between them is $\frac{0.1002}{0.01}\approx10.0$. It fits.
+
+If you had made the sign mistake $6x^2-\frac{4}{x^2}$, your result at 1 would be 2. The test would show at once that this cannot be right. The test takes half a minute. It finds mistakes with signs, exponents and factors, all in one go. Do not choose $x=0$ for it, since many mistakes are invisible there.
+
+?? Your friend says that the derivative of $x^3-2x$ is $3x^2-x$. Test at $x=1$ with $f(1)=-1$ and $f(1.01)=-0.989699$.
+=> The slope is about $\frac{0.0103}{0.01}=1.03$. The friend's formula gives 2. Wrong. The correct derivative $3x^2-2$ gives 1.
+
+## Step 9. Five problems from start to finish
+
+**Problem 1.** $f(x)=(x^2-3)^2$. Find $f'(-1)$. Multiply out: $x^4-6x^2+9$. Derivative: $4x^3-12x$. At −1: $-4+12=8$.
+
+**Problem 2.** $f(x)=\frac{-3}{x^2}+\frac{2}{x^4}-x$. Find $f'(x)$ and $f'(-1)$. Rewrite: $-3x^{-2}+2x^{-4}-x$. Derivative: $6x^{-3}-8x^{-5}-1=\frac{6}{x^3}-\frac{8}{x^5}-1$. At −1: $-6+8-1=1$. (Odd powers of −1 are −1.)
+
+**Problem 3.** Find the tangent line to $y=2x^3+5x^2$ at $x=-2$. Height: $2\cdot(-8)+5\cdot4=4$. Slope: $6x^2+10x$, at −2: $24-20=4$. Line: $y-4=4(x+2)$, so $y=4x+12$. Height and slope happen to be the same number here. They are still two different things.
+
+**Problem 4.** Where is the tangent line to $y=\frac13x^3-x^2-3x$ parallel to the line $y=5x+1$? Parallel means slope 5: $x^2-2x-3=5$, so $x^2-2x-8=0$, $(x-4)(x+2)=0$. At $x=4$ and $x=-2$.
+
+**Problem 5: a drug in the blood.** In the first hours after a tablet the concentration is about $C(t)=6t-t^2$ milligrams per liter after $t$ hours, for $0\le t\le5$. Derivative: $C'(t)=6-2t$. At $t=1$: rising by 4 mg/L per hour. At $t=3$: 0, the highest value, $C(3)=9$ mg/L. At $t=4$: falling by 2 mg/L per hour. So the derivative finds the time of the peak without a graph.
+
+## Step 10. The practice sets
+
+- **Differentiate polynomials:** two question types ask for the formula, two for a value at a place. For a value, use brackets around negative numbers.
+- **Differentiate integer powers (mixed positive and negative):** rewrite first. Watch the double minus. Half of the questions ask for a value.
+- **Tangents of polynomials:** in multiple choice, first find the slope, then test which line goes through the point. In the others you write the whole equation. Every correct form is accepted.
+
+**Five problems like the ones you will meet.** **10a.** $\frac{d}{dx}(x^7+4x^5-9x^2)$. **10b.** $f(x)=x^4-2x^3+x^2$, find $f'(3)$. **10c.** $\frac{d}{dx}\left(\frac{4}{x^2}-\frac{1}{x^5}+3x\right)$. **10d.** The value of $\frac{d}{dx}\left(-\frac{2}{x^3}-\frac{3}{x}\right)$ at $x=1$. **10e.** The tangent line to $g(x)=x^2-7x+2$ at $x=-1$.
+
+10a. $7x^6+20x^4-18x$.
+
+10b. $4x^3-6x^2+2x$, at 3: $108-54+6=60$.
+
+10c. $4x^{-2}-x^{-5}+3x$ gives $-8x^{-3}+5x^{-6}+3=-\frac{8}{x^3}+\frac{5}{x^6}+3$.
+
+10d. $-2x^{-3}-3x^{-1}$ gives $6x^{-4}+3x^{-2}$. At 1: 9.
+
+10e. Height $1+7+2=10$, slope $2x-7=-9$. $y-10=-9(x+1)$, so $y=-9x+1$.
+
+?? Find the tangent line to $y=x^4-3x$ at $x=1$.
+=> Point $(1,-2)$, slope $4-3=1$: $y=x-3$.
 
 ## Summary
 
@@ -119,6 +238,10 @@ At those places the curve in {idea} is level, at the heights $f(1)=5$ and $f(3)=
 | value at $a$ | derivative first, then put in $a$ |
 | tangent at $a$ | point from $f(a)$, slope from $f'(a)$ |
 | level tangent | solve $f'(x)=0$ |
+
+- Make terms first: multiply out, split, rewrite.
+- Even powers of negative numbers are positive, odd powers negative.
+- A tangent line needs two numbers from two functions.
 
 ## Check yourself
 
@@ -158,19 +281,30 @@ At those places the curve in {idea} is level, at the heights $f(1)=5$ and $f(3)=
 12. Where is the tangent line to $y=x^3-12x$ level?
 => $3x^2-12=0$, so $x=\pm2$.
 
-13. The height of a thrown ball is $s(t)=-5t^2+20t+1$ meters after $t$ seconds. Find the speed at $t=1$ and the moment when the ball stops rising.
+13. Where does $y=x^3-3x^2$ have slope 9?
+=> $3x^2-6x=9$, so $x^2-2x-3=0$, $(x-3)(x+1)=0$: $x=3$ and $x=-1$.
+
+14. The line $y=6x+b$ is tangent to $y=x^2+2$. Find the place and $b$.
+=> $2x=6$, so $x=3$. Height 11. $11=18+b$, so $b=-7$.
+
+15. The height of a thrown ball is $s(t)=-5t^2+20t+1$ meters after $t$ seconds. Find the speed at $t=1$ and the moment when the ball stops rising.
 => $s'(t)=-10t+20$. $s'(1)=10$ meters per second. $s'(t)=0$ at $t=2$ seconds.
 
-14. Choose all that are correct. (a) $\frac{d}{dx}\frac{4}{x}=-\frac{4}{x^2}$. (b) $\frac{d}{dx}\frac{1}{3x}=-\frac{3}{x^2}$. (c) $\frac{d}{dx}(-x^{-2})=2x^{-3}$. (d) $\frac{d}{dx}x(x+1)=2x+1$. (e) $\frac{d}{dx}\frac{4}{x}=\frac{4}{1}$.
+16. The error of a model with one weight is $E(w)=2w^2-12w+25$. At which $w$ is the error smallest, and how large is it there?
+=> $4w-12=0$, so $w=3$. $E(3)=18-36+25=7$.
+
+17. Choose all that are correct. (a) $\frac{d}{dx}\frac{4}{x}=-\frac{4}{x^2}$. (b) $\frac{d}{dx}\frac{1}{3x}=-\frac{3}{x^2}$. (c) $\frac{d}{dx}(-x^{-2})=2x^{-3}$. (d) $\frac{d}{dx}x(x+1)=2x+1$. (e) $\frac{d}{dx}\frac{4}{x}=\frac{4}{1}$.
 => (a), (c) and (d). (b) should be $-\frac{1}{3x^2}$.
 
-15. Find the mistake. “$\frac{d}{dx}(3x^{-4})=-12x^{-3}$.”
+18. Find the mistake. “$\frac{d}{dx}(3x^{-4})=-12x^{-3}$.”
 => $-4-1=-5$. The derivative is $-12x^{-5}$.
 
-16. Find the mistake. “Tangent to $y=x^2$ at 3: slope $f(3)=9$, so $y-9=9(x-3)$.”
+19. Find the mistake. “Tangent to $y=x^2$ at 3: slope $f(3)=9$, so $y-9=9(x-3)$.”
 => The slope is $f'(3)=6$: $y-9=6(x-3)$.
 
-17. **Mixed review (unit 2, lesson 7).** $H(x)=3f(x)-x^2$ and $f'(4)=5$. Find $H'(4)$.
+20. **Mixed review (unit 2, lesson 7).** $H(x)=3f(x)-x^2$ and $f'(4)=5$. Find $H'(4)$.
 => $3\cdot5-2\cdot4=7$.
 
 **Ready for the practice sets?** The exercises are **Differentiate polynomials**, **Differentiate integer powers (mixed positive and negative)** and **Tangents of polynomials**. If questions 4, 7 and 11 went well, go ahead.
+
+**Next: lesson 2.9, sine, cosine, $e^x$ and $\ln x$.** Four new functions, four short rules.

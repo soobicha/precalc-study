@@ -5,7 +5,7 @@ The one idea behind the whole lesson: **for huge $x$ only the strongest terms co
 
 **Where you will use this.** Long-run behavior: where does a population level off, what is the cost per test when millions are made, what does a learning curve head for? A limit at infinity is the exact word for “in the long run”.
 
-{levels} shows a function that settles at height 2 on both ends. The line $y=2$ is a **horizontal asymptote**.
+{levels} shows a function that settles at height 2 on both ends. In the middle it does what it wants: here it has a bump of height 3. A limit at infinity does not care about the middle. Cover it with your hand, and look at the far left and the far right. The line $y=2$ is a **horizontal asymptote**.
 
 @fig levels | The graph of y = (2x² + 3)/(x² + 1), a bump of height 3 at x = 0 that levels off at the dashed line y = 2 on both sides.
 
@@ -21,9 +21,9 @@ The one idea behind the whole lesson: **for huge $x$ only the strongest terms co
 
 => All four answers, with the place to look if one was hard:
 => (a) 0. See Step 1.
-=> (b) 3. See Step 2.
-=> (c) $\frac{3}{x^3}$. See Step 2.
-=> (d) 3, not −3: $\sqrt{x^2}=|x|$. See Step 4.
+=> (b) 3. See Step 3.
+=> (c) $\frac{3}{x^3}$. See Step 3.
+=> (d) 3, not −3: $\sqrt{x^2}=|x|$. See Step 5.
 
 ## Step 1. What $x\to\infty$ means
 
@@ -31,24 +31,79 @@ $$ \lim_{x\to\infty}f(x)=L
 
 Read: “As $x$ increases without bound, $f(x)$ approaches $L$.” For $x\to-\infty$ you walk to the left.
 
+The arrow $x\to\infty$ does not mean that $x$ arrives somewhere. Infinity is not a number that you could put in. It means: let $x$ be 100, then 10 000, then a billion, and watch the outputs.
+
 The building block is
 
 $$ \lim_{x\to\infty}\frac1x=0,\qquad\lim_{x\to-\infty}\frac1x=0
 
 and the same holds for $\frac{5}{x}$, $\frac{1}{x^2}$, $\frac{-80}{\sqrt x}$: a fixed number over something that grows without bound.
 
+| $x$ | 10 | 1000 | 1 000 000 | −1 000 000 |
+| --- | --- | --- | --- | --- |
+| $\frac1x$ | 0.1 | 0.001 | 0.000001 | −0.000001 |
+| $\frac{5}{x}$ | 0.5 | 0.005 | 0.000005 | −0.000005 |
+| $\frac{-80}{\sqrt x}$ | −25.3 | −2.53 | −0.08 | not defined |
+
+Every row heads for 0. From which side does not matter for the limit.
+
 If $\lim_{x\to\infty}f(x)=L$ or $\lim_{x\to-\infty}f(x)=L$, the line $y=L$ is a **horizontal asymptote**. A graph may cross it. It is about the far ends only. A function has at most two of them, one for each end.
+
+**Two ends, two questions.** The limit for $x\to\infty$ and the limit for $x\to-\infty$ can be the same, as in {levels}. They can be different, as for the function in {two-levels}. And one of them, or both, may fail to exist.
+
+@fig two-levels | An S-shaped curve that settles at y = −2 on the far left and at y = 2 on the far right, with both dashed lines. In the middle it wiggles.
+
+$$ \lim_{x\to-\infty}f(x)=-2,\qquad\lim_{x\to\infty}f(x)=2
+
+**Reading both ends off a graph.** {read-ends} shows a graph with everything at once: a vertical asymptote at $x=-2$, another one at $x=3$, and two horizontal ones.
+
+@fig read-ends | A graph in three pieces. It leaves the dashed line y = 1 on the far left, falls beside x = −2, comes from high up on the right of −2, makes a valley, climbs beside x = 3, comes from high up on the right of 3 and flattens at the dashed line y = −2 on the far right.
+
+1. Cover everything between $x=-5$ and $x=6$. Only two short pieces are left.
+2. The left piece hugs the height 1. So $\lim_{x\to-\infty}f(x)=1$.
+3. The right piece comes down to the height −2. So $\lim_{x\to\infty}f(x)=-2$.
+
+What the graph does beside −2 and 3 belongs to lesson 1.14. And the middle piece passes the height 1 twice. That does not matter: a limit at infinity is about the ends.
+
+!! a limit at infinity is a height, not a place. | In $\lim_{x\to\infty}f(x)=-2$ the −2 is read on the $y$ axis. The vertical dashed line $x=-2$ in the same picture has nothing to do with it.
 
 ?? Find $\lim_{x\to\infty}\left(4+\frac{7}{x^2}\right)$.
 => $4+0=4$.
 
-## Step 2. Quotients of polynomials
+## Step 2. Many functions, one limit
+
+The statement $\lim_{x\to\infty}f(x)=3$ does not tell you which function it is. Infinitely many functions have this limit. Three very different ones:
+
+@fig three-ways | Three curves for x from 0 to 30 with the dashed line y = 3. One, 3x²/(x² + 5), climbs quickly to 3 from below. One, 3x/(x + 6), climbs slowly from below. One, 3 + 4 sin(x)/(x + 1), swings around 3 with smaller and smaller swings.
+
+- $\frac{3x^2}{x^2+5}$ comes from below, and quickly. At $x=10$ it is 2.857, at $x=100$ it is 2.9985.
+- $\frac{3x}{x+6}$ comes from below, but slowly. At $x=100$ it is 2.830, and at $x=1000$ it is 2.982.
+- $3+\frac{4\sin x}{x+1}$ swings around the line. It is above 3, then below, again and again, but the swings shrink.
+
+How fast a function settles is not part of the limit. Even a value like $x=200$ can be “early”. The limit only says: whichever thin strip around the line $y=3$ you choose, from some point on the graph stays inside.
+
+@anim uc1l15_strip | **Watch it move: from some point on, inside the strip.** The strip around the height 3 gets thinner, and the point where the curve stays inside moves right. | The swinging curve 3 + 4 sin(x)/(x + 1) with a green strip of half-width 1, then 0.5, then 0.25 around y = 3; a marker shows the place from which the curve never leaves the strip
+
+?? A graph crosses the line $y=3$ at $x=5$, 10, 15 and so on, forever. Can $y=3$ be a horizontal asymptote?
+=> Yes, if the swings between the crossings shrink to 0. Crossing is allowed.
+
+## Step 3. Quotients of polynomials
 
 $$ \lim_{x\to\infty}\frac{6x^2-5x+1}{3x^2+4}
 
 Top and bottom both run to infinity, and $\frac\infty\infty$ says nothing, just like $\frac00$. Divide every term by $x^2$, the strongest power in the bottom:
 
-$$ \lim_{x\to\infty}\frac{6-\frac5x+\frac{1}{x^2}}{3+\frac{4}{x^2}}=\frac{6-0+0}{3+0}=2
+**Why only the strongest term counts.** Put $x=1000$ into the top: $6x^2=6\,000\,000$, but $5x=5000$ and the 1 is just 1. The first term is more than a thousand times larger than all others together. At $x=1\,000\,000$ it is more than a million times larger. Even a big coefficient does not help a weak term: $100x^2$ beats $x^3$ only as long as $x$ is below 100.
+
+**Dividing makes that exact.** Divide every term, above and below, by $x^2$, the strongest power in the bottom. Dividing top and bottom by the same number does not change the quotient:
+
+$$ \frac{6x^2-5x+1}{3x^2+4}=\frac{\frac{6x^2}{x^2}-\frac{5x}{x^2}+\frac{1}{x^2}}{\frac{3x^2}{x^2}+\frac{4}{x^2}}=\frac{6-\frac5x+\frac{1}{x^2}}{3+\frac{4}{x^2}}
+
+Now every term with $x$ below goes to 0, and the quotient goes to
+
+$$ \frac{6-0+0}{3+0}=2
+
+@anim uc1l15_shrink | **Watch it move: the small terms die.** $x$ grows from 1 to 10000, and the bars show the share of each term. | For (6x² − 5x + 1)/(3x² + 4), the terms 6, −5/x, 1/x² on top and 3, 4/x² below are shown as numbers and bars while x runs through 1, 10, 100, 1000, 10000; the quotient heads for 2
 
 Three cases can happen, and they are all in this table:
 
@@ -69,9 +124,23 @@ This tells you even more: for $x\to\infty$ it runs up, and for $x\to-\infty$ it 
 ?? Find $\lim_{x\to-\infty}\frac{5-8x^3}{2x^3+x}$.
 => The degrees are equal: $\frac{-8}{2}=-4$. The order of the terms does not matter, only the degree.
 
-@anim uc1l15_shrink | **Watch it move: the small terms die.** $x$ grows from 1 to 10000, and the bars show the share of each term. | For (6x² − 5x + 1)/(3x² + 4), the terms 6, −5/x, 1/x² on top and 3, 4/x² below are shown as numbers and bars while x runs through 1, 10, 100, 1000, 10000; the quotient heads for 2
+**How strong is strong?** Here are the usual functions, from weak to strong, with their values:
 
-## Step 3. The sign at $-\infty$
+| $x$ | $\ln x$ | $\sqrt x$ | $x$ | $x^2$ | $x^3$ | $e^x$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10 | 2.3 | 3.2 | 10 | 100 | 1000 | 22 026 |
+| 100 | 4.6 | 10 | 100 | 10 000 | 1 000 000 | about $10^{43}$ |
+| 10 000 | 9.2 | 100 | 10 000 | $10^8$ | $10^{12}$ | about $10^{4343}$ |
+
+Read the last row from left to right. Each entry makes the ones before it look like nothing. So in a quotient the winner is easy to name: $\frac{\ln x}{\sqrt x}\to0$, $\frac{x^3}{e^x}\to0$, and $\frac{x^2}{\ln x}$ is unbounded.
+
+**Other weak terms.** Roots and logarithms can stand next to the powers. They are weak too. $\sqrt x$ is $x^{1/2}$, weaker than $x$. A logarithm is weaker than every power: $\ln(1\,000\,000)$ is only 13.8. So
+
+$$ \frac{8x^6-3x^5+7\sqrt x}{2x^6+500x^4-\ln x}\ \approx\ \frac{8x^6}{2x^6}=4
+
+!! the order of the terms means nothing. | In $\frac{5-8x^3}{2x^3+x}$ the first terms are 5 and $2x^3$, but the strongest are $-8x^3$ and $2x^3$. Look for the highest exponent, not for the first place. And take its sign with it.
+
+## Step 4. The sign at $-\infty$
 
 With $x\to-\infty$, look at the sign of the simplified strongest term:
 
@@ -79,14 +148,32 @@ $$ \frac{4x^4+x}{2x^3-1}\ \approx\ \frac{4x^4}{2x^3}=2x\ \to\ -\infty,\qquad\fra
 
 An odd power keeps the minus, an even power removes it.
 
+Check with a number: $x=-1000$ gives $2x=-2000$ and $2x^2=2\,000\,000$. The first runs down, the second runs up.
+
+**A bottom that wins has no sign question.** $\frac{5x^3}{10x^4}=\frac{1}{2x}$. For $x=-1000$ this is −0.0005. It is negative, but it still goes to 0. The horizontal asymptote is $y=0$ on both sides.
+
+| Strongest terms | Simplified | $x\to\infty$ | $x\to-\infty$ |
+| --- | --- | --- | --- |
+| $\frac{4x^4}{2x^3}$ | $2x$ | $\infty$ | $-\infty$ |
+| $\frac{4x^5}{2x^3}$ | $2x^2$ | $\infty$ | $\infty$ |
+| $\frac{-9x^3}{3x^2}$ | $-3x$ | $-\infty$ | $\infty$ |
+| $\frac{4x^3}{2x^3}$ | 2 | 2 | 2 |
+| $\frac{5x^3}{10x^4}$ | $\frac{1}{2x}$ | 0 | 0 |
+
+If the practice set offers “the limit is unbounded” as a choice, it means $\infty$ or $-\infty$. You need not say which.
+
 ?? Find $\lim_{x\to-\infty}\frac{x^2+1}{5-x}$.
 => $\frac{x^2}{-x}=-x$. For $x\to-\infty$, $-x$ runs up: $\infty$.
 
-## Step 4. Square roots
+## Step 5. Square roots
 
-The strongest term under the root comes out as $\sqrt{x^2}$, and
+**First count the real power.** $\sqrt{9x^2+5}$ has an $x^2$, but under a root. For huge $x$ it is about $\sqrt{9x^2}$, and that grows like $3x$, a first power. In the same way $\sqrt{16x^4-3}$ grows like $4x^2$, a second power. Halve the exponent under the root.
+
+**Then watch the sign.** The strongest term under the root comes out as $\sqrt{x^2}$, and
 
 $$ \sqrt{x^2}=|x|=\begin{cases}x&\text{for }x>0\\-x&\text{for }x<0\end{cases}
+
+The root sign always means the root that is not negative. For $x=-3$: $\sqrt{(-3)^2}=\sqrt9=3$, and 3 is $-x$, because $-(-3)=3$. So $-x$ is a **positive** number when $x$ is negative.
 
 So the two ends can have different limits:
 
@@ -94,50 +181,134 @@ $$ \frac{\sqrt{9x^2+5}}{2x+1}\ \approx\ \frac{3|x|}{2x}\qquad\Rightarrow\qquad\l
 
 @fig root | The graph of y = √(9x² + 5)/(2x + 1) with the two horizontal asymptotes y = 3/2 on the right and y = −3/2 on the left, and a vertical asymptote at x = −1/2.
 
-With a fourth power there is no surprise, because $\sqrt{x^4}=x^2$ is never negative:
+Walk through {root}. On the right end $x$ is positive: top positive, bottom positive, so the height $\frac32$ is positive. On the left end the top is still positive (it is a root), but $2x+1$ is negative. So the height must be negative: $-\frac32$. This sign check costs five seconds, and it catches the most frequent mistake of the lesson.
 
-$$ \lim_{x\to-\infty}\frac{\sqrt{9x^4+5}}{2x^2+1}=\frac32
+@anim uc1l15_ends | **Watch it move: two ends, two heights.** First walk to the right, then to the left. | On the graph of √(9x² + 5)/(2x + 1) a point runs to the right, readout near 1.5, then to the left, readout near −1.5
+
+**With a fourth power there is no surprise**, because $\sqrt{x^4}=x^2$ is never negative. Here is the whole division for one example:
+
+$$ \frac{\sqrt{9x^4+5x}}{2x^2+1}=\frac{\frac{\sqrt{9x^4+5x}}{x^2}}{\frac{2x^2+1}{x^2}}=\frac{\sqrt{\frac{9x^4+5x}{x^4}}}{2+\frac{1}{x^2}}=\frac{\sqrt{9+\frac{5}{x^3}}}{2+\frac{1}{x^2}}\ \to\ \frac{\sqrt9}{2}=\frac32
+
+The step in the middle writes $x^2$ as $\sqrt{x^4}$, and then both roots become one. The limit is $\frac32$ on **both** sides.
+
+**With a sixth power the sign question is back.** $\sqrt{x^6}=|x^3|$, and $x^3$ is negative on the left. So
+
+$$ \lim_{x\to\infty}\frac{\sqrt{25x^6+x}}{2x^3-1}=\frac52,\qquad\lim_{x\to-\infty}\frac{\sqrt{25x^6+x}}{2x^3-1}=-\frac52
+
+| Under the root | Comes out as | At $-\infty$ | Sign problem? |
+| --- | --- | --- | --- |
+| $x^2$ | $\lvert x\rvert$ | $-x$ | yes |
+| $x^4$ | $x^2$ | $x^2$ | no |
+| $x^6$ | $\lvert x^3\rvert$ | $-x^3$ | yes |
+| $x^8$ | $x^4$ | $x^4$ | no |
 
 !! $\sqrt{x^2}$ is not $x$ on the left side. | For $x\to-\infty$ write $\sqrt{x^2}=-x$. If you forget it, the size of your answer is right and the sign is wrong.
 
 ?? Find $\lim_{x\to-\infty}\frac{8x}{\sqrt{4x^2-3}}$.
 => $\frac{8x}{2|x|}=\frac{8x}{-2x}=-4$.
 
-@anim uc1l15_ends | **Watch it move: two ends, two heights.** First walk to the right, then to the left. | On the graph of √(9x² + 5)/(2x + 1) a point runs to the right, readout near 1.5, then to the left, readout near −1.5
+## Step 6. Quotients with sine and cosine
 
-## Step 5. Quotients with sine and cosine
+$\sin x$ and $\cos x$ swing between −1 and 1 forever. They have no limit at infinity. There are three cases:
 
-$\sin x$ and $\cos x$ swing between −1 and 1 forever. They have no limit at infinity. But next to something that grows, they do not matter:
+**Case 1: a swinging top over a growing bottom.** Take $\frac{\cos x}{x^2+4}$. The top stays between −1 and 1. The bottom grows without bound. As a squeeze (lesson 1.9):
 
-- $\lim_{x\to\infty}\frac{\cos x}{x}=0$. It is squeezed between $-\frac1x$ and $\frac1x$ (lesson 1.9).
-- $\lim_{x\to\infty}\frac{3x+\sin x}{x-4}=3$. Divide by $x$: $\frac{3+\frac{\sin x}{x}}{1-\frac4x}$.
-- $\lim_{x\to\infty}\frac{x\cos x}{x+1}$ does not exist. After dividing, $\frac{\cos x}{1+\frac1x}$ still swings between about −1 and 1.
+$$ \frac{-1}{x^2+4}\ \le\ \frac{\cos x}{x^2+4}\ \le\ \frac{1}{x^2+4}
+
+Both outer functions go to 0. So the middle one does too: the limit is 0. The same holds for $\frac{\cos x}{x}$ and $\frac{\sin x}{3x-8}$.
+
+**Case 2: a swinging term next to a growing term.** $\frac{3x+\sin x}{x-4}$. Divide by $x$:
+
+$$ \frac{3+\frac{\sin x}{x}}{1-\frac4x}\ \to\ \frac{3+0}{1-0}=3
+
+The sine is a weak term, like a constant. Leave it out, and take the quotient of the strongest terms.
+
+**Case 3: a swinging part that nothing calms down.** $\frac{x\cos x}{x+1}$ becomes $\frac{\cos x}{1+\frac1x}$, which still swings between about −1 and 1. No limit. And $\frac{x^2+4}{\cos x}$ is even wilder. The top grows, and the bottom swings between −1 and 1 and passes 0 again and again. At every zero of the cosine there is a vertical asymptote. Between them the values are huge, first positive, then negative. It does not head for $\infty$, since it keeps jumping to the other side. So the limit does not exist.
 
 @fig trig | Three graphs for large x. (a) cos x / x between the curves 1/x and −1/x, settling at 0. (b) (3x + sin x)/(x − 4) settling at 3. (c) x cos x/(x + 1) swinging forever between about −1 and 1.
 
-The question is: is the swinging part divided by something that grows? Then it dies.
+@anim uc1l15_wild | **Watch it move: calm and wild.** The same cosine, once divided by something that grows, and once below it. | Left panel: cos(x)/x·4 between its two outer curves settles at 0. Right panel: (x² + 4)/cos(x) with vertical asymptotes at π/2, 3π/2, …, jumping between huge positive and huge negative values; a moving point walks along both
+
+Even $\frac{2}{\cos x}$, with a constant top, has no limit: it repeats the same asymptotes forever.
+
+The question is always: is the swinging part divided by something that grows? Then it dies.
 
 ?? Find $\lim_{x\to\infty}\frac{2x-5\cos x}{6x+1}$.
 => $\frac{2-\frac{5\cos x}{x}}{6+\frac1x}\to\frac26=\frac13$.
 
-## Step 6. Differences of roots
+?? Which of these have a limit at infinity? $\frac{\sin x}{x^2}$, $\frac{x^2}{\sin x}$, $\frac{x-\cos x}{4x}$, $\sin x+\frac1x$.
+=> The first (0) and the third ($\frac14$). The second and the fourth do not: the second jumps between asymptotes, the fourth swings like $\sin x$.
+
+## Step 7. Differences of roots
 
 $$ \lim_{x\to\infty}\left(\sqrt{x^2+6x}-x\right)
 
-Both parts run to infinity, and $\infty-\infty$ says nothing. Use the conjugate, as in lesson 1.7, over 1:
+Both parts run to infinity, and $\infty-\infty$ says nothing. It could be anything: $x^2-x$ runs to infinity, $x-x^2$ to minus infinity, and $(x+7)-x$ is always 7. Use the conjugate, as in lesson 1.7. Multiply by $\frac{\sqrt{x^2+6x}+x}{\sqrt{x^2+6x}+x}$, which is 1:
 
-$$ \frac{\left(\sqrt{x^2+6x}-x\right)\left(\sqrt{x^2+6x}+x\right)}{\sqrt{x^2+6x}+x}=\frac{6x}{\sqrt{x^2+6x}+x}\ \to\ \frac{6}{1+1}=3
+$$ \frac{(x^2+6x)-x^2}{\sqrt{x^2+6x}+x}=\frac{6x}{\sqrt{x^2+6x}+x}
 
-The other famous case, $\sqrt{100+x}-\sqrt x=\frac{100}{\sqrt{100+x}+\sqrt x}\to0$, has a fixed number on top.
+Divide top and bottom by $x$. For $x>0$, $x=\sqrt{x^2}$, so the root becomes $\sqrt{1+\frac6x}$:
+
+$$ \frac{6}{\sqrt{1+\frac6x}+1}\ \to\ \frac{6}{1+1}=3
+
+Check with $x=1000$: $\sqrt{1\,006\,000}-1000=1002.996-1000=2.996$. That fits.
+
+**With a constant under the root** the answer is 0. $\sqrt{50+x}-\sqrt x$ becomes
+
+$$ \frac{(50+x)-x}{\sqrt{50+x}+\sqrt x}=\frac{50}{\sqrt{50+x}+\sqrt x}\ \to\ 0
+
+because the top is fixed and the bottom grows. At $x=10\,000$ the difference is $100.2497-100=0.2497$. A first feeling that “the 50 does not matter for huge $x$” gives the same answer, and the conjugate proves it. But do not trust the feeling alone. In $\sqrt{x^2+6x}-x$ the $6x$ also looks weak next to $x^2$, and still the answer is 3, not 0.
+
+@fig roots | Two graphs of differences. (a) √(x² + 6x) − x climbs to the dashed line y = 3. (b) √(50 + x) − √x falls slowly toward 0.
 
 ?? Find $\lim_{x\to\infty}\left(\sqrt{x+9}-\sqrt{x}\right)$.
 => $\frac{9}{\sqrt{x+9}+\sqrt x}\to0$.
 
-## Step 7. The practice sets
+## Step 8. Worked examples from start to finish
 
-- **Limits at infinity: graphical:** match limits with graphs. Look only at the far left and the far right end. Cover the middle with your hand.
+In each example, first name the strongest terms, then simplify, then check the sign.
+
+**Example 1.** $\lim_{x\to\infty}\frac{7-2x^3}{5x^3+x^2}$. Strongest above: $-2x^3$. Strongest below: $5x^3$. Same degree. Answer: $-\frac25$.
+
+**Example 2.** $\lim_{x\to-\infty}\frac{3x^5+x}{x^4-9}$. Like $\frac{3x^5}{x^4}=3x$. For $x\to-\infty$: $-\infty$.
+
+**Example 3.** $\lim_{x\to-\infty}\frac{\sqrt{36x^2-7x}}{3x+2}$. Under the root the strongest is $36x^2$, and its root is $6|x|$. For negative $x$ that is $-6x$. So $\frac{-6x}{3x}=-2$. Sign check: top positive, bottom negative, quotient negative. Good.
+
+**Example 4.** $\lim_{x\to\infty}\frac{5\sin x-4x}{2x+9}$. Leave the weak terms out, the sine included: $\frac{-4x}{2x}=-2$.
+
+**Example 5.** $\lim_{x\to-\infty}\frac{(3x-1)^2}{(x+2)(5-x)}$. Do not multiply everything out. The strongest part of $(3x-1)^2$ is $(3x)^2=9x^2$. The strongest part of $(x+2)(5-x)$ is $x\cdot(-x)=-x^2$. So the limit is $\frac{9}{-1}=-9$. The square matters: $(3x)^2$ is $9x^2$, not $3x^2$.
+
+**Example 6.** $\lim_{x\to-\infty}\frac{x-4}{\sqrt{x^2+9}}$. Now the root is below. It is about $|x|=-x$, so the quotient is about $\frac{x}{-x}=-1$. Sign check: top negative, bottom positive. Good. On the other end the limit is $+1$.
+
+**Example 7.** $\lim_{x\to\infty}\left(\frac{4x}{x+1}-\frac{6}{x^2}\right)$. Limits of a difference may be taken one by one if both exist (lesson 1.4): $4-0=4$.
+
+**Example 8.** A registry has 12 000 old records and adds 900 per month. A second registry has 2000 old records and adds 1500 per month. After $n$ months the ratio is $\frac{12000+900n}{2000+1500n}$. In the long run: $\frac{900}{1500}=0.6$. The old records stop to matter. At the start the ratio was 6, after 10 months it is $\frac{21000}{17000}=1.24$, and after 100 months $\frac{102000}{152000}=0.67$.
+
+| Ask | If yes |
+| --- | --- |
+| Is there a sine or cosine that nothing larger calms down? | the limit does not exist |
+| Is it a root minus a root, or a root minus $x$? | conjugate first |
+| Is there a root with $x^2$ or $x^6$ inside, and $x\to-\infty$? | change the sign: $\sqrt{x^2}=-x$ |
+| Anything else that is a quotient? | compare the strongest terms |
+
+## Step 9. The practice sets
+
+- **Limits at infinity: graphical:** match limits with graphs. Look only at the far left and the far right end. The curve near a vertical asymptote in the middle does not count, and a point that happens to lie at the right height does not either.
 - **Limits at infinity of quotients:** compare degrees. “The limit is unbounded” is the answer if the top wins. The version with square roots asks for both ends: use $|x|$.
 - **Limits at infinity of quotients with trig:** divide by the strongest power and see whether a swinging part is left alone.
+
+**Four problems like the ones you will meet.** **9a.** A graph comes in from the far left just below the line $y=4$, has a vertical asymptote at $x=1$, and on the far right it flattens along the $x$ axis. Give both limits. **9b.** $\lim_{x\to\infty}\frac{9x^4-x}{4x^4+6x^3}$. **9c.** $\lim_{x\to-\infty}\frac{\sqrt{49x^2+3}}{2x-6}$ and $\lim_{x\to-\infty}\frac{\sqrt{49x^4+3}}{2x^2-6}$. **9d.** $\lim_{x\to\infty}\frac{6x-\cos x}{x+11}$ and $\lim_{x\to\infty}\frac{11}{\sin x}$.
+
+9a. $\lim_{x\to-\infty}f(x)=4$, $\lim_{x\to\infty}f(x)=0$. The $x$ axis is the line $y=0$. What happens at 1 is not asked.
+
+9b. Same degree: $\frac94$.
+
+9c. First: $\frac{7|x|}{2x}=\frac{-7x}{2x}=-\frac72$. Second: $\frac{7x^2}{2x^2}=\frac72$. Same numbers, different signs, because of the power.
+
+9d. First: the cosine is weak, so 6. Second: does not exist.
+
+?? For $\frac{\sqrt{x^6+2}}{x^3}$, what are the limits at $\infty$ and at $-\infty$?
+=> 1 and −1. $\sqrt{x^6}=|x^3|$, positive, while $x^3$ is negative on the left.
 
 ## Summary
 
@@ -151,6 +322,11 @@ The other famous case, $\sqrt{100+x}-\sqrt x=\frac{100}{\sqrt{100+x}+\sqrt x}\to
 | $\sin x$ or $\cos x$ over growing | 0 |
 | $\sin x$ or $\cos x$ alone | does not exist |
 | root minus root | conjugate first |
+
+- Infinity is a direction: let $x$ grow and watch the outputs.
+- A graph may cross its horizontal asymptote.
+- The two ends are two separate questions.
+- For $x\to-\infty$ do a sign check at the end: which sign has the top, which the bottom?
 
 ## Check yourself
 
@@ -193,19 +369,30 @@ The other famous case, $\sqrt{100+x}-\sqrt x=\frac{100}{\sqrt{100+x}+\sqrt x}\to
 13. Choose all functions with the horizontal asymptote $y=3$. (a) $\frac{3x}{x+1}$. (b) $3+\frac{1}{x}$. (c) $\frac{3x^2}{x+1}$. (d) $\frac{6x-1}{2x+9}$. (e) $3+\sin x$.
 => (a), (b) and (d). (c) is unbounded, and (e) swings.
 
-14. Find the mistake. “$\lim_{x\to-\infty}\frac{\sqrt{x^2+1}}{x}=1$, because the $x$’s cancel.”
+14. Find $\lim_{x\to\infty}\frac{2x^5+\sqrt x-9}{10x^5+\ln x}$.
+=> The root and the logarithm are weak: $\frac{2}{10}=\frac15$.
+
+15. Find $\lim_{x\to-\infty}\frac{\sqrt{4x^6+x^2}}{5x^3}$.
+=> $\frac{2|x^3|}{5x^3}=-\frac25$.
+
+16. Find the mistake. “$\lim_{x\to-\infty}\frac{\sqrt{x^2+1}}{x}=1$, because the $x$’s cancel.”
 => For negative $x$, $\sqrt{x^2}=-x$. The limit is −1. (Check: the top is positive and the bottom negative.)
 
-15. Find the mistake. “A graph can never touch its horizontal asymptote.”
+17. Find the mistake. “A graph can never touch its horizontal asymptote.”
 => It can, even infinitely often: $\frac{\cos x}{x}$ crosses $y=0$ again and again. The asymptote describes only the far end.
 
-16. A drug level is $c(t)=\frac{40t}{t^2+16}$ mg per liter after $t$ hours. What happens in the long run?
+18. Find the mistake. “$\lim_{x\to\infty}\left(\sqrt{x^2+8x}-x\right)=0$, because the $8x$ does not matter next to $x^2$, and $\sqrt{x^2}-x=0$.”
+=> It does matter, since the big parts cancel. The conjugate gives $\frac{8x}{\sqrt{x^2+8x}+x}\to\frac82=4$.
+
+19. A drug level is $c(t)=\frac{40t}{t^2+16}$ mg per liter after $t$ hours. What happens in the long run?
 => The bottom is stronger: the level goes to 0.
 
-17. The validation error of a model after $n$ training examples is $0.08+\frac{3}{\sqrt n}$. Which error remains, however much data you add?
+20. The validation error of a model after $n$ training examples is $0.08+\frac{3}{\sqrt n}$. Which error remains, however much data you add?
 => 0.08. More data only removes the second part.
 
-18. **Mixed review (unit 1, lesson 14).** Find all asymptotes of $\frac{2x+1}{x-4}$, vertical and horizontal.
+21. **Mixed review (unit 1, lesson 14).** Find all asymptotes of $\frac{2x+1}{x-4}$, vertical and horizontal.
 => Vertical: $x=4$ ($\frac90$). Horizontal: $y=2$.
 
 **Ready for the practice sets?** The exercises are **Limits at infinity: graphical**, **Limits at infinity of quotients**, **Limits at infinity of quotients with square roots** (odd power and even power) and **Limits at infinity of quotients with trig**. If you got both signs in question 6, go ahead.
+
+**Next: lesson 1.16, the intermediate value theorem.** There you use continuity to prove that an equation has a solution, without solving it.

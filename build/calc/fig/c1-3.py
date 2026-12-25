@@ -29,3 +29,8 @@ for i in range(1,9): p.pt(i,qq(10.**-i),c=B)
 for i in np.arange(5.1,8.4,.1): p.pt(i,min(.169,qq(10.**-i)),c=L)
 for i in range(1,9): p.pt(i,qq(10.**-i),c=B)
 fig(5,'round','The same rule on a computer, closer and closer to 0. Up to $10^{-5}$ the outputs sit on 0.125. Then rounding takes over, and at $10^{-8}$ the answer is 0.',[p],w=8.6,h=4.2)
+v=lambda x:3.65+.47*(x-5)+.012*(x-5)**3
+fig(0,'steady','The outputs climb except for the moved dot at 5. So the limit at 5 lies between $f(4)=3.2$ and $f(6)=4.1$.',
+ [P((0,8.4),(0,5.6),step=1,ystep=1,yl='f(x)').hband(3.17,4.13,'#e3efe3').f(v,B,a=1,b=4.93).f(v,B,a=5.07,b=7.6).pt(3,v(3),c=K).pt(4,v(4),'(4, 3.2)',dx=10,dy=-12).pt(6,v(6),'(6, 4.1)',dx=8,dy=-12).pt(7,v(7),c=K).hole(5,3.65,c=B).pt(5,2.4,'(5, 2.4): the value',c=R,dx=10,dy=-2).txt(.12,3.72,'the limit is in this band',c=G,ha='left',fs=12)],w=7.6,h=4.4)
+fig(0,'fooled','$y=\\sin(\\pi/x)$. The green inputs hit the wave only at height 0, the red ones never do. Neither list settles the question.',
+ [P((0,.36),(-1.35,1.35),step=.1,yt=[-1,1]).f(lambda x:np.sin(np.pi/x),B,a=.03,b=.36,n=9000,lw=1.3).pt(.1,0,'0.1',c=G,dx=9,dy=11).pt(.05,0,c=G).pt(1/15,0,c=G).pt(.3,-.866,'(0.3, −0.866)',c=R,dx=-6,dy=-13).pt(.12,.866,'(0.12, 0.866)',c=R,dx=10,dy=10)],w=8.6,h=3.9)

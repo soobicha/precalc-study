@@ -22,42 +22,89 @@ $$ \frac{d}{dx}\sin x=\cos x\qquad\frac{d}{dx}\cos x=-\sin x\qquad\frac{d}{dx}e^
 (d) Find $\frac{d}{dx}\left(3x^2-\frac{1}{x}\right)$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $\frac12$, $\frac12$, −1. See Step 5.
+=> (a) $\frac12$, $\frac12$, −1. See Step 10.
 => (b) $\frac\pi2\approx1.57$. See Step 1.
-=> (c) 1, 0, 1. See Steps 3 and 4.
+=> (c) 1, 0, 1. See Steps 7 and 8.
 => (d) $6x+\frac1{x^2}$. See lesson 2.8.
 
-## Step 1. The slope of the sine is the cosine
+## Step 1. Read the slopes of the sine curve
 
-Walk along $y=\sin x$ from 0 (angles in radians):
+Walk along $y=\sin x$ from 0 (angles in radians). The curve is a hill followed by a valley. Lay a ruler against it at five places:
+
+- At 0 it climbs. The ruler rises 1 for every 1 to the right: slope 1.
+- On top of the hill, at $\frac\pi2$, the ruler is level: slope 0.
+- At $\pi$ the curve comes down through the axis: slope −1.
+- At the bottom, at $\frac{3\pi}2$: level again, slope 0.
+- At $2\pi$ everything starts again: slope 1.
 
 | $x$ | 0 | $\frac\pi2\approx1.57$ | $\pi\approx3.14$ | $\frac{3\pi}2\approx4.71$ | $2\pi\approx6.28$ |
 | --- | --- | --- | --- | --- | --- |
 | slope of $\sin x$ | 1 | 0 | −1 | 0 | 1 |
 | $\cos x$ | 1 | 0 | −1 | 0 | 1 |
 
-Between these places the two agree as well. At 0 the sine climbs with slope 1, then it gets flatter, and on top it is level.
+The two rows are the same. Between these places the two agree as well. From 0 to the top of the hill, the slope becomes smaller and smaller, from 1 to 0. The cosine does the same. After the top the curve falls, so the slope is negative, and the cosine is negative there, too.
 
-On the unit circle you can see why. The point moves with speed 1 along the circle, and its direction is at a right angle to the radius. So the **upward** part of its motion is exactly the horizontal coordinate, the cosine.
-
-@fig circle | The unit circle with a point at 40 degrees. The radius points to it. An arrow of length 1 along the circle shows its motion. The arrow is split into an upward part of length cos x and a leftward part of length sin x.
+$$ \frac{d}{dx}\sin x=\cos x
 
 @anim uc2l9_sin | **Watch it move: slopes draw the cosine.** The tangent runs along the sine curve. | Two graphs one below the other; a tangent line moves along sin x from 0 to 2π while its slope is plotted below and draws cos x
-
-!! radians only. | The formulas are true only when $x$ is in radians. In degrees the sine curve would be stretched over 360 units, and its slope at 0 would be only about 0.017. Set the calculator to radians for the whole of calculus.
 
 ?? What is the slope of $y=\sin x$ at $x=\frac\pi3$?
 => $\cos\frac\pi3=\frac12$.
 
-## Step 2. The slope of the cosine is minus the sine
+## Step 2. Why? Look at the unit circle
 
-The cosine starts at its top, level, and then **falls**. So its slope starts at 0 and becomes negative, while the sine becomes positive. That is where the minus comes from:
+Five places and a good fit are not yet a reason. The unit circle gives one. A point runs along the circle with speed 1. After the time $x$ it has covered the arc $x$, so its angle is $x$ radians. Its height is $\sin x$, and its horizontal coordinate is $\cos x$. (With radius 1 you simply read off: across is the cosine, up is the sine.)
+
+The derivative of $\sin x$ asks: **how fast does the height change?** The point always moves at a right angle to the radius, with speed 1. This motion is partly upward and partly to the left.
+
+@fig circle | The unit circle with a point at 40 degrees. The radius points to it. An arrow of length 1 along the circle shows its motion. The arrow is split into an upward part of length cos x and a leftward part of length sin x.
+
+The arrow in {circle} is the radius, turned by a quarter turn. The radius goes $\cos x$ across and $\sin x$ up. After a quarter turn, “across” has become “up”, and “up” has become “to the left”. So the arrow goes $\cos x$ **up** and $\sin x$ **to the left**. The speed upward is $\cos x$. That is the formula.
+
+@anim uc2l9_wheel | **Watch it move: up speed and left speed.** The point runs around the circle, and its arrow is split into two parts. | A point on the unit circle at 0, 40, 90 and 150 degrees with its motion arrow of length 1; the upward part is cos x and the sideways part is minus sin x
+
+Test it at two places. At angle 0 the point is at $(1,0)$ and moves straight up: up speed 1 $=\cos0$. At the top of the circle it moves only sideways: up speed 0 $=\cos\frac\pi2$.
+
+?? The point is at $\pi$ (a half turn, on the left). In which direction does it move, and what is the slope of the sine there?
+=> Straight down. Slope −1, which is $\cos\pi$.
+
+## Step 3. The slope of the cosine is minus the sine
+
+The same picture gives the second formula. $\cos x$ is the horizontal coordinate. It changes by the sideways part of the arrow. That part has length $\sin x$ and points to the **left**, toward smaller numbers:
 
 $$ \frac{d}{dx}\cos x=-\sin x
 
-In {circle}: when the angle grows, the horizontal coordinate shrinks. The arrow points to the left, by the amount $\sin x$.
+You can also see it in the graph. The cosine starts at its top, level, and then **falls**. So its slope starts at 0 and becomes negative, while the sine becomes positive. If the slope were $+\sin x$, the cosine would have to climb after 0. It does not.
 
 @fig cosine | Top: the cosine curve with slopes 0, −1, 0, 1 at 0, π/2, π and 3π/2. Bottom: the curve y = −sin x with these heights.
+
+A first guess for many people is “the derivative of cosine is sine”. The guess fits at 0 and at $\pi$, where both are 0. At $\frac\pi2$ it fails: the slope is −1 there, but the sine is 1. A guess has to fit everywhere.
+
+?? What is the slope of $y=\cos x$ at $x=\frac\pi6$? Does the curve rise or fall there?
+=> $-\sin\frac\pi6=-\frac12$. It falls.
+
+## Step 4. The same with the definition
+
+The circle convinces the eye. The definition confirms it with algebra. You need one formula from precalculus: $\sin(x+h)=\sin x\cos h+\cos x\sin h$. Put it into the difference quotient and sort by $\sin x$ and $\cos x$:
+
+$$ \frac{\sin(x+h)-\sin x}{h}=\sin x\cdot\frac{\cos h-1}{h}+\cos x\cdot\frac{\sin h}{h}
+
+Now only two small fractions depend on $h$. Watch them with numbers:
+
+| $h$ | $\frac{\sin h}{h}$ | $\frac{\cos h-1}{h}$ |
+| --- | --- | --- |
+| 0.1 | 0.99833 | −0.04996 |
+| 0.01 | 0.99998 | −0.00500 |
+| 0.001 | 1.00000 | −0.00050 |
+
+The first one goes to 1, the second to 0. So the slope goes to $\sin x\cdot0+\cos x\cdot1=\cos x$. In lesson 2.13 you will see why the two limits are 1 and 0, without a table.
+
+The first column has a meaning of its own. For small angles, $\sin h\approx h$. An angle of 0.1 radians has a sine of 0.0998. Engineers use this all the time. It is only true in radians.
+
+?? Without a calculator: about how large is $\sin0.02$?
+=> About 0.02, because the slope of the sine at 0 is 1. (Exactly 0.0199987.)
+
+## Step 5. Four functions in a circle, and the signs
 
 | Function | $\sin x$ | $\cos x$ | $-\sin x$ | $-\cos x$ |
 | --- | --- | --- | --- | --- |
@@ -67,12 +114,49 @@ Each derivative is the next function in the row, and after four steps you are ba
 
 !! only the cosine brings a new minus. | $\frac{d}{dx}(3\cos x)=-3\sin x$. $\frac{d}{dx}(-3\cos x)=+3\sin x$. $\frac{d}{dx}(-3\sin x)=-3\cos x$, where the minus is only the old one.
 
+A routine for every term: first write down the number with its sign. Then write the derivative of the function behind it, **in brackets** if it has a minus. Then multiply.
+
+$$ -6\cos x\ \longrightarrow\ -6\cdot(-\sin x)=6\sin x
+
 ?? Find $\frac{d}{dx}(5\sin x-2\cos x)$.
 => $5\cos x+2\sin x$.
 
-## Step 3. $e^x$ is its own derivative
+?? Find $\frac{d}{dx}(x^2-\sin x-\cos x)$.
+=> $2x-\cos x+\sin x$.
 
-For every exponential function, the slope is proportional to the height. For $2^x$ the slope is about 0.69 times the height, and for $3^x$ about 1.10 times. Between 2 and 3 there is one base where the factor is exactly 1. That base is $e\approx2.718$:
+## Step 6. Radians only
+
+These formulas are true only when $x$ is in radians. Why? In radians, the angle is the length of the arc on the unit circle. That is why the point in Step 2 had speed 1. In degrees, a full turn is 360 units instead of about 6.28. The curve is stretched to the right, and all its slopes become smaller by the factor $\frac{2\pi}{360}\approx0.0175$.
+
+| | Full wave | Slope at 0 |
+| --- | --- | --- |
+| $x$ in radians | from 0 to 6.28 | 1 |
+| $x$ in degrees | from 0 to 360 | 0.0175 |
+
+So from now on: calculator to radians, for the whole of calculus. A plain number such as $\cos2$ means the angle 2 radians. That is a bit more than a quarter turn (1.57), so $\cos2\approx-0.42$ is negative. If your calculator shows 0.999, it is set to degrees.
+
+?? A calculator says that the slope of $\sin x$ at $x=3$ is $\cos3\approx0.9986$. What is wrong?
+=> It is in degree mode. 3 radians is almost a half turn (3.14), so the cosine is close to −1: $\cos3\approx-0.99$.
+
+## Step 7. $e^x$ is its own derivative
+
+Start with $2^x$ and calculate the slope at 0 from the definition: $\frac{2^h-2^0}{h}=\frac{2^h-1}{h}$. For $h=0.001$ you get about 0.693. The same for $3^x$: about 1.099.
+
+| Base $a$ | 2 | 2.5 | $e\approx2.718$ | 3 |
+| --- | --- | --- | --- | --- |
+| Slope of $a^x$ at 0 | 0.693 | 0.916 | 1 | 1.099 |
+
+For base 2 the slope is too small, for base 3 too large. Between them there is exactly one base for which the slope at 0 is exactly 1. This is one way to say what the number $e$ is.
+
+@fig bases | The curves y = 2ˣ, y = eˣ and y = 3ˣ near (0, 1), each with its tangent line at x = 0. The slopes are 0.69, 1 and 1.10.
+
+@anim uc2l9_base | **Watch it move: turn the base until the slope is 1.** The base runs from 2 to 3. | The curve y = aˣ with its tangent line at (0, 1); a goes 2, 2.5, 2.718, 3 and the slope goes 0.69, 0.92, 1.00, 1.10
+
+And at other places? Use the exponent rule $e^{x+h}=e^x\cdot e^h$:
+
+$$ \frac{e^{x+h}-e^x}{h}=e^x\cdot\frac{e^h-1}{h}\ \longrightarrow\ e^x\cdot1=e^x
+
+The fraction on the right is the slope at 0, and that is 1. So the slope at $x$ is the height at $x$:
 
 $$ \frac{d}{dx}e^x=e^x
 
@@ -87,7 +171,12 @@ At height 1 the slope is 1. At height 2 the slope is 2. At height 5 it is 5.
 ?? Find $\frac{d}{dx}(4e^x-x^3)$ and its value at 0.
 => $4e^x-3x^2$, at 0: 4.
 
-## Step 4. The derivative of $\ln x$ is $\frac1x$
+Such a curve describes everything that grows in proportion to what is already there: bacteria, money with interest, the first weeks of an epidemic. The more there is, the faster it grows.
+
+?? Find $\frac{d}{dx}(e^x+x^e+e^2)$. Look at each term twice.
+=> $e^x+e\,x^{e-1}+0$. In the second term the base varies, so it is a power. The third is a constant.
+
+## Step 8. The derivative of $\ln x$ is $\frac1x$
 
 Read slopes on the graph of $\ln x$: at 1 the slope is 1, at 2 it is $\frac12$, at 4 it is $\frac14$. The farther out, the flatter:
 
@@ -95,12 +184,22 @@ $$ \frac{d}{dx}\ln x=\frac1x\qquad(x>0)
 
 @fig ln | The curve y = ln x with tangent lines at x = 1, 2 and 4 with slopes 1, 1/2 and 1/4.
 
+Between 0 and 1 the curve is steep: at $\frac12$ the slope is $\frac{1}{1/2}=2$, at $\frac1{10}$ it is 10. It never falls, since $\frac1x$ is positive for every $x>0$. But it gets flatter and flatter.
+
+**Why?** $\ln x$ and $e^x$ undo each other. $\ln x=y$ means $e^y=x$. So their graphs are mirror images in the line $y=x$. In a mirror image across and up are exchanged. A slope of $\frac{\text{up}}{\text{across}}$ is turned over.
+
+@fig mirror | The curves y = eˣ and y = ln x and the dashed line y = x. At (1, e) on the first curve the slope is e. At the mirror point (e, 1) on the second curve the slope is 1/e.
+
+Take the point $(a,\ln a)$ on the logarithm. Its mirror point on $e^x$ is $(\ln a,a)$. The height there is $a$, so the slope there is $a$ as well. Turned over: $\frac1a$. That is the slope of $\ln x$ at $a$.
+
 This closes a gap. The power rule gives $x^2,\ x,\ 1$ (times a number) and then $x^{-2},x^{-3}$ as derivatives, but never $x^{-1}$. The function with slope $\frac1x$ is the logarithm.
+
+!! $\frac{d}{dx}\ln5$ is 0, not $\frac15$. | $\ln5\approx1.609$ is a number. The rule needs the variable inside the logarithm.
 
 ?? Find $\frac{d}{dx}(6\ln x+2x)$ and its value at 3.
 => $\frac6x+2$, at 3: 4.
 
-## Step 5. Mixed sums and values
+## Step 9. Mixed sums: tidy first, then term by term
 
 $$ f(x)=3\cos x-4\ln x+e^x-7\sqrt x+2
 
@@ -108,7 +207,27 @@ $$ f'(x)=-3\sin x-\frac4x+e^x-\frac{7}{2\sqrt x}
 
 Each term has its own rule, and the 2 disappears.
 
-**Values.** $g(x)=2\sin x+\cos x$. Find $g'\!\left(\frac\pi6\right)$:
+Some terms look frightening and are only powers with numbers in front. Take $g(x)=6\sin x-5\cos x-\left(\frac{3}{\sqrt[4]x}\right)^2$. Work on the last term alone:
+
+- Square the top and the bottom: $\frac{9}{(\sqrt[4]x)^2}$.
+- The root as a power: $(x^{1/4})^2=x^{1/2}$.
+- Bring it up: $9x^{-1/2}$.
+- Differentiate: $9\cdot\left(-\frac12\right)x^{-3/2}=-\frac92x^{-3/2}$.
+
+Now put everything together. The third term has a minus in front, so its sign turns:
+
+$$ g'(x)=6\cos x+5\sin x+\frac92x^{-3/2}
+
+A number such as $\pi^2$ in such a term is still only a number: $\frac{d}{dx}(\pi^2x^3)=3\pi^2x^2$.
+
+!! a square goes to every factor. | $\left(\frac{3}{\sqrt x}\right)^2$ is $\frac9x$, not $\frac3x$. The 3 is squared, too.
+
+?? Find $\frac{d}{dx}\left[\left(\frac{2}{x}\right)^3+e^x\right]$.
+=> $\frac{8}{x^3}=8x^{-3}$, so $-24x^{-4}+e^x$.
+
+## Step 10. Values at special angles
+
+$g(x)=2\sin x+\cos x$. Find $g'\!\left(\frac\pi6\right)$:
 
 - $g'(x)=2\cos x-\sin x$.
 - At $\frac\pi6$ (that is 30°): $2\cdot\frac{\sqrt3}2-\frac12=\sqrt3-\frac12\approx1.23$.
@@ -118,15 +237,63 @@ Each term has its own rule, and the 2 disappears.
 | $\sin x$ | 0 | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | 1 |
 | $\cos x$ | 1 | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | 0 |
 
-Some terms need tidying first: $\left(\frac{3}{\sqrt x}\right)^2=\frac9x=9x^{-1}$, with derivative $-\frac{9}{x^2}$.
+The angle goes into the derivative, not into $g$. $\frac\pi6$ is a sixth of a half turn, 30°.
 
 ?? $h(x)=x-2\cos x$. Find $h'\!\left(\frac\pi2\right)$.
 => $h'(x)=1+2\sin x$, at $\frac\pi2$: 3.
 
-## Step 6. The practice sets
+**Where is the tangent line level?** For $y=\sin x+\cos x$: $\cos x-\sin x=0$ means $\cos x=\sin x$. On the unit circle, across equals up: at $\frac\pi4$ and, on the opposite side, at $\frac{5\pi}4$. After every half turn it happens again.
+
+?? Find the tangent line to $y=\sin x$ at $x=\pi$.
+=> Point $(\pi,0)$, slope $\cos\pi=-1$: $y=-(x-\pi)=-x+\pi$.
+
+## Step 11. Which rule belongs to which term?
+
+You now have six kinds of terms. In a mixed sum, look at each one and name its kind before you write anything:
+
+| Kind | How to recognize it | Example | Derivative |
+| --- | --- | --- | --- |
+| constant | no $x$ at all | $\ln3$, $e^4$, $\sin2$ | 0 |
+| power | $x$ below, a number on top | $x^{e}$, $\sqrt x$, $\frac1x$ | $n\,x^{n-1}$ |
+| exponential | $e$ below, $x$ on top | $e^x$ | $e^x$ |
+| logarithm | $x$ inside $\ln$ | $\ln x$ | $\frac1x$ |
+| sine | $x$ inside $\sin$ | $\sin x$ | $\cos x$ |
+| cosine | $x$ inside $\cos$ | $\cos x$ | $-\sin x$ |
+
+Two pairs are easy to mix up. $\frac1x$ is a power, and its derivative is $-\frac{1}{x^2}$. $\ln x$ is a logarithm, and its derivative is $\frac1x$. So $\frac1x$ appears once as the question and once as the answer. In the same way $\cos x$ is the answer for the sine and the question for the minus sine.
+
+?? Name the kind and give the derivative: $\cos1$, $\ln x$, $x^{-1}$, $\cos x$.
+=> Constant, 0. Logarithm, $\frac1x$. Power, $-x^{-2}$. Cosine, $-\sin x$.
+
+## Step 12. Five problems from start to finish
+
+**Problem 1.** $f(x)=4\sin x-\frac12\cos x+3x$. Find $f'(0)$. Derivative: $4\cos x+\frac12\sin x+3$. At 0: $4+0+3=7$.
+
+**Problem 2.** Find the tangent line to $y=3e^x-2x$ at $x=0$. Height: 3. Derivative: $3e^x-2$, at 0: 1. Line: $y=x+3$.
+
+**Problem 3.** At which place does $y=\ln x-\frac{x}{4}$ have a level tangent line? $\frac1x-\frac14=0$, so $x=4$. Before 4 the curve rises, after 4 it falls.
+
+**Problem 4.** Where does $y=x+2\cos x$ have a level tangent line between 0 and $\pi$? $1-2\sin x=0$, so $\sin x=\frac12$. That is true at $\frac\pi6$ and at $\pi-\frac\pi6=\frac{5\pi}6$. Two places, because two points on the upper half of the circle have the height $\frac12$.
+
+**Problem 5: hours of daylight.** In one city the day has about $D(t)=12+4\sin t$ hours. Here $t$ is the time of year as an angle: $t=0$ in March, one full turn in a year. $D'(t)=4\cos t$. At $t=0$ the days get longer fastest, 4 hours per radian. A year of 365 days is 6.28 radians, so this is $\frac{4\cdot6.28}{365}\approx0.069$ hours, about 4 minutes per day. At $t=\frac\pi2$, in June, the day is longest and $D'=0$: for a few weeks the length hardly changes.
+
+## Step 13. The practice sets
 
 - **Derivatives of sin(x) and cos(x):** decide the sign term by term. Only the cosine turns it.
-- **Derivatives of 𝑒ˣ and ln(x):** $e^x$ stays, $\ln x$ becomes $\frac1x$, a constant becomes 0.
+- **Derivatives of 𝑒ˣ and ln(x):** $e^x$ stays, $\ln x$ becomes $\frac1x$, a constant becomes 0. Sine and cosine appear here, too.
+
+**Four problems like the ones you will meet.** **13a.** $f(x)=5x-4\sin x$. **13b.** $g(x)=-3\cos x+2x^4$. **13c.** $\frac{d}{dx}[6e^x+2\cos x-7]$. **13d.** $\frac{d}{dx}[-5\sin x-8\ln x+1]$.
+
+13a. $f'(x)=5-4\cos x$.
+
+13b. $g'(x)=3\sin x+8x^3$.
+
+13c. $6e^x-2\sin x$.
+
+13d. $-5\cos x-\frac8x$.
+
+?? $f(x)=3\ln x-\cos x+e^x-4$. Find $f'(x)$.
+=> $\frac3x+\sin x+e^x$.
 
 ## Summary
 
@@ -137,7 +304,9 @@ Some terms need tidying first: $\left(\frac{3}{\sqrt x}\right)^2=\frac9x=9x^{-1}
 | $e^x$ | $e^x$ | slope = height |
 | $\ln x$ | $\frac1x$ | flatter and flatter |
 
-Angles are in radians.
+- Angles are in radians.
+- The height on the circle changes by the across coordinate, the across coordinate by minus the height.
+- $e$ is the base for which the slope at 0 is exactly 1.
 
 ## Check yourself
 
@@ -177,19 +346,30 @@ Angles are in radians.
 12. Find $f'(x)$ for $f(x)=\sqrt x\left(\sqrt x+\frac{2}{\sqrt x}\right)+2\sin x$.
 => Multiply out: $x+2+2\sin x$. Derivative: $1+2\cos x$.
 
-13. The number of bacteria is $N(t)=500e^t$ after $t$ hours. Find $N'(2)$ and compare it with $N(2)$.
+13. Find $f'(x)$ for $f(x)=\left(\frac{5}{\sqrt x}\right)^2-3\cos x$.
+=> $\frac{25}{x}-3\cos x$ gives $-\frac{25}{x^2}+3\sin x$.
+
+14. For which $x$ between 0 and $2\pi$ is the tangent line to $y=\cos x$ steepest upward?
+=> The slope $-\sin x$ is largest where $\sin x=-1$: at $\frac{3\pi}2$, with slope 1.
+
+15. The number of bacteria is $N(t)=500e^t$ after $t$ hours. Find $N'(2)$ and compare it with $N(2)$.
 => Both are $500e^2\approx3695$. At that moment the culture grows by about 3695 bacteria per hour, as many as there are.
 
-14. For a model that gives the true answer the probability $p$, a common error measure is $E(p)=-\ln p$. Find $E'(p)$ at $p=0.5$ and at $p=0.01$. Which is steeper?
+16. For a model that gives the true answer the probability $p$, a common error measure is $E(p)=-\ln p$. Find $E'(p)$ at $p=0.5$ and at $p=0.01$. Which is steeper?
 => $E'(p)=-\frac1p$: −2 and −100. At 0.01 the error falls much faster when $p$ grows. Confident wrong answers are pushed hardest.
 
-15. Choose all that are correct. (a) $\frac{d}{dx}\sin x=-\cos x$. (b) $\frac{d}{dx}(-\sin x)=-\cos x$. (c) $\frac{d}{dx}e^x=x\,e^{x-1}$. (d) $\frac{d}{dx}(3\ln x)=\frac{3}{x}$. (e) $\frac{d}{dx}\ln5=\frac15$.
+17. Choose all that are correct. (a) $\frac{d}{dx}\sin x=-\cos x$. (b) $\frac{d}{dx}(-\sin x)=-\cos x$. (c) $\frac{d}{dx}e^x=x\,e^{x-1}$. (d) $\frac{d}{dx}(3\ln x)=\frac{3}{x}$. (e) $\frac{d}{dx}\ln5=\frac15$.
 => (b) and (d). (e) is a constant, so 0.
 
-16. Find the mistake. “$\frac{d}{dx}(2-5\cos x)=-5\sin x$.”
+18. Find the mistake. “$\frac{d}{dx}(2-5\cos x)=-5\sin x$.”
 => $-5\cdot(-\sin x)=+5\sin x$. Two minus signs make plus.
 
-17. **Mixed review (unit 2, lesson 8).** Find $f'(1)$ for $f(x)=\frac{2}{x^3}+4\ln x$.
+19. Find the mistake. “$\frac{d}{dx}e^x=x\,e^{x-1}$ by the power rule.”
+=> The power rule needs a variable base and a constant exponent. Here it is the other way round. The derivative is $e^x$.
+
+20. **Mixed review (unit 2, lesson 8).** Find $f'(1)$ for $f(x)=\frac{2}{x^3}+4\ln x$.
 => $-6x^{-4}+\frac4x$, at 1: −2.
 
 **Ready for the practice sets?** The exercises are **Derivatives of sin(x) and cos(x)** and **Derivatives of 𝑒ˣ and ln(x)**. If questions 3, 5 and 16 went well, go ahead.
+
+**Next: lesson 2.10, the product rule.** It tells you what to do with $x^2\sin x$ and $x\,e^x$.

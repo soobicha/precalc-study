@@ -7,7 +7,7 @@ The one idea behind the whole lesson: **bring the exponent to the front, then lo
 
 @fig idea | The graphs of y = x, y = x² and y = x³, each with its tangent line at (1, 1). The slopes are 1, 2 and 3.
 
-{idea} shows the rule at one place. At $x=1$ the derivative of $x^n$ is $n\cdot1^{n-1}=n$.
+{idea} shows the rule at one place. All three graphs go through $(1,1)$. At $x=1$ the derivative of $x^n$ is $n\cdot1^{n-1}=n$: the line has slope 1, the parabola 2, the cubic 3. The higher the power, the more steeply it goes through this point.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -20,12 +20,19 @@ The one idea behind the whole lesson: **bring the exponent to the front, then lo
 (d) What is $\frac{d}{dx}x^3$? (Lesson 2.3, question 6.)
 
 => All four answers, with the place to look if one was hard:
-=> (a) $x^{-4}$ and $x^{1/2}$. See Step 4.
-=> (b) −4 and $-\frac23$. See Steps 2 and 3.
-=> (c) 2, $2^2=4$, $\frac12$. See Step 5.
+=> (a) $x^{-4}$ and $x^{1/2}$. See Step 6.
+=> (b) −4 and $-\frac23$. See Steps 4 and 5.
+=> (c) 2, $2^2=4$, $\frac12$. See Step 7.
 => (d) $3x^2$. See Step 1.
 
-## Step 1. The pattern, and where it comes from
+## Step 1. The rule in slow motion
+
+Take $x^5$. The exponent is 5.
+
+1. **Bring it to the front.** Write a 5 as a factor: $5\,x^{\;?}$
+2. **Lower the exponent by 1.** $5-1=4$: $\ 5x^4$.
+
+That is the whole rule. The base $x$ does not change. The old exponent appears twice: once as a factor, once, made smaller by 1, as the new exponent.
 
 | $f(x)$ | $x$ | $x^2$ | $x^3$ | $x^4$ | $x^{10}$ |
 | --- | --- | --- | --- | --- | --- |
@@ -33,44 +40,108 @@ The one idea behind the whole lesson: **bring the exponent to the front, then lo
 
 The first three come from the definition. $x=x^1$ gives $1\cdot x^0=1$, the slope of the line $y=x$.
 
+$x^2$ gives $2\cdot x^{1}=2x$. That is the result you worked out with the limit in lesson 2.3. The rule and the definition agree. They must, because the rule is only a shortcut for the limit.
+
+!! the exponent does not disappear when it comes down. | $\frac{d}{dx}x^5$ is $5x^4$, not $5x^5$ and not $x^4$. Both moves are needed.
+
+?? Find $\frac{d}{dx}x^7$ and $\frac{d}{dx}x^{25}$.
+=> $7x^6$ and $25x^{24}$.
+
+## Step 2. Why does the exponent come down? A picture
+
 Why does the exponent come down? Look at a square with side $x$. Its area is $x^2$. Make the side longer by $h$. {square} shows what is added: two strips with area $xh$ each, and a tiny corner $h^2$.
 
 @fig square | A square with side x. Two strips of width h are added on the right and on top, each with area xh, and a small corner square with area h².
 
 $$ \frac{(x+h)^2-x^2}{h}=\frac{2xh+h^2}{h}=2x+h\to2x
 
-Two sides grow, so there are two strips. A cube has three faces that grow, each with area $x^2$: $3x^2$. For $x^n$ there are $n$ factors, and each of them contributes one term $x^{n-1}h$. Everything else contains $h^2$ or more and disappears.
+Two sides grow, so there are two strips. That is the 2 in $2x$.
 
 @anim uc2l6_square | **Watch it move: two strips and a corner.** The square grows, and the corner becomes unimportant. | A square with side 5 grows by h; the added area is split into two strips 5h and a corner h²; as h shrinks, added area divided by h goes to 10
 
-?? Find $\frac{d}{dx}x^7$ and $\frac{d}{dx}x^{25}$.
-=> $7x^6$ and $25x^{24}$.
+With a cube it is the same in space. A cube with side $x$ has volume $x^3$. Let it grow by $h$ at three faces, the right one, the top and the front. Each face adds a slab with area $x^2$ and thickness $h$.
 
-## Step 2. Negative exponents
+@fig cube | A cube with side x. On three faces, a slab of thickness h is added: at the right, on top and in front. Next to it a list: three slabs with x squared times h, three thin bars with x times h squared, one tiny cube with h cubed.
 
-The rule also holds when $n$ is negative:
+Three slabs $x^2h$ make the $3x^2$. The thin bars along the edges have volume $xh^2$, the little cube in the corner has $h^3$. After dividing by $h$ they still contain an $h$, and they go to 0.
+
+?? The side of a cube grows from 10 to 10.1. About how much volume is added? Use only the three slabs.
+=> $3\cdot10^2\cdot0.1=30$. The exact number is $10.1^3-1000=30.301$. The bars and the corner add only 0.301.
+
+## Step 3. A proof for every whole number
+
+Pictures end after the third power. Algebra goes on. Multiply out $(x+h)^4=(x+h)(x+h)(x+h)(x+h)$. For every term you choose $x$ or $h$ from each of the four brackets.
+
+- $x$ from all four: $x^4$. This happens once.
+- $h$ from **one** bracket and $x$ from the other three: $x^3h$. The $h$ can come from bracket 1, 2, 3 or 4. So this happens 4 times: $4x^3h$.
+- $h$ from two or more brackets: terms with $h^2$, $h^3$, $h^4$.
+
+$$ (x+h)^4=x^4+4x^3h+6x^2h^2+4xh^3+h^4
+
+Now the slope. $x^4$ goes away, and you divide by $h$:
+
+$$ \frac{(x+h)^4-x^4}{h}=4x^3+6x^2h+4xh^2+h^3\;\to\;4x^3
+
+With $n$ brackets, the single $h$ can come from $n$ places. So you get $n\,x^{n-1}h$, plus terms with $h^2$ or more. Divided by $h$, only $nx^{n-1}$ survives. This is the proof for every whole number $n$. It also tells you what the $n$ in front counts: **the number of brackets the $h$ can come from.**
+
+@anim uc2l6_terms | **Watch it move: only one term survives.** The four parts of the slope of $x^4$ at 1, for smaller and smaller $h$. | Bars for 4x³, 6x²h, 4xh² and h³ at x = 1; as h goes from 0.5 to 0.01 the last three shrink to nothing and the first stays 4
+
+?? How many times does $x^5h$ appear when you multiply out $(x+h)^6$? What follows for the derivative of $x^6$?
+=> 6 times, once for each bracket. So the derivative is $6x^5$.
+
+## Step 4. Negative exponents
+
+A negative exponent means “one divided by”: $x^{-3}=\frac{1}{x^3}$. The rule holds here too:
 
 $$ \frac{d}{dx}x^{-3}=-3x^{-3-1}=-3x^{-4}
 
 !! lower by 1 means away from 0 here. | $-3-1=-4$, not −2. On the number line you go one step to the left. For $x^{-1}$ you get $-1\cdot x^{-2}$.
 
-Check with the definition: question 8 of lesson 2.3 found the slope $-\frac14$ for $\frac1x$ at 2. The rule gives $-x^{-2}=-\frac1{x^2}$, and at 2 that is $-\frac14$.
+@fig line | A number line of exponents from −4 to 4. Arrows go one step to the left: from 3 to 2, from 1 to 0, and from −3 to −4. From one half an arrow goes to minus one half.
+
+{line} shows the second move for every kind of exponent. It is always one step to the **left**. Right of 0 this makes the number smaller in size, left of 0 larger in size.
+
+Is the rule really true for $x^{-1}$? Test it with the definition. For $f(x)=\frac1x$:
+
+$$ \frac{1}{h}\left(\frac{1}{x+h}-\frac1x\right)=\frac1h\cdot\frac{x-(x+h)}{x(x+h)}=\frac1h\cdot\frac{-h}{x(x+h)}=\frac{-1}{x(x+h)}\to-\frac{1}{x^2}
+
+The rule says $-1\cdot x^{-2}=-\frac1{x^2}$. The same. The minus sign fits the graph: $\frac1x$ falls on both sides of 0.
+
+A very large negative exponent changes nothing: $\frac{d}{dx}x^{-40}=-40x^{-41}$.
 
 ?? Find $\frac{d}{dx}x^{-5}$.
 => $-5x^{-6}$.
 
-## Step 3. Fractions as exponents
+## Step 5. Fractions and decimals as exponents
 
 $$ \frac{d}{dx}x^{5/2}=\tfrac52x^{3/2}\qquad\qquad\frac{d}{dx}x^{1/3}=\tfrac13x^{-2/3}
 
 Subtract 1 as a fraction: $\frac52-\frac22=\frac32$ and $\frac13-\frac33=-\frac23$. If the exponent is between 0 and 1, the new one is negative.
 
+With decimals it is even shorter: $\frac{d}{dx}x^{3.8}=3.8\,x^{2.8}$.
+
+Test one of them with the definition as well: $f(x)=\sqrt x=x^{1/2}$. Multiply top and bottom by $\sqrt{x+h}+\sqrt x$, as in lesson 1.8:
+
+$$ \frac{\sqrt{x+h}-\sqrt x}{h}=\frac{(x+h)-x}{h\left(\sqrt{x+h}+\sqrt x\right)}=\frac{1}{\sqrt{x+h}+\sqrt x}\to\frac{1}{2\sqrt x}
+
+And the rule: $\frac12x^{-1/2}=\frac12\cdot\frac{1}{\sqrt x}$. The same again.
+
+You have now seen a proof for all positive whole numbers, for −1 and for $\frac12$. The rule is true for every constant exponent except that $n=0$ needs no rule: $x^0=1$ is constant and has derivative 0.
+
 ?? Find $\frac{d}{dx}x^{3/4}$ and $\frac{d}{dx}x^{1.6}$.
 => $\frac34x^{-1/4}$ and $1.6\,x^{0.6}$.
 
-## Step 4. Rewrite first
+## Step 6. Rewrite first
 
-Roots and fractions are powers in disguise. The rule needs the form $x^n$.
+Roots and fractions are powers in disguise. The rule needs the form $x^n$. You need three facts about exponents:
+
+| Fact | Example |
+| --- | --- |
+| $\frac{1}{x^a}=x^{-a}$ | $\frac{1}{x^4}=x^{-4}$ |
+| $\sqrt[b]{x}=x^{1/b}$ | $\sqrt[3]x=x^{1/3}$, $\ \sqrt x=x^{1/2}$ |
+| $(x^a)^c=x^{a\cdot c}$ | $\sqrt[3]{x^2}=(x^2)^{1/3}=x^{2/3}$ |
+
+In the third line the exponents are **multiplied**: $2\cdot\frac13=\frac23$. **The power goes on top, the root goes below.**
 
 | You see | Write | Derivative | Back again |
 | --- | --- | --- | --- |
@@ -82,7 +153,9 @@ Roots and fractions are powers in disguise. The rule needs the form $x^n$.
 | $\sqrt[3]{x^5}$ | $x^{5/3}$ | $\frac53x^{2/3}$ | $\frac53\sqrt[3]{x^2}$ |
 | $\frac{1}{\sqrt x}$ | $x^{-1/2}$ | $-\frac12x^{-3/2}$ | $-\frac{1}{2x\sqrt x}$ |
 
-How to read a root: $\sqrt[3]{x^5}=(x^5)^{1/3}=x^{5/3}$. **The power goes on top, the root goes below.** A power in a denominator gets a minus sign.
+@anim uc2l6_moves | **Watch it move: rewrite, bring down, lower.** Three examples in the same three moves. | The functions 1/x³, √x and ∛(x²) are rewritten as powers, the exponent moves to the front, and the new exponent appears
+
+Do the last row of the table slowly, because it needs two facts. $\frac{1}{\sqrt x}=\frac{1}{x^{1/2}}=x^{-1/2}$. Bring down: $-\frac12$. Lower by 1: $-\frac12-\frac22=-\frac32$. Back again: $x^{3/2}=x\cdot\sqrt x$ stands below.
 
 @fig root | The curve y = √x with its tangent line at (4, 2). The slope there is 1/4. A second tangent at (1, 1) has slope 1/2. Near 0 the curve is very steep.
 
@@ -90,14 +163,15 @@ How to read a root: $\sqrt[3]{x^5}=(x^5)^{1/3}=x^{5/3}$. **The power goes on top
 
 !! the derivative of $\frac{1}{x^4}$ is not $\frac{1}{4x^3}$. | You cannot use the rule inside a denominator. Move the power up first.
 
-@anim uc2l6_moves | **Watch it move: rewrite, bring down, lower.** Three examples in the same three moves. | The functions 1/x³, √x and ∛(x²) are rewritten as powers, the exponent moves to the front, and the new exponent appears
-
 ?? Find $\frac{d}{dx}\sqrt[4]{x}$ and $\frac{d}{dx}\frac{1}{x^6}$.
 => $\frac14x^{-3/4}$ and $-6x^{-7}=-\frac{6}{x^7}$.
 
-## Step 5. Put a number in
+?? Write $\frac{1}{\sqrt[3]{x^2}}$ as a power and differentiate it.
+=> $x^{-2/3}$. Derivative: $-\frac23x^{-5/3}$, because $-\frac23-\frac33=-\frac53$.
 
-Differentiate first, then substitute. $f(x)=\sqrt{x^3}$, find $f'(25)$:
+## Step 7. Put a number in
+
+Often you need the derivative at one place. **Differentiate first, then substitute.**
 
 - $f(x)=x^{3/2}$, so $f'(x)=\frac32x^{1/2}=\frac32\sqrt x$.
 - $f'(25)=\frac32\cdot5=7.5$.
@@ -107,33 +181,105 @@ $g(x)=\sqrt[3]{x^2}$, find $g'(8)$:
 - $g(x)=x^{2/3}$, so $g'(x)=\frac23x^{-1/3}=\frac{2}{3\sqrt[3]x}$.
 - $g'(8)=\frac{2}{3\cdot2}=\frac13$.
 
-For $8^{-1/3}$, take the root first, then turn it over: $8^{1/3}=2$, so $8^{-1/3}=\frac12$. A negative exponent does not make the number negative.
+How to calculate a power with a fraction, in the order that keeps the numbers small: **root first, then power, then turn over if there is a minus sign.**
+
+| Power | Root | Power | Turn over |
+| --- | --- | --- | --- |
+| $16^{3/2}$ | $\sqrt{16}=4$ | $4^3=64$ | |
+| $27^{2/3}$ | $\sqrt[3]{27}=3$ | $3^2=9$ | |
+| $8^{-1/3}$ | $\sqrt[3]8=2$ | $2^1=2$ | $\frac12$ |
+| $4^{-3/2}$ | $\sqrt4=2$ | $2^3=8$ | $\frac18$ |
+
+!! a negative exponent does not make the number negative. | $4^{-3/2}$ is $\frac18$, not −8. The minus sign says “below the line”. A negative result can only come from the factor in front.
 
 !! do not substitute first. | $f(25)=125$ is a number, and the derivative of a number is 0. The slope at 25 comes from the function, not from its value.
 
 ?? $h(x)=\frac{1}{x^2}$. Find $h'(-2)$.
 => $h'(x)=-2x^{-3}=-\frac{2}{x^3}$. At −2: $-\frac{2}{-8}=\frac14$.
 
-## Step 6. What the rule does not cover
+## Step 8. The derivative is a graph, too
+
+The rule gives you not one slope, but all of them. For $x^3$ the slope at $x$ is $3x^2$. Draw this as a second graph.
+
+@fig pairs | (a) The graph of x³ with tangent lines at −1, 0 and 1. (b) The graph of 3x² with the points (−1, 3), (0, 0) and (1, 3): the slopes of the tangent lines.
+
+$3x^2$ is never negative. So $x^3$ never falls. At 0 it is level for a moment. And the slopes at −1 and 1 are the same, 3. You could see all this in the graph on the left. The formula says it without a graph.
+
+@anim uc2l6_slide | **Watch it move: the slope draws a curve.** A tangent line slides along $y=x^3$, and its slope is plotted below. | The curve y = x³ with a moving tangent line; next to it the point (x, slope) draws the parabola 3x²
+
+?? Is there a place where $y=x^4$ has a negative slope?
+=> Yes. $4x^3$ is negative for every negative $x$. At −1 the slope is −4.
+
+## Step 9. What the rule does not cover
 
 The rule is for a **variable base with a constant exponent**: $x^n$. In $2^x$ it is the other way round, and $x\cdot2^{x-1}$ is wrong. Exponential functions have their own rule (lesson 2.9 and unit 3).
 
 @fig versus | Two graphs. (a) y = x²: the base varies, the power rule holds. (b) y = 2ˣ: the exponent varies, the power rule does not hold. The slope at 0 is about 0.69.
 
+| You see | Which kind? | Derivative |
+| --- | --- | --- |
+| $x^{6}$ | variable base, constant exponent | $6x^5$ |
+| $x^{\pi}$ | $\pi$ is a constant | $\pi x^{\pi-1}$ |
+| $6^x$ | constant base | not with this rule |
+| $6^2$ | the number 36 | 0 |
+| $x^x$ | both vary | not with this rule |
+
 ?? Which of these can you do with the power rule: $x^5$, $5^x$, $\frac{1}{x^5}$, $x^{\pi}$, $5^3$?
 => $x^5$, $\frac{1}{x^5}=x^{-5}$ and $x^{\pi}$ (derivative $\pi x^{\pi-1}$). $5^x$ is exponential. $5^3$ is the number 125, with derivative 0.
 
-## Step 7. The practice sets
+## Step 10. Six problems from start to finish
+
+**Problem 1.** $f(x)=\frac{1}{x^5}$, find $f'(x)$ and $f'(-1)$. Rewrite: $x^{-5}$. Derivative: $-5x^{-6}=-\frac{5}{x^6}$. At −1: $(-1)^6=1$, so $f'(-1)=-5$.
+
+**Problem 2.** $f(x)=\sqrt[4]{x^3}$, find $f'(16)$. Rewrite: $x^{3/4}$. Derivative: $\frac34x^{-1/4}$. At 16: root first, $\sqrt[4]{16}=2$, turn over: $\frac12$. So $f'(16)=\frac34\cdot\frac12=\frac38$.
+
+**Problem 3.** Find the tangent line to $y=\frac{1}{x^2}$ at $x=2$. Height: $\frac14$. Derivative: $-2x^{-3}=-\frac{2}{x^3}$, at 2: $-\frac28=-\frac14$. Line: $y-\frac14=-\frac14(x-2)$, or $y=-\frac14x+\frac34$.
+
+**Problem 4.** At which places does $y=x^3$ have slope 12? Set the derivative equal to 12: $3x^2=12$, so $x^2=4$ and $x=2$ **or** $x=-2$. Two places, at the points $(2,8)$ and $(-2,-8)$. Do not forget the negative one.
+
+**Problem 5: from biology.** The energy that an animal needs at rest grows about like $M^{0.75}$, where $M$ is its body mass in kg (one standard estimate). The derivative is $0.75\,M^{-0.25}$. For $M=16$: $16^{0.25}=2$, so $0.75\cdot\frac12=0.375$. For $M=81$: $\frac{0.75}{3}=0.25$. The derivative falls. One more kilogram costs a large animal less extra energy than a small one.
+
+**Problem 6: a radius and an area.** A round spot on the skin has radius $r$ in millimeters and area $\pi r^2$. How fast does the area grow with the radius? $\pi$ is a constant factor and waits in front (lesson 2.7 shows why). The derivative of $r^2$ is $2r$. Together: $2\pi r$. That is the length of the edge of the circle! It makes sense. If the radius grows by a tiny $h$, a thin ring is added along the edge. Its area is about the length of the edge times $h$. It is the same thought as the strips on the square in Step 2.
+
+## Step 11. How to check yourself
+
+Three quick tests find most mistakes.
+
+**Test with a number.** The rule says that the slope of $\sqrt x$ at 4 is $\frac14$. Take a second point close by: $\sqrt{4.1}\approx2.0248$. The slope between the points is $\frac{0.0248}{0.1}=0.248$. That fits. If you had forgotten the minus sign in the exponent and written $\frac12x^{1/2}$, you would have got 1 at 4. The test shows at once that this is wrong.
+
+**Test with the graph.** Does the curve rise or fall there? $\frac{1}{x^4}$ falls for positive $x$, so the derivative must be negative there. $-\frac{4}{x^5}$ is negative for positive $x$. Good.
+
+**Test the size of the exponent.** The new exponent must be exactly 1 less than the old one. Write both next to each other: $-3$ and $-4$, $\frac12$ and $-\frac12$. The difference must be 1.
+
+?? Somebody writes $\frac{d}{dx}x^{-2}=-2x^{-1}$. Which of the three tests finds the mistake fastest?
+=> The third one. From −2 to −1 is one step to the right, not to the left. Correct: $-2x^{-3}$.
+
+## Step 12. The practice sets
 
 - **Power rule (positive integer powers):** straight from the rule.
-- **Power rule (negative & fractional powers):** careful with $n-1$. For values: root first, then power, then turn over.
+- **Power rule (negative & fractional powers):** careful with $n-1$. Half of the questions ask for a value at a place: root first, then power, then turn over.
 - **Power rule (with rewriting the expression):** power on top, root below, minus sign for a denominator.
+
+**Four problems like the ones you will meet.** **12a.** $\frac{d}{dx}x^9$. **12b.** $f(x)=x^{5/3}$. Find $f'(8)$. **12c.** $f(x)=x^{-3}$. Find $f'(-1)$. **12d.** $f(x)=\sqrt{x^7}$. Find $f'(x)$ and $f'(4)$.
+
+12a. $9x^8$.
+
+12b. $f'(x)=\frac53x^{2/3}$. $8^{2/3}=2^2=4$. Result: $\frac{20}{3}$.
+
+12c. $f'(x)=-3x^{-4}=-\frac{3}{x^4}$. $(-1)^4=1$. Result: −3.
+
+12d. $x^{7/2}$, derivative $\frac72x^{5/2}$. $4^{5/2}=2^5=32$. $\frac72\cdot32=112$.
+
+?? $f(x)=\frac{1}{x^4}$. Find $f'(2)$.
+=> $-4x^{-5}$. $2^5=32$. Result: $-\frac{4}{32}=-\frac18$.
 
 ## Summary
 
 $$ \frac{d}{dx}x^n=n\,x^{n-1}\qquad\text{for every constant }n\neq0
 
-Rewrite as a power, bring down, lower by 1, write it back if you are asked to. Then put numbers in.
+- The $n$ in front counts the brackets the single $h$ can come from.
+- Rewrite as a power, bring down, lower by 1, write it back if you are asked to. Then put numbers in.
+- Variable below, constant above: only then does the rule apply.
 
 ## Check yourself
 
@@ -173,19 +319,30 @@ Rewrite as a power, bring down, lower by 1, write it back if you are asked to. T
 12. Find the tangent line to $y=\sqrt x$ at $x=4$.
 => Point $(4,2)$, slope $\frac{1}{2\cdot2}=\frac14$: $y-2=\frac14(x-4)$, or $y=\frac14x+1$.
 
-13. A round spot on the skin has area $A=\pi r^2$. By what factor does the derivative of $r^2$ at $r=6$ differ from that at $r=3$?
+13. At which places does $y=\frac1x$ have slope $-\frac19$?
+=> $-\frac{1}{x^2}=-\frac19$, so $x^2=9$: $x=3$ and $x=-3$.
+
+14. In $(x+h)^8$, which term decides the derivative of $x^8$, and why do the others not matter?
+=> $8x^7h$. All later terms contain $h^2$ or more. After dividing by $h$ they still have a factor $h$ and go to 0.
+
+15. A round spot on the skin has area $A=\pi r^2$. By what factor does the derivative of $r^2$ at $r=6$ differ from that at $r=3$?
 => $2r$ is 12 and 6: twice as large. The same extra millimeter of radius adds twice as much area.
 
-14. Choose all that are correct. (a) $\frac{d}{dx}x^{-2}=-2x^{-1}$. (b) $\frac{d}{dx}x^{1/2}=\frac{1}{2\sqrt x}$. (c) $\frac{d}{dx}3^x=x\,3^{x-1}$. (d) $\frac{d}{dx}x=1$. (e) $\frac{d}{dx}\frac{1}{x}=-\frac{1}{x^2}$.
+16. The number of possible pairs of $n$ features in a data set grows about like $\frac12n^2$. The derivative of $n^2$ is $2n$, so half of it is $n$. What does this say for 100 features?
+=> One more feature adds about 100 new pairs. Exactly: from 100 to 101 features there are 100 new pairs.
+
+17. Choose all that are correct. (a) $\frac{d}{dx}x^{-2}=-2x^{-1}$. (b) $\frac{d}{dx}x^{1/2}=\frac{1}{2\sqrt x}$. (c) $\frac{d}{dx}3^x=x\,3^{x-1}$. (d) $\frac{d}{dx}x=1$. (e) $\frac{d}{dx}\frac{1}{x}=-\frac{1}{x^2}$.
 => (b), (d) and (e). (a) should be $-2x^{-3}$. (c) is not a power of $x$.
 
-15. Find the mistake. “$\frac{d}{dx}\sqrt[3]{x^2}=\frac{d}{dx}x^{3/2}=\frac32x^{1/2}$.”
+18. Find the mistake. “$\frac{d}{dx}\sqrt[3]{x^2}=\frac{d}{dx}x^{3/2}=\frac32x^{1/2}$.”
 => Power and root were exchanged. $\sqrt[3]{x^2}=x^{2/3}$, derivative $\frac23x^{-1/3}$.
 
-16. Find the mistake. “$f(x)=x^3$. $f(2)=8$, so $f'(2)=0$, because 8 is a constant.”
+19. Find the mistake. “$f(x)=x^3$. $f(2)=8$, so $f'(2)=0$, because 8 is a constant.”
 => Differentiate before you put the number in: $f'(x)=3x^2$, $f'(2)=12$.
 
-17. **Mixed review (unit 2, lesson 5).** Is $\sqrt[3]{x}$ differentiable at 0? What does the power rule show there?
+20. **Mixed review (unit 2, lesson 5).** Is $\sqrt[3]{x}$ differentiable at 0? What does the power rule show there?
 => No. $\frac{1}{3\sqrt[3]{x^2}}$ divides by 0 at 0. The tangent is vertical.
 
 **Ready for the practice sets?** The three exercises are **Power rule** with positive integer powers, with negative and fractional powers, and with rewriting. If questions 2, 10 and 11 went well, go ahead.
+
+**Next: lesson 2.7, sums, differences and factors.** There you put powers together, so that you can differentiate every polynomial.

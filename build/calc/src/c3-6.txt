@@ -11,7 +11,9 @@ $$ \frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}\qquad\frac{d}{dx}\arccos x=-\fra
 
 {idea} already tells the signs. $\arcsin$ climbs, $\arccos$ falls by exactly the same amount, $\arctan$ climbs.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+There is more to see in the picture. $\arcsin$ and $\arccos$ live only between $-1$ and 1, and at both ends they become vertical. $\arctan$ accepts every number, but far out it gets flat. A good formula for the slope must say all of this. At the end of Step 5 you can check it.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) What are $\arcsin\frac12$ and $\arctan1$, in radians?
 
@@ -21,91 +23,297 @@ $$ \frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}\qquad\frac{d}{dx}\arccos x=-\fra
 
 (d) Find $\frac{d}{dx}\sqrt{1-x^2}$.
 
-=> All four answers, with the place to look if one was hard:
+(e) Simplify $\frac{1}{\sqrt{1-\frac{9}{25}}}$.
+
+=> All five answers, with the place to look if one was hard:
 => (a) $\frac\pi6$ and $\frac\pi4$. An inverse trig function takes a **ratio** and gives an **angle**. See Step 1.
-=> (b) $\sqrt{1-x^2}$. See Step 1.
+=> (b) $\sqrt{1-x^2}$. See Step 2.
 => (c) From −1 to 1, because a sine is never larger. See Step 1.
-=> (d) $\frac{-2x}{2\sqrt{1-x^2}}=-\frac{x}{\sqrt{1-x^2}}$. See Step 4.
+=> (d) $\frac{-2x}{2\sqrt{1-x^2}}=-\frac{x}{\sqrt{1-x^2}}$. See Step 6.
+=> (e) $\frac{1}{\sqrt{16/25}}=\frac{1}{4/5}=\frac54$. See Step 3.
 
-## Step 1. arcsin
+## Step 1. What these functions do
 
-$y=\arcsin x$ means $\sin y=x$. Here $x$ is a ratio (no unit), and $y$ is an angle in radians. Differentiate:
+The sine takes an **angle** and gives a **ratio**: $\sin\frac\pi6=\frac12$. Its inverse goes back: it takes the ratio and gives the angle.
 
-$$ \cos y\cdot y'=1\quad\Longrightarrow\quad y'=\frac{1}{\cos y}
+$$ \arcsin\tfrac12=\tfrac\pi6\quad\text{because}\quad\sin\tfrac\pi6=\tfrac12
 
-Correct, but we want an answer with $x$. Draw the triangle for “$\sin y=x$”: hypotenuse 1, opposite side $x$. By Pythagoras the side next to $y$ is $\sqrt{1-x^2}$. That is $\cos y$:
+So always ask: is this number an input or an output? In $\arcsin0.6=0.6435$, the 0.6 is a ratio without a unit. The 0.6435 is an angle in radians, about $36.9°$.
 
-$$ \frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}
+Many angles have the same sine. So each inverse function gives back only one of them, from a fixed window:
 
-@fig triangle | Left: a right triangle with hypotenuse 1, opposite side x and adjacent side √(1 − x²) for sin y = x. Right: a right triangle with opposite side x, adjacent side 1 and hypotenuse √(1 + x²) for tan y = x.
+| Function | Accepts | Gives an angle from |
+| --- | --- | --- |
+| $\arcsin x$ | $-1$ to 1 | $-\frac\pi2$ to $\frac\pi2$ (right half of the circle) |
+| $\arccos x$ | $-1$ to 1 | 0 to $\pi$ (upper half) |
+| $\arctan x$ | every number | between $-\frac\pi2$ and $\frac\pi2$ (right half) |
 
-At $x=0$ the slope is 1. Near $x=1$ the root gets close to 0 and the slope grows without bound: the curve ends vertically.
-
-@anim uc3l6_arcsin | **Watch it move: from the triangle to the slope.** | The angle y opens, the triangle with hypotenuse 1 changes; the opposite side is x, the adjacent side is the square root, and the slope of arcsin is one over it
-
-?? Find the slope of $y=\arcsin x$ at $x=\frac35$.
-=> $\frac{1}{\sqrt{1-\frac{9}{25}}}=\frac{1}{4/5}=\frac54$.
-
-## Step 2. arccos
-
-The same steps with $\cos y=x$: $-\sin y\cdot y'=1$, so $y'=-\frac{1}{\sin y}=-\frac{1}{\sqrt{1-x^2}}$.
-
-Another way to see it: $\arcsin x+\arccos x=\frac\pi2$ for every $x$. (In a right triangle the two sharp angles add up to 90°.) A constant sum means that the slopes cancel: one is the negative of the other.
-
-!! “co” means minus, again. | $\arccos$ has the minus, just as $\cos$, $\cot$ and $\csc$.
-
-?? Find $\frac{d}{dx}(\arcsin x+3\arccos x)$.
-=> $\frac{1-3}{\sqrt{1-x^2}}=-\frac{2}{\sqrt{1-x^2}}$.
-
-## Step 3. arctan
-
-$\tan y=x$. Differentiate: $\frac{1}{\cos^2y}\cdot y'=1$, so $y'=\cos^2y$.
-
-The triangle for $\tan y=x$: opposite $x$, adjacent 1, hypotenuse $\sqrt{1+x^2}$. So $\cos y=\frac{1}{\sqrt{1+x^2}}$ and
-
-$$ \frac{d}{dx}\arctan x=\frac{1}{1+x^2}
-
-No root here, because the cosine is squared. And every $x$ is allowed. At 0 the slope is 1. Far out it is nearly 0, and the curve goes flat toward $\frac\pi2$.
-
-!! plus for arctan, minus under the root for arcsin. | $1+x^2$ comes from a hypotenuse, $1-x^2$ from a shorter side. If you mix them up, draw the triangle.
-
-?? Find the slope of $y=\arctan x$ at $x=-3$.
-=> $\frac{1}{1+9}=\frac{1}{10}$.
-
-## Step 4. With an inside: the chain rule
-
-In all practice questions there is something inside. For $f(x)=\arcsin\left(\frac x3\right)$:
-
-$$ f'(x)=\frac{1}{\sqrt{1-\left(\frac x3\right)^2}}\cdot\frac13
-
-Put in $x=1$: $\ \frac{1}{\sqrt{\frac89}}\cdot\frac13=\frac{3}{\sqrt8}\cdot\frac13=\frac{1}{\sqrt8}=\frac{1}{2\sqrt2}$.
-
-$$ \frac{d}{dx}\arctan(2x)=\frac{1}{1+(2x)^2}\cdot2=\frac{2}{1+4x^2}
-
-$$ \frac{d}{dx}\arccos(3x)=-\frac{1}{\sqrt{1-9x^2}}\cdot3=-\frac{3}{\sqrt{1-9x^2}}
-
-!! square the whole inside. | $(3x)^2=9x^2$, not $3x^2$. And don't forget the factor of the inside.
-
-@anim uc3l6_chain | **Watch it move: arctan(2x) at a point.** Three small jobs. | For arctan(2x) at x = −2 the inside −4 is squared to 16, one over 17 is formed, and the factor 2 is added
-
-?? Find the derivative of $\arctan\left(-\frac x2\right)$ at $x=4$.
-=> $\frac{1}{1+4}\cdot\left(-\frac12\right)=-\frac{1}{10}$.
-
-## Step 5. The other notation
-
-$\arcsin x$ and $\sin^{-1}x$ mean the same. $\sin^{-1}x$ is **not** $\frac{1}{\sin x}$, which is $\csc x$.
+**Two ways to write it.** $\arcsin x$ and $\sin^{-1}x$ mean the same. But $\sin^{-1}x$ is **not** $\frac{1}{\sin x}$, which is $\csc x$.
 
 | | is | derivative |
 | --- | --- | --- |
 | $\sin^{-1}x$ | an angle | $\frac{1}{\sqrt{1-x^2}}$ |
 | $(\sin x)^{-1}=\csc x$ | a ratio | $-\csc x\cot x$ |
 
-?? Which of the two has only inputs between −1 and 1?
-=> $\sin^{-1}x$.
+The name “arcsin” is the safer one, because nobody mistakes it for a power.
 
-## Step 6. The practice set
+?? Which of these exist: $\arcsin2$, $\arccos(-1)$, $\arctan1000$?
+=> $\arcsin2$ doesn't: no sine is 2. $\arccos(-1)=\pi$. $\arctan1000$ is a bit less than $\frac\pi2$, about 1.5698.
 
-- **Derivatives of inverse trigonometric functions:** the answer is an exact number. Do it in this order: inside as a number, square it, 1 minus or 1 plus, root (if any), one over it, times the inner derivative.
+## Step 2. The derivative of arcsin
+
+The trick is the one from lesson 3.4: turn around, differentiate, replace $y$.
+
+**Turn around.** $y=\arcsin x$ means $\sin y=x$. You know how to differentiate a sine.
+
+**Differentiate** both sides with respect to $x$. On the left there is a $y$ inside, so the factor $y'$ appears:
+
+$$ \cos y\cdot y'=1\quad\Longrightarrow\quad y'=\frac{1}{\cos y}
+
+**Replace $y$.** This answer is correct, but it has a $y$ in it, and we want one with $x$. We know $\sin y=x$, and we need $\cos y$. There are two ways, and both use Pythagoras.
+
+*With a triangle.* Draw a right triangle with the angle $y$ in which $\sin y=x$. Opposite over hypotenuse is $\frac x1$, so the opposite side is $x$ and the hypotenuse is 1. The third side, next to $y$, is $\sqrt{1-x^2}$. And the cosine is adjacent over hypotenuse, so $\cos y=\sqrt{1-x^2}$.
+
+*With the identity.* $\sin^2y+\cos^2y=1$, so $\cos^2y=1-\sin^2y=1-x^2$, and $\cos y=\sqrt{1-x^2}$.
+
+Either way:
+
+$$ \frac{d}{dx}\arcsin x=\frac{1}{\sqrt{1-x^2}}
+
+@fig triangle | Left: a right triangle with hypotenuse 1, opposite side x and adjacent side √(1 − x²) for sin y = x. Right: a right triangle with opposite side x, adjacent side 1 and hypotenuse √(1 + x²) for tan y = x.
+
+Why the positive root? The angle $y$ comes from the right half of the circle, from $-\frac\pi2$ to $\frac\pi2$. There the cosine (across) is never negative. And in the graph, $\arcsin$ only climbs.
+
+You can do this proof again whenever you forget the formula. It takes one minute.
+
+?? In the triangle for $\sin y=\frac{5}{13}$, how long is the third side if the hypotenuse is 13? What is $\cos y$?
+=> $\sqrt{169-25}=12$, so $\cos y=\frac{12}{13}$.
+
+## Step 3. What the formula says
+
+Put in some numbers:
+
+| $x$ | 0 | 0.6 | 0.8 | 0.9 | 0.99 |
+| --- | --- | --- | --- | --- | --- |
+| $\sqrt{1-x^2}$ | 1 | 0.8 | 0.6 | 0.436 | 0.141 |
+| slope of $\arcsin x$ | 1 | 1.25 | 1.67 | 2.29 | 7.09 |
+
+At $x=0$ the slope is 1. For small inputs $\arcsin x\approx x$. Toward $x=1$ the root shrinks to 0, and one over it grows without bound. The curve ends vertically. At $x=1$ itself there is no slope, although the function has a value there, $\frac\pi2$.
+
+@fig ends | The curve y = arcsin x with tangent lines at x = 0, 0.6 and 0.9. Their slopes are 1, 1.25 and 2.29. At x = 1 the curve is vertical.
+
+@anim uc3l6_arcsin | **Watch it move: from the triangle to the slope.** | The angle y opens, the triangle with hypotenuse 1 changes; the opposite side is x, the adjacent side is the square root, and the slope of arcsin is one over it
+
+**The same on the unit circle.** Stand on the circle at the height $x$. The sine asks: *I turn a little, how much height do I gain?* The arcsine asks the reverse: *I want a little more height, how much must I turn?* At the right end of the circle you move straight up. One bit of turning gives one bit of height, so the answer is 1. Near the top you move almost sideways. You must turn a lot to climb a little, and at the very top no turning helps at all. That is the endless slope at $x=1$.
+
+Does it fit the mirror rule from lesson 3.5? Near its top, at the angle $\frac\pi2$, the sine curve is nearly level. In the mirror, level becomes vertical ✓.
+
+Look at the numbers with a tidy root. $\frac35$ and $\frac45$ belong to the triangle 3, 4, 5, and $\frac{5}{13}$ and $\frac{12}{13}$ to the triangle 5, 12, 13. Exercises like them, because the root disappears.
+
+?? Find the slope of $y=\arcsin x$ at $x=\frac35$.
+=> $\frac{1}{\sqrt{1-\frac{9}{25}}}=\frac{1}{4/5}=\frac54$.
+
+?? Is the slope of $\arcsin$ at $-0.6$ negative?
+=> No, it is $\frac{1}{0.8}=1.25$ again. $x$ is squared, so the sign doesn't matter. The curve climbs everywhere.
+
+## Step 4. The derivative of arccos
+
+The same three moves with $\cos y=x$. The derivative of the cosine brings a minus:
+
+$$ -\sin y\cdot y'=1\quad\Longrightarrow\quad y'=-\frac{1}{\sin y}=-\frac{1}{\sqrt{1-\cos^2y}}=-\frac{1}{\sqrt{1-x^2}}
+
+This time you need $\sin y$, and you know $\cos y=x$. By the identity, $\sin y=\sqrt{1-x^2}$. (The angle is from the upper half of the circle, where the sine is not negative.)
+
+Put the two results side by side. They are the same except for the sign. That is no accident:
+
+$$ \arcsin x+\arccos x=\frac\pi2
+
+In a right triangle the two sharp angles add up to $90°$. If the sine of one of them is $x$, the cosine of the other one is $x$, too. So the two angles always add up to $\frac\pi2$. A constant sum means: what one angle gains, the other one loses. So their slopes are opposite numbers.
+
+@anim uc3l6_sum | **Watch it move: what one gains, the other loses.** The two angles always fill a right angle. | A right angle is split into arcsin x in blue and arccos x in green; as x goes from 0 to 0.5 to 0.9 the blue part grows and the green part shrinks by the same amount
+
+!! “co” means minus, again. | $\arccos$ has the minus, just as $\cos$, $\cot$ and $\csc$.
+
+?? Find $\frac{d}{dx}(\arcsin x+3\arccos x)$.
+=> $\frac{1-3}{\sqrt{1-x^2}}=-\frac{2}{\sqrt{1-x^2}}$.
+
+?? What is the slope of $\arccos$ at $x=0$, and what is its value there?
+=> The slope is $-1$, the value is $\frac\pi2$.
+
+## Step 5. The derivative of arctan
+
+$y=\arctan x$ means $\tan y=x$. The derivative of the tangent is $\frac{1}{\cos^2y}$:
+
+$$ \frac{1}{\cos^2y}\cdot y'=1\quad\Longrightarrow\quad y'=\cos^2y
+
+Now $\cos^2y$ must be written with $\tan y$, because $\tan y=x$.
+
+*With a triangle.* Tangent is opposite over adjacent, $\frac x1$. So the opposite side is $x$, the adjacent side is 1, and the hypotenuse is $\sqrt{1+x^2}$. Then $\cos y=\frac{1}{\sqrt{1+x^2}}$. Square it, and the root disappears.
+
+*With algebra.* Here is a neat trick: divide by 1, and write the 1 as $\cos^2y+\sin^2y$. Then divide top and bottom by $\cos^2y$:
+
+$$ \cos^2y=\frac{\cos^2y}{\cos^2y+\sin^2y}=\frac{1}{1+\frac{\sin^2y}{\cos^2y}}=\frac{1}{1+\tan^2y}=\frac{1}{1+x^2}
+
+Both ways give
+
+$$ \frac{d}{dx}\arctan x=\frac{1}{1+x^2}
+
+No root here, and no forbidden input: $1+x^2$ is never 0. At 0 the slope is 1. At 3 it is $\frac{1}{10}$, at 100 it is $\frac{1}{10{,}001}$. Far out the curve is nearly flat, on its way to $\frac\pi2$.
+
+@fig slopes | The three slope functions. Left: 1/√(1 − x²) in blue, with its lowest point 1 at x = 0 and rising to infinity at ±1, and its negative in green. Right: 1/(1 + x²), a hill with height 1 at x = 0.
+
+@anim uc3l6_arctan | **Watch it move: along the arctan curve.** The farther out, the flatter. | A point moves along y = arctan x from −3 to 0 to 1 to 5; the value 1 + x² and the slope one over it are shown
+
+!! plus for arctan, minus under the root for arcsin. | $1+x^2$ comes from a hypotenuse, $1-x^2$ from a shorter side. If you mix them up, draw the triangle.
+
+?? Find the slope of $y=\arctan x$ at $x=-3$.
+=> $\frac{1}{1+9}=\frac{1}{10}$.
+
+?? Where is the slope of $\arctan x$ exactly half of its largest value?
+=> Largest is 1. $\frac{1}{1+x^2}=\frac12$ gives $x=\pm1$.
+
+## Step 6. With an inside: the chain rule
+
+In all practice questions there is something inside. So write the three rules with $u$:
+
+| $y$ | $y'$ |
+| --- | --- |
+| $\arcsin u$ | $\frac{u'}{\sqrt{1-u^2}}$ |
+| $\arccos u$ | $-\frac{u'}{\sqrt{1-u^2}}$ |
+| $\arctan u$ | $\frac{u'}{1+u^2}$ |
+
+**Three examples.**
+
+$$ \frac{d}{dx}\arctan(2x)=\frac{1}{1+(2x)^2}\cdot2=\frac{2}{1+4x^2}
+
+$$ \frac{d}{dx}\arccos(3x)=-\frac{1}{\sqrt{1-9x^2}}\cdot3=-\frac{3}{\sqrt{1-9x^2}}
+
+$$ \frac{d}{dx}\arcsin\frac x5=\frac{1}{\sqrt{1-\frac{x^2}{25}}}\cdot\frac15
+
+The third one can be made nicer. Bring the 5 under the root as 25: $5\sqrt{1-\frac{x^2}{25}}=\sqrt{25-x^2}$. So the derivative is $\frac{1}{\sqrt{25-x^2}}$. In general, $\arcsin\frac xa$ has the derivative $\frac{1}{\sqrt{a^2-x^2}}$, and $\arctan\frac xa$ has $\frac{a}{a^2+x^2}$. You will meet both in unit 6, read backward.
+
+!! square the whole inside. | $(3x)^2=9x^2$, not $3x^2$. And don't forget the factor of the inside.
+
+**Together with other rules.** An inverse trig function can also be one factor of a product, or stand inside something else.
+
+- $x^2\arctan x$: product rule. $2x\arctan x+\frac{x^2}{1+x^2}$.
+- $(\arcsin x)^3$: chain rule, the power is outside. $3(\arcsin x)^2\cdot\frac{1}{\sqrt{1-x^2}}$.
+- $e^{\arctan x}$: chain rule. $e^{\arctan x}\cdot\frac{1}{1+x^2}$.
+- $\ln(\arctan x)$: derivative of the inside over the inside, $\frac{1}{(1+x^2)\arctan x}$.
+
+The first question is always the one from lesson 3.1: *what is done last?*
+
+If the inside is negative, such as $-\frac x2$, the square is positive, but the inner derivative $-\frac12$ keeps its sign.
+
+?? Find $\frac{d}{dx}\arcsin(x^2)$.
+=> $\frac{2x}{\sqrt{1-x^4}}$, because $(x^2)^2=x^4$.
+
+?? Find $\frac{d}{dx}\arctan(\sqrt x)$.
+=> $\frac{1}{1+x}\cdot\frac{1}{2\sqrt x}$, because $(\sqrt x)^2=x$.
+
+## Step 7. An exact value, job by job
+
+The practice set asks for exact numbers at a place. Do the small jobs always in the same order:
+
+1. the inside as a number,
+2. square it,
+3. 1 minus it (arcsin, arccos) or 1 plus it (arctan),
+4. the root, if there is one,
+5. one over it,
+6. times the inner derivative, and the sign for arccos.
+
+**Example 1.** $f(x)=\arcsin\frac x5$, find $f'(3)$. Inside $\frac35$, squared $\frac{9}{25}$, 1 minus it $\frac{16}{25}$, root $\frac45$, one over it $\frac54$, times $\frac15$: $f'(3)=\frac14$.
+
+**Example 2.** $g(x)=\arccos(4x)$, find $g'\!\left(\frac18\right)$. Inside $\frac12$, squared $\frac14$, 1 minus it $\frac34$, root $\frac{\sqrt3}2$, one over it $\frac{2}{\sqrt3}$, times 4 and a minus: $g'\!\left(\frac18\right)=-\frac{8}{\sqrt3}\approx-4.62$.
+
+**Example 3.** $h(x)=\arctan(3x)$, find $h'(-1)$. Inside $-3$, squared 9, 1 plus it 10, one over it $\frac1{10}$, times 3: $h'(-1)=\frac{3}{10}$.
+
+@anim uc3l6_chain | **Watch it move: arctan(3x) at a point.** Three small jobs. | For arctan(3x) at x = −1 the inside −3 is squared to 9, one over 10 is formed, and the factor 3 is multiplied
+
+**“Exact” means: no rounding.** $-\frac{8}{\sqrt3}$ is exact, $-4.62$ is not. You may also write $-\frac{8\sqrt3}{3}$. The exercise accepts every equal form.
+
+**Guess the sign and the size first.** For arcsin the sign is the sign of the inner derivative, for arccos the opposite one, for arctan again the same. And $\arcsin u$ has at least the slope 1 before you multiply by the inside, $\arctan u$ at most the slope 1. So for $\arcsin(2x)$ any answer below 2 is wrong, and for $\arctan(2x)$ any answer above 2.
+
+**When the root is not tidy,** leave it: $\sqrt{\frac{5}{9}}=\frac{\sqrt5}{3}$. The root of a fraction is the root of the top over the root of the bottom.
+
+?? Find the derivative of $\arctan\left(-\frac x2\right)$ at $x=4$.
+=> $\frac{1}{1+4}\cdot\left(-\frac12\right)=-\frac{1}{10}$.
+
+?? $f(x)=\arcsin\left(\frac x3\right)$. Find $f'(2)$.
+=> Inside $\frac23$, squared $\frac49$, 1 minus it $\frac59$, root $\frac{\sqrt5}3$, one over it $\frac{3}{\sqrt5}$, times $\frac13$: $\frac{1}{\sqrt5}$.
+
+## Step 8. Check with small numbers
+
+Is the slope of $\arcsin$ at $0.6$ really $1.25$? A calculator in **radian** mode says $\arcsin0.6=0.643501$ and $\arcsin0.601=0.644752$. The change is $0.001251$ on a step of $0.001$, so $1.251$ ✓.
+
+In degree mode you would get $36.8699$ and $36.9416$, and the quotient $71.7$. That is $1.25\cdot\frac{180}{\pi}$. The formulas of this lesson are made for radians. If your number is about 57 times too large, look at the mode.
+
+And $\arctan$ at 3: $\arctan3=1.249046$, $\arctan3.001=1.249146$. Change $0.000100$, quotient $0.1$ ✓.
+
+**With the inverse rule from lesson 3.5.** $g=\arctan$ is the inverse of $f=\tan$. Then $g'(1)=\frac{1}{f'(g(1))}$. The partner of 1 is $\frac\pi4$, the slope of the tangent there is $\frac{1}{\cos^2\frac\pi4}=2$, turned over $\frac12$. And the formula says $\frac{1}{1+1^2}=\frac12$ ✓.
+
+?? Test $\arccos$ at 0 with the numbers $\arccos0=1.570796$ and $\arccos0.001=1.569796$.
+=> Change $-0.001$ on a step of $0.001$: slope $-1$ ✓.
+
+## Step 9. Angles of view, and squashing numbers
+
+**A camera and a balloon.** A camera stands 50 m from the place where a balloon starts. When the balloon is at the height $h$, the camera looks up at the angle $\theta=\arctan\frac{h}{50}$, because the tangent is opposite over adjacent.
+
+@fig camera | A right triangle: the camera at the left corner, 50 m to the start of the balloon along the ground, the height h upward. The angle θ at the camera. Below: at h = 0 the angle grows 0.02 radians per meter, at h = 50 only 0.01.
+
+How fast must the camera turn for every meter that the balloon rises?
+
+$$ \frac{d\theta}{dh}=\frac{1}{1+\left(\frac{h}{50}\right)^2}\cdot\frac1{50}
+
+At $h=0$ this is $\frac{1}{50}=0.02$ radians per meter, about $1.15°$. At $h=50$ it is only half of it, $0.01$. High up, the balloon seems to stand still, although it rises as fast as before.
+
+**Squashing.** In a neural network every neuron adds up numbers and then sends the sum through an S-shaped function, so that the result stays in a fixed range. $\arctan$ is one possible choice. Its slope $\frac{1}{1+x^2}$ is large near 0 and nearly 0 far out. A neuron with a very large sum hardly reacts to changes any more. Then learning almost stops, because learning uses the slope.
+
+?? At which height does the camera need only 0.004 radians per meter?
+=> $\frac{0.02}{1+u^2}=0.004$ gives $1+u^2=5$, $u=2$, so $h=100$ m.
+
+## Step 10. Five problems from start to finish
+
+**Problem 1.** Find $\frac{d}{dx}\bigl(\arcsin x\cdot\sqrt{1-x^2}\bigr)$.
+
+Product rule: $\frac{1}{\sqrt{1-x^2}}\cdot\sqrt{1-x^2}+\arcsin x\cdot\frac{-x}{\sqrt{1-x^2}}$. The first product is 1. Result: $1-\frac{x\arcsin x}{\sqrt{1-x^2}}$.
+
+**Problem 2.** Find the tangent line to $y=\arctan(2x)$ at $x=\frac12$.
+
+Height: $\arctan1=\frac\pi4$. Slope: $\frac{2}{1+4x^2}$, at $\frac12$: $\frac{2}{2}=1$. Line: $y=\frac\pi4+\left(x-\frac12\right)$.
+
+**Problem 3.** Find $f'(x)$ for $f(x)=\arctan\frac1x$, and compare with $\arctan x$.
+
+Inside $\frac1x$, inner derivative $-\frac{1}{x^2}$. $f'(x)=\frac{1}{1+\frac{1}{x^2}}\cdot\left(-\frac{1}{x^2}\right)=-\frac{1}{x^2+1}$. The opposite of the slope of $\arctan x$. That fits: for positive $x$ the two angles add up to $\frac\pi2$. They are the two sharp angles of the same triangle.
+
+**Problem 4.** For which $x$ does $y=\arcsin x$ have the slope 2?
+
+$\frac{1}{\sqrt{1-x^2}}=2$, so $\sqrt{1-x^2}=\frac12$, so $1-x^2=\frac14$ and $x=\pm\frac{\sqrt3}2\approx\pm0.87$.
+
+**Problem 5.** The knee angle of a patient is measured with a sensor. The sensor gives a ratio $r$, and the angle is $\alpha=\arccos r$. The ratio has a small error of $\pm0.005$. How large is the error of the angle at $r=0.2$ and at $r=0.98$?
+
+Slope: $-\frac{1}{\sqrt{1-r^2}}$. At 0.2: $-1.02$, so the error is about $0.005$ radians, $0.3°$. At 0.98: $-5.03$, so about $0.025$ radians, $1.4°$. When the leg is almost straight, the measurement is five times less exact.
+
+?? In Problem 5, what does the minus of the slope mean?
+=> If the ratio is read too large, the angle comes out too small.
+
+## Step 11. The practice set
+
+- **Derivatives of inverse trigonometric functions** has three kinds of questions, one for each function. There is always a simple inside, such as $\frac x4$ or $-3x$, and you need an exact value at one place. The question is written as $f'(a)$ or as “evaluate $\frac{d}{dx}[\dots]$ at $x=a$”. Both mean the same: first the derivative, then the number.
+- Use the six small jobs of Step 7. Type fractions and roots exactly: `sqrt(5)`, not 2.24.
+- The review article lists the three formulas. Learn two of them, arcsin and arctan. For arccos you only add the minus.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**11a.** $f(x)=\arcsin\frac x4$. Find $f'(1)$. ***Answer:*** $\frac{1}{16}$, $\frac{15}{16}$, root $\frac{\sqrt{15}}4$, one over it $\frac{4}{\sqrt{15}}$, times $\frac14$: $\frac{1}{\sqrt{15}}$.
+
+**11b.** $g(x)=\arccos(5x)$. Find $g'\!\left(-\frac{1}{10}\right)$. ***Answer:*** Inside $-\frac12$, squared $\frac14$, $\frac34$, root $\frac{\sqrt3}2$. So $-\frac{2}{\sqrt3}\cdot5=-\frac{10}{\sqrt3}$.
+
+**11c.** Evaluate $\frac{d}{dx}[\arccos(-3x)]$ at $x=\frac15$. ***Answer:*** Inside $-\frac35$, root $\frac45$, one over it $\frac54$. Minus from arccos, $-3$ from the inside: $-\frac54\cdot(-3)=\frac{15}4$. Two minus signs make a plus.
+
+**11d.** $h(x)=\arctan\left(-\frac x3\right)$. Find $h'(6)$. ***Answer:*** Inside $-2$, squared 4, plus 1 is 5: $\frac15\cdot\left(-\frac13\right)=-\frac{1}{15}$.
+
+**11e.** Evaluate $\frac{d}{dx}[\arctan(4x)]$ at $x=-\frac12$. ***Answer:*** Inside $-2$, $\frac15\cdot4=\frac45$.
 
 ## Summary
 
@@ -114,6 +322,12 @@ $\arcsin x$ and $\sin^{-1}x$ mean the same. $\sin^{-1}x$ is **not** $\frac{1}{\s
 | $\arcsin x$ | $\frac{1}{\sqrt{1-x^2}}$ | hypotenuse 1, opposite $x$ |
 | $\arccos x$ | $-\frac{1}{\sqrt{1-x^2}}$ | hypotenuse 1, adjacent $x$ |
 | $\arctan x$ | $\frac{1}{1+x^2}$ | adjacent 1, opposite $x$ |
+
+- An inverse trig function takes a ratio and gives an angle in radians.
+- Proof in three moves: turn around, differentiate, replace $y$ with a triangle.
+- $\arcsin x+\arccos x=\frac\pi2$, so the slopes are opposite.
+- With an inside: square the whole inside, and multiply by its derivative.
+- Radian mode. If a slope is 57 times too large, the calculator is in degrees.
 
 ## Check yourself
 
@@ -153,8 +367,8 @@ $\arcsin x$ and $\sin^{-1}x$ mean the same. $\sin^{-1}x$ is **not** $\frac{1}{\s
 12. Where is the slope of $\arctan x$ equal to $\frac15$?
 => $1+x^2=5$, so $x=\pm2$.
 
-13. A camera stands 50 m from a rising balloon. The angle of view is $\theta=\arctan\frac{h}{50}$. How fast does the angle change per meter of height at $h=50$?
-=> $\frac{1}{1+1}\cdot\frac{1}{50}=0.01$ radians per meter (about 0.57°).
+13. A sign 6 m high stands on a wall in front of you. From the distance $d$ you see it under the angle $\theta=\arctan\frac6d$. How fast does $\theta$ change per meter at $d=8$?
+=> $\frac{1}{1+\frac{36}{64}}\cdot\left(-\frac{6}{64}\right)=-\frac{6}{100}=-0.06$ radians per meter.
 
 14. A squashing function is $\sigma(x)=\frac12+\frac1\pi\arctan x$. Find $\sigma'(0)$ and $\sigma'(10)$. Why do trainers call the second case a problem?
 => $\frac1\pi\approx0.318$ and $\frac{1}{101\pi}\approx0.0032$. For large inputs the slope is nearly 0, so learning almost stops there.
@@ -165,7 +379,15 @@ $\arcsin x$ and $\sin^{-1}x$ mean the same. $\sin^{-1}x$ is **not** $\frac{1}{\s
 16. Find the mistake. “$\frac{d}{dx}\arctan(5x)=\frac{5}{1+5x^2}$.”
 => The whole inside is squared: $(5x)^2=25x^2$.
 
-17. **Mixed review (unit 3, lesson 5).** $f(x)=\tan x$ and $g=\arctan$. Find $g'(1)$ with the inverse formula.
+17. Find the mistake. “$\frac{d}{dx}\arccos(2x)=\frac{-1}{\sqrt{1-4x^2}}$.”
+=> The factor 2 of the inside is missing: $-\frac{2}{\sqrt{1-4x^2}}$.
+
+18. Prove $\frac{d}{dx}\arctan\frac x3=\frac{3}{9+x^2}$ by turning the function around.
+=> $\tan y=\frac x3$, so $\frac{1}{\cos^2y}y'=\frac13$, $y'=\frac13\cos^2y$. Triangle: opposite $x$, adjacent 3, hypotenuse $\sqrt{9+x^2}$. $\cos^2y=\frac{9}{9+x^2}$, and a third of it is $\frac{3}{9+x^2}$.
+
+19. **Mixed review (unit 3, lesson 5).** $f(x)=\tan x$ and $g=\arctan$. Find $g'(1)$ with the inverse formula.
 => $g(1)=\frac\pi4$, $f'\!\left(\frac\pi4\right)=2$, so $\frac12$.
 
 **Ready for the practice set?** The exercise is **Derivatives of inverse trigonometric functions**. If questions 6, 8 and 16 went well, go ahead.
+
+**Next: lesson 3.7, which rule first?** You now have all rules. The next lesson is about choosing.

@@ -11,3 +11,5 @@ for i,(a,b,c) in enumerate((('$\\frac{d}{dx}(9)+\\frac{d}{dx}(4x)$','$\\frac{d}{
     y=3.7-i*.95; p.txt(.2,y,f'Step {i+1}',c=D,ha='left',fs=12).txt(1.6,y,'='+a if 0 else '$=$ '+a,c=c,ha='left',fs=15).txt(6.1,y,'$=$ '+b,c=G if i==0 else K,ha='left',fs=15)
 p.txt(1.6,4.65,'wrong work for $\\frac{d}{dx}(9-4x)$',ha='left',fs=12.5,c=D).txt(6.1,4.65,'correct work',ha='left',fs=12.5,c=D).seg((5.6,.3),(5.6,4.9),D,1)
 fig(5,'errors','Only step 1 is a mistake: plus instead of minus. The later steps follow correctly from it, but the result is wrong.',[p],w=8.4,h=3.6)
+_a=P((-1.4,7.6),(-.6,6),'',step=1,ystep=1).f(lambda x:abs(x-2)+1,B,a=-1.2,b=6.8,n=1601).pt(2,1,'(2, 1)',dx=-14,dy=-22).pt(6,5,'',c=G).dash((6,0),(6,5),K).txt(1.6,2.6,'slope −1',c=R,fs=13).txt(3.3,3.3,'slope 1',c=G,fs=13)
+fig(0,'absgraph',r'$g(x)=|x-2|+1$. The place 6 lies on the right arm.',[_a],w=6,h=4)

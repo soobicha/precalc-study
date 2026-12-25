@@ -4,78 +4,78 @@ care: Lessons 1 to 5 are about meaning and need time. Lessons 6 to 12 are about 
 @c2-1
 can: tell an average from an instantaneous rate of change | read a derivative off a graph | write the equation of a tangent line
 need: slope of a line | c1-1: what a limit is
-go: O S1~ S2 V1* V2 V3 P1 S3 S4 P2* / S5 V4 P3 S6 V5 P4 S7 C
+go: O S1~ S2 V3 S3 P1 S4 V1* S5 V2 S6 P2* S7 V4 S8 P3 S9 V5 S10 S11 P4 C
 slip: f(3) is a height, f′(3) is a slope. For the tangent line you need both.
 done: you write the tangent line for f(2) = 5 and f′(2) = −3 without looking.
 @c2-2
 can: write the slope of a secant line with a + h or with t | simplify it | see a slope inside a strange quotient
 need: c2-1: secant lines | distributing a minus sign
-go: O S1~ S2 V1 V2 S3 V3 P1 / S4 V4 S5 V5 P2 S6 V6* V7* S7 C
+go: O S1~ V1 S2 S3 V2 S4 V3 P1 S5 V4 S6 V5 P2 S7 V7* S8 V6* S9 S10 C
 slip: Put f(a) in brackets before you subtract it. At the end the h below must cancel.
 done: you simplify the slope between 3 and 3 + h for x² + 2x.
 @c2-3
 can: write the derivative as a limit in both forms | calculate it for x² | recognize a derivative inside a limit
 need: c2-2: the simplified slope | c1-7: factor and cancel
-go: O S1 V1 V5 S2 V2 V3 S3 V6 / S4 P2* S5 V4 S6 V7 S7 P1 C
+go: O S1 V1 S2 V5 S3 V2 S4 V3 S5 V6 S6 S7 P2* S8 V4 S9 V7 S10 S11 P1 C
 slip: Cancel the h first and let it go to 0 after that.
 done: you find the derivative of x² + 3x from the definition.
 @c2-4
 can: estimate a derivative from a table | choose the two closest points | say what the number means, with units
 need: c2-1: average rate of change
-go: O S1 V1 S2 S3 S4 S5 P1 C
+go: O S1 S2 V1 S3 S4 S5 S6 S7 S8 S9 S10 S11 P1 C
 slip: Take the closest table values around the place, not the first and the last.
 done: you explain one estimate in a sentence with units.
 @c2-5
 can: name the three ways to fail | find these places in a graph | test two pieces that meet
 need: c1-11: continuity at a point | c2-1: tangent lines
-go: O S1 V1 S2 S3 S4 V2 P1 / S5 V3 V4 S6 P2 P3* C
+go: O S1 S2 S3 V1 S4 S5 S6 V3 V4 P2 S7 V2 P1 S8 S9 S10 P3* C
 slip: First check that the pieces meet. Equal slopes are not enough.
 done: you draw one graph with a corner, a jump and a vertical tangent.
 @c2-6
 can: use the power rule for whole, negative and fractional powers | rewrite roots and fractions first | say which functions the power rule does not cover
 need: exponent rules: negative and fractional powers
-go: O S1 V1 P1 S2 S3 P2 / S4 V2 S5 S6 S7 P3 P4* C
+go: O S1 V1 P1 S2 S3 S4 S5 P2 S6 V2 S7 P3 S8 S9 S10 S11 S12 P4* C
 slip: One less than −3 is −4. Rewrite first, then use the rule.
 done: you find the derivative of 1 over the cube root of x.
 @c2-7
 can: use the constant, sum, difference and constant multiple rules | combine table values | find the wrong line in someone's work
 need: c2-6: the power rule
-go: O S1 V1 S2 S3 S4* P3* / S5 V3 P2 S6 V2 S7 P1 C
+go: O S1 S2 S3 V1 S4 S5 S6* P3* S7 S8 S9 V3 P2 S10 V2 P1 S11 S12 C
 slip: A constant that stands alone becomes 0. A constant in front of a function stays.
 done: you explain the difference between 5 and 5x to someone else.
 @c2-8
 can: differentiate polynomials and negative powers in one line | find tangent lines | find where the slope has a given value
 need: c2-6: the power rule | c2-7: sums and constants
-go: O S1 V1 P1 S2 S3 V2 P2 / S4 V3 S5 S6 P3 C
+go: O S1 V1 S2 S3 P1 S4 V2 P2 S5 V3 S6 P3 S7 S8 S9 S10 C
 slip: The height comes from f, the slope comes from f′.
 done: you find where x³ − 12x is level.
 @c2-9
 can: differentiate sine, cosine, the exponential function and the logarithm | find values at special angles | say why the slope of the sine is the cosine
 need: 2-1: special values | c2-8: sums of terms
-go: O S1 V1 S2 V2 P1 P2* / S3 V3 S4 V4 S5 S6 P3 P4* P5* C
+go: O S1 S2 S3 V1 S4* P2* S5 S6 P1 S7 V3 S8 V4 S9 V2 S10 S11 S12 S13 P3 P4* P5* C
 slip: Only the cosine brings a new minus. And the calculator is in radians.
 done: you write the four derivatives from memory and draw the reason for the first.
 @c2-10
 can: use the product rule | use it with table values | say when it isn't needed
 need: c2-9: the four new derivatives
-go: O S1 V1 S2 V2 S3 P1 / S4 V3 S5 V4 S6 P2 P3* P4* C
+go: O S1 S2 V1 S3 V2 S4 S5 P1 S6 V3 S7 V4 P2 S8* P3* S9* S10 S11 S12 P4* C
 slip: Never multiply the two derivatives. Each term has exactly one derivative in it.
 done: you test the rule on x² times x³.
 @c2-11
 can: use the quotient rule | use it with table values and rational functions | find tangent and normal lines
 need: c2-10: the product rule | c2-2: brackets and minus signs
-go: O S1 V1 P1 S2 V3 P3 / S3 S4 V2 P2 S5 V4 V5* S6 P4* C
+go: O S1 S2 S3 V1 P1 S4 V3 S5 P3 S6 S7 V2 P2 S8 V4 V5* S9 S10* S11 S12 P4* C
 slip: Start with the derivative of the top. The minus is for the whole second product.
 done: you find the derivative of x over (x + 1) and both terms have the right sign.
 @c2-12
 can: derive the derivatives of tan, cot, sec and csc | find slopes at special angles | use them together with the product and quotient rules
 need: c2-11: the quotient rule | 2-1: special values
-go: O S1 V1 S2 V2 S3 S4 S5 S6 P1 C
+go: O S1 S2 S3 S4 V1 S5 V2 S6 S7 S8 S9 S10 S11 P1 C
 slip: The functions that start with "co" get a minus.
 done: you derive the secant from 1 over cosine without notes.
 @c2-13
 can: follow the proofs of the rules | name the trick in each | write two of them from memory
 need: c2-3: the definition | c1-9: the squeeze theorem | 9-3: binomials
-go: O S1 V1 S2 V2* V3 V4 / S3 V5 V6 S4 V7 V8 / S5 V9 S6 C
+go: O S1 S2 V1 S3 V2* S4 V3 S5 V4 S6 V5 S7 V6 S8 V7 S9 V8 S10 V9 S11 S12 S13 S14 S15 C
 slip: This lesson has no practice set. Read for the idea, and redo one proof on paper.
 done: you prove the square root rule on an empty page.

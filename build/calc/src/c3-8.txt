@@ -7,9 +7,11 @@ The one idea behind the whole lesson: **work from the outside in. Apply one rule
 
 @fig idea | An onion with three rings for sin(ln(x²)): outside sine, then ln, then x². Next to it the three factors cos(ln(x²)), 1/x² and 2x.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Read {idea} from the outside to the center. The outer ring is the operation that is done last, the sine. It gives the first factor. Then comes the logarithm, then the square. Three rings, three factors, all multiplied. At every ring you only have to know one small derivative from your list.
 
-(a) What is calculated last in $x^2\sin(3x)$? And in $\sin(x^2)^3$, meaning $\bigl(\sin(x^2)\bigr)^3$?
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+
+(a) What is calculated last in $x^2\sin(3x)$? And in $\sin^3(x^2)$?
 
 (b) Find $\frac{d}{dx}\sin(3x)$.
 
@@ -17,101 +19,345 @@ The one idea behind the whole lesson: **work from the outside in. Apply one rule
 
 (d) Factor $6x^5s^3+3x^6s^2c$.
 
-=> All four answers, with the place to look if one was hard:
-=> (a) The multiplication; the third power. See Step 1.
+(e) Find $\frac{d}{dx}(x\ln x)$.
+
+=> All five answers, with the place to look if one was hard:
+=> (a) The multiplication. The third power, because $\sin^3(x^2)$ means $\bigl(\sin(x^2)\bigr)^3$. See Step 1.
 => (b) $3\cos(3x)$. See lesson 3.1.
 => (c) $\frac{2\ln x}{x}$. See lesson 3.1.
-=> (d) $3x^5s^2(2s+xc)$. See Step 3.
+=> (d) $3x^5s^2(2s+xc)$. See Step 6.
+=> (e) $\ln x+1$. See lesson 2.10.
 
-## Step 1. Plan: name the rules in order
+## Step 1. Look at the big shape first
 
-| Function | last operation | then |
+A long function looks frightening because you see all of it at once. So don't look at the details. Hold the page far away from you, or half close your eyes. What is the big shape?
+
+- **One block with a cover around it?** $\sin(\ldots)$, $(\ldots)^4$, $\sqrt{\ldots}$, $e^{\ldots}$, $\ln(\ldots)$. Something is put into one function. Chain rule.
+- **Two blocks side by side?** $(\ldots)(\ldots)$. Product rule.
+- **One block above another?** $\frac{\ldots}{\ldots}$. Quotient rule.
+- **Blocks with plus and minus between them?** Take them one by one.
+
+@fig shapes | Two shapes side by side. Left: sin( ) around one big grey block, chain rule. Right: two grey blocks with a dot between them, product rule.
+
+Compare the two functions of {shapes}, which have almost the same parts:
+
+$$ y=\sin(x^3+x\ln x)\qquad\text{and}\qquad y=\sin(x^3+x)\cdot\ln x
+
+On the left everything stands inside the sine. So you begin with the chain rule. You write $\cos(\text{same inside})$ times “derivative of the inside”, and the inside is still to do. In the inside you then find a product, $x\ln x$. The order is chain, sum, product.
+
+On the right two blocks are multiplied. So you begin with the product rule. The derivative of the first block, $\sin(x^3+x)$, is still to do, and there you need the chain rule. The order is product, chain.
+
+The same parts, but a different order. **What is outside comes first.** You go on until no “still to do” is left.
+
+?? What is the first rule for $\bigl(x^2+\cos x\bigr)^5$ and for $x^2\cos^5x$?
+=> Chain rule for the first (fifth power around one block). Product rule for the second.
+
+## Step 2. Plan: name the rules in order
+
+Before you calculate, say the plan in three or four words. Here are some plans:
+
+| Function | outside | then |
 | --- | --- | --- |
-| $\sin(x^2+5\cos x)$ | sine: **chain** | sum inside |
-| $(3x^5)(6x^4+x)^4$ | times: **product** | chain for the second factor |
-| $\frac{\sin(x^2)}{3x}$ | divided: **quotient** | chain for the top |
-| $\sqrt{3\cos^3x}$ | root: **chain** | chain again |
+| $\cos(x^4+3\sin x)$ | cosine: **chain** | sum inside |
+| $(2x^3)(x^2+3x)^5$ | times: **product** | chain for the second factor |
+| $\frac{\cos(x^3)}{4x}$ | divided: **quotient** | chain for the top |
+| $\sqrt{2\sin^3x}$ | root: **chain** | chain again |
 | $e^{x\cos x}$ | exponential: **chain** | product inside |
+| $\frac{x\sin x}{x+2}$ | divided: **quotient** | product for the top |
 
-The first practice set asks only for this plan. The order counts: “product, then chain” is not the same as “chain, then product”.
-
-!! what is big comes first. | Hold the page far away from you. Do you see two blocks side by side? Product. One block with a cover around it? Chain.
+The first practice set asks only for this plan. The order counts: “product, then chain” is not the same as “chain, then product”. If you are asked for the rules “in the current form”, don't simplify first. $\sqrt{2\sin^3x}$ could be rewritten as a power $\sqrt2\,(\sin x)^{3/2}$ and would then need the chain rule only once. But in its current form it is chain, then chain.
 
 ?? What is the plan for $\sin^2x\cdot e^{3x}$?
 => Product rule, then the chain rule for both factors.
 
-## Step 2. The chain rule twice
+## Step 3. The chain rule twice
 
 $$ y=\sin^3(x^2)=\bigl(\sin(x^2)\bigr)^3
 
-Three layers: cube, sine, square. One factor for each layer:
+First write the power with a bracket. Now you see three layers: cube, sine, square. Take them off one by one.
+
+**First layer, the cube.** “Something to the third power” becomes $3\,(\text{something})^2$ times the derivative of the something:
+
+$$ y'=3\bigl(\sin(x^2)\bigr)^2\cdot\frac{d}{dx}\sin(x^2)
+
+**Second layer, the sine.** Now look only at the part that is still to do: $\frac{d}{dx}\sin(x^2)=\cos(x^2)\cdot\frac{d}{dx}x^2$.
+
+**Third layer, the square.** $\frac{d}{dx}x^2=2x$. Nothing is left to do. Together:
 
 $$ y'=3\sin^2(x^2)\cdot\cos(x^2)\cdot2x=6x\sin^2(x^2)\cos(x^2)
 
-The inside of each factor stays as it is. In the first factor stands $\sin(x^2)$, in the second $x^2$.
+One factor for each layer. The inside of each factor stays as it is. In the first factor stands $\sin(x^2)$, in the second $x^2$. The numbers and the powers of $x$ go to the front.
 
-$$ \frac{d}{dx}\sin(\ln(x^2))=\cos(\ln(x^2))\cdot\frac{1}{x^2}\cdot2x=\frac{2\cos(\ln(x^2))}{x}
+!! three layers, three factors. | Count the layers before you start and the factors when you are done. If a factor is missing, it is nearly always the last one, the derivative of the innermost part.
 
-@anim uc3l8_onion | **Watch it move: one layer, one factor.** | For sin(ln(x²)) the rings of the onion are taken off one after another, and each ring gives one factor
+**Check with numbers.** At $x=1$ the formula gives $6\cdot1\cdot0.8415^2\cdot0.5403=2.295$ (angles in radians). And the calculator gives $\sin^3(1)=0.595823$ and $\sin^3(1.001^2)=0.598119$. The difference divided by 0.001 is 2.296 ✓.
+
+**A second example.** $y=e^{\sqrt{x^2+9}}$. Three layers again: $e$ to the something, the root, $x^2+9$.
+
+$$ y'=e^{\sqrt{x^2+9}}\cdot\frac{1}{2\sqrt{x^2+9}}\cdot2x=\frac{x\,e^{\sqrt{x^2+9}}}{\sqrt{x^2+9}}
+
+The 2 below and the 2 of the $2x$ cancel. That happens every time a root has a square inside. At $x=4$ the root is 5, and the slope is $\frac45e^5$.
 
 ?? Find $\frac{d}{dx}e^{\sin(4x)}$.
 => $e^{\sin(4x)}\cdot\cos(4x)\cdot4$.
 
-## Step 3. Product and chain
+## Step 4. Peeling the onion
+
+$$ y=\sin(\ln(x^2))
+
+This is the onion of {idea}. With names: $f$ is the sine, $g$ is the logarithm, $h$ is the square, and $y=f(g(h(x)))$. The rule for three layers is
+
+$$ y'=f'\bigl(g(h(x))\bigr)\cdot g'\bigl(h(x)\bigr)\cdot h'(x)
+
+It looks worse than it is. Say it in words: *derivative of the outside, with everything else left inside. Times the derivative of the next layer, with the rest left inside. Times the derivative of the core.*
+
+$$ \frac{d}{dx}\sin(\ln(x^2))=\cos(\ln(x^2))\cdot\frac{1}{x^2}\cdot2x=\frac{2\cos(\ln(x^2))}{x}
+
+In the second factor stands one over $x^2$, not one over $x$, because $x^2$ is what the logarithm got. At the end $\frac{2x}{x^2}$ cancels to $\frac2x$.
+
+With practice you do this in your head and write only the factors, one after another. Until then write the “still to do” line. It costs ten seconds and saves mistakes.
+
+@anim uc3l8_onion | **Watch it move: one layer, one factor.** | For sin(ln(x²)) the rings of the onion are taken off one after another, and each ring gives one factor
+
+**A shortcut exists.** $\ln(x^2)=2\ln x$ for $x\gt0$. Then $y=\sin(2\ln x)$, and $y'=\cos(2\ln x)\cdot\frac2x$. The same.
+
+?? Find $\frac{d}{dx}\sqrt{\cos(3x)}$.
+=> Three layers: $\frac{1}{2\sqrt{\cos(3x)}}\cdot(-\sin(3x))\cdot3=-\frac{3\sin(3x)}{2\sqrt{\cos(3x)}}$.
+
+## Step 5. Product outside, chain inside
+
+**Example 1.** $y=x^3e^{2x}$.
+
+Product rule: first differentiated times second, plus first times second differentiated. The second needs the chain rule, $\frac{d}{dx}e^{2x}=2e^{2x}$.
+
+$$ y'=3x^2\cdot e^{2x}+x^3\cdot2e^{2x}=x^2e^{2x}(3+2x)
+
+**Example 2.** $y=(2x^3)(x^2+3x)^5$.
+
+It pays to write the four parts down first:
+
+| | itself | derivative |
+| --- | --- | --- |
+| first | $2x^3$ | $6x^2$ |
+| second | $(x^2+3x)^5$ | $5(x^2+3x)^4\cdot(2x+3)$ |
+
+$$ y'=6x^2(x^2+3x)^5+2x^3\cdot5(x^2+3x)^4(2x+3)
+
+**Factoring the result.** Both terms contain $2x^2$ and $(x^2+3x)^4$. Take them out. What is left of the first term is $3(x^2+3x)$. What is left of the second is $5x(2x+3)$:
+
+$$ y'=2x^2(x^2+3x)^4\bigl[3(x^2+3x)+5x(2x+3)\bigr]
+
+The square bracket is $3x^2+9x+10x^2+15x=13x^2+24x$. So
+
+$$ y'=2x^2(x^2+3x)^4(13x^2+24x)=2x^3(x^2+3x)^4(13x+24)
+
+In the second practice set the choices look like the last form. You see why factoring is worth learning. The power you take out is always the **lower** one, here the 4.
+
+?? Find $\frac{d}{dx}\bigl(x\sin(4x)\bigr)$.
+=> $\sin(4x)+4x\cos(4x)$.
+
+## Step 6. Chain outside, product inside: two ways
 
 $$ y=(x^2\sin x)^3
 
-**Way 1: chain first.**
+**Way 1: chain first.** Something to the third power. The inside is a product, so its derivative needs the product rule:
 
 $$ y'=3(x^2\sin x)^2\cdot(2x\sin x+x^2\cos x)
 
-The bracket is the derivative of the inside, by the product rule. **Way 2: power rule for a product first.** $y=x^6\sin^3x$, then product rule:
+**Way 2: rewrite first.** A power of a product is the product of the powers: $y=x^6\sin^3x$. Now the outside is a product:
 
 $$ y'=6x^5\sin^3x+x^6\cdot3\sin^2x\cos x
 
-Multiply out way 1: $3x^4\sin^2x\cdot(2x\sin x+x^2\cos x)=6x^5\sin^3x+3x^6\sin^2x\cos x$. The same.
+**Are they the same?** Multiply out way 1. $(x^2\sin x)^2=x^4\sin^2x$, so
+
+$$ 3x^4\sin^2x\cdot(2x\sin x+x^2\cos x)=6x^5\sin^3x+3x^6\sin^2x\cos x
+
+The same. It has to be so, because a function has only one derivative. Which way is better? Here they are about equal. In general, take the way with fewer lines, because every line is a chance for a careless mistake.
 
 !! brackets around the inner derivative. | The inner derivative is a **sum**, and the whole sum is multiplied. Without the bracket only the first term gets the factor.
 
+Here is what happens without the bracket: $3x^4\sin^2x\cdot2x\sin x+x^2\cos x$. The second term has lost its factor $3x^4\sin^2x$. This slip of algebra is more frequent than any mistake with the rules.
+
+?? Find $\frac{d}{dx}(x\ln x)^2$.
+=> $2x\ln x\cdot(\ln x+1)$.
+
+## Step 7. When both factors need the chain rule
+
+$$ y=e^{\cos x}\cdot\cos(e^x)
+
+The same two functions, once with the cosine inside, once outside. Don't look at both at the same time.
+
 @fig tree | A tree for e^(cos x)·cos(e^x): at the top product rule, below two branches, each with the chain rule, and the four results at the bottom.
 
-$$ y=e^{\cos x}\cos(e^x)
+1. **The frame.** Product rule: $(\text{first})'\cdot\cos(e^x)+e^{\cos x}\cdot(\text{second})'$.
+2. **First branch.** $e$ to the something stays, times the derivative of the something: $e^{\cos x}\cdot(-\sin x)$.
+3. **Second branch.** Cosine of something becomes minus sine of the same something, times its derivative: $-\sin(e^x)\cdot e^x$.
+4. **Put together.** $y'=-e^{\cos x}\sin x\cos(e^x)-e^{\cos x}\,e^x\sin(e^x)$.
 
-- First factor: derivative $e^{\cos x}\cdot(-\sin x)$.
-- Second factor: derivative $-\sin(e^x)\cdot e^x$.
-- Product rule: $y'=-e^{\cos x}\sin x\cos(e^x)-e^{\cos x}\,e^x\sin(e^x)$.
+{tree} is the same calculation as a picture. Each box is a small problem that you could do alone. If you like, take out the common factor: $y'=-e^{\cos x}\bigl(\sin x\cos(e^x)+e^x\sin(e^x)\bigr)$.
 
-?? Find $\frac{d}{dx}\bigl(x^3e^{2x}\bigr)$.
-=> $3x^2e^{2x}+2x^3e^{2x}=x^2e^{2x}(3+2x)$.
+**Check at one place.** At $x=0$: $\cos0=1$, $\sin0=0$ and $e^0=1$. The formula gives $-e\cdot0\cdot\cos1-e\cdot1\cdot\sin1=-e\sin1\approx-2.287$ (radians). The calculator gives for the function $1.468694$ at 0 and $1.466404$ at $0.001$. Difference divided by $0.001$: $-2.29$ ✓. For a long formula such a check takes one minute, and it finds almost every mistake.
 
-## Step 4. Quotient and chain
+Watch the letters. $\sin x$ and $\sin(e^x)$ are two different things. You can't combine them.
 
-$$ y=\frac{\sin(x^2)}{3x}\qquad y'=\frac{2x\cos(x^2)\cdot3x-\sin(x^2)\cdot3}{9x^2}
+?? Find $\frac{d}{dx}\bigl(\sin(2x)\,e^{5x}\bigr)$.
+=> $2\cos(2x)\,e^{5x}+5\sin(2x)\,e^{5x}=e^{5x}\bigl(2\cos(2x)+5\sin(2x)\bigr)$.
 
-Every term has the factor 3: $\ y'=\frac{2x^2\cos(x^2)-\sin(x^2)}{3x^2}$.
+## Step 8. Quotient outside, chain inside
 
-$2x\cdot3x=6x^2$, not $6x$. Then divide the top and the bottom by 3.
+$$ y=\frac{\sin(x^2)}{5x}
 
-@anim uc3l8_plan | **Watch it move: leave gaps, fill them later.** | The quotient rule for sin(x²) over 3x is written with empty boxes for the derivatives, then the boxes are filled
+Write the frame of the quotient rule first, with gaps for the two derivatives. Then fill the gaps:
+
+$$ y'=\frac{2x\cos(x^2)\cdot5x-\sin(x^2)\cdot5}{(5x)^2}=\frac{10x^2\cos(x^2)-5\sin(x^2)}{25x^2}
+
+$2x\cdot5x=10x^2$, not $10x$. And $(5x)^2=25x^2$, not $5x^2$. Every term has the factor 5, so you may cancel it, on top in **both** terms and below:
+
+$$ y'=\frac{2x^2\cos(x^2)-\sin(x^2)}{5x^2}
+
+@anim uc3l8_plan | **Watch it move: leave gaps, fill them later.** | The quotient rule for sin(x²) over 5x is written with empty boxes for the derivatives, then the boxes are filled
+
+**When the power stands below.** $y=\frac{x}{(x^2+1)^3}$. Now the derivative of the bottom needs the chain rule: $3(x^2+1)^2\cdot2x=6x(x^2+1)^2$. And the square of the bottom is $(x^2+1)^6$.
+
+$$ y'=\frac{(x^2+1)^3-x\cdot6x(x^2+1)^2}{(x^2+1)^6}
+
+Both terms on top contain $(x^2+1)^2$. Take it out and cancel it. Below, four of the six are left:
+
+$$ y'=\frac{(x^2+1)-6x^2}{(x^2+1)^4}=\frac{1-5x^2}{(x^2+1)^4}
+
+In such quotients you can always cancel, because the bottom is squared and its derivative keeps most of the factors. If you don't cancel, you will not find your answer in the list.
+
+For the first example you could also pull out $\frac15$ at the start: $y=\frac15\cdot\frac{\sin(x^2)}{x}$. Then no 25 ever appears.
 
 ?? Find $\frac{d}{dx}\frac{e^{4x}}{x}$.
 => $\frac{4e^{4x}x-e^{4x}}{x^2}=\frac{e^{4x}(4x-1)}{x^2}$.
 
-## Step 5. Three factors
+## Step 9. Three factors
+
+What if three functions are multiplied, $f\cdot g\cdot h$? See the last two as one block, and use the product rule twice:
+
+$$ \bigl(f\cdot(gh)\bigr)'=f'\cdot(gh)+f\cdot(gh)'=f'gh+f(g'h+gh')
 
 $$ (fgh)'=f'gh+fg'h+fgh'
 
-Three terms, each with one derivative. For $y=2x\sqrt x\sin x$ it is smarter to combine: $2x^{3/2}\sin x$, and then two factors are enough:
+Three factors, three terms. In each term exactly **one** factor is differentiated and the others are copied. With four factors you would get four terms, with $n$ factors $n$ terms.
 
-$$ y'=3\sqrt x\sin x+2x\sqrt x\cos x
+@fig terms | A table with three rows. In each row stand f, g and h; in row 1 the f has a prime, in row 2 the g, in row 3 the h.
 
-?? Find $\frac{d}{dx}(x\,e^x\sin x)$.
-=> $e^x\sin x+x\,e^x\sin x+x\,e^x\cos x$.
+@anim uc3l8_three | **Watch it move: the prime walks.** Each factor has its turn. | Three boxes f, g, h; the prime moves from box to box and each position adds one term
 
-## Step 6. The practice sets
+**Example.** $y=x\,e^x\sin x$:
 
-- **Differentiating using multiple rules: strategy:** name the rules only. The word “in its current form” means: don't simplify first.
-- **Differentiating using multiple rules:** the choices are simplified. If your answer isn't there, factor or combine. Or put in one number, for example $x=1$, and compare values.
+$$ y'=1\cdot e^x\sin x+x\cdot e^x\sin x+x\cdot e^x\cos x=e^x(\sin x+x\sin x+x\cos x)
+
+**Sometimes two of the three can be combined.** $y=4x^2\sqrt x\cos x$ looks like three factors. But $x^2\sqrt x=x^{5/2}$, so $y=4x^{5/2}\cos x$, and two factors are enough:
+
+$$ y'=10x^{3/2}\cos x-4x^{5/2}\sin x
+
+In the strategy set, the answer for the function “in its current form” would be: product rule, then product rule again.
+
+?? How many terms has the derivative of $x\cdot\sin x\cdot e^x\cdot\ln x$? Write down the one in which the logarithm is differentiated.
+=> Four terms. $x\sin x\,e^x\cdot\frac1x=e^x\sin x$.
+
+## Step 10. With values from a table
+
+You don't always get formulas. Suppose $h(x)=f(x)\cdot g(3x)$, and you know only this:
+
+| $x$ | $f(x)$ | $f'(x)$ | $g(x)$ | $g'(x)$ |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 5 | 7 | $-1$ |
+| 3 | 4 | 0 | 6 | $-2$ |
+
+Find $h'(1)$. First the plan: product, then chain. Then the formula with letters, **before** any number goes in:
+
+$$ h'(x)=f'(x)\,g(3x)+f(x)\cdot g'(3x)\cdot3
+
+At $x=1$ the function $g$ gets $3\cdot1=3$, so you read $g$ in the row of 3: $h'(1)=5\cdot6+2\cdot(-2)\cdot3=30-12=18$.
+
+The usual mistake is to read $g$ in the row of 1, because the question says $x=1$. But the input of $g$ is $3x$.
+
+**With a quotient.** $k(x)=\frac{f(x^3)}{g(x)}$ at $x=1$. Plan: quotient, then chain for the top. $k'(x)=\frac{f'(x^3)\cdot3x^2\cdot g(x)-f(x^3)\,g'(x)}{g(x)^2}$. At 1 everything is read in the row of 1, because $1^3=1$: $\frac{5\cdot3\cdot7-2\cdot(-1)}{49}=\frac{107}{49}\approx2.18$.
+
+?? Use the table to find the derivative of $\bigl(f(x)\bigr)^2\cdot x$ at $x=1$.
+=> $2f f'\cdot x+f^2=2\cdot2\cdot5\cdot1+4=24$.
+
+## Step 11. A drug in the blood, and a tiny network
+
+**A drug.** Someone swallows a tablet. The concentration in the blood after $t$ hours is $C(t)=6t\,e^{-0.5t}$ mg per liter. The factor $6t$ describes how the drug arrives, the factor $e^{-0.5t}$ how the body removes it. When is the concentration highest?
+
+Product rule, and the chain rule for the second factor, with the inner derivative $-0.5$:
+
+$$ C'(t)=6\,e^{-0.5t}+6t\cdot(-0.5)e^{-0.5t}=3e^{-0.5t}(2-t)
+
+Factored, it tells you everything. $3e^{-0.5t}$ is always positive. So the sign of $C'$ is the sign of $2-t$. Before 2 hours the concentration rises, after 2 hours it falls. The highest value is $C(2)=12e^{-1}\approx4.41$ mg per liter.
+
+@fig drug | The curve C(t) = 6t·e^(−0.5t) from 0 to 12 hours. A green tangent at t = 0 with slope 6, a horizontal orange tangent at the top (2, 4.41), a red falling tangent at t = 4 with slope −0.81.
+
+@anim uc3l8_drug | **Watch it move: up, top, down.** The sign of $2-t$ decides. | A point runs along the concentration curve with its tangent; the value of 3e^(−0.5t)(2 − t) is shown at 0, 1, 2, 4 and 8 hours
+
+**A tiny network.** One input $x$, one weight $w$, a prediction and an error:
+
+$$ z=wx+b\qquad p=\sigma(z)\qquad E=(p-1)^2
+
+You want to know how the error changes with the weight. Three layers, three factors. The derivative of $\sigma$ is $p(1-p)$, as you saw in lesson 3.1:
+
+$$ \frac{dE}{dw}=2(p-1)\cdot p(1-p)\cdot x
+
+With $x=2$ and $p=0.8$: $2\cdot(-0.2)\cdot0.16\cdot2=-0.128$. If the weight grows, the error shrinks. This is backpropagation, written on one line. A real network has a hundred layers instead of three, and so a hundred factors.
+
+?? In the drug example, what is $C'(4)$, and what does it mean?
+=> $3e^{-2}\cdot(-2)\approx-0.81$. After 4 hours the concentration falls by about 0.81 mg per liter per hour.
+
+## Step 12. Five problems from start to finish
+
+Before the problems, the four places where things go wrong most often:
+
+| What you see | What to check |
+| --- | --- |
+| a power, root, sine, $e$ with more than $x$ inside | is the derivative of the inside there? |
+| an inner derivative with a plus or minus | is there a bracket around it? |
+| a product | are there two terms? |
+| a quotient | is the bottom squared, and does the minus reach the whole second part? |
+
+**Problem 1.** $y=\cos^4(2x)$.
+
+Three layers: fourth power, cosine, $2x$. $y'=4\cos^3(2x)\cdot(-\sin(2x))\cdot2=-8\cos^3(2x)\sin(2x)$.
+
+**Problem 2.** $y=x^2\sqrt{4x+1}$.
+
+Product, then chain. $y'=2x\sqrt{4x+1}+x^2\cdot\frac{4}{2\sqrt{4x+1}}$. One fraction: write the first term with the same bottom, $\frac{2x(4x+1)}{\sqrt{4x+1}}$. Together $\frac{8x^2+2x+2x^2}{\sqrt{4x+1}}=\frac{10x^2+2x}{\sqrt{4x+1}}$.
+
+**Problem 3.** $y=\frac{e^{3x}}{\sin x}$.
+
+Quotient, then chain for the top. $y'=\frac{3e^{3x}\sin x-e^{3x}\cos x}{\sin^2x}=\frac{e^{3x}(3\sin x-\cos x)}{\sin^2x}$. The $\sin x$ below can't be canceled, because $\cos x$ doesn't contain it.
+
+**Problem 4.** $y=\ln\bigl(x\cos x\bigr)$, for $x$ between 0 and $\frac\pi2$.
+
+Chain, then product: $\frac{\cos x-x\sin x}{x\cos x}$. Or split first, $\ln x+\ln(\cos x)$, and get $\frac1x-\tan x$. The two are equal: divide each term of the first by $x\cos x$.
+
+**Problem 5.** Find the tangent line of $y=x\,e^{1-x^2}$ at $x=1$.
+
+Height: $1\cdot e^0=1$. Derivative: product, then chain: $e^{1-x^2}+x\cdot e^{1-x^2}\cdot(-2x)=e^{1-x^2}(1-2x^2)$. At 1: $1-2=-1$. Line: $y=1-(x-1)=2-x$.
+
+?? In Problem 5, at which positive $x$ is the tangent level?
+=> $1-2x^2=0$, so $x=\frac{1}{\sqrt2}\approx0.707$.
+
+## Step 13. The practice sets
+
+- **Differentiating using multiple rules: strategy** has four kinds of functions: chain twice; product, then chain; quotient, then chain; product twice. Name the rules only. The words “in its current form” mean: don't simplify first.
+- **Differentiating using multiple rules** has the same four kinds, and now you calculate. The choices are simplified. If your answer isn't there, factor or combine. Or put in one number, for example $x=1$, into your answer and into the choices, and compare the values.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**13a.** Which rules, in order, for $\sqrt{5\cos^2x}$ in its current form? ***Answer:*** Chain, then chain. The root is outside, the square is the next layer.
+
+**13b.** Differentiate $\sqrt{2\sin^3x}$. ***Answer:*** $\frac{1}{2\sqrt{2\sin^3x}}\cdot6\sin^2x\cos x=\frac{3\sin^2x\cos x}{\sqrt{2\sin^3x}}$.
+
+**13c.** Differentiate $(4x^2)(x^3+2)^3$ and factor. ***Answer:*** $8x(x^3+2)^3+4x^2\cdot3(x^3+2)^2\cdot3x^2=4x(x^3+2)^2\bigl[2(x^3+2)+9x^3\bigr]=4x(x^3+2)^2(11x^3+4)$.
+
+**13d.** Differentiate $\frac{\cos(x^3)}{2x}$. ***Answer:*** $\frac{-3x^2\sin(x^3)\cdot2x-2\cos(x^3)}{4x^2}=-\frac{3x^3\sin(x^3)+\cos(x^3)}{2x^2}$.
+
+**13e.** Differentiate $6x\sqrt x\,e^x$. ***Answer:*** $6x^{3/2}e^x$, so $9\sqrt x\,e^x+6x\sqrt x\,e^x=3\sqrt x\,e^x(3+2x)$.
 
 ## Summary
 
@@ -122,6 +368,13 @@ $$ y'=3\sqrt x\sin x+2x\sqrt x\cos x
 | $\frac{f(g(x))}{h(x)}$ | quotient, then chain |
 | $\bigl(f(x)g(x)\bigr)^n$ | chain, then product |
 | $f\cdot g\cdot h$ | three terms |
+
+- Look at the big shape first. What is outside comes first.
+- Write “still to do” for every derivative that you haven't found yet. Do them one by one.
+- One factor for each layer. One term for each factor of a product.
+- Put a bracket around an inner derivative that has more than one term.
+- To factor, take out the lower power of everything that both terms share.
+- To compare with a list of choices, put in one number.
 
 ## Check yourself
 
@@ -161,11 +414,11 @@ $$ y'=3\sqrt x\sin x+2x\sqrt x\cos x
 12. $h(x)=f(x)\cdot g(2x)$ with $f(1)=3$, $f'(1)=-1$, $g(2)=4$, $g'(2)=5$. Find $h'(1)$.
 => $f'(1)g(2)+f(1)\cdot g'(2)\cdot2=-4+30=26$.
 
-13. The concentration of a drug in the blood is $C(t)=6t\,e^{-0.5t}$ mg per liter. Find $C'(t)$, and the time at which it is 0.
-=> $6e^{-0.5t}-3t\,e^{-0.5t}=3e^{-0.5t}(2-t)$. At $t=2$ hours: there the concentration is highest.
+13. The concentration of another drug is $C(t)=10t\,e^{-0.25t}$. Find $C'(t)$, and the time at which it is 0.
+=> $10e^{-0.25t}-2.5t\,e^{-0.25t}=2.5e^{-0.25t}(4-t)$. At $t=4$ hours: there the concentration is highest.
 
-14. A tiny network: $z=wx+b$, $p=\sigma(z)$, error $E=(p-1)^2$, with $\sigma'(z)=p(1-p)$. Find $\frac{dE}{dw}$.
-=> Three layers: $2(p-1)\cdot p(1-p)\cdot x$. This is backpropagation, written on one line.
+14. For the tiny network of Step 11, find $\frac{dE}{db}$, the derivative with respect to $b$. Which factor changes?
+=> $2(p-1)\cdot p(1-p)\cdot1$. Only the last factor changes, because $\frac{dz}{db}=1$.
 
 15. Choose all functions for which the chain rule is the **first** rule. (a) $(x\sin x)^4$. (b) $x\sin^4x$. (c) $e^{x^2+x}$. (d) $\frac{\sin4x}{x}$. (e) $\ln(x\cos x)$.
 => (a), (c) and (e).
@@ -173,7 +426,15 @@ $$ y'=3\sqrt x\sin x+2x\sqrt x\cos x
 16. Find the mistake. “$\frac{d}{dx}\sin^2(3x)=2\sin(3x)\cos(3x)$.”
 => The innermost layer is missing: times 3.
 
-17. **Mixed review (unit 3, lesson 7).** Find $\frac{d}{dx}\frac{x^3+\sqrt x}{x}$ the short way.
+17. Find the mistake. “$y=(x\,e^x)^2$, so $y'=2x\,e^x\cdot e^x+x\,e^x$.”
+=> The bracket around the inner derivative is missing: $2x\,e^x\,(e^x+x\,e^x)=2x\,e^{2x}(1+x)$.
+
+18. Find $\frac{d}{dx}(x^2\ln x\cos x)$.
+=> $2x\ln x\cos x+x\cos x-x^2\ln x\sin x$.
+
+19. **Mixed review (unit 3, lesson 7).** Find $\frac{d}{dx}\frac{x^3+\sqrt x}{x}$ the short way.
 => $x^2+x^{-1/2}$, so $2x-\frac{1}{2\sqrt{x^3}}$.
 
 **Ready for the practice sets?** The exercises are **Differentiating using multiple rules: strategy** and **Differentiating using multiple rules**. If questions 5, 8 and 15 went well, go ahead.
+
+**Next: lesson 3.9, second derivatives.** You differentiate the derivative once more.
