@@ -1,162 +1,424 @@
-Calculus 3, unit 5, lesson 7 from scratch: the divergence theorem
-A closed box, a flow, one question: how much more comes out than goes in? You can check six sides, or you can count the sources inside.
+Calculus 3, unit 5, lesson 7 from scratch: the divergence theorem in space
+A closed box, a flow, one question: how much more comes out than goes in? You can check all the sides of the box. Or you can count the sources inside. Both ways give the same number.
 
 The one idea behind the whole lesson: **the flux out of a closed surface equals the divergence, added up over the body inside.**
 
-**Where you will use this.** Any balance of a body: blood into a tissue and out of it, heat, air in a room. It turns a hard surface integral into a triple integral that is often only “number times volume”.
+**Where you will use this.** Every balance of a body works like this: oxygen that goes into the body and comes out again, heat in a room, medicine in a tissue. And in many problems it turns a hard surface integral into “number times volume”.
+
+**A good place to stop.** After Step 5, before the long example.
 
 @fig box | A closed box in a flow. Arrows leave through its sides, a source sits inside.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) $\operatorname{div}(x^2y,\;3z,\;xz)$
+(a) Find $\operatorname{div}(x^2,\;y,\;0)$.
 
-(b) The divergence theorem in the plane?
+(b) What does the divergence theorem say in the plane?
 
 (c) $\int_0^2\int_0^1\int_0^3(2x+1)\,dx\,dy\,dz$
 
 (d) Which way does $\hat n$ point on a closed surface?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $2xy+0+x$. See lesson 2.9.
-=> (b) $\oint_CF\cdot\hat n\,ds=\iint_R\operatorname{div}F\,dA$. See lesson 5.4.
+=> (a) $2x+1+0$. Each component by its own letter. See lesson 2.9.
+=> (b) $\oint_C\vec F\cdot\hat n\,ds=\iint_R\operatorname{div}\vec F\,dA$. See lesson 5.4.
 => (c) $(9+3)\cdot1\cdot2=24$. See lesson 4.7.
-=> (d) Outward. See lesson 4.14.
+=> (d) Outward, away from the body. See lesson 4.14.
 
-## Step 1. The theorem
+## Step 1. Three flows through a cube
 
-$V$ is a solid body, $S$ its whole surface, $\hat n$ outward.
+Take a cube with the side 2, from $-1$ to 1 in each direction. Each of its six sides has the area 4, and its volume is 8. Now let three different flows go through it. For each side, ask: does the flow go out there (plus) or in (minus)?
 
-$$ \iint_S\vec F\cdot\hat n\,dS=\iiint_V\operatorname{div}\vec F\,dV
+@fig three | Three cubes with arrows. In the first one all arrows are the same. In the second one they point away from the middle. In the third one they point to the middle.
 
-**Why.** Cut $V$ into tiny boxes. Each one sends out $\operatorname{div}\vec F\cdot dV$ (lesson 5.1). What leaves one box enters the next. Only at the surface $S$ does it leave for good.
+| Flow | Right side | Left side | The other four | Flux out |
+| --- | --- | --- | --- | --- |
+| $(5,\,0,\,0)$, the same everywhere | $+20$ | $-20$ | 0 | **0** |
+| $(2x,\,0,\,0)$, it pulls apart | $+8$ | $+8$ | 0 | **16** |
+| $(-x,\,-y,\,0)$, it comes together | $-4$ | $-4$ | $-4-4+0+0$ | $\mathbf{-16}$ |
 
-**The picture in the video.** If the arrows point away from each other inside, more leaves than enters: positive divergence, positive flux. If all arrows are parallel and equal, the divergence is 0, and what enters on the left leaves on the right.
+Look at the second line on the left side. There $x=-1$, so the flow is $(-2,0,0)$. It goes to the left, and the outward normal also points to the left. So this is **out**, a plus.
+
+**Now compare with the divergence:**
+
+| Flow | $\operatorname{div}\vec F$ | times the volume 8 |
+| --- | --- | --- |
+| $(5,\,0,\,0)$ | 0 | **0** ✓ |
+| $(2x,\,0,\,0)$ | 2 | **16** ✓ |
+| $(-x,\,-y,\,0)$ | $-2$ | $\mathbf{-16}$ ✓ |
+
+- **Divergence 0:** stuff comes in on one side and goes out on the other. Nothing is left over.
+- **Positive divergence:** the arrows pull apart, as if a source were inside. More goes out than comes in.
+- **Negative divergence:** the arrows run together, as if a drain were inside. More comes in than goes out.
+
+The higher the divergence inside, the higher the flux through the boundary. That is nearly common sense, and it is the whole theorem.
+
+@anim um5l7_flows | **Watch it move: three flows through a box.** | Particles move through a square cross section. In the steady flow as many come in as go out. With a source more go out, with a drain more come in
+
+?? The flow $(0,\;0,\;3z)$ goes through the same cube. Find the flux through the top, through the bottom, and the sum.
+=> Top $3\cdot4=12$. Bottom: $z=-1$, the flow is $-3$ and the normal points down, so $+12$. Together 24. And $\operatorname{div}=3$, times 8 is 24 ✓.
+
+## Step 2. From the plane to space
+
+In lesson 5.4 the region was flat, and its boundary was a curve. Now everything goes up by one dimension:
+
+| | In the plane (5.4) | In space |
+| --- | --- | --- |
+| inside | a flat region $R$ | a solid body $V$ |
+| boundary | a closed curve $C$ | a closed surface $S$ |
+| a small piece of the boundary | a bit of length $ds$ | a bit of area $dS$ |
+| a small piece of the inside | a bit of area $dA$ | a bit of volume $dV$ |
+| flux out | $\oint_C\vec F\cdot\hat n\,ds$ | $\iint_S\vec F\cdot\hat n\,dS$ |
+| all the sources | $\iint_R\operatorname{div}\vec F\,dA$ | $\iiint_V\operatorname{div}\vec F\,dV$ |
+
+And again the last two lines are equal. **The divergence theorem:**
+
+$$ \iint_S\vec F\cdot\hat n\;dS=\iiint_V\operatorname{div}\vec F\;dV
+
+- **Left side:** stand on the surface. At each point ask how strongly the flow goes through the surface to the **outside**. Add it all up.
+- **Right side:** go through the body. At each point ask how strongly the flow pulls apart there. Multiply by a small volume. Add it all up.
+
+@fig both | On the left a flat region with arrows across its boundary curve. On the right a round body with arrows through its surface.
+
+The normal must point **outward.** With inward normals the left side has the opposite sign, and the formula is wrong.
+
+**What are the units?** Let $\vec F$ be the density times the velocity of the air. Then the left side is in kilograms per second: how much air leaves the body each second. The divergence is in kilograms per second **for each cubic meter**. Times a volume, that is kilograms per second again. So both sides fit.
+
+You often see a circle on the double integral, $\oiint_S$. It only says that $S$ is closed. And $\hat n\,dS$ is often written as $d\vec S$.
+
+?? A body has $\operatorname{div}\vec F=-0.5$ at every point and the volume 12. What does the flux tell you?
+=> It is $-6$. Each second 6 units more flow in than out.
+
+## Step 3. Why it is true
+
+Cut the body into tiny boxes. For one tiny box you know the flux from lesson 5.1: it is $\operatorname{div}\vec F$ times its volume.
+
+Now put two boxes next to each other. They share a wall. What leaves the left box through this wall enters the right box. For the left box it counts plus, for the right box minus. In the sum it is gone.
+
+@fig pair | Two boxes that share a wall. An arrow with the number 2 goes from the left box into the right one. The outer arrows show 3 for the left box and 5 for the right one.
+
+**With numbers.** Through the common wall 2 units flow from the left to the right.
+
+| | Through the outer walls | Through the common wall | Flux out |
+| --- | --- | --- | --- |
+| left box | $+3$ | $+2$ | 5 |
+| right box | $+5$ | $-2$ | 3 |
+| both together | $+8$ | $\mathbf0$ | **8** |
+
+So $5+3=8$ is also the flux through the outside of the two boxes together. With a million boxes it is the same: all inner walls cancel, and only the walls on the surface $S$ are left. This is the same trick as in Green's and in Stokes' theorem.
 
 @anim um5l7_boxes | **Watch it move: inner walls cancel.** | A block is cut into small boxes. Each box sends flow through all its walls. At a common wall the two amounts cancel, only the outside is left
 
-?? $\vec F=(2x,\,5y,\,-z)$, a body with the volume 10. Flux outward?
-=> $(2+5-1)\cdot10=60$.
+Lesson 5.11 gives an exact proof.
 
-## Step 2. A box, both ways
+?? Three boxes stand in a row. Their fluxes are 4, $-1$ and 2. How large is the flux out of the whole row?
+=> 5. What happens at the two inner walls doesn't matter.
 
-$\vec F=(x^2,\,y,\,0)$, box $0\le x\le3$, $0\le y\le1$, $0\le z\le2$.
+## Step 4. A box, both ways
 
-**With the theorem.** Divergence $2x+1$. The triple integral is the warm-up: 24.
+Take the box $0\le x\le3$, $0\le y\le1$, $0\le z\le2$ and the field $\vec F=(x^2,\;y,\;0)$.
 
-**Side by side.** $x=3$: $9\cdot2=18$. $x=0$: 0. $y=1$: $1\cdot6=6$. $y=0$: 0. Top and bottom: 0, the flow is level. Together 24.
+**Way 1: side by side.** Six sides, six small questions. On each side only the component along the normal counts.
 
-?? The same field, the cube $0\le x,y,z\le1$.
-=> $1+1=2$.
+@fig sides | A box with the sides 3, 1 and 2. The right side carries the number 18, the back side the number 6, all other sides 0.
 
-## Step 3. A body with a curved side
+| Side | $\hat n$ | $\vec F\cdot\hat n$ | Area | Flux |
+| --- | --- | --- | --- | --- |
+| $x=3$ | $(1,0,0)$ | $x^2=9$ | 2 | **18** |
+| $x=0$ | $(-1,0,0)$ | $-x^2=0$ | 2 | 0 |
+| $y=1$ | $(0,1,0)$ | $y=1$ | 6 | **6** |
+| $y=0$ | $(0,-1,0)$ | $-y=0$ | 6 | 0 |
+| $z=2$ | $(0,0,1)$ | 0 | 3 | 0 |
+| $z=0$ | $(0,0,-1)$ | 0 | 3 | 0 |
 
-The video uses a body with a parabola as its cross section. Here is a similar one: $0\le z\le4-x^2$, $-2\le x\le2$, and $y$ from 0 to the slanted plane $y=5-z$. $\vec F=\left(\frac12x^2,\;xz,\;\cos(xy)\right)$.
+Together **24**.
+
+**Way 2: the inside.** The divergence is $2x+1$, from warm-up (a). The integral is warm-up (c): **24** ✓.
+
+@anim um5l7_sides | **Watch it move: six sides, one volume.** | The sides of a box light up one after the other, and their fluxes add up to 24. Then the box is filled from the left to the right with the divergence, and the sum grows to 24, too
+
+The first way needed six integrals, the second one only one. For a body with a curved surface the difference is much larger.
+
+?? The same field, but the box is the cube $0\le x,y,z\le1$. Do it both ways.
+=> Sides: $x=1$ gives 1, $y=1$ gives 1, all others 0. Inside: $\int_0^1(2x+1)\,dx=1+1=2$ ✓.
+
+## Step 5. Which bodies are allowed?
+
+The videos speak of a **simple solid region.** That is a body that doesn't bend back on itself, like a ball, an egg, a box or a potato. Its surface is one closed surface. You enter it once and leave it once, if you go straight through it along an axis.
+
+A bent sausage or a swimming ring isn't simple. But you can **cut** such a body into simple ones. For each piece the theorem holds. At the cuts the fluxes cancel, exactly as in Step 3. So the theorem holds for the whole body, too.
+
+@fig simple | An egg that a straight line enters and leaves once. A bent body that a line enters and leaves twice. The same bent body cut into two simple pieces.
+
+Lesson 5.10 looks at such regions more closely.
+
+?? A swimming ring is cut into two halves. The fluxes out of the halves are 7 and $-3$. What is the flux out of the ring?
+=> 4. The two cuts are inner walls.
+
+## Step 6. A wild field in a tunnel
+
+The second video shows the most common use. Here is one with other numbers. The body is a tunnel that lies on the ground:
+
+- its cross section is a parabola: $0\le z\le4-x^2$ with $-2\le x\le2$,
+- at the front it ends at the wall $y=0$,
+- at the back it is cut off on a slant by the plane $y=5-z$.
 
 @fig tunnel | A tunnel with a parabola as cross section, cut off at one end by a slanted plane.
 
-- Divergence: $x+0+0=x$. The ugly parts have disappeared.
-- Bounds: $\int_{-2}^2\int_0^{4-x^2}\int_0^{5-z}x\,dy\,dz\,dx$.
-- The body is symmetric to $x=0$, and $x$ is odd. Result **0**.
+The field is
 
-**What does 0 mean?** Not that nothing flows. On the right half there are sources, on the left half equally strong drains. The third video explains just this.
+$$ \vec F=\left(\tfrac12x^2+\ln(y^2+1),\;\;xz+e^{z},\;\;\cos(xy)\right)
 
-!! Take the divergence first, then think about bounds. | Often it is 0, constant or odd, and you need no bounds at all.
+Find its flux out of the tunnel. Directly you would have to do four surfaces, one of them curved, with logarithms and cosines on them. So try the theorem.
 
-?? How large is the flux if $\vec F=\left(7x,\,xz,\,\cos(xy)\right)$ and the body has the volume $V$?
-=> $7V$.
+**1. The divergence.** Take each component by its own letter:
 
-## Step 4. The practice set: both directions
+- $\frac{\partial}{\partial x}\left(\frac12x^2+\ln(y^2+1)\right)=x$. The logarithm has no $x$, it is a constant here.
+- $\frac{\partial}{\partial y}(xz+e^z)=0$. No $y$ in it.
+- $\frac{\partial}{\partial z}\cos(xy)=0$. No $z$ in it.
 
-**Surface to triple.** Compute the divergence: each component by its own letter.
+$\operatorname{div}\vec F=x$. All the ugly parts have disappeared! And there is a simple reason. The part $\ln(y^2+1)$ blows in the $x$-direction, and along each line in this direction it is equally strong. What it carries in on the left, it carries out on the right. So it can't matter for the sum.
 
-$\iint_S\left[e^{x}\,\hat\imath+\cos y\,\hat\jmath+\ln(xy)\,\hat k\right]\cdot d\vec S=\iiint_V(e^x-\sin y)\,dV$. The third component has no $z$: 0.
+**2. The bounds.** Which order? The back wall gives $y$ as a function of $z$, so $y$ goes inside. The roof gives $z$ as a function of $x$, so $z$ comes next. $x$ goes outside, because its bounds are numbers:
 
-**Triple to surface.** The divergence is given, one component is missing.
+$$ \int_{-2}^2\int_0^{4-x^2}\int_0^{5-z}x\;dy\,dz\,dx
 
-$\iiint_Vx\,(z+\cos y)\,dV=\iint_S(z^3\,\hat\imath+x\sin y\,\hat\jmath+\;?\;\hat k)\cdot d\vec S$.
+**3. Over $y$.** $x$ is a constant here: $x\,(5-z)$.
 
-- What is there already: $\frac{\partial}{\partial x}z^3=0$ and $\frac{\partial}{\partial y}(x\sin y)=x\cos y$.
-- What is missing: $xz$. It must come from $\frac{\partial}{\partial z}$. So $\frac12xz^2$.
+**4. Over $z$.** The antiderivative of $5-z$ is $5z-\frac12z^2$. Put in $z=4-x^2$:
 
-?? $\iiint_V(2x+\sin(x+z))\,dV=\iint_S(x^2\,\hat\imath+y^2z\,\hat\jmath+\;?\;\hat k)\cdot d\vec S$. Be careful with the second component.
-=> The second gives $2yz$, which must be taken away again: $R_z=\sin(x+z)-2yz$, $R=-\cos(x+z)-yz^2$.
+$$ x\left(5(4-x^2)-\tfrac12(4-x^2)^2\right)=x\left(20-5x^2-8+4x^2-\tfrac12x^4\right)=12x-x^3-\tfrac12x^5
 
-## Step 5. Does it necessarily apply?
+**5. Over $x$.**
 
-- $V$ is a **simple solid region**: its boundary is one closed surface, without holes or strange parts.
-- $S$ is **piecewise smooth and closed**, normal **outward**.
-- $\vec F$ has continuous derivatives **in all of $V$**.
+$$ \int_{-2}^2\left(12x-x^3-\tfrac12x^5\right)dx=\left[6x^2-\tfrac14x^4-\tfrac1{12}x^6\right]_{-2}^2=0
 
-If everything is stated: yes. Where the body lies ($x$ negative, $z$ negative) doesn't matter. If one is missing or broken: not necessarily. Look for sentences like “$\vec F$ is not defined at the origin” or “$S$ is an open surface”, or for a missing outward normal.
+At 2 and at $-2$ the bracket has the same value, because all powers are even. The flux is **0**.
 
-?? $\vec F=\frac{(x,y,z)}{\rho^3}$ and the unit ball. Divergence 0 outside the origin, but flux $4\pi$ (lesson 4.14). Is the theorem wrong?
-=> No. $\vec F$ isn't defined at the origin, which lies inside. The theorem doesn't apply.
+!! Take the divergence first, then think about the bounds. | Often it is 0 or a number, or symmetry finishes the job, and you need no bounds at all.
 
-## Step 6. Close an open surface
+?? The same tunnel, but $\vec F=\left(7x+\sin z,\;\;xz,\;\;\cos(xy)\right)$. The tunnel has the volume $\frac{544}{15}$. What is the flux?
+=> The divergence is 7. So $7\cdot\frac{544}{15}=\frac{3808}{15}\approx253.9$.
 
-A surface that isn't closed can often be closed with a disk.
+## Step 7. What does the 0 mean?
 
-**Example.** Flux of $\vec F=(x,\,y,\,2-2z)$ through the dome $z=9-x^2-y^2$, $z\ge0$, upward. Divergence $1+1-2=0$. So dome plus bottom together: 0. Bottom, normal $-\hat k$, $z=0$: $-2\cdot9\pi=-18\pi$. Dome: $+18\pi$.
+When an answer is 0, ask why. The third video does it for its example. In our tunnel the divergence is $x$:
 
-?? What do you subtract in general?
-=> Dome = triple integral minus the flux through the bottom (outward, that is downward).
+- on the right, where $x$ is positive, there are **sources**. The farther to the right, the stronger they are.
+- on the left, where $x$ is negative, there are **drains**, equally strong.
+- in the middle, at $x=0$, there is nothing.
+
+The tunnel is symmetric to the plane $x=0$. For each source on the right there is a drain with the same strength on the left. They cancel.
+
+@fig halves | The cross section of the tunnel. The right half is colored orange for sources, the left half blue for drains, stronger and stronger toward the ends.
+
+**Cut the tunnel in half.** For the right half alone, $x$ goes only from 0 to 2:
+
+$$ \left[6x^2-\tfrac14x^4-\tfrac1{12}x^6\right]_0^2=24-4-\tfrac{16}3=\tfrac{44}3\approx14.67
+
+So out of the right half flow 14.67 units, net. Into the left half flow 14.67 units, net. For the whole tunnel that is 0.
+
+A flux of 0 doesn't mean that nothing flows. It means that as much goes out as comes in.
+
+@anim um5l7_sweep | **Watch it move: drains first, then sources.** | A slice moves through the tunnel from the left to the right and adds up the divergence. The sum falls to minus 14.67 in the middle and comes back to 0
+
+?? A ball around the origin, and $\operatorname{div}\vec F=y^3$. How large is the flux?
+=> 0. The ball is symmetric to $y=0$, and $y^3$ has opposite signs above and below.
+
+## Step 8. The best case: the divergence is a number
+
+If the divergence is the same number $k$ everywhere, the triple integral is that number times the volume:
+
+$$ \iint_S\vec F\cdot\hat n\;dS=k\cdot V
+
+The shape doesn't matter, only the volume does.
+
+**Example.** $\vec F=(2x+z^2,\;\;5y-\sin x,\;\;-z+xy)$. The divergence is $2+5-1=6$.
+
+| Body | Volume | Flux |
+| --- | --- | --- |
+| a box with the sides 1, 2 and 5 | 10 | 60 |
+| a ball with the radius 3 | $36\pi$ | $216\pi$ |
+| a cone with the radius 3 and the height 4 | $12\pi$ | $72\pi$ |
+| a potato with the volume 0.2 | 0.2 | 1.2 |
+
+Try to compute the flux through a potato directly!
+
+**If the number is 0,** the flux out of every closed surface is 0. Such a field has neither sources nor drains. Water in a river is like this, and every magnetic field, too.
+
+?? $\vec F=(y^2z,\;\;xz^3,\;\;e^{xy})$ and any closed surface. What is the flux?
+=> No component contains its own letter. So the divergence is 0, and the flux is 0.
+
+## Step 9. The practice set: from the surface to the volume
+
+The set has three kinds of questions. In the first kind you change a surface integral into a triple integral. You only have to find the divergence.
+
+**Example 1.** $\oiint_S\left[e^{3x}\,\hat i+\cos y\,\hat j+\ln(xy)\,\hat k\right]\cdot d\vec S$
+
+- by $x$: $3e^{3x}$
+- by $y$: $-\sin y$
+- by $z$: there is no $z$ in $\ln(xy)$, so 0
+
+The answer is $\iiint_V\left(3e^{3x}-\sin y\right)dV$.
+
+**Example 2.** Every point of $V$ has a positive $z$. $\oiint_S\left[x\sin(yz)\,\hat j+x^2\sqrt z\,\hat k\right]\cdot d\vec S$
+
+- by $x$: the first component is missing, so it is 0. Its derivative is 0.
+- by $y$: chain rule, $xz\cos(yz)$
+- by $z$: $x^2\cdot\frac1{2\sqrt z}$
+
+The answer is $\iiint_V\left(xz\cos(yz)+\frac{x^2}{2\sqrt z}\right)dV$. And why does the text say that $z$ is positive? Because of the root and because you can't divide by 0. The field must be fine at every point of $V$.
+
+!! A component whose own letter is missing gives 0. | Don't write its other derivatives into the answer.
+
+?? $\oiint_S\left[y^4\,\hat i+\sin(2y)\,\hat j+x^3z\,\hat k\right]\cdot d\vec S$ as a triple integral.
+=> $\iiint_V\left(2\cos(2y)+x^3\right)dV$.
+
+## Step 10. The practice set: from the volume to the surface
+
+In the second kind the divergence is given, and one component of $\vec F$ is missing. Work backwards.
+
+**Example 1.** $\iiint_Vx\,(z+\cos y)\,dV=\oiint_S\left(z^3\,\hat i+x\sin y\,\hat j+\;?\;\hat k\right)\cdot d\vec S$
+
+1. Multiply out what you need: $xz+x\cos y$.
+2. What do the known components give? By $x$: $z^3$ gives 0. By $y$: $x\sin y$ gives $x\cos y$.
+3. What is still missing? $xz$.
+4. The missing component stands at $\hat k$, so its derivative by $z$ must be $xz$. Then it is $\frac12xz^2$.
+
+**Example 2. You have too much.** $\iiint_V\left(2x+\sin(x+z)\right)dV=\oiint_S\left(x^2\,\hat i+y^2z\,\hat j+\;?\;\hat k\right)\cdot d\vec S$
+
+The known components give $2x$ and $2yz$. The $2yz$ isn't wanted, so the last one must take it away: its derivative by $z$ is $\sin(x+z)-2yz$. So it is $-\cos(x+z)-yz^2$.
+
+**“Leave out constants and extraneous functions of $x$ and $y$.”** You could add $+3$ or $+x^5y$ to the $\hat k$-component. Its derivative by $z$ would stay the same. So infinitely many answers are right, and the set wants the shortest one.
+
+?? $\iiint_Vy\,(1+x^2)\,dV=\oiint_S\left(\;?\;\hat i+z\,\hat j+x\,\hat k\right)\cdot d\vec S$
+=> The known ones give 0. So the derivative by $x$ is $y+x^2y$, and the component is $xy+\frac13x^3y$.
+
+## Step 11. The practice set: does it apply?
+
+In the third kind you read a text and decide: does the divergence theorem **necessarily** apply? Check four things:
+
+| What | Condition |
+| --- | --- |
+| the body $V$ | a simple solid region, or cut into such pieces |
+| the surface $S$ | the **whole** boundary of $V$: closed, piecewise smooth |
+| the normals | outward |
+| the field | continuous derivatives in all of $V$ |
+
+“Piecewise smooth” means that edges and corners are allowed. A cube is fine.
+
+| What the text says | Necessarily? | Why |
+| --- | --- | --- |
+| $V$ lies partly below the $xy$-plane | yes | the place doesn't matter |
+| $S$ is a cube with outward normals | yes | six smooth pieces |
+| $S$ is a dome without its floor | **no** | not closed |
+| the normals of $S$ point inward | **no** | the sign would be wrong |
+| nothing is said about the normals | **no** | they could point inward |
+| $\vec F$ isn't defined at a point inside $V$ | **no** | the derivative is missing there |
+| $\vec F$ isn't defined at a point far **outside** $V$ | yes | only the points of $V$ count |
+
+**A famous trap.** A lamp at the origin shines equally in all directions: $\vec F=\frac{(x,\,y,\,z)}{\rho^3}$. Everywhere except at the origin the divergence is 0. But the flux out of a ball around the lamp is $4\pi$, not 0 (lesson 4.14). Is the theorem wrong? No. The lamp itself sits inside, and there $\vec F$ isn't defined.
+
+?? “$S$ is a closed, piecewise smooth surface with outward normals. $\vec F=\left(\frac1{x-5},\;y,\;z\right)$, and the body inside is the ball with radius 2 around the origin.” Does the theorem apply?
+=> Yes. $\vec F$ is undefined only at $x=5$, and that is outside the ball.
+
+## Step 12. Where it works for you
+
+**How much oxygen does a body use?** You can't put a sensor at each cell. But you can check the borders, and doctors do exactly that. Per minute the heart pumps about 5 liters of blood through the body. In the arteries one liter carries about 200 milliliters of oxygen, in the veins about 150.
+
+@fig blood | A body as a simple shape. Blood with 1,000 milliliters of oxygen per minute flows in, blood with 750 flows out. Inside there are drains with 250 all together.
+
+- In: $5\cdot200=1{,}000$ milliliters per minute.
+- Out: $5\cdot150=750$ milliliters per minute.
+- The flux out is $750-1{,}000=-250$.
+
+So all the drains inside, billions of cells, together use 250 milliliters per minute. This way of measuring is called the **Fick principle.** It is the divergence theorem, only without the word.
+
+**Do the numbers of a simulation fit?** A computer model of the weather or of the air in a hospital room cuts space into boxes. For each box it books what flows through the walls. What leaves one box enters the next, so nothing gets lost by accident. Programmers check it: the sum over all boxes must equal the flux through the outside.
+
+?? A room has two air inlets with 30 and 20 liters per second and one outlet with 47. How large is the flux out of the room, and what does it tell you?
+=> $47-50=-3$. Three liters per second must leave somewhere else, for example through the gap under the door.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| theorem | $\iint_S\vec F\cdot d\vec S=\iiint_V\operatorname{div}\vec F\,dV$ |
-| constant divergence | number times volume |
-| flux 0 | out and in are equal, sources and drains cancel |
-| reverse | find the missing part of the divergence |
-| open surface | close it, subtract the lid |
+| the theorem | $\oiint_S\vec F\cdot\hat n\,dS=\iiint_V\operatorname{div}\vec F\,dV$, normals outward |
+| why? | inner walls cancel, only the surface is left |
+| what do you do first? | the divergence, each component by its own letter |
+| the divergence is a number $k$ | $k$ times the volume |
+| the flux is 0 | as much out as in; sources and drains cancel |
+| from volume to surface | find what is missing, integrate it by the letter of its place |
+| when does it not apply? | open surface, inward normals, a bad point inside |
 
 ## Check yourself
 
-1. $\vec F=(4x,\,y,\,-2z)$ out of the ball with radius 3.
-=> $3\cdot36\pi=108\pi$.
+Do them on paper. The last one is mixed review.
 
-2. $\vec F=(y^2,\,z^2,\,x^2)$ out of any body.
-=> 0.
+1. The flow $(0,\;4,\;0)$ goes through a cube with the side 3. What is the flux through the side with the normal $+y$, and out of the whole cube?
+=> $4\cdot9=36$. The opposite side gives $-36$, so 0 for the whole cube.
 
-3. $\vec F=(xy,\,0,\,z)$ out of the box $0\le x\le1$, $0\le y\le2$, $0\le z\le3$.
-=> $\iiint(y+1)\,dV=3\cdot(2+2)=12$.
+2. $\vec F=(4x,\;y,\;-2z)$. Find the flux out of a ball with the radius 3.
+=> Divergence 3, volume $36\pi$: $108\pi$.
 
-4. $\vec F=(x^3,\,y^3,\,z^3)$ out of the unit ball.
-=> $\iiint3\rho^2\,dV=3\cdot4\pi\cdot\frac15=\frac{12\pi}5$.
+3. $\vec F=(xy,\;0,\;z)$ and the box $0\le x\le1$, $0\le y\le2$, $0\le z\le3$. Find the flux with the theorem.
+=> $\iiint(y+1)\,dV=1\cdot3\cdot(2+2)=12$.
 
-5. $\vec F=(\sin y,\;x^2,\;z^2)$ out of the cylinder $r\le2$, $0\le z\le1$.
-=> $\iiint2z\,dV=4\pi\cdot1=4\pi$.
+4. Do number 3 side by side.
+=> $x=1$: $\int_0^3\int_0^2y\,dy\,dz=6$. $z=3$: $3\cdot2=6$. All others 0. Together 12 ✓.
 
-6. $\iint_S\left[\sin(x)\,\hat\imath+e^{2y}\,\hat\jmath+x^y\,\hat k\right]\cdot d\vec S$ as a triple integral.
-=> $\iiint_V(\cos x+2e^{2y})\,dV$.
+5. $\vec F=(\sin y,\;x^2,\;z^2)$ and the cylinder $x^2+y^2\le4$, $0\le z\le1$.
+=> $\iiint2z\,dV=4\pi\cdot\int_0^12z\,dz=4\pi$.
 
-7. $\iint_S\left[\ln(yz)\,\hat\imath+x^2y\,\hat k\right]\cdot d\vec S$
-=> Both parts don't contain their own letter: $\iiint0\,dV=0$.
+6. $\vec F=(xz^2,\;yx^2,\;zy^2)$ and the ball with the radius 1.
+=> The divergence is $z^2+x^2+y^2=\rho^2$. So $\iiint\rho^2\,dV=4\pi\cdot\int_0^1\rho^4\,d\rho=\frac{4\pi}5$.
 
-8. $\iiint_Vy\,(1+x^2)\,dV=\iint_S(\;?\;\hat\imath+z\,\hat\jmath+x\,\hat k)\cdot d\vec S$
-=> $xy+\frac13x^3y$.
-
-9. $\iiint_V(e^{y}+2z)\,dV=\iint_S(\cos z\,\hat\imath+\;?\;\hat\jmath+z^2\,\hat k)\cdot d\vec S$
-=> $e^y$.
-
-10. The body has the volume 5, the flux is 35, the divergence is constant. How large is it?
+7. The divergence is a constant, the volume is 5 and the flux is 35. How large is the divergence?
 => 7.
 
-11. $\vec F=(x,y,z)$. Write the volume of a body as a flux.
-=> $V=\frac13\iint_S\vec F\cdot d\vec S$.
+8. Two boxes share a wall. The flux out of the first one is 9, out of the second one $-4$. How large is the flux out of both together?
+=> 5.
 
-12. Choose all situations in which the theorem doesn't necessarily apply. (a) $S$ is a disk. (b) $V$ is a cube. (c) $\vec F$ has a jump inside $V$. (d) $V$ lies below the $xy$-plane.
-=> (a) and (c).
+9. The tunnel of Step 6, but $\operatorname{div}\vec F=x^2$. Is the flux 0 again?
+=> No. $x^2$ is positive on both sides, so nothing cancels. The flux is positive.
 
-13. Find the mistake. “$\operatorname{div}(xy,\,yz,\,zx)=x+y+z$ because of $\frac{\partial}{\partial y}(xy)$ and so on.”
-=> Each component by its own letter: $y+z+x$. The result is the same here, but the way is wrong. Try $(x^2y,0,0)$: $2xy$, not $x^2$.
+10. $\oiint_S\left[\sin x\,\hat i+e^{2y}\,\hat j+x^y\,\hat k\right]\cdot d\vec S$ as a triple integral.
+=> $\iiint_V\left(\cos x+2e^{2y}\right)dV$.
 
-14. Find the mistake. “The flux is 0, so $\vec F$ is 0.”
-=> Only out minus in is 0.
+11. $\oiint_S\left[\ln(yz)\,\hat i+x^2y\,\hat k\right]\cdot d\vec S$ as a triple integral.
+=> No component contains its own letter: $\iiint_V0\,dV=0$.
 
-15. **Mixed review (lesson 4.9).** The volume of the ball with radius 3?
-=> $\frac43\pi\cdot27=36\pi$.
+12. $\iiint_V(e^{y}+2z)\,dV=\oiint_S\left(\cos z\,\hat i+\;?\;\hat j+z^2\,\hat k\right)\cdot d\vec S$
+=> $e^y$.
 
-**Ready for the practice set?** One set: **The divergence theorem**. Three videos: the idea, an example, and what its result 0 means.
+13. $\iiint_V\left(3x^2z+x\right)dV=\oiint_S\left(\;?\;\hat i+xy\,\hat j+xy\,\hat k\right)\cdot d\vec S$
+=> $xy$ at $\hat j$ gives $x$ already. Missing is $3x^2z$, so $x^3z$.
+
+14. Choose all situations in which the theorem doesn't necessarily apply. (a) $S$ is a flat disk. (b) $V$ is a cube. (c) $\vec F$ has a jump inside $V$. (d) $V$ lies below the $xy$-plane. (e) $S$ is oriented inward.
+=> (a), (c) and (e).
+
+15. $\vec F=(x,\;y,\;z)$. How can you write the volume of a body as a flux?
+=> The divergence is 3, so $V=\frac13\oiint_S\vec F\cdot\hat n\,dS$.
+
+16. In a factory hall the flux of a dust cloud through all walls, doors and windows is $+12$ grams per hour, and the amount of dust in the air stays the same. What does that mean?
+=> Inside 12 grams per hour are made.
+
+17. An organ gets 0.8 liters of blood per minute. The blood carries 200 milliliters of oxygen per liter when it comes in and 120 when it goes out. How much oxygen does the organ use?
+=> $0.8\cdot(200-120)=64$ milliliters per minute.
+
+18. A closed surface has 14 flat sides. $\vec F=(y,\;z,\;x)$. What is the flux out of it?
+=> 0, because the divergence is 0.
+
+19. **Find the mistake.** “$\operatorname{div}(x^2y,\;0,\;0)=x^2$, because the derivative of $x^2y$ by $y$ is $x^2$.”
+=> The first component belongs to $x$. The divergence is $2xy$.
+
+20. **Find the mistake.** “The flux out of the box is 0, so nothing flows through its sides.”
+=> Only out minus in is 0. A steady flow goes in on one side and out on the other.
+
+21. **Find the mistake.** “The dome $z=4-x^2-y^2$ over the ground has the volume $8\pi$, and $\operatorname{div}\vec F=1$. So the flux through the dome is $8\pi$.”
+=> $8\pi$ is the flux through the dome **and** the floor together. The dome alone isn't closed.
+
+22. **Mixed review (lesson 4.9).** Find the volume of the ball with the radius 3 with spherical coordinates.
+=> $\int_0^{2\pi}\int_0^\pi\int_0^3\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot2\cdot9=36\pi$.
+
+**Ready for the videos and the practice set?** Three videos: **3D divergence theorem intuition**, **Divergence theorem example 1** and **Explanation of example 1**. One practice set: **The divergence theorem**, with the three kinds of questions from Steps 9 to 11.

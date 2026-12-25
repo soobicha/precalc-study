@@ -1709,7 +1709,10 @@
 "um5l6_steps"
 ],
 "m5-7": [
-"um5l7_boxes"
+"um5l7_flows",
+"um5l7_boxes",
+"um5l7_sides",
+"um5l7_sweep"
 ],
 "m5-8": [
 "um5l8_pyramid"
