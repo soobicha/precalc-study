@@ -44,38 +44,38 @@ go: O S1~ S2 V1 S3 S4 V2 S5 V3 S6 P1 / S7 V4 S8 V5 S9 P2 C
 slip: The result is a vector again, not a number.
 done: you find both tangent arrows of (s, t, s² + t) at a point, and you read the signs of the four partial derivatives of a field from a picture.
 @m2-8
-can: use the product rule on a path | follow a recipe for curvature | say what it means when the chain rule gives 0
-need: m2-4: velocity | m2-5: chain rule | m2-7: partial derivatives of surfaces
-go: O S1 P1 S2 P2* / S3 P3 S4 S5 P4 C
+can: use the product rule on a path and explain its two parts | follow the recipe for curvature | find a gradient from two walks through one place | draw the two tangent arrows on a doughnut
+need: m2-4: velocity | m2-6: curvature | m2-5: chain rule | m2-7: partial derivatives of surfaces
+go: O S1~ S2 P1 S3 S4 S5 P2* / S6 S7 S8* S9 P3 S10 S11 P4 C
 slip: Each arrow starts at the point of the curve, not at the origin.
-done: you explain why the gradient is perpendicular to a level curve with the chain rule.
+done: you explain with the chain rule what you know about a temperature that never changes along your way, and what you don't know.
 @m2-9
-can: see the sign of a divergence in a picture | calculate it in the plane and in space | explain the notation with nabla as a dot product
+can: see the sign of a divergence in a picture | explain the formula with a small box | calculate it in the plane and in space | explain the notation with nabla as a dot product
 need: m2-1: partial derivatives | m1-4: vector fields
-go: O S1 V1 V2 S2 P1 / S3 V3 V4* P2 S4 S5 V5 S6 V6 C
-slip: P goes with x, Q goes with y. The result is a number.
-done: you find the divergence of (x², 3y) and say where the water is squeezed together.
+go: O S1~ V1 S2 V2 S3 S4 P1 / S5 V3 S6 V4 S7 P2 S8 V5* S9* S10 V6 C
+slip: P goes with x, Q goes with y. The result is one number, not a vector.
+done: you find the divergence of (x², 3y), say where the water is squeezed together, and explain what the size of the number means.
 @m2-10
-can: see the sign of a curl in a picture | calculate the curl in the plane and in space | say which way the arrow points
-need: m2-9: divergence | m1-2: cross product
-go: O S1 V1 S2 P1 S3 V2 V3 P2 S4 V4 / S5 V5 V6 V7* S6 V8 V9* V10 P3 S7 P4 C
+can: see the sign of a curl in a picture | calculate the curl in the plane and in space | say which way the arrow points | tell which expressions with ∇ make sense
+need: m2-9: divergence | m1-2: cross product, determinant
+go: O S1~ V1 S2 S3 P1 V2 S4 V4 S5 S6 S7 V3 S8 P2 / V5 S9 V6 V7* S10 V8 V9* S11 V10 S12 P3 S13 P4 C
 slip: In the plane it is Q by x minus P by y, in this order.
-done: you calculate a curl in space with the pattern of the cross product and check one component again.
+done: you calculate a curl in space with the pattern of the cross product and check that its divergence is 0.
 @m2-11
-can: explain what each of the four partial derivatives does to the water | use two rules: curl of a gradient, divergence of a curl | split a curl into its two parts
+can: explain what each of the four partial derivatives does to the water | estimate divergence and curl from five arrows | split a field near a point into growing, turning and shearing | say how fast the water turns and around which axis
 need: m2-9: divergence | m2-10: curl
-go: O S1 P1 S2 P2 / S3 P3 S4 P4 S5 S6 C
-slip: Arrows that turn in the picture don't prove a curl. Calculate.
-done: you give a field with curl 0 that runs in circles, or say where to look for it.
+go: O S1~ S2 S3 S4 P1 S5 S6 P2 / S7 S8 S9 P3 S10 S11 S12 S13 P4 C
+slip: The curl is twice the angular speed. Read whether the question asks for the curl or for the speed.
+done: you take five arrows with numbers, and find the divergence, the curl and what a small drop does there.
 @m2-12
-can: say what the Laplacian compares | calculate it | recognize a harmonic function
+can: say what the Laplacian compares | calculate it as the divergence of the gradient and as a sum of second derivatives | decide whether a function is harmonic | estimate it from the values of the neighbors
 need: m2-1: second partial derivatives | m2-9: divergence
-go: O S1 V1 S2 S3 V2 V3 P1 / S4 S5 V4 S6 C
+go: O S1~ S2 S3 V1 S4 V2 S5 V3 S6 / S7 S8 V4 S9 P1 S10 S11* S12* C
 slip: Only the pure second derivatives, not the mixed ones.
 done: you find the Laplacian of x² − y² and say why this surface has no peak.
 @m2-13
-can: write the Jacobian matrix with the right shape | calculate its determinant | say what the determinant does to small areas
-need: m1-2: matrices and determinants | m2-7: partial derivatives of vector functions
-go: O S1 V1* S2 V2 S3 V3 V4 P1 / S4 S5 V5 P2 S6 S7 C
+can: write the Jacobian matrix with the right shape | use it to predict where a small step goes | calculate its determinant and say what it does to small areas
+need: m1-2: matrices and determinants | m2-1: partial derivatives | m2-7: the two tangent arrows of a surface
+go: O S1~ V1* S2 V2 S3 S4 V3 S5 V4 S6 S7 P1 / S8~ V5 S9 S10 P2 S11 S12 C
 slip: One row for each output, one column for each input.
 done: you say the size of the Jacobian for 3 inputs and 2 outputs before you calculate.

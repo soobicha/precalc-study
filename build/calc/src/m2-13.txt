@@ -1,216 +1,400 @@
 Calculus 3, unit 2, lesson 13 from scratch: the Jacobian
-A function takes a point of the plane and moves it to another place. It bends the whole grid. But if you zoom in on one point, the bent lines look straight again, and the function looks like a matrix. That matrix is the Jacobian.
+A function can take every point of the plane and move it to another place. It bends the whole grid, and the picture looks wild. But zoom in on one point, and the bent lines look straight again. There the function acts like a simple matrix. This matrix is the Jacobian.
 
-The one idea behind the whole lesson: **near a point, every smooth function acts like a matrix. Its entries are all the partial derivatives: one row for each output, one column for each input. Its determinant tells how much areas grow.**
+The one idea behind the whole lesson: **near a point, every smooth function acts like a matrix. Its entries are all the partial derivatives, one row for each output and one column for each input. Its determinant tells how much small areas grow.**
 
-**Where you will use this.** This is one of the most important objects in deep learning. Each layer of a neural network has a Jacobian, and training multiplies them from the back to the front (backpropagation). The determinant returns in unit 4 when you change variables in an integral.
+**Where you will use this.** This is one of the most important objects in deep learning. Each layer of a neural network has a Jacobian, and training multiplies them, from the last layer back to the first. The determinant comes back in unit 4, when you change the variables in an integral. And the Jacobian brings all of unit 2 together: velocity, gradient, tangent arrows, divergence, curl and the chain rule are all in it.
 
-**A good place to stop.** Steps 1 to 4 are the matrix. Steps 5 and 6 are the determinant.
+**A good place to stop.** Steps 1 to 7 are the matrix, with the first practice set. Steps 8 to 12 are the determinant, with the second one.
 
-@fig zoom | Left: a grid bent by the function (x + sin y, y + sin x). Right: a strong zoom on one small cell. It looks like a parallelogram.
+@fig zoom | Left: a straight grid with one small cell marked. Middle: the same grid after the function (x − ¼y², y + ½x²). All lines are bent. Right: a strong zoom on the marked cell. It looks like a tilted square.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) Where does the matrix $\begin{bmatrix}2&-3\\1&1\end{bmatrix}$ send $(1,0)$ and $(0,1)$?
+(a) Where does the matrix $\begin{bmatrix}2&-1\\1&1\end{bmatrix}$ send $(1,0)$ and $(0,1)$?
 
 (b) Compute its determinant.
 
 (c) $f_1=x^2y$. Find both partial derivatives.
 
-(d) What is a derivative $f'(a)$, if you zoom in on the graph at $a$?
+(d) What do you see if you zoom in very strongly on a graph at the point $a$?
 
 => All four answers, with the place to look if one was hard:
-=> (a) To $(2,1)$ and $(-3,1)$, the two columns. See Precalculus 7.7.
-=> (b) $2\cdot1-(-3)\cdot1=5$. See Precalculus 7.7.
+=> (a) To $(2,1)$ and $(-1,1)$, the two columns. See lesson 1.2.
+=> (b) $2\cdot1-(-1)\cdot1=3$. See lesson 1.2.
 => (c) $2xy$ and $x^2$. See lesson 2.1.
-=> (d) The slope of the straight line that you see. See Calculus 1, 4.6.
+=> (d) A straight line with the slope $f'(a)$. See Calculus 1, 4.6.
 
-## Step 1. What you need about matrices
+## Step 1. Background: a matrix moves the whole plane
 
-From Precalculus, three facts:
+In lesson 1.2 you multiplied a matrix with a vector. Now don't look at one vector, but at all of them at once. Every point of the plane moves to a new place, and with it the whole grid.
 
-1. A $2\times2$ matrix moves every point of the plane. The grid lines stay straight, parallel and evenly spaced.
-2. Its **columns** say where $(1,0)$ and $(0,1)$ go.
-3. Its **determinant** is the factor by which every area grows. A negative sign means that the plane is flipped.
+@anim um2l13_matrix | **Watch it move: a matrix moves the grid.** | The grid of the plane is moved by the matrix with the columns (2, 1) and (−1, 1). All lines stay straight, parallel and evenly spaced. The point (3, 2) lands at (4, 5)
 
-@fig matrix | The matrix with the columns (2, 1) and (−3, 1). The unit square becomes a parallelogram with area 5.
+Two things are special about a matrix.
 
-?? The matrix has the columns $(3,0)$ and $(0,2)$. What happens to an area of 1?
-=> It becomes 6.
+**First: grid lines stay straight, parallel and evenly spaced.** They may be turned and stretched, but never bent.
 
-## Step 2. Zoom in: a bent grid looks straight
+**Second: the columns tell you where the two unit arrows go.** $(1,0)$ lands on the first column, $(0,1)$ on the second one:
 
-Take the function that the videos use, $f(x,y)=(x+\sin y,\;y+\sin x)$. It isn't a matrix, because the grid becomes wavy. But a **very small** square around a point becomes nearly a parallelogram.
+$$ \begin{bmatrix}2&-1\\1&1\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}\qquad\qquad\begin{bmatrix}2&-1\\1&1\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}-1\\1\end{bmatrix}
 
-@anim um2l13_zoom | **Watch it move: zoom in until the bent grid is straight.** | The grid is bent by the function. Then the picture zooms in on the image of one point, 1, 4, 15 and 60 times. At the end only straight, evenly spaced lines are visible
+These two arrows are enough to know **everything**. Take the point $(3,2)$. It is 3 times the first unit arrow plus 2 times the second one. After the move it is still 3 times the first new arrow plus 2 times the second new one:
 
-It is the same idea as in Calculus 1: a curve looks like a straight line in a strong zoom. This is called **local linearity**.
+$$ 3\cdot\begin{bmatrix}2\\1\end{bmatrix}+2\cdot\begin{bmatrix}-1\\1\end{bmatrix}=\begin{bmatrix}4\\5\end{bmatrix}
 
-?? Would you see straight lines at every point, no matter where you zoom in?
-=> Yes, if the partial derivatives exist and are continuous there. But at another point the parallelogram is a different one.
+@fig matrix | The matrix with the columns (2, 1) and (−1, 1). The unit square becomes a parallelogram with area 3.
 
-## Step 3. Which matrix is it?
+?? A matrix sends $(1,0)$ to $(0,2)$ and $(0,1)$ to $(5,0)$. Write the matrix. Where does $(1,1)$ go?
+=> The columns are the two images: $\begin{bmatrix}0&5\\2&0\end{bmatrix}$. $(1,1)$ goes to $(0,2)+(5,0)=(5,2)$.
 
-The columns of a matrix are the images of the two unit steps. So ask: where does a tiny step to the right go?
+## Step 2. Background: linear, and not linear
 
-A tiny step $dx$ to the right changes the first output by $\frac{\partial f_1}{\partial x}dx$ and the second by $\frac{\partial f_2}{\partial x}dx$. That is the **first column**. A tiny step up gives the second column.
+A function $L$ that takes a vector and gives a vector is called **linear** if two rules hold:
+
+- $L(c\cdot v)=c\cdot L(v)$: first stretch and then move is the same as first move and then stretch.
+- $L(v+w)=L(v)+L(w)$: first add and then move is the same as first move and then add.
+
+That was the trick with $(3,2)$ in Step 1. Split any vector into its two parts, and use both rules:
+
+$$ L\begin{pmatrix}x\\y\end{pmatrix}=L\left(x\begin{pmatrix}1\\0\end{pmatrix}+y\begin{pmatrix}0\\1\end{pmatrix}\right)=x\cdot L\begin{pmatrix}1\\0\end{pmatrix}+y\cdot L\begin{pmatrix}0\\1\end{pmatrix}
+
+So for a linear function it is enough to know where the two unit arrows go. Write these two images side by side as columns, and you have its matrix. Every matrix follows both rules, and every function that follows both rules is a matrix.
+
+Most functions don't. Here is the one that you will use in the whole lesson:
+
+$$ f(x,y)=\begin{pmatrix}x-\frac14y^2\\[3pt]y+\frac12x^2\end{pmatrix}
+
+Test the first rule. $f(0,2)=(-1,\,2)$. If $f$ were linear, $f(0,4)$ would be twice as much, $(-2,4)$. But $f(0,4)=(-4,\,4)$. So $f$ is not linear, and its grid is bent, as in {zoom}. A matrix needs only four numbers to describe the move of the whole plane. For $f$ four numbers are not enough, because in every region it does something else.
+
+?? Is $f(x,y)=(x+1,\;y)$ linear? Test it with $f(0,0)$ and the factor 2.
+=> $f(0,0)=(1,0)$. Twice the vector $(0,0)$ is again $(0,0)$, but $2\cdot f(0,0)=(2,0)\ne(1,0)$. Not linear. A linear function always leaves the origin where it is.
+
+## Step 3. Zoom in: the bent grid looks straight
+
+Now take a very small piece of the plane around one point, and look at where it goes. The lines still bend, but in such a small piece you hardly see it. The more you zoom in, the straighter they get.
+
+@anim um2l13_zoom | **Watch it move: zoom in until the bent grid is straight.** | The grid is bent by the function. Then the picture zooms in on the image of the point (1, 2), 1, 4, 15 and 60 times. At the end only straight, evenly spaced lines are visible
+
+You can measure how straight it is. A step $h$ to the right from $(1,2)$ should give the change $(h,\,h)$, if the grid were straight. In fact it gives $\left(h,\;h+\frac12h^2\right)$. The error is $\frac12h^2$. Compare it with the step:
+
+| Step $h$ | Error $\frac12h^2$ | Error in percent of the step |
+| --- | --- | --- |
+| 1 | 0.5 | 50 % |
+| 0.1 | 0.005 | 5 % |
+| 0.01 | 0.00005 | 0.5 % |
+
+Zoom in 10 times, and the bend looks 10 times weaker.
+
+This is called **local linearity**. “Local” means: only near this one point. You know the idea from Calculus 1. A curve looks like its tangent line, if you zoom in. In lesson 3.1 a surface will look like a plane. Here a bent grid looks like a grid moved by a matrix.
+
+So there must be a matrix that belongs to the point $(1,2)$. At another point it is a different matrix. The next two steps find it.
+
+?? Is there a function whose grid looks straight without any zoom?
+=> Yes, every matrix. It is linear everywhere, and its matrix is the same at every point.
+
+## Step 4. Which matrix? Take a tiny step
+
+Step 1 said it: the first column tells you where a step to the right goes. So take a **tiny step to the right**, starting at $(1,2)$, and look at the change in the output.
+
+The start: $f(1,2)=\left(1-1,\;2+\frac12\right)=(0,\;2.5)$.
+
+| Step to the right | New output | Change | Change divided by the step |
+| --- | --- | --- | --- |
+| 0.1 | $f(1.1,\,2)=(0.1,\;2.605)$ | $(0.1,\;0.105)$ | $(1,\;1.05)$ |
+| 0.01 | $f(1.01,\,2)=(0.01,\;2.51005)$ | $(0.01,\;0.01005)$ | $(1,\;1.005)$ |
+| smaller and smaller | | | goes to $(1,\;1)$ |
+
+The change itself gets tiny. But divided by the step it goes to two fixed numbers. You know what these numbers are. They are the **partial derivatives by $x$**, one for the first output and one for the second:
+
+$$ \begin{pmatrix}\frac{\partial f_1}{\partial x}\\[4pt]\frac{\partial f_2}{\partial x}\end{pmatrix}=\begin{pmatrix}1\\x\end{pmatrix},\quad\text{and at }(1,2)\text{ this is }\begin{pmatrix}1\\1\end{pmatrix}
+
+That is the first column. A tiny step **up** gives the second column, the partial derivatives by $y$:
+
+$$ \begin{pmatrix}\frac{\partial f_1}{\partial y}\\[4pt]\frac{\partial f_2}{\partial y}\end{pmatrix}=\begin{pmatrix}-\frac12y\\1\end{pmatrix},\quad\text{and at }(1,2)\text{ this is }\begin{pmatrix}-1\\1\end{pmatrix}
+
+@fig step | Left: at the point (1, 2) a small red step to the right and a small green step up. Right: their images at (0, 2.5). The red one points to the right and up, the green one to the left and up.
+
+?? The step 0.1 to the right gave the change $(0.1,\,0.105)$, not $(0.1,\,0.1)$. Why?
+=> Because $f$ is bent. The matrix is exact only in the limit, for tiny steps.
+
+## Step 5. The Jacobian matrix
+
+Put the two columns next to each other:
 
 $$ J=\begin{bmatrix}\dfrac{\partial f_1}{\partial x}&\dfrac{\partial f_1}{\partial y}\\[10pt]\dfrac{\partial f_2}{\partial x}&\dfrac{\partial f_2}{\partial y}\end{bmatrix}
 
-**One row per output, one column per input.** Row 1 is the gradient of $f_1$. Row 2 is the gradient of $f_2$.
+**One row for each output, one column for each input.** Read along a row and you have the gradient of one output. Read down a column and you have the effect of one input.
 
-**Example.** $f=(x+\sin y,\;y+\sin x)$:
+**How to calculate it.** For our function:
 
-$$ J=\begin{bmatrix}1&\cos y\\\cos x&1\end{bmatrix}
+1. Name the outputs: $f_1=x-\frac14y^2$ and $f_2=y+\frac12x^2$.
+2. First row: derive $f_1$ by $x$, then by $y$: $\;1$ and $-\frac12y$.
+3. Second row: derive $f_2$ by $x$, then by $y$: $\;x$ and 1.
+4. Plug in the point.
 
-At $(-2,1)$: $\cos1\approx0.54$ and $\cos(-2)\approx-0.42$. So $J\approx\begin{bmatrix}1&0.54\\-0.42&1\end{bmatrix}$. A step to the right by 0.01 becomes a step by $(0.01,\,-0.0042)$.
+$$ J=\begin{bmatrix}1&-\frac12y\\[3pt]x&1\end{bmatrix}\qquad\qquad\text{at }(1,2):\quad\begin{bmatrix}1&-1\\1&1\end{bmatrix}
 
-!! Rows are outputs, columns are inputs. | If you swap them, you get the transposed matrix, and every product with it goes wrong. Check: the first row must contain only derivatives of the first component.
+**Check it with the picture.** In {step}, the red step to the right became an arrow that goes as far up as to the right: $(1,1)$. The green step became $(-1,1)$. Together the small cell is turned by 45 degrees, and it has become larger. A matrix with four numbers tells you all that.
 
-?? $f(x,y)=(x^2y,\;5x+y^3)$. Write the Jacobian.
-=> $\begin{bmatrix}2xy&x^2\\5&3y^2\end{bmatrix}$
+**A second example.** $f(x,y)=\left(y\,e^x,\;x^2-3y\right)$ at $(0,2)$. First row: $y\,e^x$ and $e^x$. Second row: $2x$ and $-3$. Plug in the point:
 
-## Step 4. Other sizes
+$$ J=\begin{bmatrix}y\,e^x&e^x\\2x&-3\end{bmatrix}\qquad\qquad\text{at }(0,2):\quad\begin{bmatrix}2&1\\0&-3\end{bmatrix}
 
-The number of inputs and outputs may differ. With $n$ inputs and $m$ outputs the matrix has $m$ rows and $n$ columns.
+A tiny step to the right becomes a step to the right that is twice as long. A tiny step up becomes a step down and a bit to the right.
 
-**Two inputs, three outputs.** $f(u,v)=(u\cos v,\;u\sin v,\;u^2)$:
+The Jacobian is a matrix of functions. Only when you plug in a point does it become a matrix of numbers. That is why you need a new one for every point.
+
+!! Rows are outputs, columns are inputs. | If you swap them, every product with the matrix goes wrong. Test: the first row must contain only derivatives of the **first** output.
+
+?? $f(x,y)=(x^2y,\;5x+y^3)$. Write the Jacobian, and its value at $(1,1)$.
+=> $\begin{bmatrix}2xy&x^2\\5&3y^2\end{bmatrix}$, and at $(1,1)$: $\begin{bmatrix}2&1\\5&3\end{bmatrix}$.
+
+## Step 6. What you can do with it: predict
+
+You know $f(1,2)=(0,\,2.5)$ and the Jacobian there. Where does the nearby point $(1.1,\;1.8)$ go? The step is $(0.1,\,-0.2)$. Multiply it with the matrix:
+
+$$ \begin{bmatrix}1&-1\\1&1\end{bmatrix}\begin{bmatrix}0.1\\-0.2\end{bmatrix}=\begin{bmatrix}0.1+0.2\\0.1-0.2\end{bmatrix}=\begin{bmatrix}0.3\\-0.1\end{bmatrix}
+
+So the new point is about $(0,\,2.5)+(0.3,\,-0.1)=(0.3,\;2.4)$. The exact value is $f(1.1,\;1.8)=(1.1-0.81,\;1.8+0.605)=(0.29,\;2.405)$. Very close.
+
+@fig predict | The bent grid near (0, 2.5) in blue and the straight grid of the matrix in orange. Near the point they are the same. Farther away they part.
+
+$$ f(\text{point}+\text{step})\approx f(\text{point})+J\cdot\text{step}
+
+You know this formula with one variable: $f(a+h)\approx f(a)+f'(a)\cdot h$. The Jacobian stands in the place of the derivative. It **is** the derivative of a function with several inputs and several outputs.
+
+A robot arm uses this many times in a second. The inputs are the angles of its joints, the outputs are the coordinates of its hand. The Jacobian says how the hand moves, if a joint turns a little.
+
+?? Use the same matrix. Where does the step $(0.02,\;0.01)$ go?
+=> $(0.02-0.01,\;0.02+0.01)=(0.01,\;0.03)$.
+
+## Step 7. Other sizes, and the first practice set
+
+The number of inputs and outputs may be different. With $n$ inputs and $m$ outputs the matrix has $m$ rows and $n$ columns.
+
+**Two inputs, three outputs.** $f(u,v)=(u\cos v,\;u\sin v,\;u^2)$ is a surface in space, a bowl:
 
 $$ J=\begin{bmatrix}\cos v&-u\sin v\\\sin v&u\cos v\\2u&0\end{bmatrix}
 
-The two columns are the two tangent arrows of the surface from lesson 2.7.
+The two columns are the two tangent arrows from lesson 2.7.
 
-**Many inputs, one output.** Then $J$ has a single row: the gradient. So the gradient is a special case of the Jacobian. The loss of a neural network is such a function.
+So you have been using Jacobians for the whole unit without the name:
 
-The practice set **Finding the Jacobian** shows a matrix with gaps. First find the row (which component?), then the column (which letter?).
+| Function | Size of $J$ | Its old name | Lesson |
+| --- | --- | --- | --- |
+| a curve, 1 input, 3 outputs | $3\times1$, one column | velocity | 2.4 |
+| a scalar function, 3 inputs, 1 output | $1\times3$, one row | gradient | 2.2 |
+| a surface, 2 inputs, 3 outputs | $3\times2$ | two tangent arrows | 2.7 |
+| a field in the plane | $2\times2$ | sum of the diagonal: divergence, difference of the two others: curl | 2.9, 2.10 |
+
+The loss of a neural network has millions of inputs and one output. Its Jacobian is one very long row, the gradient.
+
+**Finding the Jacobian** shows a matrix with gaps. Do it in two steps. **Row:** which output is it? **Column:** which letter do you derive by?
 
 @fig shape | A matrix with three rows and two columns. The rows are labeled f1, f2, f3, the columns x and y. The entry in row 2 and column 1 is the derivative of f2 by x.
+
+**Example.** $f(x,y,z)=\left(x\,e^{2z},\;y-z,\;4y+x^3\right)$. The entry in row 1, column 3 is $\frac{\partial}{\partial z}\left(x\,e^{2z}\right)=2x\,e^{2z}$. In row 3, column 1 you find $3x^2$. In row 2, column 1 stands 0, because $x$ doesn't appear in $y-z$. Zeros are normal. The whole matrix is
+
+$$ J=\begin{bmatrix}e^{2z}&0&2x\,e^{2z}\\0&1&-1\\3x^2&4&0\end{bmatrix}
 
 ?? $f(x,y,z)=(xz,\;y^2-z)$. Which size does $J$ have, and what is in row 2, column 3?
 => $2\times3$. $\frac{\partial}{\partial z}(y^2-z)=-1$.
 
-## Step 5. The Jacobian determinant
+## Step 8. Background: the determinant is a factor for areas
 
-A small square around the point becomes a small parallelogram. The determinant of $J$ tells how many times larger its area is.
+The determinant of a $2\times2$ matrix is “first diagonal minus second diagonal”:
 
-**Example.** $f=(x+\sin y,\;y+\sin x)$: $\det J=1-\cos x\cos y$.
+$$ \det\begin{bmatrix}4&1\\0&2\end{bmatrix}=4\cdot2-1\cdot0=8
 
-- At $(-2,1)$: $1+0.42\cdot0.54\approx1.22$. Areas grow a bit.
-- At $(0,1)$: $1-0.54=0.46$. Areas shrink to less than half.
+What does the 8 say? The unit square becomes a parallelogram with the sides $(4,0)$ and $(1,2)$. Its base is 4, its height is 2, so its area is $4\cdot2=8$. The area has become 8 times as large. And because the grid is stretched in the same way everywhere, that is true for **every** shape: a circle, a cat, an ink blot. Every area is multiplied by the determinant.
 
-The practice set **Jacobian determinant** wants two things: the determinant as an expression, and then one of four answers for a point. Look at the **size** $|\det J|$, without the sign:
-
-| $|\det J|$ at the point | answer |
+| Determinant | What happens to areas |
 | --- | --- |
-| greater than 1 | expand it finitely |
-| equal to 1 | leave it the same |
-| between 0 and 1 | contract it finitely |
-| equal to 0 | contract it infinitely |
+| 8 | 8 times as large |
+| 1 | unchanged, for example in a rotation |
+| 0.5 | half as large |
+| 0 | everything is squashed flat, to a line or a point |
+| $-8$ | 8 times as large, and flipped over like in a mirror |
 
-@fig sizes | A unit square and four images of it: larger, equal in area, smaller, and flat like a line.
+@fig sizes | A unit square with the letter F in it, and five images of it: larger, equal in area, smaller, flat like a line, and flipped like in a mirror.
 
-“Contract infinitely” means that the area becomes 0: the small square is squashed to a line or a point.
+?? The columns of a matrix are $(3,0)$ and $(0,\frac13)$. What happens to a circle with area 1?
+=> It becomes an ellipse, 3 times as wide and a third as high. The determinant is 1, so the area is still 1.
 
-!! $-3$ also expands. | The minus only says that the orientation flips, like a mirror image. The size is 3.
+## Step 9. The Jacobian determinant
 
-**Example.** $J=\begin{bmatrix}2x&-1\\y&3\end{bmatrix}$ at $(0,\,0.5)$. $\det J=6x+y=0.5$. Contract finitely.
+A bent function has no single factor for all areas. But near each point it acts like its Jacobian. So the determinant of $J$ is the factor for **small areas near this point**. For our function:
 
-?? $\det J=x^2-y$ at $(1,2)$. Which answer?
-=> $1-2=-1$, size 1. Leave it the same (mirrored).
+$$ \det J=1\cdot1-\left(-\tfrac12y\right)\cdot x=1+\tfrac12xy
 
-## Step 6. Three famous examples and a 3 by 3 one
+| Point | $J$ | $\det J$ | A small square there |
+| --- | --- | --- | --- |
+| $(0,0)$ | $\begin{bmatrix}1&0\\0&1\end{bmatrix}$ | 1 | stays as it is |
+| $(1,2)$ | $\begin{bmatrix}1&-1\\1&1\end{bmatrix}$ | 2 | twice the area, turned by 45 degrees |
+| $(1,-1)$ | $\begin{bmatrix}1&\frac12\\1&1\end{bmatrix}$ | $\frac12$ | half the area |
+| $(-2,1)$ | $\begin{bmatrix}1&-\frac12\\-2&1\end{bmatrix}$ | 0 | squashed to a line |
+| $(-2,2)$ | $\begin{bmatrix}1&-1\\-2&1\end{bmatrix}$ | $-1$ | the same area, but flipped |
 
-**Polar coordinates.** $(r,\theta)\mapsto(r\cos\theta,\;r\sin\theta)$:
+Look at the fourth row. The two columns are $(1,-2)$ and $\left(-\frac12,1\right)$, and the first one is $-2$ times the second one. Both arrows lie on the same line. So the parallelogram between them has no area.
 
-$$ \det\begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}=r\cos^2\theta+r\sin^2\theta=r
+**Test it with numbers.** Take the square with the side 0.1 at $(1,2)$. Its area is 0.01. The step to the right becomes $(0.1,\;0.105)$, that was in Step 4. The step up becomes $f(1,\,2.1)-f(1,\,2)=(-0.1025,\;0.1)$. The parallelogram between these two arrows has the area $0.1\cdot0.1-0.105\cdot(-0.1025)\approx0.0208$. That is 2.08 times as large as before. With a smaller square you come closer to 2.
 
-Far from the center, a small step in the angle covers a larger area. This $r$ will meet you again in unit 4.
+@anim um2l13_walk | **Watch it move: a small square goes on a trip.** | Left a small square moves through the plane, right you see its image under the function. The number shows the determinant: 1, then 2, then one half, then 0, where the image is flat, then −1, where it is flipped
 
-**A rotation.** $\begin{bmatrix}\cos a&-\sin a\\\sin a&\cos a\end{bmatrix}$ has determinant 1. A rotation leaves areas the same.
+@fig map | The plane colored by the determinant 1 + ½xy. Orange: areas grow. Light blue: they shrink. Dark blue, beyond the curve xy = −2: flipped. Five points are marked with their numbers.
 
-**Three dimensions.** The determinant is a factor for volumes. Choose the row or column with the most zeros:
+?? Where in the plane does $f$ squash areas flat?
+=> Where $1+\frac12xy=0$, so on the curve $xy=-2$. For example at $(-2,1)$ and at $(4,-\frac12)$.
+
+## Step 10. The second practice set: four answers
+
+**Jacobian determinant** gives you the matrix $J$ and a point. You need two things: the determinant as a formula, and one of four answers. First plug in the point. Then look at the **size** of the number, without its sign:
+
+| Size of $\det J$ at the point | Answer |
+| --- | --- |
+| larger than 1 | Expand it finitely |
+| exactly 1 | Leave it the same |
+| between 0 and 1 | Contract it finitely |
+| exactly 0 | Contract it infinitely |
+
+“Contract infinitely” sounds strange. It means that a small area becomes 0, flat like a line.
+
+**Example.** $J=\begin{bmatrix}2x&-1\\y&3\end{bmatrix}$ at $(0,\,0.5)$. $\det J=6x+y=0.5$. Contract it finitely.
+
+**Example.** $J=\begin{bmatrix}\cos x&\sin y\\-\sin x&\cos y\end{bmatrix}$ at $\left(\frac\pi6,\frac\pi3\right)$. $\det J=\cos x\cos y+\sin x\sin y=\frac{\sqrt3}{2}\cdot\frac12+\frac12\cdot\frac{\sqrt3}{2}=\frac{\sqrt3}{2}\approx0.87$. Contract it finitely, only a little.
+
+**With three inputs and outputs** the determinant is the factor for small **volumes**. Choose the row or the column with the most zeros:
 
 $$ \det\begin{bmatrix}y&x&0\\0&2&0\\1&0&z\end{bmatrix}=z\cdot\begin{vmatrix}y&x\\0&2\end{vmatrix}=2yz
 
-At $(1,3,0.1)$ this is $0.6$: contract finitely. At $(1,0,5)$ it is 0: contract infinitely.
+At $(1,\,3,\,0.1)$ this is 0.6: contract it finitely. At $(1,\,0,\,5)$ it is 0: contract it infinitely. The value $x=1$ doesn't matter here.
 
-?? For polar coordinates, where are areas contracted infinitely?
-=> At $r=0$. The whole line $r=0$ (all angles) goes to one point, the origin.
+!! $-3$ also expands. | The minus only says that the shape is flipped over. The size is 3, so areas become 3 times as large.
 
-## Step 7. Why the chain rule becomes a product of matrices
+?? $\det J=x^2-y$ at $(1,2)$. Which answer?
+=> $1-2=-1$, the size is 1. Leave it the same. (It is flipped, but the area doesn't change.)
 
-If you do first $g$ and then $f$, near a point you do first the matrix $J_g$ and then the matrix $J_f$. So:
+## Step 11. Polar coordinates: a determinant to remember
+
+Polar coordinates are a function, too. The inputs are the distance $r$ and the angle $\theta$, the outputs are $x$ and $y$: $\;f(r,\theta)=(r\cos\theta,\;r\sin\theta)$.
+
+$$ \det\begin{bmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{bmatrix}=r\cos^2\theta+r\sin^2\theta=r
+
+The factor is just $r$. That makes sense. Turn by a small angle of 0.1. Close to the center you hardly move. Far away from it you move a long way. So the same small cell with the sides 0.1 and 0.1 covers very different areas:
+
+| $r$ | Area of the cell, about $r\cdot0.1\cdot0.1$ |
+| --- | --- |
+| 0.2 | 0.002 |
+| 1 | 0.01, the same as the small square itself |
+| 3 | 0.03 |
+
+@anim um2l13_polar | **Watch it move: the same small cell, farther and farther out.** | Left a small cell in the plane of r and θ moves to the right and keeps its size. Right the cell in the plane of x and y moves away from the center and grows. Its area is always r times 0.09
+
+@fig polar | Left: the plane of r and θ with three equal small rectangles. Right: the same three cells in the plane of x and y. The farther out, the larger.
+
+At $r=0$ the determinant is 0. The whole line $r=0$, with all its angles, is squashed to a single point, the origin. This factor $r$ is one of the most used results of the lesson. In unit 4 you need it for every integral over a disc.
+
+?? For which $r$ are areas expanded, for which contracted?
+=> Expanded for $r>1$, contracted for $0<r<1$, unchanged at $r=1$.
+
+## Step 12. The chain rule is a product of matrices
+
+Do first $g$ and then $f$. Near a point, you do first the matrix $J_g$ and then the matrix $J_f$. Doing one matrix after the other means to multiply them:
 
 $$ J_{f\circ g}=J_f\cdot J_g
 
-In one variable this is $f'(g(x))\cdot g'(x)$. With one input and one output in total it is the chain rule from lesson 2.5. For a network with 50 layers it is a product of 50 Jacobians.
+The one that acts first stands on the right. In one variable this is $f'(g(x))\cdot g'(x)$.
 
-?? $J_f=\begin{bmatrix}1&2\end{bmatrix}$ and $J_g=\begin{bmatrix}3\\4\end{bmatrix}$. What is $J_{f\circ g}$?
-=> $1\cdot3+2\cdot4=11$. A gradient times a velocity.
+**Example.** $g(x_1,x_2)=(2x_1-x_2,\;x_1^2)$ and then $f(u,v)=uv$, at $(1,1)$. First the value: $g(1,1)=(1,1)$. $J_g=\begin{bmatrix}2&-1\\2x_1&0\end{bmatrix}=\begin{bmatrix}2&-1\\2&0\end{bmatrix}$. $J_f=\begin{bmatrix}v&u\end{bmatrix}=\begin{bmatrix}1&1\end{bmatrix}$. So
+
+$$ J_{f\circ g}=\begin{bmatrix}1&1\end{bmatrix}\begin{bmatrix}2&-1\\2&0\end{bmatrix}=\begin{bmatrix}4&-1\end{bmatrix}
+
+This is the gradient of the whole function by $x_1$ and $x_2$.
+
+**A neural network** is a long chain of such functions, one for each layer. The largest part of a layer is a matrix $W$, and its Jacobian is simply $W$ itself. Then comes a small bent function for each number. Training starts at the loss, with one row, and multiplies this row with one Jacobian after the other, from the last layer to the first. That is **backpropagation**. Why from the back? At the end of the chain stands only one row, because the loss is one number. One row times a matrix with 1,000 rows and 1,000 columns needs a million multiplications, and the result is again one row. If you started at the front, you would have to multiply two such matrices each time, and that needs a billion.
+
+There is a danger in long products. If the matrices make everything a little smaller, say by the factor 0.9, then after 50 layers only $0.9^{50}\approx0.005$ is left, and the first layers learn almost nothing. With the factor 1.1 it is $1.1^{50}\approx117$, and the training explodes. People who build networks choose the starting values so that these factors stay close to 1.
+
+@fig chain | Three boxes in a row, from the input to the loss. Below them the Jacobians are multiplied from right to left.
+
+?? $J_f=\begin{bmatrix}1&2\end{bmatrix}$ and $J_g=\begin{bmatrix}3\\4\end{bmatrix}$. What is $J_{f\circ g}$? Which rule from lesson 2.5 is this?
+=> $1\cdot3+2\cdot4=11$. A gradient times a velocity, the first chain rule of the lesson.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| what is $J$? | the matrix that the function looks like in a strong zoom |
-| rows | outputs (row 1 is the gradient of $f_1$) |
-| columns | inputs (where a small step goes) |
-| $|\det J|$ | factor for small areas or volumes |
-| $\det J=0$ | squashed flat |
-| polar coordinates | $\det J=r$ |
-| chain rule | multiply the Jacobians |
+| What is $J$? | the matrix that the function looks like in a strong zoom |
+| Rows | the outputs, row 1 is the gradient of $f_1$ |
+| Columns | the inputs, column 1 is where a tiny step to the right goes |
+| Predict | $f(\text{point}+\text{step})\approx f(\text{point})+J\cdot\text{step}$ |
+| $\det J$ | the factor for small areas or volumes near the point |
+| $\det J=0$ | squashed flat, “contract infinitely” |
+| $\det J<0$ | flipped over, the size counts |
+| Polar coordinates | $\det J=r$ |
+| Chain rule | multiply the Jacobians, the first function on the right |
 
 ## Check yourself
 
-1. $f(x,y)=(3x-y,\;x+2y)$. Find $J$ and $\det J$.
-=> $\begin{bmatrix}3&-1\\1&2\end{bmatrix}$, determinant 7. The function is linear, so $J$ is the same everywhere.
+1. $f(x,y)=(3x-y,\;x+2y)$. Find $J$ and $\det J$. Does it depend on the point?
+=> $\begin{bmatrix}3&-1\\1&2\end{bmatrix}$, determinant 7. No, the function is linear, so $J$ is the same everywhere.
 
 2. $f(x,y)=(xy,\;x-y)$. Find $J$.
 => $\begin{bmatrix}y&x\\1&-1\end{bmatrix}$
 
-3. $f(x,y)=(e^x\cos y,\;e^x\sin y)$. Find $\det J$.
+3. Use $J$ from question 2 at $(3,1)$. Where does the step $(0.1,\,0.2)$ go, approximately?
+=> $\begin{bmatrix}1&3\\1&-1\end{bmatrix}\begin{bmatrix}0.1\\0.2\end{bmatrix}=(0.7,\,-0.1)$.
+
+4. $f(x,y)=(e^x\cos y,\;e^x\sin y)$. Find $\det J$.
 => $e^{2x}\cos^2y+e^{2x}\sin^2y=e^{2x}$.
 
-4. $f(s,t)=(s^2,\;st,\;\sin t)$. Find $J$.
+5. $f(s,t)=(s^2,\;st,\;\sin t)$. Find $J$.
 => $\begin{bmatrix}2s&0\\t&s\\0&\cos t\end{bmatrix}$
 
-5. $f(x,y,z)=(y\,e^z,\;x-z^2)$. What is in row 1, column 3?
-=> $\frac{\partial}{\partial z}(y\,e^z)=y\,e^z$.
+6. $f(x,y,z)=\left(y^2z,\;\ln x,\;xyz\right)$. What is in row 3, column 2? What is in row 2, column 1?
+=> $xz$ and $\frac1x$.
 
-6. $f$ has 4 inputs and 2 outputs. Which size does $J$ have?
+7. $f$ has 4 inputs and 2 outputs. Which size does $J$ have?
 => 2 rows, 4 columns.
 
-7. $J=\begin{bmatrix}4x&2y\\y&x\end{bmatrix}$ at $(1,1)$. Determinant and answer.
-=> $4x^2-2y^2=2$. Expand it finitely.
+8. At a point $J=\begin{bmatrix}5&0\\2&-1\end{bmatrix}$. Where does a tiny step up go? What happens to a small area?
+=> To the second column: straight down, $(0,-1)$. The determinant is $-5$: 5 times as large, and flipped.
 
-8. $J=\begin{bmatrix}\sin x&0\\5&\cos y\end{bmatrix}$ at $(\pi,0)$. Determinant and answer.
+9. $J=\begin{bmatrix}x&3\\-y&2\end{bmatrix}$ at $(4,1)$. Determinant and answer.
+=> $2x+3y=11$. Expand it finitely.
+
+10. $J=\begin{bmatrix}\sin x&0\\5&\cos y\end{bmatrix}$ at $(\pi,0)$. Determinant and answer.
 => $\sin x\cos y=0$. Contract it infinitely.
 
-9. $J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Answer?
-=> Determinant 1. Leave it the same: a quarter turn.
+11. $J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Determinant and answer.
+=> 1. Leave it the same: a quarter turn.
 
-10. $J=\begin{bmatrix}1&0&x\\0&y&0\\0&3&1\end{bmatrix}$ at $(7,\tfrac13,2)$. Determinant and answer.
+12. $J=\begin{bmatrix}1&0&x\\0&y&0\\0&3&1\end{bmatrix}$ at $(7,\tfrac13,2)$. Determinant and answer.
 => First column: $1\cdot(y\cdot1-0\cdot3)=y=\tfrac13$. Contract it finitely.
-
-11. $\det J=-5$ at a point. What happens to a small square there?
-=> Its area becomes 5 times as large, and it is flipped like in a mirror.
-
-12. Use $J$ from question 2 at $(3,1)$: a step $(0.1,\,0.2)$ goes where, approximately?
-=> $\begin{bmatrix}1&3\\1&-1\end{bmatrix}\begin{bmatrix}0.1\\0.2\end{bmatrix}=(0.7,\,-0.1)$.
 
 13. Choose all points where $f=(x^2,\,y)$ contracts areas infinitely. (a) $(0,5)$. (b) $(5,0)$. (c) $(0,0)$. (d) $(1,1)$.
 => $\det J=2x$. (a) and (c).
 
-14. Find the mistake. “$f=(x^2y,\,xy)$, so $J=\begin{bmatrix}2xy&y\\x^2&x\end{bmatrix}$.”
+14. In polar coordinates a small cell at $r=5$ has the sides $dr=0.01$ and $d\theta=0.02$. How large is its area, about?
+=> $5\cdot0.01\cdot0.02=0.001$.
+
+15. Find the mistake. “$f=(x^2y,\,xy)$, so $J=\begin{bmatrix}2xy&y\\x^2&x\end{bmatrix}$.”
 => Rows and columns are swapped. Correct: $\begin{bmatrix}2xy&x^2\\y&x\end{bmatrix}$.
 
-15. Find the mistake. “$\det J=-2$ is less than 1, so the area is contracted.”
-=> The size counts: 2. It expands (and flips).
+16. Find the mistake. “$\det J=-2$ is less than 1, so the area gets smaller.”
+=> The size counts, and it is 2. The area doubles, and the shape is flipped.
 
-16. A layer computes $f(x_1,x_2)=(2x_1-x_2,\;x_1^2)$, the next one $g(u,v)=uv$. Find $J_{g\circ f}$ at $(1,1)$.
-=> $f(1,1)=(1,1)$. $J_g=(v,\,u)=(1,1)$, $J_f=\begin{bmatrix}2&-1\\2&0\end{bmatrix}$. Product: $(4,\,-1)$.
+17. Find the mistake. “$f(1,2)=(0,\,2.5)$, and a matrix sends $(1,2)$ to $J\cdot(1,2)$. So $f(1,2)=J\cdot(1,2)$.”
+=> $J$ is for small **steps** from the point, not for the point itself. $J\cdot(1,2)=(-1,3)$ is something else.
 
-17. **Mixed review (unit 2, lesson 9).** How do you read the divergence of a field from its Jacobian?
-=> Add the numbers on the diagonal: $P_x+Q_y$.
+18. $g(t)=(t^2,\;3t)$ and $f(x,y)=(x+y,\;xy)$. Find $J_{f\circ g}$ at $t=1$ with matrices.
+=> $g(1)=(1,3)$, $J_g=\begin{bmatrix}2\\3\end{bmatrix}$, $J_f=\begin{bmatrix}1&1\\3&1\end{bmatrix}$. The product is $\begin{bmatrix}5\\9\end{bmatrix}$. Check: $(t^2+3t,\;3t^3)$ has the derivative $(2t+3,\;9t^2)=(5,9)$.
+
+19. A layer of a network has the Jacobian $\begin{bmatrix}1&2\\0&0\end{bmatrix}$ at some input. What is its determinant, and what does it mean?
+=> 0. The layer squashes the plane onto a line. Two different inputs can give the same output, and the next layers can't tell them apart.
+
+20. **Mixed review (unit 2, lesson 11).** The Jacobian of a field is $\begin{bmatrix}2&-1\\4&3\end{bmatrix}$ at a point. Read off the divergence and the curl.
+=> Divergence $2+3=5$. Curl $4-(-1)=5$.
 
 **Ready for the practice sets?** Two sets: **Finding the Jacobian** and **Jacobian determinant**. After them comes the last quiz of the unit and then the unit test with 21 questions. For the test, look through the summaries of lessons 2.1 to 2.13 first.

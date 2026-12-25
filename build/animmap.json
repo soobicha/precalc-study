@@ -1243,22 +1243,42 @@
 "um2l7_walk"
 ],
 "m2-8": [
-"um2l8_two"
+"um2l8_shift",
+"um2l8_spring",
+"um2l8_two",
+"um2l8_roll"
 ],
 "m2-9": [
-"um2l9_dots"
+"um2l9_dots",
+"um2l9_sides",
+"um2l9_box",
+"um2l9_patch"
 ],
 "m2-10": [
-"um2l10_wheel"
+"um2l10_wheel",
+"um2l10_lap",
+"um2l10_tour",
+"um2l10_hand",
+"um2l10_tornado"
 ],
 "m2-11": [
-"um2l11_square"
+"um2l11_dots",
+"um2l11_hose",
+"um2l11_boat",
+"um2l11_square",
+"um2l11_propeller"
 ],
 "m2-12": [
-"um2l12_ring"
+"um2l12_pair",
+"um2l12_ring",
+"um2l12_plate",
+"um2l12_wire"
 ],
 "m2-13": [
-"um2l13_zoom"
+"um2l13_matrix",
+"um2l13_zoom",
+"um2l13_walk",
+"um2l13_polar"
 ],
 "m3-1": [
 "um3l1_fit"
