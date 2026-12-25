@@ -2,11 +2,11 @@ unit: The great theorems. Green, Stokes and Gauss: what is added up inside equal
 use: Balance equations for heat, blood flow and probability come from here. The equation behind image generators that turn noise into pictures is one of them.
 care: The formulas are short, the conditions and directions are the work. Mark in every task: closed or not, which way around, which side. The proofs (lessons 9 to 11) are for reading, no exercise asks for them.
 @m5-1
-can: say divergence and curl as limits | check a limit with a small circle | say what “per area” and “per volume” mean here
-need: m2-9: divergence | m2-10: curl | m4-4: flux and circulation in the plane
-go: O S1 P1 S2 P2 S3* / S4 P4 S5 P3* P5* S6 C
-slip: Divide by the area before the circle shrinks. The flux alone goes to 0.
-done: you explain 3 + ¾r² and why the answer is 3.
+can: say divergence and curl as limits and explain every piece | check such a limit by hand with a small circle | find one component of the curl in space from one plane
+need: m4-4: flux and circulation in the plane | m4-14: flux out of a closed surface | m2-9: the formula for the divergence | m2-10: the formula for the curl
+go: O S1 P1 S2 S3 S4 S5 S6 P2 S7 P3* S8~ / S9 S10 S11 S12 P4 S13 S14 P5* S15 C
+slip: Divide by the area first, then let the circle shrink. The flux alone goes to 0 for every field.
+done: you explain why nothing flows out of a point, and what the number 3 in “3 + ¾r²” says about the point.
 @m5-2
 can: check the words closed, simple and connected | change a line integral into a double integral and back | say when the theorem isn't applicable
 need: m2-10: curl in the plane | m4-3: line integrals | m4-5: double integrals

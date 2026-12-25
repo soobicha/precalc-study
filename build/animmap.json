@@ -1673,7 +1673,10 @@
 "um4l14_lamp"
 ],
 "m5-1": [
-"um5l1_shrink"
+"um5l1_density",
+"um5l1_shrink",
+"um5l1_vote",
+"um5l1_paddle"
 ],
 "m5-2": [
 "um5l2_cells"

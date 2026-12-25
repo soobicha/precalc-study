@@ -1,0 +1,7 @@
+@m5-1
+read: every word, 2026-12-25
+P1 Why care about the formal definitions of divergence and curl? = S1 loose picture airtight definition; S1 calculate recipe rule faster; S1 don't need learn by heart reasons understand; S1 practice line integrals surface integrals; S1 theorems next lessons tiny region
+P2 Formal definition of divergence in two dimensions = S2 flowing out needs border point region; S2 flux mass inside minus sign; S2 divide area density falls; S3 smaller regions shrinks contain point; S3 unit normal points outward border closed; S4 area path tiny length unit normal; S4 quotient every radius lot of work; S5 size shape limit
+P3 Formal definition of divergence in three dimensions = S7 body closed surface volume instead area; S7 surface integral mass leaves density; S3 books write different ways; S7 tiny ball cube
+P4 Formal definition of curl in two dimensions = S9 walk around region with you against you; S9 vote strong counts; S10 circulation times area not length; S10 average rotation per area; S10 counterclockwise border shrink; S12 conservative loop gradient irrotational; S12 curl gradient always; S12 backwards Green's theorem hole
+P5 Formal definition of curl in three dimensions = S13 one plane at a time; S13 press arrows flat first component lost; S13 component perpendicular plane axis; S13 right hand thumb fingers walk; S14 unit vector loop perpendicular dot product every direction; S14 paddle wheel axis; S14 rotation always plane arrow which; S13 three small curls formula
