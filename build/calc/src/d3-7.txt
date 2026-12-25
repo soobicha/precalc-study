@@ -214,6 +214,21 @@ The factor is 3. I don't need the 30 any more. $e^{0.4t}=3$, so $0.4t=\ln3$ and 
 ?? In the second exercise: which slope does the solution have at the point?
 => $\frac{\cos0}{-2}=-\frac12$. It falls there.
 
+**Six particular solutions, and where they live.** Each point picks one curve:
+
+| equation, point | solution | lives for |
+| --- | --- | --- |
+| $y'=\frac yx$, $(2,6)$ | $y=3x$ | $x>0$ |
+| $y'=\frac xy$, $(0,-2)$ | $y=-\sqrt{x^2+4}$ | all $x$ |
+| $y'=xy^2$, $\left(0,\frac12\right)$ | $y=\frac{2}{4-x^2}$ | $-2<x<2$ |
+| $y'=y\cos x$, $(0,3)$ | $y=3e^{\sin x}$ | all $x$ |
+| $y'=1+y^2$, $(0,0)$ | $y=\tan x$ | $-\frac\pi2<x<\frac\pi2$ |
+| $y'=e^{x+y}$, $(0,0)$ | $y=-\ln(2-e^x)$ | $x<\ln2$ |
+
+**Row 3 slowly.** $y^{-2}\,dy=x\,dx$ gives $-\frac1y=\frac{x^2}2+C$. The point: $-2=0+C$. So $\frac1y=2-\frac{x^2}2=\frac{4-x^2}2$ and $y=\frac{2}{4-x^2}$. Test: at 0 it's $\frac12$. The slope: $y'=\frac{4x}{(4-x^2)^2}$, and $xy^2=\frac{4x}{(4-x^2)^2}$. The same.
+
+In rows 3, 5 and 6 the solution runs up a wall. The equations look harmless, with no fraction and no root. What they have in common: $y$ appears squared or in an exponent, so a large $y$ makes itself grow faster and faster.
+
 ## Step 10. Questions that come up
 
 **“Is one point always enough?”** For an equation with only the first derivative yes: there is one constant, so you need one number. For the second derivative you need two, for example the start height and the start speed.

@@ -277,6 +277,21 @@ The mistake is in step 3. Turn the whole right side over: $y=\frac{1}{x^3+C}$. W
 ?? In example 6: what is $S$ after 5 months?
 => $e^{-0.1-0.125}=e^{-0.225}\approx0.80$
 
+**Six general solutions to compare with.** Do the four lines yourself:
+
+| equation | sorted | general solution |
+| --- | --- | --- |
+| $y'=\frac xy$ | $y\,dy=x\,dx$ | $y^2=x^2+C$ |
+| $y'=\frac yx$ | $\frac1y\,dy=\frac1x\,dx$ | $y=Cx$ |
+| $y'=xy^2$ | $y^{-2}\,dy=x\,dx$ | $y=-\frac{2}{x^2+C}$ |
+| $y'=y\cos x$ | $\frac1y\,dy=\cos x\,dx$ | $y=Ce^{\sin x}$ |
+| $y'=1+y^2$ | $\frac{1}{1+y^2}\,dy=dx$ | $y=\tan(x+C)$ |
+| $y'=e^{x+y}$ | $e^{-y}\,dy=e^x\,dx$ | $y=-\ln(C-e^x)$ |
+
+The first two equations differ only by turning a fraction over. One gives hyperbolas, the other straight lines through the origin. Look at the second one with your own eyes: $\frac yx$ is the slope of the line from the origin to the point. The curve should have exactly this slope. So it keeps going along the line.
+
+**The $C$ in three places.** In row 1 it is added, in row 2 it is a factor, in row 5 it stands inside the tangent. Where it lands depends on the algebra after line 2. In line 2 itself it is always just added.
+
 ## Step 10. Questions that come up
 
 **“Must I bring the number along with $y$ or with $x$?”** As you like. $y'=6xy^2$ can be sorted as $\frac{1}{6y^2}\,dy=x\,dx$ or $\frac{1}{y^2}\,dy=6x\,dx$. The second is easier: leave the numbers on the right.

@@ -203,6 +203,16 @@ Together $\frac{2\pi}{3}+\frac{\pi}{\sqrt3}\approx3.91$.
 ?? The quarter disc $r=3$, $0\le\theta\le\frac\pi2$. Its perimeter?
 => $3\cdot\frac\pi2+3+3=\frac{3\pi}{2}+6\approx10.7$
 
+**Length against area, for one family.** Circles $r=a$: length $2\pi a$, area $\pi a^2$. Hearts $r=a(1+\cos\theta)$: length $8a$, area $\frac{3\pi a^2}2$. If you double $a$, the length doubles, the area becomes four times as large. For all closed curves you may compare the area with the circle of the same length:
+
+| curve | length | area | circle with the same length |
+| --- | --- | --- | --- |
+| heart, $a=1$ | $8$ | $4.71$ | $5.09$ |
+| half disc, radius 1 | $5.14$ | $1.57$ | $2.10$ |
+| square, side 1 | $4$ | $1$ | $1.27$ |
+
+The circle always wins: no closed curve of a given length encloses more. So if you calculate a length $L$ and an area $A$ for the same curve, $4\pi A\le L^2$ must be true. That's a free test for both results.
+
 ## Step 7. The practice set
 **Arc length of polar curves** has four types.
 

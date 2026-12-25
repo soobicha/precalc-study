@@ -194,6 +194,21 @@ The rule behind it: **the coins are pushed along the axis**. So the thickness al
 ?? The region under $y=\sqrt x$, above the $x$-axis, up to $x=4$, turns around the **$y$-axis**. Discs?
 => No. The strip goes from the curve to the wall $x=4$. Between the $y$-axis and the curve there is a gap: a hole.
 
+**When is the glass half full?** A glass has the shape of $y=x^2$ turned around the $y$-axis. Filled up to the height $h$ it holds
+
+$$ V(h)=\pi\int_0^hy\,dy=\frac{\pi h^2}2
+
+For a glass of the height 4 (in some unit) that is $8\pi$. Half of it is $4\pi$: $\frac{h^2}2=4$, $h=\sqrt8\approx2.83$. So the glass is half full only at $71\%$ of its height. If you fill it to half of the height, there is only a quarter in it.
+
+| filled to | share of the volume |
+| --- | --- |
+| $25\%$ of the height | $6\%$ |
+| $50\%$ | $25\%$ |
+| $71\%$ | $50\%$ |
+| $90\%$ | $81\%$ |
+
+For a cone the volume grows even with the third power of the height: half the height means one eighth. A cylinder is the only one of the three where half as high means half as much.
+
 ## Step 7. The practice set, thought aloud
 
 **Disc method: revolving around x- or y-axis** has four types: both axes, and for each once a number and once the choice of an integral.

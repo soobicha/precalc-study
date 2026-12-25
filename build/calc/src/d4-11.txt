@@ -187,6 +187,22 @@ Or in one stroke: everything under the root, $8\pi$, minus the cone under the li
 ?? The region under $y=\sqrt x$ from 0 to 4, once around the $x$-axis and once around the $y$-axis. Disc or ring?
 => $x$-axis: disc, it touches the axis. $y$-axis: ring, from the curve $x=y^2$ to the wall $x=4$.
 
+**How much clay does a bowl need?** The outside of a bowl has the shape $y=x^2$, the inside $y=x^2+1$, both turned around the $y$-axis. It is 5 units high. The bottom is 1 thick.
+
+- *Outside, from $y=0$ to 5:* $R^2=x^2=y$. $\pi\int_0^5y\,dy=\frac{25\pi}2$.
+- *Hollow, from $y=1$ to 5:* $r^2=y-1$. $\pi\int_1^5(y-1)\,dy=8\pi$.
+- *Clay:* $\frac{25\pi}2-8\pi=\frac{9\pi}2\approx14.1$.
+
+As a washer: from 0 to 1 there is no hole, only a disc. From 1 to 5 the ring has the area $\pi\left(y-(y-1)\right)=\pi$, the same at every height! So $\frac\pi2+4\pi=\frac{9\pi}2$. The rim looks thinner higher up, because a ring with the same area is narrower when its circle is larger.
+
+| height | $R$ | $r$ | thickness |
+| --- | --- | --- | --- |
+| $1$ | $1$ | $0$ | $1$ |
+| $2$ | $1.41$ | $1$ | $0.41$ |
+| $5$ | $2.24$ | $2$ | $0.24$ |
+
+Here you must cut the integral at $y=1$, since the hole begins only there. Always ask: does **every** slice have a hole?
+
 ## Step 7. The practice set, thought aloud
 
 **Washer method: revolving around x- or y-axis**. Three lines before every integral: $R=\ldots$, $r=\ldots$, bounds. Then $\pi\int(R^2-r^2)$. If the answers are only integrals, look for $(\ldots)^2-(\ldots)^2$ and remove every choice with one square around a difference.
@@ -339,7 +355,10 @@ Notice that $e^2$ is a plain number here, a constant. Its integral from 0 to 1 i
 14. Find the mistake. “Between $y=x^3$ and $y=4x$ around the $y$-axis: $R=\frac y4$, because $4x$ is on top.”
 => Far means large $x$. At $y=1$: $\sqrt[3]1=1$ is farther than $\frac14$. $R=\sqrt[3]y$.
 
-15. **Mixed review (unit 4, lesson 4).** The area between $y=\sqrt x$ and $y=x^2$?
+15. In the bowl above: how much soup fits in, and how much clay is it if the bottom is only $\frac12$ thick (inside $y=x^2+\frac12$)?
+=> Soup: $8\pi\approx25.1$. With the thinner bottom: $\frac{25\pi}2-\pi\int_{1/2}^5\left(y-\frac12\right)dy=12.5\pi-10.125\pi=2.375\pi\approx7.46$.
+
+16. **Mixed review (unit 4, lesson 4).** The area between $y=\sqrt x$ and $y=x^2$?
 => $\frac23-\frac13=\frac13$
 
 **Ready for the practice set?** The exercise is **Washer method: revolving around x- or y-axis**. If questions 1 to 3, 6 and 11 went well, go ahead.

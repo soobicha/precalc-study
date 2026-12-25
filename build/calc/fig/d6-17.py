@@ -29,3 +29,7 @@ for i,v_ in enumerate(b_):
     if i<7: p.arr((1.4+i,v_),(1.4+i,b_[i+1]),O,2)
 p.txt(.9,3.25,'$b_1$',c=B,fs=16,bg=False).txt(1.95,2.15,'$b_2$',c=B,fs=16,bg=False).txt(2.95,1.55,'$b_3$',c=B,fs=16,bg=False).txt(2.35,2.55,'$b_1-b_2$',c=O,fs=14,bg=False).arr((8.6,3),(8.6,.4),G,2.2,both=True).txt(7.1,1.9,'all steps together:\nfirst minus limit',c=G,fs=14,bg=False).dash((1.4,3),(8.6,3),D)
 fig(5,'walk','The single steps don\'t matter, only the start and the end.',[p],w=7.6,h=3.5)
+p=P((-.4,2.2),(0,5.4),step=1,ystep=1)
+for k,c in zip(range(1,6),[B,G,O,V,R]): p.seg((0,0),(1,k),c,2).pt(1,k,None,c)
+p.dash((1,0),(1,5.3),D).txt(1.55,1,'$45°$',c=B,fs=15).txt(1.62,2,'$63.4°$',c=G,fs=15).txt(1.62,3,'$71.6°$',c=O,fs=15).txt(1.62,4,'$76.0°$',c=V,fs=15).txt(1.62,5,'$78.7°$',c=R,fs=15)
+fig(6,'rays','The angle between two neighboring rays is one term. Together they fill the way from $45°$ to $90°$.',[p],w=4.2,h=4.8)

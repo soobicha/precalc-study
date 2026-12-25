@@ -371,6 +371,32 @@ with $t$ in days. At the start 20 people are infected.
 ?? In exercise 4: how many know it at 10 o'clock?
 => $e^{-2r}=\left(\frac{19}{99}\right)^2\approx0.0368$. $\frac{600}{1+3.65}\approx129$.
 
+**A rumor in a school with 1000 people.** At the start 20 know it, and at first it grows by $80\%$ per day of its own size: $\frac{dP}{dt}=0.8P\left(1-\frac{P}{1000}\right)$. $A=\frac{1000-20}{20}=49$, so $P(t)=\frac{1000}{1+49e^{-0.8t}}$. Next to it the pure exponential $20e^{0.8t}$:
+
+| day | logistic | exponential |
+| --- | --- | --- |
+| $0$ | $20$ | $20$ |
+| $2$ | $92$ | $99$ |
+| $4$ | $334$ | $491$ |
+| $6$ | $713$ | $2430$ |
+| $8$ | $925$ | far too many |
+| $10$ | $984$ | far too many |
+
+On day 2 you could hardly tell the two apart. From early numbers alone nobody can read $K$. That is a real problem in every outbreak: the first weeks fit both curves, and the forecasts differ by a factor of ten.
+
+*When is it fastest?* At $P=500$: $49e^{-0.8t}=1$, so $t=\frac{\ln49}{0.8}\approx4.86$ days. The rate there: $\frac{0.8\cdot1000}4=200$ new listeners per day. After this day the curve still rises, but each day brings fewer than the day before.
+
+**Four forms, three numbers.** Bring each equation to $rP\left(1-\frac PK\right)$ and read off:
+
+| equation | $r$ | $K$ | largest rate $\frac{rK}4$ |
+| --- | --- | --- | --- |
+| $0.3P\left(1-\frac{P}{90}\right)$ | $0.3$ | $90$ | $6.75$ |
+| $P\left(2-\frac{P}{50}\right)$ | $2$ | $100$ | $50$ |
+| $0.01P(60-P)$ | $0.6$ | $60$ | $9$ |
+| $0.5P-0.001P^2$ | $0.5$ | $500$ | $62.5$ |
+
+In row 2 many people answer $K=50$. Put it in: $50\,(2-1)=50$, not 0. In row 3 they answer $r=0.01$. Pull the 60 out of the bracket: $0.01\cdot60=0.6$.
+
 ## Step 12. Questions that come up
 
 **“Does $P$ ever reach** $K$**?”** No. It comes closer and closer. In practice you say “full” at 95 or 99 percent.

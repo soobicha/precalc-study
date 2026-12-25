@@ -432,6 +432,28 @@ And $\left(e^{ix}\right)^2=e^{2ix}$ gives $(\cos x+i\sin x)^2=\cos2x+i\sin2x$. M
 ?? $e^{2\pi i}$?
 => $\cos2\pi+i\sin2\pi=1$. One full turn.
 
+**Make your own sine table.** Before there were calculators, people made such tables by hand, with exactly these series. Take $10°$, that's $x=\frac{\pi}{18}=0.1745329$:
+
+- $\sin x\approx x-\frac{x^3}6+\frac{x^5}{120}=0.1745329-0.0008861+0.0000013=0.1736482$
+- $\cos x\approx1-\frac{x^2}2+\frac{x^4}{24}=1-0.0152309+0.0000387=0.9848078$
+
+Both are right in all seven digits. Test: $\sin^2+\cos^2=0.0301537+0.9698464=1.0000001$, up to rounding. For $20°$ you don't need a new series: $\sin20°=2\sin10°\cos10°=0.3420201$.
+
+**Eight sums, eight names.** Which known series is it, and which $x$ was put in?
+
+| sum | function and place | value |
+| --- | --- | --- |
+| $\sum_{n=0}^\infty\frac{2^n}{n!}$ | $e^x$ at 2 | $e^2$ |
+| $\sum_{n=0}^\infty\frac{(-1)^n}{n!}$ | $e^x$ at $-1$ | $\frac1e$ |
+| $\sum_{n=1}^\infty\frac{1}{n!}$ | $e^x$ at 1, without the first term | $e-1$ |
+| $\sum_{n=0}^\infty\frac{(\ln4)^n}{n!}$ | $e^x$ at $\ln4$ | $4$ |
+| $\sum_{n=0}^\infty\frac{(-1)^n\pi^{2n+1}}{(2n+1)!}$ | $\sin x$ at $\pi$ | $0$ |
+| $\sum_{n=0}^\infty\frac{(-1)^n}{(2n)!}\left(\frac\pi3\right)^{2n}$ | $\cos x$ at $\frac\pi3$ | $\frac12$ |
+| $\sum_{n=0}^\infty\frac{1}{(2n)!}$ | $\frac{e^x+e^{-x}}2$ at 1 | $1.543$ |
+| $\sum_{n=1}^\infty\frac{n}{n!}$ | cancel the $n$: $\sum\frac{1}{(n-1)!}$ | $e$ |
+
+Look at three things in this order: the factorial (all numbers, only even, only odd), the sign (alternating or not), the start. The third row is the slip that costs the most points. The index begins at 1, so the term 1 is missing.
+
 ## Step 10. The practice set, question by question
 The set has four kinds of questions.
 
@@ -540,7 +562,10 @@ $$ e^{ix}=\cos x+i\sin x
 15. Find the mistake. “$e^{-x}=-1-x-\frac{x^2}{2!}-\dots$”
 => The minus goes to $x$, not in front of the series: $1-x+\frac{x^2}{2!}-\frac{x^3}{3!}+\dots$ At $x=0$ you must get 1.
 
-16. **Mixed review (unit 6, lesson 14).** The series of $\frac{1}{1+3x}$?
+16. $\sum_{n=2}^\infty\frac{3^n}{n!}$?
+=> $e^3$ without the first two terms: $e^3-1-3=e^3-4\approx16.09$.
+
+17. **Mixed review (unit 6, lesson 14).** The series of $\frac{1}{1+3x}$?
 => $1-3x+9x^2-\dots$ for $\lvert x\rvert<\frac13$
 
 **Ready for the practice set?** The exercise is **Maclaurin series of sin(x), cos(x), and eˣ**. If questions 1 to 7 went well, go ahead.

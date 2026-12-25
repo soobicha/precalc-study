@@ -158,6 +158,13 @@ A('ud3l2_no', 385, [
   'At $x=2$ it says 4: too steep. So $y=3x$ is not a solution.',
 ], L => { const G = L.graph({ x: [-.4, 2.8], y: [-.5, 7], at: [40, 6, 330, 300], sx: .5, sy: 1 }), W = [0, .5, 1.5, 2];
   return p => { const i = Math.min(2, Math.floor(p)), a = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), q = 2 * a, d = .5 / Math.hypot(1, q * .4); return [G.axes(), G.f(x => 3 * x, L.BLUE, { a: -.1, b: 2.3, w: 2.6 }), G.line(a, 3 * a, q, L.RED, 4, { a: a - d, b: a + d }), G.pt(a, 3 * a, L.RED), L.t(420, L.Y0 + 80, '$x=' + L.num(a, 1) + '$', { size: 20 }), L.t(420, L.Y0 + 116, 'slope of the line: 3', { size: 19, c: L.BLUE }), L.t(420, L.Y0 + 152, 'rule $y-x=' + L.num(q, 1) + '$', { size: 19, b: 1, c: L.RED })]; }; });
+A('ud3l5_table', 385, [
+  '$f(1)=4$. The table gives slopes: 3, −1, 2, 5. The step is $0.5$.',
+  'Slope 3 for half a unit: $4+1.5=5.5$.',
+  'Slope −1: $5.5-0.5=5$.',
+  'Slope 2: $5+1=6$. This is $x=2.5$, the goal. The 5 is not needed.',
+], L => { const G = L.graph({ x: [.8, 2.8], y: [3.4, 6.6], at: [60, 6, 330, 300], sx: .5, sy: 1 }), P = [[1, 4], [1.5, 5.5], [2, 5], [2.5, 6]], M = [3, -1, 2, 5];
+  return p => [G.axes(), G.pt(1, 4, L.BLUE), ...[0, 1, 2].flatMap(i => { const t = L.till(p, i, i + 1); if (p <= i) return []; const [a, b] = P[i], q = [a + .5 * t, b + M[i] * .5 * t]; return [G.seg([a, b], q, L.RED, 3.5), G.pt(q[0], q[1], L.RED)]; }), ...M.map((m, i) => L.t(500, L.Y0 + 60 + i * 52, 'slope at ' + (1 + i * .5) + ': ' + L.num(m), { size: 20, c: p > i && p <= i + 1 && i < 3 ? L.RED : i === 3 && p > 2.6 ? L.MU : L.TX, b: p > i && p <= i + 1 })), p > 2.6 ? L.ln([420, L.Y0 + 60 + 156 - 6], [580, L.Y0 + 60 + 156 - 6], L.RED, 3) : '']; });
 A('ud3l3_out', 385, [
   'Which equation belongs to this field? Five choices.',
   'At $(1,1)$ the mark rises steeply. $-x/y$ gives −1, $x-y$ and $y-x$ give 0. All three are out.',
@@ -192,13 +199,6 @@ A('ud3l4_pick', 385, [
   '$y=x+C$: it runs along all marks.',
 ], L => { const G = L.graph({ x: [-3.2, 3.2], y: [-2.6, 2.6], at: [60, 6, 400, 300], sx: 1, sy: 1 }), X = [], Y = []; for (let i = -3; i < 3.1; i += .5) X.push(i); for (let j = -2.5; j < 2.6; j += .5) Y.push(j); const c = Math.round, on = (p, k) => c(p) === k;
   return p => [G.axes(), ...FIELD(L, G, (a, b) => 1, X, Y, 9), ...(on(p, 1) ? [-2, 0].map(k => G.f(x => x * x + k, L.RED, { a: -Math.sqrt(2.5 - k), b: Math.sqrt(2.5 - k), w: 3 })) : []), ...(on(p, 2) ? [1, 2].flatMap(k => [1, -1].map(s => G.f(x => s * Math.sqrt(Math.max(0, k * k - x * x)), L.RED, { a: -k, b: k, w: 3 }))) : []), ...(on(p, 3) ? [1, -1].map(s => G.f(x => s * Math.sqrt(x * x + 1), L.RED, { a: -2.2, b: 2.2, w: 3 })) : []), ...(on(p, 4) ? [-2, 0, 2].map(k => G.f(x => x + k, L.GREEN, { a: Math.max(-3.1, -2.5 - k), b: Math.min(3.1, 2.5 - k), w: 3.5 })) : [])]; });
-A('ud3l5_table', 385, [
-  '$f(1)=4$. The table gives slopes: 3, −1, 2, 5. The step is $0.5$.',
-  'Slope 3 for half a unit: $4+1.5=5.5$.',
-  'Slope −1: $5.5-0.5=5$.',
-  'Slope 2: $5+1=6$. This is $x=2.5$, the goal. The 5 is not needed.',
-], L => { const G = L.graph({ x: [.8, 2.8], y: [3.4, 6.6], at: [60, 6, 330, 300], sx: .5, sy: 1 }), P = [[1, 4], [1.5, 5.5], [2, 5], [2.5, 6]], M = [3, -1, 2, 5];
-  return p => [G.axes(), G.pt(1, 4, L.BLUE), ...[0, 1, 2].flatMap(i => { const t = L.till(p, i, i + 1); if (p <= i) return []; const [a, b] = P[i], q = [a + .5 * t, b + M[i] * .5 * t]; return [G.seg([a, b], q, L.RED, 3.5), G.pt(q[0], q[1], L.RED)]; }), ...M.map((m, i) => L.t(500, L.Y0 + 60 + i * 52, 'slope at ' + (1 + i * .5) + ': ' + L.num(m), { size: 20, c: p > i && p <= i + 1 && i < 3 ? L.RED : i === 3 && p > 2.6 ? L.MU : L.TX, b: p > i && p <= i + 1 })), p > 2.6 ? L.ln([420, L.Y0 + 60 + 156 - 6], [580, L.Y0 + 60 + 156 - 6], L.RED, 3) : '']; });
 A('ud3l6_test', 360, [
   '$xy+3x$ looks like a sum. Factor out $x$: a product. Yes.',
   '$e^{x+y}$: a sum in the exponent is a product. Yes.',

@@ -260,6 +260,20 @@ Take a geometric one with a minus: $r=-\frac12$. First missing term $\frac{1}{16
 ?? For $\sum\frac{1}{n^2}$ after 10 terms: what does the integral bound say?
 => $\int_{10}^\infty\frac{1}{x^2}dx=0.1$. (The true error is $0.095$.)
 
+**One number, five stops.** $e^{-0.2}=1-0.2+\frac{0.2^2}2-\frac{0.2^3}{6}+\dots$ The true value is $0.818731$.
+
+| terms used | partial sum | next term | over or under |
+| --- | --- | --- | --- |
+| $1$ | $1$ | $-0.2$ | over |
+| $2$ | $0.8$ | $+0.02$ | under |
+| $3$ | $0.82$ | $-0.00133$ | over |
+| $4$ | $0.818667$ | $+0.0000667$ | under |
+| $5$ | $0.818733$ | $-0.0000027$ | over |
+
+Check one row completely: with 3 terms you have $0.82$, the true value is $0.00127$ smaller. The next term promised at most $0.00133$. The promise is kept, and it's nearly used up. That is typical when the terms fall quickly: then almost the whole error sits in the first missing term.
+
+**The same rule with a choice question.** “Which is the smallest number of terms that guarantees an error of at most $0.001$?” Three terms: bound $0.00133$, too large. Four terms: $0.0000667$, enough. Answer 4. Nobody asks for the true error, and you'd have no way to know it. If the first term has the number $n=0$, four terms means up to $n=3$. Read closely if the question asks for a number of terms or for the last $n$.
+
 ## Step 8. The practice set
 **Alternating series remainder** has two types.
 
@@ -360,7 +374,12 @@ Take a geometric one with a minus: $r=-\frac12$. First missing term $\frac{1}{16
 13. Find the mistake. “The partial sum up to $n=4$ of $\sum_{n=0}^\infty\frac{(-1)^n}{(2n)!}$, so the error is at most $\frac{1}{(2\cdot4)!}$.”
 => $n=4$ is still included. The first missing one is $n=5$: $\frac{1}{10!}$.
 
-14. **Mixed review (unit 6, lesson 9).** $\sum\frac{(-1)^n}{n^{3/2}}$: absolute or conditional?
+14. $\cos(0.4)=1-\frac{0.4^2}2+\frac{0.4^4}{24}-\dots$, stopped after two terms. The value, the bound, over or under?
+=> $0.92$. The next term is $+0.00107$, so $0.92$ is an underestimate by at most $0.00107$.
+15. How many terms of $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^4}$ guarantee an error of at most $0.0001$?
+=> $\frac{1}{(N+1)^4}\le\frac1{10000}$, so $N+1\ge10$: 9 terms.
+
+16. **Mixed review (unit 6, lesson 9).** $\sum\frac{(-1)^n}{n^{3/2}}$: absolute or conditional?
 => Absolute, $p=\frac32>1$.
 
 **Ready for the practice set?** The exercise is **Alternating series remainder**. If questions 1 to 6 went well, go ahead.

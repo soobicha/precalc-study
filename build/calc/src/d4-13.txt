@@ -260,6 +260,18 @@ Already for $y=\sin x$ there is no antiderivative of $\sqrt{1+\cos^2x}$. Then th
 
 **An estimate without a calculator.** The root lies between its smallest and its largest value. For $y=\sin x$ from 0 to $\pi$: $\sqrt{1+\cos^2x}$ lies between 1 and $\sqrt2$. So the length lies between $\pi$ and $4.44$. The value 3.82 is in the middle.
 
+**The staircase that never gets shorter.** You walk from $(0,0)$ to $(1,1)$ on stairs: one large step, 1 to the right and 1 up. The way is 2. Now two steps, each half as large: $4\cdot\frac12=2$. With 100 steps: $200\cdot\frac1{100}=2$. The stairs come closer and closer to the straight line, soon you can't see a difference any more. But the length stays 2, and the line has the length $\sqrt2\approx1.414$. Is $2=\sqrt2$?
+
+| steps | length of the stairs | largest distance from the line |
+| --- | --- | --- |
+| $1$ | $2$ | $0.707$ |
+| $10$ | $2$ | $0.071$ |
+| $1000$ | $2$ | $0.0007$ |
+
+No. To be close in **position** isn't enough. The stairs always run in the directions “right” and “up”, never in the direction of the line. The broken line of Step 1 is different: its corners lie on the curve, so its pieces also take over the **direction** of the curve. That's why the slope $f'$ stands in the length formula, and why areas (which only ask for the position) are so much more good-natured than lengths. The area below the stairs does go to $\frac12$.
+
+@fig stairs | Three staircases from (0, 0) to (1, 1) with 2, 5 and 12 steps next to the straight line; every staircase has the length 2.
+
 ## Step 9. The practice set, thought aloud
 
 **Arc length** has one type: which integral gives the length? Way: differentiate, square, add 1, compare. The wrong choices have forgotten the square, or squared only one factor, or left out the 1. If a choice looks different, multiply yours out.
@@ -368,7 +380,10 @@ $$ L=2\int_0^{10}\frac{e^{x/10}+e^{-x/10}}{2}\,dx=\left[10e^{x/10}-10e^{-x/10}\r
 14. Find the mistake. “$\sqrt{1+9x^4}=1+3x^2$, so the length of $y=x^3$ from 0 to 1 is $1+1=2$.”
 => The root doesn't fall apart. The true value is about 1.548, and the way along two sides of the square would be 2.
 
-15. **Mixed review (unit 4, lesson 11).** The region under $y=\sqrt x$ from 0 to 4, around the $x$-axis?
+15. A curve goes from $(0,0)$ to $(3,4)$ and always rises. Between which two numbers does its length lie?
+=> At least the straight way, 5. At most $3+4=7$, right and up separately.
+
+16. **Mixed review (unit 4, lesson 11).** The region under $y=\sqrt x$ from 0 to 4, around the $x$-axis?
 => $\pi\int_0^4x\,dx=8\pi$
 
 **Ready for the practice set?** The exercise is **Arc length**. If questions 1 to 4 and 12 went well, go ahead.

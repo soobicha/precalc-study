@@ -339,6 +339,23 @@ Or in one step, if you see it at the start: write the fraction as $\cos(5x)\,e^{
 ?? $\int\sin^2(3x)\cos(3x)\,dx$?
 => $u=\sin(3x)$: $\frac13\cdot\frac{u^3}{3}=\frac{\sin^3(3x)}{9}+C$
 
+**Eight with bounds, on one page.** Write $u$, translate the bounds, then integrate:
+
+| integral | $u$ | new bounds | value |
+| --- | --- | --- | --- |
+| $\int_0^1\frac{x}{1+x^2}\,dx$ | $1+x^2$ | 1 to 2 | $\frac12\ln2$ |
+| $\int_0^{\sqrt\pi}x\sin(x^2)\,dx$ | $x^2$ | 0 to $\pi$ | $1$ |
+| $\int_1^e\frac{(\ln x)^2}{x}\,dx$ | $\ln x$ | 0 to 1 | $\frac13$ |
+| $\int_0^{\ln2}\frac{e^x}{1+e^x}\,dx$ | $1+e^x$ | 2 to 3 | $\ln\frac32$ |
+| $\int_0^{\pi/4}\tan x\,dx$ | $\cos x$ | 1 to $\frac{\sqrt2}2$ | $\frac12\ln2$ |
+| $\int_0^1(2x+1)^3\,dx$ | $2x+1$ | 1 to 3 | $10$ |
+| $\int_0^2\frac{x^2}{x^3+1}\,dx$ | $x^3+1$ | 1 to 9 | $\frac13\ln9$ |
+| $\int_1^4\frac{e^{\sqrt x}}{\sqrt x}\,dx$ | $\sqrt x$ | 1 to 2 | $2(e^2-e)$ |
+
+Rows 1 and 5 have the same value, although nothing about the functions looks alike. In row 5 the bounds go down, from 1 to $0.707$, and $du=-\sin x\,dx$ brings a minus. The two minus signs cancel.
+
+**A quick size check for one of them.** Row 7: the function starts at 0, ends at $\frac49$, and its largest value on the way is about $0.53$. Width 2, so the value must be below $1.06$. $\frac13\ln9=0.732$. Fine. If you had kept the old bounds and calculated $\frac13\left[\ln u\right]_0^2$, you would have met $\ln0$, and that would have been the warning.
+
 ## Step 10. Questions that come up
 
 **“How do I know that substitution is the right method?”** You don't know it, you try. Take the most inner function, differentiate it, and look whether it is there. That takes ten seconds. If it isn't there, try the next inner function. After two or three attempts go to another method.

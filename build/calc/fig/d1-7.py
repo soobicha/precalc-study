@@ -23,6 +23,6 @@ r=P((0,6.4),(-1.6,5.7),title='$g(x)=\\int_0^x f(t)\\,dt$',step=1,ystep=1).f(_G,O
 fig(9,'draw','Zeros of $f$ are the turning points of $g$. A level piece of $f$ is a straight piece of $g$.',[q,r],w=9.6,h=3.6)
 _f=lambda t:(t-1)*(t-4)
 _g=lambda x:x**3/3-2.5*x*x+4*x
-q1=P((0,6.6),(-3.2,10.8),'f: the height',xl='t',step=1,ystep=3).area(_f,0,1,G,.3).area(_f,1,4,R,.3).area(_f,4,6,G,.3).f(_f,B,0,6.05,2.6).pt(2.5,-2.25,None,O).txt(5.55,1.6,'8.67',c=G,fs=14,bg=False).txt(2.5,-.95,'$-4.5$',c=R,fs=14,bg=False).txt(1.05,1.7,'1.83',c=G,fs=14,bg=False)
-q2=P((0,6.6),(-3.5,7),'g: the total',step=1,ystep=2).f(_g,G,0,6,2.8).pt(1,_g(1),'max',R,-4,9).pt(2.5,_g(2.5),'inflection',O,8,6).pt(4,_g(4),'min',R,-8,-18).pt(6,6,'6',K,-14,2)
+q1=P((0,6.6),(-3.2,10.8),'f: the height',xl='t',step=1,ystep=3).area(_f,0,1,G,.3).area(_f,1,4,R,.3).area(_f,4,6,G,.3).f(_f,B,0,6.05,2.6).pt(2.5,-2.25,None,O).txt(5.55,1.6,'8.67',c=G,fs=14,bg=False).txt(4.3,-1.9,'$-4.5$',c=R,fs=14,bg=False).txt(1.05,1.7,'1.83',c=G,fs=14,bg=False)
+q2=P((0,6.6),(-3.5,7),'g: the total',step=1,ystep=2).f(_g,G,0,6,2.8).pt(1,_g(1),'max',R,-4,9).pt(2.5,_g(2.5),'inflection',O,-62,-14).pt(4,_g(4),'min',R,-8,-18).pt(6,6,'6',K,-14,2)
 fig(8,'report','Zeros of $f$ on the left are tops and bottoms of $g$ on the right.',[q1,q2],w=8.2,h=3.8)

@@ -399,6 +399,20 @@ The answers are $x=-3$ and $x=6$. After 6 $F$ only grows, so there is no other i
 
 => Two triangles, both above: $\frac12\cdot2\cdot2+\frac12\cdot3\cdot3=6.5$
 
+**The rules at work: a formula every statistician uses.** The mean of $f$ on $[2,6]$ is 5. The width is 4, so $\int_2^6f\,dx=20$. Also known: $\int_2^6f^2\,dx=112$. How much does $f$ vary around its mean? You need the mean of $(f-5)^2$.
+
+First the simple difference: $\int_2^6(f-5)\,dx=20-20=0$. It's always 0, because the pieces above the mean cancel the ones below. That's why one squares.
+
+$$ \int_2^6(f-5)^2dx=\int_2^6f^2\,dx-10\int_2^6f\,dx+\int_2^625\,dx=112-200+100=12
+
+Divided by the width: the variance is 3. Look at which rules you needed: the bracket opened, the sum rule twice, the factor rule for the 10, and a constant times the width. In short: mean of the squares, 28, minus the square of the mean, 25. You know this formula from statistics as $E(X^2)-E(X)^2$. It's nothing but the rules of this step.
+
+| known | value | divided by the width 4 |
+| --- | --- | --- |
+| $\int f$ | $20$ | mean $5$ |
+| $\int f^2$ | $112$ | mean square $28$ |
+| $\int(f-5)^2$ | $12$ | variance $3$ |
+
 ## Step 11. Questions that come up
 **Can an integral be 0 although $f$ is not 0?** Yes, if the areas above and below are equal. $\int_0^{2\pi}\sin x\,dx=0$.
 

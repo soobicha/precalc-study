@@ -247,6 +247,18 @@ I check whether 50 is possible. At $x=1$ the function has the value 5, at $x=4$ 
 ?? The average of $8x^3-2$ on $[0,2]$?
 => $\frac12\left[2x^4-2x\right]_0^2=\frac{32-4}{2}=14$
 
+**An average for things that swing.** The voltage in a socket is a sine wave. Its average over a full wave is 0. Is there no electricity then? The heat of a lamp depends on the **square** of the voltage, and that never cancels. So one squares, takes the average, and then the root: the **root mean square**.
+
+For $f(x)=\sin x$ on $[0,2\pi]$: $\frac{1}{2\pi}\int_0^{2\pi}\sin^2x\,dx=\frac{\pi}{2\pi}=\frac12$. The root is $\frac{1}{\sqrt2}\approx0.707$. A top value of 170 volts gives $170\cdot0.707\approx120$ volts. That's the 120 on the label.
+
+| average on $[0,2\pi]$ of | value |
+| --- | --- |
+| $\sin x$ | $0$ |
+| $\lvert\sin x\rvert$ | $\frac2\pi\approx0.637$ |
+| $\sin^2x$, then the root | $\frac1{\sqrt2}\approx0.707$ |
+
+The standard deviation in statistics and the RMSE of a model are made in the same way.
+
 ## Step 11. Questions that come up
 
 **“Do I need the absolute value if the curve goes below the axis?”** No. The average value uses the integral with its signs. Heights below 0 are negative numbers and pull the average down.

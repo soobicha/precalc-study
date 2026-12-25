@@ -270,6 +270,24 @@ One look at the terms, then choose. Trying the ratio test on everything costs ti
 ?? $\sum\frac{n^3}{n^5+2}$: is the ratio test useful?
 => No, $L=1$. Compare with $\frac{1}{n^2}$: converges.
 
+**Three full answers, the way you should write them.**
+
+*First:* $\sum\frac{n^2\,2^n}{5^{n+1}}$.
+
+$$ \left|\frac{a_{n+1}}{a_n}\right|=\frac{(n+1)^2\,2^{n+1}}{5^{n+2}}\cdot\frac{5^{n+1}}{n^2\,2^n}=\frac25\left(\frac{n+1}n\right)^2\to\frac25<1
+
+Converges absolutely.
+
+*Second:* $\sum\frac{(n+1)!}{3^n\,n^2}$.
+
+$$ \left|\frac{a_{n+1}}{a_n}\right|=\frac{(n+2)!}{(n+1)!}\cdot\frac{3^n}{3^{n+1}}\cdot\frac{n^2}{(n+1)^2}=\frac{n+2}3\left(\frac{n}{n+1}\right)^2\to\infty
+
+Diverges.
+
+*Third, with a product below:* $\sum(-1)^n\frac{n!}{1\cdot3\cdot5\cdots(2n-1)}$. The next bottom has one factor more: the odd number after $2n-1$ is $2n+1$. So the ratio is $\frac{n+1}{2n+1}\to\frac12$. Converges absolutely. The first terms in size: $1,\;\frac23,\;\frac25,\;\frac{8}{35}$. Their ratios are $0.667,\;0.6,\;0.571$, on the way to $\frac12$.
+
+In all three the work is the same: write new times old turned over, put equal things below each other, cancel, and only then take the limit. Whoever takes limits piece by piece too early gets $\frac\infty\infty$.
+
 ## Step 7. The practice set
 In **Ratio test** you get $a_n$, enter $L$ as a number and choose the conclusion. Three types:
 
@@ -386,7 +404,12 @@ Number 6 is a look ahead: with a letter in the series the ratio test tells you *
 13. Find the mistake. “$L=0$, so the ratio test is inconclusive.”
 => 0 is below 1: converges. Inconclusive is only $L=1$.
 
-14. **Mixed review (unit 6, lesson 7).** $\sum(-1)^n\left(\frac{p}{3}\right)^n$ for $p=3$?
+14. $\sum\frac{(-1)^n5^n}{n\,4^n}$: $L$ and the verdict? Would the alternating series test help?
+=> $L=\frac54$, diverges. The alternating test can't be used: the sizes grow.
+15. $\sum\frac{n!}{3\cdot6\cdot9\cdots(3n)}$: what is it really?
+=> The bottom is $3^n\,n!$. So the terms are $\left(\frac13\right)^n$: geometric, the sum from $n=1$ on is $\frac12$.
+
+16. **Mixed review (unit 6, lesson 7).** $\sum(-1)^n\left(\frac{p}{3}\right)^n$ for $p=3$?
 => The size stays 1: diverges.
 
 **Ready for the practice set?** The exercise is **Ratio test**. If questions 1 to 6 went well, go ahead.

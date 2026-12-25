@@ -22,6 +22,12 @@ p.txt(.1,1.08,'0.20',c=G,fs=14).txt(.62,.97,'0.23',c=O,fs=14).txt(1.12,.35,'0.64
 fig(6,'circle','Three steps of 0.2 on the axis, three arcs of different length.',[p],w=5.4,h=4.4)
 cb=lambda x:5*(np.exp(x/10)+np.exp(-x/10))
 p=P((-12.5,13),(-1.5,18),step=5,ystep=5).f(cb,B,-10,10,lw=4).seg((-10,0),(-10,cb(10)),D,4).seg((10,0),(10,cb(10)),D,4).dash((-10,cb(10)),(10,cb(10)),O).txt(0,16.4,'straight: 20 m',c=O,fs=15,bg=True).txt(3,8.3,'cable: 23.5 m',c=B,fs=15,ha='left').pt(0,10,None,c=B)
-fig(7,'cable','A hanging cable is not a parabola. Its length can be calculated exactly.',[p],w=6.8,h=3.8)
+fig(8,'cable','A hanging cable is not a parabola. Its length can be calculated exactly.',[p],w=6.8,h=3.8)
 p=P((-4.2,4.2),(0,4.6),xl='slope m',yl='factor',step=1,ystep=1).f(lambda m:abs(m),D,-4,0,1.6,ls='--').f(lambda m:abs(m),D,0,4,1.6,ls='--').f(lambda m:sqrt(1+m*m),B,-4,4,2.8).pt(0,1,'1',B,8,-10).pt(1,2**.5,'1.41',O,-36,6).pt(3,10**.5,'3.16',O,8,-8)
 fig(3,'factor','$\\sqrt{1+m^2}$: flat pieces cost nothing extra, steep ones cost nearly their slope.',[p],w=7,h=3.5)
+q=[]
+for n in (2,5,12):
+    p=P((0,1.15),(0,1.15),f'{n} steps: length 2',step=1,ystep=1,eq=True).seg((0,0),(1,1),D,2)
+    for i in range(n): p.seg((i/n,i/n),((i+1)/n,i/n),R,2.2).seg(((i+1)/n,i/n),((i+1)/n,(i+1)/n),R,2.2)
+    q.append(p)
+fig(7,'stairs','The stairs come close to the line, but their length stays 2.',q,w=8.4,h=3)

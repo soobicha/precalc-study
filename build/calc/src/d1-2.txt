@@ -428,6 +428,24 @@ With 8 strips $L$ still has a wrong first digit after the point (rounded), $T$ a
 
 => $L-R=(6-2)\cdot\frac4n=\frac{16}{n}\le0.4$, so $n\ge40$
 
+**From the clinic: the area under a drug curve.** After one tablet the blood level is measured six times:
+
+| hours | $0$ | $0.5$ | $1$ | $2$ | $4$ | $8$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| mg per liter | $0$ | $6$ | $8$ | $5$ | $2$ | $0.5$ |
+
+The area under this curve says how much of the drug the body has “seen”. It is reported in every drug study, and it's calculated with trapezoids by hand rules like these:
+
+| from, to | width | mean height | area |
+| --- | --- | --- | --- |
+| $0,\;0.5$ | $0.5$ | $3$ | $1.5$ |
+| $0.5,\;1$ | $0.5$ | $7$ | $3.5$ |
+| $1,\;2$ | $1$ | $6.5$ | $6.5$ |
+| $2,\;4$ | $2$ | $3.5$ | $7$ |
+| $4,\;8$ | $4$ | $1.25$ | $5$ |
+
+Together $23.5$ (mg per liter, times hours). A left sum gives 29, a right sum 18. The level rises first and falls later, so neither of them is a safe bound. And notice the times of the measurements: close together where the curve changes quickly, far apart where it is calm. That's how you get a good sum from few points. In the last strip the curve is bent upward, so there the trapezoid is a bit too large.
+
 ## Step 11. Questions that come up
 **Which method should I use if nobody says?** With a table: trapezoids. With a formula: midpoints or trapezoids, they are about equally much work and much better than left or right.
 

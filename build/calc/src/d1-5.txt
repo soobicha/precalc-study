@@ -320,6 +320,23 @@ On the right stands a Riemann sum. So for $n\to\infty$ the mean of the values be
 
 => The same integral. Left, right, middle: in the limit there's no difference.
 
+**Eight limits, eight areas.** You don't have to add anything here. Recognize the integral, and use unit 1 of your memory (or lesson 12) for the value:
+
+| limit for $n\to\infty$ | integral | value |
+| --- | --- | --- |
+| $\sum\left(2+\frac{5i}n\right)^2\frac5n$ | $\int_2^7x^2\,dx$ | $\frac{335}3$ |
+| $\sum\left(\frac in\right)^4\frac1n$ | $\int_0^1x^4\,dx$ | $\frac15$ |
+| $\sum\sqrt{\frac{4i}n}\cdot\frac4n$ | $\int_0^4\sqrt x\,dx$ | $\frac{16}3$ |
+| $\sum e^{3i/n}\cdot\frac3n$ | $\int_0^3e^x\,dx$ | $e^3-1$ |
+| $\sum\cos\left(\frac{\pi i}{2n}\right)\cdot\frac{\pi}{2n}$ | $\int_0^{\pi/2}\cos x\,dx$ | $1$ |
+| $\sum\frac{1}{1+\frac in}\cdot\frac1n$ | $\int_1^2\frac1x\,dx$ | $\ln2$ |
+| $\frac{1+2+\dots+n}{n^2}$ | $\int_0^1x\,dx$ | $\frac12$ |
+| $\sum\frac{1}{n+i}$ | $\int_0^1\frac{1}{1+x}\,dx$ | $\ln2$ |
+
+The last two hide the width. In $\frac{1+2+\dots+n}{n^2}$ each term is $\frac{i}{n^2}=\frac in\cdot\frac1n$. In $\frac{1}{n+i}$ take $n$ out of the bottom: $\frac{1}{n\left(1+\frac in\right)}$, and there is the $\frac1n$. If you can't see any width, try to pull out $\frac1n$ first.
+
+Is it true? For $n=3$: $\frac14+\frac15+\frac16=0.617$. For $n=100$: $0.6907$. And $\ln2=0.6931$. A sum of a hundred small fractions, and behind it stands an area.
+
 ## Step 9. Questions that come up
 **Does the integral “add infinitely many rectangles of width 0”?** People say so, but width 0 would give area 0. Exactly: the integral is the number that the sums with thinner and thinner strips approach.
 

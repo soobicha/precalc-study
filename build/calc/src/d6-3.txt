@@ -200,6 +200,29 @@ The series really does diverge, as lesson 6 will show. But the question is about
 ?? “Applied to $\sum\frac{n!}{(n-2)!\,n^2}$: the series diverges.” True or false?
 => $\frac{n(n-1)}{n^2}\to1$. True.
 
+**The reason in one line, with numbers.** Every term is the difference of two neighboring partial sums: $a_N=S_N-S_{N-1}$. If the partial sums go to $S$, both of them go to $S$, and the difference goes to $S-S=0$. Take $S_N=4-\frac3N$:
+
+| $N$ | $S_N$ | $a_N$ |
+| --- | --- | --- |
+| $2$ | $2.5$ | $1.5$ |
+| $10$ | $3.7$ | $0.0333$ |
+| $100$ | $3.97$ | $0.0003$ |
+
+The balance comes to rest, so the payments must become tiny. Read this argument from right to left and it breaks: tiny payments don't force the balance to rest.
+
+**Inconclusive, and now?** The test has cost you ten seconds. What comes next depends on the terms:
+
+| the terms look like | next step |
+| --- | --- |
+| $\frac{1}{n^p}$ or $c\cdot r^n$ | name the type, lessons 2 and 5 |
+| a fraction of powers | limit comparison, lesson 6 |
+| $(-1)^n$ times something falling | alternating series test, lesson 7 |
+| $n!$ or $c^n$ | ratio test, lesson 8 |
+| an easy antiderivative | integral test, lesson 4 |
+| a difference of neighbors | telescoping, lesson 17 |
+
+You don't know most of these yet. Come back to this table before Quiz 2. The first line of every solution stays the same: what is the limit of the terms?
+
 ## Step 6. The practice set
 **nth term test** has three types of questions. In all of them the first line of your work is the limit.
 
@@ -340,7 +363,10 @@ In the last two rows divide by the power in the bottom: $\left(\frac23\right)^n+
 14. Partial sums $S_n=\frac{n}{n+1}$. Does the series converge?
 => Yes, to 1. This is $S_n$ and not $a_n$. The $n$th-term test is not for partial sums.
 
-15. **Mixed review (unit 6, lesson 2).** $\sum_{k=1}^\infty\frac{3}{4^k}$?
+15. $S_N=\frac{6N}{N+2}$. What is the limit of the terms $a_N$? What does the $n$th-term test say about the series, and what is the truth?
+=> The partial sums go to 6, so the terms go to 0. The test alone: inconclusive. The truth: it converges, with the sum 6.
+
+16. **Mixed review (unit 6, lesson 2).** $\sum_{k=1}^\infty\frac{3}{4^k}$?
 => First term $\frac34$, $r=\frac14$: $\frac{3/4}{3/4}=1$
 
 **Ready for the practice set?** The exercise is **nth term test**. If questions 1 to 6 went well, go ahead.

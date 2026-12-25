@@ -10,3 +10,4 @@ near(1-2+16/24.-64/720.+256/40320.,-.41587,1e-5); eq(series(sin(4*x),x,0,7).remo
 near(exp(-2),.135,5e-4); near(2*exp(-2),.271,5e-4); near(8/6.*exp(-2),.180,5e-4)
 rest=lambda x_,m:sum(x_**k/float(factorial(k)) for k in range(m,m+30)); ok(rest(1,8)<.00005<rest(1,7)); ok(rest(3,15)<.00005<rest(3,14)); ok(rest(.1,4)<.00005<rest(.1,3))
 lim((exp(x)-1-x)/x**2,0,Rational(1,2)); lim((x-sin(x))/x**3,0,Rational(1,6)); lim((cos(x)-1+x**2/2)/x**4,0,Rational(1,24)); near(exp(.2)*sin(.2),.24266,1e-5); near((exp(.1)-1.1)/.01,.517,1e-3); eq(diff(x**2*cos(x),x,6).subs(x,0),30); eq(diff(sin(x**2),x,6).subs(x,0),-120); eq(diff(x*exp(x),x,6).subs(x,0),6)
+near(sin(pi/18),.1736482,1e-7); near(cos(pi/18),.9848078,1e-7); near(2*.1736482*.9848078,.3420201,2e-7); near((exp(1)+exp(-1))/2,1.543,1e-3); near(exp(3)-4,16.09,.006); near((pi/18)**3/6,.0008861,1e-7); near((pi/18)**2/2,.0152309,1e-7); near(.1736482**2,.0301537,1e-7); near(.9848078**2,.9698464,1e-7)

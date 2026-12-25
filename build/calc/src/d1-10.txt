@@ -348,6 +348,20 @@ A test: the rectangle around it is 9 wide and 3 high, area 27. The curve takes t
 
 => $\frac73x^{-4}$: $-\frac79x^{-3}+C$. The 3 stays below, only $x^4$ moves.
 
+**A trip, from start to stop.** A cart has the velocity $v(t)=3\sqrt t-\frac t2$ meters per second and starts at the position 0. Where does it stop, and how far away?
+
+1. *Powers:* $v=3t^{1/2}-\frac12t$.
+2. *Integrate:* $s(t)=3\cdot\frac23t^{3/2}-\frac12\cdot\frac{t^2}2=2t^{3/2}-\frac{t^2}4$. The constant is 0, since $s(0)=0$.
+3. *When does it stop?* $3\sqrt t=\frac t2$. Divide by $\sqrt t$: $3=\frac{\sqrt t}2$, so $t=36$.
+4. *Where?* $s(36)=2\cdot216-\frac{1296}4=432-324=108$ meters.
+
+| $t$ | $0$ | $4$ | $9$ | $16$ | $36$ |
+| --- | --- | --- | --- | --- | --- |
+| $v(t)$ | $0$ | $4$ | $4.5$ | $4$ | $0$ |
+| $s(t)$ | $0$ | $12$ | $33.75$ | $64$ | $108$ |
+
+Fastest at $t=9$: there $v'(t)=\frac{3}{2\sqrt t}-\frac12=0$. The table shows both functions at work: where $v$ is large, $s$ climbs quickly. Between 9 and 16 it is $30.25$ meters in 7 seconds.
+
 ## Step 8. Questions that come up
 **Is $\frac{1}{3x^2}$ equal to $3x^{-2}$?** No: $\frac13x^{-2}$. The exponent $-2$ belongs only to the $x$.
 

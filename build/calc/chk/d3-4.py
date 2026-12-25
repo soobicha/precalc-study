@@ -9,3 +9,4 @@ e=y*(6-y)/8; eq(g(e,2),1); eq(g(e,8),-2); e=(y-1)**2*(4-y); eq(g(e,0),4); eq(g(e
 A0=(3-4)/Integer(3-1); f_=(4-A0*exp(x))/(1-A0*exp(x)); eq(diff(f_,x),(f_-1)*(f_-4)/3); eq(f_.subs(x,0),3)
 f_=1+sin(x); eq(diff(f_,x),cos(x)); f_=x**2/2-3; eq(diff(f_,x),x)
 eq(diff(x*(3-x),x).subs(x,3),-3)
+eq(5*(3-5),-10); eq(-1*(3+1),-4)

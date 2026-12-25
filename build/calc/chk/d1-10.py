@@ -8,3 +8,4 @@ _i(x**5-6*x**Rational(3,2)-16/sqrt(x)-x**-20/20,5*x**4-9*sqrt(x)+8*sqrt(x)/x**2+
 _i(10*x**Rational(7,5),14*x**Rational(2,5)); _i(4*x**Rational(3,4),3*x**Rational(-1,4)); _i(x**3/4-x**2/6,Rational(3,4)*x**2-x/3); _i(x**4-Rational(7,3)*x**3,x**2*(4*x-7)); _i(x**3/3-5*x**2+25*x,(x-5)**2); _i(Rational(5,3)*x**3-Rational(9,2)*x**2-2*x,(x-2)*(5*x+1)); _i(4*x+7/x-3/x**2,(4*x**3-7*x+6)/x**3); _i(Rational(4,7)*x**Rational(7,4),x**Rational(3,4)); I(sqrt(x),0,9,18); I(x**2,0,3,9)
 eq(4*8-16-6,10); near(2+5-4.9,2.1,1e-9); I(3*sqrt(x)-2/x**2,1,4,Rational(25,2)); A((5-2*x)**2,25*x-10*x**2+Rational(4,3)*x**3); A(x/2-4/x**2,x**2/4+4/x); A(Rational(7,3)/x**4,-Rational(7,9)/x**3)
 D(sqrt(x)/2,1/(4*sqrt(x))); D(2*x**Rational(7,2)/7,x**Rational(5,2)); D(x**2/2+4*x**Rational(3,2)/3+x,(sqrt(x)+1)**2); D(3*x**Rational(3,2)/2,9*sqrt(x)/4)
+D(2*x**Rational(3,2)-x**2/4,3*sqrt(x)-x/2); eq(2*27-Rational(81,4),33.75); eq(128-64,64)

@@ -290,6 +290,17 @@ $$ a_n=\frac{(-2)^n}{3n+1}
 
 ?? $\frac14-\frac{3}{7}+\frac{9}{10}-\dots$, starting at $n=0$?
 => $\frac{(-3)^n}{3n+4}$
+**A fast way to $\pi$.** Integrate $\frac{1}{1+x^2}=1-x^2+x^4-\dots$ and you have $\arctan x=x-\frac{x^3}3+\frac{x^5}5-\dots$ At $x=1$ it converges miserably. But there is a trick with two smaller numbers: $\arctan\frac12+\arctan\frac13=\frac\pi4$. (Addition formula of the tangent: $\frac{\frac12+\frac13}{1-\frac16}=1$.)
+
+| four terms at | value |
+| --- | --- |
+| $x=\frac12$ | $0.5-0.041667+0.00625-0.001116=0.463467$ |
+| $x=\frac13$ | $0.333333-0.012346+0.000823-0.000065=0.321745$ |
+| together, times 4 | $3.14085$ |
+| $x=1$ alone, times 4 | $2.8952$ |
+
+Same work, but an error of $0.0007$ and not $0.25$. The powers of $\frac12$ and $\frac13$ do the job. A power series is best near its center. If you're far out, look for a way back toward the middle. With such formulas $\pi$ was calculated to hundreds of digits by hand.
+
 ## Step 8. The practice sets, question by question
 **First set, three kinds:**
 
@@ -437,7 +448,10 @@ $$ \frac{d}{dx}\sum=\sum\frac{d}{dx}\qquad\int\sum=\sum\int
 14. Find the mistake. “$f=\sum\frac{x^{4n+1}}{n!}$, so $f''=\sum\frac{(4n+1)(4n+1)x^{4n-1}}{n!}$.”
 => The second factor is the new exponent $4n$: $\frac{(4n+1)(4n)x^{4n-1}}{n!}$.
 
-15. **Mixed review (unit 6, lesson 15).** Which function is $\sum\frac{(-1)^nx^{n}}{n!}$?
+15. $\ln\frac{10}9=-\ln(1-0.1)$ with three terms of $\sum\frac{x^n}n$?
+=> $0.1+0.005+0.000333=0.105333$. (True: $0.105361$.)
+
+16. **Mixed review (unit 6, lesson 15).** Which function is $\sum\frac{(-1)^nx^{n}}{n!}$?
 => $e^{-x}$
 
 **Ready for the practice sets?** The exercises are **Integrate & differentiate power series** and **Integrals & derivatives of functions with known power series**. If questions 1 to 7 went well, go ahead. Then **Quiz 3** covers lessons 10 to 16.

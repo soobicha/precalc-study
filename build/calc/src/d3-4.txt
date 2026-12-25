@@ -202,6 +202,18 @@ The third one is the shape of the normal distribution: rising where $x<0$, flat 
 ?? A field: flat marks on both axes, rising in quadrants 1 and 3. Which family: $x^2+y^2=C$, $y=Ce^{x^2/2}$ or $y=Ce^{-x^2/2}$?
 => The equation is $xy$ (rising in quadrant 1). So $y=Ce^{x^2/2}$.
 
+**Five starts in one equation.** $\frac{dy}{dx}=y(3-y)$. Slopes in the rows: at $-1$: $-4$. At 0: 0. At 1: 2. At 3: 0. At 5: $-10$.
+
+| start | what the curve does | in the long run |
+| --- | --- | --- |
+| $y=-1$ | falls, steeper and steeper | no limit |
+| $y=0$ | stays | $0$ |
+| $y=1$ | climbs, first faster, then slower | $3$ |
+| $y=3$ | stays | $3$ |
+| $y=5$ | falls quickly, then slower | $3$ |
+
+Zero and three are both constant solutions, but a small push away from 3 is repaired, and a small push away from 0 isn't. You see it from the signs of the slopes just above and just below.
+
 ## Step 7. Questions that come up
 
 **“How do I know that the curve doesn't reach the level?”** At the level there is already a solution, the horizontal line. Through each point goes only one solution. So the curve can't join it. It needs infinitely long to come close. (This holds for all equations whose right side is smooth, and those are all in this course.)

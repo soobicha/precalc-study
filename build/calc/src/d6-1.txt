@@ -228,6 +228,19 @@ $$ S=\lim_{n\to\infty}\frac{3n}{n+2}=3
 ?? $S_n=\frac{6n^2}{(n+1)(n+2)}$ and $S_n=\frac{n^2-1}{n+1}$. The sums?
 => 6 for the first. The second is $n-1$, it grows: diverges.
 
+**Two famous sequences, with numbers.** The first one is older than 3500 years, a recipe for $\sqrt2$: start with $a_1=2$ and always take the mean of the last number and 2 divided by it, $a_{n+1}=\frac12\left(a_n+\frac2{a_n}\right)$. The second one is where $e$ comes from.
+
+| $n$ | recipe for $\sqrt2$ | $n$ | $\left(1+\frac1n\right)^n$ |
+| --- | --- | --- | --- |
+| $1$ | $2$ | $1$ | $2$ |
+| $2$ | $1.5$ | $10$ | $2.594$ |
+| $3$ | $1.416667$ | $100$ | $2.705$ |
+| $4$ | $1.414216$ | $1000$ | $2.717$ |
+
+If the first sequence has a limit $L$, then far out $a_n$ and $a_{n+1}$ are both nearly $L$. So put $L$ on both sides: $L=\frac12\left(L+\frac2L\right)$, $L=\frac2L$, $L^2=2$. That's how you find the limit of every rule that builds the next number from the last one. But first you must know that there **is** a limit: for $a_{n+1}=2a_n$ the same trick gives $L=0$, although the numbers run away.
+
+Both sequences converge, but how differently! The left one doubles the number of right digits with every step. The right one needs ten times as many steps for each new digit.
+
 ## Step 7. The three practice sets
 | Practice set | You get | You do |
 | --- | --- | --- |

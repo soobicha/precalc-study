@@ -93,15 +93,6 @@ A('ud2l7_mean', 350, [
   'After 25 years: 4.97. The limit is 5: the mean survival time in years.',
 ], L => { const f = t => Math.exp(-.2 * t), S = t => 5 * (1 - f(t)), G = L.graph({ x: [0, 28], y: [0, 1.2], at: [44, 6, 440, 240], sx: 5, sy: .5, xl: 't', yl: 'S' }), W = [0, 5, 10, 25];
   return p => { const i = Math.min(2, Math.floor(p)), t = L.lerp(W[i], W[i + 1], Math.min(1, p - i)); return [G.axes(), G.area(f, 0, t, L.BLUE, .32), G.f(f, L.BLUE, { a: 0, b: 27, w: 3 }), G.seg([t, 0], [t, f(t)], L.RED, 2.6), L.show(p, 3, L.poly([G.P(0, 0), G.P(0, 1), G.P(5, 1), G.P(5, 0)], L.ORANGE, .12, L.ORANGE), G.t(5.4, .93, 'the same area: 5 · 1', { size: 17, c: L.ORANGE })), L.t(530, L.Y0 + 90, 'to $t=' + L.num(t, 0) + '$', { size: 19 }), L.t(530, L.Y0 + 126, 'area ' + L.num(S(t), 2), { size: 21, b: 1, c: L.BLUE })]; }; });
-A('ud2l1_five', 330, [
-  'The integral. Look for an inside whose derivative also stands there.',
-  'The inside is $u=x^3+4$.',
-  'Its derivative is $3x^2$. So $x^2\\,dx=\\frac13\\,du$.',
-  'Replace everything. No $x$ is left.',
-  'Integrate in $u$.',
-  'Put $x^3+4$ back in.',
-], L => { const T = [['$\\int x^2\\,(x^3+4)^5\\,dx$', L.TX], ['$u=x^3+4$', L.BLUE], ['$du=3x^2\\,dx$', L.ORANGE], ['$\\int u^5\\cdot\\frac13\\,du$', L.TX], ['$\\frac{u^6}{18}$', L.TX], ['$\\frac{(x^3+4)^6}{18}+C$', L.GREEN]], X = [30, 330, 330, 30, 30, 30], Y = [46, 46, 92, 116, 186, 256];
-  return p => T.map((s, i) => L.show(i, p, [L.t(X[i], L.Y0 + Y[i], s[0], { size: 25, c: s[1], a: 'start', b: Math.round(p) === i ? 1 : 0 }), i > 2 ? L.arr(16, L.Y0 + Y[i] - 62, 16, L.Y0 + Y[i] - 14, L.MU) : null])); });
 A('ud2l2_shift', 330, [
   'The table hill $\\frac{1}{1+w^2}$. The area under all of it is $\\pi$.',
   '$\\frac{1}{x^2+9}$: three times as wide, nine times lower. The area is $\\frac{\\pi}{3}$.',
@@ -114,12 +105,6 @@ A('ud2l3_four', 330, [
   'Add $\\frac18\\cos4x$. The sum is exactly $\\sin^4x$.',
 ], L => { const G = L.graph({ x: [0, 6.4], y: [-.3, 1.15], at: [30, 10, 600, 250], sx: 1, sy: .5 });
   return p => { const a = Math.min(1, p), b = Math.max(0, Math.min(1, p - 1)), f = x => .375 - a * .5 * Math.cos(2 * x) + b * .125 * Math.cos(4 * x); return [G.axes(), G.f(x => Math.sin(x) ** 4, L.MU, { a: 0, b: 6.28, w: 6 }), G.f(f, L.BLUE, { a: 0, b: 6.28, w: 3 }), G.hl(.375, L.ORANGE)]; }; });
-A('ud2l4_move', 330, [
-  '$y=\\sqrt{9-x^2}$: half a circle with radius 3 around the origin. Area $\\frac{9\\pi}{2}$.',
-  'Put $x-4$ in place of $x$: the half circle moves 4 to the right.',
-  'Now it goes from 1 to 7: $y=\\sqrt{9-(x-4)^2}=\\sqrt{8x-x^2-7}$. The area is the same.',
-], L => { const G = L.graph({ x: [-3.6, 8], y: [0, 3.6], at: [30, 10, 600, 200], sx: 1, sy: 1 });
-  return p => { const s = L.lerp(0, 4, Math.min(1, p)), f = x => Math.sqrt(Math.max(0, 9 - (x - s) * (x - s))); return [G.axes(), G.area(f, s - 3, s + 3, L.BLUE, .25), G.f(f, L.BLUE, { a: s - 3, b: s + 3, w: 3 }), G.pt(s, 0, L.RED), L.t(330, L.Y0 + 250, 'middle at $x=' + L.num(s, 1) + '$', { size: 20, b: 1 })]; }; });
 A('ud2l5_solve', 300, [
   '$I$ is the integral you look for. After two rounds it stands on both sides.',
   'Add $I$ on both sides. On the left there are two of them.',
@@ -138,3 +123,18 @@ A('ud2l7_spike', 330, [
   '$a=0.01$: the spike is high, but thin. The area is $12-0.4=11.6$. It gets as close to 12 as you like.',
 ], L => { const G = L.graph({ x: [0, 9.6], y: [0, 6], at: [30, 10, 560, 230], sx: 1, sy: 1 }), f = x => 2 / Math.sqrt(x);
   return p => { const a = p < 1 ? L.lerp(4, 1, p) : L.lerp(1, .01, Math.min(1, p - 1)); return [G.axes(), G.area(f, Math.max(a, .112), 9, L.GREEN, .3), a < .112 ? G.area(() => 6, a, .112, L.GREEN, .3) : '', G.f(f, L.BLUE, { a: .112, b: 9.5, w: 3 }), G.vl(a, L.RED), L.t(400, L.Y0 + 60, '$a=' + L.num(a, 2) + '$', { size: 20, c: L.RED }), L.t(400, L.Y0 + 92, 'area $=' + L.num(12 - 4 * Math.sqrt(a), 2) + '$', { size: 20, b: 1 })]; }; });
+A('ud2l1_five', 330, [
+  'The integral. Look for an inside whose derivative also stands there.',
+  'The inside is $u=x^3+4$.',
+  'Its derivative is $3x^2$. So $x^2\\,dx=\\frac13\\,du$.',
+  'Replace everything. No $x$ is left.',
+  'Integrate in $u$.',
+  'Put $x^3+4$ back in.',
+], L => { const T = [['$\\int x^2\\,(x^3+4)^5\\,dx$', L.TX], ['$u=x^3+4$', L.BLUE], ['$du=3x^2\\,dx$', L.ORANGE], ['$\\int u^5\\cdot\\frac13\\,du$', L.TX], ['$\\frac{u^6}{18}$', L.TX], ['$\\frac{(x^3+4)^6}{18}+C$', L.GREEN]], X = [30, 330, 330, 30, 30, 30], Y = [46, 46, 92, 116, 186, 256];
+  return p => T.map((s, i) => L.show(i, p, [L.t(X[i], L.Y0 + Y[i], s[0], { size: 25, c: s[1], a: 'start', b: Math.round(p) === i ? 1 : 0 }), i > 2 ? L.arr(16, L.Y0 + Y[i] - 62, 16, L.Y0 + Y[i] - 14, L.MU) : null])); });
+A('ud2l4_move', 330, [
+  '$y=\\sqrt{9-x^2}$: half a circle with radius 3 around the origin. Area $\\frac{9\\pi}{2}$.',
+  'Put $x-4$ in place of $x$: the half circle moves 4 to the right.',
+  'Now it goes from 1 to 7: $y=\\sqrt{9-(x-4)^2}=\\sqrt{8x-x^2-7}$. The area is the same.',
+], L => { const G = L.graph({ x: [-3.6, 8], y: [0, 3.6], at: [30, 10, 600, 200], sx: 1, sy: 1 });
+  return p => { const s = L.lerp(0, 4, Math.min(1, p)), f = x => Math.sqrt(Math.max(0, 9 - (x - s) * (x - s))); return [G.axes(), G.area(f, s - 3, s + 3, L.BLUE, .25), G.f(f, L.BLUE, { a: s - 3, b: s + 3, w: 3 }), G.pt(s, 0, L.RED), L.t(330, L.Y0 + 250, 'middle at $x=' + L.num(s, 1) + '$', { size: 20, b: 1 })]; }; });

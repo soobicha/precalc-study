@@ -266,6 +266,21 @@ $$ \ln(1+x^4)=\sum_{n=1}^\infty(-1)^{n+1}\frac{(x^4)^n}{n}\qquad-1<x<1
 ?? $\ln(5+x)$: the series and its constant?
 => $\frac{1}{5+x}=\frac15-\frac{x}{25}+\frac{x^2}{125}-\dots$, so $\ln5+\frac x5-\frac{x^2}{50}+\frac{x^3}{375}-\dots$
 
+**Dividing in your head.** The series $\frac{1}{1-x}=1+x+x^2+\dots$ is a calculating trick. For small $x$ two or three terms are enough:
+
+| wanted | as $\frac{1}{1-x}$ | terms | result |
+| --- | --- | --- | --- |
+| $\frac{1}{0.97}$ | $x=0.03$ | $1+0.03+0.0009$ | $1.0309$ |
+| $\frac{1}{1.02}$ | $x=-0.02$ | $1-0.02+0.0004$ | $0.9804$ |
+| $\frac{1}{0.9}$ | $x=0.1$ | $1+0.1+0.01+\dots$ | $1.111\dots$ |
+| $\frac{50}{0.98}$ | $x=0.02$ | $50+1+0.02$ | $51.02$ |
+
+And a surprise: $\frac1{98}=\frac{1}{100}\cdot\frac{1}{1-0.02}=0.01+0.0002+0.000004+\dots=0.010204081632\dots$ In the digits you read the powers of two: 01, 02, 04, 08, 16, 32. The series is written into the decimal number.
+
+A statistician uses the first two terms all the time: a price that falls by 3% must afterward rise by **more** than 3% to be back at the start, namely by $0.03+0.0009+\dots\approx3.09\%$.
+
+@fig walls | The graph of 1/(1 + x²) and four partial sums of its series: between −1 and 1 they follow the curve, outside they run away.
+
 ## Step 7. The practice set
 **Function as a geometric series** shows a fraction and four series. Compare in this order: the first term, the sign of the second, the number in front of the second, the powers of $x$. After two or three looks only one choice is left.
 **A sample question.** $f(x)=\frac{7}{1+x^2}$ and the choices
@@ -412,7 +427,12 @@ Near 0 perfect, at the wall poor. This picture comes back in every lesson about 
 13. Find the mistake. “$\frac{3}{1+5x}$: the series is $3-15x+75x^2-\dots$, so at $x=1$ the value is $3-15+75-\dots$”
 => It only holds for $\lvert x\rvert<\frac15$. At $x=1$ the function is $\frac12$, the series diverges.
 
-14. **Mixed review (unit 6, lesson 13).** The interval of convergence of $\sum\frac{x^n}{n\,9^n}$?
+14. $\frac{1}{0.96}$ with three terms?
+=> $x=0.04$: $1+0.04+0.0016=1.0416$. (True: $1.041667$.)
+15. $f(x)=\frac{x^3}{8-x}$: the first two terms and the interval?
+=> $\frac{x^3}8\cdot\frac{1}{1-\frac x8}=\frac{x^3}8+\frac{x^4}{64}+\dots$ for $\lvert x\rvert<8$.
+
+16. **Mixed review (unit 6, lesson 13).** The interval of convergence of $\sum\frac{x^n}{n\,9^n}$?
 => $-9\le x<9$
 
 **Ready for the practice set?** The exercise is **Function as a geometric series**. If questions 1 to 6 went well, go ahead.

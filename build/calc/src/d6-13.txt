@@ -212,6 +212,22 @@ With $n!$ below, every $x$ works. With $n!$ above, only the center.
 ?? A power series around 2 converges at $x=9$. Where else, for certain?
 => Everywhere closer to 2 than 7: for $-5<x<9$.
 
+**A riddle without a formula.** A power series has the center 1. It converges at $x=-2$ and diverges at $x=6$. What do you know about other places? Only distances from the center count. $-2$ has the distance 3 and converges, so the radius is at least 3. 6 has the distance 5 and diverges, so the radius is at most 5.
+
+| $x$ | distance from 1 | verdict |
+| --- | --- | --- |
+| $3$ | $2$ | converges, less than 3 |
+| $0$ | $1$ | converges |
+| $4$ | $3$ | unknown: it may be the other end |
+| $5$ | $4$ | unknown: between 3 and 5 |
+| $-4$ | $5$ | unknown: it may be an end |
+| $-5$ | $6$ | diverges, more than 5 |
+| $1$ | $0$ | converges, always |
+
+The two cases $4$ and $-4$ are the tricky ones. You'd like to say “same distance, same behavior”, but at the two ends a series may behave differently. That's exactly the reason why Step 4 tests both ends.
+
+@fig riddle | A number line around the center 1: green from −2 to 4 is certain convergence, gray from 4 to 6 and from −4 to −2 is unknown, red outside is divergence.
+
 ## Step 6. The practice set
 All questions have the same form: the interval, with $<$ or $\le$ at each end. Go in this order:
 
@@ -366,7 +382,12 @@ Compare rows 1 and 4. An additional $(-1)^n$ exchanges the roles of the two ends
 13. Find the mistake. “$\sum\frac{x^n}{n}$ has $L=1$ at $x=-1$, so it diverges there.”
 => $L=1$ decides nothing. $\sum\frac{(-1)^n}{n}$ converges.
 
-14. **Mixed review (unit 6, lesson 12).** The error bound for $\sin(0.4)$ with degree 2 around 0?
+14. A power series around $-3$ converges at $x=2$. What about $x=1$, $x=-7$ and $x=-8$?
+=> The distance of 2 is 5. $x=1$ (4) and $x=-7$ (4): converge. $x=-8$ (5): unknown.
+15. $\sum\frac{(x-1)^n}{4^n}$: the interval, and the function it represents?
+=> Geometric with the factor $\frac{x-1}4$: $-3<x<5$. The function is $\frac{1}{1-\frac{x-1}4}=\frac{4}{5-x}$.
+
+16. **Mixed review (unit 6, lesson 12).** The error bound for $\sin(0.4)$ with degree 2 around 0?
 => $\frac{0.4^3}{6}\approx0.0107$
 
 **Ready for the practice set?** The exercise is **Interval of convergence**. If questions 1 to 5 went well, go ahead.

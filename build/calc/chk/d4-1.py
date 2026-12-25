@@ -4,3 +4,4 @@ av=lambda f,a,b: integrate(f,(x,a,b))/(b-a); eq(av(6*x**2+5,-1,2),11); eq(av(4*x
 eq(av(sqrt(x),1,4),Rational(14,9)); near((14/9)**2,2.42,.001); near(av(exp(x),0,2),3.19,.002); near(log((E**2-1)/2),1.16,.002); eq(av(x**2-4,0,3),-1); near(av(x*exp(x**2),0,2),13.4,.001); eq(av(x**2,1,5),Rational(31,3)); near((12.9+13.4+6.6)/12,2.74,.001); eq(av(x**2,0,6),12); eq(av(x**2,0,1)-Rational(1,4),Rational(1,12)); near(8*exp(-.5),4.9,.02); near(8*exp(-1.5),1.8,.02)
 near(av(12+7*sin(pi*(x-9)/12),9,21),16.456,1e-3); eq(av(12+7*sin(pi*(x-9)/12),0,24),12); eq(av(20-x,0,20),10); near((5*2.5+35*17.5)/40,15.625,1e-6); eq(av(cos(x),-3,8),(sin(8)+sin(3))/11); eq(av(9*x**2-6*x+2,1,4),50); eq(av(8*x**3-2,0,2),14); eq(av(cos(x),-1,5),(sin(5)+sin(1))/6)
 I(sqrt(x),0,9,18); I(x**2,-3,3,18); near(log(5)/4,.402,4e-4)
+near(170/sqrt(2),120,.3); I(sin(x)**2,0,2*pi,pi)

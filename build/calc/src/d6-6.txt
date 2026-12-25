@@ -330,6 +330,19 @@ Numbers 4 and 5 are worth a second look. Sine of a tiny number is about the numb
 
 **From machine learning.** After $k$ steps the error of a method is known to be at most $\frac{5}{k^2+k}$. Is the **total** error over all steps finite? $\frac{5}{k^2+k}<\frac{5}{k^2}$, and $\sum\frac{5}{k^2}$ is finite. Yes, at most $5\cdot1.645\approx8.2$. (With lesson 17 you'll find it exactly: 5.) Another method has the error $\frac{1}{\sqrt{k+3}}$. Partner $\frac{1}{\sqrt k}$: the total is infinite, though each single error goes to 0. In papers on online learning this total is called the **regret**, and the main question about it is just this one.
 
+**Partners that you can't read off.** Sometimes the term isn't a fraction of powers. Then ask: what does it look like for very large $n$? The tangent line at 0 helps: for small $u$ we have $\ln(1+u)\approx u$, $e^u-1\approx u$, $\sin u\approx u$, $\sqrt{1+u}-1\approx\frac u2$.
+
+| series | partner | $L$ | verdict |
+| --- | --- | --- | --- |
+| $\sum\ln\left(1+\frac1{n^2}\right)$ | $\frac{1}{n^2}$ | $1$ | converges |
+| $\sum\left(e^{1/n}-1\right)$ | $\frac1n$ | $1$ | diverges |
+| $\sum\left(\sqrt{n^2+1}-n\right)$ | $\frac1n$ | $\frac12$ | diverges |
+| $\sum\frac{\arctan n}{n^2}$ | $\frac1{n^2}$ | $\frac\pi2$ | converges |
+| $\sum\frac{\sqrt[n]n}{n^2}$ | $\frac1{n^2}$ | $1$ | converges |
+| $\sum\sin\frac{1}{n^2}$ | $\frac1{n^2}$ | $1$ | converges |
+
+*The third one, complete.* Multiply top and bottom by the sum of the two parts: $\sqrt{n^2+1}-n=\frac{1}{\sqrt{n^2+1}+n}$. For large $n$ the bottom is about $2n$. So $L=\frac12$ with the partner $\frac1n$. In numbers: for $n=100$ the term is $0.0049999$, and $\frac{1}{200}=0.005$.
+
 ## Step 10. Questions that come up
 **Can I compare with any series?** Yes, if you know its fate. In practice that's geometric, p-series, and later the ones you have proved yourself.
 
@@ -399,7 +412,12 @@ Numbers 4 and 5 are worth a second look. Sine of a tiny number is about the numb
 13. Find the mistake. “$\frac{a_n}{b_n}\to0$ and $\sum b_n$ diverges, so $\sum a_n$ diverges.”
 => Much smaller than something infinite says nothing. Example: $\frac{1}{n^2}$ against $\frac1n$.
 
-14. **Mixed review (unit 6, lesson 5).** $\sum\frac{1}{n\sqrt[4]n}$?
+14. Partner and verdict for $\sum\frac{\sqrt{n+4}}{n^2+n}$?
+=> $\frac{\sqrt n}{n^2}=\frac{1}{n^{3/2}}$, $L=1$. Converges, $p=\frac32$.
+15. Partner and verdict for $\sum\ln\left(1+\frac3n\right)$?
+=> $\frac1n$, $L=3$. Diverges.
+
+16. **Mixed review (unit 6, lesson 5).** $\sum\frac{1}{n\sqrt[4]n}$?
 => $p=\frac54$, converges.
 
 **Ready for the practice sets?** The exercises are **Direct comparison test** and **Limit comparison test**. If questions 1 to 6 went well, go ahead.

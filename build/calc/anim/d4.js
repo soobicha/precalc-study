@@ -204,6 +204,33 @@ A('ud4l4_cases', 370, [
   'Both below: −3.33 minus (−7). The difference is 3.67 every time.',
 ], L => { const G = L.graph({ x: [-.3, 2.6], y: [-5, 4.6], at: [40, 6, 330, 330], sx: 1, sy: 1 });
   return p => { const s = 2.5 * p, f = x => 4 - .5 * x * x - s, g = x => 1 + .5 * x - s, F = 20 / 3 - 2 * s, H = 3 - 2 * s; return [G.axes(), G.area(f, 0, 2, L.BLUE, .28, g), G.f(f, L.BLUE, { a: 0, b: 2.4, w: 3.2 }), G.f(g, L.ORANGE, { a: 0, b: 2.4, w: 3.2 }), G.seg([1, g(1)], [1, f(1)], L.RED, 5), L.t(500, L.Y0 + 100, 'top: ' + L.num(F, 2), { size: 21, b: 1, c: L.BLUE }), L.t(500, L.Y0 + 140, 'bottom: ' + L.num(H, 2), { size: 21, b: 1, c: L.ORANGE }), L.t(500, L.Y0 + 190, 'top − bottom: 3.67', { size: 21, b: 1, c: L.RED })]; }; });
+A('ud4l7_area', 330, [
+  'Left: the strip in the base. Right: the area of the square slice on it.',
+  'At $x=1$ the slice is largest: 0.25. The volume so far is 0.18.',
+  'At $x=4$ the region under the curve is full: 0.53 is the volume.',
+], L => { const s = x => Math.sqrt(x) - x / 2, V = x => x * x / 2 - .4 * Math.pow(x, 2.5) + x * x * x / 12, G = L.graph({ x: [0, 4.6], y: [0, 2.5], at: [36, 6, 270, 230], sx: 1, sy: 1 }), H = L.graph({ x: [0, 4.6], y: [0, .3], at: [366, 6, 260, 230], sx: 1, sy: .1 });
+  return p => { const x = p < 1 ? Math.max(.02, p) : 1 + 3 * (p - 1); return [G.axes(), G.area(Math.sqrt, 0, 4, L.GREEN, .18, x => x / 2), G.f(Math.sqrt, L.GREEN, { a: 0, b: 4.4, w: 2.8, n: 300 }), G.f(x => x / 2, L.ORANGE, { a: 0, b: 4.4, w: 2.8 }), G.seg([x, x / 2], [x, Math.sqrt(x)], L.RED, 6), H.axes(), H.area(x => s(x) * s(x), 0, x, L.BLUE, .3), H.f(x => s(x) * s(x), L.BLUE, { a: 0, b: 4, w: 3, n: 300 }), H.pt([x, s(x) * s(x)], L.RED), L.t(500, L.Y0 + 30, 'volume ' + L.num(V(x), 2), { size: 20, b: 1, c: L.BLUE })]; }; });
+A('ud4l1_two', 385, [
+  'Left $F$, right its derivative $f=F\'$. Same interval.',
+  'Left: the line between the ends has the slope 2. This is the average slope of $F$.',
+  'Right: the average height of $f$ is 2.',
+  'At $c$ the tangent of $F$ has the slope 2, and $f$ has the height 2.',
+], L => { const G = L.graph({ x: [0, 4.4], y: [0, 9.5], at: [40, 6, 290, 290], sx: 1, sy: 2 }), H = L.graph({ x: [0, 4.4], y: [0, 5], at: [400, 6, 290, 290], sx: 1, sy: 1 }), F = x => x * x / 2, f = x => x;
+  return p => [G.axes(), H.axes(), G.f(F, L.BLUE, { a: 0, b: 4, w: 3 }), H.f(f, L.BLUE, { a: 0, b: 4, w: 3 }), p > .5 ? G.seg([0, 0], [4, 8], L.ORANGE, 2.5) : '', p > .5 ? G.t(3.1, 7.6, 'slope 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 1.5 ? H.seg([0, 2], [4, 2], L.ORANGE, 2.5) : '', p > 1.5 ? H.t(3.3, 1.5, 'average 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 2.4 ? G.line(2, 2, 2, L.RED, 3, { a: .9, b: 3.2 }) : '', p > 2.4 ? G.pt(2, 2, L.RED) : '', p > 2.4 ? H.pt(2, 2, L.RED) : '', p > 2.4 ? G.t(2, -.9, '$c$', { size: 20, c: L.RED }) : '', p > 2.4 ? H.t(2, -.48, '$c$', { size: 20, c: L.RED }) : '']; });
+A('ud4l2_which', 385, [
+  '$v=3t-9$ from 2 to 6, and $s(2)=5$. The areas: $-1.5$ and $+13.5$.',
+  'Displacement: with signs. $-1.5+13.5=12$.',
+  'Distance: the lower piece is folded up. $1.5+13.5=15$.',
+  'Position at 6: the known place plus the displacement. $5+12=17$.',
+], L => { const G = L.graph({ x: [0, 7], y: [-4, 10], at: [40, 6, 330, 300], sx: 1, sy: 2, xl: 't', yl: 'v' }), v = t => 3 * t - 9;
+  return p => { const k = Math.round(p), f = L.till(p, 1, 1.9) - L.till(p, 2.1, 2.9), T = [['areas', '$-1.5$ and $13.5$', L.TX], ['displacement', '$-1.5+13.5=12$', L.BLUE], ['distance', '$1.5+13.5=15$', L.ORANGE], ['position', '$5+12=17$', L.GREEN]][k]; return [G.axes(), G.area(v, 3, 6, L.BLUE), G.area(t => v(t) * (1 - 2 * f), 2, 3, L.RED), G.f(v, L.BLUE, { a: 1.8, b: 6.2, w: 3 }), G.pt(3, 0, L.RED), L.t(540, L.Y0 + 110, T[0], { size: 24, b: 1, c: T[2] }), L.t(540, L.Y0 + 165, T[1], { size: 23, c: T[2] })]; }; });
+A('ud4l3_minute', 300, [
+  'A clock starts at 0. The marks are moments, not minutes.',
+  'The minutes lie between the marks. The first runs from 0 to 1.',
+  'Count on: second, third, fourth.',
+  'The fourth minute runs from 3 to 4: $\\int_3^4r(t)\\,dt$.',
+], L => { const X = i => 60 + i * 95, y = L.Y0 + 130;
+  return p => { const n = p < .5 ? 0 : p < 1.5 ? 1 : p < 2.5 ? Math.min(4, 1 + Math.floor((p - 1.5) * 4)) : 6; return [L.ln([X(0) - 20, y], [X(6) + 30, y], L.TX, 2.5), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [L.ln([X(i), y - 10], [X(i), y + 10], L.TX, 2.5), L.t(X(i), y + 36, String(i), { size: 21 })]), ...[1, 2, 3, 4, 5, 6].filter(i => i <= n).flatMap(i => { const h = i === 4 && p > 1.8; return [L.box(X(i - 1) + 4, y - 60, 87, 46, { fill: h ? L.ORANGE : 'none', stroke: h ? L.ORANGE : L.BLUE, r: 6 }), L.t(X(i - 1) + 47, y - 30, i + '.', { size: 21, b: h, c: h ? '#fff' : L.TX })]; })]; }; });
 A('ud4l5_stack', 370, [
   'The lowest strip lies at $y=1$ and is 8 long.',
   'Up to $y=e$ the area is 8. The strips get shorter.',
@@ -216,12 +243,6 @@ A('ud4l6_fold', 370, [
   'Now all pieces count as plus: 15.75 + 5.33 = 21.08.',
 ], L => { const d = x => x * x * x + x * x - 6 * x, G = L.graph({ x: [-3.6, 2.8], y: [-5, 9], at: [40, 6, 390, 320], sx: 1, sy: 3 });
   return p => { const q = Math.min(1, p), k = 1 - 2 * q, e = x => k * d(x); return [G.axes(), G.area(d, -3, 0, L.GREEN, .35), G.area(e, 0, 2, k < 0 ? L.GREEN : L.RED, .3), G.f(d, L.BLUE, { a: -3.2, b: 0, w: 3.2 }), G.f(e, L.BLUE, { a: 0, b: 2, w: 3.2 }), L.t(545, L.Y0 + 110, 'integral', { size: 20 }), L.t(545, L.Y0 + 146, L.num(15.75 - 5.3333 * k, 2), { size: 23, b: 1, c: L.BLUE })]; }; });
-A('ud4l7_area', 330, [
-  'Left: the strip in the base. Right: the area of the square slice on it.',
-  'At $x=1$ the slice is largest: 0.25. The volume so far is 0.18.',
-  'At $x=4$ the region under the curve is full: 0.53 is the volume.',
-], L => { const s = x => Math.sqrt(x) - x / 2, V = x => x * x / 2 - .4 * Math.pow(x, 2.5) + x * x * x / 12, G = L.graph({ x: [0, 4.6], y: [0, 2.5], at: [36, 6, 270, 230], sx: 1, sy: 1 }), H = L.graph({ x: [0, 4.6], y: [0, .3], at: [366, 6, 260, 230], sx: 1, sy: .1 });
-  return p => { const x = p < 1 ? Math.max(.02, p) : 1 + 3 * (p - 1); return [G.axes(), G.area(Math.sqrt, 0, 4, L.GREEN, .18, x => x / 2), G.f(Math.sqrt, L.GREEN, { a: 0, b: 4.4, w: 2.8, n: 300 }), G.f(x => x / 2, L.ORANGE, { a: 0, b: 4.4, w: 2.8 }), G.seg([x, x / 2], [x, Math.sqrt(x)], L.RED, 6), H.axes(), H.area(x => s(x) * s(x), 0, x, L.BLUE, .3), H.f(x => s(x) * s(x), L.BLUE, { a: 0, b: 4, w: 3, n: 300 }), H.pt([x, s(x) * s(x)], L.RED), L.t(500, L.Y0 + 30, 'volume ' + L.num(V(x), 2), { size: 20, b: 1, c: L.BLUE })]; }; });
 A('ud4l8_way', 360, [
   'The strip at $x=1$: $s=2\\sqrt3$ = 3.46.',
   'Squared: $s^2=12$.',
@@ -260,20 +281,6 @@ A('ud4l12_flat', 360, [
   '$y=2$: both radii are 2. The volume is 36.9.',
 ], L => { const G = L.graph({ x: [-.4, 12.4], y: [0, 2.6], at: [24, 6, 440, 270], sx: 2, sy: 1 }), E = (y, r, c, o) => { const [cx, cy] = G.P(6, y), R = G.P(6 + r, y)[0] - cx; return h('ellipse', { cx, cy, rx: R, ry: R * .13, fill: c, fillOpacity: o, stroke: c === '#fff' ? L.PURPLE : c, strokeWidth: 2 }); }, V = y => Math.PI * (Math.pow(y, 5) / 5 - 16 * y * y * y / 3 + 12 * y * y);
   return p => { const y = p, o = [G.axes(), G.f(x => Math.sqrt(x), L.BLUE, { a: 0, b: 4, w: 2.6, n: 200 }), G.f(x => x / 2, L.ORANGE, { a: 0, b: 4, w: 2.6 }), E(y, 6 - y * y, L.GREEN, .35), E(y, 6 - 2 * y, '#fff', .92), G.seg([6, 0], [6, 2.5], L.RED, 2.8), L.t(560, L.Y0 + 70, '$y=' + L.num(y, 1) + '$', { size: 19 }), L.t(560, L.Y0 + 106, 'R = ' + L.num(6 - y * y, 2), { size: 20, b: 1, c: L.GREEN }), L.t(560, L.Y0 + 142, 'r = ' + L.num(6 - 2 * y, 2), { size: 20, b: 1, c: L.PURPLE }), L.t(560, L.Y0 + 180, 'volume ' + L.num(V(y), 1), { size: 20, b: 1, c: L.BLUE })]; return o; }; });
-A('ud4l2_which', 385, [
-  '$v=3t-9$ from 2 to 6, and $s(2)=5$. The areas: $-1.5$ and $+13.5$.',
-  'Displacement: with signs. $-1.5+13.5=12$.',
-  'Distance: the lower piece is folded up. $1.5+13.5=15$.',
-  'Position at 6: the known place plus the displacement. $5+12=17$.',
-], L => { const G = L.graph({ x: [0, 7], y: [-4, 10], at: [40, 6, 330, 300], sx: 1, sy: 2, xl: 't', yl: 'v' }), v = t => 3 * t - 9;
-  return p => { const k = Math.round(p), f = L.till(p, 1, 1.9) - L.till(p, 2.1, 2.9), T = [['areas', '$-1.5$ and $13.5$', L.TX], ['displacement', '$-1.5+13.5=12$', L.BLUE], ['distance', '$1.5+13.5=15$', L.ORANGE], ['position', '$5+12=17$', L.GREEN]][k]; return [G.axes(), G.area(v, 3, 6, L.BLUE), G.area(t => v(t) * (1 - 2 * f), 2, 3, L.RED), G.f(v, L.BLUE, { a: 1.8, b: 6.2, w: 3 }), G.pt(3, 0, L.RED), L.t(540, L.Y0 + 110, T[0], { size: 24, b: 1, c: T[2] }), L.t(540, L.Y0 + 165, T[1], { size: 23, c: T[2] })]; }; });
-A('ud4l3_minute', 300, [
-  'A clock starts at 0. The marks are moments, not minutes.',
-  'The minutes lie between the marks. The first runs from 0 to 1.',
-  'Count on: second, third, fourth.',
-  'The fourth minute runs from 3 to 4: $\\int_3^4r(t)\\,dt$.',
-], L => { const X = i => 60 + i * 95, y = L.Y0 + 130;
-  return p => { const n = p < .5 ? 0 : p < 1.5 ? 1 : p < 2.5 ? Math.min(4, 1 + Math.floor((p - 1.5) * 4)) : 6; return [L.ln([X(0) - 20, y], [X(6) + 30, y], L.TX, 2.5), ...[0, 1, 2, 3, 4, 5, 6].flatMap(i => [L.ln([X(i), y - 10], [X(i), y + 10], L.TX, 2.5), L.t(X(i), y + 36, String(i), { size: 21 })]), ...[1, 2, 3, 4, 5, 6].filter(i => i <= n).flatMap(i => { const h = i === 4 && p > 1.8; return [L.box(X(i - 1) + 4, y - 60, 87, 46, { fill: h ? L.ORANGE : 'none', stroke: h ? L.ORANGE : L.BLUE, r: 6 }), L.t(X(i - 1) + 47, y - 30, i + '.', { size: 21, b: h, c: h ? '#fff' : L.TX })]; })]; }; });
 A('ud4l14_tank', 410, [
   '$t=2$: 40 liters in the tank.',
   '$t=\\pi$: the rate is 0. The most water, 41.4 liters.',
@@ -288,10 +295,3 @@ A('ud4l14_road', 350, [
   'A rate and a known amount: start at the time of the known amount.',
 ], L => { const T = [['slope and value', '$f(a)+\\int_a^bf^{\\prime}\\,dx$'], ['average value', '$\\frac{1}{b-a}\\int_a^bf\\,dx$'], ['distance', '$\\int_a^b|v|\\,dt$'], ['rate in a story', 'known + $\\int_a^br\\,dt$']];
   return p => { const k = Math.round(p); return T.flatMap((t, i) => { if (i > p + .3) return []; const y = L.Y0 + 12 + 82 * i, c = i === k ? L.RED : L.GRAY; return [L.box(20, y, 235, 66, { fill: 'none', stroke: c, r: 8 }), L.t(137, y + 41, t[0], { size: 19, b: i === k }), L.arr([262, y + 33], [318, y + 33], c, 3), L.box(325, y, 300, 66, { fill: 'none', stroke: c, r: 8 }), L.t(475, y + 42, t[1], { size: 21, b: i === k, c: i === k ? L.RED : L.TX })]; }); }; });
-A('ud4l1_two', 385, [
-  'Left $F$, right its derivative $f=F\'$. Same interval.',
-  'Left: the line between the ends has the slope 2. This is the average slope of $F$.',
-  'Right: the average height of $f$ is 2.',
-  'At $c$ the tangent of $F$ has the slope 2, and $f$ has the height 2.',
-], L => { const G = L.graph({ x: [0, 4.4], y: [0, 9.5], at: [40, 6, 290, 290], sx: 1, sy: 2 }), H = L.graph({ x: [0, 4.4], y: [0, 5], at: [400, 6, 290, 290], sx: 1, sy: 1 }), F = x => x * x / 2, f = x => x;
-  return p => [G.axes(), H.axes(), G.f(F, L.BLUE, { a: 0, b: 4, w: 3 }), H.f(f, L.BLUE, { a: 0, b: 4, w: 3 }), p > .5 ? G.seg([0, 0], [4, 8], L.ORANGE, 2.5) : '', p > .5 ? G.t(3.1, 7.6, 'slope 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 1.5 ? H.seg([0, 2], [4, 2], L.ORANGE, 2.5) : '', p > 1.5 ? H.t(3.3, 1.5, 'average 2', { size: 18, c: L.ORANGE, b: 1 }) : '', p > 2.4 ? G.line(2, 2, 2, L.RED, 3, { a: .9, b: 3.2 }) : '', p > 2.4 ? G.pt(2, 2, L.RED) : '', p > 2.4 ? H.pt(2, 2, L.RED) : '', p > 2.4 ? G.t(2, -.9, '$c$', { size: 20, c: L.RED }) : '', p > 2.4 ? H.t(2, -.48, '$c$', { size: 20, c: L.RED }) : '']; });

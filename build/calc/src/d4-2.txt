@@ -299,6 +299,26 @@ This example uses everything at once, and it has no formula for the velocity, on
 
 **The same with tiny pieces.** A real velocity isn't a staircase. But you can always replace it by a staircase with very short steps. Each step is a small rectangle, velocity times a short time, and that is a small way. The sum of all these ways is the Riemann sum, and the integral is its limit. So $\int v\,dt$ is nothing more than the calculation of this bicycle trip, with infinitely many short legs.
 
+**An elevator, without any formula.** Its velocity rises evenly from 0 to 3 m/s in 2 seconds, stays at 3 until $t=6$ and falls evenly to 0 at $t=8$.
+
+- *Way:* triangle $3$, rectangle $12$, triangle $3$. Together 18 meters.
+- *Average velocity:* $\frac{18}8=2.25$ m/s.
+- *Acceleration:* $1.5$, then $0$, then $-1.5$ m/s².
+- *Position after 4 seconds:* $3+6=9$ meters, exactly half of the way. That must be so, because the graph is symmetric.
+
+**Braking: why double speed is so dangerous.** A car brakes with $a=-5$ m/s². $v(t)=v_0-5t$, it stands still at $t=\frac{v_0}5$, and the braking distance is the triangle below the line:
+
+| start speed | time to stop | distance |
+| --- | --- | --- |
+| $10$ m/s | $2$ s | $10$ m |
+| $20$ m/s | $4$ s | $40$ m |
+| $30$ m/s | $6$ s | $90$ m |
+| $40$ m/s | $8$ s | $160$ m |
+
+Twice the speed, four times the distance: the triangle becomes twice as wide **and** twice as high. In a formula: $\int_0^{v_0/5}(v_0-5t)\,dt=\frac{v_0^2}{10}$. The time you need to react comes on top. At 20 m/s one second of thinking costs another 20 meters.
+
+How fast is the car after half of its braking distance? For $v_0=20$: 20 meters are left. A car that stops in 20 m had the speed $v$ with $\frac{v^2}{10}=20$, so $v\approx14.1$ m/s. After half the way it has lost less than a third of its speed. Most of the braking happens at the very end.
+
 ## Step 11. Questions that come up
 
 **“Is ‘how far does it move’ the distance or the displacement?”** The distance. If $v\ge0$, both are the same, and in this practice set that is often so. Check it.
@@ -382,7 +402,10 @@ $v(t)=3t^2-12t+9$, $s(0)=1$, for questions 1 to 6.
 14. Find the mistake. “$v(t)=e^t$, $s(0)=2$, so $s(t)=e^t+2$.”
 => At $t=0$ that is 3. Correct: $e^t+1$.
 
-15. **Mixed review (unit 4, lesson 1).** The average value of $v(t)=2t-6$ on $[0,5]$?
+15. A train brakes from $24$ m/s with $a=-2$ m/s². How long does it take, and how far does it roll?
+=> 12 seconds. The triangle $\frac{12\cdot24}2=144$ meters.
+
+16. **Mixed review (unit 4, lesson 1).** The average value of $v(t)=2t-6$ on $[0,5]$?
 => $-1$. That is the average velocity.
 
 **Ready for the practice sets?** The exercises are **Analyzing motion problems (integral calculus)** and **Motion problems (with integrals)**. If questions 1 to 4, 8, 9 and 10 went well, go ahead.

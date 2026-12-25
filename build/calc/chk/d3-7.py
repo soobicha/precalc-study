@@ -6,3 +6,4 @@ f_=2*x**3+2*x**2-5*x+1; eq(f_.subs(x,-2),3); eq(f_.subs(x,1),0); f_=5-2*exp(2*(x
 f_=-sqrt(8-4*x**2); eq(diff(f_,x),-4*x/f_); eq(f_.subs(x,1),-2); near(7**(1/3),1.91,2e-3)
 f_=-sqrt(2*sin(x)+4); eq(diff(f_,x),cos(x)/f_); eq(f_.subs(x,0),-2); near(2.5*log(3),2.75,.002); near(10*log(4),13.9,.003)
 eq(3*9-12+5,20); eq(3*9-12+1,16); eq(3*9-12-2,13); D(asin(2*x**2+Rational(1,2)),4*x/sqrt(1-(2*x**2+Rational(1,2))**2)); eq(6*Rational(3,2)**3,Rational(81,4)); near(log(1.5)/2,.203,3e-4)
+D(2/(4-x**2),4*x/(4-x**2)**2); D(-log(2-exp(x)),exp(x)/(2-exp(x))); D(3*exp(sin(x)),3*exp(sin(x))*cos(x))

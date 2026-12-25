@@ -14,3 +14,8 @@ fig(5,'chain','Two substitutions there, two back. The last one is undone first.'
 q=P((0,6.9),(0,6.6),xl='x',yl='y',step=3,ystep=3,eq=True).f(lambda x:sqrt(max(0,36-x*x)),K,0,6,2.4)
 _s=np.linspace(0,np.pi/6,30); q.poly([(0,0)]+[(6*sin(t_),6*cos(t_)) for t_ in _s],'#cfe3f7',B).poly([(0,0),(3,0),(3,27**.5)],'#fbe3c4',O).txt(.85,4.1,'sector\n$3\\pi$',c=B,fs=14,bg=False).txt(2.15,1.35,'triangle',c=O,fs=14,bg=False).txt(.42,1.7,'30°',c=B,fs=12,bg=False).txt(4.6,2.6,'radius 6',c=D,fs=13)
 fig(4,'cut','The area from 0 to 3 under the circle, in two pieces.',[q],w=4.6,h=4.2)
+p=P((-1.75,1.75),(-1.2,1.2),axes=False,eq=True)
+a=np.linspace(-5*np.pi/6,-np.pi/6,60);t=np.linspace(0,2*np.pi,200)
+p.poly([(np.cos(u),np.sin(u)) for u in a],'#fbe3c4',O)
+p.par(lambda t:np.cos(t),lambda t:np.sin(t),0,2*np.pi,K,2.6).seg((-.866,-.5),(.866,-.5),O,2.4).pt(0,0,None,K).arr((1.25,-1),(1.25,-.5),B,1.8,both=True).txt(1.5,-.75,'0.5',c=B,fs=15,bg=False).txt(0,-.74,'19.6%',c='#8a4b00',fs=17,bg=False).dash((-1,0),(1,0),D)
+fig(6,'tank','A quarter of the height, but less than a fifth of the oil.',[p],w=5,h=3.7)

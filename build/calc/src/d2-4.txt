@@ -357,6 +357,37 @@ The integral is half a circle with radius 5, so no calculation is needed. In gen
 ?? $\int\frac{1}{x^2\sqrt{x^2+25}}\,dx$: why is $x=5\tan\theta$ better here than $u=x^2+25$?
 => $du=2x\,dx$ needs an $x$ on top. There is an $x^2$ below. After dividing you would have to replace $x^3$, and the root comes back.
 
+**Six results to check your way back.** Do the substitution yourself, and compare only the end:
+
+| integral | substitution | result |
+| --- | --- | --- |
+| $\int\frac{1}{x^2\sqrt{9-x^2}}\,dx$ | $3\sin\theta$ | $-\frac{\sqrt{9-x^2}}{9x}+C$ |
+| $\int\frac{1}{(4+x^2)^{3/2}}\,dx$ | $2\tan\theta$ | $\frac{x}{4\sqrt{4+x^2}}+C$ |
+| $\int\frac{x^2}{\sqrt{16-x^2}}\,dx$ | $4\sin\theta$ | $8\arcsin\frac x4-\frac{x\sqrt{16-x^2}}2+C$ |
+| $\int\frac{\sqrt{1-x^2}}{x^2}\,dx$ | $\sin\theta$ | $-\frac{\sqrt{1-x^2}}x-\arcsin x+C$ |
+| $\int\frac{\sqrt{x^2-9}}{x}\,dx$, $x>3$ | $3\sec\theta$ | $\sqrt{x^2-9}-3\arctan\frac{\sqrt{x^2-9}}3+C$ |
+| $\int\frac{1}{(1-x^2)^{3/2}}\,dx$ | $\sin\theta$ | $\frac{x}{\sqrt{1-x^2}}+C$ |
+
+In the last one everything becomes $\int\sec^2\theta\,d\theta=\tan\theta$, and in the triangle $\tan\theta$ is $x$ over $\sqrt{1-x^2}$. Two lines and a triangle.
+
+**The second row with bounds, complete.** $\int_0^2\frac{1}{(4+x^2)^{3/2}}\,dx$. $x=2\tan\theta$, $dx=2\sec^2\theta\,d\theta$. Bounds: $x=0$ gives $\theta=0$, $x=2$ gives $\tan\theta=1$, $\theta=\frac\pi4$. Below: $(4\sec^2\theta)^{3/2}=8\sec^3\theta$.
+
+$$ \int_0^{\pi/4}\frac{2\sec^2\theta}{8\sec^3\theta}\,d\theta=\frac14\int_0^{\pi/4}\cos\theta\,d\theta=\frac{\sqrt2}8\approx0.177
+
+Test: the function falls from $\frac18$ to $\frac{1}{22.6}=0.044$, the width is 2. The value must lie between $0.088$ and $0.25$. It does.
+
+**How full is the oil tank?** A tank lies on its side. Its end is a circle with the radius 1 meter. The stick shows that the oil stands $0.5$ m high. A quarter of the height, so a quarter of the oil? Put the center at the origin. The oil reaches from $y=-1$ to $y=-\frac12$, and at the height $y$ the surface is $2\sqrt{1-y^2}$ wide:
+
+$$ A=\int_{-1}^{-1/2}2\sqrt{1-y^2}\,dy
+
+$y=\sin\theta$, bounds $-\frac\pi2$ and $-\frac\pi6$. With $2\cos^2\theta=1+\cos(2\theta)$ the integral is $\left[\theta+\frac12\sin(2\theta)\right]$:
+
+$$ \left(-\frac\pi6-\frac{\sqrt3}4\right)-\left(-\frac\pi2\right)=\frac\pi3-\frac{\sqrt3}4\approx0.614
+
+The whole circle has $\pi\approx3.142$. So only $19.6\%$ of the oil is left, not 25. At the bottom the tank is narrow. This is why the scale on such a dipstick has marks at unequal distances.
+
+@fig tank | A circle of radius 1 filled from the bottom up to half a meter; the oil is 19.6 percent of the area.
+
 ## Step 12. Questions that come up
 
 **“How do I know which angle is $\theta$?”** You choose it. The substitution fixes it. $x=a\sin\theta$ means: $x$ lies opposite, $a$ is the hypotenuse. Draw the triangle **after** you have written the substitution, not before.

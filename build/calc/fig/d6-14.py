@@ -14,4 +14,12 @@ a=lambda x,N:sum((-1)**k*x**(2*k+1)/(2*k+1) for k in range(N))
 p=P((0,21),(2.55,4.1),xl='terms',yl='value',step=5,ystep=.5).dash((0,np.pi),(21,np.pi),R,1.6)
 for N in range(1,21): p.pt(N,4*a(1.,N),None,O,ms=6).pt(N,4*(a(.5,N)+a(1/3.,N)),None,B,ms=6)
 p.txt(12.5,3.55,'with $\\arctan 1$',c=O,fs=15).txt(12.5,2.8,'with $\\arctan\\frac{1}{2}+\\arctan\\frac{1}{3}$',c=B,fs=15)
-fig(4,'pi','Near the center a few terms are enough.',[p],w=7.4,h=3.6)
+fig(5,'pi','Near the center a few terms are enough.',[p],w=7.4,h=3.6)
+p=P((-2.3,2.3),(-.6,1.75),step=1,ystep=.5)
+p.f(lambda x:1/(1+x*x),K,-2.3,2.3,3)
+for n,c in ((2,O),(4,R)): 
+    g=lambda x,n=n:sum((-x*x)**k for k in range(n)); p.f(g,c,*((-1.24,1.24) if n==2 else (-1.12,1.12)),2)
+for n,c in ((3,G),(5,B)):
+    g=lambda x,n=n:sum((-x*x)**k for k in range(n)); p.f(g,c,*((-1.25,1.25) if n==3 else (-1.11,1.11)),2)
+p.dash((-1,-.6),(-1,1.7),D).dash((1,-.6),(1,1.7),D).txt(1.75,.52,'$\\frac{1}{1+x^2}$',fs=17).txt(-1.62,1.5,'odd number of terms',c=G,fs=12).txt(-1.75,-.35,'even number',c=R,fs=12)
+fig(4,'walls','Up to the dashed walls at $-1$ and 1 the partial sums hug the curve. Beyond them they leave, up or down.',[p],w=6.8,h=4)

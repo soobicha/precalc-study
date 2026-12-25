@@ -293,6 +293,16 @@ Draw each of them once by hand with nine points. It takes three minutes for each
 ?? A field has vertical marks along the $y$-axis and flat ones along the $x$-axis. Is it $\frac xy$ or $\frac yx$?
 => $\frac yx$. On the $y$-axis $x=0$ stands below.
 
+**A field from the ward: an infusion.** A pump gives 10 mg of a drug per hour, and the body removes half of the present amount per hour: $\frac{dA}{dt}=10-\frac A2$. No $t$ on the right side, so each row has one slope only:
+
+| amount $A$ | $0$ | $10$ | $20$ | $30$ | $40$ |
+| --- | --- | --- | --- | --- | --- |
+| slope | $10$ | $5$ | $0$ | $-5$ | $-10$ |
+
+Draw five rows of marks from this table. At 20 they are flat. Below, everything climbs, above, everything falls. So every patient ends near 20 mg, no matter whether they start with 0 or with 40. You can say that without solving anything.
+
+What happens if the nurse doubles the pump to 20 mg per hour? The flat row moves to $20-\frac A2=0$, $A=40$: twice as high. And if the kidneys work only half as fast, $\frac{dA}{dt}=10-\frac A4$? Again 40. Two very different causes, the same level in the end. But not the same way: at $A=0$ the first patient climbs with 20 per hour, the second only with 10. In the picture you'd see it in the lowest row.
+
 ## Step 11. The practice set
 
 **Slope fields and equations** has three types.
