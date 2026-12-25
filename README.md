@@ -36,6 +36,7 @@ python3 media/mkpack.py --unit 2 --src "<downloaded unit folder>" --res <out dir
 Then all units of a course in one file (every video of the course must be there, every checksum is compared):
 
 ```sh
+python3 media/repack.py --res <out dir> --out new.zip old.zip   # new quiz or article pages in a finished unit pack, without its videos
 python3 media/mkcourse.py --course calc1 --json app/data/course.json --out calculus-1-pack.zip calc1-unit*-pack.zip
 ```
 

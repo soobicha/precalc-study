@@ -312,7 +312,7 @@ What is the derivative of $\frac{3}{\sqrt x}$?
 - $6\sqrt x$
 * Write it as $3x^{-1/2}$.
 = $3\cdot\left(-\frac12\right)x^{-3/2}=-\frac{3}{2\sqrt{x^3}}$.
-! x=symbols('x',positive=True); D(3/sqrt(x),-3/(2*sqrt(x**3)))
+! X=symbols('X',positive=True); D(3/sqrt(X),-3/(2*sqrt(X**3)),X)
 ? A sum of everything
 $f(x)=x^4-2\cos x+\ln x+7$. What is $f'(x)$?
 + $4x^3+2\sin x+\frac1x$

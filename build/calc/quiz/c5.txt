@@ -358,11 +358,11 @@ A 108
 = $C=4x^2+\dfrac{216}{x}$, $C'=8x-\dfrac{216}{x^2}=0$, $x^3=27$, $x=3$ (and $h=6$). $C=36+72=108$.
 ! f=4*x**2+216/x; eq(diff(f,x).subs(x,3),0); eq(f.subs(x,3),108)
 ? Under a parabola
-A rectangle stands on the $x$-axis. Its two upper corners lie on $y=12-x^2$. What is its largest possible area?
-A 32
-* The width is $2x$, not $x$. The height is $12-x^2$.
-= $A=2x(12-x^2)=24x-2x^3$, $A'=24-6x^2=0$, $x=2$. $A=4\cdot8=32$.
-! f=2*x*(12-x**2); eq(diff(f,x).subs(x,2),0); eq(f.subs(x,2),32)
+A rectangle stands on the $x$-axis. Its two upper corners lie on $y=48-x^2$. What is its largest possible area?
+A 256
+* The width is $2x$, not $x$. The height is $48-x^2$.
+= $A=2x(48-x^2)=96x-2x^3$, $A'=96-6x^2=0$, $x=4$. $A=8\cdot32=256$.
+! f=2*x*(48-x**2); eq(diff(f,x).subs(x,4),0); eq(f.subs(x,4),256)
 ? An ellipse
 $x^2-6x+4y^2=27$. At which points is the tangent line horizontal?
 + $(3,3)$ and $(3,-3)$

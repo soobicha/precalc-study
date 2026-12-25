@@ -79,14 +79,14 @@ What is the boundary curve of the part of the sphere $x^2+y^2+z^2=13$ with $z\ge
 * Put $z=2$ into the equation.
 = $x^2+y^2=9$.
 ! eq(13-4,9)
-? The direction
-A bucket without a lid stands on the floor. Its normal points outward. Which way does its rim go, seen from above?
-+ clockwise
-- counterclockwise
-- Both are possible.
-- It has no direction.
-* Head outward, the bucket on your left.
-= For a dome over the same ring it would be the other way.
+? Two edges
+A pipe that is open at both ends stands upright. Its normal points outward. Which way do its two edges go, seen from above?
++ the upper one clockwise, the lower one counterclockwise
+- the upper one counterclockwise, the lower one clockwise
+- both clockwise
+- both counterclockwise
+* Head outward, the pipe on your left. Do it once at the top and once at the bottom.
+= At the top the pipe is below your path, at the bottom above it. So you must walk the other way there.
 ? With Stokes
 $\vec F=(y+z,\;4x,\;xy)$ around the circle $x^2+y^2=9$ at $z=2$, counterclockwise from above. What is the circulation?
 + $27\pi$
