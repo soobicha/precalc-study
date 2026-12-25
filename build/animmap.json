@@ -840,103 +840,152 @@
 ],
 "c6-1": [
 "uc6l1_fill",
-"uc6l1_pieces"
+"uc6l1_strips",
+"uc6l1_pieces",
+"uc6l1_between"
 ],
 "c6-2": [
 "uc6l2_kinds",
+"uc6l2_table",
+"uc6l2_stack",
 "uc6l2_more"
 ],
 "c6-3": [
 "uc6l3_loop",
+"uc6l3_stairs",
+"uc6l3_shift",
 "uc6l3_mean"
 ],
 "c6-4": [
 "uc6l4_ith",
+"uc6l4_kinds",
 "uc6l4_match"
 ],
 "c6-5": [
 "uc6l5_limit",
-"uc6l5_back"
+"uc6l5_gap",
+"uc6l5_build",
+"uc6l5_back",
+"uc6l5_two"
 ],
 "c6-6": [
 "uc6l6_sweep",
+"uc6l6_limit",
+"uc6l6_start",
 "uc6l6_edge"
 ],
 "c6-7": [
 "uc6l7_pair",
+"uc6l7_slope",
+"uc6l7_touch",
 "uc6l7_level"
 ],
 "c6-8": [
+"uc6l8_walk",
+"uc6l8_glue",
 "uc6l8_scale",
+"uc6l8_odd",
 "uc6l8_both"
 ],
 "c6-9": [
 "uc6l9_two",
-"uc6l9_c"
+"uc6l9_minus",
+"uc6l9_c",
+"uc6l9_below"
 ],
 "c6-10": [
 "uc6l10_square",
-"uc6l10_steps"
+"uc6l10_steps",
+"uc6l10_approx"
 ],
 "c6-11": [
 "uc6l11_ln",
-"uc6l11_circle"
+"uc6l11_area",
+"uc6l11_circle",
+"uc6l11_arch"
 ],
 "c6-12": [
+"uc6l12_rise",
+"uc6l12_turn",
 "uc6l12_cut",
-"uc6l12_abs"
+"uc6l12_abs",
+"uc6l12_dose"
 ],
 "c6-13": [
 "uc6l13_stretch",
-"uc6l13_translate"
+"uc6l13_squeeze",
+"uc6l13_translate",
+"uc6l13_z"
 ],
 "c6-14": [
 "uc6l14_div",
-"uc6l14_square"
+"uc6l14_area",
+"uc6l14_square",
+"uc6l14_rest"
 ],
 "c6-15": [
 "uc6l15_split",
-"uc6l15_fill"
+"uc6l15_fill",
+"uc6l15_power",
+"uc6l15_rms"
 ],
 "c6-16": [
+"uc6l16_diff",
 "uc6l16_squeeze",
-"uc6l16_mean"
+"uc6l16_mean",
+"uc6l16_sums"
 ],
 "c7-1": [
 "uc7l1_follow",
-"uc7l1_balance"
+"uc7l1_balance",
+"uc7l1_cool",
+"uc7l1_descent"
 ],
 "c7-2": [
 "uc7l2_compare",
+"uc7l2_tilt",
 "uc7l2_family"
 ],
 "c7-3": [
 "uc7l3_build",
-"uc7l3_exclude"
+"uc7l3_iso",
+"uc7l3_exclude",
+"uc7l3_walk"
 ],
 "c7-4": [
 "uc7l4_follow",
-"uc7l4_range"
+"uc7l4_both",
+"uc7l4_range",
+"uc7l4_allee"
 ],
 "c7-5": [
 "uc7l5_sort",
-"uc7l5_const"
+"uc7l5_areas",
+"uc7l5_const",
+"uc7l5_blow"
 ],
 "c7-6": [
 "uc7l6_slide",
-"uc7l6_branch"
+"uc7l6_branch",
+"uc7l6_when",
+"uc7l6_dose"
 ],
 "c7-7": [
 "uc7l7_slope",
-"uc7l7_half"
+"uc7l7_half",
+"uc7l7_log",
+"uc7l7_logistic"
 ],
 "c8-1": [
 "uc8l1_samples",
-"uc8l1_level"
+"uc8l1_level",
+"uc8l1_run"
 ],
 "c8-2": [
 "uc8l2_walk",
-"uc8l2_climb"
+"uc8l2_twin",
+"uc8l2_climb",
+"uc8l2_ball"
 ],
 "c8-3": [
 "uc8l3_fill",

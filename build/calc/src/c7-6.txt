@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **integrate, put the known point in, calcu
 
 @fig pick | A family of curves 3x³ − 2x² + C. Only one of them goes through the point (1, 2). It has C = 1.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+In {pick} all curves have the same shape. They are the same curve, moved up and down. The point $(1,2)$ is like a nail in the wall: only one curve hangs on it. Its $C$ is 1.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $\int\frac{18}{x^3}\,dx$?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **integrate, put the known point in, calcu
 
 (d) $\int\cos y\,dy$?
 
-=> All four answers, with the place to look if one was hard:
+(e) What does $f(3)=-5$ say about the graph?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $18\cdot\frac{x^{-2}}{-2}+C=-\frac{9}{x^2}+C$. Lesson 6.10.
 => (b) $y=-\frac{1}{3x+1}$. Reciprocal of the **whole** side.
 => (c) 1
 => (d) $\sin y+C$. Lesson 6.11.
+=> (e) The point $(3,-5)$ is on it. The number in the parentheses is the $x$, the number after the equals sign is the height.
 
 ## Step 1. You know $f'$ and one value of $f$
 
@@ -47,7 +52,9 @@ From warm-up (a): $f(x)=-\frac{9}{x^2}+C$. Put in 3: $-\frac99+C=5$, so $C=6$. T
 
 !! two minus signs. | $\frac{1}{x^3}=x^{-3}$. Add 1 to the exponent: $-2$ (not $-4$). Divide by $-2$: this gives the minus. Check by differentiating: $\left(-9x^{-2}\right)'=18x^{-3}$.
 
-(In such questions both $x$-values lie on the same side of 0. Then no gap at $x=0$ is between them.)
+!! Both sides of zero. | Some exercises give $f(2)$ and ask for $f(-1)$. Between them, at $x=0$, the function has a gap. Strictly speaking the curve on the other side could have its own $C$. Khan Academy uses the same $C$ on both sides, so do that in the exercise. In your own work, look out for the gap.
+
+An example of this kind: $f'(x)=\frac{16}{x^3}$, $f(2)=1$, asked $f(-1)$. $f(x)=-\frac{8}{x^2}+C$. $-2+C=1$, so $C=3$. $f(-1)=-\frac81+3=-5$. The square makes the minus disappear: $(-1)^2=1$.
 
 ?? $f'(x)=-\frac{5}{x^2}$ and $f(5)=4$. What is $f(1)$?
 => $f(x)=\frac5x+C$, $1+C=4$, $C=3$. $f(1)=8$.
@@ -58,12 +65,45 @@ $$ f'(x)=7e^x,\qquad f(4)=7e^4-10.\qquad\text{What is }f(0)?
 
 $f(x)=7e^x+C$. Put in 4: $7e^4+C=7e^4-10$. The $7e^4$ is on both sides. So $C=-10$. Then $f(0)=7\cdot1-10=-3$.
 
+In words: “$7e^4-10$” looks like a term to work on, but it is only a number. $e^4$ is about 54.6, so $f(4)\approx372.2$. There is no letter in it.
+
 Don't calculate $e^4$. It was put there so that it disappears.
 
 ?? $f'(x)=-2e^x$ and $f(3)=9-2e^3$. What is $f(0)$?
 => $C=9$, $f(0)=-2+9=7$.
 
-## Step 4. With separation: calculate $C$ early
+## Step 4. Other functions, the same three lines
+
+| Given | Antiderivative | The point gives | Asked |
+| --- | --- | --- | --- |
+| $f'(x)=6\sqrt x$, $f(1)=3$ | $4x^{3/2}+C$ | $4+C=3$, $C=-1$ | $f(9)=4\cdot27-1=107$ |
+| $f'(x)=\sin x$, $f(0)=4$ | $-\cos x+C$ | $-1+C=4$, $C=5$ | $f(\pi)=1+5=6$ |
+| $f'(x)=\frac{2}{x}$, $f(1)=-3$ | $2\ln x+C$ | $0+C=-3$ | $f(e^5)=10-3=7$ |
+| $f'(x)=e^{2x}$, $f(0)=1$ | $\frac12e^{2x}+C$ | $\frac12+C=1$, $C=\frac12$ | $f(1)=\frac{e^2+1}{2}\approx4.19$ |
+
+In the second row $\pi$ is an angle in radians, half a turn. Note the second and the last row: at $x=0$ the antiderivative is **not** 0. So $C$ is not simply the start value.
+
+!! $C$ is not always $f(0)$. | For $x^2+5x+C$ it is, because the rest is 0 at $x=0$. For $-\cos x+C$ and $e^x+C$ it isn't. Always put the point in.
+
+?? $f'(x)=3\cos x$ and $f\left(\frac\pi2\right)=1$. What is $f(0)$?
+=> $3\sin x+C$: $3+C=1$, $C=-2$. $f(0)=-2$.
+
+## Step 5. A second way: start value plus change
+
+You know from unit 6: the area under $f'$ is the change of $f$. So
+
+$$ f(b)=f(a)+\int_a^bf'(x)\,dx
+
+For Step 1: $f(2)=2+\int_1^2(9x^2-4x)\,dx=2+\left[3x^3-2x^2\right]_1^2=2+16-1=17$ ✓ The same answer, without a $C$.
+
+@fig area | The curve 9x² − 4x between 1 and 2 with the shaded area 15. An arrow says: start 2, plus 15, gives 17.
+
+When is this better? If only one value is asked, and above all if you can't find an antiderivative and a calculator gives you the area. If the function itself is asked, use $C$.
+
+?? $f'(x)=2x$, $f(3)=10$. Find $f(5)$ in this way.
+=> $10+\left[x^2\right]_3^5=10+16=26$.
+
+## Step 6. With separation: calculate $C$ early
 
 $$ \frac{dy}{dx}=3y^2,\qquad y(0)=-1.\qquad\text{What is }y(2)?
 
@@ -84,7 +124,26 @@ $y(0)=-1$ means: at $x=0$ the value of $y$ is $-1$.
 ?? $\frac{dy}{dx}=\frac{4x}{y^2}$ and $y(0)=3$. Find $C$.
 => $\frac{y^3}{3}=2x^2+C$. Put in: $9=0+C$, so $C=9$.
 
-## Step 5. Plus or minus: the point decides
+## Step 7. Early or late: both are right
+
+Khan Academy's video solves for $y$ first and puts the point in afterwards. Compare both ways for $\frac{dy}{dx}=4y^2$, $y(1)=\frac12$, asked $y(\frac12)$:
+
+| | Early | Late |
+| --- | --- | --- |
+| integrated | $-\frac1y=4x+C$ | $-\frac1y=4x+C$ |
+| next | $-2=4+C$, $C=-6$ | $\frac1y=-4x+C$ (a new $C$) |
+| next | $-\frac1y=4x-6$ | $y=\frac{1}{C-4x}$ |
+| next | $y=\frac{1}{6-4x}$ | $\frac12=\frac{1}{C-4}$, so $C-4=2$, $C=6$ |
+| result | $y=\frac{1}{6-4x}$ | $y=\frac{1}{6-4x}$ |
+
+$y(\frac12)=\frac{1}{6-2}=\frac14$. The two $C$ are different numbers, $-6$ and $6$, but the solution is the same. In the late way you rename the constant on the way, and that is allowed as long as you have not calculated it yet.
+
+!! Once $C$ is a number, never rename it. | If you know $C=-6$ and multiply the line by $-1$, the $-6$ becomes $+6$. As long as it is a letter, $-C$ may be called $C$ again.
+
+?? $\frac{y^2}{2}=x+C$ and $(0,4)$. Early: $C=8$. Late, from $y=\sqrt{2x+C}$?
+=> $4=\sqrt C$, $C=16$. Both give $y=\sqrt{2x+16}$.
+
+## Step 8. Plus or minus: the point decides
 
 $$ \frac{dy}{dx}=-\frac{2x}{y},\qquad\text{through }(1,-4)
 
@@ -103,7 +162,26 @@ $$ y=-\sqrt{18-2x^2}
 ?? $y=\pm\sqrt{x^2+C}$ goes through $(3,5)$. Which function is it?
 => $25=9+C$, $C=16$. $y=+\sqrt{x^2+16}$.
 
-## Step 6. If $y$ is a factor
+## Step 9. For which $x$ is the solution valid?
+
+A particular solution is **one unbroken piece** of curve through the point. Look for the places where the formula breaks:
+
+| Solution | Point | Breaks at | Valid for |
+| --- | --- | --- | --- |
+| $y=-\frac{1}{3x+1}$ | $(0,-1)$ | $x=-\frac13$ | $x>-\frac13$ |
+| $y=\frac{1}{6-4x}$ | $(1,\frac12)$ | $x=\frac32$ | $x<\frac32$ |
+| $y=-\sqrt{18-2x^2}$ | $(1,-4)$ | $x=\pm3$ | $-3<x<3$ |
+| $y=\ln(x+1)$ | $(0,0)$ | $x=-1$ | $x>-1$ |
+| $y=5e^{x^2}$ | $(0,5)$ | nowhere | all $x$ |
+
+@fig valid | Two panels. Left: y = 1/(6 − 4x) with the piece left of 1.5 thick, because the point lies there. Right: y = ln(x + 1), which begins at x = −1.
+
+So $y(2)$ is a trick question for the second row: the formula gives $-\frac12$, but this belongs to the other branch.
+
+?? $y=\frac{1}{x-2}$ is the solution through $(0,-\frac12)$. For which $x$ is it valid?
+=> For $x<2$. The point lies to the left of the gap.
+
+## Step 10. If $y$ is a factor
 
 $$ \frac{dy}{dx}=2x\,y,\qquad y(0)=5
 
@@ -115,14 +193,35 @@ $$ f(x)=3e^{-8}\cdot e^{4x}=3e^{4x-8}
 
 And $f(5)=3e^{20-8}=3e^{12}$. In the practice set you type in the 3 and the 12.
 
+**A short formula.** If $f'=k\,f$ and $f(a)=b$, then $f(x)=b\,e^{k(x-a)}$. Read it as: known value, times $e$ to the ($k$ times the distance from the known point). At $x=a$ the exponent is 0 and you get $b$ ✓
+
+Example: $f'(x)=-3f(x)$, $f(2)=4$. Then $f(5)=4e^{-3\cdot3}=4e^{-9}$. So $m=4$ and $n=-9$.
+
+?? $f'(x)=2f(x)$ and $f(6)=5$. Write $f(4)$ as $m\,e^n$.
+=> $5e^{2\cdot(-2)}=5e^{-4}$. You go back, so the distance is negative.
+
+## Step 11. Asked the other way around: when?
+
 **Asked the other way around.** $\frac{dy}{dt}=5y$, $y(0)=3$. When is $y=12$? $3e^{5t}=12$, so $e^{5t}=4$ and $t=\frac{\ln4}{5}$.
 
 !! divide before you take $\ln$. | $3e^{5t}=12$: first divide by 3. $\ln(3e^{5t})$ is $\ln3+5t$, not $3\cdot5t$.
 
+Slowly, with other numbers: $\frac{dy}{dt}=0.4\,y$, $y(0)=3$. When is $y=12$?
+
+1. $y=3e^{0.4t}$
+2. $12=3e^{0.4t}$
+3. Divide by 3: $4=e^{0.4t}$
+4. $\ln$ on both sides: $\ln4=0.4t$
+5. Divide by $0.4$: $t=\frac{\ln4}{0.4}\approx3.47$
+
+@anim uc7l6_when | **Watch it move: wait until the height is 12.** | A point runs along y = 3 e^(0.4t). A dashed line lies at the height 12. The time is read off below
+
+Does it make sense? To double, it needs $\frac{\ln2}{0.4}\approx1.73$. From 3 to 12 it doubles twice, $2\cdot1.73=3.47$ ✓
+
 ?? $\frac{dy}{dt}=-2y$, $y(0)=10$. When is $y=5$?
 => $e^{-2t}=\frac12$, so $t=\frac{\ln2}{2}$, about 0.35.
 
-## Step 7. If you can't solve for $y$
+## Step 12. If you can't solve for $y$
 
 $$ \left(3y^2+1\right)\frac{dy}{dx}=4x,\qquad y(1)=0.\qquad\text{What is }x\text{ when }y=2?
 
@@ -139,10 +238,118 @@ Here $\pm$ is right: it is about two $x$-values with the same height.
 ?? $\sin y+3y=x^2+C$ goes through $(2,0)$. Find $C$.
 => $0=4+C$, so $C=-4$.
 
-## Step 8. The practice sets
+**With an angle.** $(3-\sin y)\,\frac{dy}{dx}=2x$, $y(2)=0$. What is $x$ when $y=\pi$?
+
+$\int(3-\sin y)\,dy=3y+\cos y$, so $3y+\cos y=x^2+C$. Point: $0+1=4+C$, $C=-3$. Now $y=\pi$: $3\pi-1=x^2-3$, so $x^2=3\pi+2$ and $x=\pm\sqrt{3\pi+2}\approx\pm3.38$.
+
+Here $\cos0=1$ and $\cos\pi=-1$. Many people write 0 for $\cos0$ in a hurry.
+
+## Step 13. What is asked?
+
+All questions of the second practice set begin in the same way: sort, integrate, $C$. Then they part.
+
+| The question | What you put in | Example |
+| --- | --- | --- |
+| “Which curve?” | nothing, solve for $y$, choose the sign | $y=-\sqrt{x^2+9}$ |
+| “$f(3)=m\,e^n$, what are $m$, $n$?” | $x=3$, read off two numbers | $4e^{-9}$ |
+| “$y(3)=$” | $x=3$ | $\frac14$ |
+| “What is $t$ when $y=4$?” | $y=4$, solve for $t$ with $\ln$ | $\frac{\ln4}{5}$ |
+| “What is $x$ when $y=\pi$?” | $y=\pi$ in the unsolved line | $\pm\sqrt{3\pi+2}$ |
+
+The input-or-output question decides everything: is the given number an $x$ or a $y$?
+
+?? “$\frac{dy}{dt}=6y$, $y(0)=5$. What is $t$ when $y=15$?” Is 15 an input or an output?
+=> An output. $15=5e^{6t}$, $t=\frac{\ln3}{6}$.
+
+## Step 14. Two derivatives, two points
+
+If you know the **second** derivative, you integrate twice. Each time a constant appears, so you need two pieces of information.
+
+$$ f''(x)=12x-2,\qquad f'(1)=7,\qquad f(1)=0.\qquad\text{What is }f(2)?
+
+1. $f'(x)=6x^2-2x+C$. $6-2+C=7$, so $C=3$.
+2. $f(x)=2x^3-x^2+3x+D$. $2-1+3+D=0$, so $D=-4$.
+3. $f(2)=16-4+6-4=14$
+
+Find $C$ **before** you integrate the second time. Otherwise it becomes $Cx$ and you have two unknown letters at once.
+
+?? $f''(x)=6$, $f'(0)=-2$, $f(0)=5$. What is $f(x)$?
+=> $f'(x)=6x-2$, $f(x)=3x^2-2x+5$.
+
+## Step 15. Check with small numbers
+
+Two tests for $y=-\frac{1}{3x+1}$ from Step 6:
+
+1. **Does the point fit?** $y(0)=-\frac11=-1$ ✓
+2. **Does the slope fit?** At $x=2$ the rule asks for $3y^2=\frac{3}{49}\approx0.0612$. $y(2)=-0.142857$, $y(2.001)=-\frac{1}{7.003}=-0.142796$. Difference $0.0000612$, divided by $0.001$: $0.0612$ ✓
+
+Both are necessary. A wrong $C$ passes the second test and fails the first. A wrong antiderivative usually fails the second.
+
+?? Someone gets $y=\frac{1}{4-2x}$ for $y'=2y^2$, $y(1)=1$. Which test fails?
+=> $y(1)=\frac12$. The point doesn't fit. Right: $y=\frac{1}{3-2x}$.
+
+## Step 16. Where you meet it: a dose, an outbreak
+
+**A dose from the past.** The amount of a drug follows $\frac{dM}{dt}=-0.3M$. A blood test at $t=2$ hours shows 60 mg. How much was given at $t=0$? With the short formula: $M(t)=60\,e^{-0.3(t-2)}$. At $t=0$: $60\,e^{0.6}\approx109.3$ mg.
+
+@fig dose | Several falling curves from different starting doses. One passes through the point (2, 60) and starts at 109.3.
+
+@anim uc7l6_dose | **Watch it move: find the starting dose.** | The start value changes. The whole curve stretches until it goes through the measured point (2, 60)
+
+**An outbreak.** Cases grow with $\frac{dI}{dt}=0.12\,I$. On day 10 there are 300 cases. When were there 50? $50=300\,e^{0.12(t-10)}$, $\ln\frac16=0.12\,(t-10)$, $t=10-\frac{\ln6}{0.12}\approx10-14.9=-4.9$. About five days before day 0. In this way one looks for the beginning of a wave.
+
+**Machine learning.** A learning rate falls with $\frac{dr}{dt}=-0.05r$ and is $0.01$ at step 0. When is it $0.001$? $e^{-0.05t}=0.1$, so $t=\frac{\ln10}{0.05}\approx46$ steps.
+
+?? The drug again: when will there be 30 mg?
+=> Half of 60. $t=2+\frac{\ln2}{0.3}\approx2+2.31=4.31$ hours.
+
+## Step 17. Five problems from start to finish
+
+**17a.** $f'(x)=6x^2-8x+1$, $f(-1)=4$. $f(2)=$?
+
+$f=2x^3-4x^2+x+C$. $-2-4-1+C=4$, $C=11$. $f(2)=16-16+2+11=13$.
+
+**17b.** $f'(x)=-\frac{10}{x^3}$, $f(1)=2$. $f(5)=$?
+
+$f=\frac{5}{x^2}+C$, $5+C=2$, $C=-3$. $f(5)=0.2-3=-2.8$.
+
+**17c.** $\frac{dy}{dx}=\frac{y^2}{x}$ for $x>0$, $y(1)=-1$. $y(e)=$?
+
+$-\frac1y=\ln x+C$. $1=0+C$. $y=-\frac{1}{\ln x+1}$. $y(e)=-\frac12$.
+
+**17d.** $\frac{dy}{dx}=\frac{x+1}{y}$, $y(0)=-2$. $y(2)=$?
+
+$\frac{y^2}{2}=\frac{x^2}{2}+x+C$, $C=2$. $y=-\sqrt{x^2+2x+4}$. $y(2)=-\sqrt{12}\approx-3.46$.
+
+**17e.** $\frac{dy}{dt}=-0.2\,(y-10)$, $y(0)=50$. When is $y=20$?
+
+$\ln\lvert y-10\rvert=-0.2t+C_1$, $y=10+C\,e^{-0.2t}$, $C=40$. $20=10+40e^{-0.2t}$, $e^{-0.2t}=\frac14$, $t=5\ln4\approx6.93$.
+
+?? 17e: what is $y$ after a very long time?
+=> 10. The exponential goes to 0.
+
+## Step 18. The practice sets
 
 1. **Particular solutions:** $f'$ and one value are given. Integrate, $C$, answer. (Steps 1 to 3)
 2. **Separable equations:** five kinds of questions, all of them in Steps 4 to 7. Read what is asked: the equation, a value of $y$, or a value of $x$ or $t$.
+
+**Eight problems like the ones you will meet.** Cover the answers.
+
+**18a.** $f'(x)=9x^2-2x+5$, $f(1)=10$. $f(-1)=$? ***Answer:*** $f=3x^3-x^2+5x+3$, $f(-1)=-3-1-5+3=-6$.
+
+**18b.** $f'(x)=-8e^x$, $f(2)=5-8e^2$. $f(0)=$? ***Answer:*** $C=5$, $-8+5=-3$.
+
+**18c.** $f'(x)=\frac{12}{x^4}$, $f(2)=1$. $f(1)=$? ***Answer:*** $-\frac{4}{x^3}+C$, $-\frac12+C=1$, $C=\frac32$, $f(1)=-\frac52$.
+
+**18d.** $\frac{dy}{dx}=\frac{e^{2x}}{y}$ through $(0,1)$: $y=e^x$, $y=-e^x$ or $y=e^{2x}$? ***Answer:*** $\frac{y^2}{2}=\frac12e^{2x}+0$, $y=e^x$.
+
+**18e.** $f'(x)=5f(x)$, $f(1)=3$, $f(3)=m\,e^n$. ***Answer:*** $m=3$, $n=10$.
+
+**18f.** $\frac{dy}{dt}=2y$, $y(0)=7$. $t$ when $y=21$? ***Answer:*** $\frac{\ln3}{2}$.
+
+**18g.** $\frac{dy}{dx}=5y^2$, $y(1)=-1$. $y(2)=$? ***Answer:*** $-\frac1y=5x+C$, $C=-4$, $y=-\frac{1}{5x-4}$, $-\frac16$.
+
+**18h.** $(2+\cos y)\frac{dy}{dx}=6x$, $y(1)=0$. $x$ when $y=\pi$? ***Answer:*** $2y+\sin y=3x^2-3$, $2\pi=3x^2-3$, $x=\pm\sqrt{\frac{2\pi+3}{3}}$.
 
 ## Summary
 
@@ -153,6 +360,12 @@ Here $\pm$ is right: it is about two $x$-values with the same height.
 | 3 | solve for $y$, choose the sign with the point |
 | 4 | answer the question |
 | 5 | test: does the point fit? |
+
+- $C$ is only equal to $f(0)$ if the rest is 0 at $x=0$.
+- $f(b)=f(a)+\int_a^bf'$ gives a value without $C$.
+- $f'=kf$ and $f(a)=b$: $f(x)=b\,e^{k(x-a)}$.
+- The solution is the unbroken piece through the point.
+- Is the given number an input or an output?
 
 ## Check yourself
 
@@ -192,19 +405,30 @@ Here $\pm$ is right: it is about two $x$-values with the same height.
 12. $\frac{dy}{dx}=\frac{6x^2}{y}$, $y(0)=4$. What is $y(2)$?
 => $\frac{y^2}{2}=2x^3+8$, $y=\sqrt{4x^3+16}$. $y(2)=\sqrt{48}\approx6.93$
 
-13. **Health.** A drug amount follows $\frac{dM}{dt}=-0.3M$. At $t=2$ hours there are 60 milligrams. How much was there at the start?
+13. $f''(x)=6x$, $f'(0)=1$, $f(0)=2$. What is $f(2)$?
+=> $f'=3x^2+1$, $f=x^3+x+2$. $f(2)=12$.
+
+14. **Health.** A drug amount follows $\frac{dM}{dt}=-0.3M$. At $t=2$ hours there are 60 milligrams. How much was there at the start?
 => $M=60e^{-0.3(t-2)}$. $M(0)=60e^{0.6}\approx109.3$ milligrams
 
-14. **Machine learning.** A loss follows $\frac{dL}{dt}=-L^2$ and starts at $L(0)=2$. When has it fallen to $0.1$?
+15. **Machine learning.** A loss follows $\frac{dL}{dt}=-L^2$ and starts at $L(0)=2$. When has it fallen to $0.1$?
 => $-\frac1L=-t+C$, $C=-\frac12$, so $\frac1L=t+\frac12$. $10=t+\frac12$, so $t=9.5$
 
-15. **Choose all that apply.** Which statements are true for the solution of $\frac{dy}{dx}=\frac xy$ through $(4,5)$? (A) $C$ is 9 in $y^2=x^2+C$ (B) $y=\pm\sqrt{x^2+9}$ (C) $y=\sqrt{x^2+9}$ (D) $y(0)=3$ (E) $y(0)=-3$
+16. **Choose all that apply.** Which statements are true for the solution of $\frac{dy}{dx}=\frac xy$ through $(4,5)$? (A) $C$ is 9 in $y^2=x^2+C$ (B) $y=\pm\sqrt{x^2+9}$ (C) $y=\sqrt{x^2+9}$ (D) $y(0)=3$ (E) $y(0)=-3$
 => A, C and D. The point has a positive height, so only the plus sign.
 
-16. **Find the mistake.** “$f'(x)=6x$, $f(1)=5$, asked $f(3)$. $f(x)=3x^2+C$. $5=27+C$, so $C=-22$.”
+17. **Find the mistake.** “$f'(x)=6x$, $f(1)=5$, asked $f(3)$. $f(x)=3x^2+C$. $5=27+C$, so $C=-22$.”
 => The 5 belongs to $x=1$, not to $x=3$. $5=3+C$, $C=2$, $f(3)=29$.
 
-17. **Mixed review (unit 7, lesson 5).** Is $\frac{dy}{dx}=xy^2+4y^2$ separable?
+18. The solution of $\frac{dy}{dx}=2y^2$ through $(0,1)$ is $y=\frac{1}{1-2x}$. For which $x$ is it valid?
+=> The gap is at $x=\frac12$, the point lies to the left: $x<\frac12$.
+
+19. $f'(x)=\sqrt x$ and $f(1)=2$. Find $f(4)$ with the area.
+=> $2+\left[\frac23x^{3/2}\right]_1^4=2+\frac{16}{3}-\frac23=\frac{20}{3}$.
+
+20. **Mixed review (unit 7, lesson 5).** Is $\frac{dy}{dx}=xy^2+4y^2$ separable?
 => Yes: $y^2(x+4)$.
 
 **Ready for the practice sets?** You need one habit: calculate $C$ as soon as it appears.
+
+**Next: lesson 7.7.** The most important equation of all, $y'=ky$: growth and decay, doubling time and half-life.

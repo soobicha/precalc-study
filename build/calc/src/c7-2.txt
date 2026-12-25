@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **a function is a solution if the left sid
 
 @fig scale | Two boxes. Left: differentiate y. Right: put y into the rule. Below stands the question: the same for every x?
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Read {scale} like a pair of scales. On the left pan you put the derivative of your candidate. On the right pan you put what the rule makes of your candidate. If the pans agree for every $x$, the candidate is a solution. Nothing is solved here. You only differentiate and put in.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) What is the derivative of $2e^{x^3}$?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **a function is a solution if the left sid
 
 (d) Multiply out: $4x-2(2x-1)$.
 
-=> All four answers, with the place to look if one was hard:
+(e) Is $2x=x^2$ true?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $2e^{x^3}\cdot3x^2=6x^2e^{x^3}$. Chain rule, lesson 3.1.
 => (b) $\frac{2x}{2\sqrt{x^2+9}}=\frac{x}{\sqrt{x^2+9}}$. Lesson 3.1.
 => (c) $15x^2$. One $x$ cancels, because $x^3$ is a factor.
 => (d) $4x-4x+2=2$. The minus also belongs to the $-1$.
+=> (e) Only for $x=0$ and $x=2$. It is an equation for a number, not a statement about every $x$. Step 3 is about exactly this difference.
 
 ## Step 1. Two sides, two calculations
 
@@ -52,7 +57,42 @@ At every point the rule names a slope. At every point the curve has a slope. For
 ?? The rule is $\frac{dy}{dx}=\frac{2y}{x}$. Which slope does it ask for at the point $(2,3)$?
 => $\frac{2\cdot3}{2}=3$.
 
-## Step 3. A line
+## Step 3. “I got $x=3$” is not a solution
+
+Take the rule $f'(x)=f(x)-2x$ and the candidate $f(x)=3x$.
+
+- Left: $f'(x)=3$
+- Right: $f(x)-2x=3x-2x=x$
+
+So the test asks: is $3=x$? It is tempting to write “$x=3$, solved”. But we are not looking for an $x$. We ask if the two sides are the same **for every** $x$. They are the same only at one place, $x=3$. So $f(x)=3x$ is **not** a solution.
+
+Now the candidate $f(x)=2x+2$:
+
+- Left: $f'(x)=2$
+- Right: $f(x)-2x=2x+2-2x=2$
+
+The $x$ has canceled, and $2=2$ is true whatever $x$ is. So yes.
+
+And one more, $f(x)=e^x+2x+2$:
+
+- Left: $e^x+2$
+- Right: $e^x+2x+2-2x=e^x+2$
+
+Also yes. One rule can have several solutions.
+
+@fig three | Three panels, one per candidate. Left side blue, right side orange dashed. In the first the lines cross once. In the second and third they lie on top of each other.
+
+| The last line of your test | What it means |
+| --- | --- |
+| $2=2$ | true for every $x$: a solution |
+| $e^x+2=e^x+2$ | true for every $x$: a solution |
+| $3=x$ | true at one place only: not a solution |
+| $4=16$ | never true: not a solution |
+
+?? You test a candidate and get $x^2=4$ at the end. Is it a solution?
+=> No. This is true only for $x=2$ and $x=-2$.
+
+## Step 4. A line, and why parentheses matter
 
 $$ y'=4x-2y\qquad\text{Is }y=2x-1\text{ a solution?}
 
@@ -66,7 +106,40 @@ The $x$ drops out, 2 is left on both sides. Yes.
 ?? $y'=x+2y$. Is $y=-\frac12x-\frac14$ a solution?
 => Left: $-\frac12$. Right: $x+2\left(-\frac12x-\frac14\right)=x-x-\frac12=-\frac12$. Yes.
 
-## Step 4. Exponential functions: look closely at the exponent
+## Step 5. A line with fractions
+
+The practice set likes candidates with fractions. The method stays the same. Rule: $y'=6x+2y+1$. Candidate: $y=-3x-2$.
+
+- Left: $-3$
+- Right: $6x+2(-3x-2)+1=6x-6x-4+1=-3$ ✓
+
+Now one with fractions. Rule: $y'=x-3y$. Candidate: $y=\frac13x-\frac19$.
+
+- Left: $\frac13$
+- Right: $x-3\left(\frac13x-\frac19\right)=x-x+\frac39=\frac13$ ✓
+
+Two things have to happen on the right. The $x$ parts must cancel, and the rest must be equal to the slope. If the $x$ parts do not cancel, you can stop: the answer is no, because on the left there is no $x$.
+
+@anim uc7l2_tilt | **Watch it move: only one line fits.** | The rule is y' = x − 3y. The line turns and shifts. The left side and the right side are drawn as two graphs. At slope 1/3 and start −1/9 they lie on top of each other
+
+?? $y'=x-3y$. Is $y=\frac13x+\frac19$ a solution?
+=> Left $\frac13$. Right: $x-x-\frac13=-\frac13$. No. One sign makes the difference.
+
+## Step 6. Powers: a factor is allowed
+
+Go back to $\frac{dy}{dx}=\frac{3y}{x}$. Which powers are solutions? Take $y=c\,x^n$ with two open numbers.
+
+- Left: $c\,n\,x^{n-1}$
+- Right: $\frac{3\,c\,x^n}{x}=3\,c\,x^{n-1}$
+
+The same for every $x$ if $n=3$. $c$ cancels, so it can be any number. So $x^3$, $5x^3$, $-7x^3$ and $\frac12x^3$ are all solutions, but $x^2$ and $x^4$ are not. In general: **the number in front of $\frac yx$ is the exponent.**
+
+What about $x^3+1$? Left: $3x^2$. Right: $\frac{3(x^3+1)}{x}=3x^2+\frac3x$. An extra $\frac3x$ is left. No.
+
+?? Which power solves $y'=\frac{6y}{x}$? Is $-4x^6$ a solution too?
+=> $x^6$, and yes, with every factor: left $-24x^5$, right $\frac{6\cdot(-4x^6)}{x}=-24x^5$.
+
+## Step 7. Exponential functions: look closely at the exponent
 
 The equation is $y'=3y$, “the slope is three times the height”.
 
@@ -84,7 +157,7 @@ Rows 2 to 4 look like the right one. Only the calculation shows the difference.
 ?? Is $y=e^{5x}-4$ a solution of $y'=5y+20$?
 => Left: $5e^{5x}$. Right: $5(e^{5x}-4)+20=5e^{5x}-20+20=5e^{5x}$. Yes. Here the $+20$ repairs it.
 
-## Step 5. Roots: write $y$ back in
+## Step 8. Roots: write $y$ back in
 
 $$ \frac{dy}{dx}=\frac xy\qquad\text{Is }y=\sqrt{x^2+9}\text{ a solution?}
 
@@ -98,7 +171,16 @@ And $y=\sqrt{x+9}$? Left: $\frac{1}{2\sqrt{x+9}}$. Right: $\frac{x}{\sqrt{x+9}}$
 ?? Is $y=\sqrt{x^2-1}$ a solution of $\frac{dy}{dx}=\frac xy$?
 => Left: $\frac{2x}{2\sqrt{x^2-1}}=\frac{x}{\sqrt{x^2-1}}$. That is $\frac xy$. Yes.
 
-## Step 6. “For every $x$” is the important part
+**With a minus.** $\frac{dy}{dx}=-\frac xy$ belongs to circles. $y=\sqrt{49-x^2}$: left $\frac{-2x}{2\sqrt{49-x^2}}=-\frac{x}{\sqrt{49-x^2}}$, and that is $-\frac xy$. Yes. But $y=\sqrt{49-x}$ has the derivative $\frac{-1}{2\sqrt{49-x}}$. The numerator is $-\frac12$, not $-x$. No.
+
+@fig circle | The upper half circle with radius 7. At the point (4.2, 5.6) the radius goes up with slope 4/3 and the tangent goes down with slope −3/4, which is −x/y.
+
+{circle} shows why it fits. The radius to the point $(x,y)$ has the slope $\frac yx$. The tangent of a circle stands at a right angle to the radius, so its slope is $-\frac xy$. That is the rule.
+
+?? At $(4.2,\,5.6)$: which slope does the rule $-\frac xy$ give?
+=> $-\frac{4.2}{5.6}=-0.75$. The curve goes down there.
+
+## Step 9. “For every $x$” is the important part
 
 $$ y'=y+1\qquad\text{Is }y=x^2\text{ a solution?}
 
@@ -117,7 +199,27 @@ So one number can be used to say **no** quickly. For a **yes** you need the lett
 ?? $y'=x\cdot y$ and $y=x^2$. Test $x=1$.
 => Left: 2. Right: $1\cdot1=1$. Different. So it is not a solution.
 
-## Step 7. Whole families, and second derivatives
+## Step 10. The fast “no”: one number
+
+Because one difference is enough for “no”, you can test with a number before you do any algebra. Choose one that is easy but not too special.
+
+Rule $y'=5y$, candidate $y=2e^{x^5}$. The derivative is $10x^4e^{x^5}$. Try $x=1$: left $10e$, right $10e$. The same! Is it a solution? Try $x=0$: left 0, right $5\cdot2=10$. Different. No.
+
+So $x=1$ was a bad choice here, because every power of 1 is 1. Good test numbers are 2 or $-1$. The number 0 is good if you don't divide by $x$.
+
+| Number | Good for | Careful |
+| --- | --- | --- |
+| 0 | exponentials, sums | not with $\frac1x$; hides terms with $x$ |
+| 1 | quick look | hides exponents, $1^3=1^5$ |
+| 2 | nearly always | a little more to calculate |
+| $-1$ | signs | not under some roots |
+
+?? Rule $y'=2xy$, candidate $y=e^{x^3}$. Which of 0, 1, 2 show the difference?
+=> Left $3x^2e^{x^3}$, right $2xe^{x^3}$. At 0 both are 0. At 1: 3 against 2, different. At 2: 12 against 4, different.
+
+## Step 11. Whole families
+
+A family is a formula with a constant $C$. The test is the same, and $C$ stays a letter.
 
 **With a constant $C$.** Is $y=Ce^x+2$ a solution of $y'=y-2$ for every $C$? Left: $Ce^x$. Right: $Ce^x+2-2=Ce^x$. Yes, whatever $C$ is. This is called the **general solution**. One fixed $C$ gives a **particular solution**.
 
@@ -125,18 +227,105 @@ So one number can be used to say **no** quickly. For a **yes** you need the lett
 
 @anim uc7l2_family | **Watch it move: C changes, the equation stays true.** | C goes from 1.5 down to minus 1. Each curve on the way is a solution. At one height all curves have the same slope
 
+If you know a point too, test it separately. “$y=3e^x+2$, rule $y'=y-2$, start $y(0)=5$”: the rule is fine, and $y(0)=3+2=5$ is fine. With $y(0)=4$ the rule would be fine, but the start would not. Then it is a solution of the equation, but not **the** one that was asked for.
+
+?? Is $y=x^2+Cx$ a solution of $y'=\frac yx+x$ for every $C$?
+=> Left $2x+C$. Right $\frac{x^2+Cx}{x}+x=x+C+x=2x+C$. Yes.
+
+## Step 12. Second derivatives
+
 **With a second derivative.** Is $y=\sin(3x)$ a solution of $y''=-9y$? $y'=3\cos(3x)$, $y''=-9\sin(3x)$. Right side: $-9\sin(3x)$. Yes.
 
 ?? Is $y=\sin(3x)+1$ also a solution of $y''=-9y$?
 => Left: $-9\sin(3x)$. Right: $-9\sin(3x)-9$. No.
 
-## Step 8. The practice set
+Prepare all the derivatives first, in a column. Example: is $y=e^{-x}+2e^{4x}$ a solution of $y''-3y'-4y=0$?
+
+- $y=e^{-x}+2e^{4x}$
+- $y'=-e^{-x}+8e^{4x}$
+- $y''=e^{-x}+32e^{4x}$
+
+Now collect the $e^{-x}$: $1+3-4=0$. Collect the $e^{4x}$: $32-24-8=0$. Everything cancels. Yes.
+
+!! Collect, don't mix. | $e^{-x}$ and $e^{4x}$ are different functions. Add only the numbers in front of the same one, like apples and pears.
+
+?? Is $y=e^{2x}$ a solution of the same equation?
+=> $4-6-4=-6$. Not 0. No.
+
+## Step 13. Finding a number that makes it fit
+
+Sometimes the shape is given and a number is open. Do the test with the letter and solve for the letter.
+
+**Slope open.** For which $a$ is $y=ax$ a solution of $y'=\frac{5y}{x}-8$? Left $a$. Right $5a-8$. $a=5a-8$, so $a=2$.
+
+**Exponent open.** For which $k$ is $y=e^{kx}$ a solution of $y''+y'-6y=0$? $k^2e^{kx}+k\,e^{kx}-6e^{kx}=0$. Divide by $e^{kx}$, which is never 0: $k^2+k-6=0$, $(k+3)(k-2)=0$. So $k=-3$ or $k=2$.
+
+**Two numbers open.** For which $a$ and $b$ is $y=ax+b$ a solution of $y'=4x-y$? Left $a$. Right $4x-ax-b=(4-a)x-b$. There is no $x$ on the left, so $4-a=0$, $a=4$. Then $4=-b$, so $b=-4$. $y=4x-4$.
+
+This is a real method. You guess the shape, put it in and let the equation tell you the numbers.
+
+?? For which $a$ and $b$ does $y=ax+b$ solve $y'=6x-3y$?
+=> $a=(6-3a)x-3b$: $a=2$, $b=-\frac23$.
+
+## Step 14. Check with small numbers
+
+No derivative at hand, or not sure of it? Two heights close together give the slope. Is $y=\sqrt{x^2+9}$ a solution of $y'=\frac xy$? At $x=4$: $y=5$, and the rule asks for $\frac45=0.8$.
+
+$y(4.01)=\sqrt{25.0801}\approx5.00800$. The slope is about $\frac{5.00800-5}{0.01}=0.800$ ✓
+
+This is how computers test a solution: they go through many points and look at the largest difference between the two sides. The difference is called the **residual**. In machine learning a neural network can even be trained to be a solution, by making the residual small everywhere.
+
+?? Rule $y'=2y$, candidate $y=x^2$, at $x=1$: what is the residual (left minus right)? And at $x=3$?
+=> $2-2=0$ and $6-18=-12$. One zero is not enough.
+
+## Step 15. Five problems from start to finish
+
+**15a.** $y'=7y$, candidate $y=-4e^{7x}$.
+
+Left $-28e^{7x}$. Right $7\cdot(-4e^{7x})=-28e^{7x}$. **Yes.**
+
+**15b.** $y'=2y-6x+1$, candidate $y=3x+1$.
+
+Left 3. Right $2(3x+1)-6x+1=6x+2-6x+1=3$. **Yes.**
+
+**15c.** $\frac{dy}{dx}=\frac{x}{y}$, candidate $y=\sqrt{x^2+C}$, for every $C$ (where the root exists).
+
+Left $\frac{2x}{2\sqrt{x^2+C}}=\frac{x}{\sqrt{x^2+C}}$. Right the same. **Yes**, a family.
+
+**15d.** $y'=-y^2$, candidate $y=\frac{1}{x}+1$.
+
+Left $-\frac1{x^2}$. Right $-\left(\frac1x+1\right)^2=-\frac1{x^2}-\frac2x-1$. **No.** Don't forget the middle term of the square.
+
+**15e.** **Health.** After a dose of 200 mg the amount in the body is said to be $A(t)=200e^{-0.15t}$. The rule is “15% of the present amount leave per hour”. Does it fit, and is the start right?
+
+Left $A'=-30e^{-0.15t}$. Right $-0.15\cdot200e^{-0.15t}=-30e^{-0.15t}$ ✓ Start: $A(0)=200$ ✓ **Yes, both.**
+
+?? 15d with the candidate $y=\frac{1}{x+1}$?
+=> Left $-\frac{1}{(x+1)^2}$. Right $-\frac{1}{(x+1)^2}$. Yes. The 1 inside fits, the 1 outside doesn't.
+
+## Step 16. The practice set
 
 Every question is “yes or no”. Three lines are enough:
 
 1. Left: calculate $y'$.
 2. Right: put in $y$, in parentheses, and simplify.
 3. Compare. If you want to be quick, first put in one simple number such as $x=1$. If the sides differ, the answer is no.
+
+**Six problems like the ones you will meet.** Cover the answers.
+
+**16a.** $y'=3x-y+5$, $y=3x+2$. ***Answer:*** left 3, right $3x-3x-2+5=3$. Yes.
+
+**16b.** $y'=8y$, $y=e^{x^8}$. ***Answer:*** left $8x^7e^{x^8}$, right $8e^{x^8}$. No.
+
+**16c.** $\frac{dy}{dx}=\frac{2y}{x}$, $y=-9x^2$. ***Answer:*** left $-18x$, right $\frac{-18x^2}{x}=-18x$. Yes.
+
+**16d.** $\frac{dy}{dx}=-\frac xy$, $y=\sqrt{6-x^2}$. ***Answer:*** left $-\frac{x}{\sqrt{6-x^2}}$, right the same. Yes.
+
+**16e.** $y'=4x+2y$, $y=-2x+1$. ***Answer:*** left $-2$, right $4x-4x+2=2$. No.
+
+**16f.** $y'=\frac{y}{x}+x$, $y=x^2+x$. ***Answer:*** left $2x+1$, right $x+1+x=2x+1$. Yes.
+
+@fig flowchart | A flow chart: differentiate, put in with parentheses, simplify. Same for every x: yes. Different at one x: no. Not sure: try x = 2.
 
 ## Summary
 
@@ -148,13 +337,19 @@ Every question is “yes or no”. Three lines are enough:
 | same at one $x$ | not enough |
 | different at one $x$ | enough for “no” |
 
+- Work on both sides separately. Never move anything across the equals sign.
+- $3=x$ at the end means no. $2=2$ means yes.
+- Good test numbers are 2 and $-1$. The number 1 hides exponents.
+- An open number in the candidate? Test with the letter, then solve for it.
+- A start value is a second, separate test.
+
 ## Check yourself
 
-1. Is $y=x^4$ a solution of $y'=\frac{4y}{x}$?
-=> Left $4x^3$, right $\frac{4x^4}{x}=4x^3$. Yes.
+1. Is $y=x^7$ a solution of $y'=\frac{7y}{x}$?
+=> Left $7x^6$, right $\frac{7x^7}{x}=7x^6$. Yes.
 
-2. Is $y=4x$ a solution of $y'=\frac{4y}{x}$?
-=> Left 4, right 16. No.
+2. Is $y=7x$ a solution of $y'=\frac{7y}{x}$?
+=> Left 7, right 49. No.
 
 3. Is $y=3x+2$ a solution of $y'=y-3x+1$?
 => Left 3, right $(3x+2)-3x+1=3$. Yes.
@@ -180,25 +375,39 @@ Every question is “yes or no”. Three lines are enough:
 10. Is $y=x\,e^x$ a solution of $y'=y+e^x$?
 => Product rule: $e^x+xe^x$. Right: $xe^x+e^x$. Yes.
 
-11. For which $k$ is $y=e^{kx}$ a solution of $y''=16y$?
+11. You test a candidate and the last line is $5=2x+1$. What do you answer?
+=> Not a solution. The line is true only at $x=2$.
+
+12. For which $k$ is $y=e^{kx}$ a solution of $y''=16y$?
 => $k^2e^{kx}=16e^{kx}$, so $k=4$ or $k=-4$.
 
-12. For which $a$ is $y=ax$ a solution of $y'=\frac{2y}{x}-3$?
+13. For which $a$ is $y=ax$ a solution of $y'=\frac{2y}{x}-3$?
 => Left $a$, right $2a-3$. So $a=3$.
 
-13. **Health.** A drug is given by a drip at a steady rate. The amount follows $M'=6-0.2M$. Is $M=30-30e^{-0.2t}$ a solution?
+14. For which $a$ and $b$ is $y=ax+b$ a solution of $y'=y-5x$?
+=> $a=(a-5)x+b$. So $a=5$ and $b=5$: $y=5x+5$.
+
+15. Is $y=Cx^2-1$ a solution of $y'=\frac{2(y+1)}{x}$ for every $C$?
+=> Left $2Cx$. Right $\frac{2\,Cx^2}{x}=2Cx$. Yes.
+
+16. **Health.** A drug is given by a drip at a steady rate. The amount follows $M'=6-0.2M$. Is $M=30-30e^{-0.2t}$ a solution?
 => Left: $6e^{-0.2t}$. Right: $6-0.2(30-30e^{-0.2t})=6-6+6e^{-0.2t}=6e^{-0.2t}$. Yes. It starts at 0 and approaches 30.
 
-14. **Machine learning.** The sigmoid $\sigma(x)=\frac{1}{1+e^{-x}}$ satisfies $\sigma'=\sigma(1-\sigma)$. Check it at $x=0$. Is this already a proof?
+17. **Machine learning.** The sigmoid $\sigma(x)=\frac{1}{1+e^{-x}}$ satisfies $\sigma'=\sigma(1-\sigma)$. Check it at $x=0$. Is this already a proof?
 => $\sigma(0)=\frac12$ and $\sigma'(0)=\frac{e^0}{(1+e^0)^2}=\frac14$. Right: $\frac12\cdot\frac12=\frac14$. It fits, but one point is no proof. (It is true for every $x$.)
 
-15. **Choose all that apply.** Which functions are solutions of $y'=2y$? (A) $e^{2x}$ (B) $-5e^{2x}$ (C) $e^{2x}+5$ (D) $0$ (E) $e^{2x+1}$
+18. **Choose all that apply.** Which functions are solutions of $y'=2y$? (A) $e^{2x}$ (B) $-5e^{2x}$ (C) $e^{2x}+5$ (D) $0$ (E) $e^{2x+1}$
 => A, B, D and E. In D both sides are 0. E is $e\cdot e^{2x}$. In C the right side has an extra 10.
 
-16. **Find the mistake.** “Is $y=x+3$ a solution of $y'=2x-2y+7$? Right side: $2x-2x+3+7=10$. Left side: 1. No.”
+19. **Find the mistake.** “Is $y=x+3$ a solution of $y'=2x-2y+7$? Right side: $2x-2x+3+7=10$. Left side: 1. No.”
 => The parentheses are missing: $2x-2(x+3)+7=2x-2x-6+7=1$. Both sides are 1. It is a solution.
 
-17. **Mixed review (unit 6, lesson 10).** Calculate $\int\left(6x^2-\frac{4}{x^3}\right)dx$.
+20. Is $y=\cos(2x)-\sin(2x)$ a solution of $y''+4y=0$?
+=> $y''=-4\cos(2x)+4\sin(2x)=-4y$. Yes.
+
+21. **Mixed review (unit 6, lesson 10).** Calculate $\int\left(6x^2-\frac{4}{x^3}\right)dx$.
 => $2x^3+\frac{2}{x^2}+C$, because $\int-4x^{-3}dx=\frac{-4x^{-2}}{-2}=2x^{-2}$.
 
 **Ready for the practice set?** You need two separate calculations and parentheses.
+
+**Next: lesson 7.3.** The slopes that a rule asks for, drawn at many points: slope fields. You will see all solutions at once without a formula.

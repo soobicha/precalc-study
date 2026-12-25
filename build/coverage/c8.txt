@@ -1,0 +1,21 @@
+# Calculus 1, unit 8: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c8-1
+read: every word, 2026-12-25
+V1 Calculating average value over a closed interval = S2 rectangle, same area, rebuild the formula; S2 trapezoid, average width; S2 divided by width; S3 too much
+V2 Calculating average value of function over interval = S4 width, area, divide; S4 lowest height, highest; S2 rebuild; S8 reached somewhere
+V3 Exploring the mean value theorem for integrals = S10 slopes, heights; S10 fundamental theorem, divide both sides; S8 continuous, at least one; S10 tangent; S9 how many
+P1 Average value of a function = S6 width, sine is odd; S6 cosine is even; S18 last division
+# # added: estimating facts, average of parts below the axis with a running average, a function that jumps over its average, both mean value theorems side by side, average from a graph and a table, backward questions, putting two averages together, checks with a few heights, AUC, expected value, batches, five problems from start to finish, six practice problems
+
+@c8-2
+read: every word, 2026-12-25
+V1 Solving motion problems with integrals: displacement vs. distance = S2 displacement, distance traveled, vector; S3 triangle, area, meters; S4 integrate the speed, absolute value; S3 the integral of a rate is a change
+V2 Analyzing motion problems: position = S6 position, start plus change, known; S9 moment, velocity; S6 lower bound; S9 units
+V3 Analyzing motion problems: total distance traveled = S4 inside, never; S8 trap, not needed; S9 how much the velocity has changed
+P1 Motion problems (with definite integrals) = S2 speed, velocity; S5 graph, areas; S8 which expression, asked; S7 back at the start
+P2 Analyzing motion problems (integral calculus) = S8 displacement, change of the position; S8 total distance; S8 position at the time; S5 from a graph
+V4 Working an example: motion problems (with definite integrals) = S1 differentiate, integrate; S10 acceleration, first constant at once; S10 two unknown numbers
+P3 Motion problems (with integrals) = S18 how far; S18 position; S18 $a(t)=4$; S13 zeros, pieces
+V5 Finding the average acceleration over interval = S12 average acceleration, only the position is given; S12 differentiate once; S12 differentiate twice, average value
+# # added: five words with units and signs, area as a triangle, velocity graph with three questions, farthest point and return, meaning of the wrong choices, ball from a roof, several turning points, the same questions for a tank and a ward, five one-second steps, step counter, errors of a model, five problems from start to finish, eight practice problems

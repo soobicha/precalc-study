@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **power up, then divide by the new power.*
 
 @fig machine | Two arrows. Down: differentiate, multiply by the power, lower the power by 1. Up: integrate, raise the power by 1, divide by the new power.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+{machine} is the plan for the whole lesson. Going **down** you differentiate: first multiply by the power, then lower the power. Going **up** you integrate. You undo the last thing first, like taking off your shoes before your socks. So first the power goes up, then you divide. If you keep this order, you will not mix up the two rules.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Differentiate $x^5$.
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **power up, then divide by the new power.*
 
 (d) What is $\frac{1}{\,5/3\,}$?
 
-=> All four answers, with the place to look if one was hard:
+(e) Multiply out: $(x-3)(x+2)$.
+
+=> All five answers, with the place to look if one was hard:
 => (a) $5x^4$. Lesson 2.6.
-=> (b) $x^{-4}$. Lesson 2.6.
+=> (b) $x^{-4}$. Lesson 2.6. The power moves up from the bottom and gets a minus.
 => (c) $x^{2/3}$. The root goes down, the power stays up.
 => (d) $\frac35$. Dividing by a fraction: multiply by the flipped one.
+=> (e) $x^2+2x-3x-6=x^2-x-6$. Four products, then collect.
 
 ## Step 1. Find it by undoing
 
@@ -38,12 +43,35 @@ $$ \int x^n\,dx=\frac{x^{n+1}}{n+1}+C\qquad(n\neq-1)
 
 @fig square | The unit square with the curves x, x² and x³. The areas below them are one half, one third and one fourth.
 
+You can also read the rule as a row. Each function is the derivative of the one below it:
+
+| $f(x)$ | $1$ | $x$ | $x^2$ | $x^3$ | $x^4$ |
+| --- | --- | --- | --- | --- | --- |
+| antiderivative | $x$ | $\frac{x^2}{2}$ | $\frac{x^3}{3}$ | $\frac{x^4}{4}$ | $\frac{x^5}{5}$ |
+
 !! the new power, not the old one. | $\int x^4\,dx$ is $\frac{x^5}{5}$, not $\frac{x^5}{4}$. First raise, then divide. Say it aloud: “up, then divide by what I now see”.
 
 ?? $\int x^9\,dx$?
 => $\frac{x^{10}}{10}+C$.
 
-## Step 2. The unit square shows it
+## Step 2. Why it works for every power
+
+Check the rule once with letters. Then you never have to doubt it again. Differentiate $\frac{x^{n+1}}{n+1}+C$:
+
+1. The power is $n+1$. It comes to the front: $\frac{(n+1)\,x^{?}}{n+1}$.
+2. The power goes down by 1: $n+1-1=n$.
+3. $n+1$ on top and $n+1$ at the bottom cancel. The $C$ gives 0.
+
+$$ \frac{d}{dx}\left(\frac{x^{n+1}}{n+1}+C\right)=\frac{(n+1)\,x^n}{n+1}+0=x^n
+
+So $\frac{x^{n+1}}{n+1}+C$ is an antiderivative of $x^n$. Did we use that $n$ is a whole number? No. The power rule for derivatives holds for all powers, so the new rule does too: negative ones, fractions, even $\pi$.
+
+**But one number is forbidden.** For $n=-1$ the bottom would be $-1+1=0$. Step 6 looks at this gap.
+
+?? $\int x^{\pi}\,dx$?
+=> $\frac{x^{\pi+1}}{\pi+1}+C$. $\pi$ is just a number here.
+
+## Step 3. The unit square shows it
 
 Under $x^n$ from 0 to 1 the area is $\frac{1^{n+1}}{n+1}-0=\frac{1}{n+1}$. So $\frac12$ under $x$, $\frac13$ under $x^2$, $\frac14$ under $x^3$. For $x$ you see it at once: half of the square.
 
@@ -52,7 +80,22 @@ Under $x^n$ from 0 to 1 the area is $\frac{1^{n+1}}{n+1}-0=\frac{1}{n+1}$. So $\
 ?? How large is the area under $x^{19}$ from 0 to 1?
 => $\frac{1}{20}$.
 
-## Step 3. Negative powers
+## Step 4. A real area with the rule
+
+Together with lesson 6.9 you can now find exact areas under curves.
+
+$$ \int_1^3x^2\,dx=\left[\frac{x^3}{3}\right]_1^3=\frac{27}{3}-\frac13=\frac{26}{3}\approx8.67
+
+Is that a sensible number? Estimate with two rectangles of width 1 and the heights in the middle: $1.5^2+2.5^2=2.25+6.25=8.5$. Close.
+
+In a definite integral you can leave out the $C$. It would cancel.
+
+!! Put the number into the whole expression. | $\left[\frac{x^3}{3}\right]$ at 3 is $\frac{3^3}{3}=9$, not $3^3=27$. The division by 3 belongs to it.
+
+?? $\int_0^2x^3\,dx$?
+=> $\left[\frac{x^4}{4}\right]_0^2=\frac{16}{4}-0=4$.
+
+## Step 5. Negative powers
 
 The rule stays the same. Only the arithmetic needs care: **up** from $-4$ is $-3$.
 
@@ -62,12 +105,31 @@ $$ \int\frac{1}{x^4}\,dx=\int x^{-4}\,dx=\frac{x^{-3}}{-3}+C=-\frac{1}{3x^3}+C
 
 !! up means towards the right. | $-4+1=-3$, not $-5$. $-5$ is what you get when you differentiate.
 
-**The one exception: $n=-1$.** The rule would give $\frac{x^0}{0}$. You can't divide by 0. $\int\frac1x\,dx$ comes in the next lesson.
+After integrating, bring the power back under the fraction line: $x^{-3}=\frac{1}{x^3}$. The factor $-\frac13$ stays outside. It does not go under the power.
+
+**One with a number in front.** $\int\frac{10}{x^6}\,dx=\int10x^{-6}\,dx=10\cdot\frac{x^{-5}}{-5}+C=-2x^{-5}+C=-\frac{2}{x^5}+C$.
+
+**Does the sign make sense?** $\frac{1}{x^4}$ is positive. So its antiderivative must rise. $-\frac{1}{3x^3}$ rises for $x>0$: from $-0.33$ at 1 to $-0.04$ at 2. Right. The minus is needed.
 
 ?? $\int x^{-6}\,dx$?
 => $\frac{x^{-5}}{-5}+C=-\frac{1}{5x^5}+C$.
 
-## Step 4. Fractions as powers
+## Step 6. The gap at $n=-1$
+
+The rule gives $\frac{x^0}{0}$, and dividing by 0 has no meaning. Does that mean that the area under $\frac1x$ doesn't exist? No. Look at the area from 1 to 2 for powers close to $-1$:
+
+| $n$ | $-1.1$ | $-1.01$ | $-1$ | $-0.99$ | $-0.9$ |
+| --- | --- | --- | --- | --- | --- |
+| $\int_1^2x^n\,dx=\frac{2^{n+1}-1}{n+1}$ | 0.670 | 0.691 | ? | 0.696 | 0.718 |
+
+@fig gap | The area from 1 to 2 under x to the n, drawn over n from −3 to 1. It is a smooth rising curve with a hole at n = −1. The hole is at the height 0.693.
+
+The curve in {gap} has a hole, but the numbers left and right of it fit together. The missing value is about 0.693. The area exists. Only this *formula* can't give it. In the next lesson you will see which function fills the gap. (You know it from lesson 2.7: which function has the derivative $\frac1x$?)
+
+?? For which of these does the power rule fail: $x^{-2}$, $\frac1x$, $\frac{1}{\sqrt x}$, $x^0$?
+=> Only $\frac1x=x^{-1}$. The others have the powers $-2$, $-\frac12$ and 0.
+
+## Step 7. Fractions as powers
 
 $$ \int x^{2/3}\,dx=\frac{x^{5/3}}{5/3}+C=\frac35x^{5/3}+C
 
@@ -76,14 +138,25 @@ $$ \int x^{2/3}\,dx=\frac{x^{5/3}}{5/3}+C=\frac35x^{5/3}+C
 
 So the new power stands upside down in front.
 
+@fig flip | The three moves for the fourth root of x to the third: write x to the 3/4, go up to 7/4, turn the fraction over to 4/7 in front.
+
+{flip} shows the moves with another power. Adding 1 to a fraction is easy if you write 1 with the same bottom: $\frac34+\frac44=\frac74$. In short: **the bottom stays, the top becomes top plus bottom.**
+
+| $n$ | $-\frac12$ | $\frac12$ | $\frac25$ | $\frac32$ | $-\frac53$ |
+| --- | --- | --- | --- | --- | --- |
+| $n+1$ | $\frac12$ | $\frac32$ | $\frac75$ | $\frac52$ | $-\frac23$ |
+| in front | 2 | $\frac23$ | $\frac57$ | $\frac25$ | $-\frac32$ |
+
 @anim uc6l10_steps | **Watch it move: two steps for three powers.** | The powers 4, −4 and 2/3 are raised by 1, and then the new power goes under the fraction line
 
 ?? $\int x^{3/4}\,dx$?
 => $\frac{x^{7/4}}{7/4}+C=\frac47x^{7/4}+C$.
 
-## Step 5. Sums and numbers in front
+## Step 8. Sums and numbers in front
 
-As with areas: numbers go to the front, sums are integrated one by one.
+$$ \int\bigl(f(x)+g(x)\bigr)dx=\int f(x)\,dx+\int g(x)\,dx\qquad\int k\,f(x)\,dx=k\int f(x)\,dx
+
+**Why may you do this?** Differentiate the right sides. The derivative of a sum is the sum of the derivatives, so the first right side gives $f(x)+g(x)$. A number in front stays, so the second gives $k\,f(x)$. That is exactly what stands inside on the left. Both rules are the old rules for derivatives, read backward.
 
 $$ \int\left(8x^3-9x^2+4x-7\right)dx=8\cdot\frac{x^4}{4}-9\cdot\frac{x^3}{3}+4\cdot\frac{x^2}{2}-7x+C
 
@@ -98,29 +171,80 @@ $$ =2x^4-3x^3+2x^2-7x+C
 ?? $\int\left(10x^4-6x+1\right)dx$?
 => $2x^5-3x^2+x+C$.
 
-## Step 6. First rewrite, then integrate
+## Step 9. Rewrite first: products
 
-The rule works for powers of $x$ that are **added**. There is no product rule and no quotient rule for integrals like this. So make a sum of powers first.
+The rule works for powers of $x$ that are **added**. There is no product rule for integrals like the one for derivatives. So turn a product into a sum. You need only algebra.
 
-| You see | You do | Then |
-| --- | --- | --- |
-| a product: $x^3(4x-1)$ | multiply out | $4x^4-x^3$ |
-| two parentheses: $(x-2)(x+5)$ | multiply out | $x^2+3x-10$ |
-| a fraction: $\frac{5x^4+2x-3}{x^3}$ | divide each term | $5x+2x^{-2}-3x^{-3}$ |
-| a root: $\sqrt[4]{x^5}$ | power as a fraction | $x^{5/4}$ |
+**One factor in front.** $\int x^3(4x-1)\,dx=\int(4x^4-x^3)\,dx=\frac45x^5-\frac14x^4+C$.
 
-@fig divide | The fraction 5x⁴ + 2x − 3 over x³ is split into three fractions, and each one becomes a power of x.
+**Two parentheses.** $(x+4)(2x-3)=2x^2-3x+8x-12=2x^2+5x-12$. So
 
-**The third one to the end:**
+$$ \int(x+4)(2x-3)\,dx=\frac23x^3+\frac52x^2-12x+C
 
-$$ \int\left(5x+2x^{-2}-3x^{-3}\right)dx=\frac52x^2+\frac{2x^{-1}}{-1}-\frac{3x^{-2}}{-2}+C=\frac52x^2-\frac2x+\frac{3}{2x^2}+C
+**A square.** $x(x+1)^2=x(x^2+2x+1)=x^3+2x^2+x$. The integral is $\frac14x^4+\frac23x^3+\frac12x^2+C$.
 
-!! never integrate top and bottom separately. | $\int\frac{x^2+1}{x^4}\,dx$ is **not** $\frac{\int(x^2+1)\,dx}{\int x^4\,dx}$. Divide first: $x^{-2}+x^{-4}$.
+!! $\int x\cdot x\,dx$ is not $\frac{x^2}{2}\cdot\frac{x^2}{2}$. | $x\cdot x=x^2$ gives $\frac{x^3}{3}$. The wrong product would have the power 4. Factors must be multiplied out **before** you integrate.
 
 ?? $\int x^2(3x+4)\,dx$?
 => $\int(3x^3+4x^2)\,dx=\frac34x^4+\frac43x^3+C$.
 
-## Step 7. A harder one: roots and parentheses together
+## Step 10. Rewrite first: fractions
+
+If the bottom is **one single power** of $x$, divide every term on top by it.
+
+@fig divide | The fraction 5x⁴ + 2x − 3 over x³ is split into three fractions, and each one becomes a power of x.
+
+$$ \int\frac{5x^4+2x-3}{x^3}\,dx=\int\left(5x+2x^{-2}-3x^{-3}\right)dx=\frac52x^2+\frac{2x^{-1}}{-1}-\frac{3x^{-2}}{-2}+C=\frac52x^2-\frac2x+\frac{3}{2x^2}+C
+
+Watch the last sign. $-3$ divided by $-2$ is $+\frac32$.
+
+**Sometimes a factor cancels.** $\frac{x^2-9}{x+3}=\frac{(x-3)(x+3)}{x+3}=x-3$. So the integral is $\frac12x^2-3x+C$ (for $x\neq-3$). Here the bottom is a sum. You may not split it, but you may cancel a common factor.
+
+!! never integrate top and bottom separately. | $\int\frac{x^2+1}{x^4}\,dx$ is **not** $\frac{\int(x^2+1)\,dx}{\int x^4\,dx}$. Divide first: $x^{-2}+x^{-4}$.
+
+!! You can split the top, never the bottom. | $\frac{x+1}{x^2}=\frac{x}{x^2}+\frac{1}{x^2}$ is right. But $\frac{1}{x^2+1}$ is **not** $\frac{1}{x^2}+\frac11$. Test it with $x=1$: $\frac12$ is not 2.
+
+?? $\int\frac{6x^5-4x^3+x}{x^3}\,dx$?
+=> $\int(6x^2-4+x^{-2})\,dx=2x^3-4x-\frac1x+C$.
+
+## Step 11. Rewrite first: roots
+
+| You see | as a power | integral |
+| --- | --- | --- |
+| $\sqrt{x^3}$ | $x^{3/2}$ | $\frac25x^{5/2}+C$ |
+| $\sqrt[5]{x^3}$ | $x^{3/5}$ | $\frac58x^{8/5}+C$ |
+| $\frac{1}{\sqrt[3]x}$ | $x^{-1/3}$ | $\frac32x^{2/3}+C$ |
+| $x\sqrt x$ | $x^{1+1/2}=x^{3/2}$ | $\frac25x^{5/2}+C$ |
+| $\sqrt[4]{x^8}$ | $x^{8/4}=x^2$ | $\frac13x^3+C$ |
+
+The rule in words: $\sqrt[q]{x^p}=x^{p/q}$. The number at the root goes to the bottom. A root sign without a number is a square root, so the bottom is 2.
+
+**Four rules for powers** that you need all the time:
+
+| Rule | Example | Typical slip |
+| --- | --- | --- |
+| $x^a\cdot x^b=x^{a+b}$ | $x^2\cdot x^{1/2}=x^{5/2}$ | multiplying the powers: $x^1$ |
+| $\frac{x^a}{x^b}=x^{a-b}$ | $\frac{x}{x^3}=x^{-2}$ | writing $x^2$ |
+| $\left(x^a\right)^b=x^{ab}$ | $\left(x^5\right)^{1/2}=x^{5/2}$ | adding the powers |
+| $\frac{1}{x^a}=x^{-a}$ | $\frac{4}{x^2}=4x^{-2}$ | putting the 4 under the power: $(4x)^{-2}$ |
+
+?? Write $\frac{3}{x^2\sqrt x}$ as a power and integrate it.
+=> $3x^{-5/2}$. Up by 1: $-\frac32$. $3\cdot\left(-\frac23\right)x^{-3/2}+C=-2x^{-3/2}+C$.
+
+## Step 12. Two long ones
+
+**Four different terms.** Treat each one alone and put one $C$ at the end.
+
+$$ \int\left(5x^4-6\sqrt x+\frac{8\sqrt x}{x^2}+x^{-21}\right)dx
+
+1. $5x^4$ gives $x^5$.
+2. $6x^{1/2}$ gives $6\cdot\frac23x^{3/2}=4x^{3/2}$.
+3. $\frac{8\sqrt x}{x^2}=8x^{1/2-2}=8x^{-3/2}$ gives $8\cdot(-2)\,x^{-1/2}=-16x^{-1/2}$.
+4. $x^{-21}$ gives $\frac{x^{-20}}{-20}$. Up from $-21$ is $-20$.
+
+Together: $x^5-4x^{3/2}-16x^{-1/2}-\frac{1}{20}x^{-20}+C$.
+
+**Roots and parentheses together.**
 
 $$ \int\sqrt[3]{x}\left(2-\frac{3}{x}\right)^2dx
 
@@ -134,7 +258,83 @@ Powers in line 2: $\frac13-1=-\frac23$ and $\frac13-2=-\frac53$.
 ?? Which power of $x$ is $\sqrt{x}\cdot x^2$?
 => $x^{1/2+2}=x^{5/2}$.
 
-## Step 8. The practice sets
+## Step 13. Check with small numbers
+
+**Differentiate.** This is the best check. Do it after every problem.
+
+**Compare with a shape.** $\int_1^4 2x\,dx=\left[x^2\right]_1^4=15$. The trapezoid: $\frac{2+8}{2}\cdot3=15$.
+
+**Compare with a rough rectangle.** $\int_1^4\left(3\sqrt x-\frac{2}{x^2}\right)dx$. The antiderivative is $2x^{3/2}+\frac2x$. At 4: $2\cdot8+0.5=16.5$. At 1: $2+2=4$. The result is 12.5. In the middle, at $x=2.5$, the height is about $3\cdot1.58-0.32=4.42$. Times the width 3 that is 13.3. The same order of size, so a gross mistake is unlikely.
+
+!! $4^{3/2}$ is 8. | First the root, then the power: $\sqrt4=2$, $2^3=8$. Not $\frac32\cdot4=6$. A power is not a factor.
+
+?? Find $27^{2/3}$ and $16^{-1/4}$.
+=> $\sqrt[3]{27}=3$, squared 9. $\sqrt[4]{16}=2$, with the minus $\frac12$.
+
+## Step 14. Where polynomials save the day
+
+**Growth.** A child gains weight at the rate $w'(t)=0.9-0.06t+0.0015t^2$ kilograms per month in the first 20 months. From month 0 to month 10:
+
+$$ \left[0.9t-0.03t^2+0.0005t^3\right]_0^{10}=9-3+0.5=6.5\text{ kg}
+
+**A hard function made easy.** The bell curve $e^{-x^2}$ is behind the normal distribution. It has no antiderivative that you can write with the usual functions. But for small $x$ it is almost a polynomial: $e^{-x^2}\approx1-x^2+\frac{x^4}{2}$. And a polynomial can always be integrated:
+
+$$ \int_0^{0.5}\left(1-x^2+\frac{x^4}{2}\right)dx=\left[x-\frac{x^3}{3}+\frac{x^5}{10}\right]_0^{0.5}=0.5-0.04167+0.00313=0.4615
+
+@fig approx | The bell curve e to the minus x squared from 0 to 1.2 and the polynomial 1 − x² + x⁴/2. Up to about 0.6 the two curves lie on top of each other. The area from 0 to 0.5 is shaded.
+
+The exact value is 0.4613. {approx} shows why it is so close: up to 0.5 you can't tell the curves apart. Farther to the right they separate, so you must not use the polynomial there.
+
+@anim uc6l10_approx | **Watch it move: more terms, better fit.** | The polynomial 1, then 1 − x², then 1 − x² + x⁴/2 is laid over the bell curve. The area from 0 to 0.5 changes from 0.5 to 0.458 to 0.4615, exact 0.4613
+
+This is a very common trick in science and in machine learning: replace a hard function by a polynomial near one place, then calculate with the polynomial. In Calculus 2 it becomes a whole unit (series).
+
+?? The child from above: how much does it gain from month 10 to month 20?
+=> At 20: $18-12+4=10$. So $10-6.5=3.5$ kg.
+
+## Step 15. The rule and its limits
+
+What the power rule can't do, at least not yet:
+
+| Integral | Power rule? | What instead |
+| --- | --- | --- |
+| $\int(x^2+3)^2\,dx$ | after multiplying out | $x^4+6x^2+9$ |
+| $\int(2x+1)^{50}\,dx$ | multiplying out is hopeless | substitution, lesson 6.13 |
+| $\int\frac1x\,dx$ | no, $n=-1$ | lesson 6.11 |
+| $\int2^x\,dx$ | no, $x$ is **in the power** | lesson 6.11 |
+| $\int\frac{x}{x^2+1}\,dx$ | no, the bottom is a sum | substitution, lesson 6.13 |
+
+!! $x^2$ and $2^x$ are different kinds of functions. | In $x^2$ the base is the variable: power rule. In $2^x$ the variable is in the exponent. $\frac{2^{x+1}}{x+1}$ is wrong.
+
+?? Which can be done with the power rule: $\int\sqrt{x+1}\,dx$ by splitting the root, or $\int\sqrt{4x}\,dx$?
+=> The second: $\sqrt{4x}=2x^{1/2}$, so $\frac43x^{3/2}+C$. A root of a sum can't be split.
+
+## Step 16. Five problems from start to finish
+
+**16a.** $\int\left(4x^3-5+\frac{2}{x^3}\right)dx$.
+
+Rewrite: $4x^3-5+2x^{-3}$. Integrate: $x^4-5x+\frac{2x^{-2}}{-2}+C=x^4-5x-\frac{1}{x^2}+C$. Check: $4x^3-5+2x^{-3}$. Right.
+
+**16b.** $\int\frac{(\sqrt x+1)^2}{\sqrt x}\,dx$.
+
+Square: $x+2\sqrt x+1$. Divide each term by $x^{1/2}$: $x^{1/2}+2+x^{-1/2}$. Integrate: $\frac23x^{3/2}+2x+2x^{1/2}+C$.
+
+**16c.** $\int_1^8\sqrt[3]x\,dx$.
+
+$\left[\frac34x^{4/3}\right]_1^8$. $8^{4/3}=\left(\sqrt[3]8\right)^4=16$. So $\frac34\cdot16-\frac34=12-0.75=11.25$.
+
+**16d.** $F'(x)=6x^2-4x$ and $F(2)=3$. Find $F$.
+
+$F(x)=2x^3-2x^2+C$. $F(2)=16-8+C=3$, so $C=-5$. $F(x)=2x^3-2x^2-5$.
+
+**16e.** How large is the area between the parabola $y=9-x^2$ and the $x$-axis?
+
+The parabola meets the axis at $-3$ and 3. $\int_{-3}^3(9-x^2)\,dx=\left[9x-\frac{x^3}{3}\right]_{-3}^3=(27-9)-(-27+9)=18+18=36$. Compare: the rectangle around it is $6\cdot9=54$, and 36 is two thirds of it.
+
+?? In 16e, how could you have saved half of the work?
+=> $9-x^2$ is even, so it is $2\int_0^3(9-x^2)\,dx=2\cdot18=36$.
+
+## Step 17. The practice sets and the article
 
 1. **Reverse power rule:** whole powers. Up and divide.
 2. **Negative and fractional powers:** Steps 3 and 4.
@@ -142,6 +342,24 @@ Powers in line 2: $\frac13-1=-\frac23$ and $\frac13-2=-\frac53$.
 4. **Rewriting before integrating:** Step 6. Three kinds: multiply out, divide each term, roots.
 
 The answer field already has “$+C$” behind it. Don't type a second one. On paper always write it.
+
+The article repeats the rule and has short questions of all these kinds.
+
+**Seven problems like the ones you will meet.** Cover the answers.
+
+**17a.** $\int t^8\,dt$. ***Answer:*** $\frac{t^9}{9}+C$.
+
+**17b.** $\int x^{-7}\,dx$. ***Answer:*** $\frac{x^{-6}}{-6}+C=-\frac{1}{6x^6}+C$.
+
+**17c.** $\int x^{2/5}\,dx$. ***Answer:*** $\frac57x^{7/5}+C$.
+
+**17d.** $\int(-4x^3+9x^2-2)\,dx$. ***Answer:*** $-x^4+3x^3-2x+C$.
+
+**17e.** $\int(x-5)(2x+3)\,dx$. ***Answer:*** $\int(2x^2-7x-15)\,dx=\frac23x^3-\frac72x^2-15x+C$.
+
+**17f.** $\int\frac{7x^4+x^2-6}{x^4}\,dx$. ***Answer:*** $\int(7+x^{-2}-6x^{-4})\,dx=7x-\frac1x+\frac{2}{x^3}+C$.
+
+**17g.** $\int\sqrt[4]{x^7}\,dx$. ***Answer:*** $\int x^{7/4}\,dx=\frac{4}{11}x^{11/4}+C$.
 
 ## Summary
 
@@ -153,6 +371,14 @@ The answer field already has “$+C$” behind it. Don't type a second one. On p
 | $\int\sqrt[3]{x^2}\,dx$ | write $x^{2/3}$, then $\frac35x^{5/3}+C$ |
 | product or fraction | first make a sum |
 | check | differentiate |
+
+- Up by 1, then divide by the **new** power. It works for every power except $-1$.
+- Up means to the right on the number line: $-4$ becomes $-3$, $\frac23$ becomes $\frac53$.
+- Dividing by $\frac53$ is multiplying by $\frac35$.
+- Sums one by one, numbers to the front, one $C$ at the end.
+- Products: multiply out. Fractions with one power at the bottom: divide each term. Roots: $\sqrt[q]{x^p}=x^{p/q}$.
+- Never integrate factors separately, and never top and bottom separately.
+- Differentiate your answer. It takes ten seconds.
 
 ## Check yourself
 
@@ -189,22 +415,33 @@ The answer field already has “$+C$” behind it. Don't type a second one. On p
 11. $\int\frac{6}{\sqrt x}\,dx$
 => $\int6x^{-1/2}\,dx=12x^{1/2}+C=12\sqrt x+C$
 
-12. Is $\int(2x+1)^2\,dx=\frac{(2x+1)^3}{3}+C$? Differentiate to find out.
+12. $\int_1^4\frac{3}{\sqrt x}\,dx$
+=> $\left[6\sqrt x\right]_1^4=12-6=6$.
+
+13. $\int\frac{x^2-4}{x-2}\,dx$
+=> $\frac{(x-2)(x+2)}{x-2}=x+2$, so $\frac12x^2+2x+C$.
+
+14. Is $\int(2x+1)^2\,dx=\frac{(2x+1)^3}{3}+C$? Differentiate to find out.
 => No. The derivative is $(2x+1)^2\cdot2$, twice as much. Multiply out: $\int(4x^2+4x+1)\,dx=\frac43x^3+2x^2+x+C$.
 
-13. The number of new patients per day is $r(t)=0.3t^2+2$. How many come from day 0 to day 10?
+15. The number of new patients per day is $r(t)=0.3t^2+2$. How many come from day 0 to day 10?
 => $\left[0.1t^3+2t\right]_0^{10}=100+20=120$.
 
-14. A density in machine learning is $p(x)=kx^4$ on $[0,1]$. The total area must be 1. Find $k$.
+16. A density in machine learning is $p(x)=kx^4$ on $[0,1]$. The total area must be 1. Find $k$.
 => $k\cdot\frac15=1$, so $k=5$.
 
-15. Choose every integral that needs rewriting before the power rule can be used. (a) $\int x^3(x+1)\,dx$ (b) $\int\left(x^3+x\right)dx$ (c) $\int\frac{x^2+4}{x^5}\,dx$ (d) $\int\sqrt{x^3}\,dx$ (e) $\int9x^{-2}\,dx$
+17. Choose every integral that needs rewriting before the power rule can be used. (a) $\int x^3(x+1)\,dx$ (b) $\int\left(x^3+x\right)dx$ (c) $\int\frac{x^2+4}{x^5}\,dx$ (d) $\int\sqrt{x^3}\,dx$ (e) $\int9x^{-2}\,dx$
 => (a), (c) and (d). (b) and (e) are ready.
 
-16. Find the mistake. “$\int x^{-3}\,dx=\frac{x^{-4}}{-4}+C$.”
+18. Find the mistake. “$\int x^{-3}\,dx=\frac{x^{-4}}{-4}+C$.”
 => The power went down instead of up. $-3+1=-2$: $\frac{x^{-2}}{-2}+C=-\frac{1}{2x^2}+C$.
 
-17. **Mixed review (unit 6, lesson 9).** $F(x)=x^3-2x^2$, $f=F'$. Find $\int_{-1}^3f(x)\,dx$.
+19. Find the mistake. “$\int\frac{4}{x^3}\,dx=\int(4x)^{-3}\,dx$.”
+=> The 4 is not under the power. It is $4x^{-3}$, and the integral is $-2x^{-2}+C=-\frac{2}{x^2}+C$.
+
+20. **Mixed review (unit 6, lesson 9).** $F(x)=x^3-2x^2$, $f=F'$. Find $\int_{-1}^3f(x)\,dx$.
 => $F(3)-F(-1)=(27-18)-(-1-2)=9+3=12$.
 
 **Ready for the practice sets?** The exercises are the four **Reverse power rule** sets: whole powers, **negative and fractional powers**, **sums and multiples**, **rewriting before integrating**. If questions 2, 3, 5 and 9 went well, go ahead.
+
+**Next: lesson 6.11.** The gap at $n=-1$ is filled, and you learn the antiderivatives of $e^x$, sine and cosine.

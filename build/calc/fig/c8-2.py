@@ -17,3 +17,8 @@ q=P((0,14),(0,7.4),axes=False).rect(.3,3,3.3,1.5,'#eceff2',K,1.8).txt(1.95,3.75,
 for y,t,l,fc,c in((6.3,'the change',r'$\int_a^b v\,dt$','#cfe2f5',B),(3.75,'the whole way',r'$\int_a^b |v|\,dt$','#dcefdc',G),(1.2,'the place',r'$s(a)+\int_a^b v\,dt$','#fbe3cd',O)):
     q.rect(8.6,y-.95,5,1.9,fc,c,1.8).txt(11.1,y,l,c=c,fs=19).arr((3.75,3.75+(y-3.75)*.18),(8.4,y),c,2.4).txt(5.75,{6.3:6.0,3.75:4.05,1.2:1.5}[y],t,c=c,fs=15)
 fig(4,'choose','Three questions, three expressions.',[q],w=7,h=3.8)
+_z=P((0,7.9),(-4.2,7.4),None,step=1,ystep=2,xl='t',yl='v').poly([(0,0),(2,6),(4,0)],'#d5ead5',None,0).poly([(4,0),(5,-3),(7,0)],'#f3d6d1',None,0)
+for _p,_q in (((0,0),(2,6)),((2,6),(5,-3)),((5,-3),(7,0))): _z.seg(_p,_q,B,3.2)
+_z.txt(2,1.9,'+12',c=G,fs=19).txt(5.3,-1.15,'−4.5',c=R,fs=16)
+fig(0,'zigzag','Count the triangles: 12 forward, 4.5 back.',[_z],w=6.4,h=3.8)
+fig(0,'twin','Where $v$ is zero, $s$ has its top. Where $v$ is negative, $s$ falls.',[P((0,6.8),(-7,7.6),'velocity $v=6-2t$',step=1,ystep=3,xl='t',yl='v').area(v,0,3,G).area(v,3,6,R).f(v,B,0,6,lw=3).pt(3,0,None,c=O,ms=9),P((0,6.8),(-1.4,10.8),'position $s=6t-t^2$',step=1,ystep=3,xl='t',yl='s').f(lambda t:6*t-t*t,V,0,6.1,lw=3).pt(3,9,'farthest: 9',c=O,dx=26,dy=9,ms=9).pt(6,0,None,c=K).dash((3,0),(3,9),O)],w=6.2,h=6.2,cols=1,hs=.3)

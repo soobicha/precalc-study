@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **the strip is caught between a low and a 
 
 @fig sandwich | A strip under a rising curve from x to x + h. Below it lies the low rectangle with the height f(x), above it the high rectangle with the height f(x + h). The real area is between them.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Take a moment for {sandwich}, because the whole proof is in it. The area of the strip is hard to know, its upper edge is curved. But it is certainly larger than the blue rectangle and smaller than the red one. And rectangles are easy. Now imagine the strip getting narrower. The two rectangles get more and more alike, and the area in between has no freedom left.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) What is the definition of $g'(x)$ as a limit?
 
@@ -17,13 +19,32 @@ The one idea behind the whole lesson: **the strip is caught between a low and a 
 
 (d) Two functions have the same derivative on an interval. What follows?
 
-=> All four answers, with the place to look if one was hard:
+(e) $f$ is continuous at 3 and $f(3)=7$. What do you know about $f(3.001)$?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $\lim_{h\to0}\frac{g(x+h)-g(x)}{h}$. Lesson 2.3.
 => (b) If a function lies between two others, and both have the same limit, then it has that limit too. Lesson 1.9.
 => (c) $\int_x^{x+h}f\,dt$. Cutting, lesson 6.8.
 => (d) They differ only by a constant. Lesson 5.1.
+=> (e) It is close to 7. You can't say how close, but the nearer the place, the nearer the value. Lesson 1.11.
 
-## Step 1. What has to be shown
+## Step 1. Forget for a moment what you know
+
+After fifteen lessons you see $\int$ and think “antiderivative”. For a proof you must go back to what the signs really mean:
+
+| Sign | Definition | In a picture |
+| --- | --- | --- |
+| $\int_a^xf(t)\,dt$ | limit of sums of thin rectangles | an **area** |
+| $g'(x)$ | limit of $\frac{g(x+h)-g(x)}{h}$ | a **slope** |
+
+Nothing in these two definitions says that they have something to do with each other. An area and a slope are different things. People knew both for a long time before they saw the connection (Newton and Leibniz, around 1670). That there is one is not obvious, it is a theorem. So it needs a reason.
+
+!! What you may not use | is the thing you want to show. “The derivative of an integral is $f$, because the integral is the antiderivative” is going around in a circle.
+
+?? Which of these is a definition and which is a theorem: (1) $\int_a^bf\,dx$ is a limit of sums. (2) $\int_a^bf\,dx=F(b)-F(a)$.
+=> (1) is the definition. (2) is the theorem.
+
+## Step 2. What has to be shown
 
 $f$ is continuous, and $g(x)=\int_a^xf(t)\,dt$. Claim (part 1):
 
@@ -31,14 +52,37 @@ $$ g'(x)=f(x)
 
 Start with the definition of the derivative. The numerator is a difference of two areas. By cutting, only the strip is left:
 
+@fig diff | Three pictures of the same curve: the area up to x + h, minus the area up to x, equals the narrow strip from x to x + h.
+
 $$ g'(x)=\lim_{h\to0}\frac{g(x+h)-g(x)}{h}=\lim_{h\to0}\frac{1}{h}\int_x^{x+h}f(t)\,dt
 
 So the question is: what is **the area of the strip divided by its width**? That is the average height of the strip.
 
+@anim uc6l16_diff | **Watch it move: large minus small is the strip.** | The green area up to x + h appears, the blue area up to x is taken away. A strip of the width h is left
+
 ?? The strip from 3 to 3.2 has the area 1.1. What is its average height?
 => $\frac{1.1}{0.2}=5.5$.
 
-## Step 2. Catch the strip
+## Step 3. Read the letters
+
+A proof is hard to read if the letters are blurred. Five of them are used here:
+
+| Letter | What it is | Moves? |
+| --- | --- | --- |
+| $a$ | where the area starts | no |
+| $x$ | the place where we want the slope | no, once chosen it stays |
+| $h$ | the width of the strip | **yes, goes to 0** |
+| $t$ | runs from left to right inside the integral | only inside |
+| $f$, $g$ | the given function, its area function | no |
+
+Many people think that $x$ moves. It doesn't. You choose one place, say $x=2$, and only $h$ gets smaller. Afterwards you notice that the place was arbitrary, so it is true for all.
+
+(The videos write $\Delta x$ instead of $h$ and $F$ instead of $g$. It is the same.)
+
+?? $g(x)=\int_1^xf(t)\,dt$, $x=4$, $h=0.5$. Write $\frac{g(x+h)-g(x)}{h}$ with an integral.
+=> $\frac{1}{0.5}\int_4^{4.5}f(t)\,dt$.
+
+## Step 4. Catch the strip
 
 On the small interval from $x$ to $x+h$ let $m$ be the smallest value of $f$ and $M$ the largest. (They exist, because $f$ is continuous: the extreme value theorem, lesson 5.2.) Then
 
@@ -55,7 +99,7 @@ $$ m\le\frac{1}{h}\int_x^{x+h}f(t)\,dt\le M
 ?? Why do $m$ and $M$ both go to $f(x)$ when $h\to0$?
 => Because $f$ is continuous: values near $x$ are close to $f(x)$.
 
-## Step 3. An example with numbers
+## Step 5. An example with numbers
 
 $f(t)=t^2$ at $x=2$. There $f(2)=4$. The average height of the strip can be calculated exactly (lesson 6.9): $\frac{(2+h)^3-8}{3h}$.
 
@@ -71,7 +115,47 @@ The average is always between the two, and all three go to 4. By the squeeze the
 ?? Between which two numbers must the average height for $h=0.2$ lie?
 => Between 4 and $2.2^2=4.84$. (It is 4.413.)
 
-## Step 4. The same with one rectangle: the mean value
+**A falling function.** Take $f(t)=\frac1t$ at $x=1$. There $f(1)=1$. Now the **left** edge is the high one, $M=f(1)=1$, and the right edge gives $m=\frac{1}{1+h}$. The strip is $\ln(1+h)$ (lesson 6.12).
+
+| $h$ | low: $\frac{1}{1+h}$ | average height: $\frac{\ln(1+h)}{h}$ | high: 1 |
+| --- | --- | --- | --- |
+| 0.5 | 0.667 | 0.811 | 1 |
+| 0.1 | 0.909 | 0.953 | 1 |
+| 0.01 | 0.990 | 0.995 | 1 |
+
+Again all three go to $f(1)=1$. Whether the curve rises or falls plays no role. That is why the proof speaks of the smallest and the largest value and not of the left and right edge.
+
+## Step 6. What the squeeze theorem adds
+
+“They come together” must be written as limits. There are three lines:
+
+1. For every $h>0$: $m\le\frac1h\int_x^{x+h}f(t)\,dt\le M$.
+2. $\lim_{h\to0}m=f(x)$ and $\lim_{h\to0}M=f(x)$.
+3. So the middle has a limit, too, and it is $f(x)$.
+
+Line 3 is the squeeze theorem. It gives you two things at once: that the limit **exists**, and what it is. Without it you could only say that the middle *seems* to go to $f(x)$.
+
+**Why is line 2 true?** $m$ is a value of $f$ at some place in $[x,x+h]$. If $h$ goes to 0, this place has nowhere to go but to $x$. And $f$ is continuous, so the value goes to $f(x)$. The same for $M$.
+
+!! $m$ and $M$ depend on $h$. | They are not two fixed numbers. For each width there is a new pair. In Step 5, $M$ was 9, then 6.25, then 4.41.
+
+?? Suppose you know only $m\to4$ and $M\to5$. What can you say about the middle?
+=> Only that it stays roughly between 4 and 5. There need not be a limit. Both must go to the **same** number.
+
+## Step 7. From the left
+
+A derivative needs both sides. So $h$ must also be allowed to be negative. Then $x+h$ lies to the left of $x$, and
+
+$$ \frac1h\int_x^{x+h}f(t)\,dt=\frac{1}{-h}\int_{x+h}^{x}f(t)\,dt
+
+Two minus signs appear, one from turning the bounds around and one from the width $-h$, which is positive. They cancel. What is left is again a strip, divided by its positive width. Its average height is caught between $m$ and $M$ in the same way.
+
+**With numbers:** $f(t)=t^2$ at $x=2$, $h=-0.1$. The strip from 1.9 to 2 has the area $\frac{8-6.859}{3}=0.3803$. Divided by 0.1 it is 3.803. Between $1.9^2=3.61$ and 4. Right.
+
+?? Between which numbers is it for $h=-0.01$?
+=> Between $1.99^2=3.9601$ and 4.
+
+## Step 8. The same with one rectangle: the mean value
 
 The video uses a second way. A rectangle that is too low and one that is too high: somewhere between them there is one that fits **exactly**. And because $f$ is continuous, $f$ really has this height at some place $c$ (intermediate value theorem, lesson 1.16):
 
@@ -86,7 +170,65 @@ This is the **mean value theorem for integrals**. Now it goes quickly: the quoti
 ?? For $f(t)=t^2$ from 0 to 3 the area is 9. At which $c$ does the rectangle with the height $f(c)$ fit?
 => $3c^2=9$, $c=\sqrt3\approx1.73$.
 
-## Step 5. Part 2 follows from part 1
+## Step 9. Where is $c$?
+
+The theorem says only that $c$ exists. For $f(t)=t^2$ on $[2,2+h]$ you can calculate it: $c^2$ must be the average height from Step 5, so $c$ is the root of it.
+
+| $h$ | average height | $c$ | between |
+| --- | --- | --- | --- |
+| 1 | 6.333 | 2.517 | 2 and 3 |
+| 0.5 | 5.083 | 2.255 | 2 and 2.5 |
+| 0.1 | 4.203 | 2.050 | 2 and 2.1 |
+| 0.01 | 4.020 | 2.005 | 2 and 2.01 |
+
+$c$ is always about in the middle, and it is dragged along to 2. In the proof you write: $x\le c\le x+h$. The left side stays at $x$, the right side goes to $x$. So $c\to x$, by the squeeze theorem. Then $f(c)\to f(x)$, because $f$ is continuous.
+
+**Two theorems with nearly the same name:**
+
+| | Mean value theorem (lesson 5.1) | Mean value theorem for integrals |
+| --- | --- | --- |
+| about | slopes | heights |
+| says | somewhere the slope is the average slope | somewhere the height is the average height |
+| formula | $g'(c)=\frac{g(b)-g(a)}{b-a}$ | $f(c)=\frac{1}{b-a}\int_a^bf\,dt$ |
+
+If $g$ is the area function of $f$, they say the same thing.
+
+?? $f(t)=6-2t$ from 0 to 2. Find the average height and $c$.
+=> Area $12-4=8$, average height 4. $6-2c=4$, so $c=1$.
+
+## Step 10. What goes wrong at a jump
+
+Let $f(t)=1$ for $t<2$ and $f(t)=3$ for $t\ge2$. $g(x)=\int_0^xf(t)\,dt$. At $x=2$:
+
+- From the right, every strip has the average height 3, however narrow it is.
+- From the left, every strip has the average height 1.
+- The two sides don't agree. $g'(2)$ doesn't exist.
+
+@fig corner | Left: f jumps from 1 to 3 at t = 2. Right: the area function g is a line with the slope 1 up to (2, 2) and then a line with the slope 3. It has a corner at 2.
+
+In {corner} the graph of $g$ has **no jump**, but a corner. The area itself grows without a jump: a strip with nearly no width has nearly no area. Only the *speed* of growing changes suddenly.
+
+So integration makes functions smoother: a jump becomes a corner, and a corner becomes a smooth curve. Everywhere else, where $f$ is continuous, $g'(x)=f(x)$ is true as usual.
+
+?? In this example, what is $g'(1)$ and $g'(5)$?
+=> 1 and 3. There $f$ is continuous.
+
+## Step 11. A present: every continuous function has an antiderivative
+
+Part 1 says more than it seems. Take **any** continuous $f$, even one with a horrible formula. Then $g(x)=\int_a^xf(t)\,dt$ is a function with $g'=f$. So an antiderivative always **exists**.
+
+But it need not have a formula made of the functions you know. For $f(t)=e^{-t^2}$, $\frac{\sin t}{t}$ or $\sin(t^2)$ there is none. That has been proved. Still you can use $g$: every value is an area, and a computer finds it with thin rectangles. The function $\frac{2}{\sqrt\pi}\int_0^xe^{-t^2}\,dt$ has its own name, **erf**, and a key in every statistics program.
+
+| Statement | True? |
+| --- | --- |
+| Every continuous function has an antiderivative. | yes |
+| Every continuous function has an antiderivative with a simple formula. | no |
+| Every function with an antiderivative is continuous. | no (but such cases are rare) |
+
+?? Write down an antiderivative of $\sqrt{1+x^4}$ that is 0 at $x=3$.
+=> $\int_3^x\sqrt{1+t^4}\,dt$.
+
+## Step 12. Part 2 follows from part 1
 
 Claim: if $F'=f$, then $\int_a^bf(x)\,dx=F(b)-F(a)$.
 
@@ -102,7 +244,56 @@ Claim: if $F'=f$, then $\int_a^bf(x)\,dx=F(b)-F(a)$.
 ?? In line 4: why is $g(a)=0$?
 => $\int_a^af\,dt$ has no width.
 
-## Step 6. The whole chain on one page
+## Step 13. Part 2 in another way: how far did you go?
+
+The second video doesn't use part 1. It looks at a movement. $s(t)$ is the position, $v(t)=s'(t)$ the speed. How far do you get from time $a$ to time $b$?
+
+**Answer 1, with the position:** $s(b)-s(a)$. End minus start.
+
+**Answer 2, with the speed:** cut the time into short pieces of the length $\Delta t$. In one piece the speed hardly changes, so the way is about $v\cdot\Delta t$. That is a thin rectangle below the graph of $v$. Add them all up. In the limit this is $\int_a^bv(t)\,dt$.
+
+Both answer the same question. So
+
+$$ \int_a^bv(t)\,dt=s(b)-s(a)
+
+@fig sums | Left: the speed v = 6t from 1 to 4 with three left rectangles 6, 12 and 18. Right: the position s = 3t² climbs from 3 to 48, a climb of 45.
+
+**With numbers:** $s(t)=3t^2$ meters, $v(t)=6t$, from $t=1$ to $t=4$. The true way is $48-3=45$ meters.
+
+| Number of rectangles | 3 | 6 | 30 | 300 |
+| --- | --- | --- | --- | --- |
+| sum with the left heights | 36 | 40.5 | 44.1 | 44.91 |
+
+@anim uc6l16_sums | **Watch it move: more rectangles, the same way.** | 3, 6, 12 and 24 left rectangles under v = 6t from 1 to 4. The sum climbs from 36 toward 45
+
+In {sums} the three rectangles are too small, because the speed increases during each piece. With more pieces the error disappears.
+
+?? The speed is $v(t)=3t^2$. How far do you get from $t=0$ to $t=2$, in both ways?
+=> $s(t)=t^3$: $8-0=8$. And $\int_0^23t^2\,dt=8$.
+
+## Step 14. The same without “about”
+
+“The way is about $v\cdot\Delta t$” is again no proof. The mean value theorem makes it exact. In each piece there is a time $c$ at which the speed is exactly the average speed of this piece. So for this $c$ the way is **exactly** $v(c)\cdot\Delta t$.
+
+With the example, three pieces:
+
+| Piece | Way $s$ | $c$ | $v(c)\cdot1$ |
+| --- | --- | --- | --- |
+| 1 to 2 | $12-3=9$ | 1.5 | 9 |
+| 2 to 3 | $27-12=15$ | 2.5 | 15 |
+| 3 to 4 | $48-27=21$ | 3.5 | 21 |
+| together | $48-3=45$ | | 45 |
+
+Look at the second column: 12 and 27 appear twice, once with plus and once with minus. They cancel. Only the end and the start are left. That is always so, no matter how many pieces there are:
+
+$$ \bigl(s(t_1)-s(t_0)\bigr)+\bigl(s(t_2)-s(t_1)\bigr)+\ldots+\bigl(s(t_n)-s(t_{n-1})\bigr)=s(t_n)-s(t_0)
+
+So every one of these sums with well-chosen heights is **exactly** $s(b)-s(a)$. The limit of the sums is the integral. That proves part 2, without part 1.
+
+?? Why do you get only two terms at the end from 1000 pieces?
+=> Each position in between is once an end and once a start, with opposite signs.
+
+## Step 15. The whole chain on one page
 
 | Step | Tool | Where from |
 | --- | --- | --- |
@@ -118,6 +309,95 @@ Look at this table once more: every unit of this course is in it. That is why th
 ?? Which property of $f$ is used, and where?
 => Continuity. For $m$ and $M$ to exist and to go to $f(x)$.
 
+## Step 16. Tell it in five sentences
+
+You understand a proof when you can tell it without the page. Try it now for part 1, aloud. Then compare:
+
+1. The derivative of the area function is the limit of “strip divided by width”, because large area minus small area is a strip.
+2. Strip divided by width is the average height of the strip.
+3. This average lies between the smallest and the largest height in the strip.
+4. When the width goes to 0, both of these go to $f(x)$, because $f$ is continuous.
+5. So the average height in between must go to $f(x)$, too. That is the derivative.
+
+And part 2 in three sentences: The area function and $F$ have the same derivative, so they differ by a constant. When you subtract two values, the constant disappears. And the area function is 0 at $a$ and the whole area at $b$.
+
+?? In which sentence would the proof break down if $f$ had a jump at $x$?
+=> In sentence 4.
+
+## Step 17. Where else you meet this way of thinking
+
+**A rate at a moment.** The incidence of a disease is defined as: new cases in a short period, divided by the length of the period (and the number of people). That is “strip divided by width”. The curve that you see in a report is an average over a day or a week. The narrower the interval, the closer you are to the rate at this moment, but only if the rate doesn't jump.
+
+**How good is an estimate?** If on every small interval of the width $h$ the values lie between $m$ and $M$, then the error of a rectangle is at most $(M-m)\cdot h$. That is how programs know when they may stop dividing.
+
+**Bounds in machine learning.** A quantity is too hard to calculate, for example the probability that a model gives to the data. So you find something easy that is always below it (a **lower bound**), and push it up. This is the idea of the variational autoencoder. The word “tight” means: the bound comes as close as you like. Exactly like $m$ and $M$ here.
+
+?? In a week the daily rate is between 2.0 and 2.3 cases per 1000 people. What is known about the average rate of the week?
+=> It is between 2.0 and 2.3, and at some moment the rate is equal to it (if it is continuous).
+
+## Step 18. Check it with another function
+
+$g(x)=\int_0^x(3t^2+1)\,dt$ at $x=1$. The claim: $g'(1)=f(1)=4$. Here everything can be calculated: $g(x)=x^3+x$.
+
+$$ \frac{g(1+h)-g(1)}{h}=\frac{(1+h)^3+(1+h)-2}{h}=\frac{4h+3h^2+h^3}{h}=4+3h+h^2
+
+For $h=0.1$ it is 4.31, for $h=0.01$ it is 4.0301. In the limit exactly 4. And the bounds for $h=0.1$: $m=4$ and $M=3\cdot1.21+1=4.63$. 4.31 lies between.
+
+?? What is the average height of the strip from 1 to 1.5?
+=> $h=0.5$: $4+1.5+0.25=5.75$.
+
+## Step 19. Five problems from start to finish
+
+**19a.** Without integrating: between which numbers does $\int_2^{2.1}\sqrt{t+2}\,dt$ lie?
+
+The root rises. $m=\sqrt4=2$, $M=\sqrt{4.1}\approx2.0249$. Times the width 0.1: between 0.2 and 0.2025. You know the first three digits without an antiderivative.
+
+**19b.** Find the average height of $f(t)=t^3$ on $[0,2]$ and the place $c$.
+
+Area: $\left[\frac{t^4}{4}\right]_0^2=4$. Average height $\frac42=2$. $c^3=2$, $c=\sqrt[3]2\approx1.26$. It lies in $[0,2]$, as it must.
+
+**19c.** $F'(x)=G'(x)=\cos x$, $F(0)=1$, $G(0)=3$. Compare $F\left(\frac\pi2\right)-F(0)$ and $G\left(\frac\pi2\right)-G(0)$.
+
+$F=\sin x+1$, $G=\sin x+3$. $2-1=1$ and $4-3=1$. The same, and both are $\int_0^{\pi/2}\cos x\,dx$. That is why you may choose any antiderivative.
+
+**19d.** $f(t)=2$ for $t<3$ and $f(t)=5$ for $t\ge3$. $g(x)=\int_0^xf(t)\,dt$. Is $g$ continuous at 3? Differentiable?
+
+$g(x)=2x$ up to 3 and $g(x)=6+5(x-3)$ after that. Both give 6 at 3: continuous. The slopes are 2 and 5: not differentiable.
+
+**19e.** A tank gets water at the rate $r(t)$, continuous. $W(t)$ is the amount. Explain $W(8)-W(5)=\int_5^8r(t)\,dt$ to somebody without formulas.
+
+In each short moment the amount grows by rate times time. All these small amounts together are the total growth between 5 and 8. And the total growth is also simply “amount at 8 minus amount at 5”.
+
+?? In 19b: could $c$ be 2.5?
+=> No. $c$ must lie in the interval from 0 to 2.
+
+## Step 20. Ready for the unit test?
+
+This was the last lesson of unit 6. There is no practice set here, but there is the unit test. Where does each thing come from?
+
+| You are asked | Lessons |
+| --- | --- |
+| what an integral means, units | 6.1 |
+| sums of rectangles, sigma, limits | 6.2 to 6.4 |
+| $\frac{d}{dx}\int$, area functions | 6.5 to 6.7 |
+| properties, cutting, order of bounds | 6.8 |
+| antiderivatives and areas | 6.9 to 6.12 |
+| substitution, division, square, trig powers | 6.13 to 6.15 |
+
+**Six mixed problems.** Cover the answers.
+
+**20a.** $f$ is rising. Is the sum with left heights too small or too large? ***Answer:*** Too small.
+
+**20b.** $\frac{d}{dx}\int_2^{x^2}\sqrt{1+t^3}\,dt$. ***Answer:*** $\sqrt{1+x^6}\cdot2x$.
+
+**20c.** $\int_0^5f\,dx=8$ and $\int_3^5f\,dx=2$. Find $\int_3^0f\,dx$. ***Answer:*** $\int_0^3=6$, turned around: $-6$.
+
+**20d.** $\int_1^46\sqrt x\,dx$. ***Answer:*** $\left[4x^{3/2}\right]_1^4=32-4=28$.
+
+**20e.** $\int\frac{x}{\left(x^2+1\right)^2}\,dx$. ***Answer:*** $-\frac{1}{2\left(x^2+1\right)}+C$.
+
+**20f.** $\int\frac{1}{x^2+2x+5}\,dx$. ***Answer:*** $\frac12\arctan\frac{x+1}{2}+C$.
+
 ## Summary
 
 | Part | Statement | Reason in one sentence |
@@ -125,6 +405,13 @@ Look at this table once more: every unit of this course is in it. That is why th
 | 1 | $\frac{d}{dx}\int_a^xf(t)\,dt=f(x)$ | the average height of a narrow strip goes to $f(x)$ |
 | 2 | $\int_a^bf(x)\,dx=F(b)-F(a)$ | $F$ is the area function plus a constant |
 | Mean value | $\int_a^bf(x)\,dx=f(c)(b-a)$ | between too low and too high something fits |
+
+- Before the proof, $\int$ is only an area and $'$ only a slope. The theorem connects them.
+- Only $h$ moves. $x$ stays.
+- Continuity is needed at one place: $m$ and $M$ must go to $f(x)$.
+- A jump of $f$ gives a corner of $g$.
+- Every continuous function has an antiderivative, but not always a formula for it.
+- Part 2 also follows from adding up small ways: everything in between cancels.
 
 ## Check yourself
 
@@ -164,19 +451,30 @@ Look at this table once more: every unit of this course is in it. That is why th
 12. Is this $g$ continuous at 0?
 => Yes. A narrow strip has a small area, also at a jump.
 
-13. A survey counts between 80 and 95 new cases per day during one week. What can you say about the total of the week?
+13. $s(0)=2$, $s(1)=5$, $s(2)=11$, $s(3)=20$. Add up the three changes and compare with $s(3)-s(0)$.
+=> $3+6+9=18$ and $20-2=18$.
+
+14. $f(t)=8-t$ on $[1,1.2]$. Give $m$, $M$ and bounds for the area.
+=> $m=6.8$, $M=7$. The area is between 1.36 and 1.4.
+
+15. A survey counts between 80 and 95 new cases per day during one week. What can you say about the total of the week?
 => Between 560 and 665.
 
-14. In machine learning one shows: loss lies between $L_1$ and $L_2$, and both go to 0.2. What follows for the loss?
+16. In machine learning one shows: loss lies between $L_1$ and $L_2$, and both go to 0.2. What follows for the loss?
 => It goes to 0.2, by the squeeze theorem.
 
-15. Which of these are used in the proof of part 1? Choose all. (a) definition of the derivative (b) squeeze theorem (c) power rule (d) continuity of $f$ (e) cutting an integral
+17. Which of these are used in the proof of part 1? Choose all. (a) definition of the derivative (b) squeeze theorem (c) power rule (d) continuity of $f$ (e) cutting an integral
 => (a), (b), (d) and (e). The power rule is not needed.
 
-16. Find the mistake. “$F$ and $g$ have the same derivative, so $F=g$.”
+18. Find the mistake. “$F$ and $g$ have the same derivative, so $F=g$.”
 => They can differ by a constant: $F=g+C$.
 
-17. **Mixed review (unit 6, lesson 15).** $\int_0^{2\pi}\left(1+\sin^2x\right)dx$
+19. Find the mistake. “$e^{-x^2}$ has no antiderivative.”
+=> It has one, for example $\int_0^xe^{-t^2}\,dt$. It has only no simple formula.
+
+20. **Mixed review (unit 6, lesson 15).** $\int_0^{2\pi}\left(1+\sin^2x\right)dx$
 => $2\pi+\pi=3\pi$.
 
 **There is no practice set for this lesson.** If you can tell the table of Step 6 in your own words, you are ready for the unit test.
+
+**Next: unit 7.** Differential equations: you know how fast something changes and look for the function. You will need everything from this unit.

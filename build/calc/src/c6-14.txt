@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **is the top at least as long as the botto
 
 @fig choose | A decision chart. Top at least as high in degree as the bottom: divide. Top is the derivative of the bottom: logarithm. Top is a number and the bottom a quadratic: complete the square, arctan. The same below a root: arcsin.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Use {choose} like a checklist, from the top down. The first question is always about the **degree**: is there at least as much $x$ on top as below? Only if not, you go on. The colors show what will be in the answer in the end: a logarithm, an arctangent or an arcsine. By the end of the lesson you should be able to say that at first sight.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $\int\frac{5}{x+2}\,dx$?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **is the top at least as long as the botto
 
 (d) How often does $x+2$ go into $4x+11$, and what is left over?
 
-=> All four answers, with the place to look if one was hard:
+(e) What is $\arctan1$, and what kind of number is it?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $5\ln\lvert x+2\rvert+C$. Lesson 6.13.
 => (b) $\arctan x+C$. Lesson 6.11.
 => (c) $(x+5)^2-25$. Half of 10 is 5, and $5^2=25$.
 => (d) 4 times, and $4x+11-4(x+2)=3$ is left over.
+=> (e) $\frac\pi4\approx0.785$. It is an angle in radians. You put in a slope (a plain number) and get an angle.
 
 ## Step 1. Dividing: as with numbers
 
@@ -37,7 +42,11 @@ $$ \int\frac{4x+11}{x+2}\,dx=\int\left(4+\frac{3}{x+2}\right)dx=4x+3\ln\lvert x+
 
 @fig parts | The curve (4x + 11)/(x + 2) and the line y = 4. The curve lies above the line, and the distance is 3/(x + 2).
 
+In {parts} you see both parts: the rectangle below the line 4, and the small orange rest above it. The rest gets smaller and smaller to the right, because $x+2$ grows. The curve comes closer and closer to the line 4.
+
 !! never cancel terms. | $\frac{4x+11}{x+2}$ is not $4+\frac{11}{2}$. You can cancel only common **factors** of the whole top and the whole bottom.
+
+**Why doesn't substitution work at once?** The derivative of the bottom $x+2$ is 1. On top there is $4x+11$, which is not a number. So there is an $x$ too many. (You could put $x=u-2$, as in lesson 6.13, Step 15. Try it: $\frac{4u+3}{u}=4+\frac3u$. The same.)
 
 ?? $\int\frac{5x+7}{x+1}\,dx$?
 => $5x+7=5(x+1)+2$. So $5x+2\ln\lvert x+1\rvert+C$.
@@ -56,7 +65,26 @@ $$ 6x-1=6(x-3)+17\qquad\Rightarrow\qquad\frac{6x-1}{x-3}=6+\frac{17}{x-3}
 ?? Rewrite $\frac{2x-9}{x-4}$.
 => $2(x-4)=2x-8$, and $-9$ is 1 less. So $2-\frac{1}{x-4}$.
 
-## Step 3. Long division for higher powers
+## Step 3. If there is a number or a minus in front of the $x$ below
+
+$$ \int\frac{3x-7}{-2x+4}\,dx
+
+1. $3x\div(-2x)=-\frac32$. That is how often the bottom fits.
+2. $-\frac32\cdot(-2x+4)=3x-6$.
+3. From $-6$ to $-7$: the remainder is $-1$.
+
+$$ \frac{3x-7}{-2x+4}=-\frac32+\frac{-1}{-2x+4}=-\frac32+\frac{1}{2x-4}=-\frac32+\frac12\cdot\frac{1}{x-2}
+
+In the middle, top and bottom of the remainder were multiplied by $-1$. Then the 2 was taken out of the bottom. Both make the integral easier:
+
+$$ \int\frac{3x-7}{-2x+4}\,dx=-\frac32x+\frac12\ln\lvert x-2\rvert+C
+
+**Without tidying up** you would have had $\int\frac{-1}{-2x+4}\,dx$, a line inside with $m=-2$: $\frac{-1}{-2}\ln\lvert-2x+4\rvert=\frac12\ln\lvert-2x+4\rvert$. This looks different, but $\lvert-2x+4\rvert=2\lvert x-2\rvert$, so it is $\frac12\ln\lvert x-2\rvert+\frac12\ln2$. The last term is a constant and goes into $C$. Both answers are right.
+
+?? $\int\frac{6x+5}{2x+1}\,dx$?
+=> $6x+5=3(2x+1)+2$. $\int\left(3+\frac{2}{2x+1}\right)dx=3x+\ln\lvert2x+1\rvert+C$. ($\frac12\cdot2=1$.)
+
+## Step 4. Long division for higher powers
 
 $$ \frac{x^3+2x^2-5x+1}{x-1}
 
@@ -72,14 +100,59 @@ $$ \int\ldots\,dx=\frac{x^3}{3}+\frac32x^2-2x-\ln\lvert x-1\rvert+C
 
 @anim uc6l14_div | **Watch it move: long division, step by step.** | Three rounds: divide the first terms, multiply, subtract. At the end −1 is left
 
-**Is a power missing?** Write it with a 0: $x^3+4=x^3+0x^2+0x+4$. Otherwise the columns slip.
-
 !! subtracting means: change all signs. | $2x^2-(-x^2)=3x^2$. This is where most mistakes happen.
 
 ?? $\int\frac{x^2+4x+8}{x+2}\,dx$?
 => $x^2+4x+8=(x+2)(x+2)+4$. So $\int\left(x+2+\frac{4}{x+2}\right)dx=\frac{x^2}{2}+2x+4\ln\lvert x+2\rvert+C$.
 
-## Step 4. Two integrals with a number $a$
+## Step 5. Missing powers, and no remainder
+
+**Is a power missing?** Write it with a 0: $x^3+4=x^3+0x^2+0x+4$. Otherwise the columns slip.
+
+$$ \frac{x^3+4}{x+2}=\frac{x^3+0x^2+0x+4}{x+2}
+
+1. $x^3\div x=x^2$. Times $(x+2)$: $x^3+2x^2$. Left: $-2x^2+0x+4$.
+2. $-2x^2\div x=-2x$. Times $(x+2)$: $-2x^2-4x$. Left: $4x+4$.
+3. $4x\div x=4$. Times $(x+2)$: $4x+8$. Left: $-4$.
+
+$$ \int\left(x^2-2x+4-\frac{4}{x+2}\right)dx=\frac{x^3}{3}-x^2+4x-4\ln\lvert x+2\rvert+C
+
+**Sometimes nothing is left.** $\frac{2x^2+x-6}{x+2}$: $2x$ times, then $-3$ times, remainder 0. So it is simply $2x-3$, and $\int(2x-3)\,dx=x^2-3x+C$. No logarithm! In the practice set some of the answers with $\ln$ are traps for this case.
+
+**A quick test for the remainder:** put in the zero of the bottom. In the first example $x=-2$: $(-2)^3+4=-4$. That is the remainder. In the second: $2\cdot4-2-6=0$.
+
+?? What is the remainder of $\frac{x^3-3x+7}{x-1}$? Don't divide.
+=> $1-3+7=5$.
+
+## Step 6. A quadratic below
+
+If the bottom is a quadratic, you divide in the same way. The remainder may now contain an $x$.
+
+$$ \frac{x^3+2x}{x^2+1}=x+\frac{x}{x^2+1}
+
+$x$ times $(x^2+1)$ is $x^3+x$, and one $x$ is left. The rest is a case for $u=x^2+1$:
+
+$$ \int\frac{x^3+2x}{x^2+1}\,dx=\frac{x^2}{2}+\frac12\ln(x^2+1)+C
+
+When may you stop dividing? As soon as the degree on top is **smaller** than the degree below.
+
+?? Which method for $\int\frac{x^2}{x^2+1}\,dx$?
+=> Same degree: divide. $1-\frac{1}{x^2+1}$. Result: $x-\arctan x+C$.
+
+## Step 7. With bounds
+
+$$ \int_0^4\frac{4x+11}{x+2}\,dx=\left[4x+3\ln\lvert x+2\rvert\right]_0^4=16+3\ln6-3\ln2=16+3\ln3\approx19.3
+
+16 is the rectangle below the line 4, and $3\ln3\approx3.3$ is the orange rest.
+
+@anim uc6l14_area | **Watch it move: a rectangle and a rest.** | The edge moves from 0 to 4. The rectangle grows evenly, 4 per unit. The rest above it grows more and more slowly
+
+!! Look for the gap first. | The function has a gap at $x=-2$, where the bottom is 0. From 0 to 4 that doesn't matter. From $-3$ to 0 the theorem would not be allowed.
+
+?? $\int_2^5\frac{x+1}{x-1}\,dx$?
+=> $1+\frac{2}{x-1}$. $\left[x+2\ln\lvert x-1\rvert\right]_2^5=3+2\ln4\approx5.77$.
+
+## Step 8. Two integrals with a number $a$
 
 You know $\int\frac{1}{1+u^2}\,du=\arctan u+C$. What if there is a 9 instead of the 1?
 
@@ -95,10 +168,36 @@ $$ \int\frac{1}{u^2+a^2}\,du=\frac1a\arctan\frac ua+C\qquad\int\frac{1}{\sqrt{a^
 
 @fig wide | The curves 1/(1 + u²) and 1/(9 + u²). The second has one ninth of the height and three times the width, so its area is one third.
 
+{wide} shows what happens to the picture. The curve $\frac{1}{9+u^2}$ is only one ninth as high, but three times as wide. $\frac19\cdot3=\frac13$. That is the factor in front.
+
 ?? $\int\frac{1}{u^2+25}\,du$?
 => $\frac15\arctan\frac u5+C$.
 
-## Step 5. Completing the square, then the arctangent
+## Step 9. Completing the square
+
+$x^2+10x$ is not a square. But something is missing only at one corner:
+
+@anim uc6l14_square | **Watch it move: completing the square.** | A square x by x and a strip of the width 10. The strip is cut in half, one half is moved below. A corner of 25 is missing to the full square
+
+- The strip $10x$ is cut into two halves of $5x$. One half goes to the right of the square, the other below it.
+- At the corner a piece of $5\cdot5=25$ is missing.
+- So $x^2+10x+25=(x+5)^2$, and $x^2+10x=(x+5)^2-25$.
+
+**The recipe for $x^2+bx+c$:** half of $b$ goes into the parentheses. Then subtract the square of this half, and add $c$.
+
+| Bottom | Half of $b$ | Result |
+| --- | --- | --- |
+| $x^2+10x+34$ | 5 | $(x+5)^2-25+34=(x+5)^2+9$ |
+| $x^2-8x+20$ | $-4$ | $(x-4)^2-16+20=(x-4)^2+4$ |
+| $x^2+5x+7$ | $\frac52$ | $\left(x+\frac52\right)^2-\frac{25}{4}+7=\left(x+\frac52\right)^2+\frac34$ |
+| $x^2+16$ | 0 | is already done |
+
+!! The sign in the parentheses is the sign of $b$. | $x^2-8x$ gives $(x-4)^2$. What is subtracted is always positive: $(-4)^2=16$.
+
+?? Complete the square: $x^2-12x+40$.
+=> $(x-6)^2-36+40=(x-6)^2+4$.
+
+## Step 10. Then the arctangent
 
 $$ \int\frac{1}{x^2+10x+34}\,dx
 
@@ -110,12 +209,35 @@ The top is a number, so no logarithm. The bottom has no zeros. Complete the squa
 
 $$ \int\frac{1}{(x+5)^2+9}\,dx=\frac13\arctan\frac{x+5}{3}+C
 
-@anim uc6l14_square | **Watch it move: completing the square.** | A square x by x and a strip of the width 10. The strip is cut in half, one half is moved below. A corner of 25 is missing to the full square
+**When the number is not a square:** $\int\frac{1}{x^2+5x+7}\,dx$. From the table: $\left(x+\frac52\right)^2+\frac34$. So $a^2=\frac34$ and $a=\frac{\sqrt3}{2}$. $\frac1a=\frac{2}{\sqrt3}$ and $\frac{x+5/2}{\sqrt3/2}=\frac{2x+5}{\sqrt3}$:
 
-?? Rewrite $x^2-8x+20$.
-=> $(x-4)^2+4$. ($16+4=20$.)
+$$ \int\frac{1}{x^2+5x+7}\,dx=\frac{2}{\sqrt3}\arctan\frac{2x+5}{\sqrt3}+C
 
-## Step 6. If there is a number in front of $x^2$
+Not pretty, but nothing new.
+
+?? $\int\frac{1}{x^2-8x+20}\,dx$?
+=> $(x-4)^2+4$, $a=2$: $\frac12\arctan\frac{x-4}{2}+C$.
+
+## Step 11. When does it become an arctangent?
+
+Only if a **positive** number is left behind the square. Compare three bottoms that differ only in the last number:
+
+| Bottom | Completed | Parabola | Integral of 1 over it |
+| --- | --- | --- | --- |
+| $x^2+10x+34$ | $(x+5)^2+9$ | above the axis | $\frac13\arctan\frac{x+5}{3}+C$ |
+| $x^2+10x+25$ | $(x+5)^2$ | touches the axis | $-\frac{1}{x+5}+C$ (power rule) |
+| $x^2+10x+16$ | $(x+5)^2-9$ | crosses the axis | two zeros: another method (Calculus 2) |
+
+@fig three | Three parabolas with the lowest point at x = −5: one 9 above the axis, one touching it, one 9 below with two zeros at −8 and −2.
+
+@anim uc6l14_rest | **Watch it move: only the last number changes.** | The parabola x² + 10x + c slides down as c goes from 34 to 25 and 16. The number behind the square goes from 9 to 0 to −9
+
+In {three} the top parabola never becomes 0. So $\frac{1}{x^2+10x+34}$ has no gap and is a smooth hill, like $\frac{1}{1+x^2}$. That fits the arctangent, which exists for all numbers.
+
+?? For which $c$ does $\int\frac{1}{x^2-6x+c}\,dx$ give an arctangent?
+=> $(x-3)^2-9+c$. For $c>9$.
+
+## Step 12. If there is a number in front of $x^2$
 
 $$ \int\frac{1}{3x^2-12x+60}\,dx
 
@@ -128,7 +250,27 @@ Two factors come together: $\frac13$ from taking out, $\frac14$ from the arctang
 ?? $\int\frac{1}{2x^2+4x+34}\,dx$?
 => $2\left((x+1)^2+16\right)$. So $\frac12\cdot\frac14\arctan\frac{x+1}{4}+C=\frac18\arctan\frac{x+1}{4}+C$.
 
-## Step 7. A root with $-x^2$: the arcsine
+!! Take it out of **all three** terms. | $3x^2-12x+60=3(x^2-4x+20)$. Whoever forgets the 60 gets $(x-2)^2+56$ and a wrong $a$.
+
+## Step 13. A line on top: split it
+
+$$ \int\frac{2x+13}{x^2+10x+34}\,dx
+
+The degree on top is smaller, so no division. The derivative of the bottom is $2x+10$. On top is $2x+13$, three more. So split:
+
+$$ \int\frac{2x+10}{x^2+10x+34}\,dx+\int\frac{3}{x^2+10x+34}\,dx
+
+- The first one is $\ln(x^2+10x+34)$.
+- The second one is $3\cdot\frac13\arctan\frac{x+5}{3}=\arctan\frac{x+5}{3}$.
+
+$$ \int\frac{2x+13}{x^2+10x+34}\,dx=\ln\left(x^2+10x+34\right)+\arctan\frac{x+5}{3}+C
+
+You use both methods in one problem. First create the derivative of the bottom, then look at what remains.
+
+?? Split $\frac{2x+1}{x^2+4x+8}$ like this.
+=> The derivative of the bottom is $2x+4$. $\frac{2x+4}{x^2+4x+8}-\frac{3}{x^2+4x+8}$.
+
+## Step 14. A root with $-x^2$: the arcsine
 
 $$ \int\frac{1}{\sqrt{-x^2+6x+7}}\,dx
 
@@ -145,7 +287,9 @@ $$ \int\frac{1}{\sqrt{16-(x-3)^2}}\,dx=\arcsin\frac{x-3}{4}+C
 ?? $\int\frac{1}{\sqrt{-x^2+2x+8}}\,dx$?
 => $9-(x-1)^2$. So $\arcsin\frac{x-1}{3}+C$.
 
-## Step 8. Which method? A look at the fraction
+**Why do the two differ?** For the arctangent, taking out $a^2$ gives $\frac{1}{a^2}$, and $du=a\,dw$ gives back one $a$: $\frac1a$ is left. For the arcsine, taking $a^2$ out of the **root** gives only $\frac1a$, and $du=a\,dw$ gives it back: 1 is left.
+
+## Step 15. Which method? A look at the fraction
 
 | Fraction | Method | Result has |
 | --- | --- | --- |
@@ -154,15 +298,92 @@ $$ \int\frac{1}{\sqrt{16-(x-3)^2}}\,dx=\arcsin\frac{x-3}{4}+C
 | $\frac{1}{x^2+10x+34}$ | complete the square | $\arctan$ |
 | $\frac{1}{\sqrt{16-(x-3)^2}}$ | square below a root, minus $x^2$ | $\arcsin$ |
 
-?? Which method for $\int\frac{x^2}{x^2+1}\,dx$?
-=> Same degree: divide. $1-\frac{1}{x^2+1}$. Result: $x-\arctan x+C$.
+**Ask in this order:**
 
-## Step 9. The practice sets
+1. Is there a root below? Then complete the square: arcsine (if $x^2$ has a minus).
+2. Is the degree on top at least as large? Divide.
+3. Is the top the derivative of the bottom, up to a number? Logarithm.
+4. Is the top a number? Below a line: logarithm. Below a quadratic: complete the square.
+5. A line over a quadratic: split into 3 and 4.
+
+?? Which method for each: $\int\frac{x}{x+9}\,dx$, $\int\frac{x}{x^2+9}\,dx$, $\int\frac{1}{x^2+9}\,dx$, $\int\frac{x^2}{x^2+9}\,dx$?
+=> Divide. Substitution, $\ln$. Arctangent with $a=3$. Divide, then arctangent.
+
+## Step 16. Check with small numbers
+
+**After dividing:** put in $x=0$. $\frac{x^3+4}{x+2}$ is $\frac42=2$ there. And $x^2-2x+4-\frac{4}{x+2}$ is $4-2=2$. Right. This test takes five seconds and finds nearly every mistake in a division.
+
+**After completing the square:** also $x=0$. $x^2+10x+34$ is 34, and $5^2+9=34$. Right.
+
+**The factor of the arctangent:** at $x=-5$ the function $\frac{1}{x^2+10x+34}$ is $\frac19\approx0.111$. The slope of $\frac13\arctan\frac{x+5}{3}$ there: from $-5$ to $-4.9$ it grows by $\frac13\cdot0.0333=0.0111$. Divided by 0.1 this is 0.111. Right. Without the $\frac13$ it would be 0.333.
+
+?? Someone writes $\frac{5x+7}{x+1}=5+\frac{12}{x+1}$. Test with $x=0$.
+=> Left 7, right 17. Wrong. ($5+\frac{2}{x+1}$ gives 7.)
+
+## Step 17. Enzymes, wide tails, and a picture of data
+
+**Saturation.** The speed of an enzyme reaction depends on the amount $x$ of the substance: $V(x)=\frac{12x}{x+3}$. For small $x$ it grows quickly, then it approaches 12. Division shows why: $V(x)=12-\frac{36}{x+3}$. The 12 is the maximum speed, and the rest gets small. (Biologists call the 3 the Michaelis constant: at $x=3$ the speed is half of the maximum.)
+
+@fig sat | The curve 12x/(x + 3) from 0 to 12 rising toward the line 12. At x = 3 it is 6, half of the maximum.
+
+The average speed for $x$ from 0 to 6: $\frac16\int_0^6V(x)\,dx=\frac16\left[12x-36\ln(x+3)\right]_0^6=\frac16(72-36\ln3)\approx5.4$. The same formula describes dose and effect in {sat}.
+
+**Wide tails.** The Cauchy density with center $m$ and width $s$ is $\frac1\pi\cdot\frac{s}{(x-m)^2+s^2}$. A completed square! So the probability is an arctangent, and half of all values lie between $m-s$ and $m+s$.
+
+**A map of data.** The method t-SNE draws data with many features as points in a plane. The similarity of two points at the distance $d$ is $\frac{1}{1+d^2}$. This falls much more slowly than a bell curve, so that groups don't pile up in the middle.
+
+?? At which $x$ does $V(x)$ reach 9?
+=> $\frac{12x}{x+3}=9$, so $12x=9x+27$ and $x=9$.
+
+## Step 18. Five problems from start to finish
+
+**18a.** $\int\frac{5x+1}{x+3}\,dx$.
+
+$5(x+3)=5x+15$. To get $5x+1$, add $-14$. $\int\left(5-\frac{14}{x+3}\right)dx=5x-14\ln\lvert x+3\rvert+C$.
+
+**18b.** $\int\frac{2x^3+3x^2-4}{x+2}\,dx$.
+
+Write $+0x$. $2x^2$, then $-x$, then $+2$, remainder $-8$. (Test: $x=-2$ on top: $-16+12-4=-8$.) Result: $\frac23x^3-\frac{x^2}{2}+2x-8\ln\lvert x+2\rvert+C$.
+
+**18c.** $\int\frac{1}{4x^2+8x+40}\,dx$.
+
+$4(x^2+2x+10)=4\left((x+1)^2+9\right)$. $\frac14\cdot\frac13\arctan\frac{x+1}{3}+C=\frac{1}{12}\arctan\frac{x+1}{3}+C$.
+
+**18d.** $\int_2^5\frac{1}{x^2-4x+13}\,dx$.
+
+$(x-2)^2+9$. $\left[\frac13\arctan\frac{x-2}{3}\right]_2^5=\frac13(\arctan1-\arctan0)=\frac{\pi}{12}\approx0.262$. Estimate: the height goes from $\frac19$ to $\frac1{18}$, the width is 3, so between 0.17 and 0.33. Fits.
+
+**18e.** $\int\frac{1}{\sqrt{10x-x^2}}\,dx$.
+
+$-(x^2-10x)=-\left((x-5)^2-25\right)=25-(x-5)^2$. $\arcsin\frac{x-5}{5}+C$.
+
+?? In 18e, for which $x$ does the function exist?
+=> $25-(x-5)^2>0$: between 0 and 10. You also see it from $x(10-x)>0$.
+
+## Step 19. The practice sets
 
 1. **Integration using long division:** a line over a line, or a cubic over a line.
 2. **Integration using completing the square:** arctangent, with and without a number in front, and arcsine.
 
 In both sets you choose from four answers. If you are not sure, differentiate an answer or test a number: for $x=0$ in Step 1 the fraction is 5.5, and the derivative of the answer is $4+\frac32=5.5$.
+
+**Eight problems like the ones you will meet.** Cover the answers.
+
+**19a.** $\int\frac{4x+3}{x+2}\,dx$: A $4x+5\ln\lvert x+2\rvert+C$, B $4x-5\ln\lvert x+2\rvert+C$, C $2x^2-5\ln\lvert x+2\rvert+C$. ***Answer:*** B. $4(x+2)=4x+8$, and 3 is 5 less.
+
+**19b.** $\int\frac{5x-2}{x-1}\,dx$. ***Answer:*** $5x+3\ln\lvert x-1\rvert+C$.
+
+**19c.** $\int\frac{x^3+2x}{x-1}\,dx$: A $\frac{x^3}{3}+\frac{x^2}{2}+3x+3\ln\lvert x-1\rvert+C$, B $\frac{x^3}{3}+3x+3\ln\lvert x-1\rvert+C$, C $\frac{x^3}{3}-\frac{x^2}{2}+3x-3\ln\lvert x-1\rvert+C$. ***Answer:*** A. The remainder is $1+2=3$. In B the $x^2$ column was forgotten.
+
+**19d.** $\int\frac{3x^3-5x^2-4x+4}{x-2}\,dx$. ***Answer:*** The remainder is $24-20-8+4=0$. $3x^2+x-2$, so $x^3+\frac{x^2}{2}-2x+C$.
+
+**19e.** $\int\frac{1}{x^2-4x+29}\,dx$: A $\frac15\arctan\frac{x-2}{5}+C$, B $\frac15\arcsin\frac{x-2}{5}+C$, C $\frac{1}{25}\arctan\frac{x-2}{5}+C$. ***Answer:*** A.
+
+**19f.** $\int\frac{1}{3x^2+18x+75}\,dx$. ***Answer:*** $3\left((x+3)^2+16\right)$: $\frac{1}{12}\arctan\frac{x+3}{4}+C$.
+
+**19g.** $\int\frac{1}{\sqrt{-x^2-6x+7}}\,dx$. ***Answer:*** $16-(x+3)^2$: $\arcsin\frac{x+3}{4}+C$. No $\frac14$ in front.
+
+**19h.** $\int\frac{1}{\sqrt{-x^2-12x-35}}\,dx$. ***Answer:*** $-(x+6)^2+36-35=1-(x+6)^2$: $\arcsin(x+6)+C$.
 
 ## Summary
 
@@ -172,6 +393,12 @@ In both sets you choose from four answers. If you are not sure, differentiate an
 | $\frac{\text{number}}{\text{quadratic}}$ | $(x+p)^2+a^2$ | $\frac1a\arctan\frac{x+p}{a}+C$ |
 | $k$ in front of $x^2$ | take it out first | factor $\frac1k$ |
 | $\frac{1}{\sqrt{a^2-(x+p)^2}}$ | read off $a$ | $\arcsin\frac{x+p}{a}+C$ |
+
+- First compare the degrees. Then look at the derivative of the bottom. Then complete the square.
+- Test a division and a completed square with $x=0$.
+- The remainder is the top at the zero of the bottom.
+- Positive number behind the square: arctangent. Zero: power rule. Negative: another method.
+- $\frac1a$ in front of the arctangent, nothing in front of the arcsine.
 
 ## Check yourself
 
@@ -190,40 +417,51 @@ In both sets you choose from four answers. If you are not sure, differentiate an
 5. $\int\frac{x^3-x^2+3}{x-1}\,dx$
 => $x^2+\frac{3}{x-1}$, so $\frac{x^3}{3}+3\ln\lvert x-1\rvert+C$
 
-6. Complete the square: $x^2+6x+25$.
+6. $\int\frac{3x-5}{-x+1}\,dx$
+=> $-3(-x+1)=3x-3$, remainder $-2$. $-3+\frac{2}{x-1}$: $-3x+2\ln\lvert x-1\rvert+C$.
+
+7. Complete the square: $x^2+6x+25$.
 => $(x+3)^2+16$
 
-7. $\int\frac{1}{x^2+6x+25}\,dx$
+8. $\int\frac{1}{x^2+6x+25}\,dx$
 => $\frac14\arctan\frac{x+3}{4}+C$
 
-8. $\int\frac{1}{x^2-2x+2}\,dx$
+9. $\int\frac{1}{x^2-2x+2}\,dx$
 => $(x-1)^2+1$: $\arctan(x-1)+C$
 
-9. $\int\frac{1}{5x^2+20x+40}\,dx$
+10. $\int\frac{1}{5x^2+20x+40}\,dx$
 => $5\left((x+2)^2+4\right)$: $\frac{1}{10}\arctan\frac{x+2}{2}+C$
 
-10. $\int\frac{1}{\sqrt{25-x^2}}\,dx$
+11. $\int\frac{2x+9}{x^2+4x+8}\,dx$
+=> $2x+9=(2x+4)+5$ and $(x+2)^2+4$. $\ln(x^2+4x+8)+\frac52\arctan\frac{x+2}{2}+C$.
+
+12. $\int\frac{1}{\sqrt{25-x^2}}\,dx$
 => $\arcsin\frac x5+C$
 
-11. $\int\frac{1}{\sqrt{-x^2-8x+9}}\,dx$
+13. $\int\frac{1}{\sqrt{-x^2-8x+9}}\,dx$
 => $25-(x+4)^2$: $\arcsin\frac{x+4}{5}+C$
 
-12. $\int_0^3\frac{1}{x^2+9}\,dx$
+14. $\int_0^3\frac{1}{x^2+9}\,dx$
 => $\left[\frac13\arctan\frac x3\right]_0^3=\frac13\cdot\frac\pi4=\frac{\pi}{12}$
 
-13. The effect of a dose $x$ is $E(x)=\frac{80x}{x+20}$ (percent). Rewrite it and find $\int_0^{20}E(x)\,dx$.
+15. The effect of a dose $x$ is $E(x)=\frac{80x}{x+20}$ (percent). Rewrite it and find $\int_0^{20}E(x)\,dx$.
 => $80-\frac{1600}{x+20}$. $\left[80x-1600\ln(x+20)\right]_0^{20}=1600-1600\ln2\approx491$.
 
-14. The density $p(x)=\frac{1}{\pi}\cdot\frac{1}{1+x^2}$ is used for data with extreme values. What is the probability of a value from $-1$ to 1?
+16. The density $p(x)=\frac{1}{\pi}\cdot\frac{1}{1+x^2}$ is used for data with extreme values. What is the probability of a value from $-1$ to 1?
 => $\frac1\pi\left(\frac\pi4-\left(-\frac\pi4\right)\right)=\frac12$.
 
-15. For which integrals do you have to divide first? Choose all. (a) $\int\frac{x+5}{x-2}\,dx$ (b) $\int\frac{3}{x-2}\,dx$ (c) $\int\frac{x^2}{x+1}\,dx$ (d) $\int\frac{2x}{x^2+1}\,dx$ (e) $\int\frac{x^2+3}{x^2+1}\,dx$
+17. For which integrals do you have to divide first? Choose all. (a) $\int\frac{x+5}{x-2}\,dx$ (b) $\int\frac{3}{x-2}\,dx$ (c) $\int\frac{x^2}{x+1}\,dx$ (d) $\int\frac{2x}{x^2+1}\,dx$ (e) $\int\frac{x^2+3}{x^2+1}\,dx$
 => (a), (c) and (e). In (b) and (d) the degree on top is smaller.
 
-16. Find the mistake. “$\int\frac{1}{x^2+4x+13}\,dx=\arctan\frac{x+2}{3}+C$.”
+18. Find the mistake. “$\int\frac{1}{x^2+4x+13}\,dx=\arctan\frac{x+2}{3}+C$.”
 => The factor $\frac13$ is missing: $\frac13\arctan\frac{x+2}{3}+C$.
 
-17. **Mixed review (unit 6, lesson 13).** $\int_0^1\frac{x}{x^2+1}\,dx$
+19. Find the mistake. “$x^2-10x+30=(x-5)^2+30$.”
+=> The 25 was not subtracted: $(x-5)^2-25+30=(x-5)^2+5$. Test with $x=0$: 30 on the left, 55 on the right.
+
+20. **Mixed review (unit 6, lesson 13).** $\int_0^1\frac{x}{x^2+1}\,dx$
 => $u$ from 1 to 2: $\frac12\ln2\approx0.35$.
 
 **Ready for the practice sets?** The exercises are **Integration using long division** and **Integration using completing the square**. If questions 2, 5, 7 and 11 went well, go ahead.
+
+**Next: lesson 6.15.** Powers of sine and cosine, such as $\int\sin^3x\,dx$: one identity makes a substitution out of them.

@@ -1,13 +1,17 @@
 Calculus 1, unit 6, lesson 1 from scratch: adding up change
 Until now you had an amount and looked for its rate of change. Now it goes the other way around: you know the **rate** (liters per minute, meters per second) and want the **total**. It turns out that the total is an area. That is the start of integral calculus.
 
+Until now you had an amount and looked for its rate of change. Now it goes the other way around: you know the **rate** (liters per minute, meters per second) and want the **total**. It turns out that the total is an area. Finding areas with a curved edge is one of the oldest problems of mathematics, and integral calculus is the answer to it. This lesson has three videos, one article and one practice set. You learn what the area under a rate means, how to find it when the graph is made of straight lines, and how it is written.
+
 The one idea behind the whole lesson: **the area under the graph of a rate is the total change of the amount.**
 
 **Where you will use this.** If you know how many people get infected per week, the area under that curve is the number of cases. The area under a drug's concentration curve says how much of it the body has met.
 
 @fig idea | Left: the graph of a rate in liters per minute, the area under it from 0 to 6 minutes is shaded. Right: a tank filled with exactly this many liters.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+On the left of {idea} you see how fast the water comes in at each moment. On the right you see how much is there after 6 minutes. The left picture has no tank, and the right one has no clock. Still, the shaded area on the left and the water on the right are the same number. This lesson explains why.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) A pump delivers 8 liters per minute. How much is that in 5 minutes?
 
@@ -17,11 +21,14 @@ The one idea behind the whole lesson: **the area under the graph of a rate is th
 
 (d) $V'(t)$ is given in liters per minute. What does $V'(3)=-2$ mean?
 
-=> All four answers, with the place to look if one was hard:
+(e) A rate goes evenly from 4 to 10. What is its average?
+
+=> All five answers, with the place to look if one was hard:
 => (a) 40 liters.
 => (b) $\frac12\cdot10\cdot6=30$.
 => (c) Miles. The hours cancel.
 => (d) At minute 3 the tank is losing 2 liters per minute. See lesson 4.1.
+=> (e) $\frac{4+10}{2}=7$. “Evenly” means that the graph is a straight line.
 
 ## Step 1. A constant rate is a rectangle
 
@@ -30,6 +37,8 @@ The pump delivers 8 liters per minute, for 5 minutes. Total: $8\cdot5=40$ liters
 Now draw the rate. It is a horizontal line at height 8. The region under it from 0 to 5 is a rectangle with height 8 and width 5. Its **area** is $8\cdot5=40$. The same multiplication!
 
 @fig constant | The rate is a horizontal line at 8 liters per minute. The rectangle from 0 to 5 minutes has the area 40. One small square stands for 1 liter.
+
+**Look at one small square.** It is 1 minute wide and 1 liter per minute high. So it stands for $1\cdot1=1$ liter. There are 40 such squares under the line, so there are 40 liters. Counting squares and multiplying are the same thing.
 
 **The unit of the area** is height unit times width unit:
 
@@ -40,7 +49,30 @@ So such an “area” is not measured in square meters. It has the unit of the a
 ?? A printer prints 12 pages per minute for 4 minutes. What is the height of the rectangle, what is its width, and what does its area mean?
 => Height 12 pages per minute, width 4 minutes. The area is 48 pages.
 
-## Step 2. When the rate changes
+## Step 2. Read the scale before you count
+
+A square on the paper isn't always worth 1. It depends on the axes. Suppose the marks at the bottom are 10 minutes apart and the marks on the left 2 liters per minute apart. Then one square is worth
+
+$$ 10\text{ min}\cdot2\,\frac{\text{liters}}{\text{min}}=20\text{ liters}
+
+**And the units of time must match.** A rate in liters per *minute* with a bottom axis in *hours* can't be multiplied directly. The minutes don't cancel the hours. Change one of them first.
+
+**Example.** A pump gives 12 liters per minute for 2 hours. 2 hours are 120 minutes. $12\cdot120=1440$ liters. Not 24!
+
+| Rate | Bottom axis | The area is measured in |
+| --- | --- | --- |
+| liters per minute | minutes | liters |
+| miles per hour | hours | miles |
+| patients per hour | hours | patients |
+| grams per day | days | grams |
+| dollars per month | months | dollars |
+
+The rule behind the table: if the rate is measured in “A per B” and the bottom axis in B, the area is measured in A.
+
+?? A rate is given in cases per week. The bottom axis goes from week 0 to week 8. What is the unit of the area?
+=> Cases. “Per week” and “weeks” cancel.
+
+## Step 3. When the rate changes
 
 A hose is opened slowly. In 10 minutes its rate rises evenly from 0 to 6 liters per minute. How much water comes out?
 
@@ -57,7 +89,42 @@ Here it is a triangle: $\frac12\cdot10\cdot6=30$ liters.
 ?? After 5 minutes the rate is 3 liters per minute. How much water has come out by then?
 => $\frac12\cdot5\cdot3=7.5$ liters. Not half of 30!
 
-## Step 3. Three shapes that you need
+## Step 4. Why thin strips give the right answer
+
+“Almost a thin rectangle” is a big claim. Test it with the hose. Its rate is $r(t)=0.6t$ liters per minute. Cut the 10 minutes into 5 strips of 2 minutes each. In each strip act as if the rate were constant, namely as large as at the **end** of the strip.
+
+| Strip | rate at the end | width | water, about |
+| --- | --- | --- | --- |
+| 0 to 2 | 1.2 | 2 | 2.4 |
+| 2 to 4 | 2.4 | 2 | 4.8 |
+| 4 to 6 | 3.6 | 2 | 7.2 |
+| 6 to 8 | 4.8 | 2 | 9.6 |
+| 8 to 10 | 6.0 | 2 | 12.0 |
+| | | sum | 36.0 |
+
+36 is too much, because in each strip the real rate is smaller than at the end. If you take the rate at the **start** of each strip, you get $0+2.4+4.8+7.2+9.6=24$. That is too little. The truth is between 24 and 36.
+
+Now make the strips thinner.
+
+| Number of strips | with the rate at the start | with the rate at the end |
+| --- | --- | --- |
+| 5 | 24 | 36 |
+| 10 | 27 | 33 |
+| 100 | 29.7 | 30.3 |
+| 1000 | 29.97 | 30.03 |
+
+@fig strips | The line r(t) = 0.6t from 0 to 10 with rectangles. Left 5 wide strips stick out above the line. Right 20 thin strips almost fill the triangle exactly.
+
+Both columns close in on 30, the area of the triangle. That is a **limit**, the idea from unit 1. {strips} shows why it works: the little pieces that stick out get smaller and smaller, even all of them together.
+
+@anim uc6l1_strips | **Watch it move: thinner strips.** The sum of the rectangles comes closer to 30. | Rectangles under the line r(t) = 0.6t. First 5, then 10, then 25, then 100 strips. Their sum goes from 36 to 33 to 31.2 to 30.3
+
+This works for curves too, and that is the point. For a triangle you have a formula. For a region with a curved edge you usually don't. But you can always cut it into strips, add them, and make them thinner. Lesson 6.2 does that by hand, lesson 6.3 with a limit.
+
+?? With 100 strips the sum lies between 29.7 and 30.3. How far is each of them from the truth?
+=> By 0.3. With 5 strips it was 6. 20 times as many strips, a 20 times smaller error.
+
+## Step 5. Three shapes that you need
 
 In this lesson all the graphs are made of straight lines. So three formulas are enough:
 
@@ -74,7 +141,11 @@ If you forget the trapezoid formula, cut it into a rectangle and a triangle: $20
 ?? A rate rises evenly from 2 to 10 miles per hour within 3 hours. Find the total.
 => $3\cdot\frac{2+10}{2}=18$ miles.
 
-## Step 4. A graph with several pieces
+**Does the trapezoid formula fit the other two?** Yes. For a rectangle both heights are equal, so the average is that height. For a triangle one height is 0, so the average is half of the other. If you remember only one formula, remember this one: **width times average height**.
+
+!! The average height works only for straight lines. | If the graph is curved between the two ends, the average of the two end heights is not the average height of the region.
+
+## Step 6. A graph with several pieces
 
 Patients arrive at an emergency room. The graph shows how many per hour.
 
@@ -92,10 +163,35 @@ Total: $24+36+12=72$ patients.
 
 !! width, not the right end. | The rectangle goes from 4 to 7. Its width is $7-4=3$, not 7.
 
-?? In the video a hot tub leaks at a rate that is 0 at the start, 2 gallons per minute after 20 minutes. How much is lost in these 20 minutes?
-=> A triangle: $\frac12\cdot20\cdot2=20$ gallons.
+?? The same emergency room. How many patients arrive in the first 2 hours?
+=> The line rises 3 per hour each hour, so at hour 2 it has the height 6. $\frac12\cdot2\cdot6=6$ patients.
 
-## Step 5. The notation
+## Step 7. A leak that jumps
+
+In the third video something leaks slowly, and then somebody opens a drain. The graph of the rate jumps. Here is a problem of the same kind.
+
+**A water tank has a crack.** At first the water only drips. Within 30 minutes the leak grows evenly from 0 to 3 gallons per minute. Then the owner opens the drain to empty the tank for the repair. At once the rate jumps to 18 gallons per minute. While the tank gets emptier, the rate falls evenly to 6 gallons per minute. After another 40 minutes the tank is empty. How much water was in it at the beginning?
+
+@fig leak | The rate at which the water leaves the tank. A small triangle from 0 to 30 minutes up to 3 gallons per minute, then a jump to 18, then a line falling to 6 at 70 minutes. The areas are 45 and 480.
+
+**1. Turn the question around.** At the end the tank is empty. So everything that was in it has run out. “How much was in it?” is the same as “how much ran out?”, and that is the area.
+
+**2. The first piece.** A triangle: $\frac12\cdot30\cdot3=45$ gallons.
+
+**3. The second piece.** From 30 to 70, width 40. A trapezoid with the heights 18 and 6: $40\cdot\frac{18+6}{2}=40\cdot12=480$ gallons.
+
+**4. The sum.** $45+480=525$ gallons.
+
+**Another way for the second piece.** Cut it into a rectangle below ($40\cdot6=240$) and a triangle on top ($\frac12\cdot40\cdot12=240$). Again 480.
+
+**What about the jump?** The graph has a vertical gap at 30. A vertical line has the width 0, so it has no area. You don't have to do anything about it. Just start a new piece there.
+
+!! The top triangle has the height $18-6=12$. | It stands on the rectangle, not on the axis. If you take 18 as its height, you count the rectangle's part twice.
+
+?? In a similar problem the rate falls evenly from 10 to 4 within 25 minutes. Calculate the total in two ways.
+=> Average height: $25\cdot7=175$. Rectangle and triangle: $25\cdot4+\frac12\cdot25\cdot6=100+75=175$.
+
+## Step 8. The notation
 
 The area under the graph of $r$ from $a$ to $b$ has its own symbol, the **definite integral**:
 
@@ -107,16 +203,53 @@ $$ \int_a^br(t)\,dt
 - $r(t)$ is the height, $dt$ the width of a very thin strip. $r(t)\,dt$ is the area of this strip.
 - Read: “the integral from $a$ to $b$ of $r$ of $t$, $dt$”.
 
+**Where does this sign come from?** Write down the sum of the strips from Step 4, once with ordinary letters:
+
+$$ r(t_1)\,\Delta t+r(t_2)\,\Delta t+\dots+r(t_n)\,\Delta t=\sum_{i=1}^{n}r(t_i)\,\Delta t
+
+$\Delta t$ (“delta t”) is the width of one strip, $r(t_i)$ is the height of strip number $i$, and $\sum$ is the Greek letter S and means “add all of these”. Now let the strips get thinner and their number get larger. In the limit two signs change:
+
+| Sum of strips | Limit | Meaning |
+| --- | --- | --- |
+| $\sum$ | $\int$ | add up |
+| $r(t_i)$ | $r(t)$ | height |
+| $\Delta t$ | $dt$ | width |
+| $i=1$ to $n$ | $a$ to $b$ | where it starts and ends |
+
+Gottfried Wilhelm Leibniz invented the sign around 1675. He took a long S, the first letter of the Latin word for “sum”.
+
+The same with $x$: the area under $y=f(x)$, above the $x$-axis, between $x=a$ and $x=b$ is $\int_a^bf(x)\,dx$. It doesn't have to be a rate. Any area under a curve is written like this.
+
+!! The $dt$ is part of the sign. | It says which letter runs along the bottom. Without it the height has no width, and the units don't come out right.
+
+?? Write as an integral: the area under $y=x^2$ from 1 to 3.
+=> $\int_1^3x^2\,dx$.
+
+## Step 9. The interval is part of the meaning
+
 For the emergency room: $\int_0^9r(t)\,dt=72$ and $\int_4^7r(t)\,dt=36$.
 
 **The interval belongs to the meaning.** $\int_4^7r(t)\,dt=36$ says: “**between** hour 4 and hour 7, 36 patients arrive”. Not “by hour 7”. That would be $\int_0^7$, and it is 60.
 
 If the interval has the length 1, such as $\int_2^3$, people like to say “during the third hour”.
 
+@anim uc6l1_between | **Watch it move: between hour 4 and hour 7.** One counter starts at hour 0, the other only at hour 4. | A line sweeps over the graph of arrivals from hour 0 to hour 7. The total since hour 0 grows to 60, the total since hour 4 grows to 36
+
+**Four ways to misread it.** $r(t)$ is a runner's speed in kilometers per hour, and $\int_2^3r(t)\,dt=11$.
+
+| Sentence | Right? |
+| --- | --- |
+| “She runs 11 kilometers every hour.” | No. It is only about one hour. |
+| “She runs 11 kilometers in 3 hours.” | No. The first two hours are left out. |
+| “She runs 11 kilometers during the third hour.” | **Yes.** From $t=2$ to $t=3$. |
+| “Her speed increases by 11 from hour 2 to hour 3.” | No. An integral of a speed is a distance, not a change of speed. |
+
+Why the *third* hour? The first hour goes from 0 to 1, the second from 1 to 2, the third from 2 to 3. The number of the hour is its right end.
+
 ?? $v(t)$ is a speed in meters per second. What does $\int_3^8v(t)\,dt=40$ mean?
 => From second 3 to second 8 the object covers 40 meters.
 
-## Step 6. Change is not the same as amount
+## Step 10. Change is not the same as amount
 
 A tank already contains 15 liters. Then water flows in at a rate $r(t)$ with $\int_0^6r(t)\,dt=40$. How much is in the tank after 6 minutes?
 
@@ -130,16 +263,114 @@ $$ \text{amount at }b=\text{amount at }a+\int_a^br(t)\,dt
 
 If the rate is negative (water flows out), its graph lies below the axis. Then the area counts as **negative**, because the amount becomes smaller. Lesson 6.8 deals with that.
 
+**Read such an expression from left to right.** A bakery's revenue comes in at $r(t)$ thousand dollars per month. $4+\int_1^6r(t)\,dt=31$, where 4 thousand is what it made in the first month. The 4 covers month 1, the integral covers the time from the end of month 1 to the end of month 6. Together: by the end of month 6 the bakery has made 31 thousand dollars. The integral alone is 27.
+
 ?? A child weighs 9 kg at age 1. The growth rate is $w(t)$ kg per year with $\int_1^3w(t)\,dt=4.8$. How much does the child weigh at age 3?
 => $9+4.8=13.8$ kg.
 
-## Step 7. The practice set
+## Step 11. Two directions of the same road
+
+In units 2 to 5 you went from an amount to its rate: that is the derivative. Now you go from the rate back to the amount: that is the integral.
+
+@fig twoway | Two boxes. The left one says amount, V(t) = 0.3t². The right one says rate, r(t) = 0.6t. An arrow to the right says derivative, an arrow back says integral, area.
+
+**Test it with the hose.** After $t$ minutes the area is a triangle with the width $t$ and the height $0.6t$:
+
+$$ V(t)=\frac12\cdot t\cdot0.6t=0.3t^2
+
+Now take the derivative: $V'(t)=0.6t$. That is exactly the rate you started with. The area up to $t$ grows at the rate $r(t)$.
+
+That is no accident. It is the most important fact of this unit, the **fundamental theorem of calculus**, and lesson 6.4 explains it. A function whose derivative is $r$ is called an **antiderivative** of $r$. So $0.3t^2$ is an antiderivative of $0.6t$.
+
+You will also see integrals of a derivative. If $k(t)$ is the number of kilograms a factory has produced by hour $t$, then $k'(t)$ is the rate, and
+
+$$ \int_0^5k'(t)\,dt=\text{ what was produced in the first 5 hours}
+
+?? $h(t)$ is the height of a plant in cm. What does $\int_2^6h'(t)\,dt$ mean ($t$ in weeks)?
+=> $h'$ is the growth rate. The integral is the growth in cm from week 2 to week 6.
+
+## Step 12. Check with small numbers
+
+Before you calculate an area, put it between two rectangles. The smallest height times the width is too little, the largest height times the width is too much.
+
+**The second piece of the leak.** Width 40, heights between 6 and 18. So the area is between $40\cdot6=240$ and $40\cdot18=720$. Your answer 480 is exactly in the middle, as it must be for a straight line.
+
+**The emergency room.** Width 9, largest height 12: at most 108. The answer 72 is smaller. Good. If you had forgotten a $\frac12$ somewhere, you would perhaps have 96 or 84. That is also below 108. So this check finds big slips, not every slip.
+
+**A second check: go back.** The hose gives 30 liters in 10 minutes, on average 3 liters per minute. The rate goes from 0 to 6. An average of 3 fits. If your average rate is outside the range of the graph, something is wrong.
+
+?? A rate stays between 5 and 9 gallons per minute for 20 minutes. Somebody finds 210 gallons. Possible?
+=> No. It must be between 100 and 180.
+
+## Step 13. An area that isn't a number of things
+
+After a dose of a drug, the concentration in the blood is measured again and again. Doctors want to know how much of the drug the body has met in total. They take the area under the concentration curve, called the **AUC** (“area under the curve”).
+
+**Example.** The concentration rises evenly from 0 to 8 mg per liter in the first hour. Then it falls evenly to 2 mg per liter at hour 5, and evenly to 0 at hour 9.
+
+| Hours | Shape | Area |
+| --- | --- | --- |
+| 0 to 1 | triangle | $\frac12\cdot1\cdot8=4$ |
+| 1 to 5 | trapezoid | $4\cdot\frac{8+2}{2}=20$ |
+| 5 to 9 | triangle | $\frac12\cdot4\cdot2=4$ |
+| 0 to 9 | | 28 |
+
+The unit is mg per liter **times** hours. A concentration isn't a rate “per hour”, so nothing cancels. The number 28 is an exposure: high for a short time and low for a long time can give the same area. Two pills with the same AUC give the body the same total exposure, even if one has a higher peak.
+
+**In epidemiology and in machine learning.** The area under the curve of new cases per week is the number of cases (question 13 below). A model that learns has a rate at which its loss changes, and the area under it is the total change of the loss.
+
+?? Pill A: triangle with peak 12 and length 6 hours. Pill B: triangle with peak 6 and length 12 hours. Compare the AUC.
+=> Both $\frac12\cdot72=36$. The same exposure, but A has twice the peak.
+
+## Step 14. Five problems from start to finish
+
+**Problem 1.** A pump fills a pool with 30 liters per minute for 20 minutes. Then the rate falls evenly to 10 liters per minute within 40 minutes. How much water is that?
+
+*Solution.* Two pieces. Rectangle: $20\cdot30=600$. Trapezoid: $40\cdot\frac{30+10}{2}=800$. Together 1400 liters.
+
+**Problem 2.** A bottling machine leaks. At the start it loses 12 liters per minute, and that falls evenly to 9 within 30 minutes. Then a worker closes the leak: within 6 minutes the rate falls to 0. How much is lost?
+
+*Solution.* Trapezoid: $30\cdot\frac{12+9}{2}=30\cdot10.5=315$. Triangle: $\frac12\cdot6\cdot9=27$. Together 342 liters. Check: at most $36\cdot12=432$. Fine.
+
+**Problem 3.** The speed of a hiker rises evenly from 0 to 6 km per hour in the first hour, stays at 6 until hour 3 and falls evenly to 0 at hour 4. Find $\int_1^4v(t)\,dt$ and say what it means.
+
+*Solution.* Start at 1, not at 0. Rectangle from 1 to 3: $2\cdot6=12$. Triangle from 3 to 4: $\frac12\cdot1\cdot6=3$. Together 15. From hour 1 to hour 4 the hiker walks 15 km.
+
+**Problem 4.** At $t=0$ a culture of bacteria weighs 4 grams. Its growth rate rises evenly from 1 gram per day to 5 grams per day within 8 days. How much does it weigh after 8 days?
+
+*Solution.* The change: $8\cdot\frac{1+5}{2}=24$ grams. The start value: 4 grams. Together 28 grams.
+
+**Problem 5.** A tap runs with 5 liters per minute from 2:00 to 3:30. How much water is that?
+
+*Solution.* The time is 90 minutes, not 1.5. $5\cdot90=450$ liters.
+
+?? In Problem 4, which part is $\int_0^8r(t)\,dt$?
+=> Only the 24 grams. The 4 grams were there before.
+
+## Step 15. The practice set and the article
 
 **Accumulation of change:** twelve word problems with a graph made of lines. The question is always the total.
 
 - Look at the axis on the left: “per minute” or “per hour”? The unit of time must fit the bottom axis.
 - Cut at each corner. Write the area into each piece.
 - A leak that ends means that the graph reaches 0. Then the total is everything that was lost.
+
+The article *Exploring accumulation of change* asks about meanings: the unit, the interval, the start value, and an integral of a derivative.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**15a.** A water cooler empties in 5 minutes. The rate starts at 8 gallons per minute and falls evenly to 0. How much was in it? ***Answer:*** $\frac12\cdot5\cdot8=20$ gallons.
+
+**15b.** A leak starts at 14 gallons per minute and falls evenly to 10 within 20 minutes. Then it is closed evenly within 5 minutes. How much is lost? ***Answer:*** $20\cdot12+\frac12\cdot5\cdot10=240+25=265$ gallons.
+
+**15c.** $r(t)$ is in grams per hour. What is the unit of $\int_0^6r(t)\,dt$? (hours, grams, grams per hour) ***Answer:*** Grams.
+
+**15d.** Someone walks at $r(t)$ km per hour. What does $\int_4^5r(t)\,dt=7$ mean? ***Answer:*** During the fifth hour the person walks 7 km. Not “in 5 hours”, and not “each hour”.
+
+**15e.** A shop's revenue is $r(t)$ thousand dollars per month. By the end of month 2 it has made 5 thousand. What does $5+\int_2^8r(t)\,dt=26$ mean? ***Answer:*** By the end of month 8 the shop has made 26 thousand dollars in total. (From month 2 to month 8 alone it is 21.)
+
+?? A question gives the graph of a rate and asks “how much is in the tank after 10 minutes?” What do you have to look for in the text?
+=> The amount at the start. If the tank was empty, the area is the answer. Otherwise add.
 
 ## Summary
 
@@ -151,6 +382,13 @@ If the rate is negative (water flows out), its graph lies below the axis. Then t
 | unit | rate unit times time unit |
 | $\int_a^br(t)\,dt$ | change **between** $a$ and $b$ |
 | “already contains” | add the start value |
+
+- One small square is worth (its width) times (its height), with units.
+- A jump in the graph has no area. Start a new piece there.
+- If a tank is empty at the end, the area under the leak is what was in it at the start.
+- $\int_2^3$ is “during the third hour”.
+- Derivative: from the amount to the rate. Integral: from the rate back to the change of the amount.
+- Check: the area lies between smallest height times width and largest height times width.
 
 ## Check yourself
 
@@ -169,40 +407,54 @@ If the rate is negative (water flows out), its graph lies below the axis. Then t
 5. A cyclist's speed rises evenly from 0 to 9 meters per second within 6 seconds and then stays at 9 for 10 seconds. Distance?
 => $27+90=117$ meters.
 
-6. What is the unit of $\int_0^8r(t)\,dt$ if $r$ is in dollars per day and $t$ in days?
+6. A graph has marks every 5 minutes at the bottom and every 4 liters per minute on the left. How much is one square worth?
+=> $5\cdot4=20$ liters.
+
+7. What is the unit of $\int_0^8r(t)\,dt$ if $r$ is in dollars per day and $t$ in days?
 => Dollars.
 
-7. $r(t)$ is in tons per week. Describe $\int_5^9r(t)\,dt$ in words.
+8. $r(t)$ is in tons per week. Describe $\int_5^9r(t)\,dt$ in words.
 => The number of tons that are added from week 5 to week 9.
 
-8. A tank contains 30 liters, and $\int_0^4r(t)\,dt=22$. How much is in it at $t=4$?
+9. A tank contains 30 liters, and $\int_0^4r(t)\,dt=22$. How much is in it at $t=4$?
 => 52 liters.
 
-9. In the emergency room (Step 4), what is $\int_0^7r(t)\,dt$?
+10. A tank loses water at a rate that rises evenly from 0 to 4 gallons per minute within 15 minutes. Then the drain is opened: the rate jumps to 24 and falls evenly to 8 within 20 minutes. After that the tank is empty. How much was in it?
+=> $\frac12\cdot15\cdot4+20\cdot16=30+320=350$ gallons.
+
+11. In the emergency room (Step 4), what is $\int_0^7r(t)\,dt$?
 => $24+36=60$.
 
-10. The rate at hour 7 is 12 per hour. Is 12 the number of patients who have arrived?
+12. The rate at hour 7 is 12 per hour. Is 12 the number of patients who have arrived?
 => No. 12 is the rate at this moment. 60 have arrived.
 
-11. A rate rises evenly from 4 to 12 within 6 hours. After how many hours is half of the total reached: before, at, or after 3 hours?
+13. A rate rises evenly from 4 to 12 within 6 hours. After how many hours is half of the total reached: before, at, or after 3 hours?
 => After 3 hours. In the first half the rate is lower, so less is added.
 
-12. Write as an integral: “the distance covered between second 2 and second 10 at the speed $v(t)$”.
+14. Write as an integral: “the distance covered between second 2 and second 10 at the speed $v(t)$”.
 => $\int_2^{10}v(t)\,dt$.
 
-13. During an outbreak the number of new cases per week rises evenly from 0 to 60 in 6 weeks and falls evenly to 0 in the next 9 weeks. How many cases are there?
+15. $c(t)$ is the number of cars a factory has built by day $t$. What does $\int_3^{10}c'(t)\,dt$ mean?
+=> $c'$ is the rate in cars per day. The integral is the number of cars built from day 3 to day 10.
+
+16. During an outbreak the number of new cases per week rises evenly from 0 to 60 in 6 weeks and falls evenly to 0 in the next 9 weeks. How many cases are there?
 => $\frac12\cdot15\cdot60=450$.
 
-14. A model is trained. Its loss falls at a rate $r(t)$ (per hour), and $\int_0^{10}r(t)\,dt=-1.7$. At the start the loss is 2.4. What is it after 10 hours?
+17. A model is trained. Its loss falls at a rate $r(t)$ (per hour), and $\int_0^{10}r(t)\,dt=-1.7$. At the start the loss is 2.4. What is it after 10 hours?
 => $2.4-1.7=0.7$.
 
-15. Choose everything that is true for $\int_2^6r(t)\,dt$ with $r$ in liters per minute. (a) It is measured in liters. (b) It is the amount in the tank at minute 6. (c) It is the change from minute 2 to minute 6. (d) It is the rate at minute 6. (e) It is the area under the graph from 2 to 6.
+18. Choose everything that is true for $\int_2^6r(t)\,dt$ with $r$ in liters per minute. (a) It is measured in liters. (b) It is the amount in the tank at minute 6. (c) It is the change from minute 2 to minute 6. (d) It is the rate at minute 6. (e) It is the area under the graph from 2 to 6.
 => (a), (c) and (e). For (b) you would have to add the amount at minute 2.
 
-16. Find the mistake. “The rate rises from 0 to 6 liters per minute in 10 minutes, so the total is $6\cdot10=60$ liters.”
+19. Find the mistake. “The rate rises from 0 to 6 liters per minute in 10 minutes, so the total is $6\cdot10=60$ liters.”
 => The rate is 6 only at the end. It is a triangle: 30 liters.
 
-17. **Mixed review (unit 5, lesson 4).** $r(t)$ is the rate at which water flows into a tank, and it changes from positive to negative at $t=8$. What happens with the amount at $t=8$?
+20. A rate is between 3 and 7 for 12 hours. Between which two numbers is the total?
+=> Between 36 and 84.
+
+21. **Mixed review (unit 5, lesson 4).** $r(t)$ is the rate at which water flows into a tank, and it changes from positive to negative at $t=8$. What happens with the amount at $t=8$?
 => It has a relative maximum: before it grows, after it shrinks.
 
 **Ready for the practice sets?** The exercise is **Accumulation of change**. If questions 4, 5 and 8 went well, go ahead.
+
+**Next: lesson 6.2, Riemann sums.** There you calculate the strips by hand: left, right, in the middle, and with trapezoids.

@@ -4,13 +4,13 @@ care: Set up before you calculate. Draw one strip or one slice, say its length, 
 @c8-1
 can: calculate the average value of a function | find where the average is reached | tell average value from average rate of change
 need: c6-12: definite integrals with formulas | c5-1: mean value theorem
-go: O S1 S2 V1 V2 S3 S4 V3 S5 S6 P1 C
+go: O S1 S2 S3 V1 S4 V2 S5 S6 S7 S8 S9 S10 V3 S11 S12 S13 S14 S15 S16 S17 S18 P1 C
 slip: The width of [−1, 5] is 6. And the last division is easily forgotten.
 done: you find the average value of 6x − x² on [0, 6] and both places where it is reached.
 @c8-2
 can: tell displacement, distance and position apart | write the expression for each | go from the acceleration to the position with two known values
 need: c4-2: position, velocity, acceleration | c6-1: the integral of a rate is a change
-go: O S1 S2 V1 S3 V3 S4 V2 S5 P2 / S6 V4 S7 V5 P1 S8 P3 C
+go: O S1 S2 S3 V1 S4 V3 S5 S6 V2 S7 P1 S8 S9 P2 S10 V4 S11 S12 V5 S13 S14 S15 S16 S17 S18 P3 C
 slip: Is the whole way asked? Then the absolute value goes inside the integral.
 done: for v = 6 − 2t on [0, 5] you say displacement 5, distance 13, and explain the difference.
 @c8-3

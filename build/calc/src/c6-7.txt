@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **$f$ is the derivative of $g$. So everyth
 
 @fig pair | Above the graph of f, below the graph of g. Three dashed lines join them: where f is 0, g has a maximum or minimum. Where f has its low point, g has an inflection point.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+{pair} shows both graphs one above the other. Go down along the dashed lines. At 2 the upper graph crosses the axis from above to below, and the lower one has its peak. At 6 it crosses from below to above, and the lower one has its valley. At 4 the upper graph has its lowest point, and the lower one is steepest there and changes its bend. You will learn to say these sentences yourself, and to give the reason.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $g(x)=\int_0^xf(t)\,dt$. What is $g'(x)$?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **$f$ is the derivative of $g$. So everyth
 
 (d) $h'$ is increasing. How is $h$ bent?
 
-=> All four answers, with the place to look if one was hard:
-=> (a) $f(x)$. Lesson 6.6.
+(e) The area above the axis from 0 to 2 is 7, the area below it from 2 to 5 is 3. What is $\int_0^5f(t)\,dt$?
+
+=> All five answers, with the place to look if one was hard:
+=> (a) $f(x)$. Lesson 6.6: the area grows at the rate of the height.
 => (b) It increases. Lesson 5.3.
 => (c) A relative maximum. Lesson 5.4.
-=> (d) Concave up. Lesson 5.6.
+=> (d) Concave up, like a cup. Lesson 5.6.
+=> (e) $7-3=4$. Lesson 6.1.
 
 ## Step 1. The dictionary
 
@@ -38,6 +43,13 @@ In unit 5 you had the pair $g'$ and $g$. Now $g'$ has the name $f$. That is all 
 | $f$ has a relative maximum or minimum | has an inflection point |
 
 The first four lines ask **where** $f$ is: above or below the axis. The last three ask **how $f$ runs**: up or down.
+
+Two words that beginners mix up: **positive** and **increasing**. Positive means the height is above 0. Increasing means the graph goes up as you walk to the right. A temperature of $-8$ degrees that becomes $-3$ is increasing, but it is negative all the time.
+
+| | $f$ increasing | $f$ decreasing |
+| --- | --- | --- |
+| $f$ positive | $g$ rises, faster and faster | $g$ rises, slower and slower |
+| $f$ negative | $g$ falls, slower and slower | $g$ falls, faster and faster |
 
 ?? $f$ is negative and increasing on an interval. What does $g$ do?
 => It decreases ($f$ negative) and is concave up ($f$ increasing).
@@ -69,10 +81,35 @@ $g''=f'$. So the bend of $g$ comes from the direction of $f$:
 
 @anim uc6l7_pair | **Watch it move: two graphs with one edge.** | The edge runs from 0 to 8. Above, areas are added or taken away. Below, the graph of g appears with maximum at 2, inflection point at 4 and minimum at 6
 
+Why does the direction of $f$ decide the bend? The height of $f$ is the slope of $g$. When $f$ goes down, the slopes of $g$ get smaller and smaller: 3, then 1, then $-1$, then $-3$. A graph whose slopes get smaller bends down.
+
 ?? $f$ has a relative maximum at 5, and $f(5)=2$. What does $g$ have at 5? A maximum?
 => No, an inflection point. $f(5)=2$ is not 0, so $g$ still rises there, and in fact at its fastest.
 
-## Step 4. Crossing or only touching
+## Step 4. Heights become slopes
+
+You can check the picture with a few numbers. Read the height of $f$ and write it as the slope of $g$:
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| height of $f$ $=$ slope of $g$ | 3 | 2.1 | 0 | $-2.1$ | $-3$ | $-2.1$ | 0 | 2.1 | 3 |
+| value of $g$ | 0 | 2.7 | 3.8 | 2.7 | 0 | $-2.7$ | $-3.8$ | $-2.7$ | 0 |
+
+@anim uc6l7_slope | **Watch it move: the height above is the slope below.** | A red bar shows the height of f at x. Below, a red tangent on the graph of g has exactly this slope. x runs from 0 to 8
+
+At $x=4$ the value of $g$ is 0, but its slope is $-3$, the steepest fall of all. At $x=2$ the value is largest and the slope is 0. **Value and slope are two different questions.**
+
+**Sketch $g$ yourself in four moves.** You get a graph of $f$ and an empty pair of axes below it.
+
+1. Mark the start: $g(0)=0$.
+2. Draw a dashed line down from every place where $f$ crosses the axis. Peaks and valleys of $g$ go there.
+3. Draw a dashed line down from every peak and valley of $f$. There $g$ changes its bend.
+4. Join the points: up where $f$ is positive, down where it is negative. Large areas make large climbs.
+
+?? At which $x$ in the table does $g$ rise fastest, and what is its value there?
+=> At 0 and at 8, where $f=3$. The value of $g$ is 0 at both places.
+
+## Step 5. Crossing or only touching
 
 A graph of $f$ can touch the axis without crossing it.
 
@@ -82,10 +119,12 @@ On the right $f(c)=0$, but $f$ is positive before **and** after. So $g$ rises, i
 
 !! $f(c)=0$ is not enough. | For a maximum or minimum of $g$ the sign of $f$ must **change**. That is the same rule as in lesson 5.4.
 
+@anim uc6l7_touch | **Watch it move: two crossings become one touch.** | The parabola f moves up. First it crosses the axis at 1 and 5, and g has a maximum and a minimum. Then it touches the axis at 3, and g only has a flat place. Then it lies above the axis, and g just rises
+
 ?? $f$ touches the axis at 3 from **below**. What does $g$ have at 3?
 => $f$ is negative on both sides. $g$ falls, is flat for a moment and falls again. It has an inflection point ($f$ has a relative maximum there), but no extremum.
 
-## Step 5. Choosing the reason
+## Step 6. Choosing the reason
 
 The practice set asks: “What is an appropriate **calculus-based justification** for the fact that $g$ …?” All three answers may be true sentences about $f$. Only one of them is the **reason**.
 
@@ -106,7 +145,25 @@ The practice set asks: “What is an appropriate **calculus-based justification*
 ?? $g$ is concave **down** on an interval. Which property of $f$ is the reason?
 => $f$ is decreasing.
 
-## Step 6. Is $g$ positive? That is a question about area
+## Step 7. What does not count as a reason
+
+The exercise says **calculus-based**. That means: the reason must be about $f$, the derivative of $g$. Three kinds of wrong choices are offered again and again. The claim is “$g$ has a relative minimum at 6”.
+
+| Choice | Why it is not the reason |
+| --- | --- |
+| “$f(6)=0$” | True, but not enough. $f$ could only touch the axis. |
+| “near 6 the smallest value of $g$ is $g(6)$” | True, but it only says again what a minimum is. It is about the picture of $g$, not about $f$. |
+| “$f$ is concave up near 6” | Says nothing about a minimum of $g$. |
+| “$f$ is negative before 6 and positive after 6” | **This is the reason.** $g$ falls before and rises after. |
+
+The second kind is the sneaky one. The sentence “the graph of $g$ has a cup shape” is a correct description of concave up. But the task asks *how you know it from $f$*.
+
+!! Test every choice with one question: is it about $f$? | If it talks about the shape or the values of $g$, cross it out. Then ask of the remaining ones: is it exactly one level down?
+
+?? Claim: “$g$ is concave up on $(4,8)$.” Which is the reason: (A) the graph of $g$ is U-shaped there, (B) $f$ is negative on $(4,6)$, (C) $f$ is increasing on $(4,8)$?
+=> (C). (A) is about the picture of $g$. (B) gives the reason why $g$ falls on $(4,6)$, another claim.
+
+## Step 8. Is $g$ positive? That is a question about area
 
 “Is $g(5)$ positive?” is another kind of question. Here you need the area, not the height of $f$ at 5.
 
@@ -118,12 +175,133 @@ $g(3)$ is positive, although $f(3)$ is negative: more was collected than taken a
 
 @fig area | The areas of f with their sizes: plus 3.8 from 0 to 2, minus 7.6 from 2 to 6, plus 3.8 from 6 to 8. Below a number line with the values of g.
 
-**The largest value of $g$ on $[0,8]$.** Candidates (lesson 5.5): the ends 0 and 8, and the critical points 2 and 6. $g(0)=0$, $g(2)\approx3.8$, $g(6)\approx-3.8$, $g(8)=0$. The largest is $g(2)$.
+**When $f$ is exactly 0 for a while.** Look at {zero}. $f$ is positive up to 4. From 4 to 9 it lies on the axis.
+
+@fig zero | Above: f is 3 at the start, falls to 0 at x = 4 and stays 0 until x = 9. Below: g rises to 6 at x = 4 and then stays at 6.
+
+From 0 to 4 a triangle with the area $\frac12\cdot4\cdot3=6$ is collected. After that nothing is added and nothing is taken away. So $g$ stays at 6. It is **positive** on $[4,9]$, although $f$ is 0 there. The reason is: $f$ is positive before 4 and never negative up to 9.
+
+“$f$ is 0 on $[4,9]$” alone is not a reason. It only tells you that $g$ stays at some level. The level itself comes from the area before.
+
+!! $f$ equal to 0 does not make $g$ equal to 0. | A bank account with no payments in and none out keeps its amount. It doesn't become empty.
 
 ?? In the example, is $g(5)$ positive or negative?
 => Negative. Up to 4 it is 0, and from 4 to 5 more is taken away.
 
-## Step 7. The practice set
+## Step 9. The largest and the smallest value
+
+**The largest value of $g$ on $[0,8]$.** Candidates (lesson 5.5): the ends 0 and 8, and the critical points 2 and 6. $g(0)=0$, $g(2)\approx3.8$, $g(6)\approx-3.8$, $g(8)=0$. The largest is $g(2)$.
+
+The smallest is $g(6)\approx-3.8$. You don't need the exact areas for that. It is enough to compare them: $+3.8$, then $-7.6$, then $+3.8$.
+
+Go through it as a running balance:
+
+1. Start: 0.
+2. Add the first blue area: $0+3.8=3.8$.
+3. Take away the red area: $3.8-7.6=-3.8$.
+4. Add the second blue area: $-3.8+3.8=0$.
+
+The candidates are always the start, the end and the crossings. Between two crossings $g$ only goes up or only goes down, so nothing extreme can hide there.
+
+?? $f$ has the area 5 above the axis from 0 to 3, then 2 below from 3 to 4, then 6 above from 4 to 9. Where is $g$ largest on $[0,9]$?
+=> $g(3)=5$, $g(4)=3$, $g(9)=9$. The largest value is at the end, 9.
+
+## Step 10. A start that is not 0
+
+What changes when the integral starts at 2 instead of 0, $k(x)=\int_2^xf(t)\,dt$? From lesson 6.6 you know: the graph moves up or down as a whole.
+
+- Rising, falling, maximum, minimum, bend, inflection points: **all the same**. They depend on $f$ only.
+- Positive or negative: **that changes**, because the counting begins somewhere else.
+
+In the example $k(x)=g(x)-3.8$. So $k(2)=0$, $k(6)=-7.6$, $k(8)=-3.8$. The maximum is still at 2, but now it is 0, and $k$ is never positive on $[0,8]$.
+
+!! To the left of the start the sign turns. | $k(0)=\int_2^0f(t)\,dt=-3.8$, although $f$ is positive between 0 and 2. You walk from 2 back to 0, so the area counts as negative.
+
+?? $f$ is positive everywhere and $k(x)=\int_5^xf(t)\,dt$. Is $k(1)$ positive or negative? Is $k$ increasing at 1?
+=> $k(1)$ is negative: you walk to the left. $k$ is increasing at 1, because $k'(1)=f(1)>0$.
+
+## Step 11. When $f$ is given by a formula
+
+$g(x)=\int_0^x(t^2-6t+8)\,dt$. You don't have to integrate.
+
+**Factor:** $t^2-6t+8=(t-2)(t-4)$. Zeros at 2 and 4. **Signs:** test one number in each interval.
+
+| Interval | test | $f$ | $g$ |
+| --- | --- | --- | --- |
+| $x<2$ | $f(0)=8$ | positive | rises |
+| $2<x<4$ | $f(3)=-1$ | negative | falls |
+| $x>4$ | $f(5)=3$ | positive | rises |
+
+So $g$ has a relative maximum at 2 and a relative minimum at 4.
+
+**The bend:** now differentiate $f$: $f'(t)=2t-6$. It is 0 at 3, negative before and positive after. $f$ goes down until 3 and then up. $g$ is concave down for $x<3$ and concave up for $x>3$, with an inflection point at 3.
+
+Each question needs its own function. For “where does $g$ rise” use $f$. For “how does $g$ bend” use $f'$. For “how large is $g$” use the area.
+
+?? $g(x)=\int_1^x(6-2t)\,dt$. Where is the maximum of $g$, and how is $g$ bent?
+=> $6-2x=0$ at 3, from plus to minus: maximum at 3. $f'=-2$ is negative everywhere: concave down.
+
+## Step 12. A complete example with numbers
+
+@fig lines | Above: the graph of f with straight lines from (0, −2) to (2, 2), flat to (5, 2) and down to (7, −2). Below: the graph of g with the minimum −1 at 1, a straight part from 2 to 5 and the maximum 7 at 6.
+
+The graph of $f$ in {lines} goes from $(0,-2)$ up to $(2,2)$, stays at 2 until 5 and falls to $(7,-2)$. $g(x)=\int_0^xf(t)\,dt$.
+
+**Signs.** $f$ crosses the axis at 1 (from below to above) and at 6 (from above to below). So $g$ has a relative minimum at 1 and a relative maximum at 6.
+
+**Bend.** From 0 to 2 $f$ rises: concave up. From 2 to 5 $f$ is constant: $g$ has the constant slope 2, so it is a **straight line** there, no bend at all. From 5 to 7 $f$ falls: concave down.
+
+**Values.** The small triangles have the area $\frac12\cdot1\cdot2=1$.
+
+| $x$ | 0 | 1 | 2 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| added since the last column | | $-1$ | $+1$ | $+6$ | $+1$ | $-1$ |
+| $g(x)$ | 0 | $-1$ | 0 | 6 | 7 | 6 |
+
+The smallest value on $[0,7]$ is $-1$, the largest is 7. $g$ is negative between 0 and 2 and positive after 2.
+
+?? In {lines}, what is $g'(4)$, and what is $g(4)$?
+=> $g'(4)=f(4)=2$. $g(4)=0+2\cdot2=4$.
+
+## Step 13. Two peaks in an outbreak
+
+Let $f(t)$ be the number of people who fall ill per day **minus** the number who recover per day. The number of people who are ill at time $x$ is then the start value plus $\int_0^xf(t)\,dt$.
+
+@fig flow | Above: f rises to its peak on day 10, crosses the axis on day 20 and is negative until day 40. Below: the number of ill people rises, is steepest on day 10, has its peak on day 20 and falls to 0 on day 40.
+
+In {flow} there are **two different peaks**. $f$ has its peak on day 10. On that day the number of ill people grows fastest: an inflection point. But the hospital is not the fullest then. The number of ill people has its peak on day 20, when $f$ crosses the axis. For ten days the news says “the growth is slowing down”, and still the hospital gets fuller every day. Both sentences are true. The first is about the direction of $f$, the second about its sign.
+
+**In machine learning.** The loss should fall during training. If $f$ is the change of the loss per step, then $f$ is negative. In a good run $f$ is negative and gets closer to 0. That is “negative and increasing”: the loss falls, more and more slowly, concave up. That's the typical shape of a loss curve. When $f$ becomes positive, the loss begins to rise again, and the best model was at the crossing. Stopping there is called **early stopping**.
+
+?? On day 15 of the outbreak, does the number of ill people rise? Is it bent up or down?
+=> It rises, because $f$ is still positive. It is concave down, because $f$ is falling.
+
+## Step 14. Five problems from start to finish
+
+**14a.** $g(x)=\int_0^x(4-t^2)\,dt$ for $x\ge0$. Extrema and bend?
+
+$4-x^2=0$ at 2. Before 2 it is positive ($f(1)=3$), after 2 negative ($f(3)=-5$). So there is a maximum at 2. $f'(x)=-2x$ is negative for $x>0$: concave down.
+
+**14b.** $g(x)=\int_0^xt\,e^{-t}\,dt$. Show that $g$ is never negative.
+
+$e^{-t}$ is always positive, so $f$ has the sign of $t$. For $x<0$ $f$ is negative and $g$ falls. For $x>0$ $f$ is positive and $g$ rises. So $g$ has its smallest value at 0, and $g(0)=0$. All other values are larger.
+
+**14c.** $g(x)=\int_0^x(t-1)^2(t-5)\,dt$. Find extrema and inflection points.
+
+Zeros of $f$: 1 and 5. The square $(t-1)^2$ is never negative, so the sign comes from $t-5$ alone: negative before 5, also around 1. At 1 the sign doesn't change: no extremum. At 5 it goes from minus to plus: minimum. For the bend, use the product rule: $f'(t)=2(t-1)(t-5)+(t-1)^2=(t-1)(3t-11)$. It changes its sign at 1 and at $\frac{11}{3}$. Both are inflection points.
+
+**14d.** The areas of $f$: 4 above the axis from 0 to 3, 7 below from 3 to 8, 5 above from 8 to 10. Find the largest and smallest value of $g$ on $[0,10]$.
+
+Running balance: $g(0)=0$, $g(3)=4$, $g(8)=-3$, $g(10)=2$. Largest 4 at $x=3$, smallest $-3$ at $x=8$.
+
+**14e.** The same $f$, but $k(x)=\int_3^xf(t)\,dt$.
+
+Subtract 4 from every value: $k(0)=-4$, $k(3)=0$, $k(8)=-7$, $k(10)=-2$. The places of maximum and minimum are the same, 3 and 8. The largest value is now 0.
+
+?? In 14c, $f(1)=0$. What does the graph of $g$ look like near 1?
+=> It falls, is flat for a moment at 1 and falls again. $f$ touches the axis from below.
+
+## Step 15. The practice set and the article
 
 **Interpreting the behavior of accumulation functions.** You see a graph of $f$ without numbers and choose the reason. Do it in two steps:
 
@@ -137,6 +315,30 @@ $g(3)$ is positive, although $f(3)$ is negative: more was collected than taken a
 | relative extremum | crosses the axis |
 | inflection point | has a relative extremum |
 
+The article does the same with one curve and has a table like the one in Step 1.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**15a.** The graph of $f$ lies below the axis and goes up toward it. Claim: $g$ is decreasing. Reason? A “$f$ is increasing”, B “$f$ is negative”, C “$f$ is concave down”.
+
+***Answer:*** B. Decreasing, one level down, is negative.
+
+**15b.** The same graph. Claim: $g$ is concave up. The same three choices.
+
+***Answer:*** A. Concave up, one level down, is increasing.
+
+**15c.** $f$ crosses the axis at $c$ from above to below. Claim: $g$ has a relative maximum at $c$. Reason? A “$f(c)=0$”, B “$f$ crosses the axis from above to below”, C “$f$ is decreasing at $c$”.
+
+***Answer:*** B. A alone would also be true for a touch. C is the reason for a bend.
+
+**15d.** $f$ has a peak at $c$, and $f(c)=3$. Claim: $g$ has an inflection point at $c$. Reason? A “$f(c)$ is positive”, B “$f$ has a relative maximum at $c$”, C “$f$ is concave down at $c$”.
+
+***Answer:*** B. At a peak $f$ stops rising and begins to fall. So $g$ changes from concave up to concave down.
+
+**15e.** $f$ is above the axis from 0 to 3 and exactly 0 from 3 to 8. Claim: $g$ is positive on $[3,8]$. Reason? A “$f$ is 0 on $[3,8]$”, B “$f$ is positive from 0 to 3 and never negative up to 8”, C “$g$ lies above the axis”.
+
+***Answer:*** B. A says only that $g$ stays level. C repeats the claim.
+
 ## Summary
 
 | Question about $g$ | Where to look on $f$ |
@@ -147,9 +349,17 @@ $g(3)$ is positive, although $f(3)$ is negative: more was collected than taken a
 | inflection point? | peaks and valleys of $f$ |
 | positive or negative? | total area so far |
 
+- $f$ is the slope of $g$. The height above becomes the steepness below.
+- Increasing needs positive. Concave up needs increasing. The reason is one level down.
+- An extremum needs a change of sign. $f(c)=0$ alone is not enough.
+- A sentence about the picture of $g$ is no reason. The reason must be about $f$.
+- Positive or negative is a question about the running balance of areas. Another start changes only this.
+- Where $f$ is 0 for a while, $g$ stays at its level. Where $f$ is constant, $g$ is a straight line.
+- The fastest growth of $g$ is at a peak of $f$. The largest value of $g$ is at a crossing.
+
 ## Check yourself
 
-In all questions $g(x)=\int_0^xf(t)\,dt$.
+In all questions $g(x)=\int_0^xf(t)\,dt$, if nothing else is said.
 
 1. $f$ is positive on $(2,5)$. What does $g$ do there?
 => It increases.
@@ -187,19 +397,30 @@ In all questions $g(x)=\int_0^xf(t)\,dt$.
 12. The area above the axis from 0 to 3 is 5, the area below the axis from 3 to 7 is 9. Find $g(3)$ and $g(7)$.
 => $g(3)=5$, $g(7)=5-9=-4$.
 
-13. $r(t)$ is the number of beds that are newly taken minus the number that become free, per day. $B(x)=\int_0^xr(t)\,dt$. When is the hospital the fullest?
+13. $f$ is 2 from 0 to 3 and 0 from 3 to 7. Find $g(3)$, $g(5)$ and $g(7)$.
+=> 6, 6 and 6. Nothing is added after 3.
+
+14. $k(x)=\int_4^xf(t)\,dt$ and $f$ crosses the axis only at 4, from below to above. What is the smallest value of $k$?
+=> $k$ falls before 4 and rises after 4. The minimum is at 4, and $k(4)=0$.
+
+15. $r(t)$ is the number of beds that are newly taken minus the number that become free, per day. $B(x)=\int_0^xr(t)\,dt$. When is the hospital the fullest?
 => When $r$ goes from positive to negative (or at an end of the period).
 
-14. In training, $f$ is the change of the loss per step, always negative but closer and closer to 0. What does the loss curve look like?
+16. In training, $f$ is the change of the loss per step, always negative but closer and closer to 0. What does the loss curve look like?
 => It falls, more and more slowly. $f$ is negative and increasing: decreasing, concave up.
 
-15. $f$ is positive and increasing on an interval. Choose everything that must be true there. (a) $g$ is increasing (b) $g$ is concave up (c) $g$ has a maximum (d) $g'$ is positive (e) $g''$ is negative
+17. Claim: “$g$ has a relative maximum at 5.” Which reason is right? (a) $f(5)=0$ (b) $f$ is positive before 5 and negative after 5 (c) $g(5)$ is the largest value near 5
+=> (b). (a) is not enough, (c) only repeats the claim.
+
+18. $f$ is positive and increasing on an interval. Choose everything that must be true there. (a) $g$ is increasing (b) $g$ is concave up (c) $g$ has a maximum (d) $g'$ is positive (e) $g''$ is negative
 => (a), (b) and (d). Go through all five.
 
-16. Find the mistake. “$g$ is concave up because $f$ is concave up.”
+19. Find the mistake. “$g$ is concave up because $f$ is concave up.”
 => The reason must be one level down: $g$ is concave up because $f$ is **increasing**.
 
-17. **Mixed review (unit 6, lesson 6).** $F(x)=\int_2^{x^3}\sqrt{1+t}\,dt$. Find $F'(x)$.
+20. **Mixed review (unit 6, lesson 6).** $F(x)=\int_2^{x^3}\sqrt{1+t}\,dt$. Find $F'(x)$.
 => $3x^2\sqrt{1+x^3}$.
 
 **Ready for the practice set?** The exercise is **Interpreting the behavior of accumulation functions**. If questions 3, 4 and 16 went well, go ahead.
+
+**Next: lesson 6.8.** The rules for calculating with integrals: factors, sums, swapped bounds and intervals that are put together.

@@ -197,3 +197,26 @@ A('uc8l13_dist', 360, [
   'At t = 3: displacement 1.729, distance 6.564.',
 ], L => { const v = t => 3 * Math.cos(t * t / 2), G = L.graph({ x: [0, 3.3], y: [-3.5, 3.6], at: [36, 6, 350, 262], sx: 1, sy: 1, xl: 't', yl: 'v' }), z = Math.sqrt(Math.PI), T = [0, z, 3];
   return p => { const i = Math.min(1, Math.floor(p)), t = L.lerp(T[i], T[i + 1], Math.min(1, p - i)), a = Q813(v, 0, Math.min(t, z)), b = t > z ? Q813(v, z, t) : 0, r = [G.axes()]; if (t > 0.02) r.push(G.area(v, 0, Math.min(t, z), L.GREEN, 0.3)); if (t > z + 0.02) r.push(G.area(v, z, t, L.RED, 0.3)); r.push(G.f(v, L.BLUE, { a: 0, b: 3, w: 3 }), G.pt(t, v(t), L.ORANGE, null, { r: 6 }), L.t(420, L.Y0 + 70, 'displacement', { size: 18 }), L.t(420, L.Y0 + 98, L.num(a + b, 3), { size: 23, b: 1, c: L.ORANGE }), L.t(420, L.Y0 + 170, 'distance', { size: 18 }), L.t(420, L.Y0 + 198, L.num(a - b, 3), { size: 23, b: 1, c: L.GREEN })); return r; }; });
+A('uc8l1_run', 354, [
+  'The interval begins at 0. The average starts at 0 too.',
+  'Up to $\\frac{\\pi}{2}$: the average is $0.64$.',
+  'At about $2.33$ the average is highest: $0.72$. There the curve and the average have the same height.',
+  'Up to $\\pi$: again $0.64$. The low heights pull it down.',
+  'Up to $2\\pi$: the valley takes back everything. Average 0.',
+], L => { const G = L.graph({ x: [0, 6.9], y: [-1.25, 1.35], at: [44, L.Y0 + 6, 390, 256], sx: 1, sy: 1 }), av = b => b < 0.02 ? b / 2 : (1 - Math.cos(b)) / b, W = [0.01, Math.PI / 2, 2.3311, Math.PI, 2 * Math.PI];
+  return p => { const q = Math.max(p, 0), n = Math.min(3, Math.floor(q)), b = q >= 4 ? W[4] : L.lerp(W[n], W[n + 1], q - n), m = av(b); return [G.axes(), G.area(Math.sin, 0, Math.min(b, Math.PI), L.BLUE, 0.3), b > Math.PI + 0.01 ? G.area(Math.sin, Math.PI, b, L.RED, 0.3) : null, G.f(Math.sin, L.BLUE, { a: 0, b: 6.283, w: 2.6 }), G.seg([0, m], [b, m], L.GREEN, 4), G.pt(b, Math.sin(b), L.RED, null, { r: 6 }), G.seg([b, -1.1], [b, 1.2], L.T2, 1.2, 1), L.t(456, L.Y0 + 70, 'up to ' + L.num(b, 2), { size: 19, b: 1 }), L.t(456, L.Y0 + 104, 'average ' + L.num(Math.abs(m) < 0.005 ? 0 : m, 2), { size: 20, b: 1, c: L.GREEN })]; }; });
+A('uc8l2_twin', 460, [
+  'Above: the velocity. Below: the position. Both start at $t=0$.',
+  'At $t=1$ the area is 5, so the position is 5.',
+  'At $t=3$ the area is 9. $v$ is 0, and $s$ has its top.',
+  'At $t=5$ a negative area of 4 has come in. $s$ is back at 5.',
+  'At $t=6$ both areas are 9. The position is 0 again.',
+], L => { const v = t => 6 - 2 * t, s = t => 6 * t - t * t, a = L.graph({ x: [0, 6.8], y: [-7, 7.6], at: [44, L.Y0 + 6, 380, 180], sx: 1, sy: 3, xl: 't', yl: 'v' }), b = L.graph({ x: [0, 6.8], y: [-1, 10.6], at: [44, L.Y0 + 206, 380, 160], sx: 1, sy: 3, xl: 't', yl: 's' }), W = [0, 1, 3, 5, 6];
+  return p => { const q = Math.max(p, 0), n = Math.min(3, Math.floor(q)), t = q >= 4 ? 6 : L.lerp(W[n], W[n + 1], q - n), z = s(t); return [a.axes(), b.axes(), t > 0.03 ? a.area(v, 0, Math.min(3, t), L.GREEN, 0.3) : null, t > 3.03 ? a.area(v, 3, t, L.RED, 0.3) : null, a.f(v, L.BLUE, { a: 0, b: 6, w: 3 }), a.pt(t, v(t), L.ORANGE, null, { r: 6 }), b.f(s, L.T2, { a: 0, b: 6, w: 1.3 }), t > 0.03 ? b.f(s, L.PURPLE, { a: 0, b: t, w: 4 }) : null, b.pt(t, z, L.ORANGE, null, { r: 6 }), L.t(446, L.Y0 + 60, 't = ' + L.num(t, 1), { size: 19, b: 1 }), L.t(446, L.Y0 + 90, 'v = ' + L.num(v(t), 1), { size: 19, b: 1, c: L.BLUE }), L.t(446, L.Y0 + 280, 's = ' + L.num(z, 1), { size: 21, b: 1, c: L.PURPLE })]; }; });
+A('uc8l2_ball', 400, [
+  'The ball is on the roof, 20 meters high. It is thrown upward with 15.',
+  'After 1.5 seconds: 31.25 meters. The velocity is 0. It turns.',
+  'After 3 seconds it is back at 20 meters. Displacement 0, distance 22.5.',
+  'After 4 seconds it is on the ground. Displacement $-20$, distance 42.5.',
+], L => { const s = t => 20 + 15 * t - 5 * t * t, G = L.graph({ x: [0, 4.6], y: [0, 34], at: [150, L.Y0 + 6, 280, 296], sx: 1, sy: 10, xl: 't', yl: 's' }), W = [0, 1.5, 3, 4];
+  return p => { const q = Math.max(p, 0), n = Math.min(2, Math.floor(q)), t = q >= 3 ? 4 : L.lerp(W[n], W[n + 1], q - n), z = s(t), v = 15 - 10 * t, d = t <= 1.5 ? z - 20 : 11.25 + 31.25 - z; return [L.poly([[20, G.Y(20)], [70, G.Y(20)], [70, G.Y(0)], [20, G.Y(0)]], L.GRAY, 0.35, L.T2), L.ln([14, G.Y(0)], [136, G.Y(0)], L.TX, 2.4), L.ln([95, G.Y(z)], [G.X(t), G.Y(z)], L.T2, 1), L.dot([95, G.Y(z)], L.RED, 9), G.axes(), G.f(s, L.T2, { a: 0, b: 4, w: 1.3 }), t > 0.02 ? G.f(s, L.PURPLE, { a: 0, b: t, w: 4 }) : null, G.pt(t, z, L.RED, null, { r: 6 }), L.t(446, L.Y0 + 50, 't = ' + L.num(t, 1), { size: 18, b: 1 }), L.t(446, L.Y0 + 78, 'height ' + L.num(z, 1), { size: 18, b: 1, c: L.PURPLE }), L.t(446, L.Y0 + 106, 'velocity ' + L.num(Math.abs(v) < 0.05 ? 0 : v, 0), { size: 18, b: 1, c: L.BLUE }), L.t(446, L.Y0 + 150, 'displacement', { size: 15, c: L.ORANGE }), L.t(446, L.Y0 + 172, L.num(Math.abs(z - 20) < 0.05 ? 0 : z - 20, 1), { size: 19, b: 1, c: L.ORANGE }), L.t(446, L.Y0 + 204, 'distance', { size: 15, c: L.GREEN }), L.t(446, L.Y0 + 226, L.num(d, 1), { size: 19, b: 1, c: L.GREEN })]; }; });

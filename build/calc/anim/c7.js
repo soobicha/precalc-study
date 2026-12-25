@@ -114,3 +114,92 @@ A('uc7l7_half', 350, [
   'After 15 hours: 5. Each time the same factor, not the same difference.',
 ], L => { const G = L.graph({ x: [0, 18], y: [0, 46], at: [44, 6, 380, 256], sx: 5, sy: 10, xl: 'hours', yl: 'mg' }), f = t => 40 * Math.pow(0.5, t / 5);
   return p => { const t = 5 * p, y = f(t); return [G.axes(), ...[0, 1, 2, 3].filter(i => i <= p + 0.01).map(i => G.seg([5 * i, 0], [5 * i, f(5 * i)], L.BLUE, 16)), t > 0.05 ? G.f(f, L.RED, { a: 0, b: t, w: 3 }) : null, G.pt(t, y, L.RED, null, { r: 7 }), L.t(456, L.Y0 + 80, L.num(t, 0) + ' hours', { size: 20 }), L.t(456, L.Y0 + 116, L.num(y, 1) + ' mg', { size: 26, b: 1, c: L.RED })]; }; });
+A('uc7l1_cool', 354, [
+  'A cup with 81 degrees in a room with 21. The difference is 60.',
+  'It cools quickly at first. The difference is now 30, so it cools half as fast.',
+  'Difference 15: a quarter of the first speed.',
+  'The difference is nearly gone, and the curve is nearly flat.',
+], L => { const k = 0.1, f = t => 21 + 60 * Math.exp(-k * t), G = L.graph({ x: [0, 46], y: [0, 92], at: [48, L.Y0 + 6, 390, 256], sx: 10, sy: 21, xl: 't', yl: 'T' }), W = [0, Math.log(2) / k, 2 * Math.log(2) / k, 40];
+  return p => { const q = Math.max(p, 0), n = Math.min(2, Math.floor(q)), t = q >= 3 ? W[3] : L.lerp(W[n], W[n + 1], q - n), d = f(t) - 21; return [G.axes(), G.seg([0, 21], [44, 21], L.GREEN, 2, 1), G.f(f, L.T2, { a: 0, b: 44, w: 1.6 }), t > 0.05 ? G.f(f, L.RED, { a: 0, b: t, w: 3.6 }) : null, G.seg([t, 21], [t, f(t)], L.ORANGE, 4), G.pt(t, f(t), L.RED, null, { r: 6 }), L.t(456, L.Y0 + 60, 'T = ' + L.num(f(t), 0), { size: 20, b: 1, c: L.RED }), L.t(456, L.Y0 + 96, 'difference ' + L.num(d, 0), { size: 19, b: 1, c: L.ORANGE }), L.t(456, L.Y0 + 132, 'rate ' + L.num(-k * d, 1), { size: 19, b: 1 }), L.t(456, L.Y0 + 200, 'room: 21', { size: 17, c: L.GREEN })]; }; });
+A('uc7l1_descent', 354, [
+  'The loss is $(w-3)^2$. We start at $w=7$. The slope there is 8.',
+  'The rate is minus the slope: $-8$. So $w$ gets smaller, quickly.',
+  'Closer to 3 the slope is smaller. $w$ moves more slowly.',
+  'At 3 the slope is 0. The training stops.',
+], L => { const f = w => (w - 3) * (w - 3), G = L.graph({ x: [0, 8.2], y: [-1.6, 19], at: [44, L.Y0 + 6, 390, 256], sx: 1, sy: 4, xl: 'w', yl: 'L' }), W = [7, 5.4, 4, 3];
+  return p => { const q = Math.max(p, 0), n = Math.min(2, Math.floor(q)), w = q >= 3 ? 3 : L.lerp(W[n], W[n + 1], q - n), r = -2 * (w - 3); return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 7.2, w: 3 }), Math.abs(r) > 0.15 ? G.seg([w, f(w)], [w + r * 0.22, f(w)], L.ORANGE, 4) : null, G.pt(w, f(w), L.RED, null, { r: 7 }), G.seg([w, 0], [w, f(w)], L.T2, 1.4, 1), L.t(456, L.Y0 + 60, 'w = ' + L.num(w, 2), { size: 20, b: 1, c: L.RED }), L.t(456, L.Y0 + 96, 'slope ' + L.num(-r, 1), { size: 19, b: 1, c: L.BLUE }), L.t(456, L.Y0 + 132, 'rate ' + L.num(Math.abs(r) < 0.05 ? 0 : r, 1), { size: 19, b: 1, c: L.ORANGE })]; }; });
+A('uc7l2_tilt', 354, [
+  'The rule is $y\'=x-3y$. The candidate is $y=ax+b$ with $a=1$, $b=1$. Left side: 1. Right side: $-2x-3$.',
+  'We change $a$ to $\\frac{1}{3}$. Now the right side has no $x$ any more. It is flat, but too low.',
+  'We change $b$ to $-\\frac{1}{9}$. The right side rises to $\\frac{1}{3}$. Both sides agree for every $x$.',
+], L => { const G = L.graph({ x: [-2.2, 2.6], y: [-5.6, 3], at: [44, L.Y0 + 6, 380, 256], sx: 1, sy: 1, xl: 'x', yl: '' }), W = [[1, 1], [1 / 3, 1], [1 / 3, -1 / 9]];
+  return p => { const q = Math.max(p, 0), n = Math.min(1, Math.floor(q)), k = q >= 2 ? 1 : q - n, a = L.lerp(W[n][0], W[n + 1][0], k), b = L.lerp(W[n][1], W[n + 1][1], k), r = x => x - 3 * (a * x + b), ok = q >= 1.99; return [G.axes(), G.f(x => a, L.BLUE, { a: -2.1, b: 2.4, w: 7 }), G.f(r, L.ORANGE, { a: Math.max(-2.1, a > 0.4 ? -2.1 : -2.1), b: a > 0.4 ? Math.min(2.4, (5.4 - 3 * b) / (3 * a - 1)) : 2.4, w: 3.4 }), L.t(446, L.Y0 + 50, 'a = ' + L.num(a, 2), { size: 19, b: 1 }), L.t(446, L.Y0 + 80, 'b = ' + L.num(b, 2), { size: 19, b: 1 }), L.t(446, L.Y0 + 124, 'left side: ' + L.num(a, 2), { size: 18, b: 1, c: L.BLUE }), L.t(446, L.Y0 + 154, 'right side', { size: 18, b: 1, c: L.ORANGE }), L.t(446, L.Y0 + 200, ok ? 'the same: yes' : 'different: no', { size: 19, b: 1, c: ok ? L.GREEN : L.RED })]; }; });
+A('uc7l3_iso', 390, [
+  'The rule is $x+2y$. On this line all short lines have the slope $-2$.',
+  'The line has moved up. Here the slope is $-1$.',
+  'Slope 0: all short lines on this line are horizontal.',
+  'Slope 1: they rise at 45 degrees.',
+  'Slope 2. The short lines cross the slanted line. It is not a solution.',
+], L => { const G = L.graph({ x: [-2.4, 2.4], y: [-2.4, 2.4], at: [40, 6, 310, 310], sx: 1, sy: 1 }), X = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], u = 310 / 4.8;
+  return p => { const c = -2 + Math.min(4, Math.max(0, p)), k = 0.19 / Math.hypot(1, c), col = Math.abs(c) < 0.06 ? L.TX : c > 0 ? L.GREEN : L.RED; return [G.axes(), ...FIELD(L, G, (a, b) => a + 2 * b, X, X, 11), G.seg([-2.3, (c + 2.3) / 2], [2.3, (c - 2.3) / 2], L.ORANGE, 2.4), ...X.map(x => { const y = (c - x) / 2; return Math.abs(y) > 2.3 ? null : G.seg([x - k * 1.25, y - k * c * 1.25], [x + k * 1.25, y + k * c * 1.25], col, 5); }), L.t(390, L.Y0 + 90, 'c = ' + L.num(c, 1), { size: 24, b: 1, c: col }), L.t(390, L.Y0 + 126, 'x + 2y = c', { size: 18, c: L.ORANGE })]; }; });
+A('uc7l3_walk', 390, [
+  'The rule is $\\frac{x}{2}-y$. We start at $(-2,1)$. The slope there is $-2$.',
+  'One step of 0.5 to the right: 1 down. Now we are at $(-1.5,0)$. The new slope is $-0.75$.',
+  'At $x=-1$ the slope is only $-0.13$. Nearly horizontal.',
+  'The path turns. At $x=0$ the slope is $0.34$: it rises.',
+  'Further to the right it comes close to a straight line.',
+], L => { const G = L.graph({ x: [-2.4, 2.6], y: [-1.6, 1.9], at: [40, 6, 400, 300], sx: 1, sy: 1 }), X = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], Y = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], F = (a, b) => a / 2 - b, T = [[-2, 1]], W = [0, 1, 2, 4, 8]; for (let i = 0; i < 8; i++) { const [a, b] = T[i]; T.push([a + 0.5, b + 0.5 * F(a, b)]); }
+  return p => { const q = Math.max(0, p), n = Math.min(3, Math.floor(q)), k = q >= 4 ? 8 : L.lerp(W[n], W[n + 1], q - n), i = Math.min(7, Math.floor(k)), r = k - i, P = [L.lerp(T[i][0], T[i + 1][0], r), L.lerp(T[i][1], T[i + 1][1], r)], out = [G.axes(), ...FIELD(L, G, F, X, Y, 11), G.seg([-0.6, -0.8], [2.5, 0.75], L.GREEN, 1.6, 1)]; for (let j = 0; j < i; j++) out.push(G.seg(T[j], T[j + 1], L.BLUE, 3.6)); if (r > 0.01) out.push(G.seg(T[i], P, L.BLUE, 3.6)); for (let j = 0; j <= i; j++) out.push(G.pt(T[j][0], T[j][1], L.BLUE, null, { r: 3.4 })); const s = F(P[0], P[1]); out.push(G.pt(P[0], P[1], L.RED, null, { r: 7 }), L.t(468, L.Y0 + 60, 'x = ' + L.num(P[0], 1), { size: 18, b: 1 }), L.t(468, L.Y0 + 88, 'y = ' + L.num(P[1], 2), { size: 18, b: 1 }), L.t(468, L.Y0 + 124, 'slope ' + L.num(s, 2), { size: 18, b: 1, c: L.ORANGE })); return out; }; });
+A('uc7l4_both', 385, [
+  'The curve goes through $(0,1)$. The slope there is $0.8$.',
+  'To the right it rises toward 5. Range for $x\\ge0$: $[1,5)$.',
+  'To the left it goes down toward 0. Range for $x\\le0$: $(0,1]$.',
+], L => { const G = L.graph({ x: [-5, 5.4], y: [-0.6, 6], at: [30, 6, 430, 300], sx: 1, sy: 1 }), f = x => 5 / (1 + 4 * Math.exp(-x)), X = [], Y = []; for (let i = -9; i <= 9; i++) X.push(i / 2); for (let j = 0; j < 12; j++) Y.push(j / 2);
+  return p => { const a = L.seg(p, 1), b = L.seg(p, 2), r = [G.axes(), h('g', { key: 'f', opacity: 0.5 }, ...FIELD(L, G, (u, v) => v * (5 - v) / 5, X, Y, 9)), G.seg([-4.8, 5], [5, 5], L.GREEN, 1.6, 1)]; if (a > 0.01) r.push(G.f(f, L.BLUE, { a: 0, b: 4.9 * a, w: 4 }), G.seg([0, 1], [0, f(4.9 * a)], L.BLUE, 7), G.pt(4.9 * a, f(4.9 * a), L.BLUE, null, { r: 6 })); if (b > 0.01) r.push(G.f(f, L.ORANGE, { a: -4.8 * b, b: 0, w: 4 }), G.seg([0, f(-4.8 * b)], [0, 1], L.ORANGE, 7), G.pt(-4.8 * b, f(-4.8 * b), L.ORANGE, null, { r: 6 })); r.push(G.pt(0, 1, L.RED, null, { r: 6 })); const x = b > 0.01 ? -4.8 * b : 4.9 * a; r.push(L.t(480, L.Y0 + 80, 'x = ' + L.num(x, 1), { size: 19, b: 1 }), L.t(480, L.Y0 + 110, 'y = ' + L.num(f(x), 2), { size: 19, b: 1, c: b > 0.01 ? L.ORANGE : L.BLUE })); return r; }; });
+A('uc7l4_allee', 385, [
+  'The rule is $\\frac{y(y-2)(5-y)}{10}$. Two starts: 1.8 and 2.2.',
+  'At first both hardly move. The slopes are small near 2.',
+  'Now they go apart. Below 2 the curve falls, above 2 it rises.',
+  'The end: 0 and 5. The start decided it.',
+], L => { const G = L.graph({ x: [0, 10], y: [-0.6, 6], at: [34, 6, 410, 300], sx: 1, sy: 1 }), F = y => y * (y - 2) * (5 - y) / 10, X = [], Y = [], n = 480, run = y0 => { const T = [y0]; let y = y0; for (let i = 0; i < n; i++) { const d = 9.6 / n, k = F(y), m = F(y + d * k / 2); y += d * m; T.push(y); } return x => T[Math.max(0, Math.min(n, Math.round(x / 9.6 * n)))]; }, a = run(1.8), b = run(2.2), W = [0, 1.6, 5, 9.6]; for (let i = 0; i < 16; i++) X.push(0.35 + 0.6 * i); for (let j = 0; j < 12; j++) Y.push(j / 2);
+  return p => { const q = Math.max(0, p), k = Math.min(2, Math.floor(q)), x = q >= 3 ? 9.6 : L.lerp(W[k], W[k + 1], q - k); return [G.axes(), h('g', { key: 'f', opacity: 0.5 }, ...FIELD(L, G, (u, v) => F(v), X, Y, 9)), G.seg([0, 2], [9.7, 2], L.GREEN, 1.8, 1), x > 0.05 ? G.f(a, L.RED, { a: 0, b: x, w: 4, n: 160 }) : null, x > 0.05 ? G.f(b, L.BLUE, { a: 0, b: x, w: 4, n: 160 }) : null, G.pt(x, a(x), L.RED, null, { r: 6 }), G.pt(x, b(x), L.BLUE, null, { r: 6 }), L.t(464, L.Y0 + 70, 'x = ' + L.num(x, 1), { size: 18 }), L.t(464, L.Y0 + 104, 'upper: ' + L.num(b(x), 2), { size: 19, b: 1, c: L.BLUE }), L.t(464, L.Y0 + 134, 'lower: ' + L.num(a(x), 2), { size: 19, b: 1, c: L.RED })]; }; });
+A('uc7l5_areas', 330, [
+  'The rule is $\\frac{x}{y}$, sorted: $y\\,dy=x\\,dx$. Start: $x=0$, $y=1$. No area yet.',
+  '$x$ goes to 1. The area on the right is 0.5. On the left $y$ must go on until its area is 0.5 too.',
+  '$x$ goes to 2. Both areas are 2.',
+  '$x$ goes to 3. Both areas are 4.5, and $y$ is $3.16$, the root of 10.',
+], L => { const a = L.graph({ x: [0, 3.7], y: [0, 3.7], at: [40, L.Y0 + 30, 220, 205], sx: 1, sy: 1, xl: 'y', yl: 'h' }), b = L.graph({ x: [0, 3.7], y: [0, 3.7], at: [330, L.Y0 + 30, 220, 205], sx: 1, sy: 1, xl: 'x', yl: 'h' });
+  return p => { const x = Math.min(3, Math.max(0, p)), y = Math.sqrt(x * x + 1), s = x * x / 2; return [a.axes(), b.axes(), x > 0.02 ? a.area(t => t, 1, y, L.BLUE, 0.35) : null, x > 0.02 ? b.area(t => t, 0, x, L.ORANGE, 0.35) : null, a.f(t => t, L.BLUE, { a: 0, b: 3.5, w: 3 }), b.f(t => t, L.ORANGE, { a: 0, b: 3.5, w: 3 }), a.seg([1, 0], [1, 1], L.T2, 2), a.pt(y, 0, L.RED, null, { r: 6 }), b.pt(x, 0, L.RED, null, { r: 6 }), L.t(70, L.Y0 + 18, 'y = ' + L.num(y, 2) + '   area ' + L.num(s, 2), { size: 17, b: 1, c: L.BLUE }), L.t(360, L.Y0 + 18, 'x = ' + L.num(x, 2) + '   area ' + L.num(s, 2), { size: 17, b: 1, c: L.ORANGE })]; }; });
+A('uc7l5_blow', 354, [
+  'Start at $(0,\\frac{1}{4})$. The slope $2xy^2$ is 0 there.',
+  'At $x=1$ the height is $\\frac{1}{3}$ and the slope is only $0.22$.',
+  'At $x=1.7$ the slope is already 2.8.',
+  'At $x=1.9$ the slope is 25. The line $x=2$ is never reached.',
+], L => { const f = x => 1 / (4 - x * x), G = L.graph({ x: [0, 2.6], y: [0, 2.8], at: [48, L.Y0 + 6, 380, 256], sx: 1, sy: 1 }), W = [0, 1, 1.7, 1.9];
+  return p => { const q = Math.max(p, 0), n = Math.min(2, Math.floor(q)), x = q >= 3 ? 1.9 : L.lerp(W[n], W[n + 1], q - n), y = f(x), s = 2 * x * y * y; return [G.axes(), G.seg([2, 0], [2, 2.7], L.RED, 2, 1), G.f(f, L.T2, { a: 0, b: 1.9, w: 1.4, n: 200 }), x > 0.01 ? G.f(f, L.BLUE, { a: 0, b: x, w: 4, n: 200 }) : null, G.pt(x, y, L.RED, null, { r: 7 }), L.t(456, L.Y0 + 70, 'x = ' + L.num(x, 2), { size: 20, b: 1 }), L.t(456, L.Y0 + 104, 'y = ' + L.num(y, 2), { size: 20, b: 1, c: L.BLUE }), L.t(456, L.Y0 + 138, 'slope ' + L.num(s, 2), { size: 20, b: 1, c: L.ORANGE })]; }; });
+A('uc7l6_when', 354, [
+  'Start: $y=3$ at $t=0$. When will the height be 12?',
+  'At $t=1.73$ the height is 6: doubled once.',
+  'At $t=3.47$ the height is 12: doubled twice. This is the answer.',
+], L => { const f = t => 3 * Math.exp(0.4 * t), G = L.graph({ x: [0, 4.6], y: [0, 16], at: [48, L.Y0 + 6, 380, 256], sx: 1, sy: 3, xl: 't' }), W = [0, Math.log(2) / 0.4, Math.log(4) / 0.4];
+  return p => { const q = Math.max(p, 0), n = Math.min(1, Math.floor(q)), t = q >= 2 ? W[2] : L.lerp(W[n], W[n + 1], q - n), y = f(t); return [G.axes(), G.seg([0, 12], [4.4, 12], L.GREEN, 2, 1), G.f(f, L.T2, { a: 0, b: 4.1, w: 1.4 }), t > 0.02 ? G.f(f, L.BLUE, { a: 0, b: t, w: 4 }) : null, G.seg([t, 0], [t, y], L.ORANGE, 2, 1), G.pt(t, 0, L.ORANGE, null, { r: 5 }), G.pt(t, y, L.RED, null, { r: 7 }), L.t(456, L.Y0 + 70, 't = ' + L.num(t, 2), { size: 21, b: 1, c: L.ORANGE }), L.t(456, L.Y0 + 106, 'y = ' + L.num(y, 1), { size: 21, b: 1, c: L.BLUE }), L.t(456, L.Y0 + 150, 'asked: 12', { size: 18, c: L.GREEN })]; }; });
+A('uc7l6_dose', 354, [
+  'All curves $M=C\\,e^{-0.3t}$ fit the rule. With $C=60$ there are only 33 mg at $t=2$.',
+  '$C=85$: at $t=2$ there are 46.6 mg. Still too few.',
+  '$C=109.3$: the curve goes through the measured point $(2,60)$.',
+], L => { const G = L.graph({ x: [0, 8.4], y: [0, 130], at: [48, L.Y0 + 6, 380, 256], sx: 1, sy: 30, xl: 't', yl: 'M' }), W = [60, 85, 60 * Math.exp(0.6)];
+  return p => { const q = Math.max(p, 0), n = Math.min(1, Math.floor(q)), c = q >= 2 ? W[2] : L.lerp(W[n], W[n + 1], q - n), f = t => c * Math.exp(-0.3 * t), ok = Math.abs(f(2) - 60) < 0.2; return [G.axes(), G.f(f, ok ? L.GREEN : L.BLUE, { a: 0, b: 8, w: 4 }), G.seg([2, f(2)], [2, 60], L.ORANGE, 3, 1), G.pt(0, c, L.BLUE, null, { r: 6 }), G.pt(2, 60, L.RED, null, { r: 7 }), L.t(456, L.Y0 + 70, 'C = ' + L.num(c, 1), { size: 21, b: 1, c: ok ? L.GREEN : L.BLUE }), L.t(456, L.Y0 + 106, 'at t = 2: ' + L.num(f(2), 1), { size: 18, b: 1, c: L.ORANGE }), L.t(456, L.Y0 + 136, 'measured: 60', { size: 18, c: L.RED })]; }; });
+A('uc7l7_log', 354, [
+  'The ordinary axis: from 40 to 80 is twice as far as from 20 to 40. The points bend upward.',
+  'The axis changes. The large numbers move closer together.',
+  'Now every doubling has the same distance. The points lie on a straight line.',
+], L => { const N = [20, 31, 48, 74, 115], G = L.graph({ x: [0, 13], y: [0, 1.05], at: [56, L.Y0 + 6, 390, 256], sx: 3, sy: 5, xl: 'day', yl: '' }), lin = v => v / 160, lg = v => 0.1 + 0.9 * Math.log(v / 20) / Math.log(8);
+  return p => { const m = L.seg(p, 1) * 0.5 + L.seg(p, 2) * 0.5, H = v => L.lerp(lin(v), lg(v), m), r = [G.axes()]; [20, 40, 80, 160].forEach(v => { r.push(G.seg([0, H(v)], [12.6, H(v)], L.AX || L.T2, 1, 1), L.t(50, G.Y(H(v)) + 5, '' + v, { a: 'end', size: 15, c: L.T2 })); }); r.push(G.f(t => H(20 * Math.pow(1.55, t / 3)), m > 0.99 ? L.GREEN : L.BLUE, { a: 0, b: 12.5, w: 3 })); N.forEach((v, i) => r.push(G.pt(3 * i, H(v), L.RED, null, { r: 6 }), L.t(G.X(3 * i) - 8, G.Y(H(v)) - 11, '' + v, { a: 'end', size: 15, b: 1, c: L.RED }))); r.push(L.t(466, L.Y0 + 90, m > 0.99 ? 'a line' : 'a curve', { size: 21, b: 1, c: m > 0.99 ? L.GREEN : L.BLUE })); return r; }; });
+A('uc7l7_logistic', 354, [
+  'Two rules, the same start: 10 cases, $k=0.3$.',
+  'Day 5: 45 and 43. You can\'t tell them apart.',
+  'Day 10: 201 and 169. The first difference.',
+  'Day 15: 900 and 476. The simple rule shoots up, the other one bends.',
+  'Day 25: the simple curve has left the picture. The other one comes close to 1000.',
+], L => { const f = t => 10 * Math.exp(0.3 * t), g = t => 1000 / (1 + 99 * Math.exp(-0.3 * t)), G = L.graph({ x: [0, 27], y: [0, 1300], at: [56, L.Y0 + 6, 380, 256], sx: 5, sy: 250, xl: 'day', yl: '' }), W = [0, 5, 10, 15, 25];
+  return p => { const q = Math.max(p, 0), n = Math.min(3, Math.floor(q)), t = q >= 4 ? 25 : L.lerp(W[n], W[n + 1], q - n), e = Math.min(t, 16.1); return [G.axes(), G.seg([0, 1000], [26, 1000], L.T2, 1.6, 1), t > 0.05 ? G.f(f, L.RED, { a: 0, b: e, w: 3.4 }) : null, t > 0.05 ? G.f(g, L.BLUE, { a: 0, b: t, w: 3.6 }) : null, t <= 16.1 ? G.pt(t, f(t), L.RED, null, { r: 6 }) : null, G.pt(t, g(t), L.BLUE, null, { r: 6 }), L.t(456, L.Y0 + 60, 'day ' + L.num(t, 0), { size: 19, b: 1 }), L.t(456, L.Y0 + 96, 'simple: ' + L.num(f(t), 0), { size: 18, b: 1, c: L.RED }), L.t(456, L.Y0 + 126, 'brake: ' + L.num(g(t), 0), { size: 18, b: 1, c: L.BLUE })]; }; });
