@@ -3,9 +3,9 @@ So far you asked about one point. Now you ask about a whole stretch of the $x$-a
 
 The one idea behind the whole lesson: **$f$ is continuous over an interval if it is continuous at every point of it. At an endpoint that belongs to the interval, only the inner side counts.**
 
-**Where you will use this.** Almost every theorem of calculus begins with “let $f$ be continuous on $[a,b]$”. Before you use the theorem, you have to check exactly this.
+**Where you will use this.** Almost every theorem of calculus begins with “let $f$ be continuous on $[a,b]$”. The intermediate value theorem in lesson 1.16 is the first one, and in unit 5 there are several more. Before you use such a theorem, you have to check exactly this condition. People who train models need it too: the usual training method follows a smooth path downhill, and it is lost at a jump.
 
-{first} has one graph and three intervals. The breaks at 2 and 5 spoil an interval only if they lie inside it, or if they cut off an endpoint from its own side.
+{first} has one graph and three intervals. The graph has two breaks, a hole at 2 and a jump at 5. The first bar, from 0 to 1.5, lies between the breaks: no problem. The second bar ends at 5, and there the curve does not reach its dot from the left. The third bar starts at 5, and from the right the curve does start at the dot. So the same jump spoils one interval and leaves the other one alone. The breaks spoil an interval only if they lie inside it, or if they cut off an endpoint from its own side.
 
 @fig first | A graph over 0 to 7 with a hole at x = 2 and a jump at x = 5 whose closed dot is on the right piece. Bars below mark the intervals [0, 1.5], [3, 5] and [5, 7] with their verdicts yes, no, yes.
 
@@ -21,11 +21,31 @@ The one idea behind the whole lesson: **$f$ is continuous over an interval if it
 
 => All four answers, with the place to look if one was hard:
 => (a) $[2,5]$ includes 2 and 5, $(2,5)$ does not. See Step 1.
-=> (b) $x\ge3$. See Step 3.
-=> (c) $x>3$. See Step 3.
-=> (d) 3 and −3. See Step 3.
+=> (b) $x\ge3$. See Step 6.
+=> (c) $x>3$. See Step 6.
+=> (d) 3 and −3. See Step 6.
 
-## Step 1. The definition, with its rule for the ends
+## Step 1. Background: intervals and their brackets
+
+An interval is a stretch of the number line without gaps. The brackets say whether the ends belong to it.
+
+| Written | In words | As an inequality | Picture |
+| --- | --- | --- | --- |
+| $(2,5)$ | open: both ends are left out | $2<x<5$ | open circles at 2 and 5 |
+| $[2,5]$ | closed: both ends belong to it | $2\le x\le5$ | filled dots at 2 and 5 |
+| $[2,5)$ | half-open: 2 belongs to it, 5 does not | $2\le x<5$ | dot at 2, circle at 5 |
+| $(3,\infty)$ | everything above 3 | $x>3$ | circle at 3, arrow to the right |
+
+The infinity sign always gets a round bracket, because infinity is not a number that could belong to an interval. All numbers together are written $(-\infty,\infty)$ and are called “all real numbers”.
+
+Be careful: $(2,5)$ can also mean the **point** with $x=2$ and $y=5$. The context tells you. After “over” or “on” it is an interval, after “at” or “through” it is a point.
+
+?? Which of the numbers 2, 3.7, 4.999 and 5 belong to $(2,5]$?
+=> 3.7, 4.999 and 5. The round bracket leaves out 2, the square bracket keeps 5.
+
+## Step 2. The definition, with its rule for the ends
+
+In lesson 1.11 you asked at one point: do the limit and the value agree? For an open interval you ask this at every point of it. For a closed interval there is a problem at the ends. At the left end $a$ the interval has nothing to its left. So you ask only from the inside:
 
 | Interval | What must be true |
 | --- | --- |
@@ -34,14 +54,22 @@ The one idea behind the whole lesson: **$f$ is continuous over an interval if it
 
 At the left end you come from the right, because that is where the interval is. At the right end you come from the left. What happens outside of the interval is of no interest.
 
-That is why $\sqrt x$ is continuous over $[0,4]$ although it has no left side at 0.
+**Why this rule is sensible.** Think of a drawing on a strip of paper that is cut exactly at $a$ and $b$. You put the pencil on the point above $a$ and draw to the point above $b$. If you never lift the pencil, the function is continuous over $[a,b]$. What the curve did on the part of the paper that was cut off, you cannot see and need not know.
+
+That is why $\sqrt x$ is continuous over $[0,4]$ although it has no left side at 0. At 0 only the limit from the right counts, and it is $0=\sqrt0$.
 
 @fig ends | The graph of the square root of x from 0 to 4 with arrows: at 0 the arrow comes from the right, at 4 from the left.
+
+**One jump, two verdicts.** Suppose a curve ends at a filled dot at $(1,2)$, and the next piece starts at an open circle at $(1,-3)$. Over $[-2,1]$ the function is continuous: from the left it heads for 2, and $f(1)=2$. Over $[1,4]$ it is not: from the right it heads for −3, but $f(1)=2$. To draw the graph over $[1,4]$ you would start at the dot and jump at once.
+
+And over the open interval $(1,4)$? There 1 does not belong to the interval, so nobody asks about the dot. Continuous.
+
+@anim uc1l12_ends | **Watch it move: three intervals at one jump.** The same jump, three different answers. | A graph with a jump at x = 1, dot on the left piece; the intervals [−2, 1], [1, 4] and (1, 4) are shaded one after the other and a point slides through each of them
 
 ?? $f$ has a jump at 5, and the closed dot is on the right piece. Is $f$ continuous over $[5,7]$? Over $[3,5]$?
 => $[5,7]$: yes. From the right, $f$ heads for the dot. $[3,5]$: no. From the left, $f$ heads for the open circle, but $f(5)$ is the dot of the other piece.
 
-## Step 2. From a graph
+## Step 3. From a graph
 
 Read each interval like this: put a finger on the left end and slide to the right end. Are there holes, jumps or walls on the way? If not, look at the two ends: does the graph really touch its end from the inside?
 
@@ -57,12 +85,32 @@ Here is {first} again as a table. The breaks are a hole at 2 and a jump at 5 wit
 
 The third and the fourth row show how much a bracket decides.
 
+**Another way to look at it.** List all breaks first. Then compare each break with the interval:
+
+- The break is outside of the interval: no matter.
+- The break is strictly inside: not continuous, whatever its type.
+- The break is at an open end: no matter.
+- The break is at a closed end: look at the dot. Does the piece **inside** the interval reach the dot? If yes, continuous there.
+
 @anim uc1l12_scan | **Watch it move: slide the finger.** Four intervals are scanned on the same graph. | A colored bar for each interval; a vertical line slides from its left end to its right end and stops where the graph breaks
 
 ?? On the same graph: is $f$ continuous over $(2,5]$?
 => No. At 5 the left limit is not $f(5)$.
 
-## Step 3. From a formula: look at the domain
+## Step 4. Two graphs, one interval
+
+The practice set also turns the question around: one interval, two graphs, and you choose all functions that are continuous there. {pair} shows two functions and the interval $[-3,1]$, shaded.
+
+@fig pair | Two graphs from −6 to 6 with the strip from −3 to 1 shaded. (a) f: a wave with a vertical asymptote at x = 3, outside of the strip. (b) g: a curve that ends at a filled dot at (−1, 2); the next piece starts at an open circle at (−1, −2), inside the strip.
+
+For $f$ there is a break, an asymptote at 3. But 3 does not belong to $[-3,1]$. Inside the strip the curve runs through without a gap. So $f$ is continuous there. For $g$ the jump at −1 lies strictly inside. Not continuous. The answer is “$f$ only”.
+
+Many students see the asymptote of $f$ and cross it out at once. Always compare the place of the break with the interval first.
+
+?? For the same two graphs, which function is continuous over $[-6,-1]$, and which over $[2,5]$?
+=> Over $[-6,-1]$ both: $g$ ends at its filled dot from the left. Over $[2,5]$ only $g$, because the asymptote of $f$ at 3 is inside.
+
+## Step 5. From a formula: look at the domain
 
 Here is the great shortcut: **polynomials, rational functions, roots, exponentials, logarithms and the trigonometric functions, and everything you build from them with $+$, $-$, $\cdot$, $\div$ and composition, are continuous wherever they are defined.** (On $[a,b]$, defined on the whole interval is enough.)
 
@@ -79,10 +127,18 @@ So the question “where is it continuous?” becomes “where is it defined?”
 
 @fig common | Six small graphs: e^x, sin x and the cube root of x, continuous for all real numbers; and square root of x, ln x and 1/x, which are not.
 
+**Three short explanations.**
+
+- $\sqrt[3]{x}$ is fine for negative numbers: $\sqrt[3]{-8}=-2$, because $(-2)^3=-8$. A square root is not: no real number has the square −8.
+- $\ln x$ asks: $e$ to which power gives $x$? A power of $e$ is always positive, so there is no answer for 0 or a negative $x$.
+- $|x|$ has a corner at 0. A corner is no break, so it is continuous.
+
+$\frac1x$ is continuous wherever it is defined, and still it is not continuous for **all real numbers**, because 0 is a real number. Both statements are true at the same time. Read the question carefully.
+
 ?? Is $\frac{1}{x^2+4}$ continuous for all real numbers?
 => Yes. The bottom is at least 4 and never 0.
 
-## Step 4. Domains of composed functions
+## Step 6. Domains of composed functions
 
 The practice set gives formulas and asks at which of several $x$-values they are continuous. Three rules cover them:
 
@@ -90,11 +146,23 @@ The practice set gives formulas and asks at which of several $x$-values they are
 - **Even root:** the inside must be 0 or more.
 - **Logarithm:** the inside must be greater than 0.
 
+**Shifted functions.** $e^{x-3}$ is the graph of $e^x$ moved 3 units to the right. It is defined everywhere. $\ln(x-3)$ is the graph of $\ln x$ moved 3 units to the right. It exists only for $x-3>0$, so for $x>3$. At $x=3$ the first one has the value $e^0=1$ and is continuous. The second one would need $\ln0$, which does not exist.
+
+@fig shifted | Two curves with a dashed line at x = 3. e^(x − 3) passes through (3, 1) without a break. ln(x − 3) exists only to the right of 3, runs down along the dashed line and crosses the axis at 4.
+
+**A logarithm with a square inside.**
+
 $$ \ln(x^2-4):\quad x^2-4>0\ \Rightarrow\ x>2\text{ or }x<-2
 
-So it is continuous at 3 and at −5, but not at 1 and not at 2.
+So it is continuous at 3 and at −5, but not at 1 and not at 2. If you are unsure about the inequality, put the number in: at 1 the inside is $1-4=-3$, negative.
+
+**A root over something.**
 
 $$ \frac{\sqrt{x+1}}{x-3}:\quad x\ge-1\text{ and }x\neq3
+
+Two conditions here: the inside of the root must not be negative, so $x+1\ge0$, and the bottom must not be 0. Both must hold at the same time. So the domain is $[-1,3)$ together with $(3,\infty)$.
+
+**A bottom with $e^x$.** $e^x$ is 1 only at $x=0$, because $e^0=1$ and the curve always rises:
 
 $$ \frac{1}{e^x-1}:\quad e^x\neq1\ \Rightarrow\ x\neq0
 
@@ -107,7 +175,42 @@ $$ \frac{1}{e^x-1}:\quad e^x\neq1\ \Rightarrow\ x\neq0
 
 !! an even root allows 0, a logarithm does not. | $\sqrt{x-3}$ is defined at 3, $\ln(x-3)$ is not. $x\ge3$ and $x>3$ is the difference between a closed and an open end.
 
-## Step 5. Pieces over an interval
+## Step 7. Testing a formula at one number
+
+“Which of the functions are continuous at $x=4$?” sounds like limits, but for the functions of the table in Step 5 it is only a question of putting in 4. Does a number come out, and does the formula also work a little to the left and to the right of 4? Then it is continuous there.
+
+| Function | Put in 4 | Continuous at 4? |
+| --- | --- | --- |
+| $\frac{1}{x+4}$ | $\frac18$ | yes |
+| $\frac{1}{x-4}$ | $\frac10$ | no |
+| $\ln(x-4)$ | $\ln0$ | no |
+| $\ln(5-x)$ | $\ln1=0$ | yes |
+| $\sqrt{e^x-1}$ | $\sqrt{53.6}$ | yes |
+| $\tan\left(\frac{\pi x}{8}\right)$ | $\tan\frac\pi2$, bottom $\cos\frac\pi2=0$ | no |
+
+The last one needs radians: $\frac{\pi\cdot4}{8}=\frac\pi2$, a quarter turn, where the cosine is 0.
+
+?? Which of $\ln(e^x-2)$ and $e^x-2$ are continuous at $x=0$?
+=> At 0: $e^0-2=-1$. The second function has the value −1 and is continuous. The first one would be $\ln(-1)$, not defined. Only the second.
+
+## Step 8. Four worked examples with intervals
+
+**Example 1.** Over which of $[0,1]$, $[1,4]$ and $(2,3)$ is $\frac{x}{x^2-5x+6}$ continuous? Find the breaks first: $x^2-5x+6=(x-2)(x-3)$, so the forbidden numbers are 2 and 3. $[0,1]$ contains neither: continuous. $[1,4]$ contains both: not continuous. $(2,3)$ has them only as open ends: continuous.
+
+**Example 2.** Where is $\sqrt{9-x^2}$ continuous? The inside must not be negative: $9-x^2\ge0$, so $x^2\le9$, which means $-3\le x\le3$. The graph is the upper half of a circle with radius 3. Over $[-3,3]$ the function is continuous. At −3 the limit from the right is $0=f(-3)$, at 3 the limit from the left is $0=f(3)$. A closed interval, and both ends in order.
+
+A common slip here: from $x^2\le9$ some students write only $x\le3$. But $x=-5$ also satisfies $x\le3$, and $9-25$ is negative.
+
+**Example 3.** Is $\frac{\ln x}{x-2}$ continuous over $[1,3]$? Two conditions at once: $x>0$ for the logarithm and $x\neq2$ for the bottom. 2 lies inside. Not continuous. Over $[3,10]$ it is.
+
+**Example 4.** Is $\frac{\sin x}{x}$ continuous over $[-1,1]$? No: at 0 the formula is $\frac00$, not defined. The limit there is 1, so the break is a single hole. Lesson 1.13 shows how to close it.
+
+@fig halfcircle | The upper half circle y = √(9 − x²) from (−3, 0) to (3, 0), with filled dots at both ends and arrows that show the approach from the inside.
+
+?? Over which intervals between its forbidden numbers is $\frac{1}{x^2-1}$ continuous?
+=> The forbidden numbers are −1 and 1. So over $(-\infty,-1)$, over $(-1,1)$ and over $(1,\infty)$, and over every interval inside of one of these.
+
+## Step 9. Pieces over an interval
 
 If a function has two rules, check two things: each rule is defined in its own part, and the border fits (lesson 1.11).
 
@@ -121,10 +224,21 @@ So $f$ is continuous for all real numbers, although one of its rules has a forbi
 ?? $g(x)=\frac{1}{x-2}$ for $x<3$ and $g(x)=x-2$ for $x\ge3$. Continuous for all real numbers?
 => No. The border fits ($1$ and $1$), but 2 belongs to the part of rule 1, and there $g$ is undefined.
 
-## Step 6. The practice sets
+## Step 10. The practice sets
 
 - **Continuity over an interval:** one or two graphs, and the question over which intervals they are continuous. Slide from end to end, and look at closed ends from the inside.
 - **Continuity and common functions:** “Which functions are continuous for all real numbers?” or “… at $x=4$?”, two formulas, answers “$g$ only, $h$ only, both, neither”. Test each formula alone, then choose.
+
+**Three questions like the ones you will meet.** **10a.** A graph has a jump at −2 with the filled dot on the left piece, and an asymptote at 5. Is it continuous over $[-6,-2]$ and over $[-2,4]$? **10b.** Which are continuous for all real numbers: $f(x)=\frac{1}{x^2}$, $g(x)=2^{-x}$? **10c.** Which are continuous at $x=-2$: $f(x)=\cos(x+2)$, $g(x)=\frac{1}{x-2}$?
+
+10a. $[-6,-2]$: the left piece reaches its dot from the left. Continuous. $[-2,4]$: at −2 the curve comes from the right toward the open circle, but the dot is on the other piece. Not continuous. The asymptote at 5 plays no role in either.
+
+10b. $f$ fails at 0. $g(x)=2^{-x}$ is an exponential function, defined for every $x$. The negative sign in the exponent does no harm. Answer: $g$ only.
+
+10c. $f(-2)=\cos0=1$, continuous everywhere anyway. $g(-2)=\frac{1}{-4}$, defined; its forbidden number is $+2$, not −2. Answer: both.
+
+?? Over which of $[0,3]$ and $(0,3]$ is $\ln x$ continuous?
+=> Only over $(0,3]$. At 0 the logarithm does not exist, and in $[0,3]$ the 0 belongs to the interval.
 
 ## Summary
 
@@ -135,6 +249,10 @@ So $f$ is continuous for all real numbers, although one of its rules has a forbi
 | formula | continuous where it is defined |
 | $\frac{\ }{\ }$, $\sqrt{\ }$, $\ln$ | bottom $\neq0$, inside $\ge0$, inside $>0$ |
 | two rules | each rule in its own part, and the border |
+
+- Outside of the interval, breaks do not matter. At an open end they do not matter either.
+- At a closed end, the piece inside must reach the dot.
+- The usual functions are continuous wherever they are defined. So look for a bottom, an even root, or a logarithm.
 
 ## Check yourself
 
@@ -168,25 +286,33 @@ So $f$ is continuous for all real numbers, although one of its rules has a forbi
 10. Which are continuous for all real numbers: $e^{-x^2}$, $\sqrt[3]{x-1}$, $\sqrt{x^2+1}$, $\frac{1}{x^4}$?
 => The first three. $\frac1{x^4}$ fails at 0.
 
-11. $f(x)=\sqrt x$ for $0\le x\le4$ and $f(x)=6-x$ for $x>4$. Continuous over $[0,10]$?
+11. Which are continuous at $x=2$: $\ln(x-1)$, $\ln(x-2)$, $\ln(x-3)$?
+=> Insides at 2: 1, 0 and −1. Only $\ln(x-1)$, with the value $\ln1=0$.
+
+12. $f(x)=\sqrt x$ for $0\le x\le4$ and $f(x)=6-x$ for $x>4$. Continuous over $[0,10]$?
 => Border: 2 and 2. Yes.
 
-12. Choose all intervals on which $\frac{1}{x(x-3)}$ is continuous. (a) $[1,2]$. (b) $[-1,1]$. (c) $(0,3)$. (d) $[0,3]$. (e) $[4,9]$.
+13. Choose all intervals on which $\frac{1}{x(x-3)}$ is continuous. (a) $[1,2]$. (b) $[-1,1]$. (c) $(0,3)$. (d) $[0,3]$. (e) $[4,9]$.
 => (a), (c) and (e). 0 and 3 must not belong to the interval. In (c) they are only the open ends.
 
-13. Find the mistake. “$\sqrt x$ is not continuous over $[0,1]$, because $\lim_{x\to0}\sqrt x$ has no left side.”
+14. Find the mistake. “$\sqrt x$ is not continuous over $[0,1]$, because $\lim_{x\to0}\sqrt x$ has no left side.”
 => At the left end only the limit from the right counts, and it is $0=\sqrt0$.
 
-14. Find the mistake. “$\frac{1}{x-2}$ for $x>5$, $\frac13$ for $x\le5$: not continuous for all real numbers, because $x-2$ is zero at 2.”
+15. Find the mistake. “$\frac{1}{x-2}$ for $x>5$, $\frac13$ for $x\le5$: not continuous for all real numbers, because $x-2$ is zero at 2.”
 => The first rule is not used at 2. Border: $\frac13$ and $\frac13$. It is continuous everywhere.
 
-15. A survival curve $S(t)$ drops in steps each time a patient dies. Is it continuous over an interval that contains a death? Between two deaths?
+16. Find the mistake. “The graph has an asymptote at $x=6$, so $f$ is not continuous over $[1,5]$.”
+=> 6 does not belong to $[1,5]$. The asymptote is outside and does not matter. If there is no break between 1 and 5, $f$ is continuous there.
+
+17. A survival curve $S(t)$ drops in steps each time a patient dies. Is it continuous over an interval that contains a death? Between two deaths?
 => Not over the first one, because it jumps. Between two deaths it is constant, so it is continuous there.
 
-16. The logistic function $\frac{1}{1+e^{-x}}$ is used in many models. Is it continuous for all real numbers?
+18. The logistic function $\frac{1}{1+e^{-x}}$ is used in many models. Is it continuous for all real numbers?
 => Yes: $e^{-x}>0$, so the bottom is greater than 1 and never 0.
 
-17. **Mixed review (unit 1, lesson 10).** Name the types of the discontinuities of $\frac{x-1}{x^2-1}$.
+19. **Mixed review (unit 1, lesson 10).** Name the types of the discontinuities of $\frac{x-1}{x^2-1}$.
 => At 1 removable (limit $\frac12$), at −1 infinite.
 
-**Ready for the practice sets?** The exercises are **Continuity over an interval** and **Continuity and common functions**. If questions 2 and 12 were right, go ahead.
+**Ready for the practice sets?** The exercises are **Continuity over an interval** and **Continuity and common functions**. If questions 2 and 13 were right, go ahead.
+
+**Next: lesson 1.13, removing discontinuities.** There you learn to choose the one missing value that makes a function continuous.

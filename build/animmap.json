@@ -477,73 +477,90 @@
 ],
 "c1-1": [
 "uc1l1_close",
+"uc1l1_dot",
 "uc1l1_jump",
 "uc1l1_speed"
 ],
 "c1-2": [
 "uc1l2_walk",
 "uc1l2_blow",
+"uc1l2_wild",
 "uc1l2_check"
 ],
 "c1-3": [
 "uc1l3_table",
 "uc1l3_ends",
+"uc1l3_fool",
 "uc1l3_round"
 ],
 "c1-4": [
 "uc1l4_game",
+"uc1l4_slope",
 "uc1l4_curve",
 "uc1l4_lose"
 ],
 "c1-5": [
+"uc1l5_rect",
 "uc1l5_sum",
 "uc1l5_chain",
 "uc1l5_above"
 ],
 "c1-6": [
 "uc1l6_three",
+"uc1l6_tan",
 "uc1l6_piece",
-"uc1l6_tan"
+"uc1l6_abs"
 ],
 "c1-7": [
 "uc1l7_factor",
 "uc1l7_conj",
-"uc1l7_race"
+"uc1l7_race",
+"uc1l7_slope"
 ],
 "c1-8": [
+"uc1l8_share",
 "uc1l8_path",
 "uc1l8_sort"
 ],
 "c1-9": [
 "uc1l9_zoom",
 "uc1l9_check",
-"uc1l9_areas"
+"uc1l9_areas",
+"uc1l9_match"
 ],
 "c1-10": [
+"uc1l10_dot",
 "uc1l10_ask",
 "uc1l10_hunt"
 ],
 "c1-11": [
+"uc1l11_fingers",
 "uc1l11_stairs",
 "uc1l11_slide"
 ],
 "c1-12": [
+"uc1l12_ends",
 "uc1l12_scan",
 "uc1l12_domain"
 ],
 "c1-13": [
 "uc1l13_dot",
+"uc1l13_osc",
 "uc1l13_bend"
 ],
 "c1-14": [
+"uc1l14_ceiling",
 "uc1l14_sign",
 "uc1l14_match"
 ],
 "c1-15": [
+"uc1l15_strip",
 "uc1l15_shrink",
-"uc1l15_ends"
+"uc1l15_ends",
+"uc1l15_wild"
 ],
 "c1-16": [
+"uc1l16_try",
 "uc1l16_table",
 "uc1l16_half"
 ],

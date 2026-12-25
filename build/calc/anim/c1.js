@@ -32,7 +32,7 @@ A('uc1l1_speed', 300, [
   return p => { const h1 = p <= 1 ? 1 : p <= 2 ? L.lerp(1, 0.5, L.seg(p, 2)) : L.lerp(0.5, 0.01, L.seg(p, 3)), m = 20 + 5 * h1;
     return [G.axes(), G.f(f, L.BLUE), G.pt(2, 20, L.TX, '$(2, 20)$', { a: 'end', dx: -10 }),
       L.show(p, 1, G.line(2, 20, m, L.RED, 2.6), G.pt(2 + h1, f(2 + h1), L.RED), G.seg([2, 20], [2 + h1, 20], L.T2, 1.4, 1), G.seg([2 + h1, 20], [2 + h1, f(2 + h1)], L.T2, 1.4, 1),
-        L.t(440, L.Y0 + 60, `$h$ = ${L.num(h1, 2)} s`, { size: 19 }), L.t(440, L.Y0 + 90, `distance = ${L.num(f(2 + h1) - 20, 4)} m`, { size: 19 }), L.t(440, L.Y0 + 120, `average speed = ${L.num(m, 2)} m/s`, { size: 19, c: L.RED })),
+        L.t(485, L.Y0 + 60, `$h$ = ${L.num(h1, 2)} s`, { size: 19 }), L.t(440, L.Y0 + 90, `distance = ${L.num(f(2 + h1) - 20, 4)} m`, { size: 19 }), L.t(440, L.Y0 + 120, `average speed = ${L.num(m, 2)} m/s`, { size: 19, c: L.RED })),
       L.show(p, 4, L.t(440, L.Y0 + 180, 'closes in on $20$ m/s', { size: 20, c: L.GREEN, b: 1 }))]; }; });
 // ---------- 1.2 reading limits from a graph ----------
 H('G2', (L, at) => { const G = L.graph({ x: [-4.3, 7.4], y: [-2, 8.4], at: at || [24, 14, 400, 290], sx: 1, sy: 2, grid: 1 }), q = x => 2.5 + 1.5 / (5 - x);
@@ -364,3 +364,151 @@ A('uc1l16_half', 300, [
 ], L => { const G = L.graph({ x: [0.9, 2.1], y: [-4, 6], at: [30, 14, 420, 270], sx: 0.25, sy: 2 }), f = x => x * x * x + x - 5, I = [[1, 2], [1.5, 2], [1.5, 1.75], [1.5, 1.625], [1.5, 1.5625]];
   return p => { const m = Math.ceil(p - 1e-9), s = L.seg(p, m), a = m ? L.lerp(I[m - 1][0], I[m][0], L.fade ? Math.max(0, s * 2 - 1) : s) : 1, b = m ? L.lerp(I[m - 1][1], I[m][1], Math.max(0, s * 2 - 1)) : 2, mid = m ? (I[m - 1][0] + I[m - 1][1]) / 2 : 1.5;
     return [h('rect', { key: 'r', x: G.X(a), y: G.Y(6), width: Math.max(2, G.X(b) - G.X(a)), height: G.Y(-4) - G.Y(6), fill: L.GREEN, opacity: 0.16 }), G.axes(), L.ln([G.X(0.9), G.Y(0)], [G.X(2.1), G.Y(0)], L.AX, 1.4), G.f(f, L.BLUE, { a: 1, b: 2 }), h('g', { key: 'a' }, G.pt(a, f(a), L.RED)), h('g', { key: 'b' }, G.pt(b, f(b), L.GREEN)), m && s < 0.75 || m && p === m ? h('g', { key: 'm' }, G.pt(mid, f(mid), L.ORANGE)) : null, L.t(480, L.Y0 + 80, 'interval', { c: L.T2 }), L.t(480, L.Y0 + 106, `${L.num(a, 4)} to ${L.num(b, 4)}`, { b: 1 }), L.t(480, L.Y0 + 140, `length ${L.num(b - a, 4)}`), m ? L.t(480, L.Y0 + 178, `$f(${mid})$ = ${L.num(f(mid), 3)}`, { c: L.ORANGE }) : null]; }; });
+// ---------- second edition: more scenes ----------
+A('uc1l1_dot', 290, [
+  'The parabola $y = x^2$, with the dot in its usual place. At $x = 2$ the value is $4$, and the curve heads for $4$ as well.',
+  'Now the point is moved down to $(2, 1)$ and leaves a hole. The value is $1$. The curve still heads for $4$ from both sides.',
+  'Now the point is taken away. There is no value at $2$. The curve still heads for $4$.',
+  'Three different answers to “what is the value at $2$?”, one answer to “what is the limit at $2$?”.',
+], L => { const G = L.graph({ x: [-2.4, 3.2], y: [-0.6, 8.6], at: [30, 14, 330, 262], sx: 1, sy: 1 }), f = x => x * x;
+  return p => { const y = L.lerp(4, 1, L.seg(p, 1)), op = 1 - L.seg(p, 2), row = (i, v, m) => [L.t(430, L.Y0 + 96 + i * 34, v[0], { size: 17 }), L.t(560, L.Y0 + 96 + i * 34, v[1], { a: 'middle', c: L.RED, b: 1 }), L.t(640, L.Y0 + 96 + i * 34, '$4$', { a: 'middle', c: L.GREEN, b: 1 })];
+    const w = L.lerp(0.6, 1.95, (p * 1.0) % 1), v = 4 - w;
+    return [G.axes(), G.f(f, L.BLUE), G.hl(4, L.GREEN), G.arr([1.35, 1.82 - 0.35], [1.93, 3.55], L.GREEN, 2.4), G.arr([2.62, 6.95], [2.12, 4.6], L.GREEN, 2.4), G.pt(2, 4, L.BLUE, '', { hole: 1 }), op > 0.01 ? h('g', { opacity: op }, G.pt(2, y, L.RED, '', { r: 7 })) : null,
+      L.t(560, L.Y0 + 60, 'value', { a: 'middle', c: L.RED }), L.t(640, L.Y0 + 60, 'limit', { a: 'middle', c: L.GREEN }), L.ln([425, L.Y0 + 70], [680, L.Y0 + 70], L.AX, 1.2), ...row(0, ['dot on curve', '$4$']), L.show(p, 1, ...row(1, ['dot moved', '$1$'])), L.show(p, 2, ...row(2, ['no dot', 'none']))]; }; });
+A('uc1l2_wild', 290, [
+  'The graph of $y = sin(π/x)$, with $x$ from $-1$ to $1$. What height does it head for at $0$?',
+  'Zoom in ten times: the window is now $-0.1$ to $0.1$. The swings between $-1$ and $1$ are all still there.',
+  'Zoom in ten times again: $-0.01$ to $0.01$. Nothing has calmed down.',
+  'However close you come to $0$, the curve still reaches both $1$ and $-1$. It settles on no height, so there is no limit.',
+], L => p => { const e = L.lerp(0, 2, Math.min(1, p / 2)), w = Math.pow(10, -e), G = L.graph({ x: [-1, 1], y: [-1.3, 1.3], at: [40, 14, 560, 250], nox: 1, sy: 1 }), pts = [];
+  // equal steps in the angle π/x: every swing gets its points
+  const a0 = Math.PI / w, R = Math.min(26 * a0, 150 * Math.PI), M = Math.ceil(R / Math.PI * 12), c = 1 / (1 + R / a0);  // beyond this many swings the ink runs together
+  const side = s => { let d = ''; for (let i = 0; i <= M; i++) { const a = a0 + R * i / M, x = Math.PI / a / w; d += (i ? 'L' : 'M') + G.X(s * x).toFixed(1) + ' ' + G.Y(s * Math.sin(a)).toFixed(1); } return h('path', { d, fill: 'none', stroke: L.BLUE, strokeWidth: 1.3 }); };
+  return [G.axes(), G.hl(1, L.AX), G.hl(-1, L.AX), h('rect', { x: G.X(-c), y: G.Y(1), width: G.X(c) - G.X(-c), height: G.Y(-1) - G.Y(1), fill: L.BLUE, opacity: 0.85 }), side(1), side(-1), L.t(G.X(-1), G.Y(0) + 20, L.num(-w, p < 1 ? 2 : 3), { size: 14, c: L.RED, b: 1 }), L.t(G.X(1), G.Y(0) + 20, L.num(w, p < 1 ? 2 : 3), { size: 14, a: 'end', c: L.RED, b: 1 }), L.t(G.X(-1), L.Y0 + 284, 'edges of the window in red', { size: 15, c: L.T2 })]; });
+A('uc1l3_fool', 290, [
+  'What does $y = sin(π/x)$ head for at $0$? Two students make a table.',
+  'The first takes $0.1, 0.01, 0.001$. Every output is $0$. “The limit is $0$.”',
+  'The second takes $0.3, 0.03, 0.003$. Every output is $-0.866$. “The limit is $-0.866$.”',
+  'Both tables are correct, and they disagree. The wave never settles, so there is no limit at all.',
+], L => { const G = L.graph({ x: [0, 0.36], y: [-1.35, 1.35], at: [40, 14, 330, 250], sx: 0.1, sy: 1 }), f = x => Math.sin(Math.PI / x), col = (X, c, xs, y, p, m) => [L.t(X, L.Y0 + 40, '$x$', { b: 1, c }), L.t(X + 70, L.Y0 + 40, '$y$', { b: 1, c }), L.ln([X - 4, L.Y0 + 50], [X + 120, L.Y0 + 50], c, 1.2), ...xs.map((x, i) => { const q = Math.min(1, Math.max(0, (p - m + 1) * 3.2 - i)); return q > 0 ? h('g', { opacity: q }, L.t(X, L.Y0 + 78 + i * 30, x, { size: 18 }), L.t(X + 70, L.Y0 + 78 + i * 30, y, { size: 18, c })) : null; })];
+  return p => [G.axes(), h('path', { d: Array.from({ length: 2400 }, (_, i) => { const a = Math.PI / 0.36 + i / 2400 * 120, x = Math.PI / a; return (i ? 'L' : 'M') + G.X(x).toFixed(1) + ' ' + G.Y(Math.sin(a)).toFixed(1); }).join(''), fill: 'none', stroke: L.BLUE, strokeWidth: 1.3 }),
+    L.show(p, 1, ...[0.1, 0.05, 1 / 15].map(x => G.pt(x, 0, L.GREEN, '', { r: 6 }))), L.show(p, 2, G.pt(0.3, f(0.3), L.RED, '', { r: 7 }), G.pt(0.03, f(0.03), L.RED, '', { r: 6 })),
+    ...(p > 0.01 ? col(420, L.GREEN, ['0.1', '0.01', '0.001'], '$0$', p, 1) : []), ...(p > 1.01 ? col(570, L.RED, ['0.3', '0.03', '0.003'], '$-0.866$', p, 2) : []), L.show(p, 3, L.t(420, L.Y0 + 220, 'two tables, two answers:', { b: 1 }), L.t(420, L.Y0 + 246, 'no limit at $0$', { b: 1, c: L.RED }))]; });
+A('uc1l4_slope', 310, [
+  'The demand stays the same all the time: outputs within $1$ of $5$. The line through $(3, 5)$ has the slope $1$. The answer is $δ = 1$.',
+  'Slope $2$: the output moves twice as fast as the input. Now only $δ = 0.5$ keeps the line in the green band.',
+  'Slope $5$: the line leaves the green band five times as fast. $δ = 0.2$.',
+  'The rule for every line: $δ$ is $ε$ divided by the slope (without its sign).',
+], L => { const G = Object.assign(L.graph({ x: [1.6, 4.4], y: [3, 7], at: [40, 14, 360, 270], sx: 0.5, sy: 1 }), { x0: 1.6, x1: 4.4, y0: 3, y1: 7 });
+  return p => { const m = p <= 1 ? L.lerp(1, 2, L.seg(p, 1)) : L.lerp(2, 5, L.seg(p, 2)), d = 1 / m; return [...BANDS(L, G, 3, d, 5, 1), G.axes(), G.line(3, 5, m, L.BLUE, 2.8), G.pt(3, 5, L.BLUE), L.t(450, L.Y0 + 70, `slope = ${L.num(m, 1)}`, { size: 19, c: L.BLUE }), L.t(450, L.Y0 + 104, '$ε$ = 1', { size: 19, c: L.GREEN }), L.t(450, L.Y0 + 138, `$δ$ = 1/${L.num(m, 1)} = ${L.num(d, 2)}`, { size: 19, b: 1 }), L.show(p, 3, L.t(450, L.Y0 + 190, '$δ$ = $ε$ / slope', { size: 20, c: L.RED, b: 1 }))]; }; });
+A('uc1l5_rect', 290, [
+  'A rectangle with the sides $f(x)$ and $g(x)$. Its area is the product. Here $f$ will head for $3$ and $g$ for $2$.',
+  'The input $x$ slides toward $a$. The side $f(x)$ comes to $3$ and the side $g(x)$ to $2$.',
+  'The orange strips get thin. The area heads for $3 · 2 = 6$: the product of the limits.',
+], L => { const X0 = 60, Y1 = L.Y0 + 262, k = 74;
+  return p => { const e = p <= 1 ? L.lerp(1, 0.12, L.seg(p, 1)) : L.lerp(0.12, 0.005, L.seg(p, 2)), a = 3 + 0.9 * e, b = 2 + 1.1 * e;
+    return [h('rect', { x: X0, y: Y1 - b * k, width: a * k, height: b * k, fill: L.ORANGE, fillOpacity: 0.35, stroke: L.ORANGE, strokeWidth: 1.6 }), h('rect', { x: X0, y: Y1 - 2 * k, width: 3 * k, height: 2 * k, fill: '#cfe2f5', stroke: L.BLUE, strokeWidth: 1.8 }), L.t(X0 + 1.5 * k, Y1 - k + 6, '$3 · 2 = 6$', { a: 'middle', c: '#1f5fa8', size: 19 }),
+      L.t(X0 + 1.5 * k, Y1 + 22, `$f(x)$ = ${L.num(a, 3)}`, { a: 'middle' }), L.t(X0 - 8, Y1 - k, '$g(x)$', { a: 'end' }), L.t(430, L.Y0 + 80, `$f(x)$ = ${L.num(a, 3)}`, { size: 19 }), L.t(430, L.Y0 + 110, `$g(x)$ = ${L.num(b, 3)}`, { size: 19 }), L.ln([430, L.Y0 + 122], [620, L.Y0 + 122], L.AX, 1.2), L.t(430, L.Y0 + 148, `$f(x) · g(x)$ = ${L.num(a * b, 3)}`, { size: 19, c: L.ORANGE, b: 1 }), L.show(p, 2, L.t(430, L.Y0 + 196, 'the area heads for $6$', { c: L.GREEN, b: 1, size: 19 }))]; }; });
+A('uc1l6_abs', 300, [
+  'The inside $x − 3$ and its absolute value $|x − 3|$. Start on the right, at $x = 6$.',
+  'Right of $3$ the inside is positive. Both bars are equal, and the quotient is $1$ all the way.',
+  'Left of $3$ the inside is negative. The absolute value flips the bar upward. Same length, other direction: the quotient is $−1$.',
+  'So the quotient jumps from $−1$ to $1$ at $x = 3$. There is no limit.',
+], L => { const G = L.graph({ x: [-1, 7.4], y: [-2, 2], at: [30, 14, 350, 260], sx: 1, sy: 1 }), y0 = L.Y0 + 150, B = (x, v, c, s) => [h('rect', { x: x - 24, y: v > 0 ? y0 - v * 30 : y0, width: 48, height: Math.abs(v) * 30, fill: c, fillOpacity: 0.4, stroke: c, strokeWidth: 1.5 }), L.t(x, L.Y0 + 262, s, { a: 'middle', c, size: 15 })];
+  return p => { const x = p <= 1 ? L.lerp(6, 3.05, L.seg(p, 1)) : p <= 1.02 ? 3.05 : p <= 2 ? L.lerp(2.95, 0.5, L.seg(p, 2)) : L.lerp(0.5, 2.95, L.seg(p, 3)), d = x - 3, q = d > 0 ? 1 : -1;
+    return [G.axes(), G.seg([-1, -1], [2.9, -1], L.RED, 2.6), G.seg([3.1, 1], [7, 1], L.BLUE, 2.6), G.vl(x), G.pt(3, -1, L.RED, '', { hole: 1 }), G.pt(3, 1, L.BLUE, '', { hole: 1 }), G.pt(x, q, L.TX), G.t(q > 0 ? 5 : 1.2, q > 0 ? 1.3 : -1.55, `quotient = $${q}$`, { a: 'middle' }),
+      L.ln([400, y0], [660, y0], L.AX, 1.3), ...B(455, d, L.ORANGE, `$x − 3$ = ${L.num(d, 2)}`), ...B(600, Math.abs(d), L.PURPLE, `$|x − 3|$ = ${L.num(Math.abs(d), 2)}`), L.t(530, L.Y0 + 24, `$x$ = ${L.num(x, 2)}`, { a: 'middle', b: 1 })]; }; });
+A('uc1l8_share', 300, [
+  'The zeros in $(x² − 16)/(x² − 8x + 16)$ at $x = 4$. Factor both sides.',
+  'One factor $(x − 4)$ on top, two below. Each red factor is $0$ at $4$.',
+  'Cancel one pair. The top has no zero left, the bottom still has one.',
+  'Substitute again: $8/0$. That is box B, no limit. If the numbers of zeros had been equal, a real number would have come out.',
+], L => { const cx = 250, y = L.Y0 + 60, w = 112, box = (x, yy, s, c, gone) => [h('rect', { x: x - w / 2, y: yy - 20, width: w, height: 38, rx: 6, fill: c === L.RED ? '#fbe0dd' : '#e4eef9', stroke: c, strokeWidth: 1.5, opacity: gone ? 0.3 : 1 }), L.t(x, yy + 5, s, { a: 'middle', c, size: 17, op: gone ? 0.3 : 1 }), gone ? L.ln([x - w / 2, yy + 18], [x + w / 2, yy - 20], L.TX, 2) : null];
+  return p => { const g = p >= 2; return [ ...(p < 1 ? [L.t(cx, y + 5, '$x² − 16$', { a: 'middle', size: 20 }), L.t(cx, y + 75, '$x² − 8x + 16$', { a: 'middle', size: 20 })] : [...box(cx - 62, y, '$x − 4$', L.RED, g), ...box(cx + 62, y, '$x + 4$', L.BLUE), ...box(cx - 62, y + 70, '$x − 4$', L.RED, g), ...box(cx + 62, y + 70, '$x − 4$', L.RED)]), L.ln([cx - 130, y + 35], [cx + 130, y + 35], L.TX, 2),
+    L.show(p, 1, L.t(430, y + 5, 'zeros on top: 1', { c: L.RED })), L.show(p, 1, L.t(430, y + 75, 'zeros below: 2', { c: L.RED })), L.show(p, 2, L.t(cx, y + 130, 'left: $(x + 4)/(x − 4)$', { a: 'middle', size: 18 })), L.show(p, 3, L.t(cx, y + 168, 'at $4$: $8/0$, no limit', { a: 'middle', size: 19, b: 1, c: L.RED }))]; }; });
+A('uc1l7_slope', 300, [
+  'The curve $y = x²$. A line through $(3, 9)$ and the point at $3 + h$. Its slope is $6 + h$.',
+  'Make $h$ smaller. The second point slides down the curve, and the slope heads for $6$.',
+  'At $h = 0$ the formula $((3 + h)² − 9)/h$ is $0/0$. The simplified $6 + h$ has no such trouble: the limit is $6$.',
+], L => { const G = L.graph({ x: [-0.4, 5.3], y: [0, 26], at: [44, 14, 410, 262], sx: 1, sy: 5 });
+  return p => { const e = p <= 1 ? L.lerp(2, 0.05, L.seg(p, 1)) : 0.05, m = 6 + e, x1 = 3 + e;
+    return [G.axes(), G.f(x => x * x, L.BLUE, 2.4, -0.4, 5.05), G.seg([3 - 8 / m, 1], [Math.min(5.1, 3 + 17 / m), Math.min(9 + 2.1 * m, 26)], L.RED, 2.2), G.pt(3, 9, L.TX, '$(3, 9)$', { a: 'end', dx: -10 }), G.pt(x1, x1 * x1, L.RED),
+      L.t(485, L.Y0 + 60, `$h$ = ${L.num(e, 2)}`, { size: 19 }), L.t(485, L.Y0 + 92, `slope = $6 + h$ = ${L.num(m, 2)}`, { size: 19, c: L.RED, b: 1 }), L.show(p, 2, L.t(485, L.Y0 + 136, 'limit $6$', { size: 20, c: L.GREEN, b: 1 }))]; }; });
+A('uc1l9_match', 300, [
+  'The wave $y = sin(4x)$ and the line $y = 4x$, from $0$ to $0.8$. The quotient $sin(4x)/x$ is far from $4$.',
+  'Zoom in. Near $0$ the wave runs along the line.',
+  'At $x = 0.02$ the quotient is $4.00$. The wave starts with the steepness $4$, so the limit is $4$.',
+], L => p => { const w = p <= 1 ? L.lerp(0.8, 0.2, L.seg(p, 1)) : L.lerp(0.2, 0.02, L.seg(p, 2)), G = L.graph({ x: [0, w * 1.15], y: [0, w * 4], at: [56, 14, 340, 240], sx: w > 0.5 ? 0.2 : w > 0.12 ? 0.05 : w > 0.05 ? 0.02 : 0.005, sy: w > 0.5 ? 1 : w > 0.12 ? 0.2 : w > 0.05 ? 0.05 : 0.02 }), q = Math.sin(4 * w) / w;
+    return [G.axes(), G.f(x => 4 * x, L.RED, { d: 1, w: 2 }), G.f(x => Math.sin(4 * x), L.BLUE, { w: 3 }), G.pt(w, Math.sin(4 * w), L.BLUE), L.t(460, L.Y0 + 60, `$x$ = ${L.num(w, 3)}`, { size: 19 }), L.t(460, L.Y0 + 92, `$sin(4x)$ = ${L.num(Math.sin(4 * w), 4)}`, { size: 19, c: L.BLUE }), L.t(460, L.Y0 + 124, `quotient = ${L.num(q, 3)}`, { size: 19, b: 1 }), L.show(p, 2, L.t(460, L.Y0 + 166, 'limit $4$', { size: 20, b: 1, c: L.GREEN }))]; });
+A('uc1l10_dot', 300, [
+  'The left piece heads for $3$, the right piece starts at $1$. Which height for the dot at $x = 2$ would close the break?',
+  'Height $3$: the dot fits the left piece. The right side is still $2$ units away.',
+  'Height $1$: now it fits the right piece, and the left side is $2$ units away.',
+  'Height $2$, in the middle: it fits neither side. No single dot can close a jump.',
+], L => { const G = L.graph({ x: [-1.4, 4.6], y: [-2.6, 4.6], at: [40, 14, 360, 256], sx: 1, sy: 1 });
+  return p => { const y = p <= 1 ? L.lerp(4.2, 3, L.seg(p, 1)) : p <= 2 ? L.lerp(3, 1, L.seg(p, 2)) : L.lerp(1, 2, L.seg(p, 3)), gl = Math.abs(3 - y), gr = Math.abs(1 - y);
+    return [G.axes(), G.vl(2), G.f(x => x + 1, L.BLUE, { b: 1.95 }), G.f(x => 5 - 2 * x, L.GREEN, { a: 2.05, b: 3.8 }), G.pt(2, 3, L.BLUE, '', { hole: 1 }), G.pt(2, 1, L.GREEN, '', { hole: 1 }), gl > 0.15 ? G.arr([1.86, y], [1.86, 3], L.RED, 2) : null, gr > 0.15 ? G.arr([2.14, y], [2.14, 1], L.RED, 2) : null, G.pt(2, y, L.TX, '', { r: 6 }),
+      L.t(450, L.Y0 + 70, `dot at height ${L.num(y, 1)}`, { size: 19, b: 1 }), L.t(450, L.Y0 + 104, `gap to the left piece: ${L.num(gl, 1)}`, { size: 18, c: L.BLUE }), L.t(450, L.Y0 + 134, `gap to the right piece: ${L.num(gr, 1)}`, { size: 18, c: L.GREEN })]; }; });
+A('uc1l11_fingers', 310, [
+  'Two fingers on the graph, one on each side of $x = 2$. Both move toward $2$.',
+  'They run toward the heights $3$ and $3$. Both one-sided limits exist, and they are equal: the limit is $3$.',
+  'Now look for the filled dot: it is at height $1$. So $f$ is defined, $f(2) = 1$.',
+  'Limit $3$, value $1$: not equal, not continuous. Three of the four statements are true.',
+], L => { const G = L.graph({ x: [-1.2, 5.4], y: [-0.8, 5], at: [36, 14, 350, 262], sx: 1, sy: 1 }), f = x => x < 2 ? 3 - 0.35 * (x - 2) * (x - 2) : 3 + 0.18 * (x - 2) * (x - 2);
+  const row = (i, s, v, p, m) => [L.t(430, L.Y0 + 50 + i * 40, s, { size: 17 }), L.show(p, m, L.t(405, L.Y0 + 50 + i * 40, v ? '✓' : '✗', { size: 20, b: 1, c: v ? L.GREEN : L.RED }))];
+  return p => { const d = L.lerp(2.6, 0.12, L.seg(p, 1)), a = 2 - d, b = 2 + d; return [G.axes(), G.vl(2), G.f(f, L.BLUE, { a: -0.9, b: 1.94 }), G.f(f, L.BLUE, { a: 2.06, b: 5.1 }), G.pt(2, 3, L.BLUE, '', { hole: 1 }), G.pt(2, 1, L.BLUE), G.pt(a, f(a), L.ORANGE, '', { r: 8 }), G.pt(b, f(b), L.ORANGE, '', { r: 8 }), G.seg([0, f(a)], [a, f(a)], L.ORANGE, 1.4, 1), G.seg([b, f(b)], [0, f(b)], L.ORANGE, 1.4, 1), L.show(p, 2, G.t(2.15, 0.85, 'dot at $1$', { size: 16 })),
+    ...row(0, 'both one-sided limits exist', 1, p, 1), ...row(1, 'the limit exists', 1, p, 1), ...row(2, '$f$ is defined at $2$', 1, p, 2), ...row(3, '$f$ is continuous at $2$', 0, p, 3)]; }; });
+A('uc1l12_ends', 300, [
+  'A jump at $x = 1$: the filled dot belongs to the left piece. First the interval $[−2, 1]$.',
+  'Slide from $−2$ to $1$. The curve reaches the dot from the inside: continuous over $[−2, 1]$.',
+  'Now $[1, 4]$. Start at the dot at height $2$. The curve on the right begins at $−1$, so the pencil must jump: not continuous.',
+  'The open interval $(1, 4)$ leaves out the dot. Nobody asks about $x = 1$: continuous.',
+], L => { const G = L.graph({ x: [-2.8, 5], y: [-2.6, 4], at: [30, 14, 380, 236], sx: 1, sy: 1 }), l = x => 2 - 0.22 * (x - 1) * (x - 1) + 0.35 * (1 - x), r = x => -1 + 0.8 * (x - 1);
+  return p => { const m = Math.max(0, p), I = m <= 1 ? [-2, 1, L.BLUE] : [1, 4, m <= 2 ? L.RED : L.GREEN], x = m <= 1 ? L.lerp(-2, 1, L.seg(p, 1)) : m <= 2 ? L.lerp(1, 4, L.seg(p, 2)) : L.lerp(1.12, 4, L.seg(p, 3));
+    return [G.axes(), h('rect', { x: G.X(I[0]), y: G.Y(4), width: G.X(I[1]) - G.X(I[0]), height: G.Y(-2.6) - G.Y(4), fill: I[2], fillOpacity: 0.1 }), G.f(l, L.TX, { a: -2.5, b: 1 }), G.f(r, L.TX, { a: 1.06, b: 4.6 }), G.pt(1, 2, L.TX), G.pt(1, -1, L.TX, '', { hole: 1 }), m > 1 && m <= 2 ? G.arr([1.12, 1.9], [1.12, -0.85], L.RED, 2.4) : null, m > 2 ? L.arr([G.X(1), G.Y(2) - 26], [G.X(1), G.Y(2) - 8], L.T2, 1.6) : null, G.pt(x, x <= 1 ? l(x) : r(x), I[2], '', { r: 7 }),
+      L.show(p, 1, L.t(440, L.Y0 + 60, '$[−2, 1]$: continuous', { c: L.BLUE, b: 1 })), L.show(p, 2, L.t(440, L.Y0 + 100, '$[1, 4]$: not continuous', { c: L.RED, b: 1 })), L.show(p, 3, L.t(440, L.Y0 + 140, '$(1, 4)$: continuous', { c: L.GREEN, b: 1 }))]; }; });
+A('uc1l13_osc', 310, [
+  'The curve $y = x · sin(1/x)$ swings between the lines $y = x$ and $y = −x$. At $x = 0$ it has no value. The dot is a first try, at height $0.1$.',
+  'Zoom in. The swings go on, but they get lower and lower. The dot at $0.1$ is far above the curve.',
+  'Move the dot to height $0$, the limit. Now it closes the hole.',
+], L => p => { const w = p <= 1 ? L.lerp(0.5, 0.12, L.seg(p, 1)) : 0.12, y = p <= 1 ? 0.1 : L.lerp(0.1, 0, L.seg(p, 2)), G = L.graph({ x: [-w, w], y: [-w, w], at: [30, 14, 420, 262], sx: w > 0.3 ? 0.2 : 0.05, sy: w > 0.3 ? 0.2 : 0.05 });
+    const path = s => { let d = ''; const T = 1 / w, U = T + 2 * Math.PI * 40, n = 2400; for (let i = 0; i <= n; i++) { const t = T + (U - T) * i / n, x = s / t; d += (i ? 'L' : 'M') + G.X(x).toFixed(1) + ' ' + G.Y(Math.sin(t) / t).toFixed(1); } return h('path', { d, fill: 'none', stroke: L.BLUE, strokeWidth: 1.5 }); }, z = 1 / (1 / w + 2 * Math.PI * 40);
+    return [G.axes(), G.seg([-w, -w], [w, w], L.RED, 1.4, 1), G.seg([-w, w], [w, -w], L.RED, 1.4, 1), path(1), path(-1), L.poly([G.P(0, 0), G.P(z, z), G.P(z, -z)], L.BLUE, 0.9), L.poly([G.P(0, 0), G.P(-z, z), G.P(-z, -z)], L.BLUE, 0.9), G.pt(0, 0, L.BLUE, '', { hole: 1 }), G.pt(0, y, L.GREEN, '', { r: 6.5 }), L.t(480, L.Y0 + 70, `$k$ = ${L.num(y, 2)}`, { size: 20, b: 1, c: L.GREEN }), L.show(p, 2, L.t(480, L.Y0 + 104, 'the hole is closed', { size: 18, c: L.GREEN }))]; });
+A('uc1l14_ceiling', 310, [
+  'A ceiling at $10$. The curve $y = 1/(x − 2)^2$ is above it as soon as $x$ is less than $0.32$ away from $2$.',
+  'Raise the ceiling to $100$. The curve is above it for all $x$ less than $0.1$ away from $2$.',
+  'A ceiling at $1000$: now the distance must be less than $0.032$. The strip is narrow, but it is there.',
+  'For every ceiling there is such a strip. That is what $lim = ∞$ says.',
+], L => p => { const c = p <= 1 ? 10 * Math.pow(10, L.seg(p, 1)) : p <= 2 ? 100 * Math.pow(10, L.seg(p, 2)) : 1000, d = 1 / Math.sqrt(c), top = c * 1.6, G = L.graph({ x: [0.8, 3.2], y: [0, top], at: [66, 16, 350, 240], sx: 0.5, sy: c < 30 ? 5 : c < 300 ? 50 : 500 });
+    return [h('rect', { x: G.X(2 - d), y: G.Y(top), width: G.X(2 + d) - G.X(2 - d), height: G.Y(0) - G.Y(top), fill: L.GREEN, fillOpacity: 0.2 }), G.axes(), G.f(x => 1 / ((x - 2) * (x - 2)), L.BLUE, { a: 0.8, b: 2 - 0.79 * d, n: 900 }), G.f(x => 1 / ((x - 2) * (x - 2)), L.BLUE, { a: 2 + 0.79 * d, b: 3.2, n: 900 }), G.vl(2), G.hl(c, L.RED, { w: 2 }), L.t(460, L.Y0 + 70, `ceiling: ${Math.round(c)}`, { size: 19, c: L.RED, b: 1 }), L.t(460, L.Y0 + 104, `strip: $2$ ± ${L.num(d, 3)}`, { size: 19, c: L.GREEN, b: 1 })]; });
+A('uc1l15_strip', 300, [
+  'The curve swings around the height $3$. First a strip of $±1$.',
+  'From about $x = 2.2$ on, the curve never leaves the strip of $±1$ again.',
+  'A strip of $±0.5$: now it takes until about $x = 5.4$.',
+  'A strip of $±0.25$: from about $x = 14.4$ on. Thinner strip, later start, but there is always a start.',
+], L => { const f = x => 3 + 4 * Math.sin(x) / (x + 1), last = w => { let t = 0; for (let x = 0; x < 60; x += 0.01) if (Math.abs(f(x) - 3) > w) t = x; return t; }, W = [1, 1, 0.5, 0.25], T = W.map(last);
+  return p => { const k = Math.min(3, Math.floor(p)), q = p - k, w = k < 1 ? 1 : k < 3 ? L.lerp(W[k], W[k + 1], q) : 0.25, t = last(w), s = L.seg(p, 1), G = L.graph({ x: [0, 25], y: [0, 5], at: [44, 16, 600, 232], sx: 5, sy: 1 });
+    return [h('rect', { x: G.X(0), y: G.Y(3 + w), width: G.X(25) - G.X(0), height: G.Y(3 - w) - G.Y(3 + w), fill: L.GREEN, fillOpacity: 0.18 }), G.axes(), G.seg([0, 3], [25, 3], L.RED, 2, 1), G.f(f, L.GRAY, { a: 0, b: 25, n: 500 }), s > 0 && G.f(f, L.BLUE, { a: t, b: L.lerp(t, 25, s), n: 500, w: 4 }), s > 0 && G.vl(t, L.ORANGE, { w: 2 }), s > 0 && L.t(G.X(t) + 6, G.Y(0.5), `from ${L.num(t, 1)} on`, { c: L.ORANGE, b: 1, size: 17 }), L.t(560, G.Y(4.5), `strip ± ${L.num(w, 2)}`, { c: L.GREEN, b: 1, size: 17, a: 'middle' })]; }; });
+A('uc1l15_wild', 320, [
+  'Left: $4·cos(x)/x$. Right: $(x^2 + 4)/cos(x)$. Both contain the same cosine.',
+  'Left, the growing $x$ stands below. The swings are squeezed between two curves that go to $0$.',
+  'Right, the growing part stands on top. Every zero of the cosine makes a vertical asymptote, and the pieces lie far up, far down, far up.',
+  'Left the limit is $0$. Right there is no limit, not even $∞$.',
+], L => p => { const G = L.graph({ x: [0, 20], y: [-2, 2], at: [40, 30, 280, 220], sx: 5, sy: 1 }), R = L.graph({ x: [0, 20], y: [-900, 900], at: [390, 30, 280, 220], sx: 5, sy: 300 }), a = L.seg(p, 1), b = L.seg(p, 2), out = [G.axes(), R.axes()], pi = Math.PI, r = x => (x * x + 4) / Math.cos(x);
+    if (a > 0) out.push(G.f(x => 4 / x, L.GREEN, { a: 2, b: L.lerp(2, 20, a), d: 1, w: 2 }), G.f(x => -4 / x, L.GREEN, { a: 2, b: L.lerp(2, 20, a), d: 1, w: 2 }));
+    const e = L.lerp(4, 20, a); out.push(G.f(x => 4 * Math.cos(x) / x, L.BLUE, { a: 1.3, b: e, n: 500 }), G.pt(e, 4 * Math.cos(e) / e, L.BLUE));
+    const ends = [0, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.366], lim = L.lerp(3, 20, b);
+    for (let i = 0; i < 7; i++) { const lo = ends[i] * pi + (i ? 1e-3 : 0), hi = Math.min(ends[i + 1] * pi - 1e-3, lim); if (hi > lo) { const xs = []; for (let x = lo; x <= hi; x += 0.004) if (Math.abs(r(x)) <= 900) xs.push(x); if (xs.length > 1) out.push(R.f(r, L.RED, { a: xs[0], b: xs[xs.length - 1], n: 300 })); } if (i && ends[i] * pi < lim) out.push(R.vl(ends[i] * pi, L.GRAY)); }
+    out.push(L.t(180, L.Y0 + 14, 'over something that grows: calm', { a: 'middle', c: L.BLUE, b: 1, size: 16 }), L.t(530, L.Y0 + 14, 'below something that grows: wild', { a: 'middle', c: L.RED, b: 1, size: 16 })); return out; });
+A('uc1l16_try', 300, [
+  'Start at height $1$, end at height $6$. The dashed line lies at $4$, in between.',
+  'The pencil may climb and turn back as often as it wants, as long as it stays below the line.',
+  'But the end lies above the line. Sooner or later the pencil has to cross. That place is $c$.',
+  'The only way around it: lift the pencil and jump over the line. Then the function is not continuous.',
+], L => { const f = x => x <= 5 ? 1 + 0.9 * x - 0.13 * x * x + 1.35 * Math.sin(1.9 * x) * Math.min(1, x / 1.2) * 0.8 : null, pts = [[0, 1], [0.8, 2.6], [1.6, 3.5], [2.4, 2.4], [3.2, 1.7], [4, 3], [4.6, 3.6], [5.3, 2.9], [6, 3], [6.6, 4], [7.2, 5.4], [8, 6]];
+  const g = x => { let i = 0; while (i < pts.length - 2 && x > pts[i + 1][0]) i++; const P = pts, d = j => j <= 0 ? (P[1][1] - P[0][1]) / (P[1][0] - P[0][0]) : j >= P.length - 1 ? (P[j][1] - P[j - 1][1]) / (P[j][0] - P[j - 1][0]) : ((P[j][1] - P[j - 1][1]) * (P[j + 1][1] - P[j][1]) <= 0 ? 0 : (P[j + 1][1] - P[j - 1][1]) / (P[j + 1][0] - P[j - 1][0])), h0 = P[i + 1][0] - P[i][0], t = (x - P[i][0]) / h0, m = d(i) * h0, n = d(i + 1) * h0, a = P[i][1], b = P[i + 1][1]; return (2 * t * t * t - 3 * t * t + 1) * a + (t * t * t - 2 * t * t + t) * m + (3 * t * t - 2 * t * t * t) * b + (t * t * t - t * t) * n; };
+  return p => { const G = L.graph({ x: [0, 9], y: [0, 7], at: [44, 14, 390, 236], sx: 1, sy: 1 }), e = p <= 1 ? L.lerp(0, 0.4, L.seg(p, 1)) : 0, x1 = p <= 1 ? 0.8 * L.seg(p, 1) : p <= 2 ? L.lerp(0.8, 6, L.seg(p, 2)) : p <= 3 ? L.lerp(6, 8, L.seg(p, 2)) : 8, w = L.seg(p, 1), a = p < 1 ? 5.8 * L.seg(p, 1) : 5.8, b = L.lerp(5.8, 8, L.seg(p, 2)), jump = p > 2, j = L.seg(p, 3), out = [G.axes(), G.seg([0, 4], [9, 4], L.RED, 2, 1)];
+    if (!jump) out.push(G.f(g, L.BLUE, { a: 0, b: Math.max(0.02, p <= 1 ? a : b), n: 300 })); else { const k = Math.min(1, j); out.push(G.f(g, k > 0 ? L.GRAY : L.BLUE, { a: 0, b: 8, n: 300 })); if (k > 0) { out.push(G.f(x => 1 + 0.45 * x, L.ORANGE, { a: 0, b: Math.max(0.02, Math.min(4, 8 * k)), n: 60 })); if (k > 0.5) out.push(G.f(x => 5 + 0.25 * (x - 4), L.ORANGE, { a: 4, b: Math.max(4.02, 8 * k), n: 60 }), G.pt(4, 2.8, L.ORANGE, '', { hole: 1 }), G.pt(4, 5, L.ORANGE)); } }
+    out.push(G.pt(0, 1, L.GREEN, 'start', { dx: 10, dy: 16 }), G.pt(8, 6, L.GREEN, 'end', { dx: 8, dy: -4 }));
+    if (p >= 2) out.push(G.pt(6.6, 4, L.RED), G.vl(6.6, L.RED), L.t(G.X(6.6) + 6, G.Y(0.4), '$c$', { c: L.RED, b: 1, size: 18 }));
+    out.push(L.t(462, L.Y0 + 70, p < 1 || a < 5.7 ? 'below the line' : p < 2 ? 'now it must get up' : p <= 2.05 ? 'crossed at $c$' : 'jumped over the line:', { size: 18, b: 1, c: p > 2.05 ? L.ORANGE : p >= 2 ? L.RED : L.BLUE }), p > 2.05 && L.t(462, L.Y0 + 96, 'not continuous', { size: 18, b: 1, c: L.ORANGE })); return out; }; });

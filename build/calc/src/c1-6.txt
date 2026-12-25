@@ -1,11 +1,11 @@
 Calculus 1, unit 1, lesson 6 from scratch: limits by direct substitution
-Most limits are easy: put the target into the rule and calculate. This lesson says when that is allowed, how to read the result when it is not a number, and how to treat trigonometric and piecewise functions.
+Most limits are easy: put the target into the rule and calculate. In lesson 1.5 you learned that limits go along with sums, products and quotients. This lesson harvests the result. It says when plain substitution is allowed, how to read the result when it is not a number, and how to treat trigonometric functions, piecewise functions and absolute values.
 
 The one idea behind the whole lesson: **first put $x=a$ into the rule. If a real number comes out and the rule does not change at $a$, that number is the limit.**
 
-**Where you will use this.** Direct substitution is the first move for every limit in the course, also the last move after any algebra in lessons 1.7 to 1.9.
+**Where you will use this.** Direct substitution is the first move for every limit in the course, and also the last move after any algebra in lessons 1.7 to 1.9. In unit 2 you find derivatives by simplifying a fraction and then substituting $h = 0$. Piecewise rules are common in practice: tax tables, dose rules by weight, and the ReLU function in neural networks, which is 0 for negative inputs and $x$ for positive ones.
 
-{three} shows the three things that can happen when you substitute into a fraction: you get a number, you get a nonzero number over 0, or you get $\frac00$.
+{three} shows the three things that can happen when you substitute $x=2$ into a fraction. In (a) you get $\frac34$, an ordinary number, and the curve runs smoothly through (2, 0.75). In (b) you get $\frac30$, a nonzero number over 0, and the curve runs away along the line $x=2$. In (c) you get $\frac00$, and the graph has a hole at (2, 3). So the result of the substitution already tells you what kind of place you are looking at.
 
 @fig three | Three graphs at x = 2. (a) y = (x + 1)/(x + 2): a smooth curve through (2, 0.75). (b) y = (x + 1)/(x − 2): the curve runs away along x = 2. (c) y = (x² − x − 2)/(x − 2): a line with a hole at (2, 3).
 
@@ -21,35 +21,60 @@ The one idea behind the whole lesson: **first put $x=a$ into the rule. If a real
 
 => All four answers, with the place to look if one was hard:
 => (a) 9, −9 and −8. Without parentheses the square belongs to the 3 only. See Step 1.
-=> (b) $\frac12$, $\frac12$ and 1. See Step 4.
-=> (c) $\frac{\sin x}{\cos x}$, $\frac{\cos x}{\sin x}$, $\frac{1}{\cos x}$, $\frac{1}{\sin x}$. See Step 4.
-=> (d) For $x\ge4$. See Step 2.
+=> (b) $\frac12$, $\frac12$ and 1. See Step 5.
+=> (c) $\frac{\sin x}{\cos x}$, $\frac{\cos x}{\sin x}$, $\frac{1}{\cos x}$, $\frac{1}{\sin x}$. See Step 5.
+=> (d) For $x\ge4$. See Step 3.
 
-## Step 1. When substitution works
+## Step 1. Background: putting a negative number into a rule
 
-A function is **continuous** at $a$ if its limit there equals its value: $\lim_{x\to a}f(x)=f(a)$. The graph has no hole, jump or asymptote at $a$. For such functions, finding the limit is the same as finding the value.
+Replace every $x$ by the number **in parentheses**, then follow the order: powers, then multiplication and division, then plus and minus. Take $q(x)=-x^2-4x+3$ and the input −2:
+
+$$ q(-2)=-(-2)^2-4(-2)+3=-4+8+3=7
+
+Look at the three places where signs go wrong.
+
+- $(-2)^2=4$: a square of a negative number is positive.
+- $-(-2)^2=-4$: the minus in front does not belong to the square. First square, then change the sign.
+- $-4(-2)=+8$: minus times minus is plus.
+
+Odd powers keep the sign: $(-2)^3=-8$ and $(-1)^5=-1$. Negative exponents mean “one divided by”: $2^{-1}=\frac12$ and $3^{-2}=\frac19$. They do not make the result negative.
+
+?? Find $r(-1)$ for $r(x)=2x^3-x^2+5x$, and find $4^{-1}$.
+=> $2(-1)^3-(-1)^2+5(-1)=-2-1-5=-8$. And $4^{-1}=\frac14$.
+
+## Step 2. When substitution works
+
+A function is **continuous** at $a$ if its limit there equals its value:
+
+$$ \lim_{x\to a}f(x)=f(a)
+
+In a picture: you can draw the graph through $x=a$ without lifting the pen. There is no hole, no jump and no asymptote at $a$. For such functions, finding the limit is the same as finding the value. (Lessons 1.10 to 1.13 study continuity by itself.)
 
 The good news: all the functions you know from precalculus are continuous wherever they are defined. That covers polynomials, fractions of polynomials, roots, sine, cosine, tangent, exponentials and logarithms, and everything you build from them with $+$, $-$, $\times$, $\div$ and by putting one inside another.
 
+**Why is that so for polynomials?** The rules of lesson 1.5 build them up from two pieces that need no proof: as $x\to a$, the function $x$ heads for $a$, and a constant such as 4 heads for 4. So $x^2=x\cdot x$ heads for $a\cdot a$, $3x^2$ heads for $3a^2$, and so on, term by term:
+
 $$ \lim_{x\to-2}(3x^2-x+4)=3(-2)^2-(-2)+4=12+2+4=18
 
-Put the number in **parentheses** every time. Most errors here are sign errors: $-(-2)$ is $+2$, and $(-2)^2$ is 4.
-
 @fig poly | The graph of y = 3x² − x + 4 with the point (−2, 18). Arrows along the curve from both sides run into the point.
+
+A polynomial is defined for every number, so substitution always works there. For the other functions you have to check that the target is in the **domain**, that is, that the rule gives a number there.
 
 ?? Find $\lim_{x\to-1}(x^3-4x^2+2x)$.
 => $(-1)^3-4(-1)^2+2(-1)=-1-4-2=-7$.
 
-## Step 2. Fractions and roots
+## Step 3. Fractions and roots
 
 $$ \lim_{x\to4}\frac{2x+1}{x^2-1}=\frac{2(4)+1}{4^2-1}=\frac{9}{15}=\frac35,\qquad \lim_{x\to-3}\sqrt{10-5x}=\sqrt{10-5(-3)}=\sqrt{25}=5
 
-For a fraction, the bottom must not be 0. For a square root, the inside must be positive near the target. If the inside becomes 0 or negative there, look closer: $\sqrt{x-4}$ has no outputs to the left of 4, so at 4 only the limit from the right makes sense, and it is 0.
+Do the top and the bottom separately, each one to the end, and simplify the fraction last. A frequent slip is to lose a factor: in $\frac{2x+5}{-3x+3}$ at 2 the bottom is $-3(2)+3=-3$, and the limit is $\frac{9}{-3}=-3$.
+
+For a fraction, the bottom must not be 0. For a square root, the inside must be positive near the target. If the inside becomes 0 or negative there, look closer: $\sqrt{x-4}$ has no outputs to the left of 4, so at 4 only the limit from the right makes sense, and it is 0. For a logarithm, the inside must be positive: $\lim_{x\to1}\ln x=\ln1=0$, because $e^0=1$.
 
 ?? Find $\lim_{x\to2}\frac{\sqrt{3x+3}}{x-5}$.
 => $\frac{\sqrt9}{-3}=\frac{3}{-3}=-1$.
 
-## Step 3. The three results of a fraction
+## Step 4. The three results of a fraction
 
 | Substitution gives | Meaning | Limit |
 | --- | --- | --- |
@@ -59,7 +84,11 @@ For a fraction, the bottom must not be 0. For a square root, the inside must be 
 
 $\frac0b$ with $b\neq0$ belongs to the first row: it is simply 0.
 
-Look at $\lim_{x\to2}\frac{x+1}{x-2}$. Substitution gives $\frac30$. At $x=2.01$ the output is 301, at $x=1.99$ it is −299. The outputs run away, so the limit does not exist.
+Look at $\lim_{x\to2}\frac{x+1}{x-2}$. Substitution gives $\frac30$. At $x=2.01$ the output is $\frac{3.01}{0.01}=301$, at $x=1.99$ it is $\frac{2.99}{-0.01}=-299$. The outputs run away, so the limit does not exist.
+
+A square in the bottom changes the picture but not the answer. For $\lim_{x\to-3}\frac{-5}{(x+3)^2}$ substitution gives $\frac{-5}{0}$. At $x=-2.9$ and at $x=-3.1$ the bottom is 0.01, and the output is −500 on both sides. The curve runs down on both sides. There is still no number that the outputs close in on, so the limit does not exist.
+
+The same happens with other functions in the bottom. In $\lim_{x\to1}\frac{x+3}{\ln x}$ the top heads for 4 and the bottom for $\ln1=0$. So the limit does not exist. At $x=1.01$ the output is already about 403.
 
 !! $\frac30$ and $\frac00$ are different answers. | $\frac30$ means: finished, no limit. $\frac00$ means: not finished. Never write “undefined, so no limit” for $\frac00$. In {three} (c) the limit is 3.
 
@@ -68,9 +97,9 @@ Look at $\lim_{x\to2}\frac{x+1}{x-2}$. Substitution gives $\frac30$. At $x=2.01$
 ?? What does substitution say about $\lim_{x\to-3}\frac{x+3}{x-4}$, $\lim_{x\to-3}\frac{x-4}{x+3}$ and $\lim_{x\to-3}\frac{x^2-9}{x+3}$?
 => $\frac{0}{-7}=0$: the limit is 0. $\frac{-7}{0}$: no limit. $\frac00$: more work needed (the limit turns out to be −6).
 
-## Step 4. Trigonometric functions
+## Step 5. Trigonometric functions
 
-$\sin x$ and $\cos x$ are continuous everywhere: always substitute. The other four are fractions, so check the bottom:
+$\sin x$ and $\cos x$ are defined for every angle and continuous everywhere: always substitute. So $\lim_{x\to a}\sin x=\sin a$ and $\lim_{x\to a}\cos x=\cos a$ for every number $a$ (an angle in radians). The other four are fractions, so check the bottom:
 
 | Function | As a fraction | No limit where the bottom is 0 |
 | --- | --- | --- |
@@ -90,18 +119,28 @@ $\frac{2\pi}3$ is 120°, in the second quadrant: left and up, so cosine is negat
 
 @fig trig | The unit circle with the points at angles 0, π/6, π/4, π/3, π/2 and π marked with their coordinates, and next to it the graph of tan x from −π/2 to 3π/2 with dashed lines at π/2, −π/2 and 3π/2.
 
+**Example with a good ending.** $\lim_{x\to\pi}\tan x$. Write $\frac{\sin\pi}{\cos\pi}=\frac{0}{-1}=0$. A zero on top is fine.
+
+**Example with a bad ending.** $\lim_{x\to\pi}\cot x$. Now $\frac{\cos\pi}{\sin\pi}=\frac{-1}{0}$. The angle $\pi$ is not in the domain of the cotangent, the graph has a vertical asymptote there, and the limit does not exist. The two functions are upside-down copies of each other, so where one is 0, the other runs away.
+
+**How to remember which bottom is which.** The two functions with “co” in front of tangent and secant, $\cot$ and $\csc$, have the sine below. $\tan$ and $\sec$ have the cosine below. So the only question is: at this angle, is the cosine 0 (top and bottom of the circle), or is the sine 0 (right and left end)?
+
 ?? Find $\lim_{x\to\pi}\sec x$ and $\lim_{x\to\pi}\csc x$.
 => $\sec\pi=\frac{1}{\cos\pi}=\frac{1}{-1}=-1$. For csc the bottom is $\sin\pi=0$, so $\frac10$: no limit.
 
-## Step 5. Piecewise functions
+@anim uc1l6_tan | **Watch it move: why $\tan$ has no limit at $\pi/2$.** The top heads for 1 and the bottom for 0. | A point moves on the unit circle toward the top; bars show sin x going to 1, cos x going to 0 and the quotient growing past 100
 
-A piecewise function changes its rule at a boundary. Take
+## Step 6. Piecewise functions
+
+A piecewise function changes its rule at a **boundary**. Take
 
 $$ f(x)=\begin{cases}x^2-1 & \text{for } x<2\\ 7-2x & \text{for } x\ge2\end{cases}
 
-- **Target at the boundary, two-sided.** The left side uses the first rule, the right side the second. $2^2-1=3$ and $7-2(2)=3$. They agree, so $\lim_{x\to2}f(x)=3$.
-- **Target not at the boundary.** For $x\to0$ only the first rule matters: $0^2-1=-1$. The second rule is there to distract you.
-- **One-sided at the boundary.** For $x\to2^+$ use the second rule only.
+The first thing to do is to compare the target with the boundary. There are three kinds of questions.
+
+- **Target at the boundary, two-sided.** The left side uses the rule for $x<2$, the right side the rule for $x\ge2$. $2^2-1=3$ and $7-2(2)=3$. They agree, so $\lim_{x\to2}f(x)=3$.
+- **One-sided at the boundary.** For $x\to2^+$ use the second rule only. For $x\to2^-$ use the first rule only, although it is not allowed at 2 itself. A limit does not care about the point itself.
+- **Target not at the boundary.** For $x\to0$ all inputs near 0 are smaller than 2, so only the first rule matters: $0^2-1=-1$. The second rule is there to distract you.
 
 @fig piece | (a) f: the parabola x² − 1 for x < 2 and the line 7 − 2x for x ≥ 2 meet at (2, 3). (b) The same with 7 − 2x replaced by 5 − 2x: the parabola heads for 3 and the line starts at 1.
 
@@ -109,30 +148,63 @@ If the second rule were $5-2x$, the right side would head for 1. Then the sides 
 
 @anim uc1l6_piece | **Watch it move: two rules, one boundary.** Slide the second piece up and down. | The parabola piece stays; the line piece c − 2x moves from c = 5 to c = 7; the gap at x = 2 closes and the limit appears
 
+!! the sign ≤ or < does not matter for the limit. | Whether the rule says $x<2$ or $x\le2$ decides which rule gives the **value** at 2. The limit from the left always uses the rule for the numbers just below 2, and the limit from the right the rule for the numbers just above.
+
+**Example with other functions.** Let $w(x)=\sin(x+1)$ for $x<-1$ and $w(x)=2^x$ for $x\ge-1$. At the boundary −1: from the left $\sin(-1+1)=\sin0=0$, from the right $2^{-1}=\frac12$. They differ, so $\lim_{x\to-1}w(x)$ does not exist. At 0, which is above the boundary: $2^0=1$.
+
+Logarithms look strange in such problems, but the comparison is the same. Let $v(x)=\ln x$ for $0<x\le3$ and $v(x)=x\ln3$ for $x>3$. From the left $\ln3$, from the right $3\ln3$. Is $\ln3$ the same as $3\ln3$? No, one is three times the other. So there is no limit at 3. You do not need the decimal 1.0986 to see it.
+
 ?? $g(x)=2^x$ for $x\le3$ and $g(x)=\frac{24}{x}$ for $x>3$. Find $\lim_{x\to3}g(x)$ and $\lim_{x\to6}g(x)$.
 => At 3: $2^3=8$ and $\frac{24}3=8$, so the limit is 8. At 6 the second rule holds: $\frac{24}6=4$.
 
-## Step 6. Absolute value is piecewise in disguise
+## Step 7. Absolute value is piecewise in disguise
 
-$|x-3|$ equals $x-3$ for $x\ge3$ and $-(x-3)$ for $x<3$. So for $\lim_{x\to3}\frac{|x-3|}{x-3}$:
+The absolute value makes a number positive. If the inside is already positive, nothing happens. If the inside is negative, the bars change its sign, which is the same as multiplying by −1. So
+
+$$ |x-3|=\begin{cases}x-3 & \text{for }x\ge3\\ -(x-3) & \text{for }x<3\end{cases}
+
+Test it: at $x=5$, $|2|=2$ and $5-3=2$. At $x=1$, $|-2|=2$ and $-(1-3)=2$. Now take $\lim_{x\to3}\frac{|x-3|}{x-3}$. Substitution gives $\frac00$, so rewrite the bars, for each side by itself:
 
 $$ x>3:\ \frac{x-3}{x-3}=1,\qquad x<3:\ \frac{-(x-3)}{x-3}=-1
 
-The sides head for 1 and −1. There is no limit.
+@fig abs | The graph of y = |x − 3|/(x − 3): height −1 for all x below 3 and height 1 for all x above 3, with open circles at (3, −1) and (3, 1).
 
-The minus sign must go in front of the **whole** parenthesis: $-(x-3)=-x+3$.
+The output is 1 for every single input above 3 and −1 for every input below 3, as {abs} shows. The sides head for 1 and −1. There is no limit.
+
+@anim uc1l6_abs | **Watch it move: the bars flip the sign.** Two bars, the inside and its absolute value. | A point slides on the graph of |x − 3|/(x − 3) from the right to the left of 3; two bars show x − 3 and |x − 3|, equal on the right, opposite on the left
+
+The minus sign must go in front of the **whole** parenthesis: $-(x-3)=-x+3$. And the switch happens where the inside is 0. For $|2x+6|$ that is at $x=-3$, not at 0 and not at 3.
+
+**A factor that stays.** In $\frac{5x-15}{|x-3|}$ the top is $5(x-3)$. To the right of 3 the fraction is 5, to the left it is −5. Without the quotient there is no problem at all: $\lim_{x\to3}|x-3|=0$, because the absolute value has a corner there but no jump.
 
 ?? Find $\lim_{x\to-2^-}\frac{x+2}{|x+2|}$.
 => Left of −2, $x+2$ is negative, so $|x+2|=-(x+2)$. The fraction is −1, and the limit is −1.
 
-## Step 7. The practice sets
+## Step 8. One plan for all of them
+
+@fig plan | A flow chart. Start: is the target a boundary of a piecewise rule or of an absolute value? Yes: do the left side and the right side, compare. No: substitute. Result a number: that is the limit. Result b/0 with b not 0: no limit. Result 0/0: more work, lessons 1.7 to 1.9.
+
+{plan} puts the lesson into one picture. The order matters. First look whether the rule changes at the target. Only then substitute. A student who substitutes first into a piecewise function often takes the rule that holds **at** the boundary and forgets the other side.
+
+## Step 9. The practice sets
 
 - **Limits by direct substitution:** put in, with parentheses. Simplify the fraction at the end.
 - **Direct substitution with limits that don’t exist:** decide between a number and $\frac b0$.
 - **Limits of trigonometric functions:** write tan, cot, sec, csc as fractions, look at the bottom first.
 - **Limits of piecewise functions:** compare the target with the boundary before you pick a rule.
 
-@anim uc1l6_tan | **Watch it move: why $\tan$ has no limit at $\pi/2$.** The top heads for 1 and the bottom for 0. | A point moves on the unit circle toward the top; bars show sin x going to 1, cos x going to 0 and the quotient growing past 100
+**Four problems like the ones you will meet.** **9a.** $\lim_{x\to3}\frac{4-x^2}{2x+1}$. **9b.** $\lim_{x\to-4}\frac{x-4}{x+4}$. **9c.** $\lim_{x\to\frac\pi6}\cot x$. **9d.** For $g(x)=\begin{cases}3^x&\text{for }0<x\le2\\ \frac{18}{x}&\text{for }x>2\end{cases}$ find $\lim_{x\to2}g(x)$.
+
+9a. Bottom: $2(3)+1=7$, not 0. Top: $4-9=-5$. The limit is $-\frac57$. The choice $\frac57$ is there for people who write $9-4$.
+
+9b. Bottom: 0. Top: $-4-4=-8$. The result is $\frac{-8}{0}$, so the limit doesn’t exist. The choices 0 and −1 wait for people who think that $\frac{-8}{0}$ is 0 or who cancel the fours.
+
+9c. $\cot\frac\pi6=\frac{\cos(\pi/6)}{\sin(\pi/6)}=\frac{\sqrt3/2}{1/2}=\sqrt3$. Dividing by $\frac12$ is multiplying by 2. The bottom is not 0, so the limit exists and is $\sqrt3$. The choice $\frac{\sqrt3}{3}$ is the tangent: sine and cosine were swapped.
+
+9d. The target 2 is the boundary. Left: $3^2=9$. Right: $\frac{18}{2}=9$. They agree, so the limit is 9.
+
+?? In 9d, find $\lim_{x\to1}g(x)$ and $\lim_{x\to6}g(x)$.
+=> 1 is below the boundary: $3^1=3$. 6 is above it: $\frac{18}{6}=3$. Only at 2 do you need both rules.
 
 ## Summary
 
@@ -143,6 +215,11 @@ The minus sign must go in front of the **whole** parenthesis: $-(x-3)=-x+3$.
 | root, logarithm | substitute, check that the inside is allowed |
 | tan, cot, sec, csc | write as a fraction, look at the bottom |
 | piecewise, absolute value | is the target the boundary? If yes, do both sides |
+
+- A number comes out: that is the limit. $\frac b0$ with $b\ne0$: no limit. $\frac00$: more work.
+- Put every number in with parentheses.
+- $\cot$ and $\csc$ have the sine below, $\tan$ and $\sec$ the cosine.
+- $|{\text{inside}}|$ is the inside itself where it is positive, and minus the whole inside where it is negative.
 
 ## Check yourself
 
@@ -161,37 +238,54 @@ The minus sign must go in front of the **whole** parenthesis: $-(x-3)=-x+3$.
 5. Find $\lim_{x\to5}\frac{x-5}{x^2+1}$ and $\lim_{x\to5}\frac{x^2+1}{x-5}$.
 => $\frac{0}{26}=0$. The second gives $\frac{26}{0}$: no limit.
 
-6. Find $\lim_{x\to\frac{3\pi}4}\sin x$ and $\lim_{x\to\frac{3\pi}4}\tan x$. ($\frac{3\pi}4$ is 135°.)
+6. Find $\lim_{x\to e}\frac{x}{\ln x}$ and say why the target 1 would be different.
+=> $\ln e=1$, so the limit is $\frac e1=e$. At 1 the bottom would be $\ln1=0$ and the top 1, so there the limit does not exist.
+
+7. Find $\lim_{x\to\frac{3\pi}4}\sin x$ and $\lim_{x\to\frac{3\pi}4}\tan x$. ($\frac{3\pi}4$ is 135°.)
 => Second quadrant, reference angle 45°: $\sin=\frac{\sqrt2}2$, $\cos=-\frac{\sqrt2}2$, so $\tan=-1$.
 
-7. Which of these limits do not exist? $\lim_{x\to\frac\pi2}\cot x$, $\lim_{x\to\frac\pi2}\sec x$, $\lim_{x\to0}\csc x$, $\lim_{x\to0}\sec x$.
+8. Which of these limits do not exist? $\lim_{x\to\frac\pi2}\cot x$, $\lim_{x\to\frac\pi2}\sec x$, $\lim_{x\to0}\csc x$, $\lim_{x\to0}\sec x$.
 => $\cot\frac\pi2=\frac01=0$ exists. $\sec\frac\pi2$: $\frac10$, no limit. $\csc0$: $\frac10$, no limit. $\sec0=\frac11=1$ exists.
 
-8. $f(x)=3x-1$ for $x<1$ and $f(x)=x^2+2$ for $x\ge1$. Find $\lim_{x\to1^-}f(x)$, $\lim_{x\to1^+}f(x)$ and $\lim_{x\to1}f(x)$.
+9. Find $\lim_{x\to\frac{\pi}{3}}\csc x$. ($\frac\pi3$ is 60°.)
+=> $\frac{1}{\sin(\pi/3)}=\frac{1}{\sqrt3/2}=\frac{2}{\sqrt3}=\frac{2\sqrt3}{3}$. The sine of 60° is not 0, so there is a limit.
+
+10. $f(x)=3x-1$ for $x<1$ and $f(x)=x^2+2$ for $x\ge1$. Find $\lim_{x\to1^-}f(x)$, $\lim_{x\to1^+}f(x)$ and $\lim_{x\to1}f(x)$.
 => 2, 3, and no two-sided limit.
 
-9. For the function in question 8, find $\lim_{x\to-2}f(x)$ and $\lim_{x\to2}f(x)$.
+11. For the function in question 10, find $\lim_{x\to-2}f(x)$ and $\lim_{x\to2}f(x)$.
 => −2 is left of the boundary: $3(-2)-1=-7$. 2 is right of it: $4+2=6$.
 
-10. For which $k$ does $h(x)=\begin{cases}kx+1&x<4\\ \sqrt{x}+7&x\ge4\end{cases}$ have a limit at 4?
+12. $h(x)=\cos x$ for $x<\pi$ and $h(x)=\sin x$ for $x\ge\pi$ (angles in radians). Find $\lim_{x\to\pi^-}h(x)$, $\lim_{x\to\pi^+}h(x)$ and $\lim_{x\to0}h(x)$.
+=> From the left $\cos\pi=-1$. From the right $\sin\pi=0$. At 0, far below the boundary, only the first rule counts: $\cos0=1$.
+
+13. For which $k$ does $h(x)=\begin{cases}kx+1&x<4\\ \sqrt{x}+7&x\ge4\end{cases}$ have a limit at 4?
 => Right side: $2+7=9$. Left side: $4k+1$. So $4k+1=9$ and $k=2$.
 
-11. Find $\lim_{x\to1}\frac{|x-1|}{3}$. Is there a jump?
+14. Find $\lim_{x\to1}\frac{|x-1|}{3}$. Is there a jump?
 => $\frac{|0|}{3}=0$. The absolute value itself has a corner but no jump. Only a quotient like $\frac{|x-1|}{x-1}$ jumps.
 
-12. Choose all limits that substitution settles at once. (a) $\lim_{x\to3}\frac{x^2-9}{x+3}$. (b) $\lim_{x\to-3}\frac{x^2-9}{x+3}$. (c) $\lim_{x\to0}\frac{\cos x}{x+2}$. (d) $\lim_{x\to0}\frac{\sin x}{x}$.
+15. Write $|2x+6|$ as a piecewise rule, and find $\lim_{x\to-3}\frac{|2x+6|}{x+3}$.
+=> $2x+6$ for $x\ge-3$ and $-(2x+6)$ for $x<-3$. With $2x+6=2(x+3)$ the fraction is 2 on the right and −2 on the left. No limit.
+
+16. Choose all limits that substitution settles at once. (a) $\lim_{x\to3}\frac{x^2-9}{x+3}$. (b) $\lim_{x\to-3}\frac{x^2-9}{x+3}$. (c) $\lim_{x\to0}\frac{\cos x}{x+2}$. (d) $\lim_{x\to0}\frac{\sin x}{x}$.
 => (a) gives $\frac06=0$ and (c) gives $\frac12$. (b) and (d) give $\frac00$ and need more work.
 
-13. Find the mistake. “$\lim_{x\to-2}(x^2+3x)=-2^2+3(-2)=-4-6=-10$.”
+17. Find the mistake. “$\lim_{x\to-2}(x^2+3x)=-2^2+3(-2)=-4-6=-10$.”
 => The −2 needs parentheses: $(-2)^2+3(-2)=4-6=-2$.
 
-14. Find the mistake. “$\lim_{x\to4}\frac{x^2-16}{x-4}$ gives $\frac00$, so the limit does not exist.”
+18. Find the mistake. “$\lim_{x\to4}\frac{x^2-16}{x-4}$ gives $\frac00$, so the limit does not exist.”
 => $\frac00$ does not decide anything. Here $\frac{x^2-16}{x-4}=x+4$ for $x\neq4$, and the limit is 8.
 
-15. The dose rule for a drug is $5$ mg per kg up to 40 kg and $200+2(w-40)$ mg above 40 kg, where $w$ is the weight in kg. Does the dose jump at 40 kg?
+19. Find the mistake. “For the function $f$ of Step 6, $x\ge2$ includes 2, so $\lim_{x\to2^-}f(x)=7-2(2)=3$.”
+=> The answer 3 is right by luck, the reason is wrong. From the left the inputs are below 2, so the rule $x^2-1$ must be used: $4-1=3$. With the rule $5-2x$ in the second line the slip would give 1 instead of 3.
+
+20. The dose rule for a drug is $5$ mg per kg up to 40 kg and $200+2(w-40)$ mg above 40 kg, where $w$ is the weight in kg. Does the dose jump at 40 kg?
 => From the left $5\cdot40=200$, from the right $200+2\cdot0=200$. Both 200 mg, so there is no jump.
 
-16. **Mixed review (unit 1, lesson 5).** $\lim_{x\to a}f(x)=-4$ and $\lim_{x\to a}g(x)=0$. Which exist: $\lim(f\cdot g)$, $\lim\frac fg$, $\lim\frac gf$, $\lim\sqrt{-f}$?
+21. **Mixed review (unit 1, lesson 5).** $\lim_{x\to a}f(x)=-4$ and $\lim_{x\to a}g(x)=0$. Which exist: $\lim(f\cdot g)$, $\lim\frac fg$, $\lim\frac gf$, $\lim\sqrt{-f}$?
 => $f\cdot g\to0$. $\frac fg$: bottom 0 and top −4, no limit. $\frac gf\to\frac{0}{-4}=0$. $\sqrt{-f}\to\sqrt4=2$.
 
-**Ready for the practice sets?** The exercises are **Limits by direct substitution**, **Direct substitution with limits that don’t exist**, **Limits of trigonometric functions** and **Limits of piecewise functions**. If questions 2, 7 and 8 went well, go ahead.
+**Ready for the practice sets?** The exercises are **Limits by direct substitution**, **Direct substitution with limits that don’t exist**, **Limits of trigonometric functions** and **Limits of piecewise functions**. If questions 2, 5, 8 and 10 went well, go ahead.
+
+**Next: lesson 1.7, limits using algebra.** There you learn three tools for the case $\frac00$, the one this lesson had to leave open.

@@ -13,3 +13,8 @@ q.f(lambda x:-1/(x+3)+1.5,B,a=-7.2,b=-3.05).hole(-5,2,c=B).pt(-5,4,c=B).dash((-3
 q.f(lambda x:3-1/(x+3)+.5,B,a=-2.95,b=-1).hole(-1,3,c=B)
 q.f(lambda x:-x,B,a=-1,b=1).pt(-1,1,c=B).f(lambda x:x-2,B,a=1,b=5).hole(3,1,c=B).pt(5,3,c=B).f(lambda x:-2+.5*(x-5),B,a=5,b=7.2).hole(5,-2,c=B)
 fig(5,'hunt','Six interesting places: $x=-5$, $-3$, $-1$, 1, 3 and 5. Name each one before you read the table.',[q],w=9.6,h=4.8)
+fig(0,'four','Four questions at $x=1$: left limit 3, right limit 2, value 4, and no two-sided limit.',
+ [P((-2.4,4.4),(-1.2,5),step=1,ystep=1,grid=True).f(lambda x:3-.45*(x-1)**2,B,a=-2,b=.93).f(lambda x:2-.22*(x-1)**2,R,a=1.07,b=4.3).hole(1,3,c=B).hole(1,2,c=R).pt(1,4,'$f(1)=4$',c=K).txt(-1.35,3.1,'left limit 3',c=B,bg=True).txt(2.9,2.45,'right limit 2',c=R,bg=True)],w=7,h=4.3)
+_g=lambda x:-.857-1.1429*x+2/(3-x)
+fig(0,'practice','A graph like those in the practice set. The dashed line is an asymptote.',
+ [P((-7.4,7.6),(-3.4,6.4),step=1,ystep=1,grid=True,yl='p').f(lambda x:1+.35*(x+4)**2,B,a=-7.2,b=-4).f(_g,B,a=-3.95,b=2.805).f(lambda x:.5+1/(x-3),B,a=3.17,b=7.4).pt(-4,1,c=B).hole(-4,4,c=B).hole(1,_g(1),c=B).pt(1,2,c=B).hole(5,1,c=B).dash((3,-3.4),(3,6.4),R)],w=8.4,h=4.6)

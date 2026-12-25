@@ -8,3 +8,6 @@ fig(3,'no','No $k$ helps. (a) A wall: the heights are unbounded. (b) A jump: the
 q=P((-1.2,4.2),(-1,17),step=1,ystep=2)
 for k,c in((1,D),(3,O),(5,G)): q.f(lambda x,k=k:x*x+k,c,b=2,lw=2.4 if k==5 else 1.6).hole(2,4+k,'$k=%d$'%k,c=c,**(dict(dx=-12,dy=12) if k==5 else dict(dx=10,dy=-6)))
 fig(4,'meet','$x^2+k$ for $x<2$ and $5x-1$ for $x\\geq 2$ (blue). Only for $k=5$ the left end meets the point (2, 9).',[q.f(lambda x:5*x-1,B,a=2).pt(2,9,'(2, 9)',c=B,dx=10,dy=-6)],w=6.6,h=4.6)
+_f=lambda x:4*(x-5)/(x-3)
+fig(0,'two-breaks','$\\frac{4x^2-8x-60}{x^2-9}$: the hole at $-3$ can be closed, the wall at 3 cannot.',
+ [P((-8,10),(-9,17),step=2,ystep=4).f(_f,B,a=-7.8,b=2.36).f(_f,B,a=3.64,b=9.8).hole(-3,16/3,'(−3, 16/3)',c=R,dx=-66,dy=10).dash((3,-9),(3,17),R)],w=7.4,h=4.2)
