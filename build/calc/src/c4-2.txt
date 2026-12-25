@@ -1,4 +1,6 @@
 Calculus 1, unit 4, lesson 2 from scratch: motion along a line
+
+Calculus 1, unit 4, lesson 2 from scratch: motion along a line
 Something moves along a straight line: a car on a road, a particle on the $x$-axis. Three functions describe it: where it is, how fast it moves, and how its velocity changes. Each one is the derivative of the one before.
 
 The one idea behind the whole lesson: **position $\to$ velocity $\to$ acceleration. Each arrow means “differentiate”.**
@@ -7,7 +9,9 @@ The one idea behind the whole lesson: **position $\to$ velocity $\to$ accelerati
 
 @fig idea | Three graphs below each other for one motion: position x(t) = t³/3 − 2t² + 3t, velocity t² − 4t + 3, acceleration 2t − 4. The zeros of the velocity at 1 and 3 are marked at the turning points of the position.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Look at {idea} from left to right. The blue curve is the position. It rises, falls and rises again. The red curve in the middle is its slope: positive while the blue one rises, 0 where the blue one turns, negative while the blue one falls. The green line is the slope of the red one. You know this game from lesson 2.4: a height on one graph is a slope on the graph before it. New are only the names, and the words “speed” and “distance”, which are not the same as “velocity” and “position”.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Find $f'(t)$ and $f''(t)$ for $f(t)=t^3-6t^2+9t$.
 
@@ -17,119 +21,393 @@ The one idea behind the whole lesson: **position $\to$ velocity $\to$ accelerati
 
 (d) Where is $3(t-1)(t-3)$ negative?
 
-=> All four answers, with the place to look if one was hard:
+(e) The unit of $f$ is meters, the unit of $t$ is seconds. What is the unit of $f''(t)$?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $3t^2-12t+9$ and $6t-12$. See lesson 3.9.
-=> (b) Divide by 3: $(t-1)(t-3)=0$, so 1 and 3. See Step 6.
-=> (c) 7. It gives the distance to 0. See Step 4.
-=> (d) Between 1 and 3. See Step 6.
+=> (b) Divide by 3: $(t-1)(t-3)=0$, so 1 and 3. See Step 10.
+=> (c) 7. The bars give the distance to 0. See Step 7.
+=> (d) Between 1 and 3. See Step 10.
+=> (e) Meters per second per second. See lesson 4.1 and Step 6.
 
-## Step 1. Position, velocity, acceleration
+## Step 1. Position: one number that depends on time
 
-| Function | letter | unit (example) | how to get it |
-| --- | --- | --- | --- |
-| position | $x(t)$ or $s(t)$ | meters | given |
-| velocity | $v(t)$ | meters per second | $v=x'$ |
-| acceleration | $a(t)$ | meters per second per second | $a=v'=x''$ |
+A point moves on a number line. One number is enough to say where it is: its **position** $x$. The position depends on the time, so it is a function $x(t)$. In most problems $t\ge0$: the clock starts at 0.
 
-Example: $x(t)=t^3-6t^2+9t$ (meters, seconds, $t\ge0$). $v(t)=3t^2-12t+9$, $a(t)=6t-12$.
+Our example for the whole lesson is $x(t)=t^3-6t^2+9t$, with $x$ in meters and $t$ in seconds. Put some times in:
 
-At $t=2$: $x(2)=2$, $v(2)=-3$, $a(2)=0$.
+| $t$ | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| $x(t)$ | 0 | 4 | 2 | 0 | 4 |
 
-?? For the same motion, find $v(4)$ and $a(4)$.
-=> $48-48+9=9$ m/s, and 12 m/s$^2$.
+For example $x(2)=8-24+18=2$. Play it with a finger on a ruler: start at 0, one second later at 4, then at 2, back at 0, then at 4 again.
 
-## Step 2. The sign of the velocity is the direction
+@fig path | On the left a number line from 0 to 5 with the path of the point: right from 0 to 4, back to 0, right to 4, drawn as three arrows above each other. On the right the graph of the position against time through (0,0), (1,4), (2,2), (3,0) and (4,4).
+
+{path} shows the same motion twice. On the left is the path itself: only left and right, nothing else. On the right is the graph: the time runs to the right, and the position is drawn **upward**. That is odd at first. The point never moves up. When the graph goes up, the point goes to the right.
+
+!! the graph is not the path. | A position graph with a hill doesn't mean that something climbs a hill. It means: first away to the right, then back.
+
+?? Where is the point after 5 seconds?
+=> $x(5)=125-150+45=20$: 20 meters to the right of 0.
+
+## Step 2. Velocity: the derivative of the position
+
+How fast does the position change? That is the question of lesson 2.1, and the answer is the derivative. In motion problems it gets its own name, **velocity**:
+
+$$ v(t)=x'(t)
+
+For the example: $v(t)=3t^2-12t+9$. Put the same times in:
+
+| $t$ | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| $x(t)$ in m | 0 | 4 | 2 | 0 | 4 |
+| $v(t)$ in m/s | 9 | 0 | $-3$ | 0 | 9 |
+
+The unit is meters per second, the output unit per input unit, as in lesson 4.1. If a problem gives no units, say “units per second” or just give the number.
+
+Instead of $x(t)$ you will also see $s(t)$ for a position, and $h(t)$ or $y(t)$ for a height. The letter doesn't matter. The first derivative is the velocity.
+
+The initial velocity is $v(0)$, here 9 m/s. “Initial” means: at the moment $t=0$. It is not the same as the initial position $x(0)=0$.
+
+?? $s(t)=2t^2-5t+8$. Find the initial position and the initial velocity.
+=> $s(0)=8$. $v(t)=4t-5$, so $v(0)=-5$.
+
+## Step 3. The sign of the velocity is the direction
+
+A velocity has a size and a sign. The sign is an agreement: to the right is plus, to the left is minus.
 
 - $v>0$: moving right (or forward, or up)
 - $v<0$: moving left (or backward, or down)
 - $v=0$: at rest at that moment, perhaps turning around
 
+Why does that work? $v$ is the slope of the position graph. Slope negative means that $x$ gets smaller, and smaller numbers lie further left. For something thrown in the air the line is vertical, and plus is up.
+
 @anim uc4l2_walk | **Watch it move: the point and its graph.** | A point moves on a number line while its position graph is drawn. It goes right, turns at t = 1, goes left, turns at t = 3 and goes right again
 
-!! the position does not tell you the direction. | A car can be 200 meters **ahead** of its starting point and drive **backward**. Position positive, velocity negative. Always ask: which graph is this?
+In the table of Step 2 the velocity is 0 at $t=1$ and at $t=3$. These are the moments at which the point turns around. In between $v$ is negative: the point runs back.
 
-?? $x(t)=t^2-10t$. In which direction does it move at $t=4$?
-=> $v(4)=2\cdot4-10=-2$: left.
+!! the position does not tell you the direction. | A car can be 200 meters **ahead** of its starting point and drive **backward**. Position positive, velocity negative.
 
-## Step 3. Reading a graph: first the axis label
+?? $x(t)=t^2-12t$. In which direction does the point move at $t=5$?
+=> $v(t)=2t-12$, $v(5)=-2$: to the left.
 
-The same curve means different things.
+## Step 4. Reading a position graph
+
+Often you get only a graph and a few marked points, and the question “forward, backward, or neither?”. On a **position** graph the velocity is the slope. So look at the tangent in your mind:
+
+- curve rises there: forward,
+- curve falls there: backward,
+- tangent level: neither, for this one moment.
+
+The height of the point plays no role for the direction. It only says where the thing is: above the axis is ahead of the start, below the axis is behind it.
+
+Four examples for a robot. All four combinations are possible:
+
+| Point on the position graph | where is it? | which way does it go? |
+| --- | --- | --- |
+| above the axis, falling | ahead of the start | backward |
+| above the axis, rising | ahead of the start | forward |
+| below the axis, rising | behind the start | forward |
+| below the axis, falling | behind the start | backward |
+
+A trick for a point that lies exactly on the axis: ask where the robot is a moment later. If the curve goes on above the axis, it is then ahead of the start, so it is moving forward.
+
+@anim uc4l2_slopes | **Watch it move: from the slope to the velocity.** Follow the red number. | Above, the position graph with a moving tangent. Below, the slope of the tangent is drawn as the height of the velocity graph, at the times 0.5, 1, 2, 3 and 3.7
+
+?? At $t=6$ a position graph has its lowest point, at height $-5$. Where is the thing, and where is it going?
+=> 5 units behind the start. Neither: it has just finished going backward and is about to go forward.
+
+## Step 5. Reading a velocity graph
+
+Now the same question with a **velocity** graph. Here the velocity is not the slope. It is the height.
+
+- curve above the axis: forward,
+- curve below the axis: backward,
+- curve on the axis: neither.
+
+@fig two | Twice the same curve. On the left it is called position: the point A lies on a rising part, B at the top, C on a falling part. On the right it is called velocity: A, B and C are all above the axis, so all three mean forward.
+
+{two} shows how much depends on the label of the vertical axis. It is exactly the same curve. As a position graph it says forward, at rest, backward. As a velocity graph it says forward three times.
 
 | The graph shows | moving forward when | at rest when |
 | --- | --- | --- |
 | **position** | the curve rises | the tangent is level |
-| **velocity** | the curve is above the axis | the curve crosses or touches the axis |
+| **velocity** | the curve is above the axis | the curve meets the axis |
 
-@fig two | Twice the same curve. On the left it is called position: the point A lies on a rising part, B at the top, C on a falling part. On the right it is called velocity: A, B and C are all above the axis, so all three mean forward.
+!! a rising velocity graph does not mean “forward”. | At a point below the axis, where the curve is on its way up, the velocity is for example $-2$, and a little later $-1.5$. It is less negative, but still negative. The thing is still moving backward.
 
-?? On a **velocity** graph a point lies below the axis on a rising part. Forward or backward?
-=> Backward: the velocity is negative. It is getting less negative, but it is still negative.
+?? On a velocity graph a point lies at height 0, and the curve goes from below to above there. What happens at that moment?
+=> The thing is at rest for a moment and turns: before it moved backward, afterward it moves forward.
 
-## Step 4. Speed is velocity without the sign
+## Step 6. Acceleration: the derivative of the velocity
 
-**Speed** is $\lvert v\rvert$: what the speedometer shows. $v=-3$ and $v=3$ both have speed 3.
+The velocity changes too. Its rate of change is the **acceleration**:
 
-Is the speed growing or falling? Compare the signs of $v$ and $a$:
+$$ a(t)=v'(t)=x''(t)
 
-| $v$ | $a$ | speed |
-| --- | --- | --- |
-| $+$ | $+$ | **speeding up** |
-| $-$ | $-$ | **speeding up** |
-| $+$ | $-$ | slowing down |
-| $-$ | $+$ | slowing down |
+For the example: $a(t)=6t-12$. The unit is meters per second, per second, written m/s$^2$. It says by how many meters per second the velocity changes in one second.
+
+| Function | letter | unit (example) | how to get it |
+| --- | --- | --- | --- |
+| position | $x(t)$ or $s(t)$ | m | given |
+| velocity | $v(t)$ | m/s | $v=x'$ |
+| acceleration | $a(t)$ | m/s$^2$ | $a=v'=x''$ |
+
+| $t$ | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| $x(t)$ | 0 | 4 | 2 | 0 | 4 |
+| $v(t)$ | 9 | 0 | $-3$ | 0 | 9 |
+| $a(t)$ | $-12$ | $-6$ | 0 | 6 | 12 |
+
+Read the column $t=1$. The velocity is 0, but the acceleration is $-6$. The point stands still for a moment, but something is pushing it to the left. That is why it turns.
+
+Now a place where nearly everyone stumbles. After $t=2$ the acceleration is positive, but the point doesn't turn until $t=3$. How can that be? Between 2 and 3 the velocity goes from $-3$ to 0. It is negative and becomes less negative, so it is **increasing**. That is a positive acceleration while the point still moves to the left. Think of a car that rolls backward while you already have your foot on the gas in the forward gear: it first has to lose its backward motion.
+
+!! the sign of $a$ is not a direction of motion. | The sign of $v$ tells you where it goes. The sign of $a$ tells you whether $v$ is getting larger or smaller.
+
+?? For $x(t)=2t^3-9t^2$ find $v(1)$ and $a(1)$.
+=> $v(t)=6t^2-18t$, $v(1)=-12$. $a(t)=12t-18$, $a(1)=-6$.
+
+## Step 7. Speed: velocity without the sign
+
+**Speed** is $\lvert v\rvert$, the size of the velocity. It is what the speedometer shows. $v=-3$ m/s and $v=3$ m/s are different velocities but the same speed, 3 m/s. A speed is never negative.
+
+So “is the velocity increasing?” and “is the speed increasing?” are two different questions. For the first you need only the sign of $a$. For the second you need the signs of $v$ **and** $a$:
+
+| $v$ | $a$ | example: now, then a little later | speed |
+| --- | --- | --- | --- |
+| $+$ | $+$ | from 3 to 3.1 | **speeding up** |
+| $-$ | $-$ | from $-3$ to $-3.1$ | **speeding up** |
+| $+$ | $-$ | from 3 to 2.9 | slowing down |
+| $-$ | $+$ | from $-3$ to $-2.9$ | slowing down |
 
 **Same sign: faster. Different signs: slower.** Think of a push. A push in the direction of motion makes it faster, a push against it makes it slower.
 
-On a velocity graph: speeding up means that the curve moves **away from** the $t$-axis. Slowing down means toward it.
-
-@fig speed | A velocity graph with four colored parts: above the axis rising, above falling, below falling, below rising. Labels: speeding up, slowing down, speeding up, slowing down.
+If $v=0$ or $a=0$, the answer at that moment is “neither”. For $v=0$ look at both sides: just before, the thing slowed down to 0, just after, it speeds up. In the moment itself it is between the two.
 
 !! “slowing down” is not “velocity decreasing”. | From $v=-2$ to $v=-5$ the velocity decreases, but the speed goes from 2 to 5: speeding up.
 
-?? $v(3)=-4$ and $a(3)=2$. Speeding up or slowing down?
-=> Slowing down: different signs.
+?? $v(3)=-4$ and $a(3)=2$. Is the velocity increasing? Is the speed increasing?
+=> The velocity is increasing ($a>0$). The speed is falling (different signs), from 4 toward 0.
 
-## Step 5. A complete problem
+## Step 8. Speed on a velocity graph
 
-$v(t)=t^2-6t+5$. What happens at $t=2$?
+On a velocity graph the speed is the distance of the curve from the $t$-axis. Away from the axis means speeding up, toward the axis means slowing down.
 
-1. Velocity: $v(2)=4-12+5=-3$. It moves left.
-2. Acceleration: $a(t)=2t-6$, $a(2)=-2$.
-3. Same sign: speeding up.
+@fig speed | A velocity graph with four colored parts: above the axis rising, above falling, below falling, below rising. Labels: speeding up, slowing down, speeding up, slowing down.
 
-And at $t=4$: $v(4)=-3$, $a(4)=2$. Different signs: slowing down. At $t=3$: $a=0$: neither.
+Go along {speed} and compare each part with the table of Step 7. Two parts of the curve fall, but only one of them means “slowing down”. The other one lies below the axis: there a falling curve moves away from the axis.
 
-?? For the same motion: what happens at $t=6$?
-=> $v(6)=5$, $a(6)=6$: it moves right and is speeding up.
+@anim uc4l2_speed | **Watch it move: velocity and speed side by side.** The red bar has a sign, the green one never. | A point moves along the velocity curve. A red bar shows the velocity, up or down from zero, and a green bar the speed, always up
 
-## Step 6. Total distance
+The special points:
 
-**Displacement** is where you are at the end compared with the start: $x(b)-x(a)$. **Total distance** counts every meter, forward and back.
+- **Top or bottom of the velocity curve:** $a=0$. The velocity doesn't change at this moment, so the speed doesn't either. Neither.
+- **The curve crosses the axis:** $v=0$. The direction changes. Neither.
 
-$x(t)=t^3-6t^2+9t$ from $t=0$ to $t=4$.
+?? On a velocity graph the curve lies below the axis and has its lowest point at $t=5$. What happens before, at, and after $t=5$?
+=> Before: speeding up (backward). At 5: neither. After: slowing down.
 
-1. When does it turn? $v(t)=3(t-1)(t-3)=0$: at $t=1$ and $t=3$.
-2. Positions at the start, at the turns and at the end:
+## Step 9. From the formula to the full description
 
-| $t$ | 0 | 1 | 3 | 4 |
-| --- | --- | --- | --- | --- |
-| $x(t)$ | 0 | 4 | 0 | 4 |
+A typical problem gives a formula and one moment, and asks four things. Go through them in this order.
 
-3. Add the parts, each as a positive number: $4+4+4=12$ meters.
+**Example 1.** $x(t)=t^3-5t^2+3t+4$. Describe the motion at $t=2$.
+
+1. **Velocity.** $v(t)=3t^2-10t+3$. $v(2)=12-20+3=-5$.
+2. **Direction.** $v(2)<0$: to the left.
+3. **Acceleration.** $a(t)=6t-10$. $a(2)=2$.
+4. **Speed.** The signs are different: slowing down.
+
+**Example 2.** Only the velocity is given: $v(t)=t^3-4t^2+t$. Describe the motion at $t=3$.
+
+1. Velocity: $v(3)=27-36+3=-6$. Don't differentiate here! The formula already is the velocity.
+2. Direction: to the left.
+3. Acceleration: $a(t)=3t^2-8t+1$, $a(3)=27-24+1=4$.
+4. Speed: different signs, slowing down.
+
+!! first check what is given. | From $x(t)$ to the acceleration you differentiate twice. From $v(t)$ you differentiate once. In a hurry it is easy to do one derivative too many or too few. Write “given: $x$” or “given: $v$” in front of your solution.
+
+**What does $v=-5$ mean if there are no units?** That the point moves to the left at a speed of 5 units per unit of time. If $x$ is in meters and $t$ in seconds, it is $-5$ m/s.
+
+?? $v(t)=t^2-6t+5$. Describe the motion at $t=2$ and at $t=4$.
+=> $a(t)=2t-6$. At 2: $v=-3$, $a=-2$, left and speeding up. At 4: $v=-3$, $a=2$, left and slowing down.
+
+## Step 10. When does it move right? When does it speed up?
+
+Sometimes the question isn't about one moment but about all moments of a kind. Then you need the signs of $v$ and $a$ on whole intervals.
+
+For $x(t)=t^3-6t^2+9t$, $t\ge0$:
+
+1. $v(t)=3t^2-12t+9=3(t-1)(t-3)$ is 0 at 1 and 3. The parabola opens upward, so it is negative between its zeros and positive outside.
+2. $a(t)=6t-12$ is 0 at 2, negative before and positive after.
+3. Draw both sign lines below each other and compare.
+
+@fig signs | Two sign strips over the time from 0 to 4.5. The strip of the velocity: plus from 0 to 1, minus from 1 to 3, plus after 3. The strip of the acceleration: minus until 2, plus after 2. Below, the comparison: slowing, speeding, slowing, speeding.
+
+| Interval | $v$ | $a$ | motion |
+| --- | --- | --- | --- |
+| $0<t<1$ | $+$ | $-$ | right, slowing down |
+| $1<t<2$ | $-$ | $-$ | left, speeding up |
+| $2<t<3$ | $-$ | $+$ | left, slowing down |
+| $t>3$ | $+$ | $+$ | right, speeding up |
+
+So it moves to the right for $0\le t<1$ and for $t>3$. In interval notation: $[0,1)$ and $(3,\infty)$. The 1 doesn't belong to it, because at $t=1$ the point is at rest. The 0 does belong to it, because $v(0)=9$ is positive.
+
+Test with one value per interval if you don't trust the parabola: $v(0.5)=0.75-6+9=3.75$, $v(2)=-3$, $v(4)=9$. The signs fit.
+
+?? $x(t)=t^2-8t+3$ for $t\ge0$. When does it move to the right, and when does it slow down?
+=> $v=2t-8$: to the right for $t>4$. $a=2$ is always positive, so it slows down where $v<0$: for $0\le t<4$.
+
+## Step 11. Displacement and total distance
+
+Walk 3 steps to the right and 4 to the left. You stand 1 step left of the start: that is the **displacement**, $-1$. But you walked 7 steps: that is the **total distance**.
+
+- Displacement: $x(b)-x(a)$. Only the start and the end count. It can be negative.
+- Total distance: every part counts, forward and back, as a positive number.
+
+**Example 1.** $x(t)=t^3-6t^2+9t$ from $t=0$ to $t=4$.
+
+1. When does it turn? $v(t)=3(t-1)(t-3)=0$ at $t=1$ and $t=3$.
+2. Positions at the start, at the turns and at the end: $x(0)=0$, $x(1)=4$, $x(3)=0$, $x(4)=4$.
+3. The parts: from 0 to 4 are 4, from 4 to 0 are 4, from 0 to 4 are 4. Total: 12 meters.
 
 The displacement is $4-0=4$ meters.
 
 @anim uc4l2_distance | **Watch it move: add every part.** | On the number line the three parts of the path 0 to 4, 4 to 0 and 0 to 4 are drawn one above the other, and the total distance grows 4, 8, 12
 
-!! don't use only start and end. | $x(4)-x(0)=4$ hides the way there and back. Look for the zeros of $v$ **first**.
+**Example 2, with fractions.** $s(t)=\frac{t^3}{3}-3t^2+8t$ from $t=0$ to $t=6$.
 
-?? $x(t)=t^2-4t$ from 0 to 3. Find the total distance.
-=> $v=2t-4=0$ at 2. Positions 0, −4, −3: $4+1=5$.
+1. $v(t)=t^2-6t+8=(t-2)(t-4)$. It turns at 2 and at 4.
+2. Four positions:
 
-## Step 7. The practice sets
+| $t$ | 0 | 2 | 4 | 6 |
+| --- | --- | --- | --- | --- |
+| $s(t)$ | 0 | $\frac83-12+16=\frac{20}{3}$ | $\frac{64}{3}-48+32=\frac{16}{3}$ | $72-108+48=12$ |
 
-- **Interpret motion graphs:** first read which quantity is on the vertical axis.
-- **Motion problems (differential calc):** differentiate, put the time in, then read the sign.
+3. The parts are differences, without a sign:
+$\frac{20}{3}-0=\frac{20}{3}$, then $\lvert\frac{16}{3}-\frac{20}{3}\rvert=\frac43$, then $12-\frac{16}{3}=\frac{20}{3}$.
+4. Sum: $\frac{20+4+20}{3}=\frac{44}{3}=14\frac23$.
+
+The displacement is 12. The distance is larger by $2\cdot\frac43$, because the way back is walked once back and once forward again.
+
+!! a part can go through 0. | From $\frac{20}{3}$ to $-5$ the point covers $\frac{20}{3}+5$, not $\frac{20}{3}-5$. Use the rule: larger number minus smaller number. $\frac{20}{3}-(-5)$ gives the plus by itself.
+
+!! don't use only start and end. | $x(4)-x(0)=4$ hides the way there and back. Look for the zeros of $v$ **first**. Only if $v$ doesn't change its sign are distance and displacement the same size.
+
+?? $x(t)=t^2-4t$ from $t=0$ to $t=3$. Find the displacement and the total distance.
+=> $v=2t-4=0$ at 2. Positions 0, $-4$, $-3$. Displacement $-3$, distance $4+1=5$.
+
+## Step 12. One story, three graphs
+
+Many problems show the graphs of position, velocity and acceleration in one picture. Take $s(t)=5te^{-t/2}$. With the product rule and the chain rule:
+
+$$ v(t)=5e^{-t/2}-\tfrac52te^{-t/2}=5e^{-t/2}\left(1-\tfrac t2\right)
+
+@fig story | The position s(t) = 5t e^(−t/2) in blue with its highest point at t = 2, height 3.68. The velocity in red starts at 5, crosses the axis at t = 2, then stays a little below the axis.
+
+Tell the story of {story} with the red curve:
+
+1. At $t=0$ the velocity is 5. That is the initial velocity: read it at the vertical axis of the red graph, not of the blue one.
+2. Until $t=2$ the velocity is positive. The point runs to the right, ever slower.
+3. At $t=2$ the velocity is 0. The point stops at $s(2)=10e^{-1}\approx3.68$.
+4. Then the velocity is negative, but small. The point drifts back to the left. It never quite reaches 0, because $e^{-t/2}$ is never 0.
+
+The blue curve tells the same story with heights, and the red one with signs. If your two stories don't fit together, you have mixed up the graphs.
+
+**Total distance from 0 to 6.** To the right: 3.68. Then back from 3.68 to $s(6)=30e^{-3}\approx1.49$: that is 2.19. Total: about 5.87 units.
+
+**Which graph is which?** Find a place where one curve has a level tangent. The curve that is 0 there is its derivative.
+
+?? During which interval does this point move to the right?
+=> $[0,2)$, that is $0\le t<2$. At 2 it is at rest.
+
+## Step 13. Check with small numbers
+
+A velocity is a slope. So you can test every answer with two positions that lie close together. For $x(t)=t^3-5t^2+3t+4$ from Step 9:
+
+| $t$ | 1.99 | 2 | 2.01 |
+| --- | --- | --- | --- |
+| $x(t)$ | $-1.9499$ | $-2$ | $-2.0499$ |
+
+From 1.99 to 2.01 the position changes by $-0.1$ in 0.02 seconds. $-0.1/0.02=-5$. That fits $v(2)=-5$.
+
+For the speed compare two velocities: $v(2)=-5$ and $v(2.1)=13.23-21+3=-4.77$. Without the sign: 5 and 4.77. The speed gets smaller, so “slowing down” is right.
+
+This test takes a minute, and it catches the two most frequent slips: a wrong sign, and one derivative too many.
+
+?? $v(4)=-3$ and $v(4.1)=-3.4$. Speeding up or slowing down at $t=4$?
+=> The speed goes from 3 to 3.4: speeding up.
+
+## Step 14. The same words in health data and in machine learning
+
+**An epidemic.** $B(t)$ is the number of hospital beds in use on day $t$. $B'$ is the “velocity”, $B''$ the “acceleration”. News reports use these words all the time:
+
+| Sentence in the news | $B'$ | $B''$ |
+| --- | --- | --- |
+| “The number is rising faster and faster.” | $+$ | $+$ |
+| “It is still rising, but more slowly.” | $+$ | $-$ |
+| “It has peaked.” | 0 | $-$ |
+| “It is falling, and the fall is speeding up.” | $-$ | $-$ |
+
+The second line is often misread as “the number is going down”. That is the confusion of position and velocity from Step 5.
+
+**Total distance in data.** Body weight that goes from 80 to 76 and back to 80 kg has a displacement of 0 but a “distance” of 8 kg. A before-and-after table shows only the displacement.
+
+**Momentum.** In gradient descent with momentum a weight $w$ has a position and a velocity. In each step the gradient pushes, like an acceleration. Several pushes with the same sign make the weight move faster and faster. When the sign of the push changes, the weight slows down, but it still runs on for a while in the old direction, just like the point between $t=2$ and $t=3$ in Step 6. That is why such a weight can shoot past the minimum and come back.
+
+?? The beds in use: 200, 260, 300, 320 on four days. What are the signs of $B'$ and $B''$?
+=> The increases are 60, 40, 20: positive, and getting smaller. $B'>0$ and $B''<0$.
+
+## Step 15. Five problems from start to finish
+
+**Problem 1.** $x(t)=t^4-8t^2$ for $t\ge0$. When is the point at rest?
+
+$v(t)=4t^3-16t=4t(t^2-4)$. Zeros: $t=0$ and $t=2$. ($t=-2$ is not in the domain.)
+
+**Problem 2.** $h(t)=1.5+20t-5t^2$ is the height of a ball in meters. How high does it go, and what is its speed after 3 seconds?
+
+$v(t)=20-10t=0$ at $t=2$, and $h(2)=1.5+40-20=21.5$ meters. $v(3)=-10$: it falls at a speed of 10 m/s.
+
+**Problem 3.** $v(t)=2\sin t$ for $0\le t\le6$ ($t$ in radians). What happens at $t=4$?
+
+$v(4)=2\sin4\approx-1.51$. $a(t)=2\cos t$, $a(4)\approx-1.31$. Same sign: it moves left and is speeding up. ($t=4$ radians lies between $\pi\approx3.14$ and $\frac{3\pi}{2}\approx4.71$, so sine and cosine are both negative.)
+
+**Problem 4.** $x(t)=2t^3-15t^2+24t$ from $t=0$ to $t=5$. Total distance?
+
+$v(t)=6t^2-30t+24=6(t-1)(t-4)$. Positions: $x(0)=0$, $x(1)=11$, $x(4)=128-240+96=-16$, $x(5)=250-375+120=-5$. Parts: 11, then $11+16=27$, then 11. Total: 49.
+
+**Problem 5.** At a certain moment $x=-3$, $v=2$, $a=-1$. Say everything.
+
+The point is 3 units left of 0, moves to the right, and is slowing down.
+
+?? In Problem 4, what is the displacement?
+=> $-5-0=-5$.
+
+## Step 16. The two practice sets
+
+**Interpret motion graphs** shows a graph with marked points. There are three kinds: velocity graph with “forward or backward?”, position graph with “forward or backward?”, and velocity graph with “speeding up or slowing down?”. Before the first click read two things: the label of the vertical axis and the last word of the question.
+
+**Motion problems (differential calc)** gives a formula: from the position to velocity and direction, from the velocity to acceleration and speeding up, or from the position directly to the acceleration.
+
+| Asked | position graph | velocity graph |
+| --- | --- | --- |
+| forward or backward? | rising or falling | above or below the axis |
+| neither? | level tangent | on the axis |
+| speeding up or slowing down? | (not asked here) | away from or toward the axis |
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**16a.** Velocity graph, a point below the axis on a rising part. Forward, backward, or neither? ***Answer:*** Backward.
+
+**16b.** Position graph, a point below the axis on a rising part. Forward, backward, or neither? ***Answer:*** Forward.
+
+**16c.** Velocity graph, a point below the axis on a rising part. Speeding up, slowing down, or neither? ***Answer:*** Slowing down.
+
+**16d.** $v(t)=t^2-10t+21$. Find $v(5)$, $a(5)$ and say what the speed does. ***Answer:*** $-4$, 0, neither: at this moment the velocity has its lowest value.
+
+**16e.** $x(t)=t^3-4t^2+5t$. Find $a(3)$. ***Answer:*** $v=3t^2-8t+5$, $a=6t-8$, $a(3)=10$.
 
 ## Summary
 
@@ -141,6 +419,12 @@ The displacement is $4-0=4$ meters.
 | speeding up? | $v$ and $a$ have the same sign |
 | when does it turn? | $v=0$ and $v$ changes sign |
 | total distance | add the parts between the turns |
+
+- Position graph: the direction is the slope. Velocity graph: the direction is the height.
+- The sign of $a$ says whether the **velocity** grows. The **speed** grows when $v$ and $a$ have the same sign.
+- $v=0$ or $a=0$: at this moment neither speeding up nor slowing down.
+- Total distance: zeros of $v$, positions there and at both ends, add the differences without sign.
+- Displacement: end minus start.
 
 ## Check yourself
 
@@ -162,8 +446,8 @@ The displacement is $4-0=4$ meters.
 6. $v(t)=t^2-8t+12$. What happens at $t=3$?
 => $v=-3$, $a=-2$: moving left and speeding up.
 
-7. $x(t)=t^3-3t^2+7t$. Find $a(3)$.
-=> $6\cdot3-6=12$.
+7. $x(t)=2t^3-7t^2+t$. Find $a(2)$.
+=> $v=6t^2-14t+1$, $a=12t-14$, $a(2)=10$.
 
 8. On a position graph the curve is below the axis and rising. Forward or backward?
 => Forward: rising means positive velocity.
@@ -174,25 +458,39 @@ The displacement is $4-0=4$ meters.
 10. $x(t)=t^3-3t$ from $t=0$ to $t=2$. Find the displacement and the total distance.
 => $x$: 0, turn at 1 with $-2$, end 2. Displacement 2, distance $2+4=6$.
 
-11. A ball has the height $h(t)=20t-5t^2$ meters. When is it at the top, and how high?
+11. $x(t)=t^3-9t^2+24t$ from $t=0$ to $t=5$. Find the total distance.
+=> $v=3(t-2)(t-4)$. Positions 0, 20, 16, 20. Distance $20+4+4=28$.
+
+12. A ball has the height $h(t)=20t-5t^2$ meters. When is it at the top, and how high?
 => $20-10t=0$: at 2 seconds, 20 meters.
 
-12. What is the ball's acceleration? Is it speeding up at $t=3$?
+13. What is the ball's acceleration? Is it speeding up at $t=3$?
 => $-10$ m/s$^2$. $v(3)=-10$: same sign, so yes, it falls faster and faster.
 
-13. The number of hospital beds in use is $B(t)$. Someone says: “The increase is slowing down.” Which signs do $B'$ and $B''$ have?
+14. For $v(t)=t^2-4t+3$, $t\ge0$: when does the point move to the left, and when is it speeding up?
+=> Left for $1<t<3$. $a=2t-4$ is 0 at 2. Speeding up for $1<t<2$ (both negative) and for $t>3$ (both positive).
+
+15. At which moment has the velocity of $x(t)=t^3-6t^2+9t$ its lowest value? How large is the speed then?
+=> $a=0$ at $t=2$. $v(2)=-3$, so the speed is 3.
+
+16. The number of hospital beds in use is $B(t)$. Someone says: “The increase is slowing down.” Which signs do $B'$ and $B''$ have?
 => $B'>0$, $B''<0$. This is “velocity positive, acceleration negative”.
 
-14. In gradient descent with momentum, the weight has a “velocity” $v$ and the gradient acts like an acceleration. When does the weight move faster and faster?
+17. In gradient descent with momentum, the weight has a “velocity” $v$ and the gradient acts like an acceleration. When does the weight move faster and faster?
 => When both point in the same direction for many steps: same sign.
 
-15. Choose all moments at which the point is speeding up. (a) $v=2,a=3$. (b) $v=-2,a=3$. (c) $v=-2,a=-3$. (d) $v=2,a=-3$. (e) $v=5,a=0$.
+18. Choose all moments at which the point is speeding up. (a) $v=2,a=3$. (b) $v=-2,a=3$. (c) $v=-2,a=-3$. (d) $v=2,a=-3$. (e) $v=5,a=0$.
 => (a) and (c).
 
-16. Find the mistake. “The acceleration is negative, so the point is slowing down.”
+19. Find the mistake. “The acceleration is negative, so the point is slowing down.”
 => That holds only if the velocity is positive. With negative velocity it is speeding up.
 
-17. **Mixed review (unit 4, lesson 1).** Say $v'(2)=-3$ in words, for $v$ in m/s and $t$ in seconds.
+20. Find the mistake. “On a velocity graph the curve goes up from $(4,-3)$ to $(6,0)$, so the thing moves forward from 4 to 6.”
+=> The curve is below the axis, so the velocity is negative. It moves backward and slows down until it stops at 6.
+
+21. **Mixed review (unit 4, lesson 1).** Say $v'(2)=-3$ in words, for $v$ in m/s and $t$ in seconds.
 => After 2 seconds the velocity is decreasing at a rate of 3 m/s per second.
 
 **Ready for the practice sets?** The exercises are **Interpret motion graphs** and **Motion problems (differential calc)**. If questions 4, 9 and 10 went well, go ahead.
+
+**Next: lesson 4.3, rates that have nothing to do with motion.** The same two steps, differentiate and put the value in, for populations, costs and temperatures.

@@ -1,0 +1,83 @@
+# Calculus 1, unit 4: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c4-1
+read: every word, 2026-12-25
+V1 Interpreting the meaning of the derivative in context = S1 the sentence, moment, number and unit; S6 slope of the tangent line, value of the derivative; S4 decreasing, drained, the minus is already in the word
+P1 Analyzing problems involving rates of change in applied contexts = S2 line and curve, constant rate and changing rate; S3 output unit per input unit; S5 at a moment, not during a time; S9 calculate the rate of a drug; S8 four wrong answers
+P2 Interpreting the meaning of the derivative in context = S6 slope of the tangent line; S7 names the input, the output; S6 the value of the derivative; S8 four wrong answers
+# added: table of units, height and average and instantaneous rate of the same trip, looking ahead with the tangent, marginal cost, unit of the second derivative, incidence with two per, dose and response, gradient, five problems from start to finish, five practice problems
+
+@c4-2
+read: every word, 2026-12-25
+V1 Introducing one-dimensional motion with calculus = S1 position on a number line as a function of time, graph; S2 velocity is the derivative; S7 speed, size of the velocity; S6 acceleration positive while the point still moves to the left
+V2 Interpreting direction of motion from position-time graph = S4 curve rises, forward, falls, backward; S4 level tangent, finished going backward; S4 a point on the axis, a moment later
+V3 Interpreting direction of motion from velocity-time graph = S5 above the axis, below the axis, neither; S5 less negative but still moving backward
+V4 Interpreting change in speed from velocity-time graph = S7 velocity or speed increasing, two different questions; S8 crosses the axis, neither; S8 lowest point
+V5 Working an example: Motion problems with derivatives = S9 velocity, direction, acceleration, speed; S7 signs of v and a
+V6 Analyzing straight-line motion graphically = S12 story, initial velocity, to the right; S10 interval notation; S11 displacement and total distance
+V7 Total distance traveled with derivatives = S11 when does it turn, positions there, fractions, sum of the parts
+P1 Interpret motion graphs = S16 three kinds; S4 position graph; S5 velocity graph; S8 speeding up on a velocity graph
+P2 Motion problems (differential calc) = S9 velocity and direction; S6 acceleration is the derivative of the velocity; S7 speed, same sign
+# added: sign strips for v and a, intervals of speeding up, check with small numbers, news about an epidemic, displacement in weight data, momentum, five problems from start to finish, five practice problems
+
+@c4-3
+read: every word, 2026-12-25
+V1 Exploring applied rate of change: forgetfulness = S3 forgetting, names of birds, the derivative of the inside; S3 days, range of the model, decreasing; S1 differentiate, then put the number in
+V2 Examining marginal cost and differential calculus = S7 fixed costs, rent; S8 marginal cost, the tangent, the next unit, more expensive than the one before; S9 price, worth it, stop; S9 marginal revenue, marginal profit
+P1 Rates of change in other applied contexts (non-motion problems) = S14 four choices, unit first; S6 upside down, per is missing; S5 steps per term; S2 a number from V never has a per
+# added: average against instantaneous rate, drug with a constant percentage, logarithm, average cost, profit, second derivative, check with small numbers, screening, risk and age, learning curve, five problems from start to finish, five practice problems
+
+@c4-4
+read: every word, 2026-12-25
+V1 Introducing related rates = S1 area of a circle, both sides with respect to time, chain rule, inner function; S1 units, square centimeters per second; S2 ring, circumference
+P1 Analyzing problems involving related rates = S3 sort, at a certain instant; S1 radius, area, chain rule; S4 variable or constant; S5 formula correct somewhere, only not here, sketch; S6 legs, long side; S7 angle, cosine
+V2 Analyzing related rates problems: expressions = S3 given, not given, asked, unit; S4 the rate is negative; S8 product rule, base and height
+V3 Analyzing related rates problems: equations (Pythagoras) = S6 perpendicular, crossing, Pythagoras; S5 draw, name, connect
+V4 Analyzing related rates problems: equations (trig) = S7 ladder, cosine, adjacent over hypotenuse; S7 sine from the height; S7 radians per minute
+V5 Differentiating related functions intro = S10 both depend on a third variable,; S1 a chain, rates multiplied
+V6 Working an example: Differentiating related functions = S11 angles, missing quantity from the original equation; S11 first quadrant, condition; S11 both sides divided, the 1 on the right gives 0
+P2 Analyzing related rates problems: expressions = S15 by value or by unit; S3 not given
+P3 Analyzing related rates problems: equations = S5 formulas for circle, triangle, sphere; S5 why the wrong choices are wrong; S15 only choose the equation
+P4 Differentiate related functions = S10 the value isn't needed; S11 missing, get it from the original
+# added: numbers go in last, check with small numbers, tumor volume, prevalence with two changing numbers, network with two weights, five problems from start to finish, five practice problems
+
+@c4-5
+read: every word, 2026-12-25
+V1 Exploring related rates: Approaching cars = S5 toward the crossing, both rates negative, distance; S5 units km and hours; S5 long side now, Pythagoras
+V2 Exploring related rates: Falling ladder = S3 foot, top, constant, missing length; S3 minus, height gets smaller; S4 rate of the top
+V3 Exploring related rates: water pouring into a cone = S7 similar, ratio of radius to height; S7 get rid of a letter before differentiating; S7 chain rule, depth, volume; S7 surface of the water
+V4 Exploring related rates: shadow = S9 falls straight down, lamp post, shadow; S9 triangles, fractions gone; S9 product of two changing quantities; S9 shadow runs toward the post
+V5 Exploring related rates: balloon = S10 balloon, angle, tangent, opposite, adjacent; S10 radians; S10 units meters per minute
+P1 Related rates intro = S1 circle, square, wrong choice; S15 increasing or decreasing
+P2 Related rates (multiple rates) = S2 rectangle, triangle, product rule; S2 mix them up
+P3 Related rates (Pythagorean theorem) = S3 ladder; S5 two cars; S6 you don't move, constant leg
+P4 Related rates (advanced) = S11 circumference of a circle, area; S11 perimeter of a square; S11 surface of a cube, volume; S11 surface of a sphere; S11 cylinder, height fixed; S11 foot of a ladder, area of the triangle
+# added: formula for the top of the ladder and its limits, walking shadow, check with small numbers, heart, artery, network, plane, camera, five problems from start to finish, five practice problems
+
+@c4-6
+read: every word, 2026-12-25
+V1 Introducing local linearity = S3 root without a calculator, known height, step, slope; S3 linearization, solved for y, times the step; S7 a little too large
+V2 Relating local linearity and differentiability = S1 zoom, looks straight, local linearity, tangent; S2 corner stays a corner, many lines; S2 vertical line, end of a half circle; S2 looks like a corner from far away, smooth
+V3 Working an example: Approximation with local linearity = S8 twice differentiable, a number left over; S8 equation of the line; S4 only two numbers given, step to the left
+V4 Using linear approximation of a rational function = S10 answer is the equation of the tangent; S10 slope, inner derivative, multiply out; S6 worse the farther you go; S10 test offers four lines
+P1 Approximation with local linearity = S4 height, slope, step, sign; S9 line is given, height and slope; S16 wrong sign of the step
+# added: choosing a, how the error grows, five lines near 0, percent growth, odds and risk, gradient descent, five problems from start to finish, five practice problems
+
+@c4-7
+read: every word, 2026-12-25
+V1 Introducing L'Hôpital's rule = S1 indeterminate form, any signs; S2 the rule holds if two things are true, the new limit exists; S2 squeeze theorem needed in unit 1
+V2 Applying L'Hôpital's rule: limit at 0 example = S7 three rounds, 0 again doesn't mean it fails; S7 watch the signs, stop in time; S7 each round has the same limit
+V3 Applying L'Hôpital's rule: limit at infinity example = S8 minus, top and bottom to infinity; S8 factor out the highest power, old way; S8 put infinity in
+V4 L'Hôpital's rule: challenging problem = S10 infinity minus infinity, common denominator; S10 product rule in the bottom; S10 one half
+V5 L'Hôpital's rule: solve for a variable = S12 roots, inner derivative, minus times minus; S12 equation for the letter; S12 test for every k
+V6 Proving a special case of l'Hôpital's rule = S4 definition of the derivative, secant slopes; S4 cancel, multiply top and bottom; S4 why the condition is needed
+P1 L'Hôpital's rule: 0/0 = S6 sums, test every term; S16 stop too early, inner derivative
+P2 L'Hôpital's rule: ∞/∞ = S9 polynomial against e or ln; S16 four choices, stop too early
+# added: difference to the quotient rule, zero times infinity, powers and continuous interest, a limit where the rule says nothing, check with small numbers, sorting, growth at rate 0, entropy, five problems from start to finish, five practice problems
+
+@c4-8
+read: every word, 2026-12-25
+V1 L’Hôpital’s rule (composite exponential functions) = S9 why only from the right, ln x exists; S9 test base and exponent, open form; S9 take ln; S9 differentiate top and bottom, once more, product rule; S9 known limit saves a round, back with e
+P1 L’Hôpital’s rule (composite exponential functions) = S6 or in the exponent, two inner derivatives; S7 exponential in the base; S14 the choices, two kinds of tasks
+P2 L'Hôpital's rule review = S2 four moves; S3 continuous, limit moves into the exponent; S7 exponent to 0, base to
+# added: the way back with e and why it is allowed, four examples with different limits, which forms are open and why, a quick check with the tangent, a slow limit, check with small numbers, interest, rare diseases, deep networks, five problems from start to finish, five practice problems
