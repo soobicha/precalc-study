@@ -911,55 +911,68 @@
 ],
 "d1-8": [
 "ud1l8_flip",
+"ud1l8_scale",
 "ud1l8_window"
 ],
 "d1-9": [
+"ud1l9_sub",
 "ud1l9_tele",
 "ud1l9_family"
 ],
 "d1-10": [
 "ud1l10_step",
+"ud1l10_terms",
 "ud1l10_split"
 ],
 "d1-11": [
 "ud1l11_slope",
-"ud1l11_grow"
+"ud1l11_grow",
+"ud1l11_ring"
 ],
 "d1-12": [
 "ud1l12_auc",
+"ud1l12_piece",
 "ud1l12_fold"
 ],
 "d1-13": [
 "ud1l13_squeeze",
+"ud1l13_mean",
 "ud1l13_two"
 ],
 "d2-1": [
+"ud2l1_five",
 "ud2l1_strips",
 "ud2l1_two"
 ],
 "d2-2": [
 "ud2l2_div",
-"ud2l2_square"
+"ud2l2_square",
+"ud2l2_shift"
 ],
 "d2-3": [
 "ud2l3_split",
-"ud2l3_half"
+"ud2l3_half",
+"ud2l3_four"
 ],
 "d2-4": [
 "ud2l4_tri",
-"ud2l4_sector"
+"ud2l4_sector",
+"ud2l4_move"
 ],
 "d2-5": [
 "ud2l5_rect",
-"ud2l5_tab"
+"ud2l5_tab",
+"ud2l5_solve"
 ],
 "d2-6": [
 "ud2l6_cover",
-"ud2l6_logit"
+"ud2l6_logit",
+"ud2l6_sum"
 ],
 "d2-7": [
 "ud2l7_run",
-"ud2l7_mean"
+"ud2l7_mean",
+"ud2l7_spike"
 ],
 "d3-1": [
 "ud3l1_coffee",

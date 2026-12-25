@@ -1,5 +1,5 @@
 Calculus 2, unit 2, lesson 4 from scratch: put a triangle under the root
-This lesson is new. $\int\sqrt{16-x^2}\,dx$ looks simple, but no $u$ works, because no $x$ stands outside. The way out is surprising: replace $x$ by a sine. The root disappears, and a triangle brings you back.
+This lesson is new. $\int\sqrt{16-x^2}\,dx$ looks simple, but no $u$ works, because no $x$ stands outside. The way out is surprising: replace $x$ by a sine. The root disappears, and a triangle brings you back. The videos of this lesson last more than an hour together. There is one long method behind them all, always the same five lines. This guide goes through the lines slowly, and then through each kind of exercise.
 
 The one idea behind the whole lesson: **$\sqrt{a^2-x^2}$ is the side of a right triangle. Name the angle $\theta$, and every root becomes a sine, cosine, tangent or secant.**
 
@@ -25,39 +25,85 @@ The one idea behind the whole lesson: **$\sqrt{a^2-x^2}$ is the side of a right 
 
 ## Step 1. Why the root disappears
 
-Take $\sqrt{16-x^2}$ and put in $x=4\sin\theta$:
+The trouble with $\sqrt{16-x^2}$ is that you can't take the root of a difference piece by piece. $\sqrt{16-x^2}$ is **not** $4-x$. Test it with $x=3$: $\sqrt7\approx2.65$, not 1. A root disappears only when a perfect square stands under it. So the question is: what can you put in for $x$ that makes $16-x^2$ a perfect square?
+
+Precalculus has the answer. $1-\sin^2\theta=\cos^2\theta$. A difference on the left, a perfect square on the right! We need 16 instead of 1, so everything has to be 4 times as big. Put in $x=4\sin\theta$:
 
 $$ \sqrt{16-16\sin^2\theta}=\sqrt{16\left(1-\sin^2\theta\right)}=\sqrt{16\cos^2\theta}=4\cos\theta
 
-No root any more. In the first triangle of {tri}, with $a=4$, you see the same: $x$ is the opposite side, $4\sin\theta$. The root is the adjacent side, $4\cos\theta$.
+No root any more. The Greek letter $\theta$ (theta) is only a name for an angle.
+
+**The same in a picture.** In the first triangle of {tri}, with $a=4$, the hypotenuse is 4 and one leg is $x$. The other leg is $\sqrt{4^2-x^2}$ by Pythagoras. That is our root! So the ugly expression is simply the length of a side. And sides of a right triangle can be written with an angle: $x$ is the opposite side, $4\sin\theta$. The root is the adjacent side, $4\cos\theta$.
 
 @anim ud2l4_tri | **Watch it move: the angle opens, two sides change.** | A right triangle with hypotenuse 4: while θ grows from 0 to 90 degrees, x = 4 sin θ grows from 0 to 4 and the root, 4 cos θ, shrinks from 4 to 0
 
-And the absolute value? $\sqrt{\cos^2\theta}=|\cos\theta|$. We choose $\theta$ between $-\frac\pi2$ and $\frac\pi2$. There the cosine is not negative, so the bars may go.
+**May you do this for every x?** $\sqrt{16-x^2}$ only makes sense for $x$ from $-4$ to 4. And $4\sin\theta$ reaches exactly the numbers from $-4$ to 4. That fits. For each such $x$ there is exactly one angle between $-\frac\pi2$ and $\frac\pi2$, namely $\theta=\arcsin\frac x4$. We always take this one.
+
+**And the absolute value?** Strictly speaking $\sqrt{\cos^2\theta}=|\cos\theta|$. But between $-\frac\pi2$ and $\frac\pi2$ the cosine is not negative, so the bars may go. That is the second reason for this choice of angles. If the root stands below a fraction line, the two ends $\pm\frac\pi2$ are not allowed, because the cosine is 0 there. Then $x$ may not be $\pm4$ either, so nothing is lost.
+
+| $x$ | $\sin\theta=\frac x4$ | $\theta$ | $\sqrt{16-x^2}$ | $4\cos\theta$ |
+| --- | --- | --- | --- | --- |
+| $-4$ | $-1$ | $-\frac\pi2$ | 0 | 0 |
+| 0 | 0 | 0 | 4 | 4 |
+| 2 | $\frac12$ | $\frac\pi6$ | $\sqrt{12}\approx3.46$ | $4\cdot0.866\approx3.46$ |
+| 4 | 1 | $\frac\pi2$ | 0 | 0 |
 
 ?? $x=5\sin\theta$. What is $\sqrt{25-x^2}$?
 => $5\cos\theta$
 
-## Step 2. The first integral, in five lines
+## Step 2. The simplest integral
+
+$$ \int\frac{1}{\sqrt{16-x^2}}\,dx
+
+You know the answer from lesson 2: $\arcsin\frac x4+C$. Now you will see where it comes from. Three things have to be replaced: the root, the $dx$, and at the end $\theta$.
+
+From $x=4\sin\theta$ follows $dx=4\cos\theta\,d\theta$. The root is $4\cos\theta$. Put both in:
+
+$$ \int\frac{4\cos\theta}{4\cos\theta}\,d\theta=\int1\,d\theta=\theta+C
+
+Everything cancels. But the question was about $x$, not about $\theta$. From $x=4\sin\theta$: $\sin\theta=\frac x4$, so $\theta=\arcsin\frac x4$. The answer is $\arcsin\frac x4+C$.
+
+**A number in front of $x^2$.** $\int\frac{1}{\sqrt{18-2x^2}}\,dx$. Take the 2 out: $18-2x^2=2(9-x^2)$. The root is $\sqrt2\cdot\sqrt{9-x^2}$. So the constant $\frac{1}{\sqrt2}$ goes in front, and $a=3$. Result: $\frac{1}{\sqrt2}\arcsin\frac x3+C$.
+
+**A number that is no square.** $\int\frac{1}{\sqrt{5-3x^2}}\,dx$. Here it is best to ask: what must become $\sin^2\theta$? Take the 5 out: $5\left(1-\frac35x^2\right)$. Now put $\frac35x^2=\sin^2\theta$, so $\sqrt{\frac35}\,x=\sin\theta$ and $x=\sqrt{\frac53}\sin\theta$. Then $dx=\sqrt{\frac53}\cos\theta\,d\theta$, and the root is $\sqrt5\cos\theta$. Together:
+
+$$ \int\frac{\sqrt{5/3}\,\cos\theta}{\sqrt5\,\cos\theta}\,d\theta=\frac{1}{\sqrt3}\,\theta=\frac{1}{\sqrt3}\arcsin\left(\sqrt{\tfrac35}\,x\right)+C
+
+Don't be afraid of roots of fractions. They are only numbers. Often they cancel, as the $\sqrt5$ does here.
+
+!! don't forget $dx$. | $dx$ is not $d\theta$. From $x=4\sin\theta$ you get $dx=4\cos\theta\,d\theta$. Without this factor everything after it is wrong.
+
+?? $\int\frac{5}{\sqrt{49-x^2}}\,dx$?
+=> $5\arcsin\frac x7+C$. The 5 is a constant and waits in front.
+
+## Step 3. The full method, in five lines
 
 $$ \int\frac{\sqrt{25-x^2}}{x^2}\,dx
 
 1. **Substitute.** $x=5\sin\theta$, $dx=5\cos\theta\,d\theta$, root $=5\cos\theta$.
-2. **Put in.** $\int\frac{5\cos\theta}{25\sin^2\theta}\cdot5\cos\theta\,d\theta=\int\frac{\cos^2\theta}{\sin^2\theta}\,d\theta=\int\cot^2\theta\,d\theta$
+2. **Put in.** $\int\frac{5\cos\theta}{25\sin^2\theta}\cdot5\cos\theta\,d\theta=\int\frac{\cos^2\theta}{\sin^2\theta}\,d\theta=\int\cot^2\theta\,d\theta$. All the numbers cancel: $5\cdot5=25$.
 3. **Integrate.** $\cot^2\theta=\csc^2\theta-1$. So $-\cot\theta-\theta$.
 4. **Draw the triangle.** $\sin\theta=\frac x5$: opposite $x$, hypotenuse 5, adjacent $\sqrt{25-x^2}$. So $\cot\theta=\frac{\sqrt{25-x^2}}{x}$ and $\theta=\arcsin\frac x5$.
 5. **Back to x.**
 
 $$ \int\frac{\sqrt{25-x^2}}{x^2}\,dx=-\frac{\sqrt{25-x^2}}{x}-\arcsin\frac x5+C
 
-!! don't forget $dx$. | $dx$ is not $d\theta$. From $x=5\sin\theta$ you get $dx=5\cos\theta\,d\theta$. Without this factor everything after it is wrong.
+**Why line 4?** After line 3 there is a $\cot\theta$. You could write $\cot\left(\arcsin\frac x5\right)$ and stop. It would be true, but nobody can read it. In the triangle you read off that this is just $\frac{\sqrt{25-x^2}}{x}$. Every trig function of $\theta$ is a fraction of two of the three sides.
+
+**The other way back, without a triangle.** Use identities. $\sin\theta=\frac x5$. Then $\cos\theta=\sqrt{1-\sin^2\theta}=\sqrt{1-\frac{x^2}{25}}$. Is this the same as in the triangle? $\frac{\sqrt{25-x^2}}{5}=\sqrt{\frac{25-x^2}{25}}=\sqrt{1-\frac{x^2}{25}}$. Yes. Take the way that you like better. In the exercises the triangle is asked for directly, so learn it in any case.
+
+@fig back | A right triangle with hypotenuse 5, opposite side x and adjacent side √(25 − x²), next to a table with the six trigonometric functions of θ as fractions of the sides.
 
 !! cot is adjacent over opposite. | Put the finger on $\theta$. Across is $x$. So $\cot\theta=\frac{\text{root}}{x}$, not $\frac x{\text{root}}$. The second one is offered in the practice set.
 
-?? In the triangle of line 4: what is $\cos\theta$, written with $x$?
-=> $\frac{\sqrt{25-x^2}}{5}$
+!! never stop at $\theta$. | An answer with $\theta$ or $\cot\theta$ in it is unfinished if the question was asked in $x$. In the practice set one of the wrong answers looks exactly like that.
 
-## Step 3. Three patterns, three substitutions
+?? In the triangle of line 4: what is $\cos\theta$, and what is $\tan\theta$, written with $x$?
+=> $\cos\theta=\frac{\sqrt{25-x^2}}{5}$ and $\tan\theta=\frac{x}{\sqrt{25-x^2}}$
+
+## Step 4. Three patterns, three substitutions
+
+Besides $a^2-x^2$ there are two other patterns. Each needs its own identity.
 
 | You see | put | because | becomes |
 | --- | --- | --- | --- |
@@ -65,18 +111,38 @@ $$ \int\frac{\sqrt{25-x^2}}{x^2}\,dx=-\frac{\sqrt{25-x^2}}{x}-\arcsin\frac x5+C
 | $a^2+x^2$ | $x=a\tan\theta$ | $1+\tan^2\theta=\sec^2\theta$ | $a^2\sec^2\theta$ |
 | $x^2-a^2$ | $x=a\sec\theta$ | $\sec^2\theta-1=\tan^2\theta$ | $a^2\tan^2\theta$ |
 
-**How to remember it without the table:** ask which side is the longest. In $a^2-x^2$ the number $a$ is the hypotenuse. In $a^2+x^2$ the root itself is the hypotenuse. In $x^2-a^2$ the letter $x$ is the hypotenuse.
+**How to remember it without the table:** ask which side is the longest. In $a^2-x^2$ something is subtracted from $a^2$, so the number $a$ is the hypotenuse. In $a^2+x^2$ two squares are added, so the root itself is the hypotenuse and $a$ and $x$ are the legs. In $x^2-a^2$ the letter $x$ is the hypotenuse. Then draw it, put $\theta$ next to the known side $a$ or opposite $x$, and read the substitution off:
+
+- hypotenuse $a$, opposite $x$: $\sin\theta=\frac xa$
+- legs $a$ and $x$: $\tan\theta=\frac xa$
+- hypotenuse $x$, adjacent $a$: $\cos\theta=\frac ax$, so $\sec\theta=\frac xa$
+
+**Where does $1+\tan^2\theta=\sec^2\theta$ come from?** Write the 1 as $\frac{\cos^2\theta}{\cos^2\theta}$. Then $\frac{\cos^2\theta+\sin^2\theta}{\cos^2\theta}=\frac{1}{\cos^2\theta}$. That is $\sec^2\theta$.
+
+**And the three $dx$?**
+
+| $x$ | $dx$ |
+| --- | --- |
+| $a\sin\theta$ | $a\cos\theta\,d\theta$ |
+| $a\tan\theta$ | $a\sec^2\theta\,d\theta$ |
+| $a\sec\theta$ | $a\sec\theta\tan\theta\,d\theta$ |
+
+If you forgot the second one: $\tan\theta=\frac{\sin\theta}{\cos\theta}$. The quotient rule gives $\frac{\cos\theta\cos\theta+\sin\theta\sin\theta}{\cos^2\theta}=\frac{1}{\cos^2\theta}=\sec^2\theta$.
 
 ?? Which substitution for $\int\frac{\sqrt{x^2-49}}{x}\,dx$?
 => $x=7\sec\theta$. And $a$ is 7, not 49.
 
-## Step 4. Tangent
+## Step 5. Tangent
 
-$\int\frac{1}{x^2+49}\,dx$ with $x=7\tan\theta$, $dx=7\sec^2\theta\,d\theta$:
+$\int\frac{1}{x^2+49}\,dx$ with $x=7\tan\theta$, $dx=7\sec^2\theta\,d\theta$. Below the line stands $49\tan^2\theta+49=49\sec^2\theta$:
 
-$$ \int\frac{7\sec^2\theta}{49\sec^2\theta}\,d\theta=\frac17\theta=\frac17\arctan\frac x7+C
+$$ \int\frac{7\sec^2\theta}{49\sec^2\theta}\,d\theta=\frac17\int1\,d\theta=\frac17\theta=\frac17\arctan\frac x7+C
 
-This is the rule from lesson 2. Now you know where it comes from. A real new one:
+This is the rule from lesson 2. Now you know where it comes from, and also why there is $\frac17$ in front: a 7 from $dx$ above, a 49 below. For the arcsine a 4 stood above and a 4 below. That is why there is no number in front there.
+
+No root was needed. Trig substitution works for the patterns $a^2\pm x^2$ with and without a root.
+
+**A real new one:**
 
 $$ \int\frac{1}{(x^2+4)^{3/2}}\,dx
 
@@ -84,75 +150,216 @@ $x=2\tan\theta$, $dx=2\sec^2\theta\,d\theta$, and $(x^2+4)^{3/2}=(4\sec^2\theta)
 
 $$ \int\frac{2\sec^2\theta}{8\sec^3\theta}\,d\theta=\frac14\int\cos\theta\,d\theta=\frac14\sin\theta
 
-The triangle: $\tan\theta=\frac x2$, hypotenuse $\sqrt{x^2+4}$. So $\sin\theta=\frac{x}{\sqrt{x^2+4}}$ and the answer is $\frac{x}{4\sqrt{x^2+4}}+C$.
+The triangle: $\tan\theta=\frac x2$, so opposite $x$, adjacent 2, hypotenuse $\sqrt{x^2+4}$. So $\sin\theta=\frac{x}{\sqrt{x^2+4}}$ and the answer is $\frac{x}{4\sqrt{x^2+4}}+C$.
+
+*Check for large $x$:* the root is almost $x$, so the antiderivative goes to $\frac14$. The function itself goes to 0 very fast. That fits.
 
 !! the power $\frac32$. | $(4\sec^2\theta)^{3/2}$: first the root, then the cube. $2\sec\theta$, then $8\sec^3\theta$. Not $4\sec^3\theta$.
 
 ?? $x=2\tan\theta$. What is $\cos\theta$ in terms of $x$?
 => Adjacent over hypotenuse: $\frac{2}{\sqrt{x^2+4}}$
 
-## Step 5. Secant
+## Step 6. Secant
 
 $\int\frac{\sqrt{x^2-9}}{x}\,dx$ with $x=3\sec\theta$, $dx=3\sec\theta\tan\theta\,d\theta$, root $=3\tan\theta$:
 
 $$ \int\frac{3\tan\theta}{3\sec\theta}\cdot3\sec\theta\tan\theta\,d\theta=3\int\tan^2\theta\,d\theta=3\tan\theta-3\theta
 
-Back: $\tan\theta=\frac{\sqrt{x^2-9}}{3}$ and $\cos\theta=\frac3x$. So $\sqrt{x^2-9}-3\arccos\frac3x+C$.
+Back: $\cos\theta=\frac3x$, so 3 is adjacent and $x$ is the hypotenuse. The opposite side is $\sqrt{x^2-9}$. Hence $\tan\theta=\frac{\sqrt{x^2-9}}{3}$ and $\theta=\arccos\frac3x$. So $\sqrt{x^2-9}-3\arccos\frac3x+C$.
+
+**A second one.** $\int\frac{1}{x^2\sqrt{x^2-4}}\,dx$ with $x=2\sec\theta$: below stand $4\sec^2\theta$ and $2\tan\theta$, above $2\sec\theta\tan\theta$. What is left is $\frac14\int\frac{1}{\sec\theta}\,d\theta=\frac14\int\cos\theta\,d\theta=\frac14\sin\theta$. In the triangle: $\sin\theta=\frac{\sqrt{x^2-4}}{x}$. Result: $\frac{\sqrt{x^2-4}}{4x}+C$. No $\theta$ on its own, so no arc function in the answer. Look at how much cancels each time. If nothing cancels in your calculation, look for a mistake.
+
+**Here $x$ is bigger than $a$.** $\sqrt{x^2-9}$ needs $x\ge3$ (or $x\le-3$). A secant is never between $-1$ and 1, because it is one divided by a cosine. That fits again. In the exercises take $x\ge a$ and $\theta$ between 0 and $\frac\pi2$.
+
+**The cosecant.** Sometimes you meet $x=a\csc\theta$ instead of $a\sec\theta$. It is the same triangle with the angle in the other corner: $\sin\theta=\frac ax$. The legs change their names, nothing else.
 
 ?? $x=4\sec\theta$. Which side of the triangle is $x$, and which is 4?
 => $\cos\theta=\frac4x$: $x$ is the hypotenuse, 4 is adjacent.
 
-## Step 6. The circle
+## Step 7. The circle
 
-$y=\sqrt{16-x^2}$ is the upper half of a circle with radius 4. With $x=4\sin\theta$:
+$y=\sqrt{16-x^2}$ is the upper half of a circle with radius 4. With $x=4\sin\theta$ the root gives $4\cos\theta$ and $dx$ gives another one:
 
-$$ \int\sqrt{16-x^2}\,dx=\int16\cos^2\theta\,d\theta=8\theta+4\sin2\theta=8\theta+8\sin\theta\cos\theta
+$$ \int\sqrt{16-x^2}\,dx=\int16\cos^2\theta\,d\theta=8\theta+4\sin2\theta
 
-Back in $x$: $8\arcsin\frac x4+\frac12x\sqrt{16-x^2}+C$.
+The last step was the double angle from lesson 3: $16\cos^2\theta=8+8\cos2\theta$. Now you want to go back to $x$. But in the triangle there is only $\theta$, not $2\theta$. So use $\sin2\theta=2\sin\theta\cos\theta$:
+
+$$ 8\theta+8\sin\theta\cos\theta=8\arcsin\frac x4+8\cdot\frac x4\cdot\frac{\sqrt{16-x^2}}{4}=8\arcsin\frac x4+\frac12x\sqrt{16-x^2}+C
+
+!! $\sin2\theta$ is not $2\sin\theta$. | It is not $2\cdot\frac x4$ either. First write $2\sin\theta\cos\theta$, then replace both.
 
 @fig sector | The quarter circle with radius 4. The area from 0 to x is cut into a triangle with the corners at the origin, x and the point on the circle, and a sector with the angle θ at the origin.
 
-The two terms are two shapes: the sector with angle $\theta$ and the right triangle in {sector}.
+**The two terms are two shapes.** In {sector} the area from 0 to $x$ is a sector with the angle $\theta$ and a right triangle. The sector has the area $\frac12r^2\theta=8\theta$. The triangle has the legs $x$ and $\sqrt{16-x^2}$, so $\frac12x\sqrt{16-x^2}$. Nothing else is in the formula. You could have found this integral with geometry alone.
 
 @anim ud2l4_sector | **Watch it move: sector plus triangle.** | The edge x moves from 0 to 4 under the quarter circle; the sector grows to 4π and the triangle grows and shrinks back to 0
 
-**With bounds:** for $x=0$ is $\theta=0$, for $x=4$ is $\theta=\frac\pi2$. So
+## Step 8. With bounds: no way back needed
+
+With an ordinary substitution you can translate the bounds and never go back. Here it is the same, and it saves the triangle. For $x=0$ is $\sin\theta=0$, so $\theta=0$. For $x=4$ is $\sin\theta=1$, so $\theta=\frac\pi2$:
 
 $$ \int_0^4\sqrt{16-x^2}\,dx=\left[8\theta+4\sin2\theta\right]_0^{\pi/2}=4\pi
 
-A quarter of $\pi\cdot4^2$. Correct.
+A quarter of $\pi\cdot4^2$. Correct. If you do the same with $r$ instead of 4, you have proved that a circle has the area $\pi r^2$.
 
-!! the new bounds are angles. | For $\int_0^3(9+x^2)^{3/2}dx$ and $x=3\tan\theta$: at $x=3$ is $\tan\theta=1$, so $\theta=\frac\pi4$. The new integral is $\int_0^{\pi/4}81\sec^5\theta\,d\theta$. The bound $3$ would be wrong, and also $45$: use radians.
+**With the tangent.** $\int_0^5\frac{1}{25+x^2}\,dx$: $\tan\theta=\frac x5$ goes from 0 to 1, so $\theta$ from 0 to $\frac\pi4$. The value is $\frac15\cdot\frac\pi4=\frac{\pi}{20}\approx0.157$.
+
+**Only the new integral.** One exercise type stops here: “What is the new integral?” $\int_0^3(9+x^2)^{3/2}\,dx$ with $x=3\tan\theta$:
+
+| Part | old | new |
+| --- | --- | --- |
+| the bracket | $(9+x^2)^{3/2}$ | $(9\sec^2\theta)^{3/2}=27\sec^3\theta$ |
+| $dx$ | $dx$ | $3\sec^2\theta\,d\theta$ |
+| lower bound | 0 | $\tan\theta=0$, so 0 |
+| upper bound | 3 | $\tan\theta=1$, so $\frac\pi4$ |
+
+Together $\int_0^{\pi/4}81\sec^5\theta\,d\theta$. Count the powers: 3 from the bracket and 2 from $dx$ make 5. And $27\cdot3=81$.
+
+!! the new bounds are angles. | The bound 3 would be wrong, and also 45: use radians.
 
 ?? $\int_0^{5}\frac{1}{\sqrt{100-x^2}}\,dx$. Which substitution, which bounds, which value?
 => $x=10\sin\theta$. $\sin\theta=\frac12$, so from 0 to $\frac\pi6$. The integrand becomes 1, so the value is $\frac\pi6$.
 
-## Step 7. Before you start: is there an easier way?
+## Step 9. Trig substitution and u-substitution together
 
-**An odd power of x outside:** $\int x\sqrt{16-x^2}\,dx$ needs only $u=16-x^2$. The result is $-\frac13(16-x^2)^{3/2}+C$. Always try $u$ first.
+$$ \int x^3\sqrt{4-x^2}\,dx
 
-**A number in front of $x^2$:** $\sqrt{9-4x^2}=\sqrt{3^2-(2x)^2}$. Put $2x=3\sin\theta$.
+*First substitution.* $x=2\sin\theta$, $dx=2\cos\theta\,d\theta$, root $=2\cos\theta$, $x^3=8\sin^3\theta$. The numbers: $8\cdot2\cdot2=32$.
 
-**An $x$-term:** complete the square first. $\sqrt{8x-x^2-7}=\sqrt{9-(x-4)^2}$. Now $x-4=3\sin\theta$. The long example in the last video is of this kind.
+$$ 32\int\sin^3\theta\cos^2\theta\,d\theta
 
-**Trig and u together:** $\int x^3\sqrt{9-x^2}\,dx$ becomes $243\int\sin^3\theta\cos^2\theta\,d\theta$. That is lesson 3, with $\cos\theta$ as the new letter.
+*Second substitution.* That is lesson 3. The sine is odd. One sine goes aside, $\sin^2\theta=1-\cos^2\theta$, and $u=\cos\theta$, $du=-\sin\theta\,d\theta$:
+
+$$ -32\int(1-u^2)u^2\,du=32\left(\frac{u^5}{5}-\frac{u^3}{3}\right)+C
+
+*Back, in two steps, the last first.* $u=\cos\theta$, and in the triangle with hypotenuse 2 and opposite side $x$ this is $\frac{\sqrt{4-x^2}}{2}$. So $u^5=\frac{(4-x^2)^{5/2}}{32}$ and $u^3=\frac{(4-x^2)^{3/2}}{8}$:
+
+$$ \frac{(4-x^2)^{5/2}}{5}-\frac43(4-x^2)^{3/2}+C
+
+@fig chain | Three boxes in a row, x, θ and u, with arrows to the right for the substitutions and arrows back to the left for the way back.
+
+**Was all this necessary?** No. An odd power of $x$ stands outside, so $w=4-x^2$ works at once: $x^3\,dx=x^2\cdot x\,dx=(4-w)\cdot\left(-\frac12\,dw\right)$. You get $-\frac12\int(4-w)\sqrt w\,dw$, and the same result in three lines. The long way is a good exercise, because you see how two substitutions follow each other. But in your own work try the short one first.
+
+?? In {chain} you have found an antiderivative in $u$. What is the next thing to do?
+=> Replace $u$ by $\cos\theta$, and then $\cos\theta$ by a fraction with $x$. The last substitution is undone first.
+
+## Step 10. Before you start: is there an easier way?
+
+Trig substitution is strong but long. Ask four questions first.
+
+**1. An odd power of x outside?** $\int x\sqrt{16-x^2}\,dx$ needs only $u=16-x^2$. The result is $-\frac13(16-x^2)^{3/2}+C$. Always try $u$ first.
+
+**2. Is it already in the table?** $\int\frac{1}{\sqrt{16-x^2}}\,dx$ and $\int\frac{1}{16+x^2}\,dx$ you know by heart now.
+
+**3. A number in front of $x^2$?** $\sqrt{9-4x^2}=\sqrt{3^2-(2x)^2}$. Put $2x=3\sin\theta$. The whole $2x$ plays the role of $x$. Then $x=\frac32\sin\theta$ and $dx=\frac32\cos\theta\,d\theta$.
+
+**4. An $x$-term?** Complete the square first.
+
+**The long example, done completely.** $\int\sqrt{8x-x^2-7}\,dx$.
+
+*Square.* Take the minus out: $-(x^2-8x+7)=-\left((x-4)^2-16+7\right)=9-(x-4)^2$. So $a=3$, and $x-4$ plays the role of $x$.
+
+*Substitute.* $x-4=3\sin\theta$, $dx=3\cos\theta\,d\theta$, root $=3\cos\theta$.
+
+*Integrate.* $\int9\cos^2\theta\,d\theta=\frac92\theta+\frac94\sin2\theta=\frac92\theta+\frac92\sin\theta\cos\theta$.
+
+*Back.* $\sin\theta=\frac{x-4}{3}$, $\cos\theta=\frac{\sqrt{9-(x-4)^2}}{3}=\frac{\sqrt{8x-x^2-7}}{3}$. So
+
+$$ \frac92\arcsin\frac{x-4}{3}+\frac12(x-4)\sqrt{8x-x^2-7}+C
+
+It is the formula from Step 7 with radius 3, moved 4 to the right. The curve is a half circle with the middle at $(4,0)$, from $x=1$ to $x=7$. So its whole area must be $\frac{9\pi}{2}$. Test: at $x=7$ the formula gives $\frac92\cdot\frac\pi2$, at $x=1$ the negative of it. The difference is $\frac{9\pi}{2}$. Correct.
+
+@anim ud2l4_move | **Watch it move: complete the square, move the circle.** | The half circle with radius 3 around the origin moves 4 to the right and becomes y = √(8x − x² − 7), from 1 to 7. The area stays 9π/2.
 
 ?? $\int\frac{1}{\sqrt{9-4x^2}}\,dx$?
 => $2x=3\sin\theta$, $dx=\frac32\cos\theta\,d\theta$, root $3\cos\theta$. So $\frac12\theta=\frac12\arcsin\frac{2x}{3}+C$
 
-## Step 8. The practice set
+## Step 11. Four more, done in full
 
-**Trigonometric substitution** has five types. (1) Do the whole integral. (2) Which substitution? Use Step 3. (3) and (4) A triangle or a substitution is given. Which equations are true? Draw the triangle, write all three sides on it, and check **every** answer. (5) Go only to the new integral. Watch the three places: root, $dx$, bounds.
+Try each one with the solution covered. Write the three replacements first, always.
 
-**An example for (4).** $x=4\csc\theta$, so $\sin\theta=\frac4x$: opposite 4, hypotenuse $x$, adjacent $\sqrt{x^2-16}$. Then $\cos\theta=\frac{\sqrt{x^2-16}}{x}$ and $\cot\theta=\frac{\sqrt{x^2-16}}{4}$ are true. $\theta=\arcsin\frac x4$ is false: it is upside down.
+**One: a root below and a power outside.** $\int\frac{x^2}{\sqrt{9-x^2}}\,dx$.
+
+- Replace: $x=3\sin\theta$, $dx=3\cos\theta\,d\theta$, root $3\cos\theta$.
+- New integral: $\int\frac{9\sin^2\theta}{3\cos\theta}\cdot3\cos\theta\,d\theta=9\int\sin^2\theta\,d\theta$.
+- Integrate (lesson 3): $\frac92\theta-\frac94\sin2\theta=\frac92\theta-\frac92\sin\theta\cos\theta$.
+- Back: $\sin\theta=\frac x3$, $\cos\theta=\frac{\sqrt{9-x^2}}{3}$. So $\frac92\arcsin\frac x3-\frac12x\sqrt{9-x^2}+C$.
+
+Compare it with the circle in Step 7. The same two shapes appear, but now with a minus. The reason: $x^2=9-(9-x^2)$. So this integral is nine times the arcsine integral minus the circle integral. You can check it: $9\arcsin\frac x3-\left(\frac92\arcsin\frac x3+\frac12x\sqrt{9-x^2}\right)$. Correct.
+
+**Two: a plus under the root, x squared below.** $\int\frac{1}{x^2\sqrt{x^2+25}}\,dx$.
+
+- Replace: $x=5\tan\theta$, $dx=5\sec^2\theta\,d\theta$, root $5\sec\theta$.
+- New integral: $\int\frac{5\sec^2\theta}{25\tan^2\theta\cdot5\sec\theta}\,d\theta=\frac{1}{25}\int\frac{\sec\theta}{\tan^2\theta}\,d\theta$.
+- That looks strange. Write everything with sine and cosine: $\frac{1}{\cos\theta}\cdot\frac{\cos^2\theta}{\sin^2\theta}=\frac{\cos\theta}{\sin^2\theta}$. Now $u=\sin\theta$: $\int u^{-2}\,du=-\frac1u$.
+- So $-\frac{1}{25\sin\theta}$. In the triangle $\sin\theta=\frac{x}{\sqrt{x^2+25}}$. Result: $-\frac{\sqrt{x^2+25}}{25x}+C$.
+
+If a trig integral looks unfamiliar, sines and cosines are always a good first move.
+
+**Three: no root at all.** $\int\frac{1}{(x^2+1)^2}\,dx$.
+
+- Replace: $x=\tan\theta$, $dx=\sec^2\theta\,d\theta$, and $(x^2+1)^2=\sec^4\theta$.
+- New integral: $\int\frac{\sec^2\theta}{\sec^4\theta}\,d\theta=\int\cos^2\theta\,d\theta=\frac\theta2+\frac{\sin\theta\cos\theta}{2}$.
+- The triangle has the legs $x$ and 1 and the hypotenuse $\sqrt{x^2+1}$. The product of sine and cosine is $\frac{x}{x^2+1}$. Both roots together make a whole bracket.
+- Result: $\frac12\arctan x+\frac{x}{2(x^2+1)}+C$.
+
+You can't get this one from the table of lesson 2, although it looks like an arctangent. A square on the bracket changes everything.
+
+**Four: an ellipse.** The ellipse $\frac{x^2}{25}+\frac{y^2}{9}=1$ has the upper half $y=\frac35\sqrt{25-x^2}$. Its whole area is twice the integral from $-5$ to 5:
+
+$$ 2\cdot\frac35\int_{-5}^5\sqrt{25-x^2}\,dx=\frac65\cdot\frac{25\pi}{2}=15\pi
+
+The integral is half a circle with radius 5, so no calculation is needed. In general the area is $\pi ab$: here $\pi\cdot5\cdot3$. A circle is the case where both are equal.
+
+?? $\int\frac{1}{x^2\sqrt{x^2+25}}\,dx$: why is $x=5\tan\theta$ better here than $u=x^2+25$?
+=> $du=2x\,dx$ needs an $x$ on top. There is an $x^2$ below. After dividing you would have to replace $x^3$, and the root comes back.
+
+## Step 12. Questions that come up
+
+**“How do I know which angle is $\theta$?”** You choose it. The substitution fixes it. $x=a\sin\theta$ means: $x$ lies opposite, $a$ is the hypotenuse. Draw the triangle **after** you have written the substitution, not before.
+
+**“May I use $x=a\cos\theta$ instead of the sine?”** Yes. Then $dx=-a\sin\theta\,d\theta$, and a minus appears. At the end you get $-\arccos\frac xa$ instead of $\arcsin\frac xa$. They differ only by the constant $\frac\pi2$, because the two angles in the triangle add up to $\frac\pi2$. The sine saves a sign, so almost everybody takes it.
+
+**“Do I need the negative $x$?”** In an exercise with letters you may think of positive $x$ and an angle between 0 and $\frac\pi2$. For the sine and the tangent the result is also right for negative $x$. For the secant one must be more careful, but the practice set doesn't ask for it.
+
+**“What do I do with $\int\sec\theta\,d\theta$?”** For example $\int\frac{1}{\sqrt{x^2+9}}\,dx$ leads to it. From lesson 3: $\ln|\sec\theta+\tan\theta|+C$. With the triangle: $\ln\left|\frac{\sqrt{x^2+9}}{3}+\frac x3\right|+C$. You can write it shorter as $\ln\left(\sqrt{x^2+9}+x\right)+C$, because $-\ln3$ is only a constant.
+
+**“How do I check such a long result?”** Not with the full derivative, that is a lot of work. Put in numbers. For $\int_0^3\sqrt{9-x^2}\,dx$ a picture gives the area. For others compare the slope of the answer between two close places with the function. If $F(1.01)-F(0.99)$ divided by 0.02 is close to $f(1)$, the result is almost certainly right.
+
+**“Where do the mistakes happen?”** Almost never in the integration. They happen in the replacing. Look at this list when your answer is not among the choices:
+
+| Place | Typical slip |
+| --- | --- |
+| $a$ | $x=16\sin\theta$ for $16-x^2$, instead of 4 |
+| $dx$ | forgotten, or written without $a$ |
+| power $\frac32$ | $a^3$ not calculated |
+| triangle | opposite and adjacent exchanged |
+| bounds | degrees, or the old bounds kept |
+
+?? Which $a$ belongs to $\sqrt{7-x^2}$, and what is $dx$?
+=> $a=\sqrt7$, and $dx=\sqrt7\cos\theta\,d\theta$
+
+## Step 13. The practice set
+
+**Trigonometric substitution** has five types.
+
+1. **The whole integral.** Step 3. Among the wrong answers are one that stops at $\cot\theta$, one with an upside down fraction, and one with $\frac5x$ in the arcsine.
+
+2. **Which substitution?** Step 4. Look at the signs and for the root of the number. For $\sqrt{x^2+36}$ it is $x=6\tan\theta$.
+
+3. **A triangle is given.** Which equation is wrong? Write all three sides on it. The third side comes from Pythagoras. Then check **every** equation with the finger on $\theta$. *Example:* a triangle with hypotenuse 6 and adjacent side $x$. Then $\cos\theta=\frac x6$, the opposite side is $\sqrt{36-x^2}$, and $\tan\theta=\frac{\sqrt{36-x^2}}{x}$. Here $x$ is the **adjacent** side, so $x=6\sin\theta$ would be wrong. Never trust the usual picture. Look at the one you have.
+
+4. **A substitution is given, no picture.** Draw the triangle yourself. *Example:* $x=4\csc\theta$, so $\sin\theta=\frac4x$: opposite 4, hypotenuse $x$, adjacent $\sqrt{x^2-16}$. Then $\cos\theta=\frac{\sqrt{x^2-16}}{x}$ and $\cot\theta=\frac{\sqrt{x^2-16}}{4}$ are true. $\theta=\arcsin\frac x4$ is false: it is upside down. Often several are true. Don't stop at the first.
+
+5. **Only the new integral.** Step 8. Watch the three places: root, $dx$, bounds.
 
 ## Summary
 
-| Root | Hypotenuse | put |
-| --- | --- | --- |
-| $\sqrt{a^2-x^2}$ | $a$ | $x=a\sin\theta$ |
-| $\sqrt{a^2+x^2}$ | the root | $x=a\tan\theta$ |
-| $\sqrt{x^2-a^2}$ | $x$ | $x=a\sec\theta$ |
+| Root | Hypotenuse | put | $dx$ | root becomes |
+| --- | --- | --- | --- | --- |
+| $\sqrt{a^2-x^2}$ | $a$ | $x=a\sin\theta$ | $a\cos\theta\,d\theta$ | $a\cos\theta$ |
+| $\sqrt{a^2+x^2}$ | the root | $x=a\tan\theta$ | $a\sec^2\theta\,d\theta$ | $a\sec\theta$ |
+| $\sqrt{x^2-a^2}$ | $x$ | $x=a\sec\theta$ | $a\sec\theta\tan\theta\,d\theta$ | $a\tan\theta$ |
 
 Always three replacements: the root, $dx$, and the bounds (or the way back with the triangle).
 
@@ -191,7 +398,22 @@ Always three replacements: the root, $dx$, and the bounds (or the way back with 
 11. Find the mistake. “$\int\sqrt{25-x^2}\,dx=\int5\cos\theta\,d\theta=5\sin\theta=x+C$.”
 => $dx$ was not replaced. It is $\int5\cos\theta\cdot5\cos\theta\,d\theta=25\int\cos^2\theta\,d\theta$.
 
-12. **Mixed review (unit 2, lesson 2).** $\int\frac{1}{x^2-8x+25}\,dx$?
+12. Find the mistake. “$\int\frac{1}{\sqrt{x^2+9}}\,dx$: I put $x=3\sin\theta$, then the root is $3\cos\theta$.”
+=> $9\sin^2\theta+9$ is not $9\cos^2\theta$. For a plus take $x=3\tan\theta$.
+
+13. $\int\frac{1}{\sqrt{12-3x^2}}\,dx$?
+=> Root $=\sqrt3\sqrt{4-x^2}$, so $\frac{1}{\sqrt3}\arcsin\frac x2+C$
+
+14. Which way for each? (a) $\int\frac{x}{\sqrt{x^2+1}}\,dx$ (b) $\int\frac{1}{x^2\sqrt{x^2+1}}\,dx$
+=> (a) $u=x^2+1$, result $\sqrt{x^2+1}+C$. (b) $x=\tan\theta$, no $x$ in odd power on top.
+
+15. $\int_{-1}^{5}\sqrt{5+4x-x^2}\,dx$? Complete the square and think of a picture.
+=> $9-(x-2)^2$: half a circle with radius 3, from $-1$ to 5. So $\frac{9\pi}{2}$.
+
+16. **Mixed review (unit 2, lesson 2).** $\int\frac{1}{x^2-8x+25}\,dx$?
 => $(x-4)^2+9$, so $\frac13\arctan\frac{x-4}{3}+C$
+
+17. **Mixed review (unit 2, lesson 3).** $\int\sin^2\theta\cos^3\theta\,d\theta$?
+=> $\frac{\sin^3\theta}{3}-\frac{\sin^5\theta}{5}+C$
 
 **Ready for the practice set?** The exercise is **Trigonometric substitution**. If questions 4, 7, 9 and 10 went well, go ahead.

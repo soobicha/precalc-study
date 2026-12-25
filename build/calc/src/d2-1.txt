@@ -1,5 +1,6 @@
 Calculus 2, unit 2, lesson 1 from scratch: substitution, now as a habit
-Substitution is the chain rule backward. You know it from Calculus 1. In this pass you train three things that decide in practice: seeing the $u$ quickly, integrals where an $x$ is left over, and the picture behind the change of bounds.
+Substitution is the chain rule backward. You know it from Calculus 1. In this pass you train three things that decide in practice: seeing the $u$ quickly, integrals where an $x$ is left over, and the picture behind the change of bounds. The lesson is long, because substitution is the method you will use most often in this whole course. Take it in two or three sittings. Good places to stop are the ends of Step 4 and Step 7.
+
 
 The one idea behind the whole lesson: **look for an inside function whose derivative also stands there, up to a number. Call the inside $u$. The derivative and $dx$ together become $du$.**
 
@@ -23,7 +24,36 @@ The one idea behind the whole lesson: **look for an inside function whose deriva
 => (c) $\arctan u+C$. Calculus 1, lesson 3.6.
 => (d) From 0 to 9
 
-## Step 1. Find u
+
+## Step 1. The chain rule, once forward and once backward
+
+Take $w(x)=\sin(x^2)$. Outside is the sine, inside is $x^2$. The chain rule gives
+
+$$ \frac{d}{dx}\sin(x^2)=\cos(x^2)\cdot2x
+
+Derivative of the outside, at the inside, **times the derivative of the inside**. Now read the line from right to left:
+
+$$ \int\cos(x^2)\cdot2x\,dx=\sin(x^2)+C
+
+The integrand has a special form. There is an inside function, $x^2$, and next to it stands its derivative, $2x$. Every product of this form came from a chain rule, and you can undo it. That is all that substitution does. In general:
+
+$$ \int w'\left(u(x)\right)\cdot u'(x)\,dx=w\left(u(x)\right)+C
+
+Why the letter $u$? It makes the messy inside small. Write $u$ for $x^2$, and the integral becomes $\int\cos u\,du$, a line of the table.
+
+**What is $du$?** The derivative of $u=x^2$ is $\frac{du}{dx}=2x$. Multiply both sides by $dx$ and you get $du=2x\,dx$. Strictly, $\frac{du}{dx}$ is not a fraction but a limit of fractions. Yet this way of writing always leads to the right result, because the chain rule stands behind it. So read $du=2x\,dx$ like this: “the piece $2x\,dx$ in my integral may be replaced by $du$”.
+
+!! the simple guess is wrong. | $\int\cos(4x+1)\,dx$ is not $\sin(4x+1)+C$. Differentiate it: $4\cos(4x+1)$. There is a 4 too much. Whenever there is an inside function that is not just $x$, you need this lesson.
+
+?? Which integral do you get for free from $\frac{d}{dx}e^{x^3}=e^{x^3}\cdot3x^2$?
+=> $\int3x^2e^{x^3}\,dx=e^{x^3}+C$
+
+## Step 2. Find u
+
+This is the hardest step, and Khan Academy gives it two videos and a practice set of its own. Ask two questions:
+
+1. Which function sits **inside** another one: under a root, in an exponent, in a bracket with a power, in a sine, below a fraction line?
+2. Does its **derivative** stand there too, as a factor, up to a number?
 
 | Integral | $u$ | why |
 | --- | --- | --- |
@@ -32,12 +62,39 @@ The one idea behind the whole lesson: **look for an inside function whose deriva
 | $\int e^x\sqrt{e^x+2}\,dx$ | $e^x+2$ | $e^x$ stands there |
 | $\int\frac{\sin x}{\cos^4x}\,dx$ | $\cos x$ | $\sin x$ stands there, sign missing |
 
-In the first practice set the wrong answers are the outside function ($\cos(2x^4-1)$) or the derivative ($8x^3$). $u$ is the **inside**.
+Go through the second row slowly. $\frac{(\ln x)^3}{x}$ is a product in disguise: $(\ln x)^3\cdot\frac1x$. Inside the cube stands $\ln x$. Its derivative is $\frac1x$, and there it is. Dividing by $x$ is multiplying by $\frac1x$. Keep this in mind, because it hides often.
+
+**A function that shows nothing.** $\int\tan x\,dx$ has no inside at first sight. Rewrite it: $\tan x=\frac{\sin x}{\cos x}=\frac{1}{\cos x}\cdot\sin x$. Now $\cos x$ is the inside (it stands below the line), and its derivative is $-\sin x$. Only the sign is missing. Why not take $u=\sin x$? Its derivative $\cos x$ is there too, but we **divide** by it. It would have to be a factor.
+
+**Three wrong choices** that the first practice set offers again and again. For $\int8x^3\cos(2x^4-1)\,dx$:
+
+| Offered | why not |
+| --- | --- |
+| $u=\cos(2x^4-1)$ | the whole outside function with its content, not the inside |
+| $u=8x^3$ | that is the derivative, it becomes $du$ |
+| $u=\cos x$ | the name of the outside function |
+| $u=2x^4-1$ | **right**: the inside |
+
+With minus signs the search is the same. $\int(-10x^4-2)\sin(-2x^5-2x+7)\,dx$: the inside is $-2x^5-2x+7$, and its derivative is $-10x^4-2$. Exactly the factor in front.
+
+!! the derivative must be the outer one. | $\int x^2\cos(2x)\,dx$. “$2x$ is the derivative of $x^2$, so substitution works.” No. The **inside** is $2x$, and its derivative is 2. The factor $x^2$ is not the derivative of the inside. Substitution doesn't help here. This one belongs to lesson 4, integration by parts.
 
 ?? $\int(6x+5)\,e^{3x^2+5x}\,dx$. What is $u$?
 => $u=3x^2+5x$, and $du=(6x+5)\,dx$.
 
-## Step 2. Five lines, and a missing number
+## Step 3. Five lines, and a missing number
+
+First an example where everything is there. $\int\frac{5x^4}{(x^5+2)^3}\,dx$.
+
+1. $u=x^5+2$
+2. $\frac{du}{dx}=5x^4$, so $du=5x^4\,dx$
+3. $\int\frac{1}{u^3}\,du=\int u^{-3}\,du$
+4. $\frac{u^{-2}}{-2}=-\frac{1}{2u^2}$
+5. $-\frac{1}{2(x^5+2)^2}+C$
+
+In line 3 look at what happened: $5x^4\,dx$ on top became $du$. Nothing with $x$ is left. That is the test whether the substitution worked. **After line 3 there must be no $x$ any more.**
+
+Now one with a missing number:
 
 $$ \int x^2(x^3+4)^5\,dx
 
@@ -51,10 +108,61 @@ $$ \int x^2(x^3+4)^5\,dx
 
 !! put x back in. | The answer to an indefinite integral has the same letter as the question.
 
+@anim ud2l1_five | **Watch it move: the five lines.** | The integral of x²(x³ + 4)⁵: name u, find du, replace, integrate, put x back
+
+There are two ways to write the repair. Both are correct, choose one and stay with it.
+
+*Way A: multiply and divide.* $\int x^2(x^3+4)^5\,dx=\frac13\int3x^2(x^3+4)^5\,dx$. You put a 3 inside and a $\frac13$ in front. Together they are 1, so nothing changes. You may do this because a constant can be moved through the integral sign.
+
+*Way B: solve for the piece.* $du=3x^2\,dx$, so $x^2\,dx=\frac{du}{3}$. Replace.
+
+**The same with a root.** $\int\sqrt{5x+2}\,dx$. The inside is $5x+2$, its derivative is 5. There is no 5, so make one: $\frac15\int5\sqrt{5x+2}\,dx=\frac15\int u^{1/2}\,du=\frac15\cdot\frac23u^{3/2}=\frac{2}{15}(5x+2)^{3/2}+C$.
+
+**With fractions inside.** $\int x\sqrt{\frac14x^2+3}\,dx$. $u=\frac14x^2+3$, $du=\frac12x\,dx$, so $x\,dx=2\,du$. Then $2\int\sqrt u\,du=\frac43u^{3/2}=\frac43\left(\frac14x^2+3\right)^{3/2}+C$.
+
 ?? $\int\frac{4x}{(1+x^2)^3}\,dx$?
 => $u=1+x^2$, $4x\,dx=2\,du$: $\int2u^{-3}du=-u^{-2}=-\frac{1}{(1+x^2)^2}+C$
 
-## Step 3. The short way for straight lines
+@fig family | Four columns, one for each type: power, exponential, logarithm, sine. Each shows the integral with x, the same integral with u, and the result.
+
+## Step 4. The five big families
+
+Almost every substitution that you meet belongs to one of these. One example each, written out. Learn to recognize them by their look.
+
+**Powers and roots of something.** $\int(6x+1)\sqrt{3x^2+x}\,dx$. $u=3x^2+x$, $du=(6x+1)\,dx$. $\int u^{1/2}\,du=\frac23(3x^2+x)^{3/2}+C$.
+
+**$e$ to the something.** $\int(4x^3+2)\,e^{x^4+2x}\,dx$. $u=x^4+2x$, $du=(4x^3+2)\,dx$. $\int e^u\,du=e^{x^4+2x}+C$. And with a missing number: $\int e^{7x}\,dx=\frac17e^{7x}+C$.
+
+**The bottom of a fraction.** $\int\frac{6x^5}{x^6+3}\,dx$. $u=x^6+3$, $du=6x^5\,dx$. $\int\frac{du}{u}=\ln|u|=\ln(x^6+3)+C$. The top is the derivative of the bottom: then the result is the logarithm of the bottom. (No bars are needed, $x^6+3$ is always positive.)
+
+**Sine and cosine of something.** $\int x\sin(3x^2)\,dx$. $u=3x^2$, $x\,dx=\frac16\,du$. $\frac16\int\sin u\,du=-\frac16\cos(3x^2)+C$.
+
+**The logarithm next to $\frac1x$.** $\int\frac{8}{x\ln x}\,dx$. Take the 8 out and see the product: $8\int\frac{1}{\ln x}\cdot\frac1x\,dx$. $u=\ln x$, $du=\frac1x\,dx$. $8\int\frac{du}{u}=8\ln|u|=8\ln|\ln x|+C$. A logarithm of a logarithm. Here the bars matter: for $0<x<1$ the inner logarithm is negative.
+
+And the tangent from Step 2: $\int\tan x\,dx=-\int\frac{-\sin x}{\cos x}\,dx=-\int\frac{du}{u}=-\ln|\cos x|+C$. The two minus signs together are $+1$, so nothing was changed.
+
+!! bottom alone is a logarithm, bottom with a power is not. | $\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)+C$, but $\int\frac{2x}{(x^2+1)^2}\,dx=\int u^{-2}\,du=-\frac{1}{x^2+1}+C$.
+
+?? $\int\frac{3x^2+1}{(x^3+x)^4}\,dx$? And $\int\frac{3x^2+1}{x^3+x}\,dx$?
+=> $-\frac{1}{3(x^3+x)^3}+C$ and $\ln|x^3+x|+C$
+
+**Six more, with all lines.** Cover the solution, try it, then compare. If you get stuck, read only the first sentence.
+
+*One.* $\int\frac{x^2}{\sqrt{x^3+8}}\,dx$. Under the root stands $x^3+8$, and $x^2$ is its derivative up to a 3. With $u=x^3+8$ the piece $x^2\,dx$ becomes $\frac13\,du$. The root is below, so it is $u^{-1/2}$. $\frac13\int u^{-1/2}\,du=\frac13\cdot2u^{1/2}=\frac23\sqrt{x^3+8}+C$. Many people write a logarithm here, because there is a fraction. But a logarithm comes only from $\frac1u$, not from $\frac{1}{\sqrt u}$.
+
+*Two.* $\int\sin^3x\cos x\,dx$. Read $\sin^3x$ as $(\sin x)^3$. Then the inside is $\sin x$, and its derivative $\cos x$ stands next to it. $\int u^3\,du=\frac{\sin^4x}{4}+C$.
+
+*Three.* $\int\frac{e^{2x}}{e^{2x}+5}\,dx$. The bottom is $e^{2x}+5$ with the derivative $2e^{2x}$. The top is half of that. So $\frac12\ln(e^{2x}+5)+C$. The bottom is always positive, so no bars are needed.
+
+*Four.* $\int\frac{\sec^2(\ln x)}{x}\,dx$. Two functions are nested here. The innermost is $\ln x$, and $\frac1x$ is there. $\int\sec^2u\,du=\tan u=\tan(\ln x)+C$.
+
+*Five.* $\int(x+1)\cos(x^2+2x)\,dx$. The derivative of $x^2+2x$ is $2x+2=2(x+1)$. So $(x+1)\,dx=\frac12\,du$. Result: $\frac12\sin(x^2+2x)+C$. A factor can hide like this: $x+1$ and $2x+2$ look different, but one is only twice the other.
+
+*Six.* $\int\frac{(\arctan x)^2}{1+x^2}\,dx$. Do you see it? $\frac{1}{1+x^2}$ is the derivative of $\arctan x$. $\int u^2\,du=\frac{(\arctan x)^3}{3}+C$. The better you know the table of derivatives, the more of these you see.
+
+**Always check one of them by differentiating.** For the first: $\frac23\cdot\frac{1}{2\sqrt{x^3+8}}\cdot3x^2=\frac{x^2}{\sqrt{x^3+8}}$. The numbers $\frac23$, $\frac12$ and 3 give 1. This is the moment when you find a forgotten factor.
+
+## Step 5. The short way for straight lines
 
 If the inside is $ax+b$, the only effect is a division by $a$:
 
@@ -69,7 +177,17 @@ The picture tells you why: $\cos3x$ is the same curve, pressed together to a thi
 ?? $\int\frac{1}{4x+9}\,dx$?
 => $\frac14\ln|4x+9|+C$
 
-## Step 4. An x is left over
+More of them, to do in your head: $\int e^{-x}\,dx=-e^{-x}+C$ (here $a=-1$). $\int\sin\frac x2\,dx=-2\cos\frac x2+C$ ($a=\frac12$, and dividing by $\frac12$ is multiplying by 2). $\int(4-3x)^5\,dx=-\frac{(4-3x)^6}{18}+C$ ($a=-3$).
+
+!! only for straight lines. | $\int(x^2-5)^7\,dx$ is **not** $\frac{1}{2x}\cdot\frac{(x^2-5)^8}{8}$. You may divide by a number, never by something with $x$.
+
+**Another base.** $\int5^x\,dx$ is in your table since unit 1: $\frac{5^x}{\ln5}$. You can also get it with substitution. Every positive number is a power of $e$: $5=e^{\ln5}$. So $5^x=e^{x\ln5}$, a straight line in the exponent with $a=\ln5$. Divide by it: $\frac{1}{\ln5}e^{x\ln5}=\frac{5^x}{\ln5}+C$.
+
+Together with a real substitution: $\int\frac{3^{\ln x}}{x}\,dx$. $u=\ln x$, $du=\frac1x\,dx$. $\int3^u\,du=\frac{3^u}{\ln3}=\frac{3^{\ln x}}{\ln3}+C$. It looked terrible and took two lines.
+
+## Step 6. An x is left over
+
+Sometimes no derivative stands there, and you substitute anyway, just to make a bracket simple.
 
 $$ \int x\sqrt{x+2}\,dx
 
@@ -79,12 +197,27 @@ $$ \int(u-2)\sqrt u\,du=\int\left(u^{3/2}-2u^{1/2}\right)du=\frac25u^{5/2}-\frac
 
 With $u=x+2$ and $+C$ at the end.
 
+**The same trick against a large power.** $\int(x+5)(x-2)^6\,dx$. You could open $(x-2)^6$. That gives seven terms and many mistakes. Better:
+
+1. $u=x-2$, the bracket with the high power. $du=dx$.
+2. Something is left: $x+5$. Solve $u=x-2$ for $x$: $x=u+2$. So $x+5=u+7$.
+3. $\int(u+7)u^6\,du=\int\left(u^7+7u^6\right)du$. Now opening is easy.
+4. $\frac{u^8}{8}+u^7=\frac{(x-2)^8}{8}+(x-2)^7+C$
+
+Why not $u=x+5$? Then $x-2=u-7$ and you would have $(u-7)^6$. No progress. **Take the part for $u$ that is hard to open.** Finding it is sometimes trial and error. A choice that leads nowhere costs one line. Cross it out and take the next.
+
 **A hidden square.** $\int\frac{e^x}{1+e^{2x}}\,dx$: here $u=e^x$, because $e^{2x}=u^2$. It becomes $\int\frac{1}{1+u^2}\,du=\arctan(e^x)+C$. The tempting $u=1+e^{2x}$ fails: its derivative is $2e^{2x}$, not $e^x$.
 
 ?? $\int\frac{x}{\sqrt{1-x^4}}\,dx$?
 => $u=x^2$: $\frac12\int\frac{1}{\sqrt{1-u^2}}du=\frac12\arcsin(x^2)+C$
 
-## Step 5. With bounds
+This hidden square is a favorite of the second practice set. Four answers are offered: $\ln(1+e^{2x})$, $\ln(1+e^x)$, $\arcsin(e^x)$, $\arctan(e^x)$. Two seconds of differentiating the last one, $\frac{1}{1+(e^x)^2}\cdot e^x$, and you know.
+
+**How to see it before you start.** Count the powers. If the factor in front has exactly one power less than the inside, a normal substitution works: $x^3$ next to $x^4+1$, or $x$ next to $x^2-5$. If the inside is a straight line and something with $x$ stands in front, solve for $x$. If the factor in front has the wrong power, as in $x^2\sqrt{x^2+1}$, substitution alone is not enough. Then there are other methods: parts in lesson 4, trig substitution in lesson 5.
+
+**A quotient with a line below.** $\int\frac{3x-1}{(x+2)^2}\,dx$. $u=x+2$, $x=u-2$, so $3x-1=3u-7$. $\int\frac{3u-7}{u^2}\,du=\int\left(\frac3u-7u^{-2}\right)du=3\ln|u|+\frac7u=3\ln|x+2|+\frac{7}{x+2}+C$. By moving everything by 2, the bracket below became a single letter, and then you could split the fraction.
+
+## Step 7. With bounds, way one: translate them
 
 Bounds are $x$-values. Translate them into $u$-values. Then you never go back to $x$.
 
@@ -92,27 +225,102 @@ $$ \int_0^{1}\frac{8x}{(1+x^2)^3}\,dx=\int_1^{2}4u^{-3}\,du=\left[-\frac{2}{u^2}
 
 @anim ud2l1_strips | **Watch it move: equal strips become unequal strips.** | Four strips under 2x·e^(−x²/2) move one by one to the u-axis; they get wider and lower but keep their area, together 1.73
 
+**Go through it line by line.** $\int_1^{3}2x(x^2-2)^3\,dx$.
+
+1. $u=x^2-2$, $du=2x\,dx$.
+2. Lower bound: $x=1$ gives $u=1-2=-1$.
+3. Upper bound: $x=3$ gives $u=9-2=7$.
+4. $\int_{-1}^{7}u^3\,du=\left[\frac{u^4}{4}\right]_{-1}^{7}=\frac{2401}{4}-\frac14=600$.
+
+You never return to $x$. The new integral is a complete problem in $u$, with its own function, its own bounds and the same value.
+
+**Why must the bounds change?** The picture tells it.
+
 In {strips} $u=x^2$. A strip at $x$ is stretched by the factor $2x$ and gets lower by the same factor. So each area stays, and also the total.
 
 !! the old bounds with the new letter. | $\int_0^1\ldots$ with $u$ inside is wrong here. At $x=0$ is $u=1$, at $x=1$ is $u=2$. Write the two small lines down every time.
 
+**With a number to repair.** $\int_1^{2}12x^2(x^3-3)^2\,dx$. $u=x^3-3$, $du=3x^2\,dx$, and $12x^2\,dx=4\,du$. Bounds: $1-3=-2$ and $8-3=5$. $4\int_{-2}^{5}u^2\,du=\frac43\left(125+8\right)=\frac{532}{3}$. Two places where people lose the point: they forget the 4, or they keep 1 and 2.
+
+**Bounds can turn around.** $\int_0^{1/6}\frac{9x}{\sqrt{1-9x^2}}\,dx$. $u=1-9x^2$, $du=-18x\,dx$, so $9x\,dx=-\frac12\,du$. Bounds: 0 gives 1, $\frac16$ gives $1-\frac14=\frac34$. The lower bound is now larger than the upper one. That is fine: $-\frac12\int_1^{3/4}u^{-1/2}\,du=\left[-\sqrt u\right]_1^{3/4}=1-\frac{\sqrt3}{2}\approx0.134$.
+
 ?? $\int_0^2xe^{x^2}\,dx$?
 => $\frac12\int_0^4e^u\,du=\frac{e^4-1}{2}\approx26.8$
 
-## Step 6. Twice in a row
+## Step 8. With bounds, way two: go back to x
 
-$\int\frac{\cos(5x)}{e^{\sin(5x)}}\,dx$. You may go in small steps: first $u=5x$, then $w=\sin u$. Or in one: $u=\sin(5x)$, $du=5\cos(5x)\,dx$.
+You can also find the antiderivative first, with $x$ in it, and then use the old bounds.
 
-$$ \frac15\int e^{-u}\,du=-\frac15e^{-\sin(5x)}+C
+$\int_1^{3}2x(x^2-2)^3\,dx$ again. Without bounds: $\int u^3\,du=\frac{u^4}{4}=\frac{(x^2-2)^4}{4}$. Now the bounds for $x$: $\frac{(9-2)^4}{4}-\frac{(1-2)^4}{4}=\frac{2401-1}{4}=600$. The same.
+
+| | way one | way two |
+| --- | --- | --- |
+| after $u=\ldots$ | translate the bounds | leave the bounds away |
+| go back to $x$? | no | yes |
+| good when | the $u$-bounds are simple | you need the antiderivative anyway |
+
+What you must not do is mix them: the old bounds together with $u$. If you want to keep the old bounds for a while, write $x=1$ and $x=3$ at the bracket, so that you see what they mean.
+
+@fig bounds | Left the curve 2x(x² + 1) over x from 1 to 2, area 10.5. Right the line u: from u = 1 to 2 the area is only 1.5, from u = 2 to 5 it is 10.5.
+
+{bounds} shows a smaller version, $\int_1^22x(x^2+1)\,dx$, which becomes $\int u\,du$. From $u=1$ to 2 the area would be 1.5. From $u=2$ to 5 it is 10.5. Only the second is equal to the area on the left.
+
+**An exponential with another base.** $\int_0^1x\,3^{x^2}\,dx$. $u=x^2$, $x\,dx=\frac12\,du$, bounds 0 and 1. $\frac12\int_0^13^u\,du=\frac{1}{2\ln3}\left(3-1\right)=\frac{1}{\ln3}\approx0.91$. Don't forget the lower bound: $3^0=1$, not 0.
+
+**What the areas say.** Look at the same thing as a story about two pictures. On the left you have a curve over the $x$-axis. On the right a different curve over the $u$-axis. The substitution takes every place $x$ to a new place $u$. A thin strip with the width $dx$ is carried to a strip with the width $du=u'(x)\,dx$. If $u'(x)=4$, the strip becomes four times as wide. The new curve is then four times lower at this place, because the factor $u'(x)$ was removed from the function. Wider by 4, lower by 4: the area stays the same. This is true for every strip, so it is true for the whole area. But of course the region now lies somewhere else on the axis. That is why the bounds have to move with it. If you left the bounds where they were, you would look at a different piece of the new curve.
+
+**Another complete example.** $\int_{0}^{4}\frac{x}{\sqrt{x^2+9}}\,dx$. $u=x^2+9$. $x\,dx=\frac12\,du$. For $x=0$, $u=9$. For $x=4$, $u=25$. $\frac12\int_9^{25}u^{-1/2}\,du=\left[\sqrt u\right]_9^{25}=5-3=2$. The bounds were chosen kindly here. In the exercises they often are: if your $u$-bounds are ugly numbers, look once more at your $u$.
+
+?? $\int_0^{\pi/2}\cos x\,(\sin x)^4\,dx$ in both ways?
+=> Way one: $u$ from 0 to 1, $\int_0^1u^4\,du=\frac15$. Way two: $\left[\frac{\sin^5x}{5}\right]_0^{\pi/2}=\frac15$.
+
+## Step 9. Twice in a row
+
+$\int\frac{\cos(5x)}{e^{\sin(5x)}}\,dx$. You may go in small steps.
+
+1. First $u=\sin(5x)$. Then $du=5\cos(5x)\,dx$, so $\cos(5x)\,dx=\frac15\,du$. The integral is $\frac15\int\frac{1}{e^u}\,du=\frac15\int e^{-u}\,du$.
+2. The exponent is $-u$, not $u$. Second substitution: $w=-u$, $dw=-du$. The integral is $-\frac15\int e^w\,dw=-\frac15e^w$.
+3. Back, in the reverse order: $w=-u$ gives $-\frac15e^{-u}$, and $u=\sin(5x)$ gives
+
+$$ -\frac15e^{-\sin(5x)}+C
+
+Or in one step, if you see it at the start: write the fraction as $\cos(5x)\,e^{-\sin(5x)}$ and take $u=-\sin(5x)$. Then $du=-5\cos(5x)\,dx$, and you have $-\frac15\int e^u\,du$. Shorter. But the long way is not wrong. A first substitution that makes the integral simpler is always a good one, even if it doesn't finish the work.
 
 @anim ud2l1_two | **Watch it move: two substitutions peel the function.** | cos(5x)/e^(sin 5x) turns into cos u over e^(sin u) and then into e^(−w), a table integral
 
 ?? $\int\sin^2(3x)\cos(3x)\,dx$?
 => $u=\sin(3x)$: $\frac13\cdot\frac{u^3}{3}=\frac{\sin^3(3x)}{9}+C$
 
-## Step 7. The practice sets
+## Step 10. Questions that come up
 
-**Defining $u$**: only name the inside. **Indefinite integrals**: one part is multiple choice (differentiate the answers), in the other you type. **Definite integrals**: translate the bounds and give a number.
+**“How do I know that substitution is the right method?”** You don't know it, you try. Take the most inner function, differentiate it, and look whether it is there. That takes ten seconds. If it isn't there, try the next inner function. After two or three attempts go to another method.
+
+**“May I choose $u=x$?”** You may, but nothing happens. The point of $u$ is that it swallows something messy.
+
+**“Can there be several right choices?”** Yes. For $\int\sin x\cos x\,dx$ you can take $u=\sin x$ and get $\frac{\sin^2x}{2}+C$, or $u=\cos x$ and get $-\frac{\cos^2x}{2}+C$. These look different. But $\sin^2x=1-\cos^2x$, so they differ only by the constant $\frac12$. Both are right. If your answer looks different from the answer of the exercise, don't cross it out at once. Differentiate it.
+
+**“What happens to the $dx$?”** It is part of the integrand like every other factor, and it must be replaced too. That is the most common reason for a wrong number. For $u=5x+2$ you may not write $\int\sqrt u\,du$. $dx$ is $\frac15\,du$.
+
+**“Why is there a $+C$ and not a $5C$ or $\frac13C$?”** A constant times a number is again just a constant. You add it once at the very end.
+
+**“Do I have to write all five lines?”** At the beginning, yes. After twenty exercises you see $\int e^{7x}\,dx$ and write $\frac17e^{7x}$. For the others go on writing at least two lines: $u=\ldots$ and $du=\ldots\,dx$.
+
+?? Somebody finds $\int2\sin x\cos x\,dx=\sin^2x+C$, somebody else $-\cos^2x+C$. Who is right?
+=> Both. The two differ by 1, because $\sin^2x-(-\cos^2x)=1$.
+
+## Step 11. The practice sets
+
+1. **Defining $u$**: only name the inside. The question often begins with a name: “How should somebody define $u$?” You don't integrate anything.
+2. **Indefinite integrals**: one type is multiple choice. Then the wrong answers show the typical slips: the number was not divided (power 11, but 22 below), the exponent went down instead of up, a logarithm instead of an arctangent. Differentiate. In the other type you type the result.
+3. **Definite integrals**: translate the bounds and give a number. Exact answers are asked, such as $\frac29$ or $1-\frac{\sqrt3}{2}$.
+
+| Slip | How to notice it |
+| --- | --- |
+| $du$ without $dx$ | $du=6x^2$ can't stand in an integral, it needs its $dx$ |
+| number forgotten | differentiate the answer: does the factor fit? |
+| $x$ and $u$ in one integral | you are not finished with replacing |
+| answer still in $u$ | the question had an $x$ |
+| old bounds with $u$ | write “$x=$” or “$u=$” next to every bound |
 
 ## Summary
 
@@ -123,6 +331,8 @@ $$ \frac15\int e^{-u}\,du=-\frac15e^{-\sin(5x)}+C
 | $\frac1x$ next to $\ln x$ | $\ln x$ |
 | $e^x$ next to $e^{2x}$ | $e^x$ |
 | $x$ left over | solve $u=\ldots$ for $x$ |
+| $a^{\text{something}}$ | write $a=e^{\ln a}$, or divide by $\ln a$ |
+| bounds | translate them, or go back to $x$ |
 
 ## Check yourself
 
@@ -159,7 +369,25 @@ $$ \frac15\int e^{-u}\,du=-\frac15e^{-\sin(5x)}+C
 11. Find the mistake. “$\int_0^3 2x(x^2+1)^2dx=\int_0^3u^2du=9$.”
 => The bounds are not translated: $\int_1^{10}u^2du=333$.
 
-12. **Mixed review (unit 1, lesson 12).** $\int_0^{\pi/6}\cos(3x)\,dx$?
+12. Somebody wants to find $\int(12x^2-4)\sin(4x^3-4x)\,dx$. How should they define $u$? What is $du$?
+=> $u=4x^3-4x$, $du=(12x^2-4)\,dx$. The result is $-\cos(4x^3-4x)+C$.
+
+13. $\int(x-1)(x+1)^5\,dx$?
+=> $u=x+1$, $x-1=u-2$: $\int(u^6-2u^5)\,du=\frac{(x+1)^7}{7}-\frac{(x+1)^6}{3}+C$
+
+14. $\int_0^1\frac{x^3}{(1+x^4)^2}\,dx$?
+=> $u$ from 1 to 2, $x^3\,dx=\frac14\,du$: $\frac14\left[-\frac1u\right]_1^2=\frac18$
+
+15. $\int\frac{e^{\sqrt x}}{\sqrt x}\,dx$?
+=> $u=\sqrt x$, $du=\frac{1}{2\sqrt x}\,dx$: $2e^{\sqrt x}+C$
+
+16. $\int2^{5x}\,dx$?
+=> $\frac{2^{5x}}{5\ln2}+C$
+
+17. $\int\frac{x}{1+x^4}\,dx$? There is a hidden square.
+=> $u=x^2$: $\frac12\arctan(x^2)+C$
+
+18. **Mixed review (unit 1, lesson 12).** $\int_0^{\pi/6}\cos(3x)\,dx$?
 => $\left[\frac13\sin3x\right]_0^{\pi/6}=\frac13$
 
 **Ready for the practice sets?** There are three on substitution. If questions 3, 7 and 8 went well, go ahead.

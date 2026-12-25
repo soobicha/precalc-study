@@ -1,0 +1,71 @@
+@d2-1
+read: every word, 2026-12-25
+V1 Introducing 𝘶-substitution = S1 inside function next to its derivative; S3 five lines replaced; S1 write $du$ multiply both sides by $dx$
+V2 Using 𝘶-substitution: multiplying by a constant = S3 missing number multiply and divide; S3 constant moved through the integral; S3 root inside
+V3 Using 𝘶-substitution: defining 𝘶 = S2 inside function derivative factor; S1 chain rule backward
+V4 Using 𝘶-substitution: defining 𝘶 (more examples) = S2 dividing by $x$ hides; S2 rewrite below the line only the sign missing
+P1 𝘶-substitution = S1 simple guess wrong; S2 wrong choices offered; S3 missing number; S2 derivative of the inside not the factor; S1 what is $du$
+P2 𝘶-substitution: defining 𝘶 = S2 first practice set offers; Q13 should they define
+V5 Using 𝘶-substitution: rational function = S4 bottom of a fraction logarithm; S4 bars
+V6 Using 𝘶-substitution: logarithmic function = S4 logarithm next to; S4 product take out; S4 bars matter
+P3 𝘶-substitution warmup = S4 sine of something; S3 five lines; S5 straight lines exponent; S3 fractions inside
+P4 𝘶-substitution: indefinite integrals = S6 hidden square favorite; S10 exponent multiple choice; S4 number missing
+V7 Using 𝘶-substitution: definite integrals = S7 translate bounds; S8 antiderivative first old bounds
+P5 𝘶-substitution with definite integrals = S7 translated bounds line by line; S7 why must bounds change; S8 mix old bounds; S7 number to repair
+P6 𝘶-substitution: definite integrals = S7 bounds
+V8 Using 𝘶-substitution: definite integral of exponential function = S8 exponential another base; S5 every positive number is a power; S8 lower bound
+V9 𝘶-substitution: special application = S6 against a large power bracket; S6 solve for $x$; S6 trial and error
+V10 𝘶-substitution: double substitution = S9 small steps second substitution; S9 back in reverse order; S9 one step
+V11 𝘶-substitution: challenging application = S5 another base real substitution; S5 power of $e$; S2 product in disguise
+
+@d2-2
+read: every word, 2026-12-25
+V1 Integrating using long division = S1 same degree divide; S1 rest logarithm substitution; S1 cleaning sign divided by $-2$ on top and below
+P1 Integration using long division = S1 line over line; S2 higher powers rest
+V2 Integrating using completing the square and the derivative of arctan(x) = S3 square half add and subtract; S4 make a 1 substitute; S4 leading number take out
+P2 Integration using completing the square = S4 pattern $\frac1a$; S4 leading number; S5 root minus arcsin
+
+@d2-3
+read: every word, 2026-12-25
+V1 Integral of cos^3(x) = S1 circle trades two sines for cosines; S1 obvious way fails; S2 odd power split one factor off; S2 multiply out first reverse chain rule
+V2 Integral of sin^2(x) cos^3(x) = S3 which one is odd; S3 even power becomes a power of $u$; S2 bracket next to derivative
+V3 Integral of sin^4(x) = S4 double angle; S5 square of a square; S5 halve once more; S5 integrate every term inside number
+P1 Integration using trigonometric identities = S10 odd power alone; S10 square with bounds; S10 tangent; S6 tangent mixed with cosine; S6 cube
+
+@d2-4
+read: every word, 2026-12-25
+V1 Introduction to trigonometric substitution = S1 difference perfect square; S1 side of the triangle; S2 simplest everything cancels; S1 every $x$ allowed angles between; S2 answer about $x$ not $\theta$
+V2 Substitution with  x=sin(theta) = S2 number in front take the 2 out; S1 absolute value bars; S2 constant in front
+V3 More trig sub practice = S2 number that is no square; S2 roots of fractions cancel; S2 what must become $\sin^2\theta$
+V4 Trig and u substitution together (part 1) = S9 first substitution $x^3$; S9 second substitution odd sine aside; S9 numbers
+V5 Trig and u substitution together (part 2) = S9 back in two steps last first; S3 back without a triangle identities; S3 triangle read off
+V6 Trig substitution with tangent = S5 tangent $\frac17\arctan$; S4 where does $1+\tan^2\theta$ come from; S5 patterns with and without a root
+V7 More trig substitution with tangent = S5 rule from lesson 2; S4 quotient rule; S4 write the 1 as
+V8 Long trig sub problem = S10 complete the square; S10 long example half circle; S7 double angle; S7 $\sin2\theta$ is not $2\sin\theta$; S10 back; S10 moved to the right
+P1 Trigonometric substitution = S13 whole integral stops upside down; S13 which substitution signs; S13 triangle is given which equation is wrong; S13 no picture draw several true; S8 only the new integral bounds
+
+@d2-5
+read: every word, 2026-12-25
+V1 Integrating by parts intro = S1 product rule integrate both sides; S1 move one integral subtracting
+V2 Integrating by parts: ∫x⋅cos(x)dx = S2 choose first example table; S2 other way harder; S3 simpler differentiate; S2 minus a minus
+V3 Integrating by parts: ∫ln(x)dx = S4 alone every function is itself times 1; S4 check
+V4 Integrating by  parts: ∫x²⋅𝑒ˣdx = S5 round lowers the power; S5 constant waits in front; S5 parentheses; S3 simpler
+V5 Integrating by parts: ∫𝑒ˣ⋅cos(x)dx = S6 comes back both sides; S6 neither factor simpler; S6 solve an equation; S6 divide by 2
+P1 Integration by parts = S12 trig a sign changed; S3 number inside factor twice; S12 differentiate
+V6 Integrating by parts: definite integrals = S7 with bounds bracket upper minus lower; S7 lower bound; S2 constant cancels
+P2 Integration by parts: definite integrals = S7 logarithm bounds 1 and $e$; S12 exact values; S12 sign of the whole answer
+P3 Integration by parts challenge = S6 $e^x\sin x$; S4 square of the logarithm; S5 inside number $\pi$ below
+P4 Integration by parts review = S1 short long letters; S3 minus inside; S7 minus lower bound; S4 with a power
+
+@d2-6
+read: every word, 2026-12-25
+V1 Integrating with partial fractions = S1 derivative of the bottom not; S1 can be factored; S1 tops plain numbers degree; S1 common denominator; S3 compare two equations two unknowns; S4 derivative 2 missing on top; S4 logarithms in front
+P1 Integration with partial fractions = S10 choose the integral; S10 give $P$ and $Q$; S10 definite integral single logarithms; S5 difference of logarithms
+
+@d2-7
+read: every word, 2026-12-25
+V1 Introducing improper integrals = S1 stop at some number fence; S1 improper; S1 converges value
+V2 Determining if an improper integral diverges = S1 neighbor logarithm grows diverges; S2 border
+P1 Improper integrals = S10 interval unbounded power exponential; S10 function unbounded bottom; S3 minus exponential; S4 spike
+P2 Improper integrals review = S1 lower bound $-\infty$; S2 power $\frac{1}{x^3}$ area; S4 fence close to 0 from the right; S4 shifted spike cube root; S4 spike downward negative
+V3 Improper integral with two infinite bounds = S6 two limits cut anywhere; S6 arctangent slope of the ray; S6 pattern lesson 4; S6 left part right part

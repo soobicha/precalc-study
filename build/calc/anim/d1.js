@@ -248,3 +248,25 @@ A('ud1l10_terms', 300, [
   'One constant for all three. Finished.',
 ], L => { const X = [90, 230, 360], T = ['$6x^2$', '$-8x$', '$+5$'], U = ['$2x^3$', '$-4x^2$', '$+5x$'], C = [L.BLUE, L.RED, L.GREEN];
   return p => [L.t(20, L.Y0 + 40, 'function', { size: 16, c: L.MU, a: 'start' }), L.t(20, L.Y0 + 160, 'antiderivative', { size: 16, c: L.MU, a: 'start' }), ...T.map((s, i) => L.t(X[i] + 20, L.Y0 + 84, s, { size: 28, c: C[i], a: 'middle', b: Math.round(p) === i + 1 ? 1 : 0 })), ...U.map((s, i) => L.show(i + 1, p, [L.arr(X[i] + 20, L.Y0 + 100, X[i] + 20, L.Y0 + 176, C[i]), L.t(X[i] + 20, L.Y0 + 208, s, { size: 28, c: C[i], a: 'middle' })])), L.show(4, p, L.t(480, L.Y0 + 208, '$+C$', { size: 28, a: 'middle', b: 1 }))]; });
+A('ud1l13_mean', 330, [
+  'A wide strip from 1 to 3. Its mean height is taken at $c\\approx2.08$.',
+  'A thinner strip, from 1 to 2: $c\\approx1.53$.',
+  'From 1 to 1.4: $c\\approx1.21$.',
+  'From 1 to 1.1: $c\\approx1.05$. When $h\\to0$, $c$ is caught between $x$ and $x+h$ and goes to $x$.',
+], L => { const f = t => .3 * (t * t + 1), H = [2, 1, .4, .1], G = L.graph({ x: [0, 3.6], y: [0, 3.4], at: [40, 6, 370, 230], sx: 1, sy: 1, xl: 't' });
+  return p => { const i = Math.min(2, Math.floor(p)), h = L.lerp(H[i], H[i + 1], Math.min(1, p - i)), b = 1 + h, c = Math.sqrt((b * b * b - 1) / 3 / h), y = f(c); return [G.axes(), G.area(f, 1, b, L.BLUE, .3), G.f(f, L.TX, { a: 0, b: 3.2, w: 2.8 }), G.seg([1, 0], [1, y], L.ORANGE, 2.4), G.seg([b, 0], [b, y], L.ORANGE, 2.4), G.seg([1, y], [b, y], L.ORANGE, 2.8), G.seg([c, 0], [c, y], L.RED, 1.8), G.pt(c, y, L.RED), L.t(440, L.Y0 + 70, '$h=' + L.num(h, 2) + '$', { size: 20, c: L.BLUE }), L.t(440, L.Y0 + 104, '$c=' + L.num(c, 2) + '$', { size: 20, c: L.RED, b: 1 })]; }; });
+A('ud1l11_ring', 330, [
+  'Four functions on a circle. One step clockwise is a derivative.',
+  'From $\\sin x$ the derivative is $\\cos x$, then $-\\sin x$, then $-\\cos x$, then $\\sin x$ again.',
+  'Integrating goes back: from $\\sin x$ to $-\\cos x$.',
+  'From $\\cos x$ back to $\\sin x$. No minus.',
+  'From $-\\sin x$ back to $\\cos x$.',
+], L => { const T = ['$\\sin x$', '$\\cos x$', '$-\\sin x$', '$-\\cos x$'], P = [[280, 36], [440, 134], [280, 232], [120, 134]], Q = i => [P[i][0], L.Y0 + P[i][1]], ar = (i, j, c) => { const a = Q(i), b = Q(j), u = [b[0] - a[0], b[1] - a[1]]; return L.arr(a[0] + .3 * u[0], a[1] + .3 * u[1], a[0] + .72 * u[0], a[1] + .72 * u[1], c); };
+  return p => { const k = Math.round(p); return [...T.map((s, i) => L.t(P[i][0], Q(i)[1] + 8, s, { size: 25, a: 'middle', b: (k === 2 && (i === 0 || i === 3)) || (k === 3 && (i === 0 || i === 1)) || (k === 4 && (i === 1 || i === 2)) ? 1 : 0 })), k < 2 ? [0, 1, 2, 3].map(i => ar(i, (i + 1) % 4, L.BLUE)) : null, k === 2 ? ar(0, 3, L.GREEN) : null, k === 3 ? ar(1, 0, L.GREEN) : null, k === 4 ? ar(2, 1, L.GREEN) : null, L.t(280, L.Y0 + 140, k < 2 ? 'differentiate' : 'integrate', { size: 18, a: 'middle', c: k < 2 ? L.BLUE : L.GREEN })]; }; });
+A('ud1l12_piece', 330, [
+  'Two formulas, one integral. Cut at 0, where the formula changes.',
+  'Left of 0 the first formula is valid: the triangle has the area 2.',
+  'From 0 to $\\frac{\\pi}{2}$ the second formula: $+2$. The total is 4.',
+  'From $\\frac{\\pi}{2}$ to $\\pi$ the cosine is negative: $-2$. The total is 2.',
+], L => { const f = x => x < 0 ? x + 2 : 2 * Math.cos(x), G = L.graph({ x: [-2.4, 3.6], y: [-2.4, 2.6], at: [30, 6, 400, 240], sx: 1, sy: 1 }), W = [-2, 0, Math.PI / 2, Math.PI], S = [0, 2, 4, 2];
+  return p => { const i = Math.min(2, Math.floor(p)), x = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), k = Math.round(p); return [G.axes(), G.vl ? G.seg([0, -2.3], [0, 2.4], L.ORANGE, 2) : null, G.area(f, -2, Math.min(x, 0), L.GREEN, .3), x > 0 ? G.area(f, 0, Math.min(x, W[2]), L.BLUE, .3) : null, x > W[2] ? G.area(f, W[2], x, L.RED, .3) : null, G.f(f, L.TX, { a: -2, b: -0.001, w: 2.8 }), G.f(f, L.TX, { a: 0, b: Math.PI, w: 2.8 }), L.t(450, L.Y0 + 70, 'total', { size: 17, c: L.MU }), L.t(450, L.Y0 + 102, String(S[k]), { size: 28, b: 1 })]; }; });

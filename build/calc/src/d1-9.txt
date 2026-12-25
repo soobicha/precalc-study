@@ -48,6 +48,24 @@ You did not need $f$ at all. For the writing there is a short sign, the bracket 
 ?? $G(x)=\sqrt{2x+1}$ and $g=G'$. What is $\int_0^4g(x)\,dx$?
 => $\sqrt9-\sqrt1=2$
 
+**A complete exercise, slowly.** $F(x)=x^3-6x^2+5$ and $f=F'$. What is $\int_{-1}^{2}f(x)\,dx$?
+
+1. $F(2)=8-24+5=-11$.
+2. $F(-1)=-1-6+5=-2$. Careful: $(-1)^3=-1$, but $(-1)^2=+1$, so $-6\cdot1=-6$.
+3. $F(2)-F(-1)=-11-(-2)=-9$.
+
+Both values are negative and the result is negative too: $f(x)=3x^2-12x$ lies mostly below the axis there. The $+5$ came twice and cancelled. You could have left it out from the start.
+
+**With a fraction.** $F(x)=\frac{10}{x+1}$. $\int_1^4f(x)\,dx=\frac{10}{5}-\frac{10}{2}=2-5=-3$. $F$ falls from 5 to 2, so its change is $-3$.
+
+**Read a table.** The numbers of $F$ can also come from a table, and $f=F'$ again:
+
+| $x$ | 0 | 2 | 5 | 9 |
+| --- | --- | --- | --- | --- |
+| $F(x)$ | 4 | $-1$ | 6 | 3 |
+
+$\int_2^9f\,dx=3-(-1)=4$. $\int_0^5f\,dx=6-4=2$. $\int_5^5f\,dx=0$. And $\int_9^0f\,dx=F(0)-F(9)=4-3=1$: always the value at the **top** of the integral sign minus the value at the bottom, also when the top number is smaller.
+
 ## Step 2. Why it is true: subtract two areas
 
 Take the area function that starts at some fixed place $c$ to the left: $F(x)=\int_c^xf(t)\,dt$.
@@ -75,6 +93,8 @@ Some books number them the other way around. The condition is the same for both:
 
 !! first look for a hole. | $\int_{-1}^{1}\frac{1}{x^2}\,dx$: the antiderivative $-\frac1x$ gives $-1-1=-2$. A negative area under a positive curve? Impossible. The function isn't continuous at 0, so the theorem doesn't apply. More about this in lesson 13.
 
+**A test with an area you know.** Under $f(x)=2x$ from 1 to 3 there is a trapezoid with the heights 2 and 6 and the width 2. Its area is $\frac{2+6}{2}\cdot2=8$. With the theorem: $\left[x^2\right]_1^3=9-1=8$. Now with $F(x)=x^2+100$: $109-101=8$. And with the area function from $c=0$: $F(x)=\int_0^x2t\,dt=x^2$, so $F(3)=9$ is the triangle up to 3 and $F(1)=1$ is the triangle up to 1. $9-1$ is the trapezoid between them. Three ways, one number.
+
 ?? Why may you use $x^2+100$ instead of $x^2$ for $\int_1^3 2x\,dx$?
 => Both have the derivative $2x$. The 100 cancels: $(9+100)-(1+100)=8$.
 
@@ -101,6 +121,22 @@ This trick, where neighbors cancel, is called a **telescoping sum**. In unit 6 i
 
 $$ F(b)=F(a)+\int_a^bF'(x)\,dx
 
+**With numbers, step by step.** $F(x)=x^2$ from 1 to 3, in steps of 0.5:
+
+| from | to | climb of $F$ | slope at the left, $2x$ | strip: slope · 0.5 |
+| --- | --- | --- | --- | --- |
+| 1 | 1.5 | 1.25 | 2 | 1 |
+| 1.5 | 2 | 1.75 | 3 | 1.5 |
+| 2 | 2.5 | 2.25 | 4 | 2 |
+| 2.5 | 3 | 2.75 | 5 | 2.5 |
+| **sum** | | **8** | | **7** |
+
+The climbs add up to exactly 8, because all middle values cancel. The strips give 7, a left Riemann sum, a little too low. With steps of 0.05 the strips give 7.9, with steps of 0.005 they give 7.99. They come as close to 8 as you like. That is the theorem in numbers.
+
+@fig rate | Left a rate of change with a positive region of 12 and a negative region of 5. Right the amount, which starts at 20, climbs to 32 and falls to 27.
+
+{rate} shows the same as a story. A warehouse has 20 boxes. The rate at which boxes arrive is positive for four hours (area 12) and then negative for three hours (area 5). At the end there are $20+12-5=27$ boxes. The left picture alone can't tell you the 27. For that you need the start value. That is exactly the missing constant $C$.
+
 ?? A temperature is 18 degrees at noon. Its rate of change has the integral $-5$ from noon to 6 pm. Temperature at 6 pm?
 => $18-5=13$ degrees
 
@@ -115,6 +151,10 @@ $$ \int2x\,dx=x^2+C
 Read the sign as one word: “the antiderivatives of $2x$”. It is called the **indefinite integral**. Why the same long S as for areas? Because of the theorem of this lesson: antiderivatives are what you need for areas.
 
 In the **definite** integral the constant cancels: $(F(b)+C)-(F(a)+C)=F(b)-F(a)$. So there you leave it out.
+
+**Find the right member of the family.** Sometimes one value is known. $f'(x)=2x$ and $f(3)=4$. All candidates are $x^2+C$. Put in: $9+C=4$, so $C=-5$, and $f(x)=x^2-5$. One known point picks one curve out of the family.
+
+**Names for the parts.** In $\int2x\,dx$ the function $2x$ between the signs is called the **integrand**. The $dx$ names the variable. In $\int3t^2\,dt$ it is $t$, and the answer is $t^3+C$, with $t$. The letter in the answer is always the letter behind the $d$.
 
 @fig fam | Three curves x² + C one above the other. Between x = 1 and x = 2 each one climbs by the same amount, 3.
 
@@ -144,6 +184,8 @@ Differentiate the results one after the other:
 2. $4\sin(x-3)$ becomes $4\cos(x-3)\cdot1$. The third.
 3. $\sin(4x-3)$ becomes $\cos(4x-3)\cdot4$. The first.
 
+**Example with polynomials.** Functions: $5-12y^2$, $4y+5$, $12y^2+4y$. Results: $2y^2+5y+C$, $5y-4y^3+C$, $4y^3+2y^2+C$. Here you need not finish every derivative. Look for one thing that is special. Only the first and the third function have a square, so their results must have a cube. The first has a lone 5, so its result has $5y$. That fixes $5-12y^2\to5y-4y^3$. The third is $4y^3+2y^2$. What is left fits: $4y+5\to2y^2+5y$. Then differentiate all three once, as a check.
+
 **With logarithms.** The chain rule gives $\frac{d}{dy}\ln(u)=\frac{u'}{u}$. So for $\ln(5y^3+2)$ the top is $15y^2$ and the bottom $5y^3+2$. Whenever the top is exactly the derivative of the bottom, the result is the logarithm of the bottom.
 
 | Result | its derivative |
@@ -153,12 +195,27 @@ Differentiate the results one after the other:
 | $3\sin(x-1)+C$ | $3\cos(x-1)$ |
 | $2y-6y^4+C$ | $2-24y^3$ |
 
+**Example with logarithms.** Three integrals, for $y>0$: $\int\frac{6y}{3y^2+4}\,dy$, $\int\frac{3y^2+4}{y^3+4y}\,dy$, $\int\frac{8y}{4y^2+1}\,dy$. For each, look at the bottom and differentiate it: $3y^2+4\to6y$, $y^3+4y\to3y^2+4$, $4y^2+1\to8y$. Every time the top is exactly that. So the results are $\ln(3y^2+4)+C$, $\ln(y^3+4y)+C$ and $\ln(4y^2+1)+C$. The trap is an answer like $\ln(6y)+C$, the logarithm of the **top**. Its derivative is $\frac1y$, something else.
+
 !! the second and third line. | The 3 stands in both. In $3\cos(3x-1)$ it came from the inside. In $3\cos(x-1)$ it was always outside. Differentiate and you see it.
 
 ?? Which result fits $\int\frac{8x+1}{4x^2+x}\,dx$ (for $x>0$)?
 => $\ln(4x^2+x)+C$. The top is exactly the derivative of the bottom.
 
-## Step 6. The practice sets
+## Step 6. Which integral is meant?
+
+One sign, two meanings. Before every exercise look at the long S: are there numbers on it or not?
+
+- **Numbers on it.** The answer is a number. It can be negative or 0. No $+C$, no $x$ in the answer.
+- **No numbers.** The answer is a family of functions. There is an $x$ and a $+C$ in it. Asking “how large is it?” makes no sense.
+- **A variable on it**, like $\int_1^xf(t)\,dt$: the answer is **one** function, with the value 0 at 1. No $+C$ either. For $f(t)=2t$ it is $x^2-1$, exactly one member of the family $x^2+C$.
+
+Is every member of the family an area function? Not always. $x^2+3$ would need a start $c$ with $c^2+3=0$, and there is none. But every area function is a member of the family. This is enough for the theorem.
+
+?? What kind of answer do you expect: (i) $\int_0^3t^2\,dt$ (ii) $\int t^2\,dt$ (iii) $\int_0^xt^2\,dt$?
+=> (i) the number 9 (ii) the family $\frac{t^3}{3}+C$ (iii) the one function $\frac{x^3}{3}$
+
+## Step 7. The practice sets
 
 1. **The fundamental theorem of calculus and definite integrals**: $F$ is given, $f=F'$. Put in the bounds, subtract. The functions are polynomials, roots and similar. Only the arithmetic can go wrong.
 2. **Antiderivatives and indefinite integrals**: three functions, three results, sometimes with one result too many. Differentiate each result and compare. Watch where a factor stands: inside or outside.

@@ -1,0 +1,67 @@
+@d1-8
+read: every word, 2026-12-25
+V1 Understanding definite integrals with a negative value = S1 robot velocity positive right; S1 negative below the axis; S1 change of position; S1 mix sign changes inside
+V2 Finding definite integrals using area formulas = S2 half circle radius; S2 trapezoid below the axis; S2 triangle; S2 quarter circle
+P1 Finding definite integrals using area formulas = S2 line segments above the axis; S2 line segments below the axis; S2 half circle above; S2 half circle below
+V3 Evaluating a definite integral over a single point = S3 no width; S3 line segment covers no area
+V4 Integrating scaled version of function = S6 constant factor three times height; S6 rectangle three times the area
+V5 Switching bounds of definite integral = S5 width of each rectangle changes with a minus; S5 every term of the sum changes its sign
+V6 Integrating sums of functions = S6 strip on top keep their area; S6 integrate term by term; S6 rectangles pushed up
+V7 Working examples: Finding definite integrals using algebraic properties = S3 height no width; S5 turn bounds minus
+P2 Finding definite integrals using algebraic properties = S3 bounds first; S6 constant factor; S5 bounds turned minus; S6 sum with two graphs
+V8 Evaluating definite integrals on adjacent intervals = S4 pieces merge; S4 step function jumps; S4 cut useful function changes its rule
+V9 Working an example: Breaking up the integral's interval = S4 area function with cuts; S4 two areas cancel; S4 same value
+V10 Working an example: Merging definite integrals over adjacent intervals = S4 merge upper bound equals lower bound; S4 number disappeared no border
+P3 Definite integrals over adjacent intervals = S4 merge; S4 decompose; S4 half circle line segments; S7 regions cancel before you calculate
+V11 Evaluating functions defined by integrals: switched interval = S5 area function left of its start; S5 upper bound is the smaller number turn
+V12 Finding derivative with fundamental theorem of calculus: x is on lower bound = S8 lower bound turn first; S8 minus lose a strip
+V13 Finding derivative with fundamental theorem of calculus: x is on both bounds = S8 cut at a fixed place constant; S8 chain rule for the second; S8 turn the first
+V14 Functions defined by integrals: challenge problem = S9 start lower bound itself; S9 quarter circle gives back; S9 level part height step; S9 walk through the whole picture
+P4 Definite integrals properties review = S6 sum factor; S5 turn; S3 no width; S4 pieces fit together
+
+@d1-9
+read: every word, 2026-12-25
+V1 Exploring the fundamental theorem of calculus and definite integrals = S2 area function fixed place left; S2 whole area take the small one out; S2 antiderivative constant cancels; S2 continuous
+P1 The fundamental theorem of calculus and definite integrals = S1 upper bound in lower bound in subtract
+V2 Exploring antiderivatives and indefinite integrals = S4 derivative of a constant leaves no trace; S4 indefinite integral family; S4 long S
+P2 Antiderivatives and indefinite integrals = S5 match results differentiate polynomials; S5 inside outside match
+P3 Proof of fundamental theorem of calculus = S2 two parts of the theorem; S3 small climbs add up
+
+@d1-10
+read: every word, 2026-12-25
+V1 Determining the reverse power rule = S1 power rule backward; S1 exponent $n+1$ cancelled below; S2 negative exponents minus; S3 one constant enough
+P1 Reverse power rule = S1 single powers exponent up divide
+P2 Reverse power rule: negative and fractional powers = S1 forbidden negative exponents; S2 fraction reciprocal
+V2 Exploring indefinite integrals: sums and multiples = S3 properties sum factor differentiate both sides; S3 number outside variable inside
+P3 Reverse power rule: sums and multiples = S3 polynomial term by term; S3 fractions in coefficients
+V3 Rewriting before integrating = S4 bracket open; S4 fraction split; S4 root power; S4 algebra strongest method
+P4 Reverse power rule: rewriting before integrating = S4 bracket complete; S4 fraction split complete; S4 root complete
+V4 Rewriting before integrating: challenge problem = S5 long term by term; S5 root into power; S5 order
+P5 Reverse power rule review = S1 lone number; S3 polynomial; S4 fraction split; S2 fractional exponents
+
+@d1-11
+read: every word, 2026-12-25
+V1 Determining the indefinite integral of 1/x = S1 power rule gap logarithm; S2 bars where the functions live; S2 mirror image slopes; S2 both branches steep almost flat
+V2 Determining the indefinite integrals of sin(x), cos(x), and eˣ = S4 sine gets the minus; S3 $e^x$ own antiderivative; S4 variable letter behind the d
+P1 Indefinite integrals: eˣ and 1/x = S3 factor wrong answers differentiate
+P2 Indefinite integrals: sine and cosine = S4 sine minus; S4 cosine
+P3 Integrating trig functions = S5 $\sec$ $\tan$ pairs; S5 names cosecant sine; S5 secant cosine; S5 minus “co” functions
+P4 Common integrals review = S3 another base $a^x$ cancelled extra factor; S6 arcsine arctangent; S5 four pairs; S1 power rule
+
+@d1-12
+read: every word, 2026-12-25
+V1 Evaluating definite integrals: reverse power rule = S1 constant; S1 power negative lower bound; S1 bracket upper lower
+P1 Definite integrals: reverse power rule = S1 constant; S1 line; S1 polynomial; S2 negative exponents fraction
+V2 Evaluating definite integral of a rational function = S2 fraction split; S2 bounds wrong order larger number; S2 negative square positive
+V3 Evaluating definite integral of a radical function = S2 cube root negative bound; S2 root first
+V4 Evaluating definite integral of a trig function = S3 large angles full turns; S3 sine minus; S3 unit circle cosine coordinate
+V5 Evaluating definite integral involving a natural log function = S3 logarithms split; S3 two logarithms become one; S1 cancel leave out
+P2 Definite integrals: common functions = S2 fraction; S2 roots; S3 sine; S3 number e; S3 logarithms fraction
+V6 Evaluating definite integral of a piecewise function = S4 formula changes cut; S4 cosine factor inside divide by $\pi$
+V7 Evaluating definite integral of an absolute value function = S5 absolute value inside negative; S5 rewrite bars minus; S5 triangles
+P3 Definite integrals of piecewise functions = S4 line cosine; S5 absolute value; S4 root line; Q15 $6x^2+2x$; S4 $\frac1x$ for $x>1$
+
+@d1-13
+read: every word, 2026-12-25
+V1 Proving the fundamental theorem of calculus = S1 area under the curve slopes; S2 definition strip large small; S4 mean value theorem for integrals; S4 squeeze place caught; S1 every continuous function has an antiderivative
+V2 Proving the second part of fundamental theorem of calculus = S7 position end minus start; S7 velocity thin rectangle; S7 Riemann sum limit integral; S7 any antiderivative
