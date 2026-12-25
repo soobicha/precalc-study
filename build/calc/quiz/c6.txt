@@ -211,14 +211,14 @@ A $4x^5-3x^3+2x+C$
 = $20\cdot\dfrac{x^5}{5}-9\cdot\dfrac{x^3}{3}+2x+C$.
 ! D(4*x**5-3*x**3+2*x,20*x**4-9*x**2+2)
 ? A square
-$\displaystyle\int\left(x^2+3\right)^2dx$
-+ $\dfrac{x^5}{5}+2x^3+9x+C$
-- $\dfrac{(x^2+3)^3}{3}+C$
-- $\dfrac{x^5}{5}+9x+C$
-- $\dfrac{(x^2+3)^3}{6x}+C$
-* Multiply out first. A square of a sum has three terms.
-= $x^4+6x^2+9$. The third choice forgets the middle term.
-! D(x**5/5+2*x**3+9*x,(x**2+3)**2)
+$\displaystyle\int\left(x^2-4\right)^2dx$
++ $\dfrac{x^5}{5}-\dfrac{8x^3}{3}+16x+C$
+- $\dfrac{(x^2-4)^3}{3}+C$
+- $\dfrac{x^5}{5}+16x+C$
+- $\dfrac{(x^2-4)^3}{6x}+C$
+* Multiply out first. A square of a difference has three terms.
+= $x^4-8x^2+16$. The third choice forgets the middle term.
+! D(x**5/5-8*x**3/3+16*x,(x**2-4)**2)
 ? A fraction
 $\displaystyle\int\frac{6x^5-4x}{x^3}\,dx$
 + $2x^3+\dfrac4x+C$
@@ -369,23 +369,23 @@ $\displaystyle\int\frac{3x+2}{x-1}\,dx$
 = $3x+2=3(x-1)+5$, so $3+\dfrac{5}{x-1}$.
 ! eq(expand(3*(x-1)+5),3*x+2)
 ? Complete the square
-$\displaystyle\int\frac{1}{x^2-4x+29}\,dx$
-+ $\dfrac15\arctan\dfrac{x-2}{5}+C$
-- $\arctan\dfrac{x-2}{5}+C$
-- $\dfrac{1}{25}\arctan\dfrac{x-2}{5}+C$
-- $\ln\left|x^2-4x+29\right|+C$
-* $(x-2)^2+\ldots$
-= $(x-2)^2+25$, so $a=5$ and the factor is $\dfrac15$.
-! D(atan((x-2)/5)/5,1/(x**2-4*x+29))
+$\displaystyle\int\frac{1}{x^2+6x+58}\,dx$
++ $\dfrac17\arctan\dfrac{x+3}{7}+C$
+- $\arctan\dfrac{x+3}{7}+C$
+- $\dfrac{1}{49}\arctan\dfrac{x+3}{7}+C$
+- $\ln\left|x^2+6x+58\right|+C$
+* $(x+3)^2+\ldots$
+= $(x+3)^2+49$, so $a=7$ and the factor is $\dfrac17$.
+! D(atan((x+3)/7)/7,1/(x**2+6*x+58))
 ? An odd power
-$\displaystyle\int\sin^3x\cos^6x\,dx$
-+ $-\dfrac{\cos^7x}{7}+\dfrac{\cos^9x}{9}+C$
-- $\dfrac{\cos^7x}{7}-\dfrac{\cos^9x}{9}+C$
-- $\dfrac{\sin^4x\cos^7x}{28}+C$
+$\displaystyle\int\sin^3x\cos^8x\,dx$
++ $-\dfrac{\cos^9x}{9}+\dfrac{\cos^{11}x}{11}+C$
+- $\dfrac{\cos^9x}{9}-\dfrac{\cos^{11}x}{11}+C$
+- $\dfrac{\sin^4x\cos^9x}{36}+C$
 - $\dfrac{\sin^4x}{4}-\dfrac{\sin^6x}{6}+C$
 * The odd power is the $3$. Split off one $\sin x$.
-= $u=\cos x$: $-\displaystyle\int(1-u^2)u^6\,du=-\frac{u^7}{7}+\frac{u^9}{9}$.
-! D(-cos(x)**7/7+cos(x)**9/9,sin(x)**3*cos(x)**6)
+= $u=\cos x$: $-\displaystyle\int(1-u^2)u^8\,du=-\frac{u^9}{9}+\frac{u^{11}}{11}$.
+! D(-cos(x)**9/9+cos(x)**11/11,sin(x)**3*cos(x)**8)
 ? An even power
 $\displaystyle\int_0^{\pi/6}\sin^2(3x)\,dx$
 + $\dfrac{\pi}{12}$
@@ -541,8 +541,8 @@ $\displaystyle\int\frac{1}{\sqrt{-x^2+4x+12}}\,dx$
 = $-(x^2-4x)+12=-(x-2)^2+4+12$, so $a=4$. The arcsine has no factor in front.
 ! eq(expand(16-(x-2)**2),-x**2+4*x+12); D(asin((x-2)/4),1/sqrt(16-(x-2)**2))
 ? Powers of sine and cosine
-$\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$
-A 2/15
-* $u=\cos x$ goes from $1$ to $0$.
-= $\displaystyle\int_0^1(1-u^2)u^2\,du=\frac13-\frac15=\frac{2}{15}$.
-! I(sin(x)**3*cos(x)**2,0,pi/2,Rational(2,15))
+$\displaystyle\int_0^{\pi/2}\sin^4x\cos^3x\,dx$
+A 2/35
+* The odd power is the $3$. $u=\sin x$ goes from $0$ to $1$.
+= $\displaystyle\int_0^1u^4(1-u^2)\,du=\frac15-\frac17=\frac{2}{35}$.
+! I(sin(x)**4*cos(x)**3,0,pi/2,Rational(2,35))

@@ -29,5 +29,10 @@ for key in sys.argv[1:] or sorted(os.path.basename(f)[:-3] for f in glob.glob(H+
             if not st.strip() or st.strip()[0]=='#': continue
             try: exec(st.strip(),g)
             except Exception as e: bad+=1; print(key,'line',i,st.strip()[:110],'->',type(e).__name__,*[str(q)[:120] for q in e.args])
+    src=f'{H}/src/{key}.txt'
+    if os.path.exists(src):  # a rewrite can leave the old title or the old first paragraph above the new one
+        top=[_q for _q in open(src,encoding='utf8').read().split('\n') if _q.strip()][:5]
+        for _q,_r in zip(top,top[1:]):
+            if len(set(_q.split())&set(_r.split()))>.8*min(len(set(_q.split())),len(set(_r.split()))): bad+=1; print(key,"the opening says this twice:",_r[:90])
     print(key,N0[0],'checks')
 sys.exit(bad>0)

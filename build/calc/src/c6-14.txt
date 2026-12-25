@@ -250,7 +250,7 @@ Two factors come together: $\frac13$ from taking out, $\frac14$ from the arctang
 ?? $\int\frac{1}{2x^2+4x+34}\,dx$?
 => $2\left((x+1)^2+16\right)$. So $\frac12\cdot\frac14\arctan\frac{x+1}{4}+C=\frac18\arctan\frac{x+1}{4}+C$.
 
-!! Take it out of **all three** terms. | $3x^2-12x+60=3(x^2-4x+20)$. Whoever forgets the 60 gets $(x-2)^2+56$ and a wrong $a$.
+!! Take it out of all three terms. | $3x^2-12x+60=3(x^2-4x+20)$. Whoever forgets the 60 gets $(x-2)^2+56$ and a wrong $a$.
 
 ## Step 13. A line on top: split it
 

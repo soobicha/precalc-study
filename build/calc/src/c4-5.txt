@@ -1,6 +1,5 @@
 Calculus 1, unit 4, lesson 5 from scratch: solving related rates problems
 
-Calculus 1, unit 4, lesson 5 from scratch: solving related rates problems
 Now the complete problems: ladders, cars, a cone full of water, a shadow. They look very different, but every one is solved with the same six steps.
 
 The one idea behind the whole lesson: **draw, name, connect, differentiate, put in, answer. In this order, every time.**

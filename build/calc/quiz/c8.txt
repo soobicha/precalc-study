@@ -25,11 +25,11 @@ A 24
 * Height times width.
 = The width is $5-(-1)=6$, and $4\cdot6=24$.
 ? The whole way
-A point moves with the velocity $v(t)=3t^2-12$ meters per second, $0\le t\le3$. How many meters does it move in total?
-A 23
+A point moves with the velocity $v(t)=3t^2-27$ meters per second, $0\le t\le4$. How many meters does it move in total?
+A 64
 * Where is the velocity 0? Split there.
-= $v=0$ at $t=2$. From $0$ to $2$: $\left[t^3-12t\right]_0^2=-16$. From $2$ to $3$: $-9-(-16)=7$. Distance $16+7=23$. (The displacement is $-9$.)
-! I(3*x**2-12,0,2,-16); I(3*x**2-12,2,3,7); I(3*x**2-12,0,3,-9)
+= $v=0$ at $t=3$. From $0$ to $3$: $\left[t^3-27t\right]_0^3=-54$. From $3$ to $4$: $-44-(-54)=10$. Distance $54+10=64$. (The displacement is $-44$.)
+! I(3*x**2-27,0,3,-54); I(3*x**2-27,3,4,10); I(3*x**2-27,0,4,-44)
 ? Which expression?
 At $t=4$ a particle is $6$ meters to the left of the origin. Its velocity is $v(t)$. Which expression gives its position at $t=9$?
 + $-6+\displaystyle\int_4^9v(t)\,dt$
@@ -341,11 +341,11 @@ A $\pi$
 = $\int_0^\pi(\cos x+1)\,dx=\left[\sin x+x\right]_0^\pi=\pi$.
 ! I(cos(x)+1,0,pi,pi)
 ? Three crossings
-What is the whole area between $y=x^3$ and $y=16x$?
-A 128
+What is the whole area between $y=x^3$ and $y=25x$?
+A 312.5
 * Don't divide by $x$. There are three crossings.
-= They cross at $-4$, $0$ and $4$. $\int_0^4(16x-x^3)\,dx=128-64=64$, and the left piece is just as large.
-! root(x**3-16*x,-4,0,4); I(16*x-x**3,0,4,64)
+= They cross at $-5$, $0$ and $5$. $\int_0^5(25x-x^3)\,dx=312.5-156.25=156.25$, and the left piece is just as large.
+! root(x**3-25*x,-5,0,5); I(25*x-x**3,0,5,Rational(625,4))
 ? A constant height
 The base lies between $y=2x-x^2$ and the x-axis. The cross sections perpendicular to the x-axis are rectangles with the height $5$. What is the volume?
 + $\dfrac{20}{3}$
@@ -399,8 +399,8 @@ The region between $y=x^2$ and $y=4$ turns around the line $y=5$. Which integral
 * How far is $y=4$ from $y=5$?
 = $R=5-x^2$, $r=5-4=1$. Between the region and the axis there is a gap of $1$.
 ? With the calculator
-$v(t)=e^{\sin t}-1.5$ meters per second. What is the total distance from $t=0$ to $t=4$, with two decimals? (Radians, calculator.)
-A 2.64
+$v(t)=\ln(t+1)-1$ meters per second. What is the total distance from $t=0$ to $t=5$, with two decimals? (Calculator.)
+A 2.19
 * The absolute value belongs inside the integral.
-= `fnInt(abs(e^(sin(X))-1.5),X,0,4)`. The displacement is only about 0.80.
-! import mpmath as mp; v=lambda t:mp.exp(mp.sin(t))-1.5; p=mp.findroot(v,.4); q=mp.findroot(v,2.7); near(mp.quad(v,[p,q])-mp.quad(v,[0,p])-mp.quad(v,[q,4]),2.64,.005); near(mp.quad(v,[0,p,q,4]),0.80,.005)
+= `fnInt(abs(ln(X+1)-1),X,0,5)`. The displacement is only about 0.75.
+! import mpmath as mp; v=lambda t:mp.log(t+1)-1; p=mp.e-1; near(mp.quad(v,[p,5])-mp.quad(v,[0,p]),2.19,.005); near(mp.quad(v,[0,p,5]),0.75,.005)

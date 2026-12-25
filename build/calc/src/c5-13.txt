@@ -1,5 +1,4 @@
 Calculus 1, unit 5, lesson 13 from scratch: functions with a graphing calculator
-This lesson has only one practice set and no video. Its questions look like those you know, but the zeros can't be found by hand, for example $e^x=4x^2$. A graphing calculator finds them. **You** must know which zero you need and what it means.
 
 This lesson has only one practice set and no video. Its questions look like those you know, but the zeros can't be found by hand, for example $e^x=4x^2$. A graphing calculator finds them. **You** must know which zero you need and what it means. Because Khan Academy explains nothing here, this guide does it from the beginning: how to set up the machine, what it does when it “finds a zero”, which graph you are looking at, and what to read from it for each kind of question.
 

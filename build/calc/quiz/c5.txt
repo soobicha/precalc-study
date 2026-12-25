@@ -41,14 +41,14 @@ $f(x)=x^{4/3}-8x^{1/3}$ has the derivative $f'(x)=\dfrac{4(x-2)}{3x^{2/3}}$. Whi
 = $f'(2)=0$. At $0$ the bottom is $0$, and $f(0)=0$ exists. So both count. At $8$ the function itself is $0$, which says nothing.
 ! X=Symbol('X',positive=True); eq(diff(X**Rational(4,3)-8*X**Rational(1,3),X),4*(X-2)/(3*X**Rational(2,3)))
 ? Where does it fall?
-$f(x)=2x^3-3x^2-36x+5$. On which interval is $f$ decreasing?
-+ $[-2,3]$
-- $(-\infty,-2]$ and $[3,\infty)$
-- $[-3,2]$
-- $\left(-\infty,\tfrac12\right]$
-* $f'(x)=6x^2-6x-36$. Factor it.
-= $f'(x)=6(x-3)(x+2)$ is negative between $-2$ and $3$. The last choice is where $f$ is concave down.
-! D(2*x**3-3*x**2-36*x+5,6*(x-3)*(x+2)); S((x-3)*(x+2),[-3,0,4],'+-+')
+$f(x)=2x^3+3x^2-72x+5$. On which interval is $f$ decreasing?
++ $[-4,3]$
+- $(-\infty,-4]$ and $[3,\infty)$
+- $[-3,4]$
+- $\left(-\infty,-\tfrac12\right]$
+* $f'(x)=6x^2+6x-72$. Factor it.
+= $f'(x)=6(x+4)(x-3)$ is negative between $-4$ and $3$. The last choice is where $f$ is concave down.
+! D(2*x**3+3*x**2-72*x+5,6*(x+4)*(x-3)); S((x+4)*(x-3),[-5,0,4],'+-+'); eq(diff(2*x**3+3*x**2-72*x+5,x,2).subs(x,-Rational(1,2)),0)
 ? How many extrema?
 $f'(x)=x(x-4)^2$. What is true about $f$?
 + It has a relative minimum at $0$ and no other relative extremum.
@@ -112,11 +112,11 @@ $f''(x)=x^2(x-5)(x+1)$. At which $x$-values does $f$ have an inflection point?
 = At $0$ the factor $x^2$ only touches zero, and the sign stays negative. At $-1$ and $5$ the sign changes.
 ! S(x**2*(x-5)*(x+1),[-2,-0.5,2,6],'+--+')
 ? A logarithm
-$f(x)=\ln(x^2+4)$ has $f''(x)=\dfrac{2(4-x^2)}{(x^2+4)^2}$. How many inflection points does it have?
-A 2
-* The bottom is always positive. So only the top matters.
-= $4-x^2$ changes its sign at $-2$ and at $2$, and $f$ is defined there. Two inflection points.
-! eq(diff(log(x**2+4),x,2),2*(4-x**2)/(x**2+4)**2); S(4-x**2,[-3,0,3],'-+-')
+$f(x)=x^2+\ln x$ has $f''(x)=2-\dfrac{1}{x^2}$. How many inflection points does it have?
+A 1
+* $\ln x$ exists only for $x>0$. Look for a change of sign there.
+= $f''=0$ gives $x^2=\frac12$, so $x=\pm\frac{1}{\sqrt2}$. The negative one is outside the domain. At $\frac{1}{\sqrt2}$ the sign changes from $-$ to $+$. One inflection point.
+! X=Symbol('X',positive=True); eq(diff(X**2+log(X),X,2),2-1/X**2); eq((2-1/X**2).subs(X,1/sqrt(2)),0); S(2-1/x**2,[0.5,1],'-+')
 ? Second derivative test
 $g(4)=7$, $g'(4)=0$ and $g''(4)=-3$. What follows?
 + $g$ has a relative maximum at $(4,7)$.
@@ -267,11 +267,11 @@ $f$ is continuous on the **open** interval $(0,5)$. Must it have an absolute max
 * Think of $\dfrac1x$ on $(0,5)$.
 = $\dfrac1x$ is continuous on $(0,5)$ and grows without limit near $0$.
 ? Critical points
-How many critical points does $f(x)=x^2e^{-x}$ have?
+How many critical points does $f(x)=x^3e^{-x}$ have?
 A 2
 * Product rule. Then factor.
-= $f'(x)=(2x-x^2)e^{-x}=x(2-x)e^{-x}$. It is $0$ at $0$ and at $2$.
-! D(x**2*exp(-x),x*(2-x)*exp(-x))
+= $f'(x)=(3x^2-x^3)e^{-x}=x^2(3-x)e^{-x}$. It is $0$ at $0$ and at $3$.
+! D(x**3*exp(-x),x**2*(3-x)*exp(-x)); root(x**2*(3-x),0,3)
 ? Where does it rise?
 $f'(x)=\dfrac{(x+1)(x-3)}{x^2}$ for $x\ne0$. Where is $f$ increasing?
 + on $(-\infty,-1]$ and $[3,\infty)$
@@ -282,15 +282,15 @@ $f'(x)=\dfrac{(x+1)(x-3)}{x^2}$ for $x\ne0$. Where is $f$ increasing?
 = $x^2>0$, so the sign is that of $(x+1)(x-3)$: positive left of $-1$ and right of $3$.
 ! S((x+1)*(x-3)/x**2,[-2,-0.5,1,4],'+--+')
 ? Relative extrema
-$f(x)=3x^5-5x^3$. Choose all true statements.
-+ There is a relative maximum at $-1$.
-+ There is a relative minimum at $1$.
+$f(x)=3x^5-20x^3$. Choose all true statements.
++ There is a relative maximum at $-2$.
++ There is a relative minimum at $2$.
 + $0$ is a critical point, but not an extremum.
 - There is a relative minimum at $0$.
-- There is a relative maximum at $1$.
-* $f'(x)=15x^2(x^2-1)$.
-= The signs of $f'$: $+$, then $-$ from $-1$ to $1$ (also on both sides of $0$), then $+$.
-! D(3*x**5-5*x**3,15*x**2*(x**2-1)); S(15*x**2*(x**2-1),[-2,-0.5,0.5,2],'+--+')
+- There is a relative maximum at $2$.
+* $f'(x)=15x^2(x^2-4)$.
+= The signs of $f'$: $+$, then $-$ from $-2$ to $2$ (also on both sides of $0$), then $+$.
+! D(3*x**5-20*x**3,15*x**2*(x**2-4)); S(15*x**2*(x**2-4),[-3,-1,1,3],'+--+')
 ? Closed interval
 $f(x)=x-2\ln x$ on $[1,4]$. At which $x$ is the absolute **maximum**?
 + $4$
@@ -325,14 +325,14 @@ $f(x)=x+\dfrac1x$ has $f''(x)=\dfrac{2}{x^3}$. What is true?
 = $f''$ is negative on the left and positive on the right. But an inflection point must be a point of the graph, and $f(0)$ does not exist.
 ! eq(diff(x+1/x,x,2),2/x**3)
 ? Second derivative test
-$f(x)=x^3-3x^2-9x+2$. What is at $x=-1$?
+$f(x)=x^3-6x^2-15x+4$. What is at $x=-1$?
 + a relative maximum, because $f'(-1)=0$ and $f''(-1)<0$
 - a relative minimum, because $f'(-1)=0$ and $f''(-1)<0$
 - a relative minimum, because $f''(-1)>0$
 - an inflection point
-* $f'(x)=3(x-3)(x+1)$, $f''(x)=6x-6$.
-= $f''(-1)=-12<0$: concave down, a hilltop.
-! f=x**3-3*x**2-9*x+2; eq(diff(f,x).subs(x,-1),0); eq(diff(f,x,2).subs(x,-1),-12)
+* $f'(x)=3(x-5)(x+1)$, $f''(x)=6x-12$.
+= $f''(-1)=-18<0$: concave down, a hilltop.
+! f=x**3-6*x**2-15*x+4; eq(diff(f,x).subs(x,-1),0); eq(diff(f,x,2).subs(x,-1),-18); D(f,3*(x-5)*(x+1))
 ? Read f from its derivative
 The graph shows $f'$. Choose all true statements about $f$.
 ::graph {"x":[-0.6,6.4],"y":[-3.6,3.6],"w":420,"curves":[{"f":"0.8*(x-1)*(x-5)","on":[0.1,5.9]}],"pts":[[1,0],[3,-3.2],[5,0]],"alt":"A parabola that opens upward, with zeros at 1 and 5 and its lowest point at 3."}

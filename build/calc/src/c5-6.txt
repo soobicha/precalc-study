@@ -1,6 +1,5 @@
 Calculus 1, unit 5, lesson 6 from scratch: concavity and inflection points
 
-Calculus 1, unit 5, lesson 6 from scratch: concavity and inflection points
 Two curves go up. One climbs faster and faster, the other gets tired and flattens out. Both have a positive derivative, and still they look very different. The word for this difference is **concavity**: which way a curve bends.
 
 The one idea behind the whole lesson: **if the slope is increasing, the curve bends like a cup $\cup$. If the slope is decreasing, it bends like a cap $\cap$. Where it switches is an inflection point.**

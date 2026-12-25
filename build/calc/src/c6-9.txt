@@ -199,7 +199,7 @@ $$ \int x^5\,dx=\frac{x^6}{6}+C
 
 **Example 3.** $\int5x\,dx$. Guess $x^2$. Its derivative is $2x$. You need $5x$, that is $\frac52$ times as much. So $\frac52x^2+C$.
 
-!! Only a **number** can be repaired. | For $\int e^{x^2}dx$ you might guess $e^{x^2}$. Its derivative is $2x\,e^{x^2}$. You can't fix that with $\frac{1}{2x}$ in front, because then the quotient rule brings new terms. A factor with $x$ in it can't be repaired this way.
+!! Only a number can be repaired. | For $\int e^{x^2}dx$ you might guess $e^{x^2}$. Its derivative is $2x\,e^{x^2}$. You can't fix that with $\frac{1}{2x}$ in front, because then the quotient rule brings new terms. A factor with $x$ in it can't be repaired this way.
 
 ?? $\int e^{4x}\,dx$?
 => Guess $e^{4x}$, derivative $4e^{4x}$. Repair: $\frac14e^{4x}+C$.

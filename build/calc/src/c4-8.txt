@@ -1,6 +1,5 @@
 Calculus 1, unit 4, lesson 8 from scratch: limits with a variable in the exponent
 
-Calculus 1, unit 4, lesson 8 from scratch: limits with a variable in the exponent
 What is $\lim_{x\to\infty}\left(1+\frac1x\right)^x$? The base goes to 1, the exponent to infinity. Does 1 win, because $1^{\text{anything}}=1$? Or does infinity win? The answer is neither. It is a number you know well.
 
 The one idea behind the whole lesson: **call the expression $y$, find the limit of $\ln y$ with L'Hôpital's rule, then go back with $e$.**
