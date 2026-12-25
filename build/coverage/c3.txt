@@ -1,0 +1,118 @@
+# Calculus 1, unit 3: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c3-1
+read: every word, 2026-12-25
+V1 Using the chain rule = S4 what is in the box, with respect to the box; S4 looks as if it cancels, not a proof, memory aid; S5 power of a trig function,
+V2 Examining common chain rule misunderstandings = S9 product rule, but it isn't a product; S9 the factor of the inside was forgotten, it looks finished; S9 the inside was changed
+V3 Identifying composite functions = S1 replace every x, the machine works first; S1 more than one way to cut, three machines; S2 not every function is composite, both factors get the same input
+V4 Working an example: Derivative of cos³(x) using the chain rule = S1 calculator, cosine first, then the third power; S4 two ways of writing, textbooks use both; S5 power of a trig function; S4 say it aloud
+V5 Working an example: Derivative of √(3x²-x) using the chain rule = S5 the root is the power one half; S5 derivative of the inside over twice the root
+V6 Working an example: Derivative of ln(√x) using the chain rule = S1 machines in a row; S5 square root works first; S5 algebra before the calculus is quicker, two ways one result
+V7 Working an example: Chain rule with table = S8 needs only two numbers, two rows; S8 the outer rate at that place
+P1 Chain rule = S2 parentheses hold the input; S9 swapping inner and outer; S11 the last thing you do is the fifth power; S8 table, trap; S9 which step is wrong
+P2 Identify composite functions = S12 basic functions with letters; S12 inner and outer, one option says not composite
+P3 Chain rule intro = S12 writes the question in three ways; S5 every kind of outer function; S9 mistakes that exams love, all four
+P4 Chain rule with tables = S8 write the rule with letters first; S12 jump to the second row, one number
+# # added: three everyday examples of rates in a row with units, straight-line inside, degrees and radians, a check with small numbers, one step of training a model, five problems from start to finish, five practice problems
+
+@c3-2
+read: every word, 2026-12-25
+V1 Determining the derivative of aˣ (for any positive base a) = S2 every positive number is a power, what the logarithm means; S2 a power of a power multiplies the exponents; S2 back to the old form, copy the function
+V2 Determining the derivative of logₐx (for any positive base a≠1) = S3 change the base, keys on the calculator; S3 constant factor stays; S3 factor goes on top
+V3 Working an example: Derivative of 7^(x²-x) using the chain rule = S4 whole exponent is copied; S4 count three factors on your fingers
+V4 Working an example: Derivative of log₄(x²+x) using the chain rule = S5 whole inside goes below with parentheses; S5 pattern, derivative of the inside on top
+V5 Working an example: Derivative of sec(3π/2-x) using the chain rule = S7 slope at a certain place, derivative first; S7 draw the unit circle, read the point; S7 the constant angle, minus signs meet
+V6 Working an example: Derivative of ∜(x³+4x²+7) using the chain rule = S6 a root is a power with a fraction; S6 put in the number piece by piece; S6 fourth root first, then the power
+P1 Derivatives of aˣ and logₐx = S11 multiply by, above; S11 a number in front stays; S3 base may be any positive number; S11 with a logarithm, divide; S11 plain log, the base is 10
+P2 Chain rule capstone = S4 exponential with a function in the exponent; S5 logarithm with a function inside; S7 a value at a place; S6 third root
+P3 Proving the chain rule = S9 plan of the proof, plain fractions, two smaller facts; S9 how the quotient rule follows
+P4 Derivative rules review = S9 all rules on one page, tables, copy onto a card
+# # added: slopes of the base 2 with small steps, half-life, percent growth and doubling, pH and decibels, simplify the logarithm first, five problems from start to finish, five practice problems
+
+@c3-3
+read: every word, 2026-12-25
+V1 Exploring implicit differentiation = S1 way out, two functions, upper and lower half; S2 a function inside a function, you don't know it yet; S4 both sides must change equally fast; S4 answer contains both, one short formula
+V2 Working an example: Implicit differentiation = S6 the bracket is one inner function; S6 multiply out first, collect; S6 the calculus was one line, the rest is algebra
+V3 Working an example: Evaluating derivative with implicit differentiation = S7 if it isn't given, find it first from the original equation; S7 put both coordinates into the formula
+V4 Showing explicit and implicit differentiation give same result = S10 both ways must give the same slope; S10 product, second factor is a root; S10 look different, put it in
+P1 Implicit differentiation = S13 ask for the formula; S13 ask for a number at a point, shortcut; S13 wrong options, forgotten factor, upside down
+P2 Implicit differentiation review = S5 full recipe, third power; S2 pieces with, the usual derivative and then the factor
+# # added: check with a neighbor point, level and vertical tangent lines, pairs of doses with the same effect, gas pressure and breathing, minus in front of a product, five problems from start to finish, five practice problems
+
+@c3-4
+read: every word, 2026-12-25
+V1 Implicit differentiation (advanced example) = S2 minus times minus, whole sum multiplied; S2 bring together, a 1 stays in the bracket
+V2 Implicit differentiation (advanced example) = S4 two different rules in one equation; S4 a power of a bracket on the left, a product on the right; S4 leaves, clover, put it in early
+V3 Implicit differentiation (advanced example) = S1 three ways to write, capital, with respect to which letter; S5 three rules in one term; S5 collect to the left
+V4 Derivative of ln(x) from derivative of 𝑒ˣ and implicit differentiation = S7 the same sentence turned around; S7 one over, that is where you started
+P1 Implicit differentiation review = S1 recipe, every piece with; S12 the review article, a circle
+# # added: a look at the folded wave, split logarithms first, the trick for roots and other bases, log odds and the logistic curve, five problems from start to finish, five problems to try before the videos
+
+@c3-5
+read: every word, 2026-12-25
+V1 Exploring the derivatives of inverse functions = S1 there and back, where you started, swap the letters; S3 the picture gives the idea, the chain rule gives the proof; S3 two tests with functions you know
+V2 Exploring the derivatives of inverse functions: from equations = S6 looks impossible, nobody can write down; S6 a sentence that is not decoration, the partner; S3 undo each other, one line
+V3 Exploring the derivatives of inverse functions: from tables = S1 arrows go back; S5 look for the number in the column; S3 don't have to learn by heart, forget after a year; S4 turning over a fraction
+P1 Derivatives of inverse functions = S11 you get a table; S11 you get a formula and one point; S11 names can be swapped
+# # added: units turn over, when there is no inverse, finding the partner yourself, level becomes vertical, reading a calibration curve backward, five problems from start to finish, five practice problems
+
+@c3-6
+read: every word, 2026-12-25
+V1 Determining the derivative of inverse sine = S2 turn around, sine; S2 answer is correct, replace, identity; S2 again whenever you forget
+V2 Determining the derivative of inverse cosine = S4 cosine brings a minus; S4 side by side, the same except for the sign
+V3 Determining the derivative of inverse tangent = S5 neat trick, divide by 1, top and bottom; S5 root disappears, no forbidden input
+P1 Derivatives of inverse trigonometric functions = S7 inside as a number, root, inner derivative; S11 question for arccos, minus from the inside; S5 the tangent, squared; S6 square the whole inside
+P2 Differentiating inverse trig functions review = S11 review article lists the three formulas; S11 learn two of them
+# # added: ratio in and angle out, the triangle, why the positive root, tidy roots, check with small numbers and degree mode, camera and balloon, squashing functions, sensor error, five problems from start to finish, five practice problems
+
+@c3-7
+read: every word, 2026-12-25
+V1 Differentiating functions: Find the error = S3 multiplied the two derivatives, for a sum you may; S5 the factor of the inside is missing; S2 stand side by side, plain factor in front; S6 correct but long, a simple power would do
+V2 Manipulating functions before differentiation = S7 split, one term below; S7 factor and cancel; S8 exponents subtracted; S9 negative power, never need the quotient rule; S10 no law which way, stop for a moment, in an exam
+P1 Strategy in differentiating functions = S1 structure, three rules with names; S7 multiply out, the shorter the way the fewer mistakes; S7 doesn't exist there either; S9 remember the product rule better; S8 roots and fractions into powers; S12 a chart, draw your own
+P2 Differentiating functions: Find the error = S3 mistakes with products; S4 mistakes with quotients; S5 mistakes with the chain rule; S6 first false sentence
+P3 Manipulating functions before differentiation = S9 a quotient as a product; S7 a quotient into a sum, split; S7 a product of polynomials; S12 which rule they want, not possible
+# # added: a test with the easiest product, the wrong slope in a picture, a method for the step questions, table of roots as powers, share of cases in a growing town, five problems from start to finish, five practice problems
+
+@c3-8
+read: every word, 2026-12-25
+V1 Differentiating using multiple rules: strategy = S1 the big shape, don't look at the details; S1 what is outside comes first, no still to do is left; S1 in the inside you then find a product
+V2 Applying the chain rule and product rule = S6 chain first; S6 a power of a product, rewrite first; S6 the same, careless mistake, fewer lines
+V3 Applying the chain rule twice = S3 write the power with a bracket, three layers; S3 numbers go to the front
+V4 Determining the derivative of eᶜᵒˢˣ⋅cos(eˣ) = S7 frame, product rule; S7 branch, e to the something stays; S7 minus sine of the same something
+V5 Determining the derivative of sin(ln(x²)) = S4 three layers, names; S4 one over the square, not one over x, cancels; S4 in your head
+V6 Product rule to find derivative of product of three functions = S9 last two as one block, product rule twice; S9 one factor is differentiated, n terms
+P1 Differentiating using multiple rules: strategy = S2 chain, then chain, in its current form; S2 product, chain for the second factor; S2 quotient, chain for the top; S9 product rule, then product rule again
+P2 Differentiating using multiple rules = S13 root outside, the square is the next layer; S5 factoring the result, lower power; S8 every term has the factor, cancel on top; S9 combined, two factors are enough
+# # added: chain rule checked with numbers, values from a table, concentration of a drug, a tiny network, writing the four parts down, comparing choices with one number, five problems from start to finish, five practice problems
+
+@c3-9
+read: every word, 2026-12-25
+V1 Exploring second derivatives = S1 notation, the operator once more, nothing is multiplied; S4 power rule twice, two minus signs
+V2 Exploring second derivatives (implicit equations): find expression = S8 first round, second round, quotient; S8 as a product, replace, common bottom; S8 contain only x and y
+V3 Exploring second derivatives (implicit equations): evaluate derivative = S9 numbers in, don't simplify with letters; S9 quotient rule, derivative of the bottom; S9 someone gives you the slope at the point
+P1 Second derivatives = S5 inner derivative once more, sum inside; S4 powers and fractions; S13 choices, the first derivative, inner factor used only once
+P2 Second derivatives (implicit equations) = S1 derivative of what follows, second notation; S4 the 2 stays below, not under the power
+P3 Second derivatives review = S9 circle at a point, top of a circle; S10 only the rule for the slope, in terms of x and y
+# # added: table of slopes, four shapes from two signs, circle of four for the sine, check with three points, second derivative from data, epidemic and new cases, Newton's step on an error function, five problems from start to finish, five practice problems
+
+@c3-10
+read: every word, 2026-12-25
+V1 Exploring disguised derivatives = S4 a factor in front, pull it out; S2 compare with the definition; S6 log has base 10; S1 two lines instead of ten
+P1 Disguised derivatives = S5 polynomial; S5 fraction or root; S5 exponential or logarithm; S5 trig; S5 inverse trig; S8 the limit does not exist
+# # added: the limit as slope of a secant, table of five families, turned-around, negative and doubled steps, making a disguise, gradient test, dose-response estimate, wrong number in the test compared by numbers, five problems from start to finish, five practice problems
+
+@c3-11
+read: every word, 2026-12-25
+V1 Composite exponential function differentiation = S3 ln of both sides, exponent comes down; S3 multiply by y, put y back; S9 easier problem first, from the top down; S9 not beautiful, each step you know
+V2 Worked example: Composite exponential function differentiation = S7 a logarithm of a logarithm, on the side; S7 the x cancels; S8 the pieces separately, the slope is 1; S2 an exponent as a factor, product rule
+P1 Composite exponential function differentiation = S6 x below, two parts in the bracket; S7 the base is a function; S8 the slope as an exact number; S14 wrong answers among the choices
+# # added: three powers through one point, why the two old rules add up, second way with e, checked with small numbers, long products, relative rate of change, likelihood with 6 of 20 patients, log loss, five problems from start to finish, five practice problems
+
+@c3-12
+read: every word, 2026-12-25
+V1 Exploring the proof: Differentiability implies continuity = S1 slope of the secant settles, definition of differentiable; S1 a lifted point, a jump, continuous; S3 multiply and divide, slope times step goes to 0; S3 the only place the assumption is used
+V2 Exploring if function u is continuous at x, then Δu→0 as Δx→0  = S2 a fixed number, subtract it, it goes to 0; S6 a small step in gives a small step out
+V3 Proving the chain rule = S7 definition, multiply and divide, the trick; S7 below the limit, goes to 0 by itself, continuous
+V4 Exploring the quotient rule from product and chain rules = S8 quotient as a product, exponent; S8 common denominator, minus, the square of the bottom; S8 forget the rule and bring it back
+# # added: secants at a jump with numbers, only one direction with three examples, the gap for a constant inside and its repair, inverse rule with the same trick, how to read a proof, a proof in mixed-up lines, dose and effect, vanishing gradient, five problems from start to finish

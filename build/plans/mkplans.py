@@ -115,7 +115,7 @@ def lesson(l, src, quizzes, err):
     for x in [x.strip() for x in src.get('need', '').split('|') if x.strip()]:
         a = re.match(r'([a-z]?\d+-\d+): *(.+)', x); b = re.match(r'([a-z]?\d+-\d+) and ([a-z]?\d+-\d+): *(.+)', x)
         need.append({'k': [b[1], b[2]], 't': cap(b[3])} if b else {'k': [a[1]], 't': cap(a[2])} if a else {'k': [], 't': cap(x)})
-    qs = [{'id': 'q-' + f, 'k': 'quiz', 't': t, 's': f'{c} questions, in the unit pack', 'm': round(c * QQ), 'res': f} for f, t, a, c in quizzes if a == l['n']]
+    qs = [{'id': 'q-' + f, 'k': 'quiz', 't': t, 's': f'{c} questions, in the course pack', 'm': round(c * QQ), 'res': f} for f, t, a, c in quizzes if a == l['n']]
     full = sum(i['m'] for i in items); short = sum(i['m'] for i in items if not i.get('x'))
     for x in need:
         if re.search(r'\b[a-z]?\d+-\d+\b', x['t']): err.append(f"{key}: lesson code left in the need line: {x['t']}")

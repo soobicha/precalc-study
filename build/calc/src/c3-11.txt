@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **take ln of both sides. The exponent come
 
 @fig idea | A table with three columns. x³: power rule. 3^x: exponential rule. x^x: logarithmic differentiation. The variable is colored in each place.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Read {idea} column by column. The colored letter is the variable. In the first column it stands below, and the number above comes down as a factor. In the second it stands above, and the function is copied. In the third it stands in both places, and you need a new idea. The rest of this lesson is about the third column.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Write $\ln(a^b)$ without an exponent.
 
@@ -17,83 +19,213 @@ The one idea behind the whole lesson: **take ln of both sides. The exponent come
 
 (d) Find $\frac{d}{dx}(x\ln x)$.
 
-=> All four answers, with the place to look if one was hard:
-=> (a) $b\ln a$. See Step 1.
-=> (b) $x$, for $x>0$. See Step 2.
+(e) Split $\ln\frac{x^2}{x+1}$ into simple logarithms.
+
+=> All five answers, with the place to look if one was hard:
+=> (a) $b\ln a$. See Step 2.
+=> (b) $x$, for $x>0$. See Step 5.
 => (c) $\frac1y\cdot\frac{dy}{dx}$. See lesson 3.3.
 => (d) $\ln x+1$. See lesson 2.10.
+=> (e) $2\ln x-\ln(x+1)$. See Step 2.
 
-## Step 1. The method, with $x^x$
+## Step 1. Where is the variable?
 
-Let $y=x^x$ with $x>0$. **1. Take ln of both sides.** The exponent comes down:
+Three powers that look alike, for $x=1$, 2, 3, 4:
+
+| $x$ | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| $x^3$ | 1 | 8 | 27 | 64 |
+| $3^x$ | 3 | 9 | 27 | 81 |
+| $x^x$ | 1 | 4 | 27 | 256 |
+
+At $x=3$ all three are $3\cdot3\cdot3=27$. But they grow in different ways. In $x^3$ the number that is multiplied grows, but there are always three factors. In $3^x$ there are more and more factors, but each is a 3. In $x^x$ **both** happen at once: more factors, and larger ones.
+
+@fig grow | Three curves for x from 0 to 3.4: x³, 3^x and x^x. They meet at the point (3, 27); after it x^x is the steepest.
+
+In {grow} all three curves go through $(3,27)$, but with different slopes. $3x^2=27$ for the first. $3^x\ln3\approx29.7$ for the second. For the third you will find $27(\ln3+1)\approx56.7$, and that is exactly the sum of the other two. In Step 4 you will see why.
+
+So before you differentiate a power, ask: *where is the variable?*
+
+@anim uc3l11_sort | **Watch it move: where is the variable?** | Five powers are sorted into power rule, exponential rule and logarithmic differentiation by the place of the variable
+
+?? Which rule for $x^e$, for $e^x$ and for $x^{2x}$?
+=> $e$ is a number, so $x^e$: power rule, $e\,x^{e-1}$. $e^x$: exponential rule. $x^{2x}$: variable in both places, ln first.
+
+## Step 2. What the logarithm can do
+
+You need three rules for logarithms and one derivative.
+
+| Rule | in words | example |
+| --- | --- | --- |
+| $\ln(a^b)=b\ln a$ | an exponent comes down as a factor | $\ln(x^5)=5\ln x$ |
+| $\ln(ab)=\ln a+\ln b$ | times becomes plus | $\ln(xe^x)=\ln x+x$ |
+| $\ln\frac ab=\ln a-\ln b$ | divided by becomes minus | $\ln\frac{x}{3}=\ln x-\ln3$ |
+
+Why is the first one true? $a=e^{\ln a}$. So $a^b=(e^{\ln a})^b=e^{b\ln a}$. The logarithm asks “$e$ to which power?”, and the answer is $b\ln a$.
+
+The first rule also holds if the exponent contains a variable. $\ln(x^x)=x\ln x$. **That is the whole trick of this lesson.** What was an exponent is now a factor, and for factors you have the product rule.
+
+The derivative: $y$ depends on $x$. By the chain rule
+
+$$ \frac{d}{dx}\ln y=\frac1y\cdot\frac{dy}{dx}
+
+Logarithms exist only for positive numbers. So in this lesson the base is always positive. For $x^x$ that means $x>0$.
+
+!! ln of a sum can't be split. | $\ln(ab)=\ln a+\ln b$, but $\ln(a+b)$ stays as it is.
+
+?? Bring the exponent down: $\ln\bigl((\cos x)^{x^2}\bigr)$.
+=> $x^2\ln(\cos x)$.
+
+## Step 3. The method, with $x^x$
+
+Let $y=x^x$ with $x>0$.
+
+**1. Take ln of both sides.** You may do the same to both sides of an equation. The exponent comes down:
 
 $$ \ln y=\ln(x^x)=x\ln x
 
-**2. Differentiate both sides.** On the left the chain rule, on the right the product rule:
+**2. Differentiate both sides.** On the left the chain rule, because $y$ depends on $x$. On the right the product rule, $1\cdot\ln x+x\cdot\frac1x$:
 
 $$ \frac1y\cdot\frac{dy}{dx}=\ln x+1
 
-**3. Multiply by $y$. 4. Put $y$ back in.**
+**3. Multiply both sides by $y$.** Then $\frac{dy}{dx}$ stands alone:
 
-$$ \frac{dy}{dx}=y(\ln x+1)=x^x(\ln x+1)
+$$ \frac{dy}{dx}=y(\ln x+1)
+
+**4. Put $y$ back in.** You know what $y$ is, $x^x$:
+
+$$ \frac{dy}{dx}=x^x(\ln x+1)
 
 @anim uc3l11_method | **Watch it move: four lines.** | For y = x^x the four steps appear: ln on both sides, differentiate, multiply by y, put x^x back in
 
+This is implicit differentiation from lesson 3.3, with the difference that you can replace $y$ at the end. The method is called **logarithmic differentiation**.
+
 At $x=1$: $1\cdot(0+1)=1$. At $x=2$: $4(\ln2+1)\approx6.77$.
 
-!! the power rule does not work here. | $\frac{d}{dx}x^x=x\cdot x^{x-1}$ is wrong: the power rule needs a **constant** exponent. $x^x\ln x$ is wrong too: that rule needs a constant base. In fact the correct answer is the sum of both wrong ones: $x\cdot x^{x-1}+x^x\ln x$.
+**Check with small numbers.** $2^2=4$ and $2.001^{2.001}=4.006779$. The difference divided by 0.001 is 6.78 ✓.
+
+?? Use the four lines for $y=x^{5x}$.
+=> $\ln y=5x\ln x$. $\frac{y'}{y}=5\ln x+5$. So $y'=x^{5x}(5\ln x+5)$.
+
+## Step 4. Why the two old rules fail
+
+$\frac{d}{dx}x^x=x\cdot x^{x-1}$ is wrong. The power rule needs a **constant** exponent. $\frac{d}{dx}x^x=x^x\ln x$ is wrong, too. That rule needs a constant base.
+
+But look at the correct answer, multiplied out: $x^x\ln x+x^x$. And $x\cdot x^{x-1}$ is also $x^x$. So the correct answer is the **sum** of the two wrong ones:
+
+$$ \frac{d}{dx}x^x=\underbrace{x\cdot x^{x-1}}_{\text{only the base moves}}+\underbrace{x^x\ln x}_{\text{only the exponent moves}}
+
+That is no accident. If the base and the exponent both change, each makes its own contribution, just as in the product rule. In {grow} you saw it with numbers: $27+29.7=56.7$.
 
 @fig xx | The curve y = x^x from 0.05 to 2 with the lowest point at x = 1/e ≈ 0.37 and the tangent line with slope 1 at (1, 1).
 
-?? Where is the derivative of $x^x$ equal to 0?
-=> $\ln x+1=0$, so $x=e^{-1}\approx0.37$.
+In {xx} the curve first falls. Can that be right? $0.1^{0.1}\approx0.79$ and $0.37^{0.37}\approx0.69$. Yes. For a small $x$ the exponent is close to 0, and anything to the power 0 is 1. So near 0 the curve starts at a height of nearly 1. Where is the lowest point? Where the slope is 0. $x^x$ is never 0, so $\ln x+1=0$, and $x=e^{-1}\approx0.37$.
 
-## Step 2. The second way: rewrite with $e$
+@anim uc3l11_xx | **Watch it move: the slope of $x^x$.** The factor $\ln x+1$ decides. | A tangent moves along y = x^x at x = 0.1, 0.37, 1, 1.5 and 2; the values of x^x, ln x + 1 and the slope are shown
 
-Since $x=e^{\ln x}$, also $x^x=e^{x\ln x}$. Now it is an ordinary chain:
+?? For which $x$ is $x^x$ rising?
+=> Where $\ln x+1>0$: $\ln x>-1$, so $x>\frac1e\approx0.37$.
+
+## Step 5. The second way: rewrite with $e$
+
+Since $x=e^{\ln x}$, also $x^x=e^{x\ln x}$. Now the base is constant, and it is an ordinary chain:
 
 $$ \frac{d}{dx}e^{x\ln x}=e^{x\ln x}\cdot(\ln x+1)=x^x(\ln x+1)
 
-Same result. Use the way you like better. In general:
+Same result, without implicit differentiation. Use the way you like better. In general:
 
 $$ \frac{d}{dx}f(x)^{g(x)}=f(x)^{g(x)}\cdot\frac{d}{dx}\bigl[g(x)\ln f(x)\bigr]
 
-In words: copy the function, then multiply by the derivative of “exponent times ln of the base”.
+In words: **copy the function, then multiply by the derivative of “exponent times ln of the base”.** This one sentence is enough for the whole practice set.
+
+Compare the two ways:
+
+| | with ln on both sides | with $e$ |
+| --- | --- | --- |
+| idea | make the exponent a factor | make the base constant |
+| you need | implicit differentiation | the chain rule |
+| typical mistake | $y$ forgotten at the end | the exponent copied wrongly |
+
+Test it with an old friend: $x^3$. Exponent times ln of the base is $3\ln x$, with derivative $\frac3x$. So $x^3\cdot\frac3x=3x^2$ ✓. And $3^x$: $x\ln3$ has the derivative $\ln3$. So $3^x\ln3$ ✓. The new rule contains both old ones.
 
 ?? Write $(\cos x)^x$ as a power of $e$.
 => $e^{x\ln(\cos x)}$.
 
-## Step 3. More examples
+## Step 6. Examples with $x$ below
 
-**$y=x^{\sin x}$.** Exponent times ln: $\sin x\ln x$. Derivative: $\cos x\ln x+\frac{\sin x}{x}$. So
+For these, write “exponent times ln $x$” and use the product rule.
+
+**$y=x^{\sin x}$.** Exponent times ln: $\sin x\cdot\ln x$. Derivative: $\cos x\ln x+\sin x\cdot\frac1x$. So
 
 $$ y'=x^{\sin x}\left(\cos x\ln x+\frac{\sin x}{x}\right)
 
-**$y=x^{x^2-1}$.** $(x^2-1)\ln x$ has the derivative $2x\ln x+\frac{x^2-1}{x}$. So $y'=x^{x^2-1}\left(2x\ln x+\frac{x^2-1}{x}\right)$.
+**$y=x^{x^2+3x}$.** $(x^2+3x)\ln x$ has the derivative $(2x+3)\ln x+\frac{x^2+3x}{x}$. The fraction is $x+3$. So $y'=x^{x^2+3x}\bigl((2x+3)\ln x+x+3\bigr)$.
 
-**$y=(\cos x)^x$.** $x\ln(\cos x)$ has the derivative $\ln(\cos x)+x\cdot\frac{-\sin x}{\cos x}$. So $y'=(\cos x)^x\bigl(\ln(\cos x)-x\tan x\bigr)$.
+**$y=x^{\sqrt x}$.** $\sqrt x\ln x$ has the derivative $\frac{\ln x}{2\sqrt x}+\frac{\sqrt x}{x}$. And $\frac{\sqrt x}{x}=\frac{1}{\sqrt x}$. So $y'=x^{\sqrt x}\left(\frac{\ln x}{2\sqrt x}+\frac1{\sqrt x}\right)=x^{\sqrt x}\cdot\frac{\ln x+2}{2\sqrt x}$.
 
-In the last one the base is a function, so $\ln(\cos x)$ needs the chain rule.
+**Is it right? Use $x=1$.** For $x=1$ almost everything is easy: $\ln1=0$, and 1 to any power is 1. The first example gives $1\cdot(\cos1\cdot0+\sin1)=0.841$. The calculator: $1.001^{\sin1.001}=1.000842$, so the slope is about 0.842 ✓. (Set it to radians.)
 
-@anim uc3l11_sort | **Watch it move: where is the variable?** | Five powers are sorted into power rule, exponential rule and logarithmic differentiation by the place of the variable
+The result always has two parts in the bracket: one with $\ln x$, one without. If you have only one part, you forgot the product rule.
 
-?? Find $\frac{d}{dx}x^{5x}$.
-=> $5x\ln x$ has the derivative $5\ln x+5$. So $x^{5x}(5\ln x+5)$.
+?? Find $\frac{d}{dx}x^{e^x}$.
+=> $e^x\ln x$ has the derivative $e^x\ln x+\frac{e^x}{x}$. So $x^{e^x}\cdot e^x\left(\ln x+\frac1x\right)$.
 
-## Step 4. At a point
+## Step 7. When the base is a function
 
-$y=(\ln x)^x$ at $x=e$. Exponent times ln: $x\ln(\ln x)$. Its derivative is $\ln(\ln x)+x\cdot\frac{1}{\ln x}\cdot\frac1x=\ln(\ln x)+\frac1{\ln x}$. At $e$: $\ln1+1=1$. And $y(e)=1^e=1$. So the slope is 1.
+Now $\ln$ of the base needs the chain rule: derivative of the inside over the inside.
 
-A tower: $y=x^{x^x}$ means $x^{(x^x)}$, from the top down. $\ln y=x^x\ln x$. Product rule, with $\frac{d}{dx}x^x$ from Step 1:
+**$y=(\cos x)^x$.** Exponent times ln: $x\ln(\cos x)$. Do the logarithm first, on the side: $\frac{d}{dx}\ln(\cos x)=\frac{-\sin x}{\cos x}=-\tan x$. Then the product rule: $1\cdot\ln(\cos x)+x\cdot(-\tan x)$. So
 
-$$ y'=x^{x^x}\left(x^x(\ln x+1)\ln x+\frac{x^x}{x}\right)
+$$ y'=(\cos x)^x\bigl(\ln(\cos x)-x\tan x\bigr)
 
-?? Find the slope of $y=x^{x^2}$ at $x=1$.
-=> $x^2\ln x$: $2x\ln x+x$, at 1: 1. And $y(1)=1$. Slope 1.
+**$y=(1+\ln x)^x$.** Exponent times ln: $x\ln(1+\ln x)$, a logarithm of a logarithm. On the side: $\frac{d}{dx}\ln(1+\ln x)=\frac{1}{1+\ln x}\cdot\frac1x$. Product rule: $\ln(1+\ln x)+x\cdot\frac{1}{(1+\ln x)\,x}$. The $x$ cancels:
 
-## Step 5. Also good for long products
+$$ y'=(1+\ln x)^x\left(\ln(1+\ln x)+\frac1{1+\ln x}\right)
 
-The logarithm turns products into sums. For $y=\frac{x^3\sqrt{x+1}}{(x-2)^4}$:
+**$y=(x+1)^{2x}$.** $2x\ln(x+1)$ has the derivative $2\ln(x+1)+\frac{2x}{x+1}$. So $y'=(x+1)^{2x}\left(2\ln(x+1)+\frac{2x}{x+1}\right)$.
+
+!! first the side calculation. | The derivative of ln(base) is a small problem of its own. Do it on the side and put the finished result into the product rule. Then nothing gets lost.
+
+?? Find $\frac{d}{dx}(x^2+1)^x$.
+=> $\ln(x^2+1)$ has the derivative $\frac{2x}{x^2+1}$. So $(x^2+1)^x\left(\ln(x^2+1)+\frac{2x^2}{x^2+1}\right)$.
+
+## Step 8. The slope at one point
+
+Half of the practice questions ask for a number. Then calculate the pieces separately: first the bracket, then $y$, then multiply.
+
+**Example 1.** $y=(1+\ln x)^x$ at $x=1$. $\ln1=0$. The bracket is $\ln(1)+\frac11=0+1=1$. And $y(1)=1^1=1$. So the slope is 1.
+
+**Example 2.** $y=x^{2x}$ at $x=2$. The bracket is $2\ln x+2=2\ln2+2$. And $y(2)=2^4=16$. So the slope is $16(2\ln2+2)=32\ln2+32\approx54.2$. In the practice set such a number stays exact, with the $\ln2$ in it.
+
+**Example 3.** $y=(\sin x)^{2x}$ at $x=\frac\pi2$ (in radians). The bracket is $2\ln(\sin x)+2x\cot x$. At $\frac\pi2$: $\sin=1$, so $\ln1=0$, and $\cot\frac\pi2=0$. The slope is 0. It makes sense: the sine is at its top there.
+
+A test for your result: is the sign right? $y$ itself is always positive. So the bracket alone decides whether the curve rises or falls.
+
+?? Find the slope of $y=x^{x^3}$ at $x=1$.
+=> $x^3\ln x$: $3x^2\ln x+x^2$, at 1: 1. And $y(1)=1$. Slope 1.
+
+## Step 9. A tower
+
+$y=x^{x^x}$ means $x^{(x^x)}$: you calculate from the top down. At $x=2$ that is $2^{(2^2)}=2^4=16$. At $x=3$ it is already $3^{27}$, a number with 13 digits.
+
+Take ln. The exponent is now $x^x$:
+
+$$ \ln y=x^x\ln x
+
+On the right there is a product. Its first factor is $x^x$, and you know the derivative from Step 3. That is the reason why you did the easier problem first.
+
+$$ \frac{y'}{y}=x^x(\ln x+1)\cdot\ln x+x^x\cdot\frac1x
+
+$$ y'=x^{x^x}\left(x^x(\ln x+1)\ln x+x^{x-1}\right)
+
+The last term is $\frac{x^x}{x}=x^{x-1}$. The result is not beautiful, but each step was one that you know. At $x=1$ everything is easy: $1\cdot(1\cdot1\cdot0+1)=1$.
+
+?? What is $(x^x)^x$, and is it the same as $x^{(x^x)}$? Test it with $x=3$.
+=> $(x^x)^x=x^{x^2}$. At 3: $3^9$, but $x^{(x^x)}$ is $3^{27}$. Not the same.
+
+## Step 10. Also good for long products
+
+The logarithm turns products into sums. For $y=\frac{x^3\sqrt{x+1}}{(x-2)^4}$ you would need the quotient rule, the product rule and the chain rule. With ln you need none of them:
 
 $$ \ln y=3\ln x+\tfrac12\ln(x+1)-4\ln(x-2)
 
@@ -103,16 +235,93 @@ Multiply by $y$, done. No product rule and no quotient rule. (For $x>2$, so that
 
 @fig ln | How ln works: a product box x³·√(x+1)/(x−2)⁴ is turned into a sum of three simple boxes, each with its derivative below.
 
-$\frac{y'}{y}$ has a name: the **relative rate of change**. “4 percent per year” is such a number.
+!! the minus reaches the whole bottom. | With two factors below, both get a minus: $\ln\frac{x}{(x+1)(x+2)}=\ln x-\ln(x+1)-\ln(x+2)$.
 
-!! ln of a sum can't be split. | $\ln(ab)=\ln a+\ln b$, but $\ln(a+b)$ stays as it is.
+What does the last line say? Near $x=3$, for example, the three parts are $1$, $\frac18$ and $-4$. So the bottom $(x-2)^4$ has by far the strongest influence there: it makes the fraction shrink. In the finished quotient rule you could not see that so easily.
+
+**At a point** this method is especially quick. For $y=(x+1)^2(x+3)$ at $x=1$: $y=4\cdot4=16$. $\frac{y'}{y}=\frac{2}{x+1}+\frac{1}{x+3}=1+\frac14=\frac54$. So $y'=16\cdot\frac54=20$.
 
 ?? Find $\frac{y'}{y}$ for $y=x^2e^{3x}$.
 => $\ln y=2\ln x+3x$: $\frac2x+3$.
 
-## Step 6. The practice set
+## Step 11. The relative rate of change
 
-**Composite exponential function differentiation:** all functions have the form base with $x$ to the power with $x$. Write down exponent times ln of the base, differentiate it, multiply by the original function. The choices often show the wrong answers from the watch-out box in Step 1.
+$\frac{y'}{y}$ has a name: the **relative rate of change**. It says how fast something changes compared with its size.
+
+A town of 10,000 grows by 200 people per year. A city of 2,000,000 grows by 10,000 people per year. Which one grows faster? In people the city, but compared with its size the town: $\frac{200}{10{,}000}=2\%$ per year against $\frac{10{,}000}{2{,}000{,}000}=0.5\%$ per year.
+
+Because $\frac{y'}{y}=\frac{d}{dx}\ln y$, the relative rate is the slope of the **logarithm** of the curve. That is why epidemiologists draw case numbers on a logarithmic axis. If the line is straight there, the cases grow by the same percentage each day.
+
+Logarithmic differentiation gives you the relative rate first. The multiplication by $y$ in step 3 of the method turns it into the ordinary rate. If you forget it, you have a correct answer to another question.
+
+?? $y=5e^{0.03t}$. Find $\frac{y'}{y}$, and say what it means.
+=> $\ln y=\ln5+0.03t$, so 0.03: it grows by about 3% per unit of time. The 5 plays no role.
+
+## Step 12. Likelihood
+
+You give a drug to 20 patients, and 6 get better. What is the most plausible value for the response rate $p$? The probability of this result is, up to a fixed factor,
+
+$$ L(p)=p^6(1-p)^{14}
+
+This is called the **likelihood**. You look for the $p$ at which $L$ is largest. There the slope is 0. Differentiating $L$ directly needs the product rule and the chain rule. With ln it is two lines:
+
+$$ \ln L=6\ln p+14\ln(1-p)\qquad\frac{L'}{L}=\frac6p-\frac{14}{1-p}
+
+Set it to 0: $6(1-p)=14p$, so $6=20p$ and $p=0.3$. That is just 6 of 20, as you would expect.
+
+@fig like | Left: L(p) = p⁶(1 − p)¹⁴, a small hill with its top at p = 0.3. Right: ln L, another curve, with its top at the same p = 0.3.
+
+Why may you use $\ln L$ instead of $L$? $\ln$ is a rising function. The larger $L$ is, the larger $\ln L$ is. So both have their top at the same place, as you see in {like}. And the numbers are friendlier. $L(0.3)$ is about $0.0000049$, and with 1,000 patients it would be so small that a computer rounds it to 0. $\ln L$ is only about $-12.2$.
+
+@anim uc3l11_like | **Watch it move: find the top.** The two parts pull against each other. | A point moves along ln L at p = 0.1, 0.2, 0.3 and 0.5; the values 6/p and 14/(1 − p) are shown as two bars, equal at 0.3
+
+In machine learning the same thing is called the **log loss**. For one example with the correct label 1, the loss is $-\ln p$, where $p$ is the predicted probability.
+
+?? In another study, 9 of 12 patients get better. Write down $\ln L$ and find the top.
+=> $9\ln p+3\ln(1-p)$. $\frac9p=\frac{3}{1-p}$, so $9-9p=3p$ and $p=0.75$.
+
+## Step 13. Five problems from start to finish
+
+**Problem 1.** $y=x^{1/x}$.
+
+Exponent times ln: $\frac{\ln x}{x}$. Quotient rule: $\frac{\frac1x\cdot x-\ln x}{x^2}=\frac{1-\ln x}{x^2}$. So $y'=x^{1/x}\cdot\frac{1-\ln x}{x^2}$. It is 0 at $x=e$.
+
+**Problem 2.** $y=(\ln x)^{\ln x}$, for $x>1$.
+
+Exponent times ln: $\ln x\cdot\ln(\ln x)$. Derivative: $\frac1x\ln(\ln x)+\ln x\cdot\frac{1}{x\ln x}=\frac{\ln(\ln x)+1}{x}$. So $y'=(\ln x)^{\ln x}\cdot\frac{\ln(\ln x)+1}{x}$.
+
+**Problem 3.** $y=x^x+x^2$.
+
+Careful: ln of a sum can't be split. Differentiate term by term: $y'=x^x(\ln x+1)+2x$. Use the method only for the first term.
+
+**Problem 4.** $y=2^{x}\cdot x^{x}$ at $x=1$.
+
+$\ln y=x\ln2+x\ln x$. $\frac{y'}{y}=\ln2+\ln x+1$. At 1: $y=2$, so $y'=2(\ln2+1)\approx3.39$.
+
+**Problem 5.** $y=\frac{(x+1)^4(x+2)^3}{(x+3)^2}$ at $x=0$.
+
+$y(0)=\frac{1\cdot8}{9}=\frac89$. $\frac{y'}{y}=\frac{4}{x+1}+\frac{3}{x+2}-\frac{2}{x+3}$, at 0: $4+\frac32-\frac23=\frac{29}{6}$. So $y'(0)=\frac89\cdot\frac{29}6=\frac{116}{27}\approx4.30$.
+
+?? What goes wrong in Problem 3, if someone writes “$\ln y=x\ln x+2\ln x$”?
+=> They split the ln of a sum. $x\ln x+2\ln x$ is the logarithm of the **product** $x^x\cdot x^2$.
+
+## Step 14. The practice set
+
+**Composite exponential function differentiation:** all functions have the form base with $x$ to the power with $x$. Two kinds of questions: find the derivative as a formula, or find the slope at one place. Write down exponent times ln of the base, differentiate it, multiply by the original function.
+
+These wrong answers are often among the choices: the bracket alone, without the factor $y$; the power rule, with the exponent in front; and the derivatives of the two parts simply multiplied.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**14a.** $f(x)=x^{x^2-4}$. Find $f'(x)$. ***Answer:*** $x^{x^2-4}\left(2x\ln x+\frac{x^2-4}{x}\right)$.
+
+**14b.** $f(x)=x^{\ln x}$. Find $f'(x)$. ***Answer:*** $(\ln x)^2$ has the derivative $\frac{2\ln x}{x}$. So $x^{\ln x}\cdot\frac{2\ln x}{x}$.
+
+**14c.** $f(x)=(\cos x)^{x}$. Find $f'(0)$. ***Answer:*** The bracket is $\ln1-0=0$. So 0.
+
+**14d.** $f(x)=x^{3x}$. Find $f'(2)$. ***Answer:*** $2^6\,(3\ln2+3)=192\ln2+192$.
+
+**14e.** $f(x)=(2x)^x$. Find $f'(1)$. ***Answer:*** $x\ln(2x)$ has the derivative $\ln(2x)+1$. At 1: $2(\ln2+1)=2\ln2+2$.
 
 ## Summary
 
@@ -123,6 +332,12 @@ $\frac{y'}{y}$ has a name: the **relative rate of change**. “4 percent per yea
 | $x^x$ | ln first | $x^x(\ln x+1)$ |
 | $f(x)^{g(x)}$ | ln first | $f^g\cdot(g\ln f)'$ |
 
+- Ask first: where is the variable? Below, above, or both?
+- Four lines: ln on both sides, differentiate, multiply by $y$, put $y$ back in.
+- One sentence: copy the function, times the derivative of “exponent times ln of the base”.
+- $\ln$ splits products and quotients, never sums.
+- $\frac{y'}y$ is the relative rate of change. Forgetting the factor $y$ gives this instead of $y'$.
+
 ## Check yourself
 
 1. Which rule for $x^\pi$, $\pi^x$ and $x^{x}$?
@@ -131,49 +346,54 @@ $\frac{y'}{y}$ has a name: the **relative rate of change**. “4 percent per yea
 2. Simplify $\ln(x^{\cos x})$.
 => $\cos x\ln x$.
 
-3. Find $\frac{d}{dx}x^{\cos x}$.
-=> $x^{\cos x}\left(-\sin x\ln x+\frac{\cos x}{x}\right)$.
+3. Find $\frac{d}{dx}x^{\tan x}$.
+=> $x^{\tan x}\left(\sec^2x\ln x+\frac{\tan x}{x}\right)$.
 
 4. Find $\frac{d}{dx}x^{x+2}$.
 => $x^{x+2}\left(\ln x+\frac{x+2}{x}\right)$.
 
-5. Find $\frac{d}{dx}(\sin x)^x$.
-=> $(\sin x)^x\left(\ln(\sin x)+x\cot x\right)$.
+5. Find $\frac{d}{dx}(\sin x)^{3x}$.
+=> $(\sin x)^{3x}\bigl(3\ln(\sin x)+3x\cot x\bigr)$.
 
-6. Find $\frac{d}{dx}x^{\ln x}$.
-=> $(\ln x)^2$ has the derivative $\frac{2\ln x}{x}$: $x^{\ln x}\cdot\frac{2\ln x}{x}$.
+6. Find $\frac{d}{dx}(x+4)^x$.
+=> $(x+4)^x\left(\ln(x+4)+\frac{x}{x+4}\right)$.
 
-7. Find $\frac{d}{dx}x^{1/x}$.
-=> $\frac{\ln x}{x}$ has the derivative $\frac{1-\ln x}{x^2}$: $x^{1/x}\cdot\frac{1-\ln x}{x^2}$.
-
-8. Find the slope of $y=x^x$ at $x=e$.
+7. Find the slope of $y=x^x$ at $x=e$.
 => $e^e\cdot2\approx30.31$.
 
-9. Find the slope of $y=x^{3x}$ at $x=1$.
+8. Find the slope of $y=x^{3x}$ at $x=1$.
 => $1\cdot(3\cdot0+3)=3$.
 
-10. Find $\frac{y'}{y}$ for $y=\frac{x^5}{(x^2+1)^3}$.
+9. Find $\frac{y'}{y}$ for $y=\frac{x^5}{(x^2+1)^3}$.
 => $\frac5x-\frac{6x}{x^2+1}$.
 
-11. Use logarithms: $y=(x+1)(x+2)(x+3)$. Find $y'(0)$.
+10. Use logarithms: $y=(x+1)(x+2)(x+3)$. Find $y'(0)$.
 => $y(0)=6$, $\frac{y'}y=1+\frac12+\frac13=\frac{11}6$. So 11.
 
-12. Write $x^{\sqrt x}$ as a power of $e$ and find the derivative.
-=> $e^{\sqrt x\ln x}$; $x^{\sqrt x}\left(\frac{\ln x}{2\sqrt x}+\frac{1}{\sqrt x}\right)$.
+11. Write $x^{\sin x}$ as a power of $e$.
+=> $e^{\sin x\ln x}$.
 
-13. In 20 patients, 6 respond to a drug. The likelihood of the response rate $p$ is $L=p^6(1-p)^{14}$. Take ln, differentiate, and find where the derivative is 0.
-=> $\ln L=6\ln p+14\ln(1-p)$; $\frac6p-\frac{14}{1-p}=0$; $6-6p=14p$; $p=0.3$. That is just 6 of 20.
+12. In 50 patients, 20 respond to a drug. The likelihood of the response rate $p$ is $L=p^{20}(1-p)^{30}$. Take ln, differentiate, and find where the derivative is 0.
+=> $\frac{20}p-\frac{30}{1-p}=0$; $20-20p=30p$; $p=0.4$. That is just 20 of 50.
 
-14. The cross-entropy loss of one example with label 1 is $-\ln p$. Find its derivative in $p$. What happens for $p$ near 0?
+13. The cross-entropy loss of one example with label 1 is $-\ln p$. Find its derivative in $p$. What happens for $p$ near 0?
 => $-\frac1p$. Very large and negative: a confident wrong prediction is corrected strongly.
 
-15. Choose all functions that need logarithmic differentiation (or the form with $e$). (a) $x^{2x}$. (b) $(2x)^5$. (c) $5^{x^2}$. (d) $(x+1)^x$. (e) $e^{x^2}$.
+14. Choose all functions that need logarithmic differentiation (or the form with $e$). (a) $x^{2x}$. (b) $(2x)^5$. (c) $5^{x^2}$. (d) $(x+1)^x$. (e) $e^{x^2}$.
 => (a) and (d).
 
-16. Find the mistake. “$y=x^{2x}$, $\ln y=2x\ln x$, so $y'=2\ln x+2$.”
+15. Find the mistake. “$y=x^{2x}$, $\ln y=2x\ln x$, so $y'=2\ln x+2$.”
 => That is $\frac{y'}{y}$. Multiply by $y$: $x^{2x}(2\ln x+2)$.
 
-17. **Mixed review (unit 3, lesson 10).** Find $\lim_{h\to0}\frac{(1+h)^7-1}{h}$.
+16. Find the mistake. “$y=x^{\cos x}$, so $y'=\cos x\cdot x^{\cos x-1}\cdot(-\sin x)$.”
+=> The power rule was used with an exponent that isn't constant. Take ln first: $x^{\cos x}\left(-\sin x\ln x+\frac{\cos x}{x}\right)$.
+
+17. The number of cases is 400 and grows by 24 per day. What is the relative rate of change?
+=> $\frac{24}{400}=0.06$: 6% per day.
+
+18. **Mixed review (unit 3, lesson 10).** Find $\lim_{h\to0}\frac{(1+h)^7-1}{h}$.
 => $f(x)=x^7$, $a=1$: 7.
 
 **Ready for the practice set?** The exercise is **Composite exponential function differentiation**. If questions 3, 5 and 9 went well, go ahead. After it, practice quiz 2 in the app covers lessons 7 to 11.
+
+**Next: lesson 3.12, proofs.** You see why the rules of this unit are true.

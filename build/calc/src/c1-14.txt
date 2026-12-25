@@ -3,9 +3,9 @@ When a function grows without bound near some $x$, the limit does not exist. But
 
 The one idea behind the whole lesson: **a nonzero number over something that shrinks to 0 becomes huge. The size is always huge, so only the sign is in question: positive over positive runs up, positive over negative runs down.**
 
-**Where you will use this.** Rates such as “cost per person” explode when the number of people goes to 0. In machine learning, $-\ln p$ (the loss) runs to infinity when the predicted probability of the true answer goes to 0.
+**Where you will use this.** Rates such as “cost per person” explode when the number of people goes to 0. In machine learning, $-\ln p$ (the loss) runs to infinity when the predicted probability of the true answer goes to 0. In unit 6 you will meet areas under curves that have an asymptote, and there the first question is again: which way does the curve run?
 
-{four} shows the four pictures that can happen at an asymptote.
+{four} shows the four pictures that can happen at an asymptote. Cover the right half of each picture with your hand, and look only at the left branch: it runs either up or down. Then cover the left half. Two choices for the left side and two for the right side make four pictures. In (a) and (b) both sides do the same. In (c) and (d) they go opposite ways.
 
 @fig four | Four small graphs at the asymptote x = 2. (a) Up on both sides. (b) Down on both sides. (c) Left down, right up. (d) Left up, right down.
 
@@ -21,11 +21,28 @@ The one idea behind the whole lesson: **a nonzero number over something that shr
 
 => All four answers, with the place to look if one was hard:
 => (a) 30, 300, −300. See Step 1.
-=> (b) Positive, 0.01. See Step 3.
-=> (c) Negative, −0.1. See Step 3.
-=> (d) A vertical line $x=a$ along which the function is unbounded. See Step 1.
+=> (b) Positive, 0.01. See Step 4.
+=> (c) Negative, −0.1. See Step 4.
+=> (d) A vertical line $x=a$ along which the function is unbounded. See Step 2.
 
-## Step 1. What the symbol says
+## Step 1. Background: dividing by a small number
+
+$\frac{3}{0.1}$ asks: how many times does 0.1 fit into 3? Thirty times. How many times does 0.01 fit into 3? Three hundred times. The smaller the bottom, the larger the quotient:
+
+| bottom | 0.1 | 0.01 | 0.001 | 0.000001 |
+| --- | --- | --- | --- | --- |
+| $\frac{3}{\text{bottom}}$ | 30 | 300 | 3000 | 3 000 000 |
+
+There is no largest quotient. Whatever number somebody names, a bottom that is small enough gives more. That is what “without bound” means.
+
+**Now the sign.** Plus divided by plus is plus. Plus divided by minus is minus. Minus divided by plus is minus. Minus divided by minus is plus. In short: equal signs give plus, different signs give minus. So $\frac{3}{-0.01}=-300$ and $\frac{-3}{-0.01}=300$.
+
+**Squares of small numbers** are much smaller, and never negative: $(0.1)^2=0.01$, $(-0.1)^2=0.01$, $(-0.01)^2=0.0001$.
+
+?? Calculate $\frac{-2}{0.001}$ and $\frac{-2}{(-0.01)^2}$.
+=> $-2000$. For the second, the square is $0.0001$, positive, so the quotient is $-20\,000$.
+
+## Step 2. What the symbol says
 
 $$ \lim_{x\to2}\frac{1}{(x-2)^2}=\infty
 
@@ -37,12 +54,16 @@ Read: “As $x$ approaches 2, $\frac{1}{(x-2)^2}$ increases without bound.” Ta
 
 **Infinity is not a number.** The limit still does not exist as a number. The symbol tells you **in which way** it fails. $-\infty$ means that the function decreases without bound.
 
+You may meet three ways to say the same thing: “the limit does not exist”, “the function is unbounded”, and “the limit is infinity”. The third is the most exact, because it also tells the direction. In the practice sets of this lesson it is the one you use.
+
 The line $x=2$ is a **vertical asymptote** if at least one of the one-sided limits there is $\infty$ or $-\infty$.
 
 ?? Does $\lim_{x\to2}\frac{1}{(x-2)^2}=\infty$ mean that the limit exists?
 => No. It means that the limit does not exist because the outputs grow without bound.
 
-## Step 2. One side at a time
+@anim uc1l14_ceiling | **Watch it move: every ceiling is broken.** Somebody sets a ceiling, and the curve $\frac{1}{(x-2)^2}$ passes it. | The graph of 1/(x − 2)² with a horizontal line at 10, then 100, then 1000; each time the scale changes and a shaded strip around x = 2 shows where the curve is above the line; the strip gets narrower but never vanishes
+
+## Step 3. One side at a time
 
 $\frac{1}{x-2}$ runs down on the left and up on the right:
 
@@ -60,7 +81,9 @@ The two sides differ, so for the two-sided limit you can only write “does not 
 ?? A graph runs up on the left of $x=-1$ and up on the right. Which statements hold: the left limit is $\infty$, the right limit is $\infty$, the limit is $\infty$?
 => All three.
 
-## Step 3. From a formula: signs near the asymptote
+**The same with the simplest curves.** $\frac1x$ and $\frac{1}{x^2}$ at 0 are the two models for the whole lesson. $\frac1x$ keeps the sign of $x$: left of 0 negative, right of 0 positive. So it runs down on the left and up on the right, and there is no two-sided statement. $\frac{1}{x^2}$ is always positive and runs up on both sides, so $\lim_{x\to0}\frac{1}{x^2}=\infty$. Moving the graphs sideways moves only the asymptote.
+
+## Step 4. From a formula: signs near the asymptote
 
 Three steps for a quotient that gives $\frac b0$:
 
@@ -75,6 +98,8 @@ Example: $f(x)=\frac{x-5}{x-2}$ at 2.
 $$ \lim_{x\to2^-}\frac{x-5}{x-2}=\infty,\qquad\lim_{x\to2^+}\frac{x-5}{x-2}=-\infty
 
 The top is about −3 on both sides. It does not change its sign there. Only the bottom changes.
+
+You need not calculate exact values. For $x=1.99$ it is enough to know: the top is about −3, so negative. The bottom is $-0.01$, so negative. Minus over minus is plus. Runs up.
 
 With a square in the bottom, nothing changes sign:
 
@@ -91,7 +116,16 @@ because the bottom is positive on both sides and the top is about −3.
 
 @fig left | A number line around −3 with −3.01 marked to the left and −2.99 to the right, and the signs of x + 3 above: minus on the left, plus on the right.
 
-## Step 4. Trigonometric and other bottoms
+**A longer example.** Find both one-sided limits of $f(x)=\frac{x^2-3x}{x+1}$ at −1. The top at −1 is $(-1)^2-3(-1)=1+3=4$, positive and not 0. So the form is $\frac40$, and near −1 the top stays positive. The bottom $x+1$ is $-0.01$ at $-1.01$ and $+0.01$ at $-0.99$. So
+
+$$ \lim_{x\to-1^-}f(x)=-\infty,\qquad\lim_{x\to-1^+}f(x)=\infty
+
+**With a minus in front.** $-\frac{5}{(x-3)^2}$: the fraction is positive on both sides, and the minus turns it over. Both one-sided limits are $-\infty$. Do not look for a negative number in the bottom. The minus stands in front of the whole fraction.
+
+?? Find both one-sided limits of $-\frac{2x}{(x-4)^2}$ at 4.
+=> $2x$ is about 8, the square is positive, so the fraction runs up on both sides. The minus in front turns it over: both $-\infty$.
+
+## Step 5. Trigonometric and other bottoms
 
 The practice set also has bottoms such as $1-\cos x$, $\sin x$ or $\tan^2x$ (all in radians). Ask one question: which sign does the bottom have close to the target?
 
@@ -102,10 +136,33 @@ The practice set also has bottoms such as $1-\cos x$, $\sin x$ or $\tan^2x$ (all
 
 @fig trig | Two graphs near 0. (a) y = 1/(1 − cos x) running up on both sides. (b) y = (x − 4)/sin x running up on the left and down on the right.
 
+**Why is $1-\cos x$ never negative?** The cosine is a coordinate of a point on the unit circle, so it is at most 1. Near 0 it is just under 1: $\cos(0.1)=0.9950$ and $\cos(-0.1)=0.9950$ too. So $1-\cos x$ is 0.0050 on both sides, small and positive.
+
+**The same, moved sideways.** $\frac{x}{1-\cos(x-3)}$ at 3: the top is about 3, positive. Near 3 the angle $x-3$ is close to 0, so the bottom is small and positive on both sides. Both limits are $\infty$. In the form $\cos(x-3)$ always ask what happens to the inside, not to $x$.
+
+**Why does the sine change its sign at 0?** $\sin x$ is the height of the point on the unit circle. A small positive angle such as 0.1 (about 6°) turns the ray a little up: height 0.0998. The angle −0.1 turns it a little down: height −0.0998. The tangent behaves the same way near 0: $\tan(0.1)=0.1003$ and $\tan(-0.1)=-0.1003$. Its square is positive on both sides, 0.0101. So $\frac{1}{\tan x}$ has two different sides at 0, and $\frac{1}{\tan^2x}$ has the limit $\infty$.
+
+**With an exponential.** $\frac{2}{e^x-1}$ at 0: left of 0, $e^x$ is a little less than 1 ($e^{-0.01}=0.9900$), so the bottom is negative: $-\infty$. Right of 0 it is a little more than 1, so the bottom is positive: $\infty$.
+
 ?? A student wants to use the sign rule for $\frac{x}{\cos x-1}$ at 0. Is it $\frac b0$ there?
 => No: the top is 0 too, so it is $\frac00$ and needs other tools. The sign rule needs a **nonzero** top.
 
-## Step 5. Matching limits and graphs
+## Step 6. Vertical and horizontal asymptotes
+
+A vertical asymptote and a horizontal asymptote are answers to different questions.
+
+| | Vertical, $x=a$ | Horizontal, $y=L$ |
+| --- | --- | --- |
+| What runs? | the outputs, while $x$ stays near $a$ | the inputs $x$, while the outputs settle near $L$ |
+| As a limit | $\lim_{x\to a^\pm}f(x)=\pm\infty$ | $\lim_{x\to\infty}f(x)=L$ |
+| Does the limit exist? | no | yes, it is the number $L$ |
+| May the graph cross it? | no, it runs along it | yes, even again and again |
+
+@fig both-asym | (a) y = 2/(x − 1) runs along the vertical dashed line x = 1 and never crosses it. (b) A curve swings around the horizontal dashed line y = 3, crosses it many times, and the swings get smaller.
+
+{both-asym} shows one of each. For $\frac{2}{x-1}$ substitution of 1 gives $\frac20$: a nonzero number over 0, the sign of a vertical asymptote. At $x=0.91$ the output is −22.2, at $x=0.99$ it is −200. The curve on the right swings around the height 3. It crosses the dashed line many times, but the swings get smaller, so the limit for large $x$ is 3. Lesson 1.15 is about this second kind.
+
+## Step 7. Matching limits and graphs
 
 The first practice sets give limits and ask for graphs, or the other way round. A graph agrees with $\lim_{x\to-1}f(x)=-\infty$ if it runs down on **both** sides of $x=-1$. It may do anything elsewhere.
 
@@ -116,10 +173,62 @@ If two limits are given, such as $\lim_{x\to3^-}f(x)=-\infty$ and $\lim_{x\to3^+
 ?? In {four}, which pictures agree with $\lim_{x\to2^+}f(x)=\infty$?
 => (a) and (c). Only the right side is asked, so the left side does not matter.
 
-## Step 6. The practice sets
+**From the graph to the symbols.** Turn it around: a graph has asymptotes at $x=0$ and $x=4$. On the left of 0 it runs up, on the right of 0 it runs up. On the left of 4 it runs up, on the right of 4 it comes up from below, so near 4 it is far down. Then $\lim_{x\to0}f(x)=\infty$ holds, $\lim_{x\to4^-}f(x)=\infty$ holds, and $\lim_{x\to4^+}f(x)=-\infty$ holds. But $\lim_{x\to4}f(x)=\infty$ is false.
+
+!! read a right branch toward the asymptote. | On the right of the asymptote you naturally trace the curve from left to right, away from the asymptote. A curve that “rises” to the right comes from far below. So its limit is $-\infty$. Move your finger from the right **toward** the dashed line, and then ask: up or down?
+
+?? On the right of $x=5$ a graph falls from high up and flattens out. What is $\lim_{x\to5^+}f(x)$?
+=> Move the finger from the right toward 5: the curve climbs. The limit is $\infty$, although the curve “falls” when it is read from left to right.
+
+## Step 8. Four problems from start to finish
+
+**Problem 1.** Describe $f(x)=\frac{x+2}{x^2-9}$ at both of its asymptotes.
+
+Factor the bottom: $(x-3)(x+3)$. The top $x+2$ is 5 at 3, and −1 at −3. Neither is 0, so both are asymptotes. Now four tests. Write each factor with its sign:
+
+| Test | $x+2$ | $x-3$ | $x+3$ | Quotient | Limit |
+| --- | --- | --- | --- | --- | --- |
+| −3.01 | − | − | − | − over + is − | $-\infty$ at $-3^-$ |
+| −2.99 | − | − | + | − over − is + | $\infty$ at $-3^+$ |
+| 2.99 | + | − | + | + over − is − | $-\infty$ at $3^-$ |
+| 3.01 | + | + | + | + over + is + | $\infty$ at $3^+$ |
+
+Only one factor changes its sign at each asymptote. The other factors keep theirs.
+
+@fig two-asym | The graph of f(x) = (x + 2)/(x² − 9) in three pieces with dashed asymptotes at x = −3 and x = 3; small arrows show down and up at −3, down and up at 3; the middle piece crosses the x axis at −2.
+
+{two-asym} shows the result. The middle piece starts high at the right of −3, crosses the $x$ axis at −2 (there the top is 0), and ends low at the left of 3. The four signs alone would have been enough to sketch it.
+
+**Problem 2.** $g(x)=\frac{x^2-x-6}{(x-3)^2}$ at 3. First check the top: $9-3-6=0$. So the form is $\frac00$, and the sign rule is not allowed yet. Factor: $\frac{(x-3)(x+2)}{(x-3)^2}=\frac{x+2}{x-3}$. **Now** the top is 5 and the bottom goes to 0. Left of 3: $-\infty$. Right of 3: $\infty$. A student who saw the square in the bottom and said “both sides $\infty$” missed that one factor cancels.
+
+**Problem 3.** $h(x)=\frac{1}{\sqrt{x-2}}$ at 2. Left of 2 the root does not exist, so there is no left limit to speak of. Right of 2 the root is small and positive: $\lim_{x\to2^+}h(x)=\infty$.
+
+**Problem 4.** A vaccine campaign wants to reach $p$ percent of a region. A planner uses the cost $C(p)=\frac{200p}{100-p}$ in thousands of dollars. At $p=50$ it is $\frac{10000}{50}=200$. At 90 it is $\frac{18000}{10}=1800$, at 99 it is $\frac{19800}{1}=19\,800$. The bottom is positive for $p<100$, the top is near 20 000. So $\lim_{p\to100^-}C(p)=\infty$. In words: in this model the last percent has no finite price. The right side ($p>100$) makes no sense here, so only the left limit is asked.
+
+?? Describe $\frac{x-1}{x^2-4x}$ on the left and on the right of 4.
+=> Bottom $x(x-4)$. At 4 the top is 3 and $x$ is 4, both positive. $x-4$ is negative on the left ($-\infty$) and positive on the right ($\infty$).
+
+## Step 9. The practice sets
 
 - **Infinite limits: graphical:** asks for all graphs that agree with given limits, or for the limit expressions that agree with one graph. Trace each side separately with a finger. Several answers can be right.
 - **Infinite limits: algebraic:** gives a formula and four combinations of signs. Put in numbers close to the target and write the signs of top and bottom in a small table as in {signs}.
+
+**Three problems like the ones you will meet.** **9a.** For $f(x)=\frac{5}{(x+4)^2}$, describe the one-sided limits at −4. **9b.** The same for $g(x)=\frac{2x}{(x+3)^2}$ at −3. **9c.** The same for $h(x)=\frac{x}{\sin(x-1)}$ at 1 (radians).
+
+9a. Top positive, square positive on both sides. Both limits are $\infty$.
+
+9b. The top is about −6, negative. The square is positive. Both limits are $-\infty$. A student who looks only at the square would say $\infty$.
+
+9c. The top is about 1, positive. Near 1 the angle $x-1$ is small. Left of 1 it is negative, and so is its sine: $-\infty$. Right of 1 the sine is positive: $\infty$.
+
+| | Left test | Top | Bottom | Left limit | Right test | Top | Bottom | Right limit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 9a | −4.01 | + | + | $\infty$ | −3.99 | + | + | $\infty$ |
+| 9b | −3.01 | − | + | $-\infty$ | −2.99 | − | + | $-\infty$ |
+| 9c | 0.99 | + | − | $-\infty$ | 1.01 | + | + | $\infty$ |
+
+?? For $\frac{x-6}{x+2}$ at −2, fill in such a row.
+=> Left test −2.01: top −, bottom −, limit $\infty$. Right test −1.99: top −, bottom +, limit $-\infty$.
 
 ## Summary
 
@@ -131,7 +240,10 @@ If two limits are given, such as $\lim_{x\to3^-}f(x)=-\infty$ and $\lim_{x\to3^+
 | negative | small, negative | $\infty$ |
 | near 0 too | small | $\frac00$: no conclusion |
 
-A square in the bottom has the same sign on both sides. A single factor $x-a$ changes its sign.
+- A square in the bottom has the same sign on both sides. A single factor $x-a$ changes its sign.
+- $\lim_{x\to a}f(x)=\infty$ needs both sides to run up.
+- Infinity is a direction, not a number.
+- Left of $a$ means smaller than $a$, also for negative $a$.
 
 ## Check yourself
 
@@ -170,22 +282,33 @@ For questions 1 to 8, find both one-sided limits.
 11. Find $\lim_{x\to3^+}\ln(x-3)$.
 => The inside heads for 0 from above: $-\infty$.
 
-12. Choose all statements that follow from $\lim_{x\to7}f(x)=\infty$. (a) $f(7)$ is undefined. (b) $\lim_{x\to7^-}f(x)=\infty$. (c) $x=7$ is a vertical asymptote. (d) The limit is a very large number.
+12. Find $\lim_{x\to2^+}\frac{x^2-5}{x-2}$ and $\lim_{x\to2^-}\frac{x^2-5}{x-2}$.
+=> The top is about −1. Right of 2 the bottom is positive: $-\infty$. Left of 2 it is negative: $\infty$.
+
+13. Choose all statements that follow from $\lim_{x\to7}f(x)=\infty$. (a) $f(7)$ is undefined. (b) $\lim_{x\to7^-}f(x)=\infty$. (c) $x=7$ is a vertical asymptote. (d) The limit is a very large number.
 => (b) and (c). $f(7)$ may be defined separately, and $\infty$ is not a number.
 
-13. Find the mistake. “$\lim_{x\to0}\frac1x=\infty$, since $\frac{1}{0.001}=1000$, $\frac{1}{0.0001}=10000$.”
+14. Find the mistake. “$\lim_{x\to0}\frac1x=\infty$, since $\frac{1}{0.001}=1000$, $\frac{1}{0.0001}=10000$.”
 => Only the right side was tested. On the left it is −1000, −10000. The two-sided limit does not exist.
 
-14. Find the mistake. For $\frac{x-5}{x-2}$ at $2^+$ a student says: “the bottom is small and positive, so it is $\infty$.”
+15. Find the mistake. For $\frac{x-5}{x-2}$ at $2^+$ a student says: “the bottom is small and positive, so it is $\infty$.”
 => The top is about −3. Negative over positive is negative: $-\infty$.
 
-15. A screening program costs \$40,000 per year plus \$12 per test. The cost per test for $n$ tests is $\frac{40000}{n}+12$. What happens as $n\to0^+$?
+16. Find the mistake. “$x=-6.99$ is left of −7, because the 6 is smaller than the 7. At −6.99, $x+7=0.01$ is positive, so $\lim_{x\to-7^-}\frac{1}{x+7}=\infty$.”
+=> −6.99 is larger than −7, so it is right of it. A left test number is −7.01, where $x+7=-0.01$. The left limit is $-\infty$.
+
+17. A screening program costs \$40,000 per year plus \$12 per test. The cost per test for $n$ tests is $\frac{40000}{n}+12$. What happens as $n\to0^+$?
 => It runs to $\infty$. The fixed cost is spread over almost no tests.
 
-16. The loss of a classifier is $-\ln p$, where $p$ is the probability it gives to the right answer. Find $\lim_{p\to0^+}(-\ln p)$ and $\lim_{p\to1^-}(-\ln p)$.
+18. The loss of a classifier is $-\ln p$, where $p$ is the probability it gives to the right answer. Find $\lim_{p\to0^+}(-\ln p)$ and $\lim_{p\to1^-}(-\ln p)$.
 => $\infty$ and 0. A confident wrong answer is punished without bound, a confident right one costs nothing.
 
-17. **Mixed review (unit 1, lesson 13).** Can the discontinuity of $\frac{x-5}{x-2}$ at 2 be removed?
+19. Describe $\frac{x^2-1}{(x-1)^2}$ at 1.
+=> The top is 0 as well. $\frac{(x-1)(x+1)}{(x-1)^2}=\frac{x+1}{x-1}$, with the top near 2. Left: $-\infty$. Right: $\infty$.
+
+20. **Mixed review (unit 1, lesson 13).** Can the discontinuity of $\frac{x-5}{x-2}$ at 2 be removed?
 => No. It is infinite.
 
 **Ready for the practice sets?** The exercises are **Infinite limits: graphical** and **Infinite limits: algebraic**. If you got questions 5 and 6 with signs alone, go ahead.
+
+**Next: lesson 1.15, limits at infinity.** There the infinity sign moves to the other side: $x$ itself runs without bound, and you ask where the outputs settle.

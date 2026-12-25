@@ -7,6 +7,8 @@ $$ (f\cdot g)'=f'\cdot g+f\cdot g'
 
 **Where you will use this.** Whenever two changing quantities are multiplied: price times number sold, rate times population, weight times input.
 
+Keep the word “factor” in mind. In $x^2\sin x$ the two factors are $x^2$ and $\sin x$. Both contain $x$, so both change when $x$ changes. That is what makes products harder than sums.
+
 @fig idea | A rectangle with width f and height g. It grows by a strip on the right with area f′·g·h and a strip on top with area f·g′·h, plus a tiny corner.
 
 {idea} is the whole proof in one picture. A rectangle has the area $f\cdot g$. When both sides grow a little, two strips are added. The first strip is (growth of the width) times height, the second is width times (growth of the height). The corner is tiny times tiny and does not count.
@@ -22,10 +24,10 @@ $$ (f\cdot g)'=f'\cdot g+f\cdot g'
 (d) $f(1)=2$, $f'(1)=3$. Which is the height?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $2x$, $\cos x$, $e^x$, $\frac{1}{2\sqrt x}$. See Step 2.
+=> (a) $2x$, $\cos x$, $e^x$, $\frac{1}{2\sqrt x}$. See Step 3.
 => (b) $x^5$, so $5x^4$. See Step 1.
-=> (c) $e^x(x+1)$. See Step 3.
-=> (d) $f(1)=2$. See Step 4.
+=> (c) $e^x(x+1)$. See Step 5.
+=> (d) $f(1)=2$. See Step 6.
 
 ## Step 1. The rule, and a test
 
@@ -36,16 +38,37 @@ Say it: **derivative of the first times the second, plus the first times the der
 Test it with something you know: $x^3\cdot x^2=x^5$, with derivative $5x^4$.
 
 - Product rule: $3x^2\cdot x^2+x^3\cdot2x=3x^4+2x^4=5x^4$. Correct.
-- Derivative times derivative: $3x^2\cdot2x=6x^3$. Wrong.
+- Derivative times derivative: $3x^2\cdot2x=6x^3$. Wrong. Not even the exponent fits.
 
 !! never multiply the two derivatives. | $(fg)'$ is not $f'g'$. This is the most common mistake of the lesson. The rectangle shows why: two strips, each as long as a whole side.
 
-@anim uc2l10_rect | **Watch it move: two strips.** The area of a rectangle whose sides both grow. | A rectangle with width 4 and height 3 grows by h·1 in width and h·2 in height; the added area is 3h + 8h + 2h², and per unit of h it goes to 11
+The rule is often written with short names: $(uv)'=u'v+uv'$. The letters do not matter. The order does not matter either: $fg'+f'g$ is the same sum. What matters is the pattern. There are two terms, there is a plus between them, and each term has exactly one prime.
 
 ?? Test the rule on $x\cdot x^4$.
 => $1\cdot x^4+x\cdot4x^3=5x^4$. And $x^5$ has the derivative $5x^4$.
 
-## Step 2. Use it in three lines
+## Step 2. Why two strips? An example with numbers
+
+A rectangular garden is 4 m wide and 3 m high. Its width grows by 1 m per year, its height by 2 m per year. How fast does the area grow at the start?
+
+- Because of the width, a strip is added at the side. It is as long as the **height**: $1\cdot3=3$ square meters per year.
+- Because of the height, a strip is added on top. It is as long as the **width**: $4\cdot2=8$ square meters per year.
+- Together: $3+8=11$ square meters per year.
+
+@anim uc2l10_rect | **Watch it move: two strips.** The area of a rectangle whose sides both grow. | A rectangle with width 4 and height 3 grows by h·1 in width and h·2 in height; the added area is 3h + 8h + 2h², and per unit of h it goes to 11
+
+Check it with a small time, 0.1 years. The width is then 4.1, the height 3.2, the area 13.12. It was 12. So 1.12 was added in 0.1 years, which is 11.2 per year. For 0.01 years you get 11.02. The number heads for 11. What is too much comes from the little corner, $1\cdot2\cdot h^2$, and it fades away.
+
+“Derivative times derivative” would say $1\cdot2=2$. Compare this with the picture: it is only the corner, the part that does **not** count. The two large strips would be forgotten.
+
+@fig strips | The garden: a rectangle 4 by 3. On the right a strip of width 0.5 and height 3, labeled 1 times 3. On top a strip of width 4 and height 1, labeled 4 times 2. A tiny corner at the upper right.
+
+?? A picture is 10 cm wide and 6 cm high. The width grows by 2 cm per second, the height shrinks by 1 cm per second. How fast does the area change?
+=> $2\cdot6+10\cdot(-1)=2$ square centimeters per second. One strip is added, another is taken away.
+
+You can also think of it as a sentence about money. You earn 20 dollars per hour and work 30 hours per week. Your hourly pay rises by 1 dollar per year, your hours by 2 per year. The extra money comes from two sources. The higher pay counts for all your **old hours**: $1\cdot30=30$. The extra hours are paid at the **old rate**: $20\cdot2=40$. Together your weekly income grows by about 70 dollars per year. Nobody would calculate $1\cdot2$ here.
+
+## Step 3. Use it in three lines
 
 $$ y=x^2\sin x
 
@@ -62,33 +85,66 @@ $$ y'=2x\sin x+x^2\cos x
 
 @fig cross | The two-by-two table for x² sin x with two crossing arrows: 2x goes with sin x, and x² goes with cos x.
 
+Read the arrows: the derivative of the first goes with the plain second, and the plain first goes with the derivative of the second. If you write the little table every time, you cannot multiply the wrong things.
+
 Two more:
 
-- $y=e^x\cos x$: $\ y'=e^x\cos x+e^x(-\sin x)=e^x(\cos x-\sin x)$.
-- $y=x^{-2}\cos x$: $\ y'=-2x^{-3}\cos x+x^{-2}(-\sin x)=-\frac{2\cos x}{x^3}-\frac{\sin x}{x^2}$.
+**$y=e^x\cos x$.** Parts: $e^x$ with derivative $e^x$, and $\cos x$ with derivative $-\sin x$.
+
+$$ y'=e^x\cos x+e^x(-\sin x)=e^x(\cos x-\sin x)
+
+Here it looks as if the first factor had not been differentiated at all. It has. $e^x$ is its own derivative, so you cannot see the difference between $f'$ and $f$. In the first term it is the derivative, in the second the function.
+
+**$y=x^{-2}\cos x$.** Parts: $x^{-2}$ with derivative $-2x^{-3}$, and $\cos x$ with derivative $-\sin x$.
+
+$$ y'=-2x^{-3}\cos x+x^{-2}(-\sin x)=-\frac{2\cos x}{x^3}-\frac{\sin x}{x^2}
 
 !! put a negative derivative in brackets. | $x^{-2}\cdot(-\sin x)$, not $x^{-2}-\sin x$. The minus belongs to the factor.
 
 ?? Find $\frac{d}{dx}(x\ln x)$.
 => $1\cdot\ln x+x\cdot\frac1x=\ln x+1$.
 
-## Step 3. Is it a product, and can it be simpler?
+## Step 4. When do you need it?
 
-- $5\sin x$ is a number times a function. The product rule would work ($0\cdot\sin x+5\cos x$), but the constant multiple rule is faster.
-- $x^2(3x-4)$: multiply out, then no product rule is needed.
-- $\sin x\cdot\cos x$, $x\,e^x$, $\sqrt x\,\ln x$: product rule.
-- $\sin(2x)$ is **not** a product of sin and $2x$. It is a function inside a function (unit 3).
+The product rule costs time. Ask two questions first.
 
-Tidy the result if there is a common factor: $x\,e^x$ has the derivative $e^x+x\,e^x=e^x(1+x)$. That form shows where the derivative is 0: at $x=-1$.
+**Is one factor just a number?** $5\sin x$ is a number times a function. The product rule would work ($0\cdot\sin x+5\cos x$), but the constant multiple rule is faster: $5\cos x$.
+
+**Can I multiply out?** For $x^2(3x-4)$ you get $3x^3-4x^2$ and need no product rule. For $\sqrt x\,(x+1)=x^{3/2}+x^{1/2}$ it is the same.
+
+If the answer to both is no, take the product rule.
+
+| Expression | Way |
+| --- | --- |
+| $7e^x$ | constant multiple rule |
+| $x(x^2-5)$ | multiply out |
+| $\sin x\cdot\cos x$, $x\,e^x$, $\sqrt x\,\ln x$ | product rule |
+| $\frac{\sin x}{x^2}$ | write $x^{-2}\sin x$, then product rule |
+| $\sin(2x)$, $e^{x^2}$ | not a product: a function inside a function (unit 3) |
+
+!! $\sin(2x)$ is not $\sin$ times $2x$. | The sine is the name of a function, and $2x$ is its input. A product would be $\sin x\cdot2x$.
+
+?? Which of these need the product rule: $4\ln x$, $x\ln x$, $(x+2)(x-2)$, $\ln(4x)$, $e^x\sin x$?
+=> $x\ln x$ and $e^x\sin x$. $4\ln x$ has a number in front, $(x+2)(x-2)=x^2-4$, and $\ln(4x)$ is a function inside a function.
+
+## Step 5. Tidy up the result
+
+A common factor in both terms can be taken out. $x\,e^x$ has the derivative $1\cdot e^x+x\,e^x=e^x(1+x)$. Why bother? The factored form shows where the derivative is 0. $e^x$ is never 0, so only $1+x=0$ is possible: $x=-1$.
 
 @fig xex | The curve y = x·eˣ with a level tangent line at x = −1, where (1 + x)eˣ is 0.
 
+Look at {xex}. Left of −1 the curve falls slowly, right of −1 it climbs faster and faster. The factor $1+x$ has exactly this sign: negative before −1, positive after.
+
 With roots, write powers: $\sqrt x\sin x$ gives $\frac{1}{2\sqrt x}\sin x+\sqrt x\cos x$.
+
+In multiple choice, the choices look alike, and usually only a sign or an exponent is different. For $y=x^{-3}\sin x$, the correct result is $\frac{\cos x}{x^3}-\frac{3\sin x}{x^4}$. A typical wrong choice has $\frac{3\sin x}{x^2}$, from lowering −3 in the wrong direction. Another has sine and cosine exchanged. So do your own work first, and look at the choices afterwards.
 
 ?? Find the derivative of $x^2e^x$, with factors taken out.
 => $2x\,e^x+x^2e^x=x\,e^x(2+x)$.
 
-## Step 4. Values from a table
+@anim uc2l10_terms | **Watch it move: two terms make the slope.** The curve $y=x\,e^x$ and the two parts of its derivative as bars. | The curve y = x eˣ with a moving tangent line at x = −2, −1, 0 and 0.8; one bar shows eˣ, one shows x eˣ, and the third shows their sum, the slope
+
+## Step 6. Values from a table
 
 | $x$ | $f(x)$ | $g(x)$ | $f'(x)$ | $g'(x)$ |
 | --- | --- | --- | --- | --- |
@@ -100,12 +156,14 @@ $$ P'(4)=f'(4)\,g(4)+f(4)\,g'(4)=2\cdot5+(-3)\cdot6=10-18=-8
 
 Here you need **all four** numbers. In lesson 2.7, for sums, the heights were bait. For products they matter: a strip is as long as the other side.
 
+@fig pairs | The table row 4, −3, 5, 2, 6 with two arcs: one joins f′ = 2 with g = 5, the other joins f = −3 with g′ = 6.
+
 !! a zero does not kill everything. | If $f'(4)=0$, only the first term disappears. The second, $f(4)g'(4)$, is still there.
 
 ?? $f(2)=0$, $f'(2)=7$, $g(2)=3$, $g'(2)=100$. Find $(fg)'(2)$.
 => $7\cdot3+0\cdot100=21$.
 
-## Step 5. One table value, one formula
+## Step 7. One table value, one formula
 
 Given: $f(-2)=3$ and $f'(-2)=5$. And $g(x)=\frac{1}{x^2}$. Find the derivative of $F(x)=f(x)\,g(x)$ at $x=-2$.
 
@@ -119,10 +177,88 @@ Differentiate the formula first, and only then put in the number.
 ?? $f(3)=-1$, $f'(3)=4$, $g(x)=x^2$. Find $(fg)'(3)$.
 => $g(3)=9$, $g'(3)=6$. $4\cdot9+(-1)\cdot6=30$.
 
-## Step 6. The practice sets
+## Step 8. Where the rule comes from
 
-- **Differentiate products:** make the little table, multiply crosswise. In multiple choice, find the term with the minus and check its sign.
-- **Product rule with tables:** write the rule with letters first, then put in the four numbers with brackets.
+The rectangle gives the idea. The definition of the derivative gives the proof. You want the limit of
+
+$$ \frac{f(x+h)\,g(x+h)-f(x)\,g(x)}{h}
+
+Both factors change at once. That is the difficulty. So you let them change **one after the other**. Between the two products you put a stop: the first factor is already new, the second still old, $f(x+h)\,g(x)$. You subtract it and add it again, which changes nothing:
+
+$$ \frac{f(x+h)g(x+h)-f(x+h)g(x)}{h}+\frac{f(x+h)g(x)-f(x)g(x)}{h}
+
+In the first fraction only $g$ changes, in the second only $f$. Take the common factors out:
+
+$$ f(x+h)\cdot\frac{g(x+h)-g(x)}{h}+g(x)\cdot\frac{f(x+h)-f(x)}{h}
+
+Now let $h\to0$. The fractions become $g'(x)$ and $f'(x)$. And $f(x+h)\to f(x)$, because a differentiable function is continuous (lesson 2.5). Result: $f(x)g'(x)+g(x)f'(x)$. That is the rule, and each strip of the rectangle is one of the two terms.
+
+You do not have to know this proof by heart. But the trick is worth remembering: if two things change at once, put a stop between them and change one at a time.
+
+?? Where in this proof is it used that $f$ is continuous?
+=> At $f(x+h)\to f(x)$. Without continuity the first factor would not settle on $f(x)$.
+
+## Step 9. Three factors
+
+What about $x\cdot e^x\cdot\sin x$? The idea stays: change one factor at a time and leave the others. Three factors give three terms:
+
+$$ (fgk)'=f'gk+fg'k+fgk'
+
+For $x\,e^x\sin x$: $\ e^x\sin x+x\,e^x\sin x+x\,e^x\cos x$. Each term has exactly one derivative in it.
+
+This also explains the power rule once more. $x^3=x\cdot x\cdot x$. Each factor has the derivative 1, so there are three terms $x\cdot x$: $3x^2$.
+
+?? Find the derivative of $x^2\cdot e^x\cdot\cos x$.
+=> $2x\,e^x\cos x+x^2e^x\cos x-x^2e^x\sin x$.
+
+## Step 10. Percent growth adds
+
+Here is a use of the rule that you can do in your head. Divide the product rule by the product $fg$:
+
+$$ \frac{(fg)'}{fg}=\frac{f'}{f}+\frac{g'}{g}
+
+$\frac{f'}{f}$ is the growth compared with the size. That is what people mean by “percent growth”. So the formula says: **the percent growth of a product is the sum of the percent growths.**
+
+A shop sells 3% more items each year and raises the price by 2% each year. Its income (items times price) grows by about $3\%+2\%=5\%$ per year. Not by 6%, and not by 2.5%.
+
+Compare it with the exact numbers. After one year the income is $1.03\cdot1.02=1.0506$ times as large: 5.06%. The extra 0.06% is the little corner of the rectangle again. For one moment, instead of a whole year, it disappears.
+
+If one of the two shrinks, its percentage is negative. People in a city: 1% more per year. Visits to the doctor per person: 4% fewer per year. All visits together: about $1\%-4\%=-3\%$ per year.
+
+?? The number of patients in a study grows by 10% per month. The cost per patient falls by 2% per month. How fast do the total costs grow?
+=> About 8% per month.
+
+## Step 11. Five problems from start to finish
+
+**Problem 1.** Find $\frac{d}{dx}\left(\frac{\ln x}{x}\right)$ with the product rule. Write $x^{-1}\ln x$. Derivative: $-x^{-2}\ln x+x^{-1}\cdot\frac1x=\frac{-\ln x+1}{x^2}=\frac{1-\ln x}{x^2}$.
+
+**Problem 2.** Find the tangent line to $y=x^2e^x$ at $x=1$. Height: $e$. Slope: $2x\,e^x+x^2e^x$, at 1: $2e+e=3e$. Line: $y-e=3e(x-1)$, so $y=3e\,x-2e$.
+
+**Problem 3.** $f(5)=-2$, $f'(5)=3$, $g(5)=4$, $g'(5)=-1$. Find the derivative of $H(x)=x\cdot f(x)+f(x)g(x)$ at $x=5$. First term: $1\cdot f+x\cdot f'=-2+15=13$. Second term: $f'g+fg'=12+2=14$. Together 27.
+
+**Problem 4.** Where does $y=(x^2-3)e^x$ have level tangent lines? $2x\,e^x+(x^2-3)e^x=e^x(x^2+2x-3)=e^x(x+3)(x-1)$. So at $x=-3$ and $x=1$. $e^x$ is never 0.
+
+**Problem 5: infections.** The number of new infections per day is about $\beta\cdot S\cdot I$: a constant times the number of people who can still get sick times the number of sick people. Take $\beta=0.0001$. Today $S=5000$ and $I=200$. $S$ falls by 100 per day, $I$ rises by 40 per day. How do the new infections change? $\beta(S'I+SI')=0.0001\cdot(-100\cdot200+5000\cdot40)=0.0001\cdot180000=18$. Today there are $0.0001\cdot5000\cdot200=100$ new infections, and this number rises by about 18 per day. The two terms show the two effects: fewer people left to infect ($-2$) and more people who infect ($+20$). In percent: $S$ falls by 2% per day, $I$ rises by 20%, together 18%, as in Step 10.
+
+## Step 12. The practice sets
+
+- **Differentiate products:** make the little table, multiply crosswise. In multiple choice, find the term with the minus and check its sign, then check the exponents.
+- **Product rule with tables:** write the rule with letters first, then put in the four numbers with brackets. In half of the questions one function is a formula, and you work out its two numbers yourself.
+
+**Five problems like the ones you will meet.** **12a.** $f(x)=x^{-4}\cos x$. **12b.** $g(x)=\ln x\cdot\sin x$. **12c.** At $x=2$: $f=-5$, $g=7$, $f'=0$, $g'=3$. Find $F'(2)$ for $F=f\cdot g$. **12d.** $f(-1)=4$, $f'(-1)=6$, $g(x)=\frac1{x^3}$. Find $F'(-1)$ for $F=f\cdot g$. **12e.** $f(2)=-3$, $f'(2)=0$, $g(x)=x^4$. Evaluate $\frac{d}{dx}[f(x)g(x)]$ at $x=2$.
+
+12a. $-4x^{-5}\cos x-x^{-4}\sin x$.
+
+12b. $\frac{\sin x}{x}+\ln x\cos x$.
+
+12c. $0\cdot7+(-5)\cdot3=-15$.
+
+12d. $g(-1)=-1$. $g'(x)=-3x^{-4}$, so $g'(-1)=-3$. $6\cdot(-1)+4\cdot(-3)=-18$.
+
+12e. $g(2)=16$, $g'(x)=4x^3$, $g'(2)=32$. $0\cdot16+(-3)\cdot32=-96$.
+
+?? $f(-2)=1$, $f'(-2)=5$, $g(x)=x^2$. Find $(fg)'(-2)$.
+=> $g(-2)=4$, $g'(-2)=-4$. $5\cdot4+1\cdot(-4)=16$.
 
 ## Summary
 
@@ -132,6 +268,9 @@ Differentiate the formula first, and only then put in the number.
 | Picture | rectangle: two strips |
 | First ask | is one factor a number? can I multiply out? |
 | Table questions | you need heights and slopes |
+
+- $(fg)'=f'g+fg'$: two terms, one prime in each.
+- With three factors there are three terms.
 
 ## Check yourself
 
@@ -171,19 +310,30 @@ Differentiate the formula first, and only then put in the number.
 12. Find the tangent line to $y=x\,e^x$ at $x=0$.
 => Point $(0,0)$, slope $e^0(1+0)=1$: $y=x$.
 
-13. A city has $N(t)$ people and each of them has on average $r(t)$ doctor visits per year. This year $N=200{,}000$ and $r=4$. $N$ grows by 3,000 per year and $r$ by 0.1 per year. How fast does the number of visits grow?
+13. Where does $y=x^3e^x$ have level tangent lines?
+=> $3x^2e^x+x^3e^x=x^2e^x(3+x)$. At $x=0$ and $x=-3$.
+
+14. Find $\frac{d}{dx}\left(\frac{e^x}{x}\right)$ by writing it as a product.
+=> $x^{-1}e^x$: $-x^{-2}e^x+x^{-1}e^x=\frac{e^x(x-1)}{x^2}$.
+
+15. A city has $N(t)$ people and each of them has on average $r(t)$ doctor visits per year. This year $N=200{,}000$ and $r=4$. $N$ grows by 3,000 per year and $r$ by 0.1 per year. How fast does the number of visits grow?
 => $N'r+Nr'=3000\cdot4+200000\cdot0.1=12000+20000=32{,}000$ visits per year, per year.
 
-14. Choose all that are correct. (a) $(fg)'=f'g'$. (b) $(fg)'=fg'+f'g$. (c) $(7f)'=7f'$. (d) $(f\cdot f)'=2f\cdot f'$. (e) If $f'(a)=0$, then $(fg)'(a)=0$.
+16. Choose all that are correct. (a) $(fg)'=f'g'$. (b) $(fg)'=fg'+f'g$. (c) $(7f)'=7f'$. (d) $(f\cdot f)'=2f\cdot f'$. (e) If $f'(a)=0$, then $(fg)'(a)=0$.
 => (b), (c) and (d). In (d) both terms are $f\cdot f'$.
 
-15. Find the mistake. “$\frac{d}{dx}(x^2\cos x)=2x\cos x+x^2\sin x$.”
+17. Find the mistake. “$\frac{d}{dx}(x^2\cos x)=2x\cos x+x^2\sin x$.”
 => The derivative of the cosine is $-\sin x$: $2x\cos x-x^2\sin x$.
 
-16. Find the mistake. “$f'(2)=0$, $g'(2)=3$, $f(2)=5$, $g(2)=1$. $(fg)'(2)=0\cdot3=0$.”
+18. Find the mistake. “$f'(2)=0$, $g'(2)=3$, $f(2)=5$, $g(2)=1$. $(fg)'(2)=0\cdot3=0$.”
 => The derivatives were multiplied. $0\cdot1+5\cdot3=15$.
 
-17. **Mixed review (unit 2, lesson 9).** Find $\frac{d}{dx}(3x\ln x-3x)$.
+19. In a network, a weight $w$ and an input $a$ both depend on $t$. $w=0.5$, $a=8$, $w'=0.1$, $a'=-2$. How fast does $w\cdot a$ change?
+=> $0.1\cdot8+0.5\cdot(-2)=-0.2$.
+
+20. **Mixed review (unit 2, lesson 9).** Find $\frac{d}{dx}(3x\ln x-3x)$.
 => $3\ln x+3-3=3\ln x$.
 
 **Ready for the practice sets?** The exercises are **Differentiate products** and **Product rule with tables**. If questions 1, 9 and 11 went well, go ahead.
+
+**Next: lesson 2.11, the quotient rule.** The same thought for $\frac{f}{g}$, but with a minus sign and a denominator.

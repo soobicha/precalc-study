@@ -23,7 +23,7 @@ const ok = (c, m, x) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL 
       for (const l of L) {
         await p.evaluate(k => { location.hash = `#/lesson/${k}/plan`; }, l.key);
         await p.waitForFunction(t => document.querySelector('.plan .prow') && document.querySelector('h1').textContent.endsWith(t), l.title);
-        const o = await p.evaluate(() => ({ rows: document.querySelectorAll('.prow').length, wide: document.documentElement.scrollWidth > innerWidth + 1, un: /NaN|null/.test(document.querySelector('.plan').innerText) || (document.querySelector('.plan').innerText.match(/undefined/g) || []).length > (JSON.stringify(Plan._.get(App.lesson.key)).match(/undefined/g) || []).length, dead: [...document.querySelectorAll('.prow')].filter(r => !r.querySelector('a') && !/unit pack/.test(r.innerText)).length }));
+        const o = await p.evaluate(() => ({ rows: document.querySelectorAll('.prow').length, wide: document.documentElement.scrollWidth > innerWidth + 1, un: /NaN|null/.test(document.querySelector('.plan').innerText) || (document.querySelector('.plan').innerText.match(/undefined/g) || []).length > (JSON.stringify(Plan._.get(App.lesson.key)).match(/undefined/g) || []).length, dead: [...document.querySelectorAll('.prow')].filter(r => !r.querySelector('a') && !/course pack/.test(r.innerText)).length }));
         if (o.wide || o.un || o.dead || o.rows !== D.lessons[l.key].sit.flat().length + D.lessons[l.key].quiz.length + 1) probs.push([l.key, w, o]);
       }
     }

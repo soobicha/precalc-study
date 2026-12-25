@@ -477,174 +477,239 @@
 ],
 "c1-1": [
 "uc1l1_close",
+"uc1l1_dot",
 "uc1l1_jump",
 "uc1l1_speed"
 ],
 "c1-2": [
 "uc1l2_walk",
 "uc1l2_blow",
+"uc1l2_wild",
 "uc1l2_check"
 ],
 "c1-3": [
 "uc1l3_table",
 "uc1l3_ends",
+"uc1l3_fool",
 "uc1l3_round"
 ],
 "c1-4": [
 "uc1l4_game",
+"uc1l4_slope",
 "uc1l4_curve",
 "uc1l4_lose"
 ],
 "c1-5": [
+"uc1l5_rect",
 "uc1l5_sum",
 "uc1l5_chain",
 "uc1l5_above"
 ],
 "c1-6": [
 "uc1l6_three",
+"uc1l6_tan",
 "uc1l6_piece",
-"uc1l6_tan"
+"uc1l6_abs"
 ],
 "c1-7": [
 "uc1l7_factor",
 "uc1l7_conj",
-"uc1l7_race"
+"uc1l7_race",
+"uc1l7_slope"
 ],
 "c1-8": [
+"uc1l8_share",
 "uc1l8_path",
 "uc1l8_sort"
 ],
 "c1-9": [
 "uc1l9_zoom",
 "uc1l9_check",
-"uc1l9_areas"
+"uc1l9_areas",
+"uc1l9_match"
 ],
 "c1-10": [
+"uc1l10_dot",
 "uc1l10_ask",
 "uc1l10_hunt"
 ],
 "c1-11": [
+"uc1l11_fingers",
 "uc1l11_stairs",
 "uc1l11_slide"
 ],
 "c1-12": [
+"uc1l12_ends",
 "uc1l12_scan",
 "uc1l12_domain"
 ],
 "c1-13": [
 "uc1l13_dot",
+"uc1l13_osc",
 "uc1l13_bend"
 ],
 "c1-14": [
+"uc1l14_ceiling",
 "uc1l14_sign",
 "uc1l14_match"
 ],
 "c1-15": [
+"uc1l15_strip",
 "uc1l15_shrink",
-"uc1l15_ends"
+"uc1l15_ends",
+"uc1l15_wild"
 ],
 "c1-16": [
+"uc1l16_try",
 "uc1l16_table",
 "uc1l16_half"
 ],
 "c2-1": [
+"uc2l1_pairs",
 "uc2l1_slide",
+"uc2l1_zoom",
 "uc2l1_read"
 ],
 "c2-2": [
+"uc2l2_names",
 "uc2l2_expand",
-"uc2l2_h"
+"uc2l2_h",
+"uc2l2_rank"
 ],
 "c2-3": [
+"uc2l3_close",
 "uc2l3_two",
-"uc2l3_func"
+"uc2l3_func",
+"uc2l3_match"
 ],
 "c2-4": [
-"uc2l4_step"
+"uc2l4_pick",
+"uc2l4_step",
+"uc2l4_three"
 ],
 "c2-5": [
 "uc2l5_zoom",
-"uc2l5_sides"
+"uc2l5_jump",
+"uc2l5_sides",
+"uc2l5_tour"
 ],
 "c2-6": [
 "uc2l6_square",
-"uc2l6_moves"
+"uc2l6_terms",
+"uc2l6_moves",
+"uc2l6_slide"
 ],
 "c2-7": [
+"uc2l7_scale",
+"uc2l7_sum",
 "uc2l7_term",
-"uc2l7_sum"
+"uc2l7_table"
 ],
 "c2-8": [
 "uc2l8_poly",
-"uc2l8_tangent"
+"uc2l8_tangent",
+"uc2l8_walk",
+"uc2l8_level"
 ],
 "c2-9": [
 "uc2l9_sin",
+"uc2l9_wheel",
+"uc2l9_base",
 "uc2l9_exp"
 ],
 "c2-10": [
 "uc2l10_rect",
+"uc2l10_terms",
 "uc2l10_table"
 ],
 "c2-11": [
+"uc2l11_share",
 "uc2l11_build",
-"uc2l11_normal"
+"uc2l11_normal",
+"uc2l11_top"
 ],
 "c2-12": [
 "uc2l12_tan",
+"uc2l12_sec",
 "uc2l12_slope"
 ],
 "c2-13": [
+"uc2l13_gap",
 "uc2l13_power",
-"uc2l13_squeeze"
+"uc2l13_squeeze",
+"uc2l13_shift"
 ],
 "c3-1": [
+"uc3l1_gears",
 "uc3l1_layers",
-"uc3l1_gears"
+"uc3l1_wave",
+"uc3l1_path"
 ],
 "c3-2": [
+"uc3l2_prop",
 "uc3l2_base",
+"uc3l2_logbase",
 "uc3l2_eval"
 ],
 "c3-3": [
+"uc3l3_tag",
+"uc3l3_circle",
 "uc3l3_solve",
-"uc3l3_circle"
+"uc3l3_tilt"
 ],
 "c3-4": [
 "uc3l4_name",
-"uc3l4_ln"
+"uc3l4_fold",
+"uc3l4_ln",
+"uc3l4_logit"
 ],
 "c3-5": [
 "uc3l5_mirror",
-"uc3l5_table"
+"uc3l5_pairs",
+"uc3l5_table",
+"uc3l5_search"
 ],
 "c3-6": [
 "uc3l6_arcsin",
+"uc3l6_sum",
+"uc3l6_arctan",
 "uc3l6_chain"
 ],
 "c3-7": [
 "uc3l7_sort",
+"uc3l7_nest",
+"uc3l7_test",
 "uc3l7_short"
 ],
 "c3-8": [
 "uc3l8_onion",
-"uc3l8_plan"
+"uc3l8_plan",
+"uc3l8_three",
+"uc3l8_drug"
 ],
 "c3-9": [
 "uc3l9_slope",
-"uc3l9_implicit"
+"uc3l9_diff",
+"uc3l9_implicit",
+"uc3l9_epidemic"
 ],
 "c3-10": [
 "uc3l10_unmask",
-"uc3l10_zoom"
+"uc3l10_sin",
+"uc3l10_zoom",
+"uc3l10_wrong"
 ],
 "c3-11": [
+"uc3l11_sort",
 "uc3l11_method",
-"uc3l11_sort"
+"uc3l11_xx",
+"uc3l11_like"
 ],
 "c3-12": [
 "uc3l12_cont",
-"uc3l12_chain"
+"uc3l12_jump",
+"uc3l12_chain",
+"uc3l12_quot"
 ],
 "c4-1": [
 "uc4l1_sentence",
@@ -1249,67 +1314,121 @@
 "ud6l18_squeeze"
 ],
 "m1-1": [
-"um1l1_views"
+"um1l1_point",
+"um1l1_views",
+"um1l1_two"
 ],
 "m1-2": [
 "um1l2_dot",
-"um1l2_grid"
+"um1l2_cross",
+"um1l2_grid",
+"um1l2_det"
 ],
 "m1-3": [
+"um1l3_walk",
 "um1l3_slice",
+"um1l3_wave",
 "um1l3_flood"
 ],
 "m1-4": [
 "um1l4_spiral",
+"um1l4_speed",
 "um1l4_torus",
+"um1l4_attach",
 "um1l4_flow"
 ],
 "m1-5": [
 "um1l5_line",
-"um1l5_plane"
+"um1l5_wrap",
+"um1l5_bend",
+"um1l5_plane",
+"um1l5_roll"
 ],
 "m1-6": [
-"um1l6_loopy"
+"um1l6_turn",
+"um1l6_loopy",
+"um1l6_moves"
 ],
 "m2-1": [
-"um2l1_slopes"
+"um2l1_push",
+"um2l1_terms",
+"um2l1_slopes",
+"um2l1_limit",
+"um2l1_corner"
 ],
 "m2-2": [
+"um2l2_step",
+"um2l2_wall",
 "um2l2_turn",
 "um2l2_descent"
 ],
 "m2-3": [
-"um2l3_peaks"
+"um2l3_twist",
+"um2l3_peaks",
+"um2l3_two",
+"um2l3_budget"
 ],
 "m2-4": [
-"um2l4_race"
+"um2l4_sweep",
+"um2l4_secant",
+"um2l4_race",
+"um2l4_helix",
+"um2l4_train"
 ],
 "m2-5": [
-"um2l5_hike"
+"um2l5_nudge",
+"um2l5_tree",
+"um2l5_hike",
+"um2l5_gap"
 ],
 "m2-6": [
-"um2l6_circle"
+"um2l6_circle",
+"um2l6_fan",
+"um2l6_tip",
+"um2l6_ellipse"
 ],
 "m2-7": [
-"um2l7_grid"
+"um2l7_morph",
+"um2l7_grid",
+"um2l7_walk"
 ],
 "m2-8": [
-"um2l8_two"
+"um2l8_shift",
+"um2l8_spring",
+"um2l8_two",
+"um2l8_roll"
 ],
 "m2-9": [
-"um2l9_dots"
+"um2l9_dots",
+"um2l9_sides",
+"um2l9_box",
+"um2l9_patch"
 ],
 "m2-10": [
-"um2l10_wheel"
+"um2l10_wheel",
+"um2l10_lap",
+"um2l10_tour",
+"um2l10_hand",
+"um2l10_tornado"
 ],
 "m2-11": [
-"um2l11_square"
+"um2l11_dots",
+"um2l11_hose",
+"um2l11_boat",
+"um2l11_square",
+"um2l11_propeller"
 ],
 "m2-12": [
-"um2l12_ring"
+"um2l12_pair",
+"um2l12_ring",
+"um2l12_plate",
+"um2l12_wire"
 ],
 "m2-13": [
-"um2l13_zoom"
+"um2l13_matrix",
+"um2l13_zoom",
+"um2l13_walk",
+"um2l13_polar"
 ],
 "m3-1": [
 "um3l1_fit"

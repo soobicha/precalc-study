@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **look at the last operation. Is it a sum,
 
 @fig idea | A decision chart. First question: can I simplify? Then: what is the last operation? Sum: term by term. Number times function: keep the number. Product: product rule. Quotient: quotient rule. Function of something: chain rule.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Read {idea} from the top to the bottom. The first box is not a rule at all. It is the question whether you can make the function simpler. Only then do you look for the last operation, and it leads you to exactly one rule. If parts are left that are still complicated, you start again at the top with each part.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Write down the product rule and the quotient rule.
 
@@ -15,80 +17,234 @@ The one idea behind the whole lesson: **look at the last operation. Is it a sum,
 
 (c) Simplify $\frac{x^2+x-6}{x-2}$ for $x\neq2$.
 
-(d) Write $\frac{\sqrt x}{x^4}$ as one power.
+(d) Write $\frac{\sqrt x}{x^3}$ as one power.
 
-=> All four answers, with the place to look if one was hard:
+(e) Is $\sin(x+3)$ a product?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $f'g+fg'$ and $\frac{f'g-fg'}{g^2}$. See lessons 2.10 and 2.11.
 => (b) $f'(g(x))\cdot g'(x)$. See lesson 3.1.
-=> (c) $\frac{(x-2)(x+3)}{x-2}=x+3$. See Step 3.
-=> (d) $x^{1/2-4}=x^{-7/2}$. See Step 3.
+=> (c) $\frac{(x-2)(x+3)}{x-2}=x+3$. See Step 7.
+=> (d) $x^{1/2-3}=x^{-5/2}$. See Step 8.
+=> (e) No. It is one function, the sine, and $x+3$ is its input. See Step 2.
 
 ## Step 1. The last operation decides
 
-Imagine that you put a number in for $x$ and calculate. What do you do **last**?
+Imagine that you put a number in for $x$ and calculate the function step by step. What do you do **last**? That operation decides which rule you need first.
+
+Try it with $(x^2+1)\sin x$ at $x=2$. You calculate $4+1=5$. You calculate $\sin2=0.909$. And at the end you multiply, $5\cdot0.909=4.55$. The last step was a multiplication, so it is a product.
+
+Now $\sin(x^2+1)$ at $x=2$. You calculate $4+1=5$, and then the sine of it, $\sin5=-0.959$. The last step was the sine. So it is a function of something: chain rule.
 
 | Function | last operation | rule |
 | --- | --- | --- |
 | $(x^2+1)\sin x$ | multiply | product |
-| $\frac{\sqrt x}{\cos x}$ | divide | quotient |
-| $\sin(x^2+5)$ | take the sine | chain |
-| $(2x^2-4)^5$ | fifth power | chain |
+| $\frac{\ln x}{x^2+3}$ | divide | quotient |
+| $\cos(4x-1)$ | take the cosine | chain |
+| $(5x^2-2)^6$ | sixth power | chain |
 | $x^3+e^x$ | add | term by term |
 | $7\cos x$ | multiply by a number | keep the 7 |
 
-!! a bracket after a function name is not a product. | $\sin(x^2+5)$ has one function, sine, and $x^2+5$ is its input. $\sin x\cdot(x^2+5)$ is a product. They have nothing to do with each other.
+The three rules with names, product, quotient and chain, depend only on the **structure** of the function. They don't tell you the derivatives of the parts. For those you need the list from lesson 3.2: powers, sine, cosine, $e^x$, $\ln x$ and so on.
+
+@anim uc3l7_sort | **Watch it move: sort by the last operation.** Six functions, four boxes. | Six functions move one after another into the boxes sum, product, quotient and chain
 
 ?? Which rule comes first for $e^x\ln x$, and which for $e^{\ln x+x}$?
 => Product rule for the first, chain rule for the second.
 
-## Step 2. Find the error in someone's work
+?? Which rule comes first for $\frac{1}{\sqrt{x^2+1}}$?
+=> You can see it as a quotient. But written as $(x^2+1)^{-1/2}$ it is a power of something, and the chain rule alone is enough.
 
-Three students, three typical mistakes:
+## Step 2. Look closely: input or factor?
 
-- **Mia:** $\frac{d}{dx}\bigl[(x^2+3x)\cos x\bigr]=(2x+3)(-\sin x)$. She multiplied the derivatives. Correct: $(2x+3)\cos x-(x^2+3x)\sin x$.
-- **Ben:** $\frac{d}{dx}(3x^2-1)^4=4(3x^2-1)^3$. He forgot the inside. Correct: $4(3x^2-1)^3\cdot6x$.
-- **Ana:** $\frac{d}{dx}\sin(x^2+2x)=\cos(x^2+2x)\cdot(2x+2)$, and then: “$=\cos\bigl((x^2+2x)(2x+2)\bigr)$”. Her first line is right. Then she pulled the factor into the cosine. That is not allowed: the factor stays outside.
+The most expensive reading mistake is to take an input for a factor. $\sin(x^2+5)$ and $\sin x\cdot(x^2+5)$ differ only by one $x$ and a dot, but they are two different functions.
 
-In the practice set you are asked **in which step** the mistake is. Check each step by itself. Stop at the first wrong one: the steps after it follow from the mistake.
+- $\sin(x^2+5)$: one function, sine, and $x^2+5$ is what goes in. Derivative by the chain rule: $\cos(x^2+5)\cdot2x$.
+- $\sin x\cdot(x^2+5)$: two functions side by side. Derivative by the product rule: $\cos x\cdot(x^2+5)+\sin x\cdot2x$.
 
-@anim uc3l7_sort | **Watch it move: sort by the last operation.** Six functions, four boxes. | Six functions move one after another into the boxes sum, product, quotient and chain
+!! a bracket after a function name is not a product. | “sin” alone is not a number, just as a plus sign alone is not a number. It needs an input, and the bracket holds it. If you ever write “$\sin\cdot$ something”, stop.
 
-?? Leo: “$\frac{d}{dx}\frac{x^3}{2x+1}=\frac{3x^2}{2}$.” What went wrong?
-=> He divided the derivatives. Correct: $\frac{3x^2(2x+1)-2x^3}{(2x+1)^2}$.
+**The same trap at the end of a calculation.** You have found $\cos(x^2+5)\cdot2x$. Two things stand side by side: the cosine of something, and $2x$. The $2x$ must not go into the bracket. $\cos(x^2+5)\cdot2x$ is **not** $\cos\bigl((x^2+5)\cdot2x\bigr)$. To be safe, write the plain factor in front: $2x\cos(x^2+5)$. Then nobody can misread it.
 
-## Step 3. Rewrite first
+**Several layers.** $x^3\sin(5x)$ has a product outside and a composite function inside. You take the rule for the outside first. When you need the derivative of the second factor, you ask the question again, just for that part.
 
-**A product of polynomials: multiply out.** $(x+5)(x-3)=x^2+2x-15$, derivative $2x+2$.
+@fig nest | The function x³ · sin(5x) as nested boxes. The outer box is a product of two boxes, x³ and sin( ). Inside the sin box is the box 5x.
 
-**Divide by one term: split.** $\frac{x^2+2x-5}{x}=x+2-5x^{-1}$, derivative $1+\frac{5}{x^2}$.
+Read {nest} from the outside to the inside: *times*, then *sine of*, then $5x$. That is the order in which the rules come: product rule, chain rule, constant factor. In lesson 3.8 you do whole calculations like that.
 
-**A quotient that factors: cancel.** $\frac{x^2+x-6}{x-2}=x+3$, derivative 1 (for $x\neq2$).
+@anim uc3l7_nest | **Watch it move: from the outside to the inside.** One rule for each layer. | For x³ · sin(5x) the product rule is used first, then the chain rule for the sine, then the factor 5
 
-**Powers of the same base: combine.** $\frac{\sqrt x}{x^4}=x^{-7/2}$, derivative $-\frac72x^{-9/2}$.
+?? Outside first: which rules do you need for $(x\ln x)^4$?
+=> Chain rule (fourth power of something), and for the inside the product rule.
 
-@fig compare | Two ways for √x over x⁴ side by side. With the quotient rule: five lines. After rewriting as x to the −7/2: two lines. Same result.
+## Step 3. Mistakes with products
 
-!! rewriting must not change the function. | $\frac{x^2+x-6}{x-2}$ and $x+3$ differ in one place: the first has a hole at 2. So say “for $x\neq2$”. And only **factors** cancel, never terms.
+**Mia** wants the derivative of $(x^2+3x)\cos x$. She writes:
 
-@anim uc3l7_short | **Watch it move: the short way.** | The quotient (x² + 2x − 5)/x is split into three fractions, each becomes a power, and each power is differentiated
+$$ (2x+3)\cdot(-\sin x)
+
+She has multiplied the two derivatives. For a **sum** you may take the derivatives one by one. For a product you may not. Correct is
+
+$$ (2x+3)\cos x+(x^2+3x)(-\sin x)
+
+How can you be sure that she is wrong, without believing in a rule? Test the idea with something simple. $x\cdot x$ is $x^2$, with derivative $2x$. The product of the derivatives would be $1\cdot1=1$. So the idea fails already for the easiest product there is.
+
+@fig wrong | The curve y = x(4 − x) with the point (1, 3). The tangent line with slope 2 touches the curve. The line with slope −1, the product of the two derivatives, cuts through it.
+
+{wrong} shows it for $y=x(4-x)$ at $x=1$. The two derivatives are 1 and $-1$, their product is $-1$. But the curve climbs there, with slope $4-2x=2$.
+
+@anim uc3l7_test | **Watch it move: right slope and wrong slope.** The wrong one fits only by accident. | A point moves along y = x(4 − x); the tangent with slope 4 − 2x follows the curve, while a line with the constant slope −1 cuts through it except at one place
+
+?? Omar: “$\frac{d}{dx}(x^4\sqrt x)=4x^3\cdot\frac{1}{2\sqrt x}$.” What is wrong, and what is the quick way?
+=> He multiplied the derivatives. Quick: $x^4\sqrt x=x^{4.5}$, so $4.5x^{3.5}$.
+
+## Step 4. Mistakes with quotients
+
+**Leo** wants the derivative of $\frac{x^3}{2x+1}$. He writes $\frac{3x^2}{2}$. He has divided the derivatives. That is the same wrong idea as Mia's. Correct is
+
+$$ \frac{3x^2\cdot(2x+1)-x^3\cdot2}{(2x+1)^2}=\frac{4x^3+3x^2}{(2x+1)^2}
+
+You can test it with an easy quotient, just as with the product. $\frac{x^3}{x}$ is $x^2$, with derivative $2x$. Dividing the derivatives would give $\frac{3x^2}{1}=3x^2$. At $x=1$ that is 3 instead of 2. The idea fails already here.
+
+Two other slips are frequent:
+
+- **The wrong order on top.** $fg'-f'g$ gives the opposite sign. The derivative of the **top** comes first. Test with $\frac{x}{1}$: $\frac{1\cdot1-x\cdot0}{1}=1$ ✓.
+- **The square below is forgotten.** Write the $g^2$ first, before you fill in the top.
+
+- **The bracket after the minus is missing.** In $\frac{2x\,(x+4)-x^2\cdot1}{(x+4)^2}$ all is fine. But if $f$ has two terms, as in $\frac{x^2-3}{x+4}$, the second part is $-(x^2-3)\cdot1=-x^2+3$. Without the bracket the 3 gets the wrong sign.
+
+**Not every fraction needs the quotient rule.** If the top is a plain number, use a negative power. If the bottom is a plain number, take it out in front: $\frac{x^3+x}{5}=\frac15(x^3+x)$. The quotient rule would work, but with $g'=0$ it is a waste of time.
+
+?? What is the fastest way for $\frac{\sin x}{3}$ and for $\frac{3}{\sin x}$?
+=> $\frac13\cos x$. And $3(\sin x)^{-1}$, so $-3(\sin x)^{-2}\cos x$ with the chain rule.
+
+## Step 5. Mistakes with the chain rule
+
+**Ben** wants the derivative of $(3x^2-1)^4$. He writes $4(3x^2-1)^3$. He used the power rule as if the bracket were an $x$. The factor of the inside is missing. Correct: $4(3x^2-1)^3\cdot6x$.
+
+**Ana** wants the derivative of $\sin(x^2+2x)$. Her first line is right: $\cos(x^2+2x)\cdot(2x+2)$. In the next line she writes $\cos\bigl((x^2+2x)(2x+2)\bigr)$. She has pulled the factor into the cosine, the trap from Step 2.
+
+**Carl** wants the derivative of $\sin^5x$. He writes $5\sin^4x$. He forgot that $\sin^5x$ is $(\sin x)^5$, a power with something inside. Correct: $5\sin^4x\cdot\cos x$. This one is easy to miss, because you don't see any bracket. Rewrite the power with a bracket, and the inside becomes visible.
+
+**Eva** wants the derivative of $\ln(x^2+1)$. She writes $\frac{1}{2x}$. She has put the derivative of the inside where the inside belongs. Correct: one over the inside, times the derivative of the inside, $\frac{1}{x^2+1}\cdot2x=\frac{2x}{x^2+1}$.
+
+A quick test for all of these: *does my answer contain the derivative of the inside as a separate factor?* If the inside is just $x$, the factor is 1. In every other case you must see it.
+
+?? Dana: “$\frac{d}{dx}e^{x^2}=e^{2x}$.” What went wrong?
+=> She differentiated the inside in its place. The inside stays: $e^{x^2}\cdot2x$.
+
+## Step 6. “In which step is the mistake?”
+
+One practice set shows you the work of a student in four steps. You have to say which step is wrong, or that everything is right. Here is one in full.
+
+*Find the derivative of $\frac{e^x}{x^2}$.*
+
+- **Step 1:** “This is the quotient of $e^x$ and $x^2$. So use the quotient rule.”
+- **Step 2:** “$\frac{d}{dx}\left[\frac{e^x}{x^2}\right]=\frac{\frac{d}{dx}[e^x]}{\frac{d}{dx}[x^2]}$.”
+- **Step 3:** “$\frac{d}{dx}[e^x]=e^x$ and $\frac{d}{dx}[x^2]=2x$.”
+- **Step 4:** “Together: $\frac{e^x}{2x}$.”
+
+Go through it step by step. Step 1 is right, the last operation is a division. Step 2 is wrong: this is not the quotient rule. You are done. Step 3 is right again, by itself. And Step 4 follows from Step 2, so it is wrong, too, but the **first** mistake is in Step 2.
+
+A method for all such questions:
+
+1. Cover the student's work and differentiate the function yourself. It takes a minute.
+2. Compare your result with the last line. If they agree, the work is probably right. A different way of writing is not a mistake.
+3. If they don't agree, check each step alone: is this sentence true?
+4. Stop at the first false sentence.
+
+Sometimes the work is correct but long. A student may use the quotient rule where a simple power would do. That is not a mistake. It is only more work than needed.
+
+?? Step 1: “$(x+1)^3$ is a power, so use the power rule.” Step 2: “$\frac{d}{dx}x^3=3x^2$.” Step 3: “So the derivative is $3(x+1)^2$.” Is the result right? Is the reasoning complete?
+=> The result is right, but only by luck: the derivative of the inside is 1. For $(2x+1)^3$ the same reasoning would give a wrong answer.
+
+## Step 7. Rewrite first: polynomials
+
+Good calculators of derivatives are not faster at the rules. They avoid the long rules. The shorter the way, the fewer mistakes.
+
+**A product of polynomials: multiply out.** $(x+6)(x-2)=x^2+4x-12$, with derivative $2x+4$. With the product rule: $1\cdot(x-2)+(x+6)\cdot1=2x+4$, the same, but longer. For $(4-3x)(2x+5)$: $8x+20-6x^2-15x=-6x^2-7x+20$, so $-12x-7$. Write down all four products. Careful with the minus.
+
+**Divide by one term: split.** If there is only one term below, divide every term on top by it:
+
+$$ \frac{x^2+3x-4}{x}=x+3-4x^{-1}\qquad\text{derivative:}\quad1+\frac{4}{x^2}
+
+This always works when there is one term below. If you forget to divide one of the terms on top, the result is wrong. Count them.
+
+@anim uc3l7_short | **Watch it move: the short way.** | The quotient (x² + 3x − 4)/x is split into three fractions, each becomes a power, and each power is differentiated
+
+**Several terms below: try to factor and cancel.** $\frac{x^2+x-6}{x-2}$. Two numbers with the product $-6$ and the sum 1: 3 and $-2$. So the top is $(x+3)(x-2)$, the bracket cancels, and $x+3$ is left. Derivative 1.
+
+@fig hole | The graph of (x² + x − 6)/(x − 2): the straight line y = x + 3 with an open circle at (2, 5).
+
+{hole} shows what canceling does. The two formulas give the same line, except at $x=2$. There the fraction does not exist, and so its derivative doesn't exist there either. That is why you write “for $x\neq2$”.
+
+!! only factors cancel, never terms. | In $\frac{x^2+4}{x}$ you can't cancel the $x$ against one part of the sum. And $\frac{x^2+4}{x+2}$ is not $x+2$, because $(x+2)^2=x^2+4x+4$.
 
 ?? Find $\frac{d}{dx}\frac{4x^3-6x}{2x}$.
 => $2x^2-3$, so $4x$ (for $x\neq0$).
 
-## Step 4. A quotient as a product
+?? Find $\frac{d}{dx}\frac{x^2-7x+10}{x-5}$.
+=> $\frac{(x-5)(x-2)}{x-5}=x-2$, so 1 (for $x\neq5$).
 
-If you prefer the product rule, move the bottom up with exponent −1:
+## Step 8. Rewrite first: roots, powers, logarithms
 
-$$ \frac{\sqrt{x+3}}{x^4}=x^{-4}(x+3)^{1/2}
+Roots and fractions are powers in disguise. Turn them into powers before you decide on a rule:
 
-$$ \text{derivative:}\quad-4x^{-5}(x+3)^{1/2}+x^{-4}\cdot\tfrac12(x+3)^{-1/2}
+| Written as | is the power | derivative |
+| --- | --- | --- |
+| $\sqrt x$ | $x^{1/2}$ | $\frac12x^{-1/2}$ |
+| $\sqrt[3]{x^2}$ | $x^{2/3}$ | $\frac23x^{-1/3}$ |
+| $\frac{1}{x^3}$ | $x^{-3}$ | $-3x^{-4}$ |
+| $\frac{1}{\sqrt x}$ | $x^{-1/2}$ | $-\frac12x^{-3/2}$ |
+| $x^2\sqrt x$ | $x^{5/2}$ | $\frac52x^{3/2}$ |
+| $\frac{\sqrt x}{x^3}$ | $x^{-5/2}$ | $-\frac52x^{-7/2}$ |
 
-And $\frac{1}{2x-5}=(2x-5)^{-1}$ needs only the chain rule: $-(2x-5)^{-2}\cdot2$.
+The rules behind it: multiply powers of the same base, and the exponents are **added**. Divide, and they are **subtracted**. In the last line $\frac12-3=-\frac52$.
+
+@fig compare | Two ways for √x over x³ side by side. With the quotient rule: four lines. After rewriting as x to the −5/2: two lines. Same result.
+
+**Other shortcuts**
+
+- $\ln(x^4)=4\ln x$, so $\frac4x$. And $\ln\frac{x}{x+1}=\ln x-\ln(x+1)$.
+- $\sin^2x+\cos^2x=1$, so the derivative is 0.
+- $\tan x\cos x=\sin x$, so $\cos x$.
+- $e^{2x}\cdot e^{3x}=e^{5x}$, so $5e^{5x}$.
+- $e^{\ln x+x}=x\,e^x$, because $e^{\ln x}=x$.
+
+A trig or logarithm shortcut is not always there. Look for it for five seconds. If you see nothing, go on.
+
+?? Find $\frac{d}{dx}\frac{x^3+\sqrt x}{x}$.
+=> $x^2+x^{-1/2}$, so $2x-\frac12x^{-3/2}$.
+
+## Step 9. A quotient as a product
+
+Many people remember the product rule better than the quotient rule, because its order doesn't matter. You never *need* the quotient rule. Every quotient is a product with a negative power:
+
+$$ \frac{f(x)}{g(x)}=f(x)\cdot\bigl(g(x)\bigr)^{-1}
+
+**Example.** $\frac{\sqrt{x+1}}{x^3}=x^{-3}(x+1)^{1/2}$. Product rule, and the chain rule for the bracket:
+
+$$ -3x^{-4}(x+1)^{1/2}+x^{-3}\cdot\tfrac12(x+1)^{-1/2}
+
+**If a number stands on top,** you don't even need the product rule. $\frac{1}{4x-7}=(4x-7)^{-1}$, so the derivative is $-(4x-7)^{-2}\cdot4=-\frac{4}{(4x-7)^2}$.
+
+Which way is better? For $\frac{e^x}{x^2+1}$ the quotient rule gives a neat single fraction. The product rule gives two terms, which you must combine later. For a power of $x$ below, such as $\frac{\cos x}{x^3}$, the product is usually quicker.
+
+Don't mix up two meanings of “$-1$ in the exponent”. $(4x-7)^{-1}$ is one over the bracket. $\sin^{-1}x$ is the inverse sine. For one over the sine write $(\sin x)^{-1}$.
 
 ?? Write $\frac{2x^3-x}{x+1}$ so that the product rule can be used.
 => $(x+1)^{-1}(2x^3-x)$.
 
-## Step 5. When rewriting isn't possible
+## Step 10. Two ways are better than one
+
+Often two ways are possible. That is not a problem, it is a chance to check yourself. Take $(3x+2)^2$.
+
+- **Chain rule:** $2(3x+2)\cdot3=18x+12$.
+- **Multiply out:** $9x^2+12x+4$, so $18x+12$ ✓. Don't forget the middle term $2\cdot3x\cdot2=12x$.
+
+For a square, both ways are short. For $(3x+2)^{20}$ nobody multiplies out. There is no law that says which way you must take. If in the middle of a calculation the lines get longer and longer, stop for a moment. Go back to the start and ask: *did I miss a way to simplify?* That is especially good advice in an exam, because exam functions are often built so that a shortcut exists.
+
+**When rewriting isn't possible**
 
 - $\frac{x^2+1}{x+1}$: the bottom is not a factor of the top. Quotient rule.
 - $(x^2+1)^{20}$: multiplying out would take all day. Chain rule.
@@ -99,10 +255,51 @@ The answer “this is not possible” is sometimes right in the practice set. Te
 ?? Can $\frac{x^2-9}{x-3}$ be turned into something for the power rule? And $\frac{x^2+9}{x-3}$?
 => The first yes: $x+3$ (for $x\neq3$). The second no.
 
-## Step 6. The practice sets
+?? Which way would you take for $(x^2+1)^2$ and for $(x^2+1)^{-2}$?
+=> The first: either way. The second: chain rule, because a negative power can't be multiplied out.
 
-- **Differentiating functions: Find the error:** four steps are shown. Do the problem yourself first, then compare step by step.
-- **Manipulating functions before differentiation:** read carefully which rule they want: product rule or power rule.
+## Step 11. Five problems from start to finish
+
+**Problem 1.** $f(x)=(2x-1)(x+4)-2x^2$.
+
+Multiply out: $2x^2+7x-4-2x^2=7x-4$. So $f'(x)=7$. With the product rule you would find $2(x+4)+(2x-1)-4x=7$, and be surprised at the end.
+
+**Problem 2.** $f(x)=\frac{x^2-16}{x+4}\cdot\sqrt x$.
+
+Cancel first: $(x-4)\sqrt x=x^{3/2}-4x^{1/2}$. So $f'(x)=\frac32x^{1/2}-2x^{-1/2}$. No product rule and no quotient rule is left.
+
+**Problem 3.** $f(x)=\frac{\cos x}{x+\sin x}$.
+
+Nothing cancels. Last operation: divide. $f'(x)=\frac{-\sin x\,(x+\sin x)-\cos x\,(1+\cos x)}{(x+\sin x)^2}$. The top can be tidied: $-x\sin x-\sin^2x-\cos x-\cos^2x=-x\sin x-\cos x-1$.
+
+**Problem 4.** $f(x)=\ln\bigl(x^3e^{2x}\bigr)$.
+
+Last operation: ln. But first split: $3\ln x+2x$. So $f'(x)=\frac3x+2$. Without splitting: $\frac{3x^2e^{2x}+x^3\cdot2e^{2x}}{x^3e^{2x}}$, and after canceling the same.
+
+**Problem 5.** In a town, $C(t)=120+6t$ people have a disease, and $N(t)=40{,}000+500t$ people live there ($t$ in years). Is the share $\frac{C}{N}$ growing at $t=0$?
+
+Nothing cancels, so quotient rule: $\frac{C'N-CN'}{N^2}=\frac{6\cdot40{,}000-120\cdot500}{40{,}000^2}=\frac{240{,}000-60{,}000}{1{,}600{,}000{,}000}\approx0.00011$. Yes: by about 11 people per 100,000 per year. Dividing the derivatives, $\frac{6}{500}=0.012$, would be about a hundred times too large.
+
+?? In Problem 5, how large would $N'$ have to be, so that the share stays the same at $t=0$?
+=> $6\cdot40{,}000=120\cdot N'$, so $N'=2000$ people per year. Both would grow by 5% per year.
+
+## Step 12. The practice sets
+
+- **Differentiating functions: Find the error** has three kinds of questions: products, quotients and chain rule. Do the problem yourself first, then compare step by step, as in Step 6. For a power of a bracket, “use the power rule” is already the wrong step, because it is a job for the chain rule.
+- **Manipulating functions before differentiation** also has three kinds: a quotient that becomes a product, a quotient that becomes a sum of powers, and a product that becomes a polynomial. Read carefully which rule they want. For the **power** rule the result must be a sum of powers of $x$. For the **product** rule it must be a product, usually with $x^{-1}$. An answer can be a correct rewriting and still not be the one they ask for.
+- The article ends with a chart like the one in {idea}. Draw your own from memory. That is the best way to learn it.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**12a.** Emma: Step 1 “$x^5e^x$ is a product, use the product rule.” Step 2 “$\frac{d}{dx}[x^5e^x]=5x^4\cdot e^x+x^5\cdot e^x$.” Step 3 “$=x^4e^x(5+x)$.” Is it right? ***Answer:*** Yes, all of it. Not every student makes a mistake.
+
+**12b.** Paul: Step 1 “$\ln^4x$ is $\ln x$ to the 4th power, use the power rule.” Step 2 “$\frac{d}{dx}x^4=4x^3$.” Step 3 “Result: $4\ln^3x$.” ***Answer:*** Step 1 is the first mistake. It needs the chain rule. Correct: $\frac{4\ln^3x}{x}$.
+
+**12c.** How do you rewrite $\frac{3x^3+x^2-4x}{x}$ for the product rule? And for the power rule? ***Answer:*** $x^{-1}(3x^3+x^2-4x)$. And $3x^2+x-4$.
+
+**12d.** $\frac{x^2+9x+20}{x+5}$ for the power rule. ***Answer:*** $\frac{(x+4)(x+5)}{x+5}=x+4$, for $x\neq-5$.
+
+**12e.** $\frac{x^2+9x+21}{x+5}$ for the power rule. ***Answer:*** Not possible. No two whole numbers have the sum 9 and the product 21, and $x=-5$ gives $1$ on top, not 0. So $x+5$ is not a factor.
 
 ## Summary
 
@@ -113,6 +310,12 @@ The answer “this is not possible” is sometimes right in the practice set. Te
 | times | product rule |
 | divided by | quotient rule |
 | function of something, power of something | chain rule |
+
+- A bracket after sin, cos, ln holds the input. It is not a factor.
+- Product of derivatives, quotient of derivatives: always wrong as a rule. $x\cdot x$ shows it.
+- One term below: split. More terms below: factor and try to cancel.
+- Roots and fractions are powers. Write them that way first.
+- If the lines get long, stop and look for a shorter way.
 
 ## Check yourself
 
@@ -164,7 +367,18 @@ The answer “this is not possible” is sometimes right in the practice set. Te
 16. Find the mistake. “$\frac{x^2+4}{x+2}=x+2$, so the derivative is 1.”
 => $x^2+4$ is not $(x+2)^2$, and it doesn't factor. Nothing cancels: use the quotient rule.
 
-17. **Mixed review (unit 3, lesson 6).** Find $\frac{d}{dx}\arctan(\sqrt x)$.
+17. Find the mistake. “$\frac{d}{dx}\cos(3x^2)=-\sin(3x^2)\cdot6x=-\sin(18x^3)$.”
+=> The first step is right. Then the factor was pulled into the sine. Correct: $-6x\sin(3x^2)$.
+
+18. Rewrite $\frac{x^2-3x}{\sqrt x}$ as a sum of powers and differentiate.
+=> $x^{3/2}-3x^{1/2}$, so $\frac32\sqrt x-\frac{3}{2\sqrt x}$.
+
+19. For which of these is multiplying out a good idea? (a) $(x+2)^2$. (b) $(x+2)^{15}$. (c) $x(x^2-4)$. (d) $\sin x\,(x+1)$.
+=> (a) and (c). In (d) you may multiply out, but it doesn't save the product rule.
+
+20. **Mixed review (unit 3, lesson 6).** Find $\frac{d}{dx}\arctan(\sqrt x)$.
 => $\frac{1}{1+x}\cdot\frac{1}{2\sqrt x}$.
 
 **Ready for the practice sets?** The exercises are **Differentiating functions: Find the error** and **Manipulating functions before differentiation**. If questions 5, 12 and 15 went well, go ahead.
+
+**Next: lesson 3.8, several rules in one function.** You use the product rule, the quotient rule and the chain rule together.

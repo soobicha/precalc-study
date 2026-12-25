@@ -4,96 +4,96 @@ care: You know this unit from precalculus, so many steps go fast. Take your time
 @c1-1
 can: explain a limit in one sentence | keep the limit and the value apart | read a limit from a graph and from a table
 need: 10-1: what a limit is
-go: O S1~ S2 V1 S3 P1* S4 S5 S6 S7 P2 C
+go: O S1~ S2 V1 S3 S4 P1* S5 S6 S7 S8 S9 P2 C
 slip: The limit is a height (an output). The number under "lim" is a place (an input).
 done: you draw a function with f(1) = 2 and limit 4 at x = 1.
 @c1-2
 can: read one-sided and two-sided limits off a graph | recognize unbounded behavior | match a limit with several graphs
 need: 10-2: limits from graphs
-go: O S1 S2 V3 S3 V1 P1* P2 P3 / S4 V2 V4 S5 S6 V5 V6* S7 P4 C
+go: O S1~ S2 V3 S3 V1 S4 S5 P1* P2 S6 V2 V4 P3 S7 S8 V5 S9 V6* S10 P4 C
 slip: Read the height that the curve heads for, not the closed dot.
 done: you sketch one graph with a jump at 2, a hole at 4 and an asymptote at 6, and give all limits.
 @c1-3
 can: choose good inputs for a table | read a limit from the digits that stay | say what a table cannot prove
 need: 10-3: limits from tables
-go: O S1 V1 P1* S2 V2 P2 / S3 S4 V3 P3 P4 S5 S6 C
+go: O S1~ S2 V1 S3 P1* P2 S4 S5 V2 P3 S6 V3 P4 S7 S8 S9 C
 slip: Come from both sides, and keep at least four digits.
 done: you estimate one limit of the form 0/0 with six inputs.
 @c1-4
 can: say the epsilon-delta definition in your own words | find a delta for a line | show that a limit does not exist
 need: c1-1: what a limit is | absolute value as a distance
-go: O S1-2~ V1 S3 V2 S4 V3 / S5 S6 V4 S7* S8* C
+go: O S1-2~ V1 S3 V2 S4 S5 V3 S6 S7 V4 S8* S9* S10 C
 slip: Epsilon is given first and measures heights. Delta is your answer and measures inputs.
 done: you find delta for 3x + 2 near x = 1 and epsilon = 0.06.
 @c1-5
 can: combine limits with the rules | handle combined functions when one limit is missing | find the limit of a function inside a function
 need: 10-4: limit properties | 1-1: composition
-go: O S1 V1 S2 V2 P1 S3 P2 / S4 V3 S5 V4 S6 V5 V6* V7* S7 P3 C
+go: O S1~ S2 V1 S3 V2 P1 S4 P2 S5 V3 S6 V4 S7 V5 V6* V7* S8 S9 P3 C
 slip: If one limit does not exist, the rule is silent. The combined limit may still exist, so check both sides.
 done: you give two functions without a limit at 0 whose sum has one.
 @c1-6
 can: find limits by substitution | read the three results of a fraction | treat pieces and absolute values from both sides
 need: 10-5: direct substitution | 2-1: special values
-go: O S1 V1 S2 P1 S3 V2 P2 / S4 V3 P3 S5 V4 P4 S6 V5 S7 C
+go: O S1~ S2 V1 S3 P1 S4 V2 P2 S5 V3 P3 S6 V4 P4 S7 V5 S8 S9 C
 slip: 0 over a number is 0. A number over 0 means no limit. 0 over 0 means that you are not finished.
 done: you write one example for each of the three results.
 @c1-7
 can: repair 0/0 by factoring | use conjugates | use a trigonometric identity
 need: 10-6: the three tools | 4-1: cancelling factors
-go: O S1~ S2 V1 P1 S3~ S4 V2 P2 / S5 V3 V4 P3 S6 S7 C
+go: O S1~ S2~ S3 V1 S4 P1 S5~ S6 V2 P2 S7~ S8 V3 V4 P3 S9 S10 S11 C
 slip: Cancel factors, never terms. Put brackets around the whole top before you multiply by the conjugate.
 done: you solve one limit with each tool, and a calculator agrees.
 @c1-8
 can: choose the tool from the form of the expression | name the path on the flow chart | know when to approximate
 need: c1-7: the three tools | 10-7: the flow chart
-go: O S1 P2 S2 S3 S4 P3 / V1 P1* S5 S6 S7 P4 C
+go: O S1 S2 P2 S3 S4 S5 P3 V1 P1* S6 S7 S8 S9 P4 C
 slip: Calculate the top and the bottom to the end before you choose.
 done: you draw the flow chart from memory and send one limit along each path.
 @c1-9
 can: use the squeeze theorem | check two suggested bounds | explain why sin x over x goes to 1 and use it
 need: c1-6: substitution | 2-1: the unit circle
-go: O S1 V1 S2 S3 P1 / S4 V2 S5 V3 S6 S7 C
+go: O S1~ S2 V1 S3 S4 P1 S5~ S6 V2 S7 V3 S8 S9 C
 slip: Two bounds that meet are not enough. They must also stay on their own side of the function.
 done: you find the limit of sin(6x) over x at 0 and explain the 6.
 @c1-10
 can: name removable, jump and infinite discontinuities | find them in a graph | find them in a formula
 need: c1-2: one-sided limits | 10-9: kinds of breaks
-go: O S1 V1 S2 S3 S4 S5 S6 P1 C
+go: O S1~ S2 S3 V1 S4 S5 S6 S7 S8* S9 P1 C
 slip: The limits decide the type, not the dot.
 done: you list all breaks of one graph with their types, from left to right.
 @c1-11
 can: test continuity at a point | decide which statements about a point are true | check whether two pieces fit
 need: c1-10: the three types
-go: O S1 V1 S2 V2 P1 / S3 V3 V4 S4 S5 S6 P2 C
+go: O S1 V1 S2 V2 P1 S3 V3 S4 V4 S5 S6 S7 S8 P2 C
 slip: Put the border into both rules, and compare three numbers: left, right and value.
 done: you find the c that makes two pieces fit at x = 3.
 @c1-12
 can: check continuity over an interval | treat the ends of a closed interval | find where a formula is continuous
 need: c1-11: continuity at a point | 10-11: intervals
-go: O S1 V1 S2 S6 P1 / S3 V2 S4 V3 P2 S5 C
+go: O S1~ S2 V1 S3 S4 P1 S5 V2 S6 S7 V3 P2 S8 S9 S10 C
 slip: At an endpoint only the inner side counts. A square root allows 0, a logarithm does not.
 done: you name where the logarithm of 5 − x is continuous.
 @c1-13
 can: find the k that closes a hole | say when no k works | fit k inside a rule
 need: c1-7: factoring and conjugates | c1-10: removable discontinuities
-go: O S1 S2 V1 S3 V2 S6 P1 S4 S5 C
+go: O S1 S2 V1 S3 S4 V2 S5 S6 P1 S7 S8 S9 C
 slip: k is the limit (a height), not the x-value of the hole.
 done: you make your own function with a hole and repair it.
 @c1-14
 can: write limits with infinity | find the sign on each side of an asymptote | match limits with graphs
 need: c1-6: a number over 0 | 10-13: infinite limits
-go: O S1 V1 S2 V2 V3* S5 P1 / S3 V4 S4 V5 S6 P2 C
+go: O S1~ S2 V1 S3 V3* S4 V4 S5 V5 P2 S6 V2 S7 P1 S8 S9 C
 slip: Left of −3 means −3.01. Check the sign of the top as well as the bottom.
 done: you find both one-sided limits of (x − 4) over (x + 1) at −1 with signs only.
 @c1-15
 can: find limits at infinity by comparing degrees | handle square roots at both ends | handle sine and cosine, and differences of roots
-need: 10-14: limits at infinity | c1-9: the squeeze theorem
-go: O S1 V1 V2* P1 S2 V3 V4 P2 S3 / S4 V5 V6 P3 S5 V7 V8 P4 S6 V9 S7 C
+need: 10-14: limits at infinity | c1-9: the squeeze theorem | c1-7: the conjugate
+go: O S1 V1 S2 V2* P1 S3 V3 V4 P2 S4 S5 V5 V6 P3 S6 V7 V8 P4 S7 V9 S8 S9 C
 slip: The square root of x² is |x|. On the far left this is −x, and the sign changes.
 done: you find both horizontal asymptotes of a quotient with a square root on top.
 @c1-16
 can: say what the intermediate value theorem promises | find the intervals in a table | write a complete justification
 need: c1-12: continuity over a closed interval | 10-15: the theorem
-go: O S1 V1 S2 V2 P1 S3 V3 / S4 V4 S6 P2 S5* S7 P3* C
+go: O S1 S2 V1 S3 V2 P1 S4 V3 S5 V4 S6 S7 P2 S8* S9 S10 P3* C
 slip: The promised values come from the outputs. The place c comes from the inputs.
 done: you show in three sentences that an equation of your choice has a solution.

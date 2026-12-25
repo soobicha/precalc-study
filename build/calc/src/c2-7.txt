@@ -7,7 +7,7 @@ The one idea behind the whole lesson: **go term by term. A number in front stays
 
 @fig idea | Three graphs stacked: f with tangent slope 1, g with tangent slope 0.5, and f + g with tangent slope 1.5, all at x = 2.
 
-{idea} shows the most important of the four: when heights add, slopes add.
+{idea} shows the most important of the four rules: when heights add, slopes add. At $x=2$ the first curve climbs with slope 1, the second with slope 0.5. Put them on top of each other, and the sum climbs with slope 1.5. One step to the right lifts you by 1 from the first curve and by 0.5 more from the second.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -22,14 +22,20 @@ The one idea behind the whole lesson: **go term by term. A number in front stays
 => All four answers, with the place to look if one was hard:
 => (a) $4x^3$. See lesson 2.6.
 => (b) 0. See Step 1.
-=> (c) $2+12=14$. See Step 5.
-=> (d) $f'(5)=-1$. See Step 5.
+=> (c) $2+12=14$. See Step 8.
+=> (d) $f'(5)=-1$. See Step 8.
 
-## Step 1. The constant rule
+## Step 1. A number on its own: the constant rule
 
 $$ \frac{d}{dx}\,k=0
 
 The graph of $y=7$ is level, so its slope is 0 everywhere. A constant does not change, and its rate of change is 0.
+
+In lesson 2.6 the power rule left out $n=0$. Here is the reason. $x^0=1$ (for $x\neq0$). That is the constant function 1, a level line. Its derivative is 0. The same holds for 3, for −100 and for every other constant.
+
+With the definition it takes one line. Both heights are $k$, so the top of the fraction is always 0:
+
+$$ \lim_{h\to0}\frac{k-k}{h}=\lim_{h\to0}\frac0h=\lim_{h\to0}0=0
 
 Constants can look dangerous: $\pi^2$, $e^3$, $\ln5$, $\sqrt2$, $\sin1$. There is no $x$ in them, so their derivative is 0.
 
@@ -42,26 +48,55 @@ Adding a constant moves a graph up or down. {shift} shows that the slopes do not
 ?? Find $\frac{d}{dx}(x^3+e^2)$.
 => $3x^2$. The term $e^2$ is a constant.
 
-## Step 2. The constant multiple rule
+## Step 2. A number in front: the constant multiple rule
 
 $$ \frac{d}{dx}\bigl[k\cdot f(x)\bigr]=k\cdot f'(x)
 
 A factor in front waits outside. $\frac{d}{dx}(5x^3)=5\cdot3x^2=15x^2$.
 
+Say it as two moves: the 5 waits, the power rule works on $x^3$, then you multiply $5\cdot3$. After a few examples you do it in one move: **number times exponent, exponent minus one.** $2x^5$ gives $10x^4$.
+
 Multiplying by $k$ stretches every height by $k$, and so also every rise. The runs stay the same. So every slope is multiplied by $k$.
 
 @fig multiple | The curves y = f(x) and y = 2f(x). At the same x the tangent line of the second is twice as steep.
 
-A denominator that is a number is a factor too: $\frac{x^4}{8}=\frac18x^4$, with derivative $\frac48x^3=\frac12x^3$.
+@anim uc2l7_scale | **Watch it move: stretch the graph, stretch the slope.** The factor $k$ runs from 1 to 3 and then to −1. | The curve y = k(0.4x² + 0.6) with its tangent line at x = 1; heights and slope are multiplied by k; for k = −1 the graph is turned over and the slope becomes negative
+
+The factor can be negative. Then the graph is turned over at the $x$-axis: what was rising is now falling, equally steeply.
+
+A factor can also hide in a denominator. $\frac{x^4}{8}=\frac18x^4$, with derivative $\frac48x^3=\frac12x^3$. The 8 stays below. Only a denominator with an $x$ needs a negative exponent.
 
 !! a factor does not become 0. | $\frac{d}{dx}(8x)=8$, not $0\cdot1$. The rule “constants become 0” is for a constant that stands alone, as a term.
+
+This one mistake appears again and again in the practice sets, so compare the two slowly:
+
+| | $8$ alone | $8x$ | $8+x$ |
+| --- | --- | --- | --- |
+| What is the 8? | a term | a factor | a term |
+| Graph | level line at 8 | line with slope 8 | line with slope 1, moved up |
+| Derivative | 0 | 8 | 1 |
 
 ?? Find $\frac{d}{dx}(-4x^6)$ and $\frac{d}{dx}\frac{x^3}{6}$.
 => $-24x^5$ and $\frac{3x^2}{6}=\frac{x^2}{2}$.
 
-## Step 3. Sum and difference
+## Step 3. Plus and minus: the sum and the difference rule
 
 $$ \frac{d}{dx}\bigl[f(x)\pm g(x)\bigr]=f'(x)\pm g'(x)
+
+Take each piece by itself. Then put the results together with the same signs. This also works for powers with negative exponents:
+
+$$ \frac{d}{dx}\left(x^4+x^{-2}\right)=4x^3+(-2)x^{-3}=4x^3-2x^{-3}
+
+@anim uc2l7_sum | **Watch it move: slopes add.** Three graphs, one moving $x$. | Tangent lines run along f, g and f + g at the same time; the slope of the third is always the sum of the first two
+
+There are two ways to read a minus sign, and both are right. $9-4x$ is “9 minus the thing $4x$”: $\ 0-4=-4$. Or it is “9 plus the thing $-4x$”: $\ 0+(-4)=-4$. What you must not do is mix them up and lose the sign altogether.
+
+?? Find $\frac{d}{dx}(x^2-x^{-1})$.
+=> $2x-(-1)x^{-2}=2x+x^{-2}$. Minus times minus is plus.
+
+## Step 4. All together: any polynomial
+
+With the power rule and these rules you can differentiate every polynomial:
 
 Together with the first two rules:
 
@@ -71,25 +106,79 @@ A term $-5x$ is a line with slope −5. The $x$ disappears and the number stays.
 
 @anim uc2l7_term | **Watch it move: one term at a time.** Each piece gives its own derivative. | The four terms of 2x³ − 7x² + 3x − 100 light up one after the other, and their derivatives 6x², −14x, 3 and 0 appear below
 
-@anim uc2l7_sum | **Watch it move: slopes add.** Three graphs, one moving $x$. | Tangent lines run along f, g and f + g at the same time; the slope of the third is always the sum of the first two
+Once more in slow motion, for $f(x)=4x^3-x^2+6x-15$:
+
+| Term | What to do | Result |
+| --- | --- | --- |
+| $4x^3$ | $4\cdot3$, exponent 2 | $12x^2$ |
+| $-x^2$ | $-1\cdot2$, exponent 1 | $-2x$ |
+| $6x$ | the $x$ goes, the 6 stays | $6$ |
+| $-15$ | alone, so 0 | $0$ |
+
+Together $f'(x)=12x^2-2x+6$. Nobody writes the $+0$.
+
+In front of $x^2$ stands an invisible 1. $-x^2$ means $-1\cdot x^2$.
 
 ?? Find $f'(x)$ for $f(x)=x^5-2x^3+9x-1$.
 => $5x^4-6x^2+9$.
 
-## Step 4. Why it works
+**How much should you write down?** At first, write every step with its rule. It looks long, but each line uses only one idea:
 
-The rules come from the limit laws of unit 1. For the sum:
+- $\frac{d}{dx}(4x^3-x^2+6x-15)$
+- Sum and difference rule: $\frac{d}{dx}(4x^3)-\frac{d}{dx}(x^2)+\frac{d}{dx}(6x)-\frac{d}{dx}(15)$
+- Constant multiple rule: $4\frac{d}{dx}(x^3)-\frac{d}{dx}(x^2)+6\frac{d}{dx}(x)-\frac{d}{dx}(15)$
+- Power rule and constant rule: $4\cdot3x^2-2x+6\cdot1-0$
+- Tidy up: $12x^2-2x+6$
+
+The practice set “find the error” shows work in exactly this form. So it pays to have written it out a few times. After that you may jump from the first line to the last.
+
+**A word on the signs $\frac{d}{dx}$ and $f'$.** $\frac{d}{dx}(\dots)$ is an instruction: “take the derivative of what follows in the bracket”. As long as it stands there, the work has not been done yet. When the derivative is taken, the sign $\frac{d}{dx}$ disappears. $f'(x)$ is a name for the finished result. That is why it is wrong to write $\frac{d}{dx}(3x^2)=\frac{d}{dx}(6x)$: the right side would ask for the derivative of $6x$, which is 6.
+
+## Step 5. The rules in everyday rates
+
+You can also understand all rules without a graph. Think of money in jars. $f(t)$ and $g(t)$ are the amounts in two jars after $t$ days. On some day $f$ grows by 30 dollars per day and $g$ by 20 dollars per day.
+
+- **Sum.** How fast does the money in both jars together grow? By $30+20=50$ dollars per day. Rates add.
+- **Difference.** How fast does the lead of the first jar grow? By $30-20=10$ dollars per day.
+- **Constant multiple.** Suppose you count in cents instead of dollars. Every amount is multiplied by 100, and so is every rate: 3000 cents per day.
+- **Constant.** Your grandmother put 500 dollars into the first jar at the very beginning. The amount is always 500 larger, but the jar does not fill faster. The rate stays 30.
+
+The last point is worth a second thought. A large starting amount and a large rate are different things. This is the same as height and slope in a graph. The same thought works for patients. Two hospitals count the new cases of a disease per week. The rate for both together is the sum. If you switch from cases to “cases per 1,000 people”, all heights and all rates are divided by the same number.
+
+?? A tank holds 200 liters and is filled at 8 liters per minute. A second, empty tank is filled at 5 liters per minute. How fast does the total amount grow, and what do the 200 liters change?
+=> 13 liters per minute. The 200 liters are a constant and change nothing about the rate.
+
+## Step 6. Why it works
+
+Pictures and jars convince, but they do not prove. The definition of the derivative does. **The factor.** For $k\cdot f(x)$ the slope between $x$ and $x+h$ is
+
+$$ \frac{k\,f(x+h)-k\,f(x)}{h}=k\cdot\frac{f(x+h)-f(x)}{h}
+
+You take $k$ out of the bracket. The fraction on the right heads for $f'(x)$, and a constant factor may stand outside a limit (lesson 1.6). So the result is $k\cdot f'(x)$.
+
+**The sum.** The slope of $f+g$ is
 
 $$ \frac{[f(x+h)+g(x+h)]-[f(x)+g(x)]}{h}=\frac{f(x+h)-f(x)}{h}+\frac{g(x+h)-g(x)}{h}
 
-The limit of a sum is the sum of the limits, so this heads for $f'(x)+g'(x)$. In the constant multiple rule the $k$ comes out of the top in the same way.
+You sort the four heights: the two of $f$ together, the two of $g$ together. The limit of a sum is the sum of the limits, so this heads for $f'(x)+g'(x)$. With a minus sign everything is the same.
 
-Nothing like this holds for products. $\frac{d}{dx}(x\cdot x)$ is $2x$, not $1\cdot1$. Products need the rule of lesson 2.10.
+So the rules are true for **all** differentiable functions, not only for powers. You will use them for $\sin x$, $e^x$ and $\ln x$ in lesson 2.9.
+
+?? In the sum rule, which limit law from unit 1 is used?
+=> The limit of a sum is the sum of the limits, if both exist.
+
+## Step 7. What is not a rule
+
+The limit laws also have a product law. So people expect a rule “the derivative of a product is the product of the derivatives”. It is wrong. Look at $x^2=x\cdot x$. The true derivative is $2x$. Derivative times derivative would be $1\cdot1=1$.
+
+Another example: $8x$ is the product of 8 and $x$. Its slope is 8. Derivative times derivative would be $0\cdot1=0$. But the line $y=8x$ is certainly not level.
+
+Why does it fail? Think of the growing square in lesson 2.6. If both sides grow, each side brings a strip that is as long as the **other side**. So the lengths themselves are needed, not only their growth. The correct rule for products comes in lesson 2.10. Until then: **if one factor is a number, let it wait. If both factors contain $x$, multiply out first.**
 
 ?? Test with $x^2=x\cdot x$ at $x=3$: compare the true slope with “derivative times derivative”.
 => True slope: $2\cdot3=6$. Derivative times derivative: $1\cdot1=1$. Not equal.
 
-## Step 5. Values from a table
+## Step 8. Values from a table
 
 Sometimes there are no formulas, only numbers:
 
@@ -106,14 +195,34 @@ Let $H(x)=2f(x)-4g(x)+10$. Find $H'(2)$.
 
 The columns $f(x)$ and $g(x)$ are bait. You do not need heights for a slope.
 
+@anim uc2l7_table | **Watch it move: from the table into the formula.** The numbers move from the right columns into their places. | The table row with 9, −4, 5, −3; the formula H′(2) = 2·f′(2) − 4·g′(2) is filled with 5 and −3, and the result 22 appears
+
 !! minus times minus. | $-4\cdot(-3)=+12$. Write the brackets around the negative number before you calculate.
 
-**With a graph instead of a table.** If $g(x)=|x-1|+1$ and you need $g'(9)$: to the right of 1 the graph is the line $y=x$ with slope 1. So $g'(9)=1$. At $x=1$ itself there is a corner and no derivative.
+The question can be written in two ways. “Find $H'(2)$” and “Evaluate $\frac{d}{dx}[2f(x)-4g(x)+10]$ at $x=2$” ask for the same number.
 
 ?? Use the table. Find $\frac{d}{dx}[-f(x)+3g(x)-7]$ at $x=2$.
 => $-5+3\cdot(-3)=-14$.
 
-## Step 6. Find the error
+## Step 9. When one function is given as a formula or a graph
+
+Sometimes $f$ comes from a table and $g$ from a formula. Let $f'(6)=4$ and $g(x)=|x-2|+1$. Find the derivative of $H(x)=3f(x)+2g(x)$ at $x=6$.
+
+You need $g'(6)$. An absolute value is two lines glued together. The inside $x-2$ changes its sign at 2:
+
+- For $x\ge2$ the inside is not negative, so the bars do nothing: $g(x)=x-2+1=x-1$. Slope 1.
+- For $x<2$ the inside is negative, and the bars turn the sign: $g(x)=-(x-2)+1=3-x$. Slope −1.
+
+@fig absgraph | The graph of g(x) = |x − 2| + 1, a V with its tip at (2, 1). Left arm: slope −1. Right arm: slope 1. The place x = 6 is marked on the right arm.
+
+6 lies to the right of 2. So $g'(6)=1$, and $H'(6)=3\cdot4+2\cdot1=14$.
+
+At $x=2$ itself there is a corner, and $g'(2)$ does not exist (lesson 2.5). Then $H'(2)$ cannot be found with the rule.
+
+?? The same $H$, but at $x=0$, where $f'(0)=-1$. Find $H'(0)$.
+=> $g'(0)=-1$. So $3\cdot(-1)+2\cdot(-1)=-5$.
+
+## Step 10. Find the error
 
 In this exercise somebody shows the work for a small expression, and you name the first wrong step. Four things happen:
 
@@ -128,13 +237,44 @@ Go line by line and ask: does this line follow from the one above it? Do not onl
 
 @fig errors | A flow of four lines of work for 9 − 4x with the first line marked red: plus instead of minus. Next to it the correct lines, ending in −4.
 
+A routine that catches everything: put your finger on line 1 and compare it with the question. Ask three things. Are all **signs** the same? Is every **number that stands alone** turned into 0, and only then? Does every **number in front** still stand there? Then move your finger to line 2 and compare it with line 1. Go on until something does not fit, or until you reach the end.
+
+After the first wrong line, the rest of the work may be perfectly right. It is still built on a wrong line. The answer is the number of the **first** line that does not follow from the one above. “No mistake” is one of the choices, too, and it is sometimes the right one.
+
 ?? Step 1: $\frac{d}{dx}(1-7x)=\frac{d}{dx}(1)-\frac{d}{dx}(7x)$. Step 2: $=0-\frac{d}{dx}(7x)$. Step 3: $=-7\frac{d}{dx}(x)$. Step 4: $=-7$. Is there a mistake?
 => No. All steps are correct.
 
-## Step 7. The practice sets
+?? Step 1: $\frac{d}{dx}(4+9x)=\frac{d}{dx}(4)+\frac{d}{dx}(9x)$. Step 2: $=4+\frac{d}{dx}(9x)$. Step 3: $=4+9$. Where is the first mistake?
+=> Step 2. The 4 stands alone, so its derivative is 0. The correct result is 9.
+
+## Step 11. Five problems from start to finish
+
+**Problem 1.** $f(x)=\frac{x^5}{10}-3x^2+\sqrt2\,x-\pi$. Find $f'(x)$. Terms: $\frac{5}{10}x^4=\frac12x^4$, then $-6x$, then $\sqrt2$ (a factor of $x$, it stays), then 0. So $f'(x)=\frac12x^4-6x+\sqrt2$.
+
+**Problem 2.** $f(x)=5\sqrt x-2x$. Find $f'(9)$. Rewrite: $5x^{1/2}-2x$. Derivative: $\frac52x^{-1/2}-2=\frac{5}{2\sqrt x}-2$. At 9: $\frac56-2=-\frac76$.
+
+**Problem 3.** $f'(1)=6$ and $g'(1)=-2$. Find $H'(1)$ for $H(x)=\frac{f(x)}{3}-g(x)+x^2$. $H'(x)=\frac{f'(x)}{3}-g'(x)+2x$. At 1: $2-(-2)+2=6$. The last term has its own formula, so you differentiate it yourself.
+
+How do you know that $\frac{f(x)}{3}$ has the derivative $\frac{f'(x)}{3}$? Dividing by 3 is multiplying by $\frac13$, and that is a constant factor.
+
+**Problem 4.** The curves $y=x^2$ and $y=x^2-6$: at which places are their tangent lines parallel? Parallel means equal slopes. Both derivatives are $2x$. So the tangent lines at the same $x$ are always parallel, at every place.
+
+**Problem 5: the error of a model.** A model predicts a value with one weight $w$. For three patients the squared errors together are $E(w)=(w-1)^2+(w-2)^2+(w-6)^2$. Multiply out: $E(w)=3w^2-18w+41$. Then $E'(w)=6w-18$. At $w=1$ the slope is −12: raising $w$ lowers the error. At $w=3$ the slope is 0. And 3 is the mean of 1, 2 and 6. Before 3 the error falls, after 3 it rises, so 3 is the best weight. This is how a program finds the best weights. It has millions of terms in the sum instead of three. But the sum rule says that it may treat every patient separately and add the slopes at the end. That is why the work can be shared among many machines.
+
+## Step 12. The practice sets
 
 - **Basic derivative rules: find the error:** sign first, then the lone constant, then the factor.
-- **Basic derivative rules: table:** write $H'$ with primes, then read only the primed columns.
+- **Basic derivative rules: table:** write $H'$ with primes, then read only the primed columns. Constants at the end are bait.
+
+**Four problems like the ones you will meet.** **12a.** $\frac{d}{dx}(6-7x)$. Step 1: $\frac{d}{dx}(6)+\frac{d}{dx}(7x)$. Step 2: $0+\frac{d}{dx}(7x)$. Step 3: $7\frac{d}{dx}(x)=7$. **12b.** $\frac{d}{dx}(-2+5x)$. Step 1: $\frac{d}{dx}(-2)+\frac{d}{dx}(5x)$. Step 2: $0+\frac{d}{dx}(5x)$. Step 3: $\frac{d}{dx}(5)\cdot\frac{d}{dx}(x)=0$. For both: which step has the first mistake? **12c.** At $x=3$: $f=-6$, $g=11$, $f'=0$, $g'=-7$. Find $G'(3)$ for $G(x)=4f(x)-2g(x)+8$. **12d.** With the same values, evaluate $\frac{d}{dx}[-5f(x)-g(x)-1]$ at $x=3$.
+
+12a. Step 1. The minus became a plus. Correct: −7.
+
+12b. Step 3. The factor 5 must wait outside. Correct: 5.
+
+12c. $4\cdot0-2\cdot(-7)=14$. A derivative of 0 is a normal value. It does not mean that something is missing.
+
+12d. $-5\cdot0-(-7)=7$.
 
 ## Summary
 
@@ -144,7 +284,9 @@ Go line by line and ask: does this line follow from the one above it? Do not onl
 | constant multiple | $\frac{d}{dx}[kf]=kf'$ | $\frac{d}{dx}5x^3=15x^2$ |
 | sum, difference | $\frac{d}{dx}[f\pm g]=f'\pm g'$ | $\frac{d}{dx}(x^2-x)=2x-1$ |
 
-Not a rule: derivative of a product = product of the derivatives.
+- Alone: becomes 0. In front: stays.
+- Not a rule: derivative of a product = product of the derivatives.
+- In a table, use only the primed columns.
 
 ## Check yourself
 
@@ -181,19 +323,30 @@ Not a rule: derivative of a product = product of the derivatives.
 11. $h(x)=|x-4|$. Find $h'(1)$ and $h'(6)$.
 => −1 on the left of 4 and 1 on the right.
 
-12. A clinic's daily cost is $C(n)=0.02n^2+15n+800$ dollars for $n$ patients. Find $C'(100)$ and say what it means.
+12. $H(x)=2f(x)-5|x|$ and $f'(-3)=1$. Find $H'(-3)$.
+=> For $x<0$, $|x|=-x$ has slope −1. So $2\cdot1-5\cdot(-1)=7$.
+
+13. Find $f'(4)$ for $f(x)=\frac{8}{x}+3\sqrt x$.
+=> $8x^{-1}+3x^{1/2}$ gives $-\frac{8}{x^2}+\frac{3}{2\sqrt x}$. At 4: $-\frac12+\frac34=\frac14$.
+
+14. A clinic's daily cost is $C(n)=0.02n^2+15n+800$ dollars for $n$ patients. Find $C'(100)$ and say what it means.
 => $0.04n+15$, at 100: 19. With 100 patients, one more patient adds about 19 dollars. The fixed cost of 800 dollars plays no part.
 
-13. Choose all functions with derivative $6x$. (a) $3x^2$. (b) $3x^2+8$. (c) $6x^2$. (d) $3x^2-\pi$. (e) $3x^2+x$.
+15. Choose all functions with derivative $6x$. (a) $3x^2$. (b) $3x^2+8$. (c) $6x^2$. (d) $3x^2-\pi$. (e) $3x^2+x$.
 => (a), (b) and (d). Constants on their own do not matter.
 
-14. Find the mistake. “$\frac{d}{dx}(3-2x)=0+2=2$.”
+16. Find the mistake. “$\frac{d}{dx}(3-2x)=0+2=2$.”
 => The sign was lost: $0-2=-2$.
 
-15. Find the mistake. “$\frac{d}{dx}(9x)=0$, because 9 is a constant.”
+17. Find the mistake. “$\frac{d}{dx}(9x)=0$, because 9 is a constant.”
 => 9 is a factor of $x$, not a term on its own. The derivative is 9.
 
-16. **Mixed review (unit 2, lesson 6).** Find $\frac{d}{dx}\left(4\sqrt x\right)$ at $x=16$.
+18. The squared errors of two patients are $E(w)=(w-4)^2+(w-10)^2=2w^2-28w+116$. For which $w$ is $E'(w)=0$?
+=> $4w-28=0$, so $w=7$, the mean of 4 and 10.
+
+19. **Mixed review (unit 2, lesson 6).** Find $\frac{d}{dx}\left(4\sqrt x\right)$ at $x=16$.
 => $4\cdot\frac{1}{2\sqrt x}=\frac{2}{\sqrt x}$, at 16: $\frac12$.
 
 **Ready for the practice sets?** The exercises are **Basic derivative rules: find the error** and **Basic derivative rules: table**. If questions 9, 14 and 15 went well, go ahead.
+
+**Next: lesson 2.8, differentiating polynomials.** You use these rules at full speed, with values and tangent lines.

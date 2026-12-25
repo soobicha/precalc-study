@@ -14,3 +14,16 @@ fig(4,'read','The slope of the curve at four places. Rising: positive. Level: 0.
 c=lambda x:(x-2)*2+1+.45*(x-2)**2
 fig(5,'tangent','The tangent line at (2, 1) also passes through (5, 7). Its slope, $\\frac{7-1}{5-2}=2$, is $f\'(2)$.',
  [P((-1.5,6.4),(-4,9.4),step=1,ystep=2).f(c,K,a=-1.4,b=4.6).seg((-.3,-3.6),(6,9),R).pt(2,1,'(2, 1)',dx=10,dy=-9).pt(5,7,'(5, 7)',c=R,dx=10,dy=-8).txt(3.05,6.6,'$y=f(x)$',ha='right')],w=6.6,h=4.4)
+_s=lambda t:400*(.6*(t/50)+1.2*(t/50)**2-.8*(t/50)**3)
+_a=P((-3,56),(-25,440),'',step=10,ystep=100,xl='t (s)',yl='d (m)').f(_s,B,a=0,b=50).dash((0,0),(50,400),R).f(lambda t:200+9.6*(t-25),G,a=16,b=34).pt(25,200,'',c=K).pt(50,400,'(50, 400)',dx=-66,dy=4).txt(12,170,'slope 8',c=R).txt(37.5,245,'slope 9.6',c=G)
+fig(0,'runner','The dashed line is the average, 8 meters per second. The curve is flatter, steeper, flatter.',[_a],w=6,h=4.2)
+_h=lambda x:1+4*(1-((x-1)/4)**2)*1.0
+_c=lambda x:5-2*(x-1)**2/8
+_b=P((-.6,7.4),(-1.4,6.4),'',step=1,ystep=1).f(lambda x:5-(x-1)**2/4,B,a=-.4,b=5.9).f(lambda x:0*x+5,R,a=-.3,b=2.5).f(lambda x:1-2*(x-5),G,a=4.2,b=6.1).pt(1,5,'(1, 5)',dx=8,dy=-20).pt(5,1,'(5, 1)',dx=9,dy=3).txt(3.35,5.3,'slope 0',c=R).txt(3.85,.75,'slope −2',c=G)
+fig(0,'height-slope','High and flat at the left point, low and steep at the right one.',[_b],w=5.4,h=4.2)
+_L=[]
+for _m,_t in [(2,'slope 2'),(1,'slope 1'),(.5,r'slope $\frac{1}{2}$'),(.1,'slope 0.1'),(-.5,r'slope $-\frac{1}{2}$'),(-2,'slope −2')]:
+    _x=min(2,2/abs(_m)); _q=P((-2.1,2.1),(-2.1,2.1),_t,axes=False)
+    for _k in range(-2,3): _q.seg((_k,-2),(_k,2),'#c9ccd2',1).seg((-2,_k),(2,_k),'#c9ccd2',1)
+    _L.append(_q.f(lambda x,m=_m:m*x,B,a=-_x,b=_x,lw=2.6).pt(0,0,''))
+fig(0,'steep','Six slopes to remember. Slope 1 is the diagonal of the squares.',_L,w=10.8,h=1.9)

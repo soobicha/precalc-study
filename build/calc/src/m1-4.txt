@@ -5,9 +5,9 @@ The one idea behind the whole lesson: **parametric pictures show where the outpu
 
 **Where you will use this.** Parametric curves are the paths in line integrals (unit 4). Parametric surfaces are what you integrate over later in that unit. Vector fields are the main topic of unit 5. And gradient descent follows a vector field too: at every point there is an arrow that says where to step next.
 
-**A good place to stop.** After Step 3 the first kind of picture is complete.
+**A good place to stop.** After Step 6 the first kind of picture is complete. Steps 7 to 12 are about arrows. Make it two or three evenings.
 
-@fig two | Left: a parametric curve, a spiral that starts at the origin, with the inputs t = 0, 2, 4, 6 written next to it. Right: a vector field with an arrow at each point of a grid, turning around the origin.
+@fig two | Left: a parametric curve, a spiral that starts at the origin, with the inputs t = 0, π, 2π, 3π written next to it. Right: a vector field with an arrow at each point of a grid, turning around the origin.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -20,60 +20,104 @@ The one idea behind the whole lesson: **parametric pictures show where the outpu
 (d) $f(x,y)=(y,\,-x)$. Find $f(2,1)$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $(0,1)$. cos is the $x$-coordinate, sin the $y$-coordinate. See Precalculus lesson 2.1.
-=> (b) Once around the unit circle, counterclockwise, starting at $(1,0)$.
+=> (a) $(0,1)$. cos is the $x$-coordinate, sin the $y$-coordinate. See Step 1.
+=> (b) Once around the unit circle, counterclockwise, starting at $(1,0)$. See Step 1.
 => (c) $\sqrt{16+9}=5$. See lesson 1.2.
 => (d) $(1,-2)$. See lesson 1.1.
 
-## Step 1. One input, a point as output: a curve
+## Step 1. Background: the clock on the unit circle
 
-$$ f(t)=\begin{pmatrix}t\cos t\\t\sin t\end{pmatrix}
+Almost every curve in this lesson is made of cosine and sine. So have these values at hand. Think of a hand of length 1 that starts at 3 o'clock and turns counterclockwise. After the angle $t$ its tip is at $(\cos t,\sin t)$.
 
-One number goes in, two come out. Calculate a few outputs:
+| $t$ | 0 | $\frac{\pi}{2}$ | $\pi$ | $\frac{3\pi}{2}$ | $2\pi$ |
+| --- | --- | --- | --- | --- | --- |
+| about | 0 | 1.57 | 3.14 | 4.71 | 6.28 |
+| $\cos t$ | 1 | 0 | −1 | 0 | 1 |
+| $\sin t$ | 0 | 1 | 0 | −1 | 0 |
+| place | right | top | left | bottom | right again |
 
-| $t$ | 0 | $\frac{\pi}{2}\approx1.57$ | $\pi\approx3.14$ | $2\pi\approx6.28$ |
-| --- | --- | --- | --- | --- |
-| $f(t)$ | $(0,0)$ | $(0,1.57)$ | $(-3.14,0)$ | $(6.28,0)$ |
+If you forget a value, scribble a small circle and look: $\cos$ is how far right, $\sin$ is how high.
 
-Think of $t$ as time and of the output as the place of a beetle at that time. It walks around the origin, and since the factor $t$ grows, it gets farther and farther away. Its trail is a **spiral**.
+A number in front makes the hand longer. $(5\cos t,5\sin t)$ is a circle with radius 5. In both parts the number must be the same. If they differ, as in $(3\cos t,2\sin t)$, the circle is squeezed to an **ellipse**: 3 wide to each side, 2 high.
 
-Such a function is called **parametric**, and the input $t$ is the **parameter**. (“Parameter” here is only another word for input.) You draw only the outputs. The input does not have an axis.
+?? Where is $(4\cos t,4\sin t)$ for $t=\frac{3\pi}{2}$?
+=> At $(0,-4)$, the bottom of a circle with radius 4.
 
-@anim um1l4_spiral | **Watch it move: the tip draws the curve.** | An arrow from the origin turns and grows. Its tip draws the spiral (t cos t, t sin t) while t runs from 0 to 6.28
+## Step 2. One input, a point as output: a curve
+
+$$ f(t)=\begin{pmatrix}\frac{t}{\pi}\cos t\\[2pt]\frac{t}{\pi}\sin t\end{pmatrix}
+
+One number goes in, two come out. You could try a graph: one input and two outputs are three numbers. But there is a better picture. **Look only at the outputs.** They live in the plane, so take an ordinary $xy$-plane and calculate a few points:
+
+| $t$ | 0 | $\frac{\pi}{2}$ | $\pi$ | $\frac{3\pi}{2}$ | $2\pi$ |
+| --- | --- | --- | --- | --- | --- |
+| $f(t)$ | $(0,0)$ | $(0,\,0.5)$ | $(-1,0)$ | $(0,-1.5)$ | $(2,0)$ |
+
+Think of $t$ as time and of the output as the place of a beetle at that time. The part $(\cos t,\sin t)$ makes it walk around the origin. The factor $\frac t\pi$ grows, so it gets farther and farther away. Its trail is a **spiral**.
+
+Such a function is called **parametric**, and the input $t$ is the **parameter**. “Parameter” here is only another word for input.
+
+**Draw the tips, not the arrows.** The output is a vector, so you could draw an arrow from the origin for each $t$. After ten arrows the picture is full. So you keep only the tips and join them. The curve is the trail of the tip.
+
+@anim um1l4_spiral | **Watch it move: the tip draws the curve.** | An arrow from the origin turns and grows. Its tip draws the spiral (t/π cos t, t/π sin t) while t runs from 0 to 2π
 
 !! There is no $t$-axis in the picture. | Both axes are outputs, $x$ and $y$. If you want to know at which time the beetle was where, you must write some values of $t$ next to the curve.
 
-?? $f(t)=(2t,\;t^2)$. Find the points for $t=0,1,2$.
-=> $(0,0)$, $(2,1)$ and $(4,4)$.
+?? $f(t)=(2t,\;t^2)$. Find the points for $t=-1,0,1,2$. Which curve do they lie on?
+=> $(-2,1)$, $(0,0)$, $(2,1)$ and $(4,4)$. A parabola. With $x=2t$ you get $t=\frac x2$ and $y=\frac{x^2}{4}$.
 
-## Step 2. Same curve, another function
+## Step 3. Same curve, another function
 
-$f(t)=(\cos t,\sin t)$ and $g(t)=(\cos 2t,\sin 2t)$ both draw the unit circle. But $g$ is twice as fast: when $t$ reaches $\pi$, $g$ is already back at the start and $f$ is only halfway.
+The trail shows where the beetle was, but not when. That information is lost. Look at two beetles on the unit circle:
+
+$$ f(t)=(\cos t,\sin t)\qquad g(t)=(\cos2t,\sin2t)
+
+Both draw the same circle. But $g$ is twice as fast. When $t$ reaches $\pi$, $g$ is already back at the start and $f$ is only halfway.
 
 @fig speed | Two circles with time marks. On the left the marks t = 0, 1, 2, 3 of (cos t, sin t) are one radian apart. On the right the marks of (cos 2t, sin 2t) are two radians apart.
 
-So a **curve** is a set of points. A **parametrization** is a way to walk along it: how fast, from where, in which direction. One curve has many parametrizations. When you get a curve and look for a function that draws it, you **parametrize** the curve.
+@anim um1l4_speed | **Watch it move: three beetles, one circle.** | Three points start together at (1, 0). Blue walks evenly once around, red is twice as fast, green starts slowly and speeds up. All of them leave the same circle behind
 
-Three curves that you will need all the time:
+The third beetle in the animation doesn't even walk evenly. It starts slowly and gets faster. Still the trail is the same circle.
+
+So keep two things apart. A **curve** is a set of points. A **parametrization** is a way to walk along it: how fast, from where, in which direction. One curve has many parametrizations. When you get a curve and look for a function that draws it, you **parametrize** the curve.
+
+For some questions the speed doesn't matter, for example how long the trail is. For others it is everything, for example how fast the beetle runs at $t=1$. That is a topic of unit 2.
+
+?? Which way does $(\cos t,-\sin t)$ run around the circle?
+=> It starts at $(1,0)$, and at $t=\frac{\pi}{2}$ it is at $(0,-1)$. So it runs clockwise.
+
+## Step 4. Four curves that you will need all the time
 
 | Curve | Parametrization | Range of $t$ |
 | --- | --- | --- |
 | circle with radius $r$ | $(r\cos t,\;r\sin t)$ | $0$ to $2\pi$ |
 | segment from $P$ to $Q$ | $P+t\,(Q-P)$ | $0$ to $1$ |
 | graph $y=g(x)$ | $(t,\;g(t))$ | the $x$-values |
+| helix (a spring) | $(\cos t,\;\sin t,\;ct)$ | as many turns as you like |
 
-**Example.** The segment from $P=(1,2)$ to $Q=(4,0)$: the difference is $Q-P=(3,-2)$. So $f(t)=(1+3t,\;2-2t)$. Test it: $f(0)=(1,2)$ and $f(1)=(4,0)$.
+**The segment.** From $P=(1,2)$ to $Q=(4,0)$. The way is $Q-P=(3,-2)$. Start at $P$ and walk a part $t$ of the way:
 
-With three components the curve lies in space. $(\cos t,\sin t,\frac t4)$ goes around the circle and climbs at the same time. It is a **helix**, like a spring.
+$$ f(t)=(1,2)+t\,(3,-2)=(1+3t,\;2-2t)
 
-?? Which way does $(\cos t,-\sin t)$ run around the circle?
-=> It starts at $(1,0)$, and at $t=\frac{\pi}{2}$ it is at $(0,-1)$. So it runs clockwise.
+Test it. $f(0)=(1,2)$ is the start, $f(1)=(4,0)$ the end, and $f\left(\frac12\right)=(2.5,\,1)$ is the middle.
 
-## Step 3. Two inputs, a point in space as output: a surface
+**The graph.** For $y=x^2$ from $-1$ to 2 simply let $x$ be the time: $(t,t^2)$ for $t$ from $-1$ to 2. Every graph is a parametric curve. The opposite is not true. The spiral is no graph, because it has several heights over the same $x$.
+
+**The helix.** With three components the curve lies in space. $(\cos t,\sin t,\frac t4)$ goes around the circle and climbs at the same time. After one turn it is $\frac{2\pi}{4}\approx1.57$ higher.
+
+@fig curves | Three curves. The segment from (1, 2) to (4, 0) with marks at t = 0, one half and 1. The ellipse (3 cos t, 2 sin t). The helix in space, a spring that climbs around the z-axis.
+
+?? Parametrize the segment from $(2,5)$ to $(0,-1)$. Where are you at $t=\frac12$?
+=> $(2,5)+t(-2,-6)=(2-2t,\;5-6t)$. At $t=\frac12$ you are at $(1,2)$, the middle.
+
+## Step 5. Two inputs, a point in space as output: a surface
 
 $$ f(u,v)=\begin{pmatrix}u\cos v\\u\sin v\\u\end{pmatrix}\qquad0\le u\le2,\;0\le v\le2\pi
 
-Two numbers go in, three come out. The outputs form a surface in space. How do you find out which one? With the trick from lesson 1.3: **freeze one input**.
+Two numbers go in, three come out. Five numbers together, so a graph is hopeless. Again draw only the outputs, this time in space. With two inputs that are free, the points fill a surface.
+
+One point is quickly calculated: $f(2,0)=(2,0,2)$. But single points take forever. It is better to use the trick from lesson 1.3 and **freeze one input**.
 
 - **Freeze $u=2$.** You get $(2\cos v,2\sin v,2)$. A circle with radius 2 at height 2.
 - **Freeze $u=1$.** A circle with radius 1 at height 1.
@@ -83,24 +127,41 @@ Circles that grow with the height: it is a **cone**.
 
 @fig cone | A cone. Red circles are the curves with frozen u, at the heights 1 and 2. The green straight line is the curve with frozen v = 0.
 
-The video shows the most famous example, the surface of a doughnut (**torus**):
+!! A parametric surface is not the graph of a function of two variables. | Both are surfaces in space. A graph has a height over each floor point, so it can't have two points above each other. A ball can. And in a graph, two of the three axes are inputs. Here all three are outputs.
 
-$$ f(t,s)=\begin{pmatrix}3\cos t+\cos t\cos s\\3\sin t+\sin t\cos s\\\sin s\end{pmatrix}
+?? $f(u,v)=(u,\;3\cos v,\;3\sin v)$. Freeze $u$, then freeze $v$. Which surface is it?
+=> Frozen $u$: a circle with radius 3 that stands upright, around the $x$-axis. Frozen $v$: a straight line in $x$-direction. So it is a lying pipe with radius 3.
 
-Freeze $s=\pi$, so $\cos s=-1$ and $\sin s=0$. What is left is $(3\cos t-\cos t,\;3\sin t-\sin t,\;0)=(2\cos t,2\sin t,0)$. That is a circle with radius 2, the inner rim of the doughnut. Freeze $s=0$ and you get the outer rim, with radius 4.
+## Step 6. The doughnut
 
-@anim um1l4_torus | **Watch it move: a circle draws a doughnut.** | A small circle with radius 1 is swept around the z-axis at distance 3. Its trail is the surface of a torus
+The video shows the most famous example, the surface of a doughnut. Its name is **torus**. Here is one with other numbers:
 
-!! A parametric surface is not the graph of a function of two variables. | Both are surfaces in space. A graph has a height over each floor point, so it can't have two points above each other. The doughnut can. And in a graph, two of the three axes are inputs. Here all three are outputs.
+$$ f(t,s)=\begin{pmatrix}(5+2\cos s)\cos t\\(5+2\cos s)\sin t\\2\sin s\end{pmatrix}
 
-?? For the doughnut, where is the point with $t=0$ and $s=\frac{\pi}{2}$?
-=> $\cos s=0$ and $\sin s=1$, so $(3,0,1)$. It is on top of the tube.
+It looks terrible. Three small calculations take the fear away.
 
-## Step 4. As many inputs as outputs: a vector field
+**1. One point.** $t=0$, $s=0$: $\cos0=1$ and $\sin0=0$. So the point is $(5+2,\;0,\;0)=(7,0,0)$.
+
+**2. Freeze $s$, let $t$ run.** For $s=0$ the bracket is 7, and you get $(7\cos t,7\sin t,0)$. A circle with radius 7 on the floor, the outer rim. For $s=\pi$ the bracket is $5-2=3$. That is a circle with radius 3, the rim of the hole.
+
+**3. Freeze $t$, let $s$ run.** For $t=0$ you get $(5+2\cos s,\;0,\;2\sin s)$. That is a small circle with radius 2, standing upright, with its center at $(5,0,0)$.
+
+Now put both together. The small circle stands upright. When $t$ grows, it is carried once around the $z$-axis and sweeps out the whole surface.
+
+@fig torus | A torus with two marked curves. The red large circle on the inner rim is the curve with frozen s. The green small upright circle is the curve with frozen t.
+
+@anim um1l4_torus | **Watch it move: a circle draws a doughnut.** | A small circle with radius 2 is swept around the z-axis at distance 5. Its trail is the surface of a torus
+
+How does somebody invent such a formula? Lesson 1.6 builds it from a picture, step by step.
+
+?? For this doughnut, where is the point with $t=0$ and $s=\frac{\pi}{2}$? Where on the doughnut is it?
+=> $\cos s=0$ and $\sin s=1$, so $(5,0,2)$. It is on top of the tube.
+
+## Step 7. As many inputs as outputs: a vector field
 
 $$ F(x,y)=\begin{pmatrix}-y\\x\end{pmatrix}
 
-Two numbers go in, two come out. Read the input as a **place** and the output as an **arrow**. Then attach the arrow to the place.
+Two numbers go in, two come out. A graph would need four directions. So take the third kind of picture: draw only the **inputs**, the $xy$-plane. Read the input as a **place** and the output as an **arrow**. Then attach the arrow to the place.
 
 | Place | Arrow |
 | --- | --- |
@@ -111,45 +172,119 @@ Two numbers go in, two come out. Read the input as a **place** and the output as
 
 Do that for a grid of points, and you see how everything turns counterclockwise around the origin. That is the right picture in {two}.
 
+Why may you move the arrow? The output $(-1,2)$ at the place $(2,1)$ is first an arrow from the origin. But a vector is the same wherever it starts. So lift it up and set its tail on $(2,1)$. Then everybody sees to which place it belongs.
+
+@fig attach | Left: the output (−1, 2) as an arrow from the origin, and the place (2, 1) as a dot. Right: the same arrow moved, so that it starts at the place (2, 1). Its tip is at (1, 3).
+
+@anim um1l4_attach | **Watch it move: how a vector field is made.** | At the place (2, 1) the field (−y, x) gives the arrow (−1, 2). The arrow is moved from the origin to the place. The same at three more places, then at every point of a grid
+
 !! The arrow starts at the input, not at the origin. | For the place $(2,1)$ and the arrow $(-1,2)$ you put your pencil on $(2,1)$ and then draw 1 to the left and 2 up. The tip is at $(1,3)$. The output is the way, not the goal.
 
-**A white lie.** If every arrow had its true length, they would cover each other. So programs draw all arrows shorter, by the same factor, or all equally long and show the true length with a color. Look at the legend before you compare lengths.
+?? $F(x,y)=(y^2-4,\;xy)$. Which arrow is attached to $(3,1)$? Where is its tip?
+=> $(1-4,\;3)=(-3,3)$. The tip is at $(3-3,\;1+3)=(0,4)$.
 
-?? $F(x,y)=(x,\;y)$. Which arrow is attached to $(2,3)$? What does the whole field look like?
-=> $(2,3)$. Every arrow points straight away from the origin, and farther out the arrows are longer.
+## Step 8. Every picture of a field tells a small lie
 
-## Step 5. Think of water
+Take the field from the last question. At $(3,1)$ the arrow has the length $\sqrt{18}\approx4.2$. At $(3,3)$ it is $(5,9)$ with a length over 10. If you drew all arrows at full length, they would run across each other and out of the page. So programs cheat, in one of three ways:
 
-The best way to feel a vector field: imagine water on the plane. The arrow at each point is the **velocity** of the water there. Drop in a few leaves and watch.
+@fig lies | The same vector field three times. Left at true length: a mess of crossing arrows. Middle: all arrows shorter by the same factor. Right: all arrows equally long, with the color showing the length, blue for short and orange for long.
+
+| Way | What you still see | What is lost |
+| --- | --- | --- |
+| all arrows shorter by one factor | direction, and which arrows are longer | the true length |
+| all arrows equally long | direction | every length |
+| equally long, with colors | direction, and the length by color: cool is short, warm is long | exact numbers |
+
+And of course you never see all arrows. There are infinitely many places. The picture shows a sample, usually on a grid. Between two arrows the field goes on smoothly.
+
+So before you compare lengths in a picture, look at how it was made.
+
+?? In a picture of $F(x,y)=(x,y)$ the arrow at $(3,4)$ is drawn 1 unit long. How long is it really?
+=> $\sqrt{9+16}=5$. The picture was scaled.
+
+## Step 9. Think of water
+
+The best way to feel a vector field: imagine water on the plane. The arrow at each point is the **velocity** of the water there, its direction and its speed. Drop in a few leaves and watch.
 
 @anim um1l4_flow | **Watch it move: leaves on the water.** | Eight leaves float in the field (−y, x) and turn around the origin. Then the field changes to (x, y) and they drift outward
 
-Two questions about the flow will become big topics in unit 2:
+One arrow per place is enough if every leaf that passes a place has the same velocity there, no matter when it comes. That is a steady flow, like a calm river. If the arrows also changed with time, you would need one more input.
 
-- Does more water flow away from a point than toward it? That is the **divergence**. The field $(x,y)$ flows apart, $(-y,x)$ doesn't.
-- Does the water turn? That is the **curl**. The field $(-y,x)$ turns, $(x,y)$ doesn't.
+It works in the other direction too. Somebody gives you a field that has nothing to do with water. Imagine the water anyway. You will understand the field much faster.
 
-Not only water has arrows. A force field gives a push at every place. Wind maps are vector fields.
+Two questions about the flow become big topics in unit 2:
 
-**Read a formula part by part.** $F(x,y)=(1,\;y)$. The first part is always 1, so every arrow goes 1 to the right. The second part is $y$. Above the $x$-axis it is positive, so the arrows go up. Below it is negative, so they go down.
+- **Does the water flow apart?** In the field $(x,y)$ the leaves drift away from each other, and it gets thinner in the middle. In $(-y,x)$ the leaves keep their distances, nothing gets thinner or denser. The number for this is the **divergence**.
+- **Does the water turn?** In the field $(-y,x)$ it turns counterclockwise, in $(y,-x)$ clockwise, and in $(x,y)$ not at all. The number for this is the **curl**.
+
+@fig water | Three fields. Flowing apart: arrows pointing away from the origin. Turning: arrows around the origin. Flowing together: arrows pointing to the origin.
+
+Not only water has arrows. A force field, such as gravity or an electric field, gives at every place the push that a particle would feel there. Wind maps are vector fields.
+
+?? In the field $(-x,-y)$, what happens to the leaves? Do they get closer or drift apart?
+=> Every arrow points to the origin. The leaves run together and get denser in the middle.
+
+## Step 10. Read a formula part by part
+
+You often want to know roughly what a field looks like without calculating thirty arrows. Look at one part at a time and ask only for its **sign**. The first part says right or left. The second part says up or down.
+
+**Example.** $F(x,y)=(1,\;y)$. The first part is always 1, so every arrow goes 1 to the right. The second part is $y$. Above the $x$-axis it is positive, so the arrows go up. Below it is negative, so they go down. The water flows to the right and away from the $x$-axis.
+
+**Example.** $F(x,y)=(y,\;x-1)$.
+
+| Place | First part $y$ | Second part $x-1$ | Direction |
+| --- | --- | --- | --- |
+| above the $x$-axis, right of $x=1$ | + | + | up and to the right |
+| above, left of $x=1$ | + | − | down and to the right |
+| below, left of $x=1$ | − | − | down and to the left |
+| below, right of $x=1$ | − | + | up and to the left |
+
+Where are both parts zero? For $y=0$ and $x=1$. At the point $(1,0)$ the water stands still.
 
 ?? $F(x,y)=(0,x)$. In which direction do the arrows point on the right side of the plane, and in which on the left?
 => On the right $x>0$, so straight up. On the left straight down.
 
-## Step 6. Vector fields in space
+## Step 11. Vector fields in space
 
-With three inputs and three outputs there is an arrow at each point of the room. Examples:
+With three inputs and three outputs there is an arrow at each point of the room. The thinking stays the same. From easy to hard:
 
-- $F(x,y,z)=(1,0,0)$: the same arrow everywhere, like a steady wind in $x$-direction.
-- $F(x,y,z)=(y,0,0)$: all arrows lie along the $x$-direction. They grow with $y$, and for negative $y$ they turn around.
-- $F(x,y,z)=(x,y,z)$: every arrow points straight away from the origin.
+**1. The same arrow everywhere.** $F(x,y,z)=(0,0,-1)$. Like rain without wind: straight down, equally fast at every place.
+
+**2. One input decides.** $F(x,y,z)=(y,0,0)$. All arrows lie along the $x$-direction. They grow with $y$, and for negative $y$ they turn around. If you move in $x$-direction or up, nothing changes, because $x$ and $z$ are not in the formula. Where $y=0$ there are no arrows at all.
+
+**3. The place itself.** $F(x,y,z)=(x,y,z)$. The arrow at a point is the same as the arrow from the origin to that point. So every arrow points straight away from the origin, and farther out they are longer. This field comes back again and again. Keep its picture in your head.
 
 @fig field3 | Left: the field (y, 0, 0), arrows in x-direction that grow with y and turn around for negative y. Right: the field (x, y, z), arrows pointing away from the origin in all directions.
 
-For something harder, such as $F(x,y,z)=(yz,\,xz,\,xy)$, look at **one component at a time**. The third part $xy$ tells whether an arrow points up or down. It is positive if $x$ and $y$ have the same sign. So over the first and third quadrants of the floor the arrows go up, and over the other two they go down. Then do the same with the other two parts.
+**4. A hard one.** $F(x,y,z)=(xz,\;yz,\;xy)$. The picture is a mess of arrows. So take the formula apart.
 
-?? $F(x,y,z)=(yz,xz,xy)$. Find the arrow at $(1,-2,3)$. Does it point up or down?
-=> $(-6,3,-2)$. The third part is negative, so down.
+- **Third part $xy$: up or down?** It is positive if $x$ and $y$ have the same sign. So over the first and the third quadrant of the floor the arrows go up. Over the other two they go down.
+- **First two parts $(xz,yz)=z\,(x,y)$: which way across?** Above the floor $z$ is positive, so they point away from the $z$-axis. Below the floor they point toward it.
+
+@fig signs | The floor seen from above, cut into four quadrants. In the first and the third the product xy is positive and arrows point up. In the second and the fourth it is negative and arrows point down.
+
+You need no picture of the whole field for that. **One part at a time** is the way through every complicated formula.
+
+?? $F(x,y,z)=(xz,yz,xy)$. Find the arrow at $(1,-2,3)$. Does it point up or down? Away from the $z$-axis or toward it?
+=> $(3,-6,-2)$. The third part is negative, so down. $z=3$ is positive, so away from the axis.
+
+## Step 12. Which picture for which function?
+
+Count inputs and outputs, then choose:
+
+| Function | Picture | What you draw | Example |
+| --- | --- | --- | --- |
+| 1 in, 1 out | graph | input and output | a cost curve |
+| 2 in, 1 out | graph or contour map | input and output, or only inputs | altitude over a map |
+| 1 in, 2 or 3 out | parametric curve | only outputs | the flight of a ball |
+| 2 in, 3 out | parametric surface | only outputs | the skin of an apple |
+| 2 in, 2 out | vector field in the plane | inputs with an arrow | wind on a weather map |
+| 3 in, 3 out | vector field in space | inputs with an arrow | gravity around the earth |
+
+For two in and two out there is one more picture, the transformation. That is lesson 1.5.
+
+?? The position of a drone depends on time. The wind that it feels depends on the place in the air. Which pictures fit?
+=> Position: 1 in, 3 out, a parametric curve. Wind: 3 in, 3 out, a vector field in space.
 
 ## Summary
 
@@ -160,6 +295,8 @@ For something harder, such as $F(x,y,z)=(yz,\,xz,\,xy)$, look at **one component
 | 2 in, 2 out | vector field in the plane | at each input the output as an arrow |
 | 3 in, 3 out | vector field in space | the same in space |
 
+One curve has many parametrizations. The arrow of a field starts at its input. Lengths in a picture are usually scaled. Read a formula one part at a time, first its sign.
+
 ## Check yourself
 
 1. $f(t)=(3\cos t,3\sin t)$. Which curve is it, and where is the point for $t=\pi$?
@@ -168,8 +305,8 @@ For something harder, such as $F(x,y,z)=(yz,\,xz,\,xy)$, look at **one component
 2. Parametrize the segment from $(2,-1)$ to $(5,3)$.
 => $(2+3t,\;-1+4t)$ for $t$ from 0 to 1.
 
-3. Parametrize the piece of the parabola $y=x^2$ from $x=-1$ to $x=2$.
-=> $(t,t^2)$ for $t$ from $-1$ to 2.
+3. Parametrize the piece of the curve $y=x^3$ from $x=-1$ to $x=2$.
+=> $(t,t^3)$ for $t$ from $-1$ to 2.
 
 4. $f(t)=(t,\,2t)$ and $g(t)=(t^3,\,2t^3)$, $t$ from 0 to 1. Is it the same curve?
 => Yes, both draw the segment from $(0,0)$ to $(1,2)$. $g$ starts slowly and gets fast.
@@ -177,37 +314,49 @@ For something harder, such as $F(x,y,z)=(yz,\,xz,\,xy)$, look at **one component
 5. What does $f(t)=(\cos t,\sin t,2)$ draw?
 => A circle with radius 1 at the height 2.
 
-6. $f(u,v)=(u,\,v,\,u^2+v^2)$. Which surface is it?
+6. $f(t)=(e^{-t}\cos t,\;e^{-t}\sin t)$ for $t$ from 0 on. Where does it start, and where does it go?
+=> It starts at $(1,0)$. The factor $e^{-t}$ gets smaller and smaller, so it is a spiral that winds into the origin.
+
+7. $f(u,v)=(u,\,v,\,u^2+v^2)$. Which surface is it?
 => The bowl $z=x^2+y^2$. Each graph is also a parametric surface.
 
-7. $f(u,v)=(2\cos u,2\sin u,v)$. Freeze $v$, then freeze $u$. Which surface is it?
-=> Frozen $v$: a circle with radius 2. Frozen $u$: a vertical line. So it is a cylinder (a pipe) with radius 2.
+8. $f(u,v)=(2\cos u,2\sin u,v)$. Freeze $v$, then freeze $u$. Which surface is it?
+=> Frozen $v$: a circle with radius 2. Frozen $u$: a vertical line. So it is an upright pipe (a cylinder) with radius 2.
 
-8. $F(x,y)=(y,-x)$. Give the arrows at $(1,0)$, $(0,1)$ and $(-1,0)$. Which way does the field turn?
+9. A doughnut is given by $((6+\cos s)\cos t,\;(6+\cos s)\sin t,\;\sin s)$. How large is the hole, and how thick is the tube?
+=> For $s=\pi$ the bracket is 5, so the hole has radius 5. The tube has radius 1.
+
+10. $F(x,y)=(y,-x)$. Give the arrows at $(1,0)$, $(0,1)$ and $(-1,0)$. Which way does the field turn?
 => $(0,-1)$, $(1,0)$ and $(0,1)$. Clockwise.
 
-9. $F(x,y)=(2,1)$. Describe the field.
+11. $F(x,y)=(2,1)$. Describe the field.
 => The same arrow everywhere, 2 to the right and 1 up.
 
-10. $F(x,y)=(x,-y)$. Which arrow is attached to $(2,3)$, and where is its tip when you draw it at true length?
+12. $F(x,y)=(x,-y)$. Which arrow is attached to $(2,3)$, and where is its tip when you draw it at true length?
 => $(2,-3)$. The tip is at $(2+2,\,3-3)=(4,0)$.
 
-11. Where are the arrows of $F(x,y)=(y-1,\;x+2)$ zero?
+13. Where are the arrows of $F(x,y)=(y-1,\;x+2)$ zero?
 => $y=1$ and $x=-2$, so at the point $(-2,1)$.
 
-12. $F(x,y)=(1,\;y^2-y)$. For which $y$ do the arrows point down?
+14. $F(x,y)=(1,\;y^2-y)$. For which $y$ do the arrows point down?
 => When $y^2-y<0$, so $y(y-1)<0$. That is between 0 and 1.
 
-13. Which picture fits? (a) wind over a country, (b) flight of a ball, (c) altitude of a landscape, (d) skin of an apple.
-=> (a) vector field, (b) parametric curve, (c) graph or contour map, (d) parametric surface.
+15. $F(x,y,z)=(0,\,0,\,x)$. Where do the arrows point up, where down? What changes if you move in $y$-direction?
+=> Up for $x>0$, down for $x<0$. In $y$-direction nothing changes, because $y$ is not in the formula.
 
-14. Find the mistake. “For $F(x,y)=(3,1)$, the arrow at $(1,1)$ goes from $(1,1)$ to $(3,1)$.”
+16. Which statements are true for a drawn vector field? Choose all. (a) It shows every arrow. (b) The arrow starts at its input. (c) The drawn length is always the true length. (d) The colors often show the length.
+=> (b) and (d).
+
+17. Find the mistake. “For $F(x,y)=(3,1)$, the arrow at $(1,1)$ goes from $(1,1)$ to $(3,1)$.”
 => The output is the way, not the goal. From $(1,1)$ go 3 right and 1 up, to $(4,2)$.
 
-15. In gradient descent for $L(x,y)=x^2+y^2$ the step at the point $(x,y)$ goes along $(-2x,-2y)$. Where do the arrows point?
+18. Find the mistake. “$(\cos t,\sin t)$ and $(\cos3t,\sin3t)$ are different functions, so they draw different curves.”
+=> Both draw the unit circle. The second one only runs three times as fast.
+
+19. In gradient descent for $L(x,y)=x^2+y^2$ the step at the point $(x,y)$ goes along $(-2x,-2y)$. Where do the arrows point?
 => Straight to the origin, where the loss is smallest. The farther away, the longer the arrow.
 
-16. **Mixed review (unit 1, lesson 3).** What are the contour lines of $f(x,y)=x^2+y^2$? Compare them with the paths of the leaves in the field $(-y,x)$.
+20. **Mixed review (unit 1, lesson 3).** What are the contour lines of $f(x,y)=x^2+y^2$? Compare them with the paths of the leaves in the field $(-y,x)$.
 => Circles around the origin. The leaves move exactly along them.
 
 **Ready for the videos?** The most important ones are **Parametric curves** and **Vector fields, introduction**. For each function calculate two arrows or points yourself before the picture appears.

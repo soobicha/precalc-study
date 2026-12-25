@@ -1,0 +1,145 @@
+# Calculus 1, unit 2: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c2-1
+read: every word, 2026-12-25
+V1 Connecting Newton, Leibniz, and Usain Bolt = S4 average speed, meters per hour; S4 flat at first, steeper in the middle, flatter at the end; S5 dividing by 0, the limit; S6 differentials, tiny changes
+V2 Exploring derivatives as a concept = S1 every pair of points on a line; S1 on a curve it depends on the two points; S5 the secant turns into the tangent; S6 prime, dot, three ways to write it
+V3 Connecting secant lines and average rate of change = S2 the average is the slope of the secant; S2 flatter than the line at the start, steeper at the end; S5 a second point closer and closer
+V4 Exploring the derivative as slope of a curve = S7 numbers to choose from; S7 up or down, how much; S8 the steeper one can be smaller; S7 flat at the top and at the bottom
+V5 Connecting the derivative and tangent line equations = S9 two points of the tangent are given; S9 value and derivative are given; S9 for those who like the other form
+P1 Secant lines and average rate of change = S3 three moves: output at the end, output at the start; S3 slope of the secant line through two points
+P2 Derivative notation review = S6 all of these mean the derivative of a root; S6 not correct without an input
+P3 Derivative as slope of curve = S7 choose from numbers; S8 which sign belongs between
+P4 The derivative and tangent line equations = S11 second point lies on the line, not on the curve; S11 which is the tangent line
+# added: order of subtraction, table of four formulas, runner with times, zoom, six slopes, height against slope, table for comparing, five problems from start to finish with waiting patients and secant tables, four practice problems
+
+@c2-2
+read: every word, 2026-12-25
+V1 Slope of a line secant to a curve = S1 small numbers below the letter, only a name; S1 the order turned around in both places; S3 change in the input is h
+V2 Secant line with arbitrary difference = S3 the change is only the step; S3 what the wrong answers divided by
+V3 Secant line with arbitrary point = S4 fixed point has numbers, the free point letters; S4 e is a plain number
+V4 Secant line with arbitrary difference (with simplification) = S5 constant cancels, then divide; S5 test with a number; S2 the square piece by piece
+V5 Secant line with arbitrary point (with simplification) = S6 one factor known before you start; S6 both points the same, a hole; S6 difference of squares
+V6 Secant lines: challenging problem 1 = S8 translate each quotient into a secant; S8 compare with a line whose slope you know; S8 long secant between its two parts
+V7 Secant lines: challenging problem 2 = S7 product is 0 when one factor is 0; S7 which two points; S7 the greatest is the flattest
+P1 Secant lines & average rate of change with arbitrary points = S10 outputs with t in the exponent; S3 wrong answers in a table; S4 a difference does not go inside
+P2 Secant lines & average rate of change with arbitrary points (with simplification) = S10 slope with h, simplified; S10 find the average rate of change, simplified
+# added: order of subtraction, brackets around the start value, two names for one step, negative steps, one over x, tumor example, six problems from start to finish
+
+@c2-3
+read: every word, 2026-12-25
+V1 Exploring the formal definition of the derivative as a limit = S1 any other two points of the line; S1 borrow a second point a step away; S1 make the step smaller; S1 some books write it with; S1 secant slopes for smaller and smaller steps from both sides; S1 falls steeply, then level, then rises
+V2 Understanding the formal and alternate form of the derivative = S3 goes straight to one point; S3 what belongs together in the two forms; S5 a second machine: put in the same place
+V3 Working an example: Derivative as a limit = S4 the start value written or worked out; S1 the secant turns toward the tangent
+V4 Working an example: Derivative from limit expression = S8 read off the bottom; S8 the hidden start value; S8 more examples, check the start value
+V5 Finding the derivative of x² at x=3 using the formal definition = S2 a second one, with a different start; S2 one formula for every second point; S2 limit 10
+V6 Finding the derivative of x² at any point using the formal definition = S5 the two squares cancel; S5 the graph is level at the very steep at 7; S5 slopes become heights; S5 only the step moves
+V7 Limit expression for the derivative of function (graphical) = S9 straight pieces; S9 negative step means from the left; S9 the limit does not exist; S9 put a finger on the fixed point
+P1 Derivative as a limit = S11 write it in the form; S11 the angle below, on top its cosine; S11 which derivative, start at the wrong place; S11 the start value seems to be missing
+P2 Finding tangent line equations using the formal definition of a limit = S7 slope, point, line; S7 again with a negative point
+# added: heights against places, wrong forms in a table, line and constant, one over x and root with a limit, shrinking step, matching a limit part by part, six problems from start to finish, four practice problems
+
+@c2-4
+read: every word, 2026-12-25
+V1 Estimating derivatives = S1 a list of places, a list of heights; S2 there is no column for the place; S2 closest inputs around it; S5 other curves through the same points; S2 the farther apart, the less the slope says; S5 best estimate, write
+P1 Estimate derivatives = S7 negative inputs, right minus left; S11 mark the two columns around the place; S4 only the difference, an average of the heights, upside down; S3 the place is in the table
+# added: a whole row of rates for an outbreak, rough data, uneven widths, sign and size first, one side against both sides, sentences with units, four problems from start to finish, checking the code of a network, two practice problems
+
+@c2-5
+read: every word, 2026-12-25
+V1 Exploring differentiability and continuity = S1 the limit has two sides; S5 not continuous at a, not differentiable at a; S3 a jump, from the left all slopes are 0, from the right they run off; S3 the lonely dot, not the hole; S3 no value, the formula cannot be written; S2 many lines through the tip, no way to choose; S5 the other direction is false
+V2 Understanding differentiability at a point: graphical = S4 vertical tangent; S4 a level tangent is fine; S7 sharp turn, break, vertical; S7 vertical asymptote is a break, horizontal takes nothing away
+V3 Examining differentiability at a point: algebraic (function is differentiable) = S6 heights first, the pieces meet; S6 limit from each side, the same slope
+V4 Examining differentiability at a point: algebraic (function isn't differentiable) = S6 a piece that comes to rest; S6 arrives with slope 1 and leaves level
+P1 Differentiability at a point: graphical = S10 open circle, level, vertical, sharp turn; S7 vertical and horizontal asymptotes
+P2 Differentiability at a point: algebraic = S8 both; S8 continuous but not differentiable; S8 heights do not meet, neither, that is the trap
+P3 Proof: Differentiability implies continuity = S5 the reason
+# added: secant slopes at a jump and at a hole with numbers, finding numbers for a smooth joint, road and train track, the corner in a neural network, four problems from start to finish, three practice problems
+
+@c2-6
+read: every word, 2026-12-25
+V1 Exploring the power rule = S1 bring it to the front; S1 lower the exponent by 1; S4 negative exponent, a very large one; S5 decimals
+V2 Applying the power rule (with rewriting the expression) = S6 rewrite, one divided by; S6 the exponents are multiplied, the power on top and the root below; S7 differentiate first, then substitute; S7 root first, then power, then turn over
+P1 Power rule (positive integer powers) = S1 the old exponent as a factor
+P2 Power rule (negative & fractional powers) = S5 subtract 1 as a fraction; S4 one step to the left; S12 value at a place, root first; S12 straight from the rule
+P3 Power rule (with rewriting the expression) = S6 roots and fractions are powers in disguise; S10 rewrite, derivative; S7 substitute; S10 root first, turn over
+P4 Justifying the power rule = S2 two strips and the corner; S3 for every whole number, brackets; S5 multiply top and bottom
+# added: proof with the brackets, cube with slabs, derivative as a second graph, places with a given slope, six problems from start to finish, metabolic rate, four practice problems
+
+@c2-7
+read: every word, 2026-12-25
+V1 Exploring basic derivative rules = S1 the power rule left out, a constant, level line; S2 the number waits, multiply; S3 each piece by itself, the same signs, negative exponents; S4 every polynomial, nobody writes; S4 every step with its rule
+V2 Applying basic derivative rules: find the error = S10 the minus was lost; S7 derivative times derivative is wrong; S2 a factor does not become 0
+V3 Applying basic derivative rules: table = S8 rule first, then numbers; S9 the inside changes its sign, two lines; S9 slope on the right arm; S8 can be written in two ways
+P1 Basic derivative rules: find the error = S12 the minus became a plus; S10 a constant term, stands alone; S12 the factor must wait outside; S10 no mistake is a choice
+P2 Basic derivative rules: table = S12 a derivative of 0 is a normal value; S12 with the same values, evaluate
+P3 Justifying the basic derivative rules = S1 with the definition, one line; S6 take the factor out of the bracket; S6 sort the four heights
+# added: factor against term in a table, negative factors, why products fail, mean as the best weight, five problems from start to finish, four practice problems
+
+@c2-8
+read: every word, 2026-12-25
+V1 Differentiating polynomials = S1 for each term you say one short sentence; S1 the degree must have dropped by one; S3 derivative first, number second, falls very steeply
+V2 Differentiating integer powers (mixed positive and negative) = S4 rewrite, the 2 stays on top; S4 two minus signs meet, one step; S4 add the fractions at the end
+V3 Finding equations of tangents to polynomials = S5 height, slope, line; S5 the only unknown is b; S5 the point and the slope from both functions
+P1 Differentiate polynomials = S10 ask for the formula; S10 for a value at a place; S3 a favorite wrong choice; S3 two ways to ask for the same number
+P2 Differentiate integer powers (mixed positive and negative) = S10 rewrite first, double minus; S9 odd powers; S10 half of the questions ask for a value; S4 a number in the denominator stays
+P3 Tangents of polynomials = S5 multiple choice, the height was taken for the slope; S10 write the whole equation
+# added: shape of a curve from the signs of its derivative, testing a result with two heights, invisible, negative and fraction coefficients, making terms first, slopes that never occur, tangent line parallel to a given line, drug in the blood, five problems from start to finish, five practice problems
+
+@c2-9
+read: every word, 2026-12-25
+V1 Exploring derivatives of sin(x) and cos(x) = S1 a hill followed by a valley, a ruler, slopes at five places; S1 from the top the slope becomes smaller, negative; S3 the guess that the derivative of cosine is sine fails; S3 starts at its top, level, and then falls
+V2 Working an example: Derivatives of sin(x) and cos(x) = S9 square the top and the bottom, the root as a power, bring it up; S9 minus in front, its sign turns; S9 a number is still only a number
+P1 Derivatives of sin(x) and cos(x) = S13 decide the sign term by term; S5 first write down the number with its sign; S5 only the cosine brings a new minus; S12 height, derivative, line
+P2 Proving the derivatives of sin(x) and cos(x) = S4 the definition, sort, two small fractions; S4 the first one goes to 1, the second to 0; S2 the arrow, up and to the left; S2 the speed upward; S3 the same picture gives the second formula
+V3 Finding the derivative of 𝑒ˣ = S7 at height 1 the slope is 1, at height 2; S7 one way to say what the number is; S7 its own derivative
+V4 Finding the derivative of ln(x) = S8 slope at 1, at 2, at 4, flatter; S8 between 0 and 1 the curve is steep
+P3 Derivatives of 𝑒ˣ and ln(x) = S13 a constant becomes 0; S13 appear here, too; S11 no x at all; S11 easy to mix up
+P4 Proof: The derivative of 𝑒ˣ is 𝑒ˣ = S7 exponent rule, the fraction on the right is the slope at 0
+P5 Proof: the derivative of ln(x) is 1/x = S8 undo each other, mirror images, turned over
+# added: small angles, a table of six kinds of terms, why radians, slope of other bases, e found by turning the base, level tangent lines of waves, hours of daylight, five problems from start to finish, four practice problems
+
+@c2-10
+read: every word, 2026-12-25
+V1 Discovering the product rule = S1 two terms, a plus, one prime in each; S3 the parts first, then crosswise
+V2 Differentiating products = S3 the first factor is its own derivative, cannot see the difference; S5 common factor taken out; S1 short names
+P1 Differentiate products = S12 multiply crosswise; S5 multiple choice, a sign or an exponent; S5 powers for roots
+V3 Working an example: Product rule with table = S6 all four numbers; S6 a zero, only the first term disappears
+V4 Working an example: Product rule with mixed implicit and explicit = S7 differentiate the formula first, then the number; S12 one function is a formula
+P2 Product rule with tables = S12 write the rule with letters first, brackets; S6 the heights matter; S12 work out its two numbers yourself; S6 the second term is still there
+P3 Proving the product rule = S8 put a stop, subtract it and add it again; S8 differentiable, so continuous; S2 strip as long as the height
+P4 Product rule review = S11 find the derivative with the product rule; S3 little table; S7 formula and value
+# added: percent growth of a product, pay and hours, garden with numbers, when the rule is not needed, three factors, infections per day, five problems from start to finish, five practice problems
+
+@c2-11
+read: every word, 2026-12-25
+V1 Discovering the quotient rule = S1 the pairs have a fixed order, a minus, the square; S3 a negative derivative at the bottom, minus times minus gives plus
+V2 Working an example: Quotient rule with table = S7 one table value, one formula; S7 say the order while you write; S2 forget the rule, product rule in three lines; S2 forget the rule, find it again from the product rule
+V3 Differentiating rational functions = S4 two terms on both sides, the whole product; S4 change every sign; S4 the denominator stays
+V4 Tangent to y=𝑒ˣ/(2+x³) = S8 a level one, the tangent line is, not a mistake; S6 only the product rule, easier to remember; S8 treat it like any other number
+V5 Normal to y=𝑒ˣ/x² = S8 turned by a quarter turn, slope of the normal line; S8 point, tangent, normal with the number in it; S6 the bottom is a single power, you can choose
+P1 Differentiate quotients = S12 derivative of the top first; S3 small fraction inside the large one, root; S3 take out the minus
+P2 Quotient rule with tables = S12 the denominator is squared, not; S7 a zero in the table is a value; S12 a formula for the bottom; S7 every negative number in brackets
+P3 Differentiate rational functions = S5 put the number in, do not have to simplify; S12 leave the denominator as a square
+P4 Quotient rule review = S3 one goes away, the canceling; S12 two of the four types have a table; S7 values from tables
+# added: percent growth of a rate, splitting off a constant, cake for people, why the square, rhyme, proof from the product rule, normal line by a quarter turn, average cost, five problems from start to finish, five practice problems
+
+@c2-12
+read: every word, 2026-12-25
+V1 Finding derivatives of tan(x) and cot(x) = S2 two minus signs make a plus, across squared plus up squared; S2 both forms are the same function; S4 take the minus out, left in the bracket
+V2 Finding derivatives of sec(x) and csc(x) = S1 the names are a trap, one co in each pair; S5 the top is the constant, its derivative is 0; S5 split the fraction into two known pieces
+P1 Derivatives of tan(x), cot(x), sec(x), and csc(x) = S7 other quarters, partner, left or right; S11 the number turned over; S11 watch the sign; S11 the value of the function itself instead of its slope
+# added: lamp and wall, a check with small numbers, slope from the height, families of partners, signs in the four quarters, simplify before differentiating, wheelchair ramp, five problems from start to finish, four practice problems
+
+@c2-13
+read: every word, 2026-12-25
+V1 Exploring the proof: Differentiability implies continuity = S2 continuous, the heights nearby head for the height; S2 multiply and divide by, changes nothing; S2 a jump, the gap stays; S2 slopes settle on a number
+V2 Justifying the power rule = S3 the graph is a line, slope is 1 everywhere; S3 parabola, bottom level, the signs fit; S3 a check, not a proof
+V3 Proving the power rule for positive integer powers = S4 choose from each bracket; S4 the binomial theorem from precalculus; S4 terms with a higher power die
+V4 Proving the power rule for the square root function = S5 the conjugate, no half bracket; S5 the squares remove the roots; S5 below you get
+V5 Determining the limit of sin(x)/x as x approaches 0 = S6 the small triangle, the sector, the big triangle; S6 each figure fits inside the next one; S6 divide, turn upside down, signs around; S6 negative, both change their sign
+V6 Determining the limit of (1-cos(x))/x as x approaches 0 = S7 the first limit does the work, conjugate; S7 one goes over, the other over the bracket
+V7 Proving the derivative of sin(x) = S8 the sum formula, three terms, split the fraction; S8 two slopes at 0
+V8 Proving the derivative of cos(x) = S9 push both pictures to the left by a quarter turn; S9 nothing has changed about the slopes
+V9 Proving the product rule = S10 first change one factor, then the other; S10 clever zero, adding and subtracting; S10 continuous because it is differentiable; S10 two difference quotients
+# added: frame of all proofs, which letter moves, bow tie picture, two proofs in slow motion, two false proofs, the special limit in disguise, the two limits as slopes at 0, what follows from the proved rules, skeletons to learn from

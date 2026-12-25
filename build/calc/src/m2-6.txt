@@ -1,11 +1,11 @@
 Calculus 3, unit 2, lesson 6 from scratch: curvature
-You drive on a curvy road. In some places you hardly turn the steering wheel, in others you turn it hard. Curvature is a number for that. The nine videos take one hour, because they build the formula slowly. The idea itself fits into one picture.
+You drive on a curvy road. In some places you hardly turn the steering wheel, in others you turn it hard. Curvature is a number for that. The nine videos take one hour, because they build the formula slowly and look at it from four sides. The idea itself fits into one picture.
 
 The one idea behind the whole lesson: **curvature is 1 divided by the radius of the circle that fits the curve best at that point.**
 
-**Where you will use this.** Curvature itself comes back rarely in this course. But two of its parts come back often: the unit tangent vector (line integrals, unit 4) and arc length. And in optimization people also speak about curvature: how fast the slope changes.
+**Where you will use this.** Engineers use it for roads, rails and roller coasters. For you two of its parts are more important: the unit tangent vector and the arc length come back in the line integrals of unit 4. And in the training of models people also speak about curvature: how sharply a valley of the loss bends decides how large your steps may be. Step 10 shows both.
 
-**A good place to stop.** Khan Academy has no practice set for this lesson. If you have little time, read Steps 1 and 2 and the summary, and go on.
+**A good place to stop.** Khan Academy has no practice set for this lesson. If you have little time, read Steps 1 to 4 and the summary, and go on to lesson 2.7. Nothing in unit 2 needs the long formula.
 
 @fig road | A road seen from above. At a gentle bend a large circle fits, at a sharp bend a small circle. The radius is written next to each circle.
 
@@ -21,117 +21,340 @@ The one idea behind the whole lesson: **curvature is 1 divided by the radius of 
 
 => All four answers, with the place to look if one was hard:
 => (a) $(-3\sin t,\,3\cos t)$ and 3. See lesson 2.4.
-=> (b) $\left(\frac{1}{\sqrt5},\frac{2}{\sqrt5}\right)$. See lesson 1.2.
+=> (b) $\left(\frac{1}{\sqrt5},\,\frac{2}{\sqrt5}\right)$. See lesson 1.2.
 => (c) $-\sin t$. See Calculus 1 lessons 2.9 and 3.9.
 => (d) $6-0=6$.
 
 ## Step 1. The locked steering wheel
 
-Imagine that your steering wheel locks at this moment. The car goes on in a **circle**. In a gentle bend the circle is large, in a sharp bend it is small. Its radius $R$ is called the **radius of curvature**.
+You are in a bend, and at this moment your steering wheel locks. You can't turn it any more, not left and not right. What does the car do? It leaves the road and drives in a **circle**, always the same one. (Let's hope there is an open field.)
 
-People want a number that is **large** when the road bends **much**. So they take the reciprocal:
+In a gentle bend your wheel is turned only a little. The circle is huge. In a sharp bend the wheel is turned a lot, and the circle is small. So the radius of this circle tells you how sharp the bend is at this place. It is called the **radius of curvature**, $R$.
+
+But one thing is not nice about $R$: it is small where the road bends much. People want a number that is **large** when the road bends **much**. So they turn it over:
 
 $$ \kappa=\frac1R
 
-$\kappa$ is the Greek letter “kappa”.
+$\kappa$ is the Greek letter kappa, and this number is the **curvature**.
 
 | Road | $R$ | $\kappa$ |
 | --- | --- | --- |
-| sharp bend | 10 m | 0.1 per meter |
+| hairpin bend | 10 m | 0.1 per meter |
+| exit of a highway | 50 m | 0.02 per meter |
 | gentle bend | 500 m | 0.002 per meter |
-| straight | infinite | 0 |
+| nearly straight | 100,000 m | 0.00001 per meter |
+| straight | no circle fits | 0 |
+
+Now you also see a second reason for $\kappa$. On a straight road the circle would have to be infinitely large. $R$ has no value there, but $\kappa$ is simply 0.
 
 @anim um2l6_circle | **Watch it move: the best circle.** | A point runs along the parabola y = x²/2. At each place the best circle is drawn. At the bottom it is smallest, radius 1, and up the sides it grows
+
+!! Large radius, small curvature. | The two always go in opposite directions. And curvature belongs to one **point** of the curve. A road has a different curvature at each place. Only a circle has the same everywhere.
 
 ?? A circle has the radius 4. What is its curvature? Is it the same everywhere?
 => $\frac14$, at each point.
 
-## Step 2. Measure it: how fast does the direction turn?
+## Step 2. Background: two tools, the unit tangent vector and the arc length
 
-You can't put a circle on every curve by hand. Here is the way to calculate. Take the **unit tangent vector** $\vec T$: an arrow of length 1 that points along the curve.
+You can't put a circle on every curve by hand. For a calculation you need two tools.
+
+**Tool 1: the unit tangent vector $\vec T$.** The velocity $\vec r^{\,\prime}(t)$ points along the curve, but it also contains the speed. Curvature shouldn't depend on the speed. So keep only the direction and make the length 1: divide by the length.
 
 $$ \vec T(t)=\frac{\vec r^{\,\prime}(t)}{\Vert\vec r^{\,\prime}(t)\Vert}
 
-While you walk, $\vec T$ never changes its length. It only **turns**. If it turns much on each meter, the curve bends strongly:
+Example: the parabola $\vec r(t)=\left(t,\,\frac12t^2\right)$ has the velocity $(1,t)$ and the speed $\sqrt{1+t^2}$. So $\vec T=\frac{1}{\sqrt{1+t^2}}\,(1,t)$:
+
+| $t$ | Velocity | Speed | $\vec T$ | Angle to the right |
+| --- | --- | --- | --- | --- |
+| 0 | $(1,0)$ | 1 | $(1,\,0)$ | 0° |
+| 1 | $(1,1)$ | 1.41 | $(0.71,\,0.71)$ | 45° |
+| 2 | $(1,2)$ | 2.24 | $(0.45,\,0.89)$ | 63.4° |
+| 3 | $(1,3)$ | 3.16 | $(0.32,\,0.95)$ | 71.6° |
+
+**Tool 2: the arc length $s$.** That is simply the way you have gone along the curve, in meters, like the counter in a car. A tiny piece of way is $ds$. You know from lesson 2.4 that way is speed times time, so
+
+$$ ds=\Vert\vec r^{\,\prime}(t)\Vert\,dt\qquad\text{or}\qquad\frac{ds}{dt}=\Vert\vec r^{\,\prime}(t)\Vert
+
+**With the way as the parameter, everything is simple.** Suppose you describe the curve not by the time but by the counter in the car: “after 3 meters I was here, after 4 meters there”. Then you move exactly 1 meter per unit of $s$. The speed is 1, and the velocity already is the unit tangent vector. For the helix or for a circle you can really do this. For most curves you can't, because the formula for $s$ is too complicated. That is why Step 4 needs a trick.
+
+!! Big $T$ and small $t$ are different things. | $\vec T$ is the **t**angent vector, $t$ is the **t**ime. Everybody writes it this way. When you write by hand, make the difference clear.
+
+?? $\vec r^{\,\prime}(t)=(6,-8)$. Find $\vec T$.
+=> The length is 10, so $\vec T=(0.6,\,-0.8)$.
+
+## Step 3. The definition: how much does the direction turn per meter?
+
+While you walk along a curve, $\vec T$ never changes its length. It is always 1. The only thing it can do is **turn**. Take the arrows from different places and move them all to one starting point. Then their tips lie on a circle with radius 1, and you see how they fan out.
+
+@fig tangents | Left: a curve with seven unit tangent arrows. Right: the same arrows, all moved to one starting point. They fan out, and at the sharp bend neighbors differ most.
+
+On a straight piece neighbors are almost the same. In a sharp bend the arrow has turned a lot after only a few steps. So this is a good measure for the bending: **the change of $\vec T$ per meter of way.**
 
 $$ \kappa=\left\Vert\frac{d\vec T}{ds}\right\Vert
 
-$s$ is the way you have walked, in meters. It is called the **arc length**.
+The double bars are there because $d\vec T$ is an arrow, from one tip to the next one. For curvature we only want a number, so take its length.
 
-@fig tangents | Left: a curve with six unit tangent arrows. Right: the same arrows, all moved to one starting point. They fan out, and at the sharp bend neighbors differ most.
+**In radians you can simply take the angle.** The tips lie on a circle with radius 1. If $\vec T$ turns by a small angle, its tip moves by just that angle in radians. Test: an angle of 0.1 radians moves the tip by 0.09996. So curvature is “turning angle in radians divided by way”. With degrees that wouldn't work.
 
-**Why per meter and not per second?** The road doesn't care how fast you drive. If you drive twice as fast, $\vec T$ turns twice as fast in time, but not per meter.
+**Measure it on the parabola.** The way between the points of the last table was calculated with a computer:
+
+| From $t$ to $t$ | Turned by | Way | Turning per unit of way |
+| --- | --- | --- | --- |
+| 0 to 1 | 0.785 | 1.148 | 0.68 |
+| 1 to 2 | 0.322 | 1.810 | 0.18 |
+| 2 to 3 | 0.142 | 2.695 | 0.05 |
+
+The parabola bends strongly at the bottom, and further up it gets straighter and straighter.
+
+@anim um2l6_fan | **Watch it move: the arrow turns.** The point moves with a constant speed. | A point runs along a curve with its unit tangent arrow. On the right the same arrow in a circle with radius 1. In the sharp bend it turns quickly, on the straight piece hardly at all
+
+**Measure it on a walk.** Your phone has a compass and counts meters. On a path it shows the direction 45°, and 30 meters later 60°. You have turned by 15°, that is $\frac{15}{180}\cdot\pi\approx0.262$ radians. So $\kappa\approx\frac{0.262}{30}\approx0.0087$ per meter, and the bend has the radius $R\approx115$ meters. No formula, no circle, only two directions and one distance.
+
+**Why per meter and not per second?** The road doesn't care how fast you drive. Two cars drive around a roundabout with the radius 10 meters:
+
+| | Slow car | Fast car |
+| --- | --- | --- |
+| Speed | 5 meters per second | 10 meters per second |
+| Turning per second | 0.5 radians | 1 radian |
+| Turning per meter | $\frac{0.5}{5}=0.1$ | $\frac{1}{10}=0.1$ |
+
+Per second the fast car turns twice as much. Per meter both turn by 0.1, and that is exactly $\frac{1}{10}=\frac1R$. The definition fits the picture of Step 1.
 
 ?? On 2 meters of road the direction turns by 0.1 radians. What is the curvature, about? And the radius?
-=> $\frac{0.1}{2}=0.05$ per meter, so $R=20$ m.
+=> $\frac{0.1}{2}=0.05$ per meter, so $R=\frac{1}{0.05}=20$ meters.
 
-## Step 3. With a parameter t: divide by the speed
+## Step 4. With a parameter: divide by the speed
 
-Usually the curve is given with $t$. In a small time $dt$ you walk $ds=\Vert\vec r^{\,\prime}(t)\Vert\,dt$. So divide by the speed:
+A curve is usually given with $t$, not with the way $s$. So the derivative by $s$ can't be calculated directly. But the last table shows how to do it: find the turning per second, and divide it by the meters per second.
 
-$$ \kappa=\frac{\Vert\vec T^{\,\prime}(t)\Vert}{\Vert\vec r^{\,\prime}(t)\Vert}
+$$ \kappa=\frac{\Vert d\vec T/dt\Vert}{ds/dt}=\frac{\Vert\vec T^{\,\prime}(t)\Vert}{\Vert\vec r^{\,\prime}(t)\Vert}
+
+It is the chain rule again: $\frac{d\vec T}{dt}=\frac{d\vec T}{ds}\cdot\frac{ds}{dt}$. Four steps for every curve:
+
+1. Velocity $\vec r^{\,\prime}$ and speed $\Vert\vec r^{\,\prime}\Vert$.
+2. $\vec T$: velocity divided by speed.
+3. $\vec T^{\,\prime}$ and its length.
+4. Divide that length by the speed.
 
 **Test it with a circle of radius $R$**, because there you know the answer.
 
-1. $\vec r=(R\cos t,\,R\sin t)$, $\vec r^{\,\prime}=(-R\sin t,\,R\cos t)$, speed $R$.
-2. $\vec T=(-\sin t,\,\cos t)$.
-3. $\vec T^{\,\prime}=(-\cos t,\,-\sin t)$, length 1.
+1. $\vec r=(R\cos t,\,R\sin t)$, so $\vec r^{\,\prime}=(-R\sin t,\,R\cos t)$. The speed is $\sqrt{R^2\sin^2t+R^2\cos^2t}=R$.
+2. $\vec T=(-\sin t,\,\cos t)$. The $R$ has canceled.
+3. $\vec T^{\,\prime}=(-\cos t,\,-\sin t)$, with the length 1.
 4. $\kappa=\frac1R$. It fits.
 
-!! Two different lengths. | $\Vert\vec T\Vert$ is always 1. $\Vert\vec T^{\,\prime}\Vert$ is not. And don't forget the last division by the speed, otherwise a fast walk on a small circle would look like a sharp bend.
+Look at the arrow $\vec T^{\,\prime}=(-\cos t,-\sin t)$ once more. The point is at $R(\cos t,\sin t)$, so $\vec T^{\,\prime}$ points from there straight to the center of the circle. That is always so: $\vec T^{\,\prime}$ is perpendicular to $\vec T$ and points to the inside of the bend.
 
-?? $\vec T^{\,\prime}(t)$ has length 6 and the speed is 3. Find the curvature.
-=> 2.
+!! Don't forget the last division. | $\Vert\vec T\Vert$ is always 1, but $\Vert\vec T^{\,\prime}\Vert$ isn't. And without step 4 you have the turning per second. Then a fast walk around a large circle would look like a sharp bend.
 
-## Step 4. Example: a helix
+?? $\vec T^{\,\prime}(t)$ has the length 6, and the speed is 3. Find the curvature.
+=> $\frac63=2$.
 
-$\vec r(t)=(3\cos t,\,3\sin t,\,4t)$.
+## Step 5. Example in space: a helix
 
-1. Velocity $(-3\sin t,\,3\cos t,\,4)$, speed $\sqrt{9+16}=5$.
-2. $\vec T=\left(-\frac35\sin t,\,\frac35\cos t,\,\frac45\right)$.
-3. $\vec T^{\,\prime}=\left(-\frac35\cos t,\,-\frac35\sin t,\,0\right)$, length $\frac35$.
+A helix is a spiral staircase or a spring. The first two components run around a circle, the third one climbs: $\vec r(t)=(3\cos t,\,3\sin t,\,4t)$.
+
+1. Velocity $(-3\sin t,\,3\cos t,\,4)$, speed $\sqrt{9\sin^2t+9\cos^2t+16}=\sqrt{25}=5$.
+2. $\vec T=\left(-\frac35\sin t,\;\frac35\cos t,\;\frac45\right)$.
+3. $\vec T^{\,\prime}=\left(-\frac35\cos t,\;-\frac35\sin t,\;0\right)$. The last part was constant. Length: $\frac35\sqrt{\cos^2t+\sin^2t}=\frac35$.
 4. $\kappa=\frac{3/5}{5}=\frac{3}{25}=0.12$.
 
-A flat circle with radius 3 has $\kappa=\frac13\approx0.33$. The helix is bent less, because it uses a part of its way to climb. And the curvature is the same everywhere, as you expect from a spring.
+There is no $t$ in the result. The curvature is the same everywhere, as you expect from a spring. The best circle has the radius $\frac{25}{3}\approx8.3$, much larger than 3.
 
-?? What happens to the curvature if the helix climbs faster?
-=> It gets smaller. The curve gets closer to a straight line.
+@fig helix | A helix with radius 3 and, at one point, the best circle in orange. It is tilted like the helix at this point, and its radius 8.3 is much larger than the radius of the helix.
 
-## Step 5. The formula with the cross product
+**Does that make sense?** From above you see a circle with the radius 3, and that circle alone has $\kappa=\frac13\approx0.33$. But the helix uses a part of its way to climb. Per meter of way it turns less. Imagine a spring made of wire. If you press it flat, it is a circle. If you pull it apart, the wire gets straighter and straighter. The same with numbers, for $(3\cos t,\,3\sin t,\,bt)$, where the steps above give $\kappa=\frac{3}{9+b^2}$:
 
-For most curves $\vec T$ is ugly, because of the root in the denominator. Then this formula is shorter:
+| Climb $b$ | 0 | 1 | 4 | 10 |
+| --- | --- | --- | --- | --- |
+| $\kappa$ | 0.333 | 0.300 | 0.120 | 0.028 |
 
-$$ \kappa=\frac{\Vert\vec r^{\,\prime}\times\vec r^{\,\prime\prime}\Vert}{\Vert\vec r^{\,\prime}\Vert^3}\qquad\text{in the plane: }\;\kappa=\frac{\lvert x'y''-y'x''\rvert}{\left(x'^2+y'^2\right)^{3/2}}
+?? Find the curvature of $\vec r(t)=(2\cos t,\,2\sin t,\,t)$.
+=> Speed $\sqrt{4+1}=\sqrt5$. $\vec T^{\,\prime}$ has the length $\frac{2}{\sqrt5}$. $\kappa=\frac{2/\sqrt5}{\sqrt5}=\frac25$.
 
-**Why a cross product?** $\vec r^{\,\prime\prime}$ says how the velocity changes. Split it into two parts:
+## Step 6. The formula for all other curves
 
-- the part **along** $\vec r^{\,\prime}$ only makes you faster or slower,
-- the part **perpendicular** to it turns you.
+With circles and helices you are lucky: the speed is constant. With almost every other curve there is a root with $t$ in the denominator of $\vec T$, and then step 3 is long. Do it once with the parabola $\left(t,\frac12t^2\right)$, to see it. From Step 2 you know $\vec T=\left(\frac{1}{\sqrt{1+t^2}},\;\frac{t}{\sqrt{1+t^2}}\right)$.
 
-The cross product keeps exactly the perpendicular part, because it measures the area between two arrows. The power 3 in the denominator takes out the effect of your speed.
+- First part: $(1+t^2)^{-1/2}$. The chain rule gives $-\frac12(1+t^2)^{-3/2}\cdot2t=\frac{-t}{(1+t^2)^{3/2}}$.
+- Second part, with the product rule: $\frac{1}{(1+t^2)^{1/2}}-\frac{t^2}{(1+t^2)^{3/2}}=\frac{1+t^2-t^2}{(1+t^2)^{3/2}}=\frac{1}{(1+t^2)^{3/2}}$.
 
-@fig split | A velocity arrow and an acceleration arrow at one point. The acceleration is split into a part along the velocity, faster or slower, and a part perpendicular to it, turning.
+$$ \vec T^{\,\prime}=\frac{1}{(1+t^2)^{3/2}}\begin{pmatrix}-t\\1\end{pmatrix}
 
-**Example: a parabola.** $\vec r=\left(t,\,\frac12t^2\right)$: $x'=1$, $x''=0$, $y'=t$, $y''=1$.
+Its length is $\frac{\sqrt{t^2+1}}{(1+t^2)^{3/2}}=\frac{1}{1+t^2}$. Divided by the speed: $\kappa=\frac{1}{(1+t^2)^{3/2}}$.
+
+Somebody has done this once for a general curve $(x(t),y(t))$. The result is a formula that you can look up:
+
+$$ \kappa=\frac{\lvert x'y''-y'x''\rvert}{\left(x'^2+y'^2\right)^{3/2}}
+
+No $\vec T$ any more, only first and second derivatives. **Four derivatives, then put in.** The same parabola:
+
+| $x'$ | $y'$ | $x''$ | $y''$ | Numerator | Denominator |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $t$ | 0 | 1 | $1\cdot1-t\cdot0=1$ | $(1+t^2)^{3/2}$ |
 
 $$ \kappa=\frac{1}{(1+t^2)^{3/2}}
 
-At the bottom, $t=0$, it is 1, so the best circle has radius 1. At $t=1$ it is $\frac{1}{2^{3/2}}\approx0.35$. Far out it goes to 0.
+The same result in one line. At the bottom, $t=0$, it is 1. So the best circle there has the radius 1. At $t=1$ it is $\frac{1}{2^{3/2}}\approx0.35$, and far out it goes to 0.
 
-**Example: a cycloid**, the way of a point on a rolling wheel, $\vec r=(t-\sin t,\,1-\cos t)$. $x'=1-\cos t$, $y'=\sin t$, $x''=\sin t$, $y''=\cos t$. The numerator: $(1-\cos t)\cos t-\sin^2t=\cos t-1$. At the top, $t=\pi$: numerator $\lvert-2\rvert=2$, speed 2, so $\kappa=\frac{2}{8}=\frac14$. The circle there has radius 4.
+**The sign tells you left or right.** The bars make the result positive. Without them, $x'y''-y'x''$ is positive in a left bend and negative in a right bend, seen in the direction in which you walk. For the parabola it is $+1$: from left to right you are in a left bend all the time.
+
+**You don't have to learn this formula by heart.** What you should remember is the meaning, turning per meter. The formula is something to look up.
+
+!! The power $\frac32$ means: root, then the third power. | $x'^2+y'^2$ is the speed **squared**. Its root is the speed, and that to the third power is the denominator. For $x'=3$, $y'=4$ it is $25^{3/2}=5^3=125$.
+
+**One circle, four ways.** Take a circle with radius 5, where the answer must be $\frac15$:
+
+| Way | What you do | Result |
+| --- | --- | --- |
+| the picture | the best circle of a circle is the circle itself, $R=5$ | $\frac15$ |
+| turning per way | after 1 unit of way you have turned by $\frac15$ radian | $\frac15$ |
+| with $\vec T$ | $\Vert\vec T^{\,\prime}\Vert=1$, speed 5 | $\frac15$ |
+| the formula | $\vec r^{\,\prime}=(-5\sin t,5\cos t)$, $\vec r^{\,\prime\prime}=(-5\cos t,-5\sin t)$, numerator 25, denominator $5^3$ | $\frac{25}{125}=\frac15$ |
+
+It is always the same number. Only the way to it is different.
 
 ?? $\vec r=(t,\,t^2)$. Find the curvature at $t=0$.
 => $x'=1$, $y'=0$, $x''=0$, $y''=2$. $\kappa=\frac{2}{1}=2$, radius $\frac12$.
 
+## Step 7. Why the formula looks like this
+
+The numerator $x'y''-y'x''$ is a cross product (lesson 1.2), of the arrows $\vec r^{\,\prime}=(x',y')$ and $\vec r^{\,\prime\prime}=(x'',y'')$. And the denominator is the speed to the third power. So the formula in short, for the plane and for space:
+
+$$ \kappa=\frac{\Vert\vec r^{\,\prime}\times\vec r^{\,\prime\prime}\Vert}{\Vert\vec r^{\,\prime}\Vert^3}
+
+**What does $\vec r^{\,\prime\prime}$ do?** The first derivative says how the tip of $\vec r$ moves. In the same way, the second derivative says how the tip of the velocity arrow moves. It is the acceleration. Split it into two parts:
+
+- The part **along** the velocity makes the arrow longer or shorter. You get faster or slower, but you don't turn.
+- The part **perpendicular** to it pushes the tip to the side. The arrow turns.
+
+@fig split | A velocity arrow and an acceleration arrow at one point. The acceleration is split into a part along the velocity, faster or slower, and a part perpendicular to it, turning.
+
+@anim um2l6_tip | **Watch it move: three kinds of acceleration.** | A velocity arrow and its change. First the acceleration points along it, and the arrow only gets longer. Then it is perpendicular, and the arrow only turns. Then both at the same time
+
+Only the perpendicular part matters for the curvature. And the cross product keeps exactly this part: it is the area of the parallelogram between the two arrows, base times height. The base is the speed, and the height is the perpendicular part.
+
+**Now follow it with numbers.** At a moment $\vec r^{\,\prime}=(3,0)$ and $\vec r^{\,\prime\prime}=(5,2)$.
+
+1. The perpendicular part of the acceleration is 2.
+2. In a short time $dt$ the tip of the velocity arrow moves $2\,dt$ to the side. The arrow is 3 long, so it turns by $\frac{2}{3}\,dt$. Turning per second: $\frac23$.
+3. Per meter: divide by the speed again, $\kappa=\frac{2/3}{3}=\frac29$.
+
+With the formula: $\frac{\lvert3\cdot2-0\cdot5\rvert}{3^3}=\frac{6}{27}=\frac29$. So you divide by the speed three times: once because the area contains the base, once because a long arrow turns less, and once to change “per second” to “per meter”.
+
+**A test for the third power.** Drive the same road twice as fast. The velocity becomes 2 times as long, but the acceleration 4 times. (You can check it: $\sin(2t)$ has the second derivative $-4\sin(2t)$.) So the area becomes $2\cdot4=8$ times as large, and the denominator $2^3=8$ times. The curvature doesn't change, as it should be. The video “part 5” says at this place that the second arrow also becomes twice as long. That is only said roughly, four times is right.
+
+**In space** you need the real cross product with three parts. Take the helix from Step 5 at $t=0$: $\vec r^{\,\prime}=(0,3,4)$ and $\vec r^{\,\prime\prime}=(-3,0,0)$.
+
+$$ \begin{pmatrix}0\\3\\4\end{pmatrix}\times\begin{pmatrix}-3\\0\\0\end{pmatrix}=\begin{pmatrix}3\cdot0-4\cdot0\\4\cdot(-3)-0\cdot0\\0\cdot0-3\cdot(-3)\end{pmatrix}=\begin{pmatrix}0\\-12\\9\end{pmatrix}
+
+Its length is $\sqrt{144+81}=15$, and the speed is 5. So $\kappa=\frac{15}{5^3}=\frac{15}{125}=\frac{3}{25}$, the same as in Step 5.
+
+A curve that isn't so regular: $\vec r(t)=(t,\,t^2,\,t^3)$ at $t=1$. There $\vec r^{\,\prime}=(1,2,3)$ and $\vec r^{\,\prime\prime}=(0,2,6)$. The cross product is $(6,-6,2)$ with the length $\sqrt{76}\approx8.72$. The speed is $\sqrt{14}\approx3.74$. So $\kappa\approx\frac{8.72}{52.4}\approx0.17$.
+
+?? $\vec r^{\,\prime\prime}$ is parallel to $\vec r^{\,\prime}$. What does the point do, and what is $\kappa$?
+=> It gets faster or slower, but it doesn't turn. $\kappa=0$.
+
+## Step 8. Example with the formula: a race track
+
+An ellipse is a simple race track: $\vec r(t)=(3\cos t,\,2\sin t)$. Where does the driver have to turn the wheel most?
+
+$$ x'=-3\sin t\qquad y'=2\cos t\qquad x''=-3\cos t\qquad y''=-2\sin t
+
+Numerator: $(-3\sin t)(-2\sin t)-(2\cos t)(-3\cos t)=6\sin^2t+6\cos^2t=6$. So
+
+$$ \kappa(t)=\frac{6}{\left(9\sin^2t+4\cos^2t\right)^{3/2}}
+
+| Place | $t$ | Denominator | $\kappa$ | $R$ |
+| --- | --- | --- | --- | --- |
+| $(3,0)$, at the right end | 0 | $4^{3/2}=8$ | 0.75 | 1.33 |
+| in between | $\frac\pi4$ | $6.5^{3/2}=16.6$ | 0.36 | 2.76 |
+| $(0,2)$, at the top | $\frac\pi2$ | $9^{3/2}=27$ | 0.22 | 4.5 |
+
+@fig ellipse | The ellipse (3 cos t, 2 sin t) with its best circles at the right end, radius 1.33, and at the top, radius 4.5.
+
+At the narrow ends the bend is more than three times as sharp as at the top.
+
+@anim um2l6_ellipse | **Watch it move: once around the track.** | The best circle runs along the ellipse. On the right the curvature as a function of time: two high peaks at the narrow ends and two valleys at the flat sides
+
+**A rolling wheel.** Paint a red dot on the rim of a wheel with the radius 2 and let it roll along a street. The dot moves on a curve that is called a cycloid: $\vec r(t)=(2t-2\sin t,\;2-2\cos t)$.
+
+$$ x'=2-2\cos t\qquad y'=2\sin t\qquad x''=2\sin t\qquad y''=2\cos t
+
+Where is the dot at $t=\pi$? At the top, after half a turn. There $x'=4$, $y'=0$, $x''=0$, $y''=-2$. So $\kappa=\frac{\lvert4\cdot(-2)-0\rvert}{4^3}=\frac{8}{64}=\frac18$. The best circle has the radius 8, four times as large as the wheel. From the street it looks as if the dot flew over in a very flat arch.
+
+@fig wheel | A wheel with radius 2 rolls to the right. A point on its rim draws a flat arch. At the top of the arch the best circle has the radius 8.
+
+At $t=0$ all the parts of the velocity are 0: the dot touches the street and stands still for a moment. There the formula would divide by 0. The curve has a sharp corner at this place, and the curvature isn't defined.
+
+**A graph $y=f(x)$** is the special case $x=t$. Then $x'=1$ and $x''=0$, and the formula becomes shorter:
+
+$$ \kappa=\frac{\lvert f^{\,\prime\prime}(x)\rvert}{\left(1+f^{\,\prime}(x)^2\right)^{3/2}}
+
+Example: $f(x)=\sin x$, with $f^{\,\prime}=\cos x$ and $f^{\,\prime\prime}=-\sin x$. Drive along this road from $x=0$ to $x=\pi$:
+
+| $x$ | Slope | $f^{\,\prime\prime}$ | $\kappa$ | The steering wheel |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 0 | 0 | straight |
+| $\frac\pi4$ | 0.71 | $-0.71$ | $\frac{0.71}{1.5^{3/2}}\approx0.38$ | a little to the right |
+| $\frac\pi2$ | 0 | $-1$ | 1 | far to the right |
+| $\pi$ | $-1$ | 0 | 0 | straight again |
+
+At 0 and at $\pi$ there are inflection points. There the curve changes between a left bend and a right bend, and for one moment you go straight.
+
+?? Find the curvature of $f(x)=e^x$ at $x=0$.
+=> $f^{\,\prime}=f^{\,\prime\prime}=1$. $\kappa=\frac{1}{2^{3/2}}\approx0.35$.
+
+## Step 9. Where is the best circle?
+
+You know its radius. Can you also draw it? You need the center. From the point go to the inside of the bend, perpendicular to $\vec T$, for the distance $R$. The unit vector in this direction is called $\vec N$, the **unit normal vector**.
+
+In the plane you find $\vec N$ by turning $\vec T$ by 90°: swap the two parts and change one sign. There are two ways to do it, one to the left and one to the right. Take the one that points to the inside.
+
+**Example.** The parabola $\left(t,\frac12t^2\right)$ at $t=1$.
+
+1. The point is $\left(1,\frac12\right)$. $\vec T=\frac{1}{\sqrt2}(1,1)$.
+2. $\vec N=\frac{1}{\sqrt2}(-1,1)$. It points up and to the left, to the inside of the parabola.
+3. $\kappa=\frac{1}{2^{3/2}}$, so $R=2^{3/2}=2\sqrt2\approx2.83$.
+4. Center: $\left(1,\frac12\right)+2\sqrt2\cdot\frac{1}{\sqrt2}(-1,1)=\left(1,\frac12\right)+(-2,\,2)=\left(-1,\frac52\right)$.
+
+@fig center | The parabola y = x²/2 with the point (1, 0.5), its tangent arrow T and its normal arrow N. The best circle has the center (−1, 2.5) and the radius 2.83.
+
+This circle has three things in common with the curve: the point, the direction and the curvature. No other circle has all three. That is what “fits best” means. A tangent **line** has only the first two.
+
+?? Find the center of the best circle of $y=\frac12x^2$ at the lowest point $(0,0)$.
+=> $\vec N=(0,1)$, $R=1$. The center is $(0,1)$.
+
+## Step 10. What it is good for
+
+**Speed in a bend.** In Step 7 the perpendicular part of the acceleration was 2 and $\kappa=\frac{2}{3^2}$. In general: perpendicular part $=\kappa\cdot\text{speed}^2$. That is the push to the side that you feel in a car. In a bend with $R=100$ meters at 20 meters per second (72 kilometers per hour) it is $\frac{1}{100}\cdot400=4$. At 40 meters per second it is 16, **four** times as much. That is why there are speed limits in bends.
+
+It also explains the shape of highways. A straight road that suddenly becomes a circle would be dangerous: the curvature would jump from 0 to $\frac{1}{100}$, and you would have to turn the steering wheel in an instant. So the builders put a piece in between where the curvature grows evenly, meter by meter. Then you can turn the wheel slowly.
+
+**Valleys of a loss.** Look at a graph $y=f(x)$ at its lowest point. There the slope is 0, and the formula of Step 8 becomes $\kappa=\lvert f^{\,\prime\prime}\rvert$. So at the bottom of a valley the second derivative **is** the curvature:
+
+| Loss | Second derivative at the bottom | Best circle | Good step size |
+| --- | --- | --- | --- |
+| $0.1x^2$ | 0.2 | $R=5$, wide valley | large |
+| $4x^2$ | 8 | $R=0.125$, narrow valley | small |
+
+@fig valley | Two valleys, 0.1x² and 4x², with their best circles at the bottom. The wide valley has a circle with radius 5, the narrow one a tiny circle.
+
+In lesson 2.2 the descent on $x^2+3y^2$ jumped from side to side when the step was too large. That happened in the direction with the larger curvature. When you read in a paper that a loss has “high curvature” or a “sharp minimum”, this is what it means. In unit 3 you will learn how to measure it in all directions at once.
+
+?? A loss is $5x^2$ in one direction. What is the curvature at the bottom?
+=> The second derivative is 10, so $\kappa=10$ and $R=0.1$.
+
 ## Summary
 
-| | Formula |
-| --- | --- |
-| meaning | $\kappa=\frac1R$, $R$ = radius of the best circle |
-| definition | $\kappa=\left\Vert\frac{d\vec T}{ds}\right\Vert$, turning per meter |
-| with $t$ | $\frac{\Vert\vec T^{\,\prime}\Vert}{\Vert\vec r^{\,\prime}\Vert}$ |
-| for calculating | $\frac{\Vert\vec r^{\,\prime}\times\vec r^{\,\prime\prime}\Vert}{\Vert\vec r^{\,\prime}\Vert^3}$ |
-| straight line | 0 |
+| | Formula | When you use it |
+| --- | --- | --- |
+| meaning | $\kappa=\frac1R$, $R$ = radius of the best circle | to imagine it |
+| definition | $\kappa=\left\Vert\frac{d\vec T}{ds}\right\Vert$, turning per meter | to understand it |
+| with $t$ | $\frac{\Vert\vec T^{\,\prime}\Vert}{\Vert\vec r^{\,\prime}\Vert}$ | circles and helices |
+| in the plane | $\frac{\lvert x'y''-y'x''\rvert}{(x'^2+y'^2)^{3/2}}$ | all other curves |
+| in space | $\frac{\Vert\vec r^{\,\prime}\times\vec r^{\,\prime\prime}\Vert}{\Vert\vec r^{\,\prime}\Vert^3}$ | all other curves |
+| graph $y=f(x)$ | $\frac{\lvert f^{\,\prime\prime}\rvert}{(1+f^{\,\prime\,2})^{3/2}}$ | graphs |
 
 ## Check yourself
 
@@ -139,39 +362,60 @@ At the bottom, $t=0$, it is 1, so the best circle has radius 1. At $t=1$ it is $
 => Radius 2: $\frac12$. The other one has $\frac15$.
 
 2. A bend has $\kappa=0.04$ per meter. What is the radius?
-=> 25 m.
+=> $\frac{1}{0.04}=25$ meters.
 
-3. $\vec r(t)=(5t,\,12t)$. Find the curvature.
-=> It is a straight line. $\vec r^{\,\prime\prime}=\vec0$, so $\kappa=0$.
+3. $\vec r(t)=(5t,\,12t)$. Find $\vec T$ and the curvature.
+=> $\vec T=\left(\frac{5}{13},\frac{12}{13}\right)$, always the same. It is a straight line, $\kappa=0$.
 
 4. $\vec r(t)=(2\cos3t,\,2\sin3t)$. Find $\vec T$ and $\kappa$.
-=> Velocity $(-6\sin3t,\,6\cos3t)$, speed 6, $\vec T=(-\sin3t,\cos3t)$, $\Vert\vec T^{\,\prime}\Vert=3$, $\kappa=\frac36=\frac12$. The factor 3 does not matter, the radius is 2.
+=> Velocity $(-6\sin3t,\,6\cos3t)$, speed 6, $\vec T=(-\sin3t,\,\cos3t)$, $\Vert\vec T^{\,\prime}\Vert=3$. $\kappa=\frac36=\frac12$. The factor 3 doesn't matter, the radius is 2.
 
 5. $\vec r(t)=(4\cos t,\,4\sin t,\,3t)$. Find the curvature.
 => Speed 5, $\Vert\vec T^{\,\prime}\Vert=\frac45$, $\kappa=\frac{4}{25}$.
 
 6. $\vec r(t)=(t,\,t^3)$. Where is the curvature 0?
-=> $x'y''-y'x''=6t$, so at $t=0$. That is the inflection point.
+=> $x'y''-y'x''=1\cdot6t-3t^2\cdot0=6t$, so at $t=0$. That is the inflection point.
 
-7. $\vec r(t)=(t,\,\cos t)$. Find the curvature at $t=0$.
-=> $y'=0$, $y''=-1$. $\kappa=\frac{1}{1}=1$.
+7. Find the curvature of $f(x)=\cos x$ at $x=0$.
+=> $f^{\,\prime}(0)=0$ and $f^{\,\prime\prime}(0)=-1$. $\kappa=1$.
 
-8. $\vec r^{\,\prime}=(3,0)$ and $\vec r^{\,\prime\prime}=(5,2)$ at a moment. Which part turns the point? Find $\kappa$.
-=> The perpendicular part, 2. $\kappa=\frac{\lvert3\cdot2-0\cdot5\rvert}{27}=\frac{6}{27}=\frac29$.
+8. $\vec r^{\,\prime}=(0,2)$ and $\vec r^{\,\prime\prime}=(6,5)$ at a moment. Which part of the acceleration turns the point? Find $\kappa$.
+=> The perpendicular part, 6. $\kappa=\frac{\lvert0\cdot5-2\cdot6\rvert}{2^3}=\frac{12}{8}=1.5$.
 
-9. $\vec r^{\,\prime\prime}$ is parallel to $\vec r^{\,\prime}$. What does the point do?
-=> It gets faster or slower, but it doesn't turn. $\kappa=0$.
+9. $\vec r(t)=(t^2,\,t^3)$. Find $\kappa$ at $t=1$.
+=> $x'=2$, $y'=3$, $x''=2$, $y''=6$. $\frac{\lvert12-6\rvert}{13^{3/2}}=\frac{6}{46.9}\approx0.13$.
 
-10. Two cars drive the same road, one at 50 and one at 100 kilometers per hour. Whose curvature is larger?
-=> The same. Curvature belongs to the road.
+10. Two cars drive the same road, one at 50 and one at 100 kilometers per hour. Which one has the larger curvature?
+=> The same. Curvature belongs to the road. But the fast car turns more **per second**, and the push to the side is four times as large.
 
 11. Find the mistake. “$\Vert\vec T\Vert=1$ is constant, so $\vec T^{\,\prime}=\vec0$.”
 => The length is constant, but the direction changes. Only the derivative of the length is 0.
 
 12. Show for the circle that $\vec T$ and $\vec T^{\,\prime}$ are perpendicular.
-=> $(-\sin t,\cos t)\cdot(-\cos t,-\sin t)=\sin t\cos t-\cos t\sin t=0$. An arrow of fixed length can only turn.
+=> $(-\sin t,\cos t)\cdot(-\cos t,-\sin t)=\sin t\cos t-\cos t\sin t=0$. An arrow with a fixed length can only turn.
 
-13. **Mixed review (unit 2, lesson 5).** $f(x,y)=x^2+y^2$ and $\vec g(t)=(3\cos t,3\sin t)$. Find $h'(t)$ without calculation.
-=> 0. On the circle $x^2+y^2=9$ is constant.
+13. Find the mistake. “$x'^2+y'^2=16$, so the denominator is $16^{3/2}=24$.”
+=> $16^{3/2}$ is not $16\cdot\frac32$. It is $\left(\sqrt{16}\right)^3=4^3=64$.
 
-**Ready for the videos?** Nine videos, 61 minutes. The most useful ones: **Curvature intuition** (4 minutes), **part 1** and **Curvature of a helix**. The others you can watch when you want to know where the formula comes from.
+14. What happens to the curvature of a helix if it climbs faster and faster?
+=> It goes to 0. The curve gets closer and closer to a straight line.
+
+15. On a curve the direction turns by 90° over a way of 5 meters, evenly. Find $\kappa$ and $R$.
+=> 90° is $\frac\pi2\approx1.57$ radians. $\kappa\approx\frac{1.57}{5}\approx0.31$ per meter, $R\approx3.2$ meters.
+
+16. Which numbers stay the same if you walk the same curve twice as fast? Choose all. (a) $\vec T$ at each place, (b) $\Vert\vec r^{\,\prime}\Vert$, (c) $\kappa$ at each place, (d) $\Vert\vec T^{\,\prime}\Vert$, (e) the length of the curve.
+=> (a), (c) and (e). The speed (b) and the turning per second (d) double.
+
+17. A bend has $R=50$ meters. How large is the push to the side at 10 meters per second?
+=> $\kappa\cdot\text{speed}^2=\frac{1}{50}\cdot100=2$ meters per second squared.
+
+18. Find the center of the best circle of the ellipse $(3\cos t,\,2\sin t)$ at the point $(3,0)$. In Step 8 the radius was $\frac43$.
+=> The inside is to the left: $\vec N=(-1,0)$. Center $\left(3-\frac43,\,0\right)=\left(\frac53,\,0\right)$.
+
+19. $\vec r^{\,\prime}=(2,0,0)$ and $\vec r^{\,\prime\prime}=(1,0,3)$ at a moment. Find $\kappa$.
+=> Cross product $(0,\,-6,\,0)$, length 6. $\kappa=\frac{6}{2^3}=\frac34$. The part 1 lies along the velocity and doesn't count.
+
+20. **Mixed review (unit 2, lesson 5).** $f(x,y)=x^2+y^2$ and $\vec g(t)=(3\cos t,3\sin t)$. Find $h'(t)$ without calculation.
+=> 0. On this circle $x^2+y^2=9$ is constant.
+
+**Ready for the videos?** Nine videos, 61 minutes, and no practice set. The most useful ones are **Curvature intuition** (4 minutes), **part 1**, and the two about the **helix**. The others show where the formula comes from.

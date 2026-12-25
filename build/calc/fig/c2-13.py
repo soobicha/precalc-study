@@ -21,3 +21,18 @@ fig(3,'squeeze','Small triangle (blue, $\\frac{1}{2}\\sin h$) $\\leq$ sector (bl
 H=np.pi/2
 w=P((-2.2,6.6),(-1.6,1.9),xt=[(-H,'$-\\frac{\\pi}{2}$'),(H,'$\\frac{\\pi}{2}$'),(np.pi,'$\\pi$'),(3*H,'$\\frac{3\\pi}{2}$')],ystep=1).f(np.sin,B,a=-2,b=6.4).f(np.cos,G,a=-2,b=6.4).tan(np.sin,np.pi,R,half=.7).tan(np.cos,H,R,half=.7).arr((np.pi-.12,0),(H+.12,0),O,2.4).txt(2.36,.26,'$\\frac{\\pi}{2}$ left',c=O,fs=13).txt(5.1,-1.35,'$\\sin x$',c=B,ha='left').txt(5.55,1.0,'$\\cos x$',c=G,ha='right')
 fig(4,'shift','Moving the sine curve left by $\\frac{\\pi}{2}$ gives the cosine curve. Its slopes move along.',[w],w=7.4,h=3.4)
+_f=lambda x:2+.75*(x-2)+.22*(x-2)**2
+_a=P((-.4,4.6),(-.5,4.6),'',axes=True,xt=[(2,'c')],yt=[(2,'f(c)')])
+for _s,_c in ((1.3,O),(.35,O)): _a.f(lambda x,s=_s:2+s*(x-2),_c,a=.35,b=3.9,lw=1.8)
+import numpy as _n
+_a.f(_f,B,a=.3,b=3.9).pt(2,2,'').dash((2,0),(2,2),K).dash((0,2),(2,2),K).txt(3.9,1.75,'the curve stays\nbetween the lines',c=O,fs=12)
+fig(0,'gap','If the slopes stay between two numbers, the curve is caught in a bow tie that closes at $c$.',[_a],w=6,h=4.2)
+_b=P((-2.7,2.8),(-1,5.2),r'(a) $y=x^2$',step=1,ystep=1).f(lambda x:x*x,B,a=-2.2,b=2.2)
+_c=P((-2.7,2.8),(-4.9,5.2),r'(b) $y=2x$',step=1,ystep=2).f(lambda x:2*x,G,a=-2.4,b=2.4)
+for _t in (-2,-1,0,1,2): _d=.5/_n.sqrt(1+_t*_t); _b.f(lambda x,t=_t:t*t+2*t*(x-t),R,a=_t-_d,b=_t+_d,lw=2.4).pt(_t,_t*_t,''); _c.pt(_t,2*_t,'')
+fig(0,'check','The slopes of the parabola are the heights of the line.',[_b,_c],h=3.8)
+_z=P((-.4,13.2),(-1.1,3.9),'',axes=False)
+_z.rect(0,0,2.6,2,fc='#dbe7f5',ec=B).txt(1.3,1,r'$f(x)\,g(x)$',fs=13).txt(1.3,-.6,'old',fs=13)
+_z.arr((3,1),(4.1,1),K).rect(4.5,0,2.6,2,fc='#dbe7f5',ec=B).rect(7.1,0,.6,2,fc='#f6c9c4',ec=R).txt(6,-.6,'the stop: width new, height old',fs=12)
+_z.arr((8.1,1),(9.2,1),K).rect(9.6,0,2.6,2,fc='#dbe7f5',ec=B).rect(12.2,0,.6,2,fc='#f6c9c4',ec=R).rect(9.6,2,3.2,.7,fc='#cfe6cf',ec=G).txt(11.2,-.6,'new',fs=13).txt(11.2,3.2,r'$f(x+h)$ wide',c=G,fs=12).txt(7.4,2.45,r'$g(x)$ high',c=R,fs=12)
+fig(0,'zero','First the strip at the side, then the strip on top. The stop in the middle is the clever zero.',[_z],w=9.4,h=3.5)

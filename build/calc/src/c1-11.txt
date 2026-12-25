@@ -3,9 +3,9 @@ You know the three types of breaks. Now you prove that there is **no** break, fr
 
 The one idea behind the whole lesson: **$f$ is continuous at $a$ if three things are the same number: the limit from the left, the limit from the right, and the value $f(a)$.**
 
-**Where you will use this.** Models that change their rule at a border, such as a tax formula, a dose rule or a ReLU unit in a neural network, are only safe to use if the pieces fit.
+**Where you will use this.** Models that change their rule at a border, such as a tax formula, a dose rule or a ReLU unit in a neural network, are only safe to use if the pieces fit. If they do not, a tiny change of the input makes the output jump. In unit 2 you will see that a function can have a slope at a point only if it is continuous there.
 
-{fit} shows the test: left piece, right piece, dot. In (a) all three meet, in (b), (c) and (d) one of them is somewhere else.
+{fit} shows the test: left piece, right piece, dot. In (a) all three meet at height 3. In (b) the two pieces meet, but the dot is at 1. In (c) they meet at an open circle, and there is no dot. In (d) the pieces do not even meet. Only (a) is continuous. Each of the other three fails in its own way, and Step 1 gives a list with which you can say how.
 
 @fig fit | Four small graphs at x = 2. (a) Both pieces and the dot meet at height 3: continuous. (b) Both pieces meet at 3 but the dot is at 1. (c) Both meet at an open circle and there is no dot. (d) The left piece ends at 3, the right piece starts at 1 with the dot.
 
@@ -21,21 +21,34 @@ The one idea behind the whole lesson: **$f$ is continuous at $a$ if three things
 
 => All four answers, with the place to look if one was hard:
 => (a) 4, from $x^2$, because $\le$ includes 2. See Step 3.
-=> (b) 0 and 1. See Step 4.
+=> (b) 0 and 1. See Step 5.
 => (c) $x+5$, which gives 7. See Step 3.
 => (d) Jump. See lesson 1.10.
 
 ## Step 1. The definition as a list
 
+In the last lesson you used the pencil test: a graph is continuous at $a$ if you can draw through $a$ without lifting the pencil. That is a good picture, but it cannot be used on a formula. Here is the exact version.
+
 $$ f\text{ is continuous at }a\quad\Longleftrightarrow\quad\lim_{x\to a}f(x)=f(a)
 
-This short line contains three demands:
+The sign $\Longleftrightarrow$ reads “if and only if”. It works in both directions: whenever the equation holds, $f$ is continuous at $a$, and whenever $f$ is continuous at $a$, the equation holds. The short line contains three demands:
 
 1. $f(a)$ exists.
 2. $\lim_{x\to a}f(x)$ exists, which means that the left and the right limit are the same number.
 3. The two numbers are equal.
 
 If one demand fails, $f$ is not continuous at $a$.
+
+**Check the four panels of {fit} with the list.**
+
+| Panel | $f(2)$ | $\lim_{x\to2}f(x)$ | Equal? | Continuous at 2? |
+| --- | --- | --- | --- | --- |
+| (a) | 3 | 3 | yes | yes |
+| (b) | 1 | 3 | no: demand 3 fails | no |
+| (c) | undefined | 3 | demand 1 fails | no |
+| (d) | 1 | does not exist | demand 2 fails | no |
+
+**Why so strict?** Because each of the demands can fail alone. A limit without a value is a hole. A value without a limit is a jump or an asymptote with a dot. And both can exist but at different heights.
 
 ?? $\lim_{x\to5}f(x)=2$ and $f(5)=2.01$. Is $f$ continuous at 5?
 => No. Demands 1 and 2 hold, but $2\neq2.01$. It is a removable discontinuity.
@@ -49,6 +62,15 @@ The first practice set shows a graph with a point $x=a$ and four statements. You
 - $f$ is defined at $a$.
 - $f$ is continuous at $a$.
 
+A fifth choice is “none of the statements is correct”. Check the four statements one after the other, each by its own look at the graph.
+
+- **One-sided limits.** Put one finger on the curve left of $a$ and one on the right, and move both toward $a$. Each finger must run toward a height. If a curve climbs along a dashed line, that side has no limit, and the statement “both exist” is false.
+- **The limit.** Do the two fingers meet at the same height?
+- **Defined.** Is there a filled dot above or below $a$? It may stand far away from the curve.
+- **Continuous.** Do the fingers meet exactly at the dot?
+
+@anim uc1l11_fingers | **Watch it move: two fingers and a dot.** The four statements, checked one by one. | A curve with a hole at (2, 3) and a dot at (2, 1); two orange points move toward x = 2 and reach height 3; then the dot at 1 is found; check marks appear beside three statements and a cross beside continuous
+
 The statements build a staircase. Here is what every kind of point fulfills:
 
 @fig stairs | A table. Rows: continuous point, hole without dot, hole with dot elsewhere, jump with dot, jump without dot, asymptote without dot. Columns: both one-sided limits exist, the limit exists, defined, continuous, with check marks and crosses.
@@ -59,6 +81,23 @@ The statements build a staircase. Here is what every kind of point fulfills:
 
 ?? At $x=a$ there is a hole with a dot above it. Which of the four are true?
 => The first three. The one-sided limits exist, the two-sided limit exists, and $f$ is defined. It is not continuous. Three of four: keep checking after the first one.
+
+**A graph with an asymptote on one side only.** Suppose the curve climbs without end on the left of $x=6$, and on the right a piece starts at an open circle at height −3. The right-hand limit is −3, but the left-hand limit does not exist. So “both exist” is false. The limit does not exist, there is no filled dot, and $f$ is not continuous. The correct choice is “none of the statements is correct”. Do not write that the limit is $\infty$: infinity is not a height that a curve can reach.
+
+@fig one-side | A graph near x = 6. On the left a curve climbs along the dashed line x = 6. On the right a piece starts at an open circle at (6, −3) and continues. No filled dot above or below 6.
+
+**One graph, four points.** {fourpts} has four interesting places. Go through the statements at each of them before you read the table.
+
+@fig fourpts | A graph from −8 to 8. At x = −5 the curve ends at a filled dot at height 4 and the next piece starts at an open circle at height 1. At x = −1 the curve has a corner with no break. At x = 3 there is an open circle at height 2 on the curve and no dot. At x = 6 there is an open circle at height 3 on the curve and a filled dot at height −2.
+
+| At $x=$ | Left and right limit | Both exist | Limit exists | Defined | Continuous |
+| --- | --- | --- | --- | --- | --- |
+| −5 | 4 and 1 | true | false | true | false |
+| −1 | −2 and −2 | true | true | true | true |
+| 3 | 2 and 2 | true | true | false | false |
+| 6 | 3 and 3 | true | true | true | false |
+
+At −5 the value is 4, the height of the filled dot, and it agrees with the left limit. That is not enough: the right side heads for 1. At −1 the graph turns sharply, but both fingers and the dot meet at −2. At 6 everything exists, and still the function is not continuous, because the limit is 3 and the value is −2.
 
 ## Step 3. From a formula: the two rules at the border
 
@@ -76,12 +115,36 @@ Is $f$ continuous at 3? Both rules are polynomials, so inside their own part the
 
 If the second rule were $2x+4$, the right side would give 10. Then 8 and 10 differ, the limit does not exist, and $f$ is not continuous. That is panel (b).
 
+**Why may you put the border into a rule that does not hold there?** The rule $2x+2$ is valid only for $x>3$. But near 3, on the right, the outputs are $2x+2$, and this rule is a line without any break. So as $x$ comes down to 3, the outputs come down to $2\cdot3+2$. You calculate the place where the piece **would** end, and that is the one-sided limit.
+
 **In short:** if both rules are continuous where they are used, put the border into both rules and compare.
 
 ?? $g(x)=5-x$ for $x<1$ and $g(x)=4x$ for $x\ge1$. Is $g$ continuous at 1?
 => Left: 4. Right: 4. Value: $4\cdot1=4$. Yes.
 
-## Step 4. Borders with ln, $e^x$ and sine
+## Step 4. A full written solution
+
+On a test you should write the three numbers with their signs, not only “8 and 8”. For
+
+$$ f(x)=\begin{cases}4-x^2&\text{for }x<-1\\ 2x+5&\text{for }x\ge-1\end{cases}
+
+at the border $a=-1$, a complete answer looks like this.
+
+- Left: $\lim_{x\to-1^-}f(x)=\lim_{x\to-1^-}(4-x^2)=4-(-1)^2=4-1=3$.
+- Right: $\lim_{x\to-1^+}f(x)=\lim_{x\to-1^+}(2x+5)=2(-1)+5=3$.
+- Value: $f(-1)=2(-1)+5=3$, because $\ge$ belongs to the second rule.
+- The three numbers agree, so $f$ is continuous at −1.
+
+The parentheses in $(-1)^2$ save the answer. Without them you would get $4+1=5$ on the left and claim a jump that is not there.
+
+**What about the other points?** For $x<-1$ the function is a polynomial, and for $x>-1$ too. So there is no break anywhere else. The border is the only place that needs a check.
+
+@fig written | The graph of f: the parabola 4 − x² for x < −1 and the line 2x + 5 for x ≥ −1. They meet at the dot (−1, 3). The unused parts of both rules are drawn thin and dashed.
+
+?? $f(x)=x^2+2x$ for $x\le-2$ and $f(x)=x+3$ for $x>-2$. Write the three numbers and decide.
+=> Left: $(-2)^2+2(-2)=4-4=0$. Right: $-2+3=1$. Value: 0, since $\le$ belongs to the first rule. $0\neq1$: not continuous, a jump of size 1.
+
+## Step 5. Borders with ln, $e^x$ and sine
 
 The second practice set mixes function types. The values you need most:
 
@@ -93,11 +156,17 @@ The second practice set mixes function types. The values you need most:
 | $\cos x$ | $x=\pi$ | −1 |
 | $2^{x}$ | $x=-1$ | $\frac12$ |
 
+The first two lines come from the same fact: $e^0=1$, and the natural logarithm asks for the exponent, so $\ln1=0$. In general $\ln x$ and $e^x$ undo each other. In $e^{x-2}$ the exponent is 0 when $x=2$. The angles $\pi$ and so on are in radians: $\pi$ is a half turn, the point $(-1,0)$ of the unit circle.
+
 **Example 1.** $h(x)=\ln x$ for $0<x\le e$ and $h(x)=\frac xe$ for $x>e$. Left: $\ln e=1$. Right: $\frac ee=1$. Continuous at $e$.
 
 **Example 2.** $k(x)=\sin x$ for $x<\pi$ and $k(x)=(x-\pi)^2+1$ for $x\ge\pi$. Left: $\sin\pi=0$. Right: 1. Not continuous.
 
-**Example 3.** A border where a rule is not defined: $m(x)=\frac{x^2-4}{x-2}$ for $x\neq2$ and $m(2)=4$. The limit needs work: factor, $x+2\to4$. The value is 4. Continuous.
+**Example 3, with a letter left in the numbers.** $p(x)=\ln x$ for $0<x\le5$ and $p(x)=(x-4)\ln5$ for $x>5$. Left: $\ln5$. Right: $(5-4)\ln5=1\cdot\ln5=\ln5$. They agree, so $p$ is continuous at 5. You do not need to know that $\ln5\approx1.609$. The same with $(x-3)\ln5$ would give $2\ln5$ on the right, and that is not $\ln5$.
+
+**Example 4, with powers.** $q(x)=3^{x+1}$ for $x<-1$ and $q(x)=-x$ for $x\ge-1$. Left: $3^{-1+1}=3^0=1$. Right and value: $-(-1)=1$. Continuous.
+
+**Example 5.** A border where a rule is not defined: $m(x)=\frac{x^2-4}{x-2}$ for $x\neq2$ and $m(2)=4$. The limit needs work: factor, $x+2\to4$. The value is 4. Continuous.
 
 @anim uc1l11_slide | **Watch it move: a sliding piece.** The right piece moves up and down until it fits. | The right piece 2x + c moves; the readout compares the left end 8 with the right start 6 + c; at c = 2 they agree and the word continuous appears
 
@@ -106,7 +175,27 @@ The second practice set mixes function types. The values you need most:
 
 !! put the border into both rules, not only into the one with the equals sign. | Rule 1 gives $f(a)$, but the other side can still end somewhere else. You need both numbers before you say “continuous”.
 
-## Step 5. When you cannot tell
+## Step 6. More borders, worked out
+
+**A root next to a line.** $f(x)=\sqrt{x+7}$ for $-7\le x<2$ and $f(x)=5-x$ for $x\ge2$. Left: $\sqrt9=3$. Right and value: $5-2=3$. Continuous at 2.
+
+**An absolute value.** $f(x)=\frac{|x-3|}{x-3}$ for $x\neq3$ and $f(3)=1$. There is only one formula, but the bars hide a border at 3. Left of 3 the fraction is −1, right of 3 it is 1. The value 1 agrees with the right side only. Not continuous.
+
+**Three rules, two borders.** Check each border by itself.
+
+$$ g(x)=\begin{cases}x+6&\text{for }x<-2\\ x^2&\text{for }-2\le x\le1\\ 3-x&\text{for }x>1\end{cases}
+
+- At −2: left $-2+6=4$, right $(-2)^2=4$, value 4. Continuous.
+- At 1: left $1^2=1$, value 1, right $3-1=2$. Not continuous, a jump of size 1.
+
+So $g$ is continuous everywhere except at 1. One bad border does not spoil the other one.
+
+**A tax rule.** The tax is 10 % of the income $x$ up to 20 000 dollars. Above that it is 2 000 dollars plus 20 % of the part above 20 000. At the border: left $0.1\cdot20\,000=2\,000$, right $2\,000+0.2\cdot0=2\,000$. The two rules fit, so one more dollar of income never makes the tax jump. If the second rule were 20 % of the **whole** income, the right side would be 4 000, and a raise of one dollar would cost 2 000.
+
+?? $h(x)=2x+1$ for $x<0$, $h(x)=\cos x$ for $0\le x\le\pi$ and $h(x)=x-\pi$ for $x>\pi$. Check both borders (angles in radians).
+=> At 0: left $1$, right and value $\cos0=1$: continuous. At $\pi$: left and value $\cos\pi=-1$, right $\pi-\pi=0$: not continuous.
+
+## Step 7. When you cannot tell
 
 If the rule for the other side is missing, or only the value is known, there is no answer. $f(3)=8$ alone says nothing about the limit, and $\lim_{x\to3}f(x)=8$ alone says nothing about $f(3)$ (lesson 1.1).
 
@@ -115,10 +204,23 @@ But if you **know** that $f$ is continuous at 3, then one gives the other: $\lim
 ?? $f$ is continuous at 4 and $\lim_{x\to4}f(x)=-6$. What is $f(4)$?
 => −6.
 
-## Step 6. The practice sets
+## Step 8. The practice sets
 
 - **Continuity at a point (graphical):** “Select all statements that are true.” Go down the staircase of Step 2, and give each statement its own look.
 - **Continuity at a point (algebraic):** a function with two rules, “Is $f$ continuous at the border?” Put the border into both rules. Write down both numbers before you answer.
+
+**Three questions like the ones you will meet.** **8a.** At $x=-2$ a curve ends in an open circle at height 5, and another piece starts at an open circle at height 1. There is no filled dot. Which of the four statements are true? **8b.** Let $f(x)=e^x$ for $x\le1$ and $f(x)=-e^{2-x}$ for $x>1$. Is $f$ continuous at 1? **8c.** Let $g(x)=3^{x-2}$ for $x<2$ and $g(x)=3^{2-x}$ for $x\ge2$. Is $g$ continuous at 2?
+
+8a. Left limit 5, right limit 1: both exist, so the first statement is true. They differ, so the limit does not exist. No dot: not defined. Not continuous. Only the first statement.
+
+8b. Left: $e^1=e$. Right: $-e^{2-1}=-e$. One is positive, the other negative, so they are not equal. No.
+
+8c. Left: $3^{0}=1$. Right and value: $3^{0}=1$. Yes. The graph has a sharp tip at (2, 1), but a tip is no break.
+
+@fig tip | The graph of g: rising curve 3^(x − 2) up to the point (2, 1), then the falling curve 3^(2 − x). The two meet in a sharp tip.
+
+?? Is $k(x)=\begin{cases}\sin x&\text{for }x<0\\ x^3&\text{for }x\ge0\end{cases}$ continuous at 0?
+=> Left: $\sin0=0$. Right and value: $0^3=0$. Yes.
 
 ## Summary
 
@@ -129,6 +231,11 @@ But if you **know** that $f$ is continuous at 3, then one gives the other: $\lim
 | Is $f$ defined at $a$? | is there a closed dot above or below $a$? |
 | Is $f$ continuous at $a$? | left = right = dot |
 | Two rules, border $a$ | rule 1 at $a$ = rule 2 at $a$ = $f(a)$ |
+
+- Three demands: the value exists, the limit exists, and they are equal.
+- At the border of two rules put the border into both, even into the rule that does not contain it.
+- Write three numbers: left, right, value.
+- “Defined” and “the limit exists” have nothing to do with each other.
 
 ## Check yourself
 
@@ -165,22 +272,33 @@ But if you **know** that $f$ is continuous at 3, then one gives the other: $\lim
 11. $f(x)=|x|$. Continuous at 0?
 => Yes: left 0, right 0, value 0. A corner is no break.
 
-12. Choose all that are true at a jump with a closed dot on the left end. (a) Both one-sided limits exist. (b) The two-sided limit exists. (c) $f$ is defined. (d) $f$ is continuous. (e) $f$ is continuous from the left.
+12. $f(x)=x\ln2$ for $x\le3$ and $f(x)=\ln8$ for $x>3$. Continuous at 3?
+=> Left and value: $3\ln2$. Right: $\ln8=\ln(2^3)=3\ln2$. Yes. The power rule for logarithms shows that the two numbers are the same.
+
+13. Choose all that are true at a jump with a closed dot on the left end. (a) Both one-sided limits exist. (b) The two-sided limit exists. (c) $f$ is defined. (d) $f$ is continuous. (e) $f$ is continuous from the left.
 => (a), (c) and (e). From the left, the limit agrees with the dot.
 
-13. Find the mistake. $f(x)=x^2$ for $x\le3$ and $f(x)=4x-1$ for $x>3$. A student writes “$f(3)=9$ exists and the left limit is 9, so $f$ is continuous.”
+14. At $x=4$ there is a vertical asymptote with both branches going up, and a filled dot at $(4,1)$. Which of the four statements of Step 2 are true?
+=> Only “$f$ is defined at 4”. Neither one-sided limit exists, so there is no limit and no continuity.
+
+15. Find the mistake. $f(x)=x^2$ for $x\le3$ and $f(x)=4x-1$ for $x>3$. A student writes “$f(3)=9$ exists and the left limit is 9, so $f$ is continuous.”
 => The right side is missing: $4\cdot3-1=11$. Not continuous.
 
-14. Find the mistake. “$f(x)=\frac1x$ for $x>0$ and $f(x)=x$ for $x\le0$. At 0 both rules give 0.”
+16. Find the mistake. “$f(x)=\frac1x$ for $x>0$ and $f(x)=x$ for $x\le0$. At 0 both rules give 0.”
 => $\frac1x$ is unbounded near 0 on the right. You can put the border only into a rule that is defined there.
 
-15. In a dosing rule the dose is $2w$ mg for a weight $w<40$ kg and $60+0.5w$ mg from 40 kg on. Is the rule continuous at 40 kg?
+17. Find the mistake. “$f(x)=5-x^2$ for $x<-2$ and $f(x)=x+3$ for $x\ge-2$. Left: $5-(-2)^2=5+4=9$. Right: 1. So not continuous.”
+=> $(-2)^2=4$ and $5-4=1$. Left 1, right 1, value 1: continuous.
+
+18. In a dosing rule the dose is $2w$ mg for a weight $w<40$ kg and $60+0.5w$ mg from 40 kg on. Is the rule continuous at 40 kg?
 => $80$ and $60+20=80$: yes. No patient’s dose jumps at the border.
 
-16. A ReLU unit is $r(x)=0$ for $x<0$ and $r(x)=x$ for $x\ge0$. Continuous at 0?
+19. A ReLU unit is $r(x)=0$ for $x<0$ and $r(x)=x$ for $x\ge0$. Continuous at 0?
 => 0 and 0, value 0: yes.
 
-17. **Mixed review (unit 1, lesson 9).** $f(x)=\frac{\sin x}{x}$ for $x\neq0$. Which value $f(0)$ makes $f$ continuous at 0?
+20. **Mixed review (unit 1, lesson 9).** $f(x)=\frac{\sin x}{x}$ for $x\neq0$. Which value $f(0)$ makes $f$ continuous at 0?
 => $1$, the limit.
 
-**Ready for the practice sets?** The exercises are **Continuity at a point (graphical)** and **Continuity at a point (algebraic)**. If you gave three answers in question 12, go ahead.
+**Ready for the practice sets?** The exercises are **Continuity at a point (graphical)** and **Continuity at a point (algebraic)**. If you gave three answers in question 13, go ahead.
+
+**Next: lesson 1.12, continuity over an interval.** There you ask the question of this lesson not at one point but at all points of a stretch of the axis.

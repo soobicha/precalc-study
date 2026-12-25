@@ -12,3 +12,13 @@ q.pt(1,0).txt(5.5,2.62,'$\\log_2 x$',c=G,ha='right').txt(5.5,1.3,'$\\ln x$',c=B,
 fig(2,'logs','Logarithms with the bases 2, $e$ and 10. The larger the base, the flatter the curve.',[q],w=6.8,h=4)
 t=5*np.pi/4;c,s=np.cos(t),np.sin(t)
 fig(3,'circle','$\\frac{5\\pi}{4}$ is $225^\\circ$. Cosine and sine are both $-\\frac{\\sqrt{2}}{2}$.',[P((-1.5,1.6),(-1.35,1.5),axes=False,eq=True).par(np.cos,np.sin,0,2*np.pi,D,1.4).arr((-1.3,0),(1.5,0),K,1).arr((0,-1.25),(0,1.4),K,1).seg((0,0),(c,s),K,2).seg((c,0),(c,s),G,2.4).seg((0,0),(c,0),B,3).par(lambda u:.25*np.cos(u),lambda u:.25*np.sin(u),0,t,R,1.6).txt(.3,.3,'$\\frac{5\\pi}{4}$',c=R).txt(-.36,.2,'$-\\frac{\\sqrt{2}}{2}$',c=B,fs=12).txt(-.98,s/2,'$-\\frac{\\sqrt{2}}{2}$',c=G,ha='right',fs=12).pt(c,s)],w=4.4,h=4)
+f=lambda x:2.0**x;L2=np.log(2)
+p=P((-1.7,3.3),(-.6,6.4),step=1,ystep=1).f(f,B,a=-1.6,b=2.65)
+for a,c,r in((0,O,1.0),(1,V,.85),(2,R,.72)): p.seg((a-r,f(a)*(1-r*L2)),(a+r,f(a)*(1+r*L2)),c,2.2).pt(a,f(a),'',c=c)
+p.txt(1.08,.98,'height 1, slope 0.69',c=O,ha='left',fs=12.5).txt(1.5,2.05,'height 2, slope 1.39',c=V,ha='left',fs=12.5).txt(2.3,3.75,'height 4,\nslope 2.77',c=R,ha='left',fs=12.5).txt(-1.45,.75,'$2^x$',c=B,ha='left')
+fig(0,'prop','Double the height, and the slope doubles too. Slope divided by height is always $\\ln2\\approx0.69$.',[p],w=6.8,h=4.4)
+g=lambda t:80*.5**(t/4);k=-np.log(2)/4
+q=P((0,16),(0,92),step=2,ystep=20,xl='t (hours)',yl='mg').f(g,B,a=0,b=15.6)
+for a,c,r in((0,O,2.6),(4,V,3),(8,R,3)): q.seg((max(a-r,0),g(a)*(1-(a-max(a-r,0))*k)),(a+r,g(a)*(1+r*k)),c,2.2).pt(a,g(a),'',c=c)
+q.txt(1.0,82,'80 mg: $-13.9$ per hour',c=O,ha='left',fs=12.5).txt(5.0,44,'40 mg: $-6.9$ per hour',c=V,ha='left',fs=12.5).txt(9.0,24,'20 mg: $-3.5$ per hour',c=R,ha='left',fs=12.5)
+fig(0,'half','Half as much drug, half as fast a loss. The quotient of slope and height stays $-0.173$ per hour.',[q],w=7,h=3.9)

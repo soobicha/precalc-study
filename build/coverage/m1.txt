@@ -1,0 +1,42 @@
+# Calculus 3, unit 1: where the ideas of every video and article are in the guides. Checked by tests/depth.py, format there.
+@m1-1
+read: every word, 2026-12-25
+V1 Multivariable functions = S2 two inputs and one output; S4 two numbers one point of the plane; S5 output list vector; S6 graph contour map parametric vector field transformation; S9 derivative every direction
+@m1-2
+read: every word, 2026-12-25
+P1 Prerequisites overview = S1 derivatives power product quotient chain rules; S1 critical points optimization; S1 integrals Fundamental Theorem; S1 parametric equations polar coordinates
+P2 Vectors and notation = S2 list numbers drawn arrow tail; S2 starts anywhere same vector; S2 three ways unit vector; S3 tail second arrow tip first; S3 scalar twice half turns around; S3 length Pythagoras squares root
+P3 Dot products = S4 multiply first second add one number; S5 angle cosine directions agree; S5 zero means perpendicular; S5 shadow times length; S5 sign from picture; S6 law of cosines
+P4 Cross products = S7 perpendicular both vectors; S7 area parallelogram sine; S7 only space four dimensions; S7 right-hand rule agreement; S7 test dot product; S7 number vector dimension perpendicular parallel
+P5 Matrices, intro = S8 rows times columns entries; S8 transpose rows into columns; S8 write derivatives such table; S8 vector thin matrix; S8 row left matrix column right matrix; S8 inner numbers agree outer size
+P6 Visualizing matrices = S9 moves whole plane; S9 first column lands second column; S9 straight parallel evenly spaced origin; S9 space third column; S10 still one new plus two new; S10 two movements row first then
+P7 Determinants = S11 area parallelogram sign; S11 squashed line zero; S11 plane flipped turn right; S11 box parallelogram corners; S11 only square matrices; S12 volume unit cube; S12 cover row column; S12 signs checkerboard plus corner
+@m1-3
+read: every word, 2026-12-25
+V1 Representing points in 3d = S1 pair instructions walk; S1 works backward place pair; S2 third axis perpendicular; S2 shadow turn picture; S3 vector column; S3 start same vector anywhere; S3 adding tail tip places
+V2 Introduction to 3d graphs = S4 pairs input output curve; S4 triple surface; S4 inputs floor output height; S5 halved flatter; S5 close floor outputs small; S6 count numbers inputs outputs; S6 contour map parametric vector field
+V3 Interpreting graphs with slices = S7 hold one input fixed; S7 wall free; S8 sine wave straight line; S8 frozen amplitude slide; S8 partial derivative
+V4 Contour plots = S9 output fixed parallel floor; S9 press cuts flat; S9 output does not change along; S9 write number each line; S10 close together steep; S10 rings peak low point; S10 separate curves same number; S10 colors warm cool borders
+@m1-4
+read: every word, 2026-12-25
+V1 Parametric curves = S2 one number two outputs; S2 parameter another word input; S2 look only at outputs; S2 trail tip arrow spiral; S3 not when information lost; S3 same circle twice fast; S3 parametrize curve
+V2 Parametric surfaces = S5 two numbers three surface; S6 one point; S6 freeze circle radius; S6 small circle upright; S6 carried around sweeps torus; S5 freeze one input
+V3 Vector fields, introduction = S7 graph four directions; S7 place arrow attach; S7 vector same wherever starts; S8 full length across; S8 equally long colors warm cool; S8 sample grid places
+V4 Fluid flow and vector fields = S9 velocity water; S9 steady flow same velocity; S9 imagine water anyway; S9 leaves apart divergence thinner; S9 turns counterclockwise clockwise curl
+V5 3d vector fields, introduction = S11 same arrow everywhere; S11 grow turn around negative; S11 nothing changes; S11 straight away from origin longer; S8 picture shortened factor
+V6 3d vector field example = S11 third part positive same sign up; S11 quadrant floor down; S11 one part at a time; S9 force field gravity electric; S10 sign first part second part
+@m1-5
+read: every word, 2026-12-25
+V1 Transformations, part 1 = S1 input space output space rooms; S1 pair graph contour vector field; S2 number line rubber moves output; S4 number line settles plane; S4 remember where each input came; S2 stretching squeezed fold
+V2 Transformations, part 2 = S5 plane transparent copy; S6 fixed points parabolas; S2 fixed stay thumb; S10 think movie rarely animation; S7 linear near one point matrix derivatives; S10 linear algebra bridge
+V3 Transformations, part 3 = S9 square sheet rolled tube; S9 cosine repeat larger sheet no new points; S2 way between start goal nothing; S9 small step sheet doughnut
+@m1-6
+read: every word, 2026-12-25
+P1 What are multivariable functions? = S1 four kinds number list; S1 scalar-valued vector-valued; S1 temperature longitude latitude; S1 satellite position time; S1 website guesses probabilities; S1 input point output vector habit; S2 velocity acceleration particle; S2 integral add very many small pieces
+P2 Reduce reliance on graphs = S2 slope area graph always; S2 move input little; S2 work force without area; S1 input space domain codomain; S3 graph runs out of space three; S3 what it means each pictures
+P3 Multidimensional graphs = S4 distance middle far away exponent; S4 turn plane same from every side; S4 freeze slice wave upside down; S6 one input two outputs graph; S6 projections shadows floor wall; S3 small sister bowl calculate
+P4 Contour maps = S5 heights equal steps; S5 set formula equal height; S5 draw lines write heights; S4 only numbers tell apart; S5 crater steep floor flat; S5 isotherm isobar level set; S5 low point rings
+P5 Parametric functions, one parameter = S7 circle start quarter turn later; S7 write values next curve; S7 loop push steadily right; S7 range starts ends; S7 shift subtract first part; S3 only the outputs more outputs than inputs
+P6 Parametric functions, two parameters = S8 range rectangle input space; S8 table input output; S8 mix graph three outputs five directions; S10 two moves circle; S10 away from origin upright; S10 add both moves; S9 which curve how move
+P7 Vector fields = S11 cyclist four times long ratio; S11 tail sits thing moves; S11 sample neighbors neighborhood; S11 parabola helper negative between; S11 component only left right longer; S11 space arrows hide each other
+P8 Transformations = S12 works any number inputs outputs; S12 flattens directions; S12 constant collapses one point; S12 jump torn apart; S12 wedge between lines; S12 level set pressed same spot; S12 not exact nobody reads values

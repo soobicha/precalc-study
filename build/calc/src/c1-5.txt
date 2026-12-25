@@ -3,9 +3,9 @@ If you know the limits of two functions, you usually know the limits of their su
 
 The one idea behind the whole lesson: **limits go along with $+$, $-$, $\times$ and $\div$. Take each limit first, then calculate with the results. If one of the limits is missing, check the left side and the right side of the whole expression.**
 
-**Where you will use this.** Every derivative rule of unit 2 is proved with these properties. The rule for a function inside a function comes back as the chain rule in unit 3.
+**Where you will use this.** Every derivative rule of unit 2 is proved with these properties, and so is the rule in lesson 1.6 that lets you substitute into most formulas. The rule for a function inside a function comes back as the chain rule in unit 3. A neural network is a long chain of functions inside functions, so this lesson also describes how a small change travels through its layers.
 
-{two} shows two functions, $f$ and $g$. Near $x=-1$, $f$ heads for 1 and $g$ heads for 3, so $f(x)+g(x)$ heads for 4. At $x=1$ both graphs jump, and still the sum has a limit there. You will see why in Step 4.
+{two} shows two functions, $f$ and $g$, that you will meet again and again in this guide. Near $x=-1$, $f$ heads for 1 and $g$ heads for 3, so $f(x)+g(x)$ heads for 4. That is the easy case. At $x=1$ both graphs jump, and still the sum has a limit there. You will see why in Step 5.
 
 @fig two | Two graphs. Left, f: a line rises to an open circle at (1, 3); a second line falls from a filled dot at (1, 1). Right, g: a line falls to a filled dot at (1, 1); a second line rises from an open circle at (1, 3).
 
@@ -20,36 +20,57 @@ The one idea behind the whole lesson: **limits go along with $+$, $-$, $\times$ 
 (d) Does a function need a value at $a$ to have a limit at $a$?
 
 => All four answers, with the place to look if one was hard:
-=> (a) 3, the open circle. See Step 4.
-=> (b) $k(2)=3$ first, then $h(3)=9$. The inside is done first. See Step 5.
-=> (c) $\frac05=0$. $\frac50$ does not exist. See Step 3.
-=> (d) No. See lesson 1.1, Step 3.
+=> (a) 3, the open circle. See Step 5.
+=> (b) $k(2)=3$ first, then $h(3)=9$. The inside is done first. See Step 1.
+=> (c) $\frac05=0$. $\frac50$ does not exist, because no number times 0 gives 5. See Step 4.
+=> (d) No. A hole can have a limit. See lesson 1.1, Step 4.
 
-## Step 1. The rules
+## Step 1. Background: combining two functions
+
+**Sums, products, quotients.** To combine two functions at an input, take both outputs and calculate. On {two} at $x=0$: $f(0)=2$ and $g(0)=2$, so $f(0)+g(0)=4$, $f(0)\cdot g(0)=4$ and $\frac{f(0)}{g(0)}=1$. The input is the same for both functions. The two heights are combined, never the inputs.
+
+**A function inside a function.** Here the output of the first function is the input of the second. Read $h(k(x))$ from the inside out. For $k(x)=x+1$ and $h(u)=u^2$:
+
+$$ x=4\ \longrightarrow\ k(4)=5\ \longrightarrow\ h(5)=25
+
+The order matters. $k(h(4))=k(16)=17$ is something else. In this lesson the inside is always the function that stands next to $x$. We often write $u$ for the input of the outside function, to remember that it is a different number from $x$.
+
+?? For $k(x)=2x-3$ and $h(u)=u^2+1$, find $h(k(1))$ and $h(1)+k(1)$.
+=> $k(1)=-1$, so $h(k(1))=h(-1)=(-1)^2+1=2$. For the sum both functions get the input 1: $h(1)+k(1)=2+(-1)=1$.
+
+## Step 2. The rules
 
 Suppose $\lim_{x\to a}f(x)=L$ and $\lim_{x\to a}g(x)=M$, and both are real numbers. Then:
 
-| Expression | Its limit as $x\to a$ |
-| --- | --- |
-| $f(x)+g(x)$ | $L+M$ |
-| $f(x)-g(x)$ | $L-M$ |
-| $c\cdot f(x)$, $c$ a number | $c\,L$ |
-| $f(x)\cdot g(x)$ | $L\cdot M$ |
-| $f(x)/g(x)$ | $L/M$, if $M\neq0$ |
-| $(f(x))^{n}$ | $L^n$ |
+| Name | Expression | Its limit as $x\to a$ |
+| --- | --- | --- |
+| sum | $f(x)+g(x)$ | $L+M$ |
+| difference | $f(x)-g(x)$ | $L-M$ |
+| constant multiple | $c\cdot f(x)$, $c$ a number | $c\,L$ |
+| product | $f(x)\cdot g(x)$ | $L\cdot M$ |
+| quotient | $f(x)/g(x)$ | $L/M$, if $M\neq0$ |
+| power | $(f(x))^{r}$ | $L^r$, if that is a real number |
 
-Why is that true? If $f(x)$ is within 0.01 of $L$ and $g(x)$ within 0.01 of $M$, then the sum is within 0.02 of $L+M$. Make both errors small, and the error of the sum gets small too.
+**Why is that true?** For the sum: if $f(x)$ is within 0.01 of $L$ and $g(x)$ within 0.01 of $M$, then the sum is within 0.02 of $L+M$. Make both errors small, and the error of the sum gets small too. For the product, think of a rectangle with the sides $f(x)$ and $g(x)$. Its area is $f(x)\cdot g(x)$. When the sides head for $L$ and $M$, the rectangle heads for the one with the sides $L$ and $M$, and its area for $L\cdot M$. {rect} shows it with $L=3$ and $M=2$.
+
+@fig rect | A rectangle with sides 3 and 2 and area 6, and around it a slightly larger rectangle with sides 3.2 and 2.1. The thin extra strips are shaded; they disappear when the sides close in on 3 and 2.
+
+@anim uc1l5_rect | **Watch it move: the product of two limits.** Two sides close in, and the area follows. | A rectangle with the sides f(x) and g(x) shrinks from 3.9 by 3.1 to 3 by 2; the orange strips vanish and the readout of the area goes to 6
+
+The **power** in the last row may be a whole number, a negative number or a fraction. A fraction means a root: $L^{1/2}=\sqrt L$ and $L^{2/3}=\sqrt[3]{L^2}$. So if $f(x)\to16$, then $\sqrt{f(x)}\to4$, and if $f(x)\to8$, then $(f(x))^{2/3}\to8^{2/3}=(\sqrt[3]8)^2=4$.
 
 Example with $\lim_{x\to a}f(x)=-2$ and $\lim_{x\to a}g(x)=5$:
 
 $$ \lim_{x\to a}\bigl(3f(x)-g(x)\bigr)=3(-2)-5=-11,\qquad \lim_{x\to a}\frac{g(x)}{f(x)}=\frac{5}{-2}=-\frac52
+
+Do one thing at a time: first replace each function by its limit, in parentheses. Then calculate, with multiplication before addition and powers before both.
 
 !! keep the parentheses around a negative limit. | $\lim(g-f)=5-(-2)=7$, not $5-2$. Write $L$ and $M$ in parentheses when you put them in.
 
 ?? With the same limits −2 and 5, find $\lim_{x\to a}\bigl(f(x)\cdot g(x)+4\bigr)$ and $\lim_{x\to a}(f(x))^2$.
 => $(-2)(5)+4=-6$, and $(-2)^2=4$.
 
-## Step 2. Reading the limits from two graphs
+## Step 3. Reading the limits from two graphs
 
 The practice sets show two graphs and ask for the limit of a combination. Use {two} at $x=-1$:
 
@@ -57,27 +78,31 @@ The practice sets show two graphs and ask for the limit of a combination. Use {t
 - From the graph of $g$: the line has height 3 there. So $\lim_{x\to-1}g(x)=3$.
 - $\lim_{x\to-1}\bigl(f(x)-g(x)\bigr)=1-3=-2$ and $\lim_{x\to-1}\frac{f(x)}{g(x)}=\frac13$.
 
-Read limits, not dots. If a graph has a hole at the target, take the height of the hole.
+Read limits, not dots. If a graph has a hole at the target, take the height of the hole. {hole} shows why this matters. At $x=3$ the graph of $p$ has a hole at height 2 and a dot at height 4. So $\lim_{x\to3}5p(x)=5\cdot2=10$. A student who reads the dot gets 20. Both numbers are offered in the practice sets.
+
+@fig hole | The graph of p: a broken line with a hole at (3, 2) and a filled dot at (3, 4). An arrow from both sides leads to the hole. Notes: limit 2, value 4.
 
 ?? Use {two} at $x=3$, where $f$ has height −1 and $g$ has height 5. Find $\lim_{x\to3}\bigl(2f(x)+g(x)\bigr)$.
 => $2(-1)+5=3$.
 
-## Step 3. A quotient with 0 below
+## Step 4. A quotient with 0 below
 
-The quotient rule needs $M\neq0$. At $x=2$ the line of $f$ goes through height 0, and $g$ has height 4.
+The quotient rule needs $M\neq0$. At $x=2$ the line of $f$ goes through height 0, and $g$ has height 4. There are three cases.
 
 - $\lim_{x\to2}\frac{f(x)}{g(x)}=\frac04=0$. Zero on top is fine.
 - $\lim_{x\to2}\frac{g(x)}{f(x)}$: the top heads for 4, the bottom for 0. The quotient is unbounded, so the limit **does not exist**.
 - If top and bottom both head for 0, the rule says nothing. That case, $\frac00$, needs lessons 1.7 and 1.8.
+
+Why is the second case hopeless? Put numbers in. At $x=1.99$ the quotient $\frac{g(x)}{f(x)}$ is $\frac{3.99}{0.01}=399$. At $x=2.01$ it is $\frac{4.01}{-0.01}=-401$. A number near 4 divided by a number near 0 is huge. Note that both single limits exist here, 4 and 0. It is only the division that fails.
 
 @fig zero | Two graphs near x = 2. (a) f(x)/g(x) = (2 − x)/(x + 2): the curve passes through height 0 at x = 2. (b) g(x)/f(x) = (x + 2)/(2 − x): the curve runs up on the left and down on the right of the dashed line x = 2.
 
 ?? As $x\to a$, $f(x)\to 0$ and $g(x)\to -6$. Which of $\frac fg$ and $\frac gf$ has a limit?
 => $\frac fg$ heads for $\frac{0}{-6}=0$. $\frac gf$ is a number near −6 divided by something tiny, so it has no limit.
 
-## Step 4. When the single limits do not exist
+## Step 5. When the single limits do not exist
 
-At $x=1$ neither $f$ nor $g$ has a limit: each one jumps. The rules of Step 1 do not apply. That does **not** mean that the sum has no limit. Look at each side by itself. For one-sided limits the rules work again.
+At $x=1$ neither $f$ nor $g$ has a limit: each one jumps. The rules of Step 2 do not apply. That does **not** mean that the sum has no limit. The rules are silent, and you must look for yourself. Look at each side separately. For one-sided limits the rules work again.
 
 | | $f(x)$ | $g(x)$ | $f+g$ | $f-g$ | $f\cdot g$ | $f/g$ |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -91,12 +116,17 @@ The two jumps cancel in the sum, and they swap in the product. In the difference
 
 @fig sum | The graph of f + g: height 4 on both sides of x = 1, with a filled dot at (1, 2), because f(1) + g(1) = 1 + 1.
 
-One jump alone cannot be cancelled by a function that has a limit. If $f$ jumps and $g$ does not, then $f+g$ jumps. A product can still survive: if $g(x)\to0$, both sides of $f\cdot g$ head for 0.
+Two patterns are worth remembering.
+
+- **One jump alone cannot be cancelled in a sum.** If $f$ jumps and $g$ has a limit, then $f+g$ jumps too. For example, from the left $2+5$ and from the right $6+5$.
+- **A factor that heads for 0 can save a product.** If $g(x)\to0$, both sides of $f\cdot g$ head for 0, however $f$ jumps, as long as $f$ stays bounded. For example, from the left $2\cdot0$ and from the right $6\cdot0$.
+
+!! “no single limit” is not the answer yet. | When one or both limits are missing, make the small table with left and right for the whole expression. Only when the last two numbers differ, or one is missing, the limit doesn’t exist.
 
 ?? $f$ heads for 2 from the left and 6 from the right, and $g$ heads for 0 from both sides. Which of $f+g$ and $f\cdot g$ has a limit?
 => $f+g$: 2 and 6, no limit. $f\cdot g$: $2\cdot0=0$ and $6\cdot0=0$, so the limit is 0.
 
-## Step 5. A function inside a function
+## Step 6. A function inside a function
 
 For $\lim_{x\to a}h(k(x))$ work from the inside out. First ask what the inside $k(x)$ heads for. Call that number $L$. It becomes the **input** of $h$.
 
@@ -108,6 +138,8 @@ $$ \lim_{x\to a}h(k(x))=h(L)=h\Bigl(\lim_{x\to a}k(x)\Bigr)
 
 In {chain}, as $x\to3$ the inside heads for 2. Now go to the graph of $h$, at the input 2, and read 5. So $\lim_{x\to3}h(k(x))=5$. That $k(3)$ is missing does not matter.
 
+The theorem has **two conditions**, and you check them in this order. First: does the inside have a limit $L$ at $a$? Second: is the outside unbroken at the input $L$? If both answers are yes, the limit is $h(L)$, and you are done in two readings.
+
 !! the output of the inside is the input of the outside. | Do not look at $h$ above $x=3$. The 3 belongs to the first graph only. Cross it out once you have the 2.
 
 @anim uc1l5_chain | **Watch it move: from one graph to the next.** A height on the first graph becomes an input on the second. | On the graph of k the input slides to 3 and the height slides to 2; the height is carried over to the horizontal axis of h, and the height of h slides to 5
@@ -115,27 +147,53 @@ In {chain}, as $x\to3$ the inside heads for 2. Now go to the graph of $h$, at th
 ?? $\lim_{x\to-1}k(x)=4$, and $h$ is a smooth curve with $h(4)=0$ and $h(-1)=9$. Find $\lim_{x\to-1}h(k(x))$.
 => The inside heads for 4, and $h(4)=0$. The limit is 0. The number 9 is a trap.
 
-## Step 6. When the theorem does not apply
+## Step 7. When a condition fails
 
-Two things can go wrong: the inside has no limit, or $h$ is not continuous at $L$. Then the limit may still exist. Take the sides one at a time.
+Two things can go wrong: the inside has no limit, or $h$ is not continuous at $L$. Then you cannot use the theorem. The limit may still exist. Take the sides one at a time, and for each side ask two questions: **where does the inside arrive, and does it arrive from above or from below?** From above means that the outputs of $k$ are a little larger than $L$. As inputs of $h$ they lie to the right of $L$. From below means to the left of $L$.
 
-**The inside jumps.** Suppose $k(x)\to1$ from the left and $k(x)\to3$ from the right, and $h(u)=(u-2)^2$. Then $h(k(x))$ heads for $h(1)=1$ from the left and for $h(3)=1$ from the right. The limit exists and is 1.
+**The inside jumps.** Suppose $k(x)\to1$ from the left and $k(x)\to3$ from the right, and $h(u)=(u-2)^2$. Then $h(k(x))$ heads for $h(1)=1$ from the left and for $h(3)=1$ from the right. The two arrivals are different, but the outside gives both the same height. The limit exists and is 1. With $h(u)=u^2$ the results would be 1 and 9, and there would be no limit.
 
-**The outside jumps.** Suppose $k(x)=2+(x-1)^2$ and $h$ jumps at the input 2: $h\to4$ for inputs below 2 and $h\to7$ for inputs above 2. As $x\to1$, $k(x)$ comes down to 2 **from above on both sides**, because a square is never negative. So only the upper side of $h$ is used, and the limit is 7.
+**The outside jumps.** Suppose $k(x)=2+(x-1)^2$ and $h$ jumps at the input 2: $h\to4$ for inputs below 2 and $h\to7$ for inputs above 2. As $x\to1$, $k(x)$ comes down to 2 **from above on both sides**, because a square is never negative. So only the right side of $h$ is used, and the limit is 7.
 
 @fig above | (a) The inside k(x) = 2 + (x − 1)², a parabola with its lowest point at (1, 2). Red arrows show the heights coming down to 2 from both sides. (b) The outside h, which jumps at input 2 from 4 to 7. A red arrow comes to input 2 from the right only and heads for height 7.
 
-So ask: from which side does the inside come to $L$?
-
 @anim uc1l5_above | **Watch it move: always from above.** $x$ passes to 1 from both sides, and the inside stays above 2. | The point on the parabola slides to (1, 2) from the left and from the right; the matching input of h slides to 2 from the right both times, and h heads for 7
+
+**The inside climbs through the jump.** Take the same $h$, but the inside $k(x)=x+1$ at $x\to1$. Again $k(x)\to2$. This time the inside is below 2 on the left (at $x=0.9$ it is 1.9) and above 2 on the right (at $x=1.1$ it is 2.1). So $h$ is used on both sides of its jump: 4 from the left, 7 from the right. No limit.
+
+**An asymptote.** If the inside runs away without bound at $a$, there is no number to put into $h$. In the practice sets, where $h$ is drawn only for inputs from −4 to 4, the answer is then “doesn’t exist”. If the outside has a vertical asymptote at $L$, the inputs come close to $L$ and the outputs of $h$ run away, so again the limit doesn’t exist.
 
 ?? $k(x)=5-(x-2)^2$. From which side does $k(x)$ come to 5 as $x\to2$? If $h$ heads for 0 from the left of 5 and for 8 from the right of 5, find $\lim_{x\to2}h(k(x))$.
 => $5$ minus a square is below 5, so it comes from the left (from below) on both sides. The limit is 0.
 
-## Step 7. The practice sets
+## Step 8. One table for all combinations
 
-- **Limits of combined functions: sums and differences; products and quotients.** Read both limits at the target. If both exist, calculate. If one jumps, make the small table with left and right from Step 4 before you answer “doesn’t exist”. If the bottom heads for 0 and the top does not, the limit does not exist.
-- **Limits of composite functions.** Inside first. Then use that number as input of the second graph. If the outside jumps there, find out from which side the inside arrives.
+| What you see | What to do |
+| --- | --- |
+| both single limits exist, no division by 0 | use the rules: replace and calculate |
+| quotient, bottom heads for 0, top does not | the limit doesn’t exist |
+| quotient, both head for 0 | algebra first (lessons 1.7 and 1.8) |
+| a single limit is missing | left and right of the whole expression |
+| $h(k(x))$, inside heads for $L$, $h$ unbroken at $L$ | the limit is $h(L)$ |
+| $h(k(x))$, $h$ broken at $L$ or the inside jumps | for each side: where does the inside arrive, from above or from below? |
+| $h(k(x))$ with an asymptote at the place that counts | the limit doesn’t exist |
+
+## Step 9. The practice sets
+
+The sets **Limits of combined functions: sums and differences** and **products and quotients** show two graphs made of straight pieces, on a grid from −4 to 4. The set **Limits of composite functions** shows two graphs as well, with the outside usually drawn first. So look at the names, not at the order of the pictures.
+
+**Three problems like the ones you will meet.** {practice} shows two functions $p$ and $q$. **9a.** Find $\lim_{x\to-2}\bigl(p(x)\cdot q(x)\bigr)$. **9b.** Find $\lim_{x\to2}\bigl(p(x)-q(x)\bigr)$. **9c.** Find $\lim_{x\to-2}p(q(x))$.
+
+@fig practice | Two graphs on a grid from −4 to 4. (a) p: a line falls from (−4, 2) to an open circle at (−2, −2); the next piece starts with a filled dot at (−2, 1), rises to (0, 3), falls through (2, 1) to (4, −1). (b) q: from (−4, 4) down to (−2, 0), up to (0, 2), level to a filled dot at (2, 2), then a new piece from an open circle at (2, −1) up to (4, 1).
+
+9a. At −2 the graph of $p$ jumps: from the left it heads for −2, from the right for 1. The graph of $q$ heads for 0 from both sides. Left side of the product: $(-2)\cdot0=0$. Right side: $1\cdot0=0$. The limit is 0, although $p$ has no limit there.
+
+9b. At 2 the line of $p$ is unbroken: height 1 from both sides. The graph of $q$ jumps: 2 from the left, −1 from the right. Left side of the difference: $1-2=-1$. Right side: $1-(-1)=2$. They differ, so the limit doesn’t exist. One jump alone cannot be cancelled.
+
+9c. Now $q$ is the inside. As $x\to-2$, $q(x)$ heads for 0. Is $p$ unbroken at the input 0? Yes, it has a corner at (0, 3), and a corner is no break. So the limit is $p(0)=3$. Reading $p$ above −2 would be the classic slip.
+
+?? Use {practice}. Find $\lim_{x\to2}\bigl(p(x)\cdot q(x)\bigr)$ and $\lim_{x\to4^-}p(x)+\lim_{x\to4^-}q(x)$.
+=> At 2 the product heads for $1\cdot2=2$ from the left and for $1\cdot(-1)=-1$ from the right, so there is no limit. At 4 from the left $p$ heads for −1 and $q$ for 1, so the sum is 0.
 
 ## Summary
 
@@ -147,6 +205,11 @@ So ask: from which side does the inside come to $L$?
 | one or both single limits missing | left and right of the whole expression |
 | $h(k(x))$, $h$ continuous at $L$ | $h(L)$ |
 | $h(k(x))$ otherwise | follow the inside from each side |
+
+- Limits go along with sums, differences, products, powers, and quotients whose bottom does not head for 0.
+- Read the heights the curves head for, not the dots.
+- A missing single limit is not yet an answer. Check left and right of the whole expression.
+- In $h(k(x))$ the output of the inside becomes the input of the outside. If the outside is broken there, ask whether the inside comes from above or from below.
 
 ## Check yourself
 
@@ -164,40 +227,54 @@ In questions 1 to 4, $\lim_{x\to2}p(x)=-3$ and $\lim_{x\to2}q(x)=6$.
 4. Find $\lim_{x\to2}\frac{p(x)}{q(x)-6}$.
 => The bottom heads for 0 and the top for −3. The limit does not exist.
 
-5. Use {two} at $x=0$, where $f$ has height 2 and $g$ has height 2. Find $\lim_{x\to0}\frac{f(x)}{g(x)}$.
+5. If $\lim_{x\to a}f(x)=27$, find $\lim_{x\to a}(f(x))^{1/3}$, $\lim_{x\to a}(f(x))^{2/3}$ and $\lim_{x\to a}(f(x))^{-1/3}$.
+=> $27^{1/3}=\sqrt[3]{27}=3$. $27^{2/3}=3^2=9$. The minus sign means one divided by: $27^{-1/3}=\frac13$.
+
+6. Use {two} at $x=0$, where $f$ has height 2 and $g$ has height 2. Find $\lim_{x\to0}\frac{f(x)}{g(x)}$.
 => $\frac22=1$.
 
-6. Use {two} at $x=1$. Find $\lim_{x\to1}\bigl(f(x)+g(x)\bigr)$ and $f(1)+g(1)$.
+7. Use {two} at $x=1$. Find $\lim_{x\to1}\bigl(f(x)+g(x)\bigr)$ and $f(1)+g(1)$.
 => The limit is 4 (left $3+1$, right $1+3$). The value is $1+1=2$, from the two filled dots.
 
-7. At $x=0$, $u$ heads for −1 from the left and 1 from the right, and $v$ heads for 1 from the left and −1 from the right. Which of $u+v$, $u-v$, $u\cdot v$, $u/v$ have a limit?
+8. At $x=0$, $u$ heads for −1 from the left and 1 from the right, and $v$ heads for 1 from the left and −1 from the right. Which of $u+v$, $u-v$, $u\cdot v$, $u/v$ have a limit?
 => $u+v$: 0 and 0, limit 0. $u-v$: −2 and 2, none. $u\cdot v$: −1 and −1, limit −1. $u/v$: −1 and −1, limit −1.
 
-8. $\lim_{x\to5}k(x)=-2$ and $h(u)=u^3+1$. Find $\lim_{x\to5}h(k(x))$.
+9. $f$ heads for 3 from both sides at $x=5$, but $f(5)=8$. $g$ is unbroken at 5 with $g(5)=-2$. Find $\lim_{x\to5}\frac{f(x)}{g(x)}$ and the value $\frac{f(5)}{g(5)}$.
+=> The limit uses the height 3: $\frac{3}{-2}=-\frac32$. The value uses the dot 8: $\frac{8}{-2}=-4$. The practice sets offer both.
+
+10. $\lim_{x\to5}k(x)=-2$ and $h(u)=u^3+1$. Find $\lim_{x\to5}h(k(x))$.
 => $h$ is a polynomial, continuous everywhere. $h(-2)=-8+1=-7$.
 
-9. $k$ has a jump at 0: from the left it heads for −4, from the right for 4. $h(u)=|u|$. Does $\lim_{x\to0}h(k(x))$ exist?
+11. $k$ has a jump at 0: from the left it heads for −4, from the right for 4. $h(u)=|u|$. Does $\lim_{x\to0}h(k(x))$ exist?
 => From the left $|-4|=4$, from the right $|4|=4$. Yes, it is 4.
 
-10. $k(x)=x^2$ and $h$ heads for 1 when its input comes to 0 from the left, and for 6 when it comes from the right. Find $\lim_{x\to0}h(k(x))$.
+12. $k(x)=x^2$ and $h$ heads for 1 when its input comes to 0 from the left, and for 6 when it comes from the right. Find $\lim_{x\to0}h(k(x))$.
 => $x^2$ is positive on both sides of 0, so it comes to 0 from the right. The limit is 6.
 
-11. $k(x)=x^3$ with the same $h$ as in question 10. Find $\lim_{x\to0}h(k(x))$.
+13. $k(x)=x^3$ with the same $h$ as in question 12. Find $\lim_{x\to0}h(k(x))$.
 => $x^3$ is negative on the left of 0 and positive on the right. The two sides head for 1 and 6, so there is no limit.
 
-12. Choose all statements that are always true. (a) If $\lim f$ and $\lim g$ exist, then $\lim(f+g)$ exists. (b) If $\lim(f+g)$ exists, then $\lim f$ and $\lim g$ exist. (c) If $\lim f=5$ and $\lim g=0$, then $\lim\frac fg$ does not exist. (d) If $\lim f=0$ and $\lim g=0$, then $\lim\frac fg$ does not exist.
+14. The inside $k(x)$ comes to 1 from below on the left of $x=3$ and from below on the right of $x=3$. The outside has a filled dot at (1, 0), heads for −2 from the left of 1 and for 0 from the right of 1. Find $\lim_{x\to3}h(k(x))$.
+=> From below means inputs a little smaller than 1, so the left side of $h$ counts, on both sides of 3. The limit is −2. The dot at height 0 is not used.
+
+15. Choose all statements that are always true. (a) If $\lim f$ and $\lim g$ exist, then $\lim(f+g)$ exists. (b) If $\lim(f+g)$ exists, then $\lim f$ and $\lim g$ exist. (c) If $\lim f=5$ and $\lim g=0$, then $\lim\frac fg$ does not exist. (d) If $\lim f=0$ and $\lim g=0$, then $\lim\frac fg$ does not exist.
 => (a) and (c). (b) fails for {two} at $x=1$. (d) fails, for example, for $\frac{2x}{x}$ at 0, where the limit is 2.
 
-13. Find the mistake. “$\lim f$ does not exist at 1, so $\lim(f\cdot g)$ cannot exist at 1.”
-=> The product has to be checked on each side. If the left and right products agree, as in Step 4 (3 and 3), the limit exists.
+16. Find the mistake. “$\lim f$ does not exist at 1, so $\lim(f\cdot g)$ cannot exist at 1.”
+=> The product has to be checked on each side. If the left and right products agree, as in Step 5 (3 and 3), the limit exists.
 
-14. Find the mistake. $\lim_{x\to4}k(x)=1$ and a student reads the height of $h$ at 4.
+17. Find the mistake. $\lim_{x\to4}k(x)=1$ and a student reads the height of $h$ at 4.
 => The inside heads for 1, so $h$ must be read at the input 1.
 
-15. In a two-layer model the first layer gives $k(x)\to0.5$ as $x\to2$, and the second layer is the smooth function $h(u)=\frac{1}{1+e^{-4u+2}}$. What does the output head for?
+18. Find the mistake. “$\lim f=6$ and $\lim g=0$, so $\lim\frac fg=\frac60=0$.”
+=> $\frac60$ is not 0. It is $\frac06$ that equals 0. A number near 6 divided by a number near 0 is huge, so the limit doesn’t exist.
+
+19. In a two-layer model the first layer gives $k(x)\to0.5$ as $x\to2$, and the second layer is the smooth function $h(u)=\frac{1}{1+e^{-4u+2}}$. What does the output head for?
 => $h(0.5)=\frac{1}{1+e^{-2+2}}=\frac{1}{1+e^{0}}=\frac12$. Smooth layers pass limits on.
 
-16. **Mixed review (Precalculus, unit 1, lesson 1).** For $p(x)=2x-5$ and $q(x)=x^2$, write $q(p(x))$ without parentheses around the square.
+20. **Mixed review (Precalculus, unit 1, lesson 1).** For $p(x)=2x-5$ and $q(x)=x^2$, write $q(p(x))$ without parentheses around the square.
 => $(2x-5)^2=4x^2-20x+25$. The middle term is $2\cdot2x\cdot(-5)=-20x$.
 
-**Ready for the practice sets?** The exercises are **Limits of combined functions: sums and differences**, **Limits of combined functions: products and quotients** and **Limits of composite functions**. If questions 6, 9 and 10 were clear, go ahead.
+**Ready for the practice sets?** The exercises are **Limits of combined functions: sums and differences**, **Limits of combined functions: products and quotients** and **Limits of composite functions**. If questions 7, 11, 12 and 14 were clear, go ahead.
+
+**Next: lesson 1.6, limits by direct substitution.** There the rules of this lesson let you skip tables and graphs: for most formulas you simply put the number in.

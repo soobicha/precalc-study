@@ -1,11 +1,13 @@
 Calculus 3, unit 2, lesson 8 from scratch: vector derivatives, second pass
-Four articles close this part of the unit: moving points, curvature, the chain rule and tangent arrows on a surface. You know all four. This guide uses them together, on longer examples, and shows a few points where people often go wrong.
+Four articles close this part of the unit: moving points, curvature, the chain rule and tangent arrows on a surface. You know all four topics from the videos. This guide doesn't repeat them. It uses them on longer examples, shows how they belong together, and answers questions that are still open. Why is the curvature $\frac1R$ and not simply $R$? When do you really need the chain rule? What does one walk tell you about a function that nobody knows? And how does a flat square become a doughnut?
 
 The one idea behind the whole lesson: **a derivative of a vector is an arrow that says where the output goes next. Ask of each arrow: where does it start, what does its length mean, and what is it perpendicular to?**
 
-**Where you will use this.** Everything here is a tool for unit 4. There you integrate along curves and over surfaces, and the arrows of this lesson are the measure for “a tiny piece of curve” and “a tiny piece of surface”.
+**Where you will use this.** Everything here is a tool for unit 4. There you integrate along curves and over surfaces, and the arrows of this lesson are the measure for “a tiny piece of a curve” and “a tiny piece of a surface”. Step 9 is also a small model of what happens in machine learning: a function that nobody can write down, and you find out its gradient from a few measurements.
 
-@fig wiggle | The curve (2 sin t, 2t cos(t/3)) with the point at t = 2 and its velocity arrow, up to the left.
+**A good place to stop.** After Step 5. Then you are done with the articles about velocity and curvature. Steps 6 to 9 belong to the article about the chain rule, Steps 10 and 11 to the article about surfaces.
+
+@fig four | Four small pictures, one for each article: a spiral with a velocity arrow, a curve with its best circle, contour lines with a path and two arrows, and a doughnut with two tangent arrows.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -23,129 +25,414 @@ The one idea behind the whole lesson: **a derivative of a vector is an arrow tha
 => (c) $\frac15$. See lesson 2.6.
 => (d) $(-\sin u,\,\cos u,\,0)$. See lesson 2.7.
 
-## Step 1. A velocity with a product rule
+## Step 1. Background: four functions, one question
 
-$\vec s(t)=\left(2\sin t,\;2t\cos\frac t3\right)$. In the second component $t$ appears in both factors. So you need the product rule and the chain rule:
+Each article has its own kind of function. Put them side by side:
 
-$$ \vec s^{\,\prime}(t)=\begin{pmatrix}2\cos t\\2\cos\frac t3-\frac{2t}{3}\sin\frac t3\end{pmatrix}
+| Article | Function | Goes in | Comes out | The derivative is |
+| --- | --- | --- | --- | --- |
+| 1 | $\vec r(t)$ | a time | a place | an arrow: the velocity |
+| 2 | $\vec T(s)$ | a distance along the curve | a direction | an arrow. Its length is the curvature |
+| 3 | $f(\vec v(t))$ | a time | a number | a number |
+| 4 | $\vec v(t,s)$ | two parameters | a place in space | two arrows, one for each parameter |
 
-At $t=2$ the point is at $(1.82,\;3.14)$, and the velocity is $(-0.83,\;0.75)$. So it goes to the left and up. In {wiggle} the arrow says the same.
+The question is the same in all four rows: **I push the input a little. How does the output change, compared with the push?** Two rules follow from that.
 
-**Speed at this moment:** $\sqrt{0.83^2+0.75^2}\approx1.12$.
+- The derivative has as many parts as the **output**. If a place comes out, the change is an arrow.
+- There is one derivative for each letter of the **input**. With two letters you get two partial derivatives.
 
-!! Two pictures, two starting points. | You can draw all velocity arrows from the origin. Then their tips draw a **new** curve, and it has nothing to do with the road. To see the movement, attach each arrow to its point.
+Row 3 is special. Inside, there is a place $\vec v(t)$ in the plane. But from outside you don't see it. A number goes in, a number comes out, so it is an ordinary function of Calculus 1 with an ordinary derivative.
 
-?? $\vec r(t)=(t\sin t,\,t^2)$. Find the velocity at $t=\pi$.
-=> $(\sin t+t\cos t,\,2t)=(-\pi,\,2\pi)$.
+?? $T(x,y,z)$ is the temperature in the air, and $\vec r(t)$ is the way of a balloon. What kind of thing is $\frac{d}{dt}T(\vec r(t))$? One number, an arrow, or several partial derivatives?
+=> One number, in degrees per second. One input, one output. The place in the middle is not visible from outside.
 
-## Step 2. Curvature as a recipe
+## Step 2. Article 1: a velocity with a product rule
 
-The article does it in five steps. Try them with $\vec v(t)=(2\cos t,\,2\sin t,\,t)$ and cover the right side:
+A helicopter looks for a boat. It starts above the last known place and flies in a spiral. After $t$ minutes it is at
+
+$$ \vec r(t)=\left(\frac t2\cos t,\;\frac t2\sin t\right)
+
+in kilometers. In both components $t$ appears in two factors. So each component needs the product rule:
+
+$$ \vec r^{\,\prime}(t)=\begin{pmatrix}\frac12\cos t-\frac t2\sin t\\\frac12\sin t+\frac t2\cos t\end{pmatrix}
+
+At $t=\pi$ the helicopter is at $\left(-\frac{\pi}{2},\,0\right)\approx(-1.57,\,0)$, and its velocity is $\left(-\frac12,\,-\frac{\pi}{2}\right)\approx(-0.5,\,-1.57)$.
+
+**Move the arrow to its place.** If you draw $(-0.5,\,-1.57)$ from the origin, it goes down and a little to the left, and it says nothing about the spiral. Now shift it. Its start goes to the place $(-1.57,\,0)$. An arrow doesn't change when you shift it, because it has only a length and a direction. But now you see its meaning: it touches the curve and shows where the helicopter flies next.
+
+@anim um2l8_shift | **Watch it move: the arrow goes to its place.** | A spiral with a point at t = π. The velocity arrow is first drawn at the origin, then it moves to the point and touches the curve. Then the point flies on with its arrow
+
+**Test it.** 0.1 minutes later the helicopter should be at $(-1.57,\,0)+0.1\cdot(-0.5,\,-1.57)=(-1.62,\,-0.16)$. The formula gives $\vec r(\pi+0.1)=(-1.61,\,-0.16)$. The arrow has told the truth.
+
+**Read the two terms.** The product rule has made two terms in each component. Sort them, and both get a meaning:
+
+$$ \vec r^{\,\prime}(t)=\frac12\begin{pmatrix}\cos t\\\sin t\end{pmatrix}+\frac t2\begin{pmatrix}-\sin t\\\cos t\end{pmatrix}
+
+The first arrow points straight away from the origin. Its length is always $\frac12$: the helicopter gets 0.5 kilometers farther away each minute. The second arrow is perpendicular to it. It goes around the origin, and its length $\frac t2$ grows. The two are the legs of a right triangle, so the speed is
+
+$$ \Vert\vec r^{\,\prime}(t)\Vert=\sqrt{\left(\frac12\right)^2+\left(\frac t2\right)^2}=\frac12\sqrt{1+t^2}
+
+| $t$ | 0 | $\pi$ | $2\pi$ | $4\pi$ |
+| --- | --- | --- | --- | --- |
+| Distance from the origin | 0 | 1.57 | 3.14 | 6.28 |
+| Speed in km per minute | 0.50 | 1.65 | 3.18 | 6.30 |
+
+@fig parts | The spiral with the point at t = 2π plus a little. Its velocity is split into a short arrow outward and a long arrow around the origin.
+
+So this formula makes the helicopter faster and faster, up to 378 kilometers per hour after two turns. A real pilot keeps the speed and turns more slowly farther outside. You found that out with one derivative, without a single test flight.
+
+!! Two pictures, two starting points. | If you draw all velocity arrows from the origin, their tips draw a **new** curve, and it has nothing to do with the way of the helicopter. To see the movement, attach each arrow to its point.
+
+?? $\vec r(t)=(t^2,\,4t)$. Find velocity and speed at $t=\frac32$.
+=> $(2t,\,4)=(3,\,4)$. The speed is 5.
+
+## Step 3. Article 2: why curvature is 1 divided by R
+
+You drive on a road, and at one moment the steering wheel locks. From then on the car drives in a circle. Its radius $R$ is the **radius of curvature** at this place, and $\kappa=\frac1R$ is the curvature. You know that from lesson 2.6. Here are real sizes:
+
+| Road | $R$, about | $\kappa=\frac1R$ per meter |
+| --- | --- | --- |
+| steering wheel turned as far as it goes | 5.5 m | 0.18 |
+| exit of a highway | 60 m | 0.017 |
+| railway line for very fast trains | 4,000 m | 0.00025 |
+| exactly straight | no circle fits | 0 |
+
+Why does everybody use $\frac1R$ and not $R$? There are three good reasons.
+
+1. A sharp bend should have a large number, because it bends much. With $R$ it would be the other way around.
+2. A straight road gets the number 0. With $R$ it would be “infinite”, and you can't calculate with that.
+3. $\kappa$ has a direct meaning: **radians per meter**. With $\kappa=0.18$ the car turns by 0.18 radians on each meter, about 10 degrees. For a whole turn of $2\pi$ it needs $\frac{2\pi}{0.18}\approx35$ meters. That fits: a circle with $R=5.5$ has the circumference $2\pi\cdot5.5\approx35$.
+
+**The circle changes along the road.** In a bend it is small. Where the road gets straighter, it grows. Between a left bend and a right bend something interesting happens: for one moment the road is straight, $\kappa=0$. Before this place the circle lies on one side, after it on the other side.
+
+@fig wave | A wavy road, the curve y = sin x. At the top a circle with radius 1 lies below the road, at the bottom a circle with radius 1 lies above it. In between, at x = π, the road is straight for a moment and has no circle.
+
+!! $\kappa$ is never negative. | It is the length of an arrow. It tells you how much the road bends, but not whether it goes to the left or to the right.
+
+?? A bend has $\kappa=0.02$ per meter. Find its radius. By how many degrees does the direction turn on 10 meters?
+=> $R=50$ meters. $0.02\cdot10=0.2$ radians, that is $0.2\cdot\frac{180}{\pi}\approx11.5$ degrees.
+
+## Step 4. Article 2: the arrow that turns
+
+To measure turning, you need an arrow that shows only the direction. That is the unit tangent vector: velocity divided by its length.
+
+$$ \vec T=\frac{\vec r^{\,\prime}(t)}{\Vert\vec r^{\,\prime}(t)\Vert}
+
+For the helicopter at $t=\pi$: velocity $(-0.5,\,-1.571)$, length 1.648, so $\vec T=(-0.303,\,-0.953)$. Test: $0.303^2+0.953^2=1.00$. The direction is the same, the length is now 1. For a car that drives twice as fast on the same road, $\vec T$ is the same.
+
+**Where does its derivative point?** $\vec T$ can't get longer or shorter. So its tip can only move on a circle with radius 1, and a movement on a circle is perpendicular to the radius. You can also show it with the product rule for dot products. $\vec T\cdot\vec T=1$ at all times. The derivative of a constant is 0:
+
+$$ \vec T^{\,\prime}\cdot\vec T+\vec T\cdot\vec T^{\,\prime}=0\qquad\text{so}\qquad\vec T\cdot\vec T^{\,\prime}=0
+
+This holds for **every** vector function with a constant length, not only for $\vec T$. Remember it. The position on a circle around the origin has a constant length, so there the velocity is perpendicular to the position. In general it isn't.
+
+@fig pull | Left: a curve with the arrow T at three neighboring points. Right: the same arrows from one point, with their tips on a circle of radius 1. A short arrow T′ sits at the tip of T and is perpendicular to it.
+
+Think of $\vec T^{\,\prime}$ as a small hand at the tip of $\vec T$. It pulls to the side, into the bend. A strong pull means a sharp bend.
+
+?? At one moment $\vec T=(0.6,\,0.8)$ and $\vec T^{\,\prime}=(0.4,\,c)$. Find $c$.
+=> $0.6\cdot0.4+0.8\,c=0$, so $c=-0.3$.
+
+## Step 5. Article 2: the recipe in five steps
+
+The article ends with a recipe. Try it with the helix $\vec v(t)=(2\cos t,\,2\sin t,\,t)$ and cover the right side:
 
 | Step | Result |
 | --- | --- |
-| 1. derivative | $(-2\sin t,\,2\cos t,\,1)$ |
-| 2. its length | $\sqrt{4+1}=\sqrt5$ |
-| 3. unit tangent $\vec T$ | $\frac{1}{\sqrt5}(-2\sin t,\,2\cos t,\,1)$ |
-| 4. length of $\vec T^{\,\prime}$ | $\frac{1}{\sqrt5}\Vert(-2\cos t,-2\sin t,0)\Vert=\frac{2}{\sqrt5}$ |
-| 5. divide by the speed | $\kappa=\frac{2/\sqrt5}{\sqrt5}=\frac25$ |
+| 1. Derivative | $(-2\sin t,\,2\cos t,\,1)$ |
+| 2. Its length, the speed | $\sqrt{4\sin^2t+4\cos^2t+1}=\sqrt5$ |
+| 3. Unit tangent $\vec T$ | $\frac{1}{\sqrt5}(-2\sin t,\,2\cos t,\,1)$ |
+| 4. Length of $\vec T^{\,\prime}$ | $\frac{1}{\sqrt5}\Vert(-2\cos t,\,-2\sin t,\,0)\Vert=\frac{2}{\sqrt5}$ |
+| 5. Divide by the speed | $\kappa=\frac{2}{\sqrt5}:\sqrt5=\frac25$ |
 
-**Test with the cross product:** $\vec v^{\,\prime\prime}=(-2\cos t,-2\sin t,0)$. The cross product $\vec v^{\,\prime}\times\vec v^{\,\prime\prime}=(2\sin t,\,-2\cos t,\,4)$ has the length $\sqrt{4+16}=2\sqrt5$. Divide by $(\sqrt5)^3=5\sqrt5$: $\frac25$ again.
+**Why the last division?** After step 4 you know how much the direction turns **per second**: $\frac{2}{\sqrt5}\approx0.89$ radians. But in one second the point moves $\sqrt5\approx2.24$ units along the wire. Curvature wants the turning **per unit of way**: $\frac{0.89}{2.24}=0.4$. In symbols: $\left\Vert\frac{d\vec T}{ds}\right\Vert=\frac{\Vert d\vec T/dt\Vert}{\Vert d\vec v/dt\Vert}$.
 
-?? What is the radius of the best circle for this helix?
-=> $R=\frac1\kappa=\frac52$. It is larger than 2, because the helix also climbs.
+**The result has no $t$.** The curvature is the same everywhere. You could have guessed that before the calculation: a helix looks the same at each place, so the best circles have the same size everywhere. Such a guess is a good test. If a $t$ is left at the end, there is a mistake somewhere.
 
-## Step 3. The chain rule, compared with putting in
+**All helices at once.** Take the radius $a$ and the climb $b$, so $(a\cos t,\,a\sin t,\,bt)$. The same five steps give
 
-$f(x,y)=x^2y$ and $\vec v(t)=(\cos t,\,\sin t)$.
+$$ \kappa=\frac{a}{a^2+b^2}
 
-**Way 1, put in first:** $\cos^2t\sin t$. Product rule: $\cos^3t-2\cos t\sin^2t$.
+For $b=0$ it is a flat circle, and $\kappa=\frac{a}{a^2}=\frac1a$, as it should be. If you pull the spring apart, $b$ grows, and the wire gets straighter:
 
-**Way 2, chain rule:** $\nabla f=(2xy,\,x^2)$, velocity $(-\sin t,\,\cos t)$:
+| Radius 2, climb $b$ | 0 | 1 | 2 | 4 |
+| --- | --- | --- | --- | --- |
+| $\kappa=\frac{2}{4+b^2}$ | 0.5 | 0.4 | 0.25 | 0.1 |
+| $R=\frac1\kappa$ | 2 | 2.5 | 4 | 10 |
 
-$$ 2\cos t\sin t\cdot(-\sin t)+\cos^2t\cdot\cos t=\cos^3t-2\cos t\sin^2t
+@anim um2l8_spring | **Watch it move: pull the spring.** | A spring with radius 2 is pulled apart. With the climb b from 0 to 4 the curvature falls from 0.5 to 0.1
 
-The two terms of the product rule are the two terms of the chain rule. **The product rule is a chain rule** for $f(u,v)=uv$: $\nabla f=(v,u)$, so $(uv)'=v\,u'+u\,v'$.
+**A helix that you carry in every cell.** One strand of DNA is a helix with a radius of about 1 nanometer. It climbs about 3.4 nanometers in each turn. One turn is $2\pi$, so $b=\frac{3.4}{2\pi}\approx0.54$. That gives $\kappa=\frac{1}{1+0.54^2}\approx0.77$ per nanometer and $R\approx1.3$ nanometers.
 
-@anim um2l8_two | **Watch it move: two influences.** | A point runs around the unit circle over the function x²y. Two bars show the influence through x and the influence through y, a third bar their sum
+?? A spiral staircase has the radius 1 and $b=\frac12$. Find $\kappa$ and $R$ of the handrail.
+=> $\kappa=\frac{1}{1+\frac14}=0.8$ and $R=1.25$. That is a little more than the radius of the staircase, because the handrail also climbs.
 
-?? Get the quotient rule in the same way: $f(u,v)=\frac uv$. Find $\nabla f$ and the derivative of $\frac{u(t)}{v(t)}$.
-=> $\nabla f=\left(\frac1v,\,-\frac{u}{v^2}\right)$. So $\frac{u'}{v}-\frac{u\,v'}{v^2}=\frac{u'v-uv'}{v^2}$.
+## Step 6. Article 3: two machines in a row
 
-## Step 4. A path without change
+The third article wants to make the chain rule **feel** right. It starts with one variable. A function $g$ takes a number $t$ and moves it to another place on the number line. Then $f$ takes this place and moves it once more:
 
-A thermometer moves on the path $x=30\cos2t$, $y=40\sin3t$, and the temperature on it never changes. What do you know about $T$? The chain rule gives
+$$ t\;\longrightarrow\;g(t)\;\longrightarrow\;f(g(t))
 
-$$ 0=\frac{dT}{dt}=-60\sin(2t)\,\frac{\partial T}{\partial x}+120\cos(3t)\,\frac{\partial T}{\partial y}
+Take $g(t)=3t-1$ and $f(u)=u^2$, and start at $t=1$. Then $g=2$ and $f=4$. Now push $t$ by 0.01 and follow the push:
 
-You **don't** know that both partial derivatives are zero. The two influences may cancel. At $t=0$ the velocity is $(0,120)$, and there you know: $\frac{\partial T}{\partial y}=0$. In $x$-direction the temperature may still change.
+| | At the start | After the push | Change |
+| --- | --- | --- | --- |
+| $t$ | 1 | 1.01 | 0.01 |
+| $g(t)=3t-1$ | 2 | 2.03 | 0.03, that is **3** times the push |
+| $f=g^2$ | 4 | 4.1209 | 0.1209, about **4** times 0.03 |
 
-@fig cancel | A contour line through a point. The velocity runs along it, the gradient is perpendicular to it.
+The first machine makes small changes 3 times as long, $\frac{dg}{dt}=3$. The second one makes them 4 times as long, $\frac{df}{dg}=2g=4$. Together: 12 times. **Rates of machines in a row are multiplied.**
 
-?? A path has the velocity $(2,-1)$ at a point, and $f$ doesn't change there. $f_x=3$. Find $f_y$.
-=> $2\cdot3-f_y=0$, so $f_y=6$.
+With letters: the change of $g$ is $k\approx g'(t)\cdot h$. The change of $f$ is about $f'(g)\cdot k$. Put the first into the second, $f'(g)\cdot g'(t)\cdot h$, and divide by $h$. The smaller $h$ is, the smaller the error. That is the whole proof idea.
 
-## Step 5. Tangent arrows on the doughnut
+**Now with a place in the middle.** The first machine is a path $\vec v$. It moves a number $t$ to a place in the plane. The second machine $f$ takes the place and gives a number. Everything has a partner:
 
-$\vec v(t,s)=\left((3+\cos s)\cos t,\,(3+\cos s)\sin t,\,\sin s\right)$ at $t=\frac{\pi}{2}$, $s=\frac{\pi}{2}$. The point is $(0,3,1)$, on top of the tube.
+| | One variable | With a place in the middle |
+| --- | --- | --- |
+| First machine | $g(t)$ | $\vec v(t)$ |
+| Its derivative | $\frac{dg}{dt}$, a number | $\vec v^{\,\prime}(t)$, the velocity |
+| Second machine | $f(g)$ | $f(x,y)$ |
+| Its derivative | $\frac{df}{dg}$, a number | $\nabla f$, the gradient |
+| Together | product $f'(g)\cdot g'(t)$ | dot product $\nabla f(\vec v(t))\cdot\vec v^{\,\prime}(t)$ |
 
-$$ \frac{\partial\vec v}{\partial t}=\begin{pmatrix}-(3+\cos s)\sin t\\(3+\cos s)\cos t\\0\end{pmatrix}=\begin{pmatrix}-3\\0\\0\end{pmatrix}\qquad\frac{\partial\vec v}{\partial s}=\begin{pmatrix}-\sin s\cos t\\-\sin s\sin t\\\cos s\end{pmatrix}=\begin{pmatrix}0\\-1\\0\end{pmatrix}
+@fig row | Top row: a number line for t, a number line for g and a number line for f, with a small push that is stretched by 3 and then by 4. Bottom row: a number line for t, a plane with a path and a small step along it, and a number line for f.
 
-@fig torus | The torus with the point (0, 3, 1) on top. The long red arrow (−3, 0, 0) runs around the ring, the short green arrow (0, −1, 0) runs across the tube.
+The velocity is a vector in the input space of $f$. So $\nabla f\cdot\vec v^{\,\prime}$ is also a directional derivative, taken along the velocity. You know that from lesson 2.5: the change of $f$ depends only on the place where you are and on the velocity that you have there.
 
-**Read it.** $t$ carries you around the ring, along a circle with radius 3. So the arrow has length 3. $s$ carries you around the tube, a circle with radius 1, so it has length 1. The two are perpendicular. Their cross product, $(-3,0,0)\times(0,-1,0)=(0,0,3)$, points straight up, away from the surface. You will need exactly this in unit 4: its length 3 says how much a small rectangle in $(t,s)$ is enlarged on the surface.
+?? The first machine makes small changes 5 times as long. The second one has the derivative $-2$ at this place. What does the row do with a small push?
+=> It multiplies it by $-10$. The change is ten times as long and goes in the opposite direction.
 
-?? At which points of the doughnut is $\frac{\partial\vec v}{\partial t}$ shortest? How long is it there?
-=> Where $3+\cos s$ is smallest: $s=\pi$, the inner rim. Length 2.
+## Step 7. Article 3: with and without the chain rule
+
+Take $f(x,y)=xy+y^2$ and walk around the unit circle, $x=\cos t$, $y=\sin t$.
+
+**Without the new rule.** Put the path in: $h(t)=\cos t\sin t+\sin^2t$. Now it is Calculus 1:
+
+$$ h'(t)=-\sin^2t+\cos^2t+2\sin t\cos t
+
+**With the new rule.** $\nabla f=(y,\;x+2y)$, and the velocity is $(-\sin t,\,\cos t)$:
+
+$$ h'(t)=\underbrace{y\cdot(-\sin t)}_{\text{through }x}+\underbrace{(x+2y)\cdot\cos t}_{\text{through }y}=-\sin^2t+\cos^2t+2\sin t\cos t
+
+The same, as it must be. The second way shows more. You see the two influences separately:
+
+| $t$ | 0° | 22.5° | 45° | 67.5° | 90° |
+| --- | --- | --- | --- | --- | --- |
+| through $x$ | 0 | $-0.15$ | $-0.50$ | $-0.85$ | $-1$ |
+| through $y$ | 1 | 1.56 | 1.50 | 0.85 | 0 |
+| sum $h'(t)$ | 1 | 1.41 | 1 | 0 | $-1$ |
+
+On this quarter of the circle the influence of $x$ is negative and that of $y$ is positive. At 67.5° they cancel exactly. There $f$ has its largest value on the circle, about 1.21. The contour map shows why: at this place the circle touches a contour line. For one moment you walk along the line, and $f$ doesn't change. Lesson 3.5 makes a whole method out of this picture.
+
+@fig touch | Contour lines of xy + y² and the unit circle. At 67.5 degrees the circle touches the contour line with the value 1.21. The gradient there is perpendicular to both.
+
+@anim um2l8_two | **Watch it move: two influences.** | A point runs around the unit circle over the function xy + y². Two bars show the influence through x and the influence through y, a third bar shows their sum. The sum is zero at 67.5 degrees
+
+**So why do you need the rule?** For a small task with two formulas you don't. Putting in first is often just as fast, and the article admits it. You need the rule in three situations:
+
+- You don't have a formula for $f$, only its gradient at a place. Then you can't put anything in. That is Step 9.
+- You want to say something about **all** paths at once. For example: “On a contour line, the gradient is perpendicular to the way.”
+- There are thousands of variables. Training a network means exactly that: nobody puts everything into one formula.
+
+?? $f(x,y)=x+y^2$, $x=t^2$, $y=\cos t$. Find $\frac{d}{dt}f$ with the rule, and name the two influences.
+=> Through $x$: $1\cdot2t$. Through $y$: $2y\cdot(-\sin t)=-2\cos t\sin t$. Sum: $2t-2\sin t\cos t$.
+
+## Step 8. Old rules are chain rules
+
+This isn't in the article, but it shows how strong the rule is. Take $f(u,v)=u\cdot v$, and let $u$ and $v$ depend on $t$. The gradient is $\nabla f=(v,\,u)$. So
+
+$$ (u\cdot v)'=v\cdot u'+u\cdot v'
+
+That is the **product rule** of Calculus 1. It has two terms because there are two ways from $t$ to the result. Other rules come out in the same way:
+
+| $f(u,v)$ | $\nabla f$ | The rule |
+| --- | --- | --- |
+| $u\cdot v$ | $(v,\,u)$ | $u'v+uv'$ |
+| $\frac uv$ | $\left(\frac1v,\,-\frac{u}{v^2}\right)$ | $\frac{u'}{v}-\frac{u\,v'}{v^2}=\frac{u'v-uv'}{v^2}$ |
+| $\sqrt{u^2+v^2}$ | $\frac{(u,\,v)}{\sqrt{u^2+v^2}}$ | $\frac{u\,u'+v\,v'}{\sqrt{u^2+v^2}}$: how fast the distance from the origin changes |
+| $u^v$ | $(v\,u^{v-1},\;u^v\ln u)$ | $v\,u^{v-1}\,u'+u^v\ln u\cdot v'$ |
+
+**Example for the last row.** What is the derivative of $t^t$ for $t>0$? The rule for powers doesn't fit, because the exponent isn't constant. The rule for $a^t$ doesn't fit either, because the base isn't constant. Here $u=v=t$ and $u'=v'=1$, so you simply add both influences:
+
+$$ t\cdot t^{t-1}+t^t\ln t=t^t(1+\ln t)
+
+The first term is “only the base changes”, the second one is “only the exponent changes”.
+
+**Example for the third row.** The helicopter of Step 2: $u=\frac t2\cos t$, $v=\frac t2\sin t$. Its distance from the start is $\frac t2$, so the result must be $\frac12$. That was the arrow outward.
+
+?? A ship is at $(3,4)$, and the harbor is at the origin. The velocity of the ship is $(-1,2)$. How fast does its distance to the harbor change?
+=> $\frac{3\cdot(-1)+4\cdot2}{5}=\frac55=1$. It moves away with 1 unit per second, although its $x$ gets smaller.
+
+## Step 9. Article 3: a function that nobody knows
+
+Now the most interesting use. You walk with a thermometer through a field. There is some temperature $T(x,y)$ at each place, but nobody has a formula for it. Your way is a figure eight:
+
+$$ x(t)=20\cos t\qquad\qquad y(t)=10\sin2t
+
+While you walk, the thermometer **never changes**. What do you know about $T$? Without the chain rule, nothing. With it:
+
+$$ 0=\frac{dT}{dt}=\frac{\partial T}{\partial x}\cdot(-20\sin t)+\frac{\partial T}{\partial y}\cdot20\cos2t
+
+Both partial derivatives are taken at the place where you are at the time $t$.
+
+!! You do **not** know that both partial derivatives are zero. | Only the sum is zero. The two influences can cancel. In other words, $\nabla T$ is perpendicular to your velocity, and your way is a piece of a contour line.
+
+**Go through some places:**
+
+| $t$ | Place | Velocity | What you learn |
+| --- | --- | --- | --- |
+| 0 | $(20,\,0)$ | $(0,\,20)$ | $\frac{\partial T}{\partial y}=0$. About $\frac{\partial T}{\partial x}$ you know nothing |
+| $\frac{\pi}{4}$ | $(14.1,\,10)$ | $(-14.1,\,0)$ | $\frac{\partial T}{\partial x}=0$. About $\frac{\partial T}{\partial y}$ you know nothing |
+| $\frac{\pi}{2}$ | $(0,\,0)$ | $(-20,\,-20)$ | $\frac{\partial T}{\partial x}+\frac{\partial T}{\partial y}=0$ |
+| $\frac{3\pi}{2}$ | $(0,\,0)$ again | $(20,\,-20)$ | $\frac{\partial T}{\partial x}-\frac{\partial T}{\partial y}=0$ |
+
+@fig eight | The path in the shape of a figure eight with velocity arrows at four times. At the right end the velocity goes up, at the top to the left. In the center the path crosses itself, with two different velocities.
+
+Look at the center. You come through it **twice**, in two different directions. So you have two equations for two unknowns. Add them: $2\frac{\partial T}{\partial x}=0$. Then $\frac{\partial T}{\partial y}=0$, too. At this one place you know the whole gradient, and it is $\vec0$.
+
+**The general lesson.** One walk through a place gives you one number: the change in this direction. Two walks in different directions give you the whole gradient. It works with every pair of measurements, not only with zeros.
+
+**Example.** You go through a place with the velocity $(3,1)$, and the value rises by 5 per second. The second time you have the velocity $(1,-1)$, and it falls by 1 per second. Call the gradient $(a,b)$:
+
+$$ 3a+b=5\qquad\qquad a-b=-1
+
+Add both: $4a=4$, so $a=1$ and $b=2$. The gradient is $(1,2)$. You found the steepest direction of a function without ever seeing its formula.
+
+?? You go through a place with the velocity $(1,0)$, and the value rises by 3 per second. With the velocity $(1,1)$ it rises by 5 per second. Find the gradient.
+=> $a=3$ and $a+b=5$, so $(3,2)$.
+
+## Step 10. Article 4: a square becomes a doughnut
+
+The last article looks at one surface very closely. Here is a doughnut with the radii 5 and 2, as in lesson 1.4:
+
+$$ \vec v(t,s)=\begin{pmatrix}(5+2\cos s)\cos t\\(5+2\cos s)\sin t\\2\sin s\end{pmatrix}\qquad0\le t\le2\pi,\quad0\le s\le2\pi
+
+All pairs $(t,s)$ together are a **square** with the side $2\pi$. The function takes each point of the square and puts it somewhere in space. Try some points:
+
+| $(t,s)$ | $\vec v(t,s)$ | Where is it? |
+| --- | --- | --- |
+| $(0,\,0)$ | $(7,0,0)$ | on the outer rim |
+| $\left(0,\,\frac{\pi}{2}\right)$ | $(5,0,2)$ | on top of the tube |
+| $(0,\,\pi)$ | $(3,0,0)$ | on the inner rim, at the hole |
+| $\left(\frac{\pi}{2},\,0\right)$ | $(0,7,0)$ | on the outer rim, a quarter turn farther |
+
+**How to fold it.** Think of a square of rubber. First roll it up, until the lower edge $s=0$ meets the upper edge $s=2\pi$. Now you have a pipe. Then bend the pipe into a ring, until its two ends $t=0$ and $t=2\pi$ meet. That is the doughnut.
+
+@anim um2l8_roll | **Watch it move: from the square to the doughnut.** | A flat square is rolled into a pipe, and the pipe is bent into a ring. A red line with constant s becomes a large circle, a green line with constant t becomes a small circle
+
+You know such a world from old computer games: who leaves the screen on the right comes back on the left, and who leaves it at the top comes back at the bottom. The world of such a game is a doughnut.
+
+**Lines become circles.** A horizontal line in the square has a constant $s$. Only $t$ changes, and you go the long way around the ring. A vertical line has a constant $t$. Only $s$ changes, and you go around the tube.
+
+?? Where does the point $(t,s)=(\pi,0)$ of the square land?
+=> $(7\cos\pi,\,7\sin\pi,\,0)=(-7,0,0)$, on the outer rim, opposite the start.
+
+## Step 11. Article 4: two arrows on the doughnut
+
+Take the derivative of each component, once with frozen $s$ and once with frozen $t$:
+
+$$ \frac{\partial\vec v}{\partial t}=\begin{pmatrix}-(5+2\cos s)\sin t\\(5+2\cos s)\cos t\\0\end{pmatrix}\qquad\frac{\partial\vec v}{\partial s}=\begin{pmatrix}-2\sin s\cos t\\-2\sin s\sin t\\2\cos s\end{pmatrix}
+
+Put in a place: $t=\frac{\pi}{2}$ and $s=\frac{\pi}{3}$. Then $5+2\cos s=6$ and $\sin s=\frac{\sqrt3}{2}$:
+
+| | Exact | Decimal | Length |
+| --- | --- | --- | --- |
+| point | $(0,\;6,\;\sqrt3)$ | $(0,\;6,\;1.73)$ | |
+| $\frac{\partial\vec v}{\partial t}$ | $(-6,\;0,\;0)$ | | 6 |
+| $\frac{\partial\vec v}{\partial s}$ | $(0,\;-\sqrt3,\;1)$ | $(0,\;-1.73,\;1)$ | $\sqrt{3+1}=2$ |
+
+@fig torus | Left: the square with the coordinates t and s, a red horizontal line and a green vertical line that cross at one point, each with a small arrow. Right: the doughnut with a red circle around the ring, a green circle around the tube and the two tangent arrows at the same point.
+
+**Read the arrows.** In the square you push the point a little to the right. On the doughnut this push becomes a step along the red circle. For $h=0.1$ the step is about $0.1\cdot(-6,0,0)=(-0.6,\,0,\,0)$. The arrow $\frac{\partial\vec v}{\partial t}$ is the **velocity** of a point that runs along the red circle while $t$ grows by 1 each second. The circle has the radius 6, so the length is 6. The green circle has the radius 2, so the length of the other arrow is 2.
+
+**Why is the third part 0?** Not because the point has the height 0. It has the height 1.73. The third part is 0 because the height **doesn't change** on the red circle. A derivative never says how large something is. It says how fast it changes.
+
+**The same push, different steps.** The length of $\frac{\partial\vec v}{\partial t}$ is $5+2\cos s$. On the outer rim it is 7, on top 5 and on the inner rim only 3. It is like a running track: on the outer lane the same turn is a longer way.
+
+**What are they perpendicular to?** To each other: $(-6,0,0)\cdot(0,-\sqrt3,1)=0$. And their cross product is perpendicular to the surface:
+
+$$ \begin{pmatrix}-6\\0\\0\end{pmatrix}\times\begin{pmatrix}0\\-\sqrt3\\1\end{pmatrix}=\begin{pmatrix}0\\6\\6\sqrt3\end{pmatrix}
+
+It points outward and up, away from the tube. Its length is $\sqrt{36+108}=12$, that is $6\cdot2$. Here is what this number says: a tiny square with the side 0.1 in $(t,s)$ has the area 0.01. On the doughnut it becomes a patch of about $0.6\cdot0.2=0.12$. That is 12 times as large. You will need exactly this number in unit 4 to find the area of a surface.
+
+?? At which places of the doughnut does $\frac{\partial\vec v}{\partial s}$ point straight up?
+=> Where $\sin s=0$ and $\cos s>0$, so $s=0$. That is the outer rim, and the arrow is $(0,0,2)$.
 
 ## Summary
 
-| Arrow | Starts at | Length means |
-| --- | --- | --- |
-| velocity $\vec r^{\,\prime}$ | the point on the curve | speed |
-| unit tangent $\vec T$ | the point on the curve | always 1 |
-| $\frac{\partial\vec v}{\partial t}$ | the point on the surface | how fast the point moves when $t$ grows |
-| cross product of two tangent arrows | the point on the surface | how much area is enlarged |
+| Arrow | Starts at | Its length means | Perpendicular to |
+| --- | --- | --- | --- |
+| velocity $\vec r^{\,\prime}$ | the point on the curve | the speed | nothing special. Only on a circle: to the radius |
+| unit tangent $\vec T$ | the point on the curve | always 1 | $\vec T^{\,\prime}$ |
+| $\frac{d\vec T}{ds}$ | the tip of $\vec T$ | the curvature $\kappa$ | $\vec T$ |
+| gradient $\nabla f$ | the point in the plane | the steepest slope | the contour line |
+| $\frac{\partial\vec v}{\partial t}$ | the point on the surface | how fast the point moves when $t$ grows | on the doughnut: to the other arrow |
+| cross product of both | the point on the surface | how much area is enlarged | the surface |
+
+- $\kappa=\frac1R$, in radians per meter. For a helix with radius $a$ and climb $b$: $\kappa=\frac{a}{a^2+b^2}$.
+- Machines in a row: multiply the rates. With a place in the middle: dot product.
+- One walk gives the change in one direction. Two directions give the whole gradient.
 
 ## Check yourself
 
 1. $\vec r(t)=(t\,e^t,\,\sin4t)$. Find the velocity at $t=0$.
 => $(e^t+t\,e^t,\,4\cos4t)=(1,4)$.
 
-2. $\vec s(t)=\left(2\sin t,\,2t\cos\frac t3\right)$. Find the velocity at $t=0$.
-=> $(2,\,2)$.
+2. $\vec s(t)=\left(3\cos t,\;t\sin\frac t2\right)$. Find $\vec s^{\,\prime}(t)$.
+=> $\left(-3\sin t,\;\sin\frac t2+\frac t2\cos\frac t2\right)$. The second component needs the product rule and the chain rule.
 
-3. Which statement is wrong? (a) $\vec r(t)$ and $\vec r^{\,\prime}(t)$ can have different directions. (b) $\vec r^{\,\prime}(t)$ is always perpendicular to $\vec r(t)$. (c) $\Vert\vec r^{\,\prime}\Vert$ is the speed.
-=> (b). It is true for circles around the origin, not in general.
+3. $\vec r(t)=(t^3,\,6t)$. Find the speed at $t=2$, once exactly and once as a decimal.
+=> $(3t^2,\,6)=(12,\,6)$. The speed is $\sqrt{144+36}=\sqrt{180}\approx13.4$. Don't forget the root: 180 is the square of the speed.
 
-4. Find $\kappa$ for $\vec v(t)=(\cos t,\,\sin t,\,2t)$.
-=> Speed $\sqrt5$, $\Vert\vec T^{\,\prime}\Vert=\frac{1}{\sqrt5}$, $\kappa=\frac15$.
+4. Which statement is wrong? (a) $\vec r(t)$ and $\vec r^{\,\prime}(t)$ can have different directions. (b) $\vec r^{\,\prime}(t)$ is always perpendicular to $\vec r(t)$. (c) $\Vert\vec r^{\,\prime}\Vert$ is the speed.
+=> (b). It is true if the distance from the origin is constant, not in general.
 
-5. $f(x,y)=xy^2$, $\vec v(t)=(t,\,\cos t)$. Find $\frac{d}{dt}f(\vec v(t))$.
-=> $(y^2,2xy)\cdot(1,-\sin t)=\cos^2t-2t\cos t\sin t$.
+5. Find the unit vector in the direction of $(5,\,12)$.
+=> The length is 13, so $\left(\frac{5}{13},\,\frac{12}{13}\right)$.
 
-6. Use $f(u,v)=u^v$ to find the derivative of $t^t$, $t>0$.
-=> $\nabla f=(v\,u^{v-1},\,u^v\ln u)$, $u'=v'=1$. So $t\cdot t^{t-1}+t^t\ln t=t^t(1+\ln t)$.
+6. Find $\kappa$ for $\vec v(t)=(\cos t,\,\sin t,\,2t)$ with the five steps.
+=> Speed $\sqrt5$, $\Vert\vec T^{\,\prime}\Vert=\frac{1}{\sqrt5}$, $\kappa=\frac15$. The formula says the same: $\frac{1}{1+4}$.
 
-7. On a path $f$ is constant. The gradient at a point is $(4,-1)$ and the velocity is $(1,k)$. Find $k$.
-=> $4-k=0$, $k=4$.
+7. A road is almost straight. Which are true? Choose all. (a) $\kappa$ is close to 0. (b) $R$ is close to 0. (c) $R$ is very large. (d) $\vec T$ hardly turns.
+=> (a), (c) and (d).
 
-8. $\vec v(t,s)=(t\cos s,\,t\sin s,\,t^2)$, a bowl. Find both tangent arrows at $t=1$, $s=0$.
-=> $\frac{\partial\vec v}{\partial t}=(\cos s,\sin s,2t)=(1,0,2)$, $\frac{\partial\vec v}{\partial s}=(-t\sin s,t\cos s,0)=(0,1,0)$.
+8. A race track has a bend with $\kappa=0.01$ per meter. How long is the bend if the direction turns by a right angle?
+=> $\frac{\pi}{2}:0.01\approx157$ meters.
 
-9. Find the cross product of the two arrows in question 8, and test it.
-=> $(1,0,2)\times(0,1,0)=(0\cdot0-2\cdot1,\;2\cdot0-1\cdot0,\;1)=(-2,0,1)$. Dot products: $-2+2=0$ and 0.
+9. $g(t)=t^2$ and $f(u)=5u$. By what factor is a small push at $t=3$ enlarged in total?
+=> $\frac{dg}{dt}=6$ and $\frac{df}{du}=5$, so 30.
 
-10. Why is the third component of $\frac{\partial\vec v}{\partial t}$ zero on the doughnut?
-=> The height is $\sin s$. It doesn't depend on $t$.
+10. $f(x,y)=xy^2$, $\vec v(t)=(t,\,\cos t)$. Find $\frac{d}{dt}f(\vec v(t))$.
+=> $(y^2,\,2xy)\cdot(1,\,-\sin t)=\cos^2t-2t\cos t\sin t$.
 
-11. Find the mistake. “$T$ doesn't change along my path, so $\nabla T=\vec0$.”
-=> Only $\nabla T\cdot\vec v=0$. The gradient can be perpendicular to the path.
+11. Use $f(u,v)=\frac uv$ to find the derivative of $\frac{t^2}{e^t}$.
+=> $\frac1v\cdot2t-\frac{u}{v^2}\cdot e^t=\frac{2t}{e^t}-\frac{t^2}{e^t}=\frac{2t-t^2}{e^t}$.
 
-12. $\vec r(t)=(2\cos t,\,2\sin t)$ and $f(x,y)=x$. Where on the circle does $f$ grow fastest with $t$?
-=> $h'=-2\sin t$, largest at $t=\frac{3\pi}{2}$, at the bottom point $(0,-2)$. There the movement goes straight to the right.
+12. On a path $f$ is constant. The gradient at a point is $(4,-1)$, and the velocity is $(1,k)$. Find $k$.
+=> $4-k=0$, so $k=4$.
 
-13. **Mixed review (Calculus 1, unit 2, lesson 11).** Find the derivative of $\frac{\sin t}{t}$.
+13. The temperature doesn't change on your way $x=3\sin t$, $y=t^2$. Which equation do you know for $T$?
+=> $0=3\cos t\cdot\frac{\partial T}{\partial x}+2t\cdot\frac{\partial T}{\partial y}$, with the partial derivatives at $(3\sin t,\,t^2)$.
+
+14. Find the mistake. “$T$ doesn't change along my path, so $\nabla T=\vec0$.”
+=> Only $\nabla T\cdot\vec v^{\,\prime}=0$. The gradient can be perpendicular to the path.
+
+15. With the velocity $(2,0)$ a value rises by 8 per second, with $(0,-1)$ it rises by 3. Find the gradient.
+=> $2a=8$ and $-b=3$, so $(4,-3)$.
+
+16. $\vec v(t,s)=(t\cos s,\,t\sin s,\,t^2)$ is a bowl. Find both tangent arrows at $t=1$, $s=0$.
+=> $\frac{\partial\vec v}{\partial t}=(\cos s,\,\sin s,\,2t)=(1,0,2)$ and $\frac{\partial\vec v}{\partial s}=(-t\sin s,\,t\cos s,\,0)=(0,1,0)$.
+
+17. Find the cross product of the two arrows in question 16, and test it.
+=> $(1,0,2)\times(0,1,0)=(0\cdot0-2\cdot1,\;2\cdot0-1\cdot0,\;1\cdot1-0\cdot0)=(-2,0,1)$. The dot products are $-2+2=0$ and 0.
+
+18. Find the mistake. “The third part of $\frac{\partial\vec v}{\partial t}$ is 0, so the point is on the floor.”
+=> 0 means that the height doesn't change when $t$ grows. The height itself can be anything.
+
+19. $\vec r(t)=(2\cos t,\,2\sin t)$ and $f(x,y)=x$. Where on the circle does $f$ grow fastest with $t$?
+=> $h'=-2\sin t$ is largest at $t=\frac{3\pi}{2}$, at the lowest point $(0,-2)$. There the movement goes straight to the right.
+
+20. **Mixed review (Calculus 1, unit 2, lesson 11).** Find the derivative of $\frac{\sin t}{t}$.
 => $\frac{t\cos t-\sin t}{t^2}$.
 
-**Ready for the articles?** Read **Multivariable chain rule, simple version** and **Partial derivatives of parametric surfaces** completely. The curvature article you can use as an exercise: do each step before you open the answer.
+**Ready for the articles?** Read them in this order: **Derivatives of vector-valued functions**, **Curvature**, **Multivariable chain rule, simple version** and **Partial derivatives of parametric surfaces**. Use the curvature article as an exercise: do each step before you open the answer. In the last article compare the pictures with Step 11. The doughnut there has the radii 3 and 1.

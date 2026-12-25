@@ -3,9 +3,9 @@ Substitution gave $\frac00$. That means top and bottom both shrink to 0, and the
 
 The one idea behind the whole lesson: **$\frac00$ at $x=a$ means that top and bottom share something that becomes 0 at $a$. Rewrite until you can cancel it. The new function has the same limit.**
 
-**Where you will use this.** Every derivative starts as a $\frac00$ limit. The algebra of this lesson is exactly the algebra of unit 2.
+**Where you will use this.** Every derivative starts as a $\frac00$ limit: a small change of the output divided by a small change of the input. The algebra of this lesson is exactly the algebra that proves the first derivative rules in unit 2. Physicists and programmers use the same trick with conjugates to avoid subtracting two nearly equal numbers, which costs accuracy on a computer.
 
-{same} shows why cancelling is allowed. $f(x)=\frac{x^2+x-6}{x-2}$ and $g(x)=x+3$ are not the same function: $f$ has a hole at 2. But they agree at every other input, and a limit does not look at 2.
+{same} shows why cancelling is allowed. $f(x)=\frac{x^2+x-6}{x-2}$ and $g(x)=x+3$ are not the same function: $f$ has a hole at 2, because there its bottom is 0. But they agree at every other input: at $x=1$ both give 4, at $x=3$ both give 6. A limit does not look at 2 itself, only at the inputs near 2. So the limit of $f$ is the height at which $g$ fills the hole, $2+3=5$.
 
 @fig same | (a) The graph of f: the line y = x + 3 with an open circle at (2, 5). (b) The graph of g: the same line without a hole. Everywhere else the two graphs are the same.
 
@@ -21,13 +21,13 @@ The one idea behind the whole lesson: **$\frac00$ at $x=a$ means that top and bo
 
 => All four answers, with the place to look if one was hard:
 => (a) $(x-5)(x+2)$, $(x-7)(x+7)$, $2x(x-2)(x+2)$. See Step 1.
-=> (b) $x-9$. The middle terms cancel. See Step 3.
-=> (c) 1, and $2\sin x\cos x$. See Step 5.
-=> (d) No. The 6 on top is a term, not a factor. See Step 1.
+=> (b) $x-9$. The middle terms cancel. See Step 5.
+=> (c) 1, and $2\sin x\cos x$. See Step 7.
+=> (d) No. The 6 on top is a term, not a factor. See Step 2.
 
-## Step 1. Background: factoring, and what may be cancelled
+## Step 1. Background: factoring
 
-Three patterns cover most cases:
+**Factoring** means writing a sum as a product. Three patterns cover most cases:
 
 | Pattern | Example |
 | --- | --- |
@@ -35,14 +35,31 @@ Three patterns cover most cases:
 | difference of squares, $a^2-b^2=(a-b)(a+b)$ | $x^2-4=(x-2)(x+2)$ |
 | two numbers with the right product and sum | $x^2+x-6=(x-2)(x+3)$, since $-2\cdot3=-6$ and $-2+3=1$ |
 
-There is a shortcut in $\frac00$ problems. **If a polynomial is 0 at $x=a$, then $(x-a)$ is one of its factors.** So at $x=2$ you already know one factor of top and bottom: $(x-2)$. You only have to find the other one.
+**Finding the two numbers.** For $x^2+7x+10$ look for two numbers with the product 10 and the sum 7. The pairs with product 10 are $1\cdot10$ and $2\cdot5$. Only 2 and 5 have the sum 7. So $x^2+7x+10=(x+2)(x+5)$. If the last number is negative, the two numbers have different signs. For $x^2-3x-10$ the pair is −5 and 2, because $-5\cdot2=-10$ and $-5+2=-3$.
 
-!! cancel factors, not terms. | A factor multiplies everything on its side of the fraction. In $\frac{(x-2)(x+3)}{x-2}$ you may cancel $(x-2)$. In $\frac{x+6}{6}$ you may not cancel anything.
+**In what order?** Always take out the common factor first, also a power of $x$. For example $x^4+x^3-12x^2=x^2(x^2+x-12)=x^2(x+4)(x-3)$. After that the rest is small enough for the other two patterns.
+
+**A shortcut for this lesson.** If a polynomial is 0 at $x=a$, then $(x-a)$ is one of its factors. So when substitution of $x=2$ gives $\frac00$, you already know one factor of the top and one factor of the bottom: $(x-2)$. You only have to find the other one. For a target such as −3 the factor is $(x-(-3))=(x+3)$.
 
 ?? The top $x^2+3x-28$ is 0 at $x=4$. Factor it.
 => One factor is $(x-4)$. The last terms must multiply to −28: $-4\cdot7$. So $(x-4)(x+7)$. Check the middle: $-4+7=3$.
 
-## Step 2. Tool one: factor and cancel
+## Step 2. Background: what may be cancelled
+
+A fraction does not change when top and bottom are divided by the same number: $\frac{6}{8}=\frac{3\cdot2}{4\cdot2}=\frac34$. The 2 was a **factor** of the whole top and of the whole bottom.
+
+!! cancel factors, not terms. | A factor multiplies everything on its side of the fraction. In $\frac{(x-2)(x+3)}{x-2}$ you may cancel $(x-2)$. In $\frac{x+6}{6}$ you may not cancel anything.
+
+Test it with a number. For $x=12$, $\frac{x+6}{6}=\frac{18}{6}=3$. If you strike out the sixes, you get $x=12$ or $x+1=13$. Both are wrong.
+
+**Opposite factors.** $x-5$ and $5-x$ are opposites: $5-x=-(x-5)$. At $x=7$ they are 2 and −2. So $\frac{5-x}{x-5}=-1$ for every $x$ except 5. Opposite factors cancel to −1, not to 1 and not to 0.
+
+**If everything on top is cancelled, a 1 stays.** $\frac{x-4}{(x-4)(x+1)}=\frac{1}{x+1}$. Many students write $x+1$ here and get the answer upside down.
+
+?? Simplify $\frac{3-x}{x^2-9}$ for $x\ne3$ and $x\neq-3$.
+=> $\frac{-(x-3)}{(x-3)(x+3)}=\frac{-1}{x+3}$. The minus sign comes from the opposite factor, and the 1 stays on top.
+
+## Step 3. Tool one: factor and cancel
 
 $$ \lim_{x\to2}\frac{x^2+x-6}{x^2-2x}
 
@@ -53,33 +70,64 @@ $$ \lim_{x\to2}\frac{x^2+x-6}{x^2-2x}
 
 Keep writing “$\lim_{x\to2}$” in front of every line until the number goes in. After that, no “lim” any more.
 
+**A closer look at “allowed”.** $\frac{(x-2)(x+3)}{x(x-2)}$ and $\frac{x+3}{x}$ are two different functions. The first one has no value at 2, the second has. If you want to write that they are equal, you must add “for $x\neq2$”. The limit does not notice the difference. Here is the rule behind all three tools:
+
+**The rule.** If $f(x)=g(x)$ for all $x$ near $a$ except $a$ itself, and $g$ is continuous at $a$, then $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=g(a)$.
+
+That is what the picture of the closing hole says in words. Fill the hole of $f$, and you have $g$.
+
 Two cases to watch:
 
 $$ \lim_{x\to5}\frac{25-x^2}{x-5}=\lim_{x\to5}\frac{(5-x)(5+x)}{x-5}=\lim_{x\to5}\bigl(-(5+x)\bigr)=-10
 
 Here $5-x=-(x-5)$. The opposite factors cancel to −1, not to 1.
 
-$$ \lim_{x\to0}\frac{x^4-3x^3+2x^2}{5x^2}=\lim_{x\to0}\frac{x^2(x^2-3x+2)}{5x^2}=\frac25
+$$ \lim_{x\to0}\frac{x^4-3x^3+2x^2}{5x^2}=\lim_{x\to0}\frac{x^2(x^2-3x+2)}{5x^2}=\lim_{x\to0}\frac{x^2-3x+2}{5}=\frac25
 
-At $a=0$ the common factor is a power of $x$.
+At $a=0$ the common factor is a power of $x$. Here it is $x^2$.
 
 @anim uc1l7_factor | **Watch it move: the hole closes.** Cancelling replaces the graph with a hole by one without. | The four lines of the calculation appear one after the other; beside them the graph of the fraction with a hole at (2, 2.5), and the hole is filled when (x − 2) is cancelled
 
 ?? Find $\lim_{x\to-3}\frac{x^2+x-6}{x^2+3x}$.
 => $\frac{(x+3)(x-2)}{x(x+3)}=\frac{x-2}{x}$. At −3: $\frac{-5}{-3}=\frac53$.
 
-## Step 3. Background: conjugates
+## Step 4. A longer factoring example
+
+In the practice set most tops have degree 3 or 4. Take
+
+$$ \lim_{x\to-4}\frac{x^3+x^2-12x}{x^2+4x}
+
+- **Substitute:** top $-64+16+48=0$, bottom $16-16=0$. So $\frac00$, and $(x+4)$ is a factor of both.
+- **Common factor first:** $\frac{x(x^2+x-12)}{x(x+4)}$.
+- **Then the two numbers:** $x^2+x-12=(x+4)(x-3)$, because $4\cdot(-3)=-12$ and $4+(-3)=1$.
+- **Cancel** $x$ and $(x+4)$: $\frac{x(x+4)(x-3)}{x(x+4)}=x-3$.
+- **Substitute again:** $-4-3=-7$.
+
+The factor $x$ may be cancelled too, because near −4 the input $x$ is not 0. {cubic} shows the graph: the line $y=x-3$ with two holes, one for each cancelled factor.
+
+@fig cubic | The line y = x − 3 with a hole at (−4, −7) and a hole at (0, −3). The first hole belongs to the cancelled factor x + 4, the second to the cancelled factor x.
+
+**Check with a table.** At $x=-3.99$ the fraction is $-6.99$, at $x=-4.01$ it is $-7.01$. A calculator check costs half a minute and catches most sign errors.
+
+?? Find $\lim_{x\to-2}\frac{6x^2+12x}{x^2-4}$.
+=> Common factor on top: $6x(x+2)$. Below: $(x-2)(x+2)$. Cancel $(x+2)$: $\frac{6x}{x-2}$. At −2: $\frac{-12}{-4}=3$.
+
+## Step 5. Background: conjugates
 
 The **conjugate** of $\sqrt{x+5}-3$ is $\sqrt{x+5}+3$: same terms, opposite sign in the middle. Their product has no root any more, because it is a difference of squares:
 
 $$ (\sqrt{x+5}-3)(\sqrt{x+5}+3)=(x+5)-9=x-4
 
+The middle terms $+3\sqrt{x+5}$ and $-3\sqrt{x+5}$ cancel each other. That is the pattern $(A-b)(A+b)=A^2-b^2$ with $A=\sqrt{x+5}$ and $b=3$. The square of the root is the number under the root, and the square of 3 is 9, not 3.
+
 @fig conj | A square of side √A with a square of side b cut out of its corner. The remaining L shape is cut into two pieces and put together as a rectangle with sides √A − b and √A + b. Its area is A − b².
+
+Only the sign **between** the root and the number changes. The sign under the root stays. The conjugate of $\sqrt{7-x}+2$ is $\sqrt{7-x}-2$.
 
 ?? Multiply $\sqrt{2x+1}+5$ by its conjugate.
 => $(\sqrt{2x+1}+5)(\sqrt{2x+1}-5)=(2x+1)-25=2x-24$.
 
-## Step 4. Tool two: multiply by the conjugate
+## Step 6. Tool two: multiply by the conjugate
 
 $$ \lim_{x\to4}\frac{\sqrt{x+5}-3}{x-4}
 
@@ -87,11 +135,17 @@ Substitution gives $\frac00$. There is nothing to factor, but there is a root mi
 
 $$ \frac{\sqrt{x+5}-3}{x-4}\cdot\frac{\sqrt{x+5}+3}{\sqrt{x+5}+3}=\frac{(x+5)-9}{(x-4)(\sqrt{x+5}+3)}=\frac{x-4}{(x-4)(\sqrt{x+5}+3)}=\frac{1}{\sqrt{x+5}+3}
 
-Now substitute: $\frac{1}{\sqrt9+3}=\frac16$. This is the number that the table in lesson 1.3 found.
+Now substitute: $\frac{1}{\sqrt9+3}=\frac16$. In lesson 1.3 a table for this function closed in on 0.1667. Now you have the exact number.
 
-Do not multiply out the side without the root. Leave it as a product, because $(x-4)$ is about to cancel.
+Three things to watch in this calculation.
 
-The same works when the root is below: 
+- **Multiply top and bottom.** The factor $\frac{\sqrt{x+5}+3}{\sqrt{x+5}+3}$ is 1. If only the top is multiplied, the fraction becomes a different one.
+- **Multiply out only the side with the root.** Leave the other side as a product, because $(x-4)$ is about to cancel.
+- **The 1 on top stays**, as in Step 2.
+
+**With a number in front of $x$.** Take $\lim_{x\to2}\frac{\sqrt{5x-1}-3}{x-2}$. The top becomes $(5x-1)-9=5x-10=5(x-2)$. Take out the 5, and the factor $(x-2)$ appears. What is left is $\frac{5}{\sqrt{5x-1}+3}$, and at 2 that is $\frac{5}{3+3}=\frac56$.
+
+**With the root below.**
 
 $$ \lim_{x\to-2}\frac{x+2}{\sqrt{x+11}-3}=\lim_{x\to-2}\frac{(x+2)(\sqrt{x+11}+3)}{(x+11)-9}=\lim_{x\to-2}(\sqrt{x+11}+3)=6
 
@@ -100,7 +154,7 @@ $$ \lim_{x\to-2}\frac{x+2}{\sqrt{x+11}-3}=\lim_{x\to-2}\frac{(x+2)(\sqrt{x+11}+3
 ?? Find $\lim_{x\to1}\frac{\sqrt{3x+1}-2}{x-1}$.
 => Multiply by $\sqrt{3x+1}+2$. The top becomes $(3x+1)-4=3x-3=3(x-1)$. Cancel $(x-1)$: $\frac{3}{\sqrt{3x+1}+2}$. At 1: $\frac{3}{2+2}=\frac34$.
 
-## Step 5. Tool three: trigonometric identities
+## Step 7. Background: the identities you need
 
 You need these four:
 
@@ -110,6 +164,17 @@ You need these four:
 | difference of squares | $\sin^2x=(1-\cos x)(1+\cos x)$ |
 | $\sin(2x)=2\sin x\cos x$ | replaces the double angle |
 | $\cos(2x)=\cos^2x-\sin^2x$ | $=1-2\sin^2x=2\cos^2x-1$ |
+
+**Why the second row works.** Start with $\sin^2x+\cos^2x=1$, which is the theorem of Pythagoras in the unit circle: the two legs are $\cos x$ and $\sin x$, the hypotenuse is 1. Then $\sin^2x=1-\cos^2x$. That is a difference of squares, $1^2-\cos^2x$, so it factors like $1-c^2=(1-c)(1+c)$.
+
+Note the writing: $\sin^2x$ means $(\sin x)^2$, take the sine first and then square. And $\sin(2x)$ is not $2\sin x$. At $x=\frac\pi2$ the first is $\sin\pi=0$, the second is 2.
+
+@fig identities | A unit circle with a right triangle: horizontal leg cos x, vertical leg sin x, hypotenuse 1. Beside it a small chart: a bottom or top with 1 − cos x calls for sin²x = (1 − cos x)(1 + cos x), one with sin 2x calls for 2 sin x cos x.
+
+?? Factor $1-\sin^2x$ and $1-4\sin^2x$.
+=> $(1-\sin x)(1+\sin x)$. For the second, $4\sin^2x=(2\sin x)^2$, so $1-4\sin^2x=(1-2\sin x)(1+2\sin x)$.
+
+## Step 8. Tool three: trigonometric identities
 
 **Example 1.** $\lim_{x\to0}\frac{\sin^2x}{1-\cos x}$ gives $\frac{0}{0}$. Write the top as $(1-\cos x)(1+\cos x)$ and cancel:
 
@@ -125,12 +190,20 @@ $$ \lim_{x\to\frac\pi4}(\cos x+\sin x)=\frac{\sqrt2}2+\frac{\sqrt2}2=\sqrt2
 
 How to choose the form of $\cos(2x)$: take the one that has the bottom, or a factor of it, inside.
 
+**Example 4, with a root inside.** $\lim_{x\to\frac\pi4}\frac{1-\sqrt2\sin x}{\cos(2x)}$. At $\frac\pi4$ the sine is $\frac{\sqrt2}2$, so the top is $1-\sqrt2\cdot\frac{\sqrt2}{2}=1-1=0$. The bottom is $\cos\frac\pi2=0$. The top contains only 1 and the sine, so take the form with 1 and the sine:
+
+$$ \cos(2x)=1-2\sin^2x=(1-\sqrt2\sin x)(1+\sqrt2\sin x)
+
+because $(\sqrt2\sin x)^2=2\sin^2x$. Cancel, and $\frac{1}{1+\sqrt2\sin x}$ is left. At $\frac\pi4$ it is $\frac{1}{1+1}=\frac12$.
+
 @fig trig | The graph of y = sin²x/(1 − cos x) from −2π to 2π, a wave with a hole at (0, 2) and holes at ±2π. It is the graph of 1 + cos x with points missing.
 
 ?? Find $\lim_{x\to0}\frac{\sin(2x)}{\sin x}$.
 => $\frac{2\sin x\cos x}{\sin x}=2\cos x$, and at 0 that is 2.
 
-## Step 6. After the algebra, three endings again
+**Before you leave a problem, check it.** Put in one number close to the target. For Example 4 take $x=0.78$ (the target $\frac\pi4$ is about 0.7854): the top is $1-1.4142\cdot0.7033=0.00540$, the bottom $\cos1.56=0.01080$, and the quotient is 0.500. That fits the answer $\frac12$. If a check gives something quite different, look at the signs first.
+
+## Step 9. After the algebra, three endings again
 
 After cancelling, substitute again. You can get a number (the limit), or still $\frac00$ (cancel more), or $\frac b0$:
 
@@ -147,11 +220,49 @@ So $\frac00$ can end as 0, as a number, or as no limit. It depends on whether th
 ?? $\lim_{x\to1}\frac{(x-1)^3}{(x-1)^2}$ and $\lim_{x\to1}\frac{(x-1)^2}{(x-1)^3}$: find both.
 => The first is $x-1\to0$. The second is $\frac{1}{x-1}$, which has no limit.
 
-## Step 7. The practice sets
+## Step 10. The same tools with the letter h
+
+In unit 2 the limits look a little different: the target is always 0, and the letter is $h$, a small change of the input. The tools stay the same. Three typical cases:
+
+**A square.** $\lim_{h\to0}\frac{(3+h)^2-9}{h}$. Substitution gives $\frac{9-9}{0}=\frac00$. Multiply out the square, with the middle term $2\cdot3\cdot h$:
+
+$$ \frac{9+6h+h^2-9}{h}=\frac{6h+h^2}{h}=\frac{h(6+h)}{h}=6+h\ \to\ 6
+
+The 9 and the −9 must disappear. If they do not, look for a mistake before you go on. The factor that is cancelled is $h$ itself.
+
+**A root.** $\lim_{h\to0}\frac{\sqrt{9+h}-3}{h}$. Again $\frac00$, and a root minus a number. With the conjugate the top becomes $(9+h)-9=h$, and
+
+$$ \frac{h}{h(\sqrt{9+h}+3)}=\frac{1}{\sqrt{9+h}+3}\ \to\ \frac16
+
+**A fraction in the top.** $\lim_{h\to0}\frac{\frac{1}{2+h}-\frac12}{h}$. First bring the two small fractions together: $\frac{1}{2+h}-\frac12=\frac{2-(2+h)}{2(2+h)}=\frac{-h}{2(2+h)}$. The parentheses around $2+h$ matter: the minus sign belongs to both terms. Dividing by $h$ leaves $\frac{-1}{2(2+h)}$, and at 0 that is $-\frac14$.
+
+@fig slope | The graph of y = x² with the point (3, 9) and a second point (3 + h, (3 + h)²) for h = 1. A line through both points has slope 7; the note says: slope 6 + h, heads for 6 as h goes to 0.
+
+{slope} shows what the first of these limits measures: the steepness of a line through two points of the parabola. When $h$ goes to 0, the second point slides into the first, and the steepness heads for 6. You need not know more about it now.
+
+@anim uc1l7_slope | **Watch it move: the second point slides in.** The slope $6+h$ heads for 6. | The parabola y = x² with a line through (3, 9) and a second point; h shrinks from 2 to 0.05 and the slope readout goes from 8 to 6.05
+
+?? Find $\lim_{h\to0}\frac{(h-5)^2-25}{h}$.
+=> $(h-5)^2=h^2-10h+25$. The 25 disappears: $\frac{h^2-10h}{h}=h-10\to-10$.
+
+## Step 11. Which tool, and the practice sets
+
+@fig tools | A chart. Substitution gives 0/0. Three arrows lead to: polynomials, factor and cancel (x − a); a root plus or minus a number, multiply by the conjugate; sine and cosine, use an identity to find a common factor. All three lead to: substitute again.
 
 - **Limits by factoring:** common factor first, then the known factor $(x-a)$. Write opposite factors as −1.
 - **Limits using conjugates:** multiply top and bottom, multiply out only the side with the root.
 - **Limits using trig identities:** $1-\cos$ calls for $\sin^2$, a double angle calls for the double-angle formulas.
+
+**Three problems like the ones you will meet.** **11a.** $\lim_{x\to3}\frac{x^3-3x^2}{x^2-9}$. **11b.** $\lim_{x\to-3}\frac{x+3}{\sqrt{2x+10}-2}$. **11c.** $\lim_{\theta\to0}\frac{4\sin^2\theta}{1-\cos\theta}$. ($\theta$, “theta”, is just another letter for an angle.)
+
+11a. Substitution: $\frac{27-27}{9-9}=\frac00$. Top: $x^2(x-3)$. Bottom: $(x-3)(x+3)$. Cancel: $\frac{x^2}{x+3}$. At 3: $\frac96=\frac32$. Enter 1.5 or 3/2.
+
+11b. Substitution: $\frac{0}{\sqrt4-2}=\frac00$. Multiply by $\sqrt{2x+10}+2$. Bottom: $(2x+10)-4=2x+6=2(x+3)$. Cancel $(x+3)$, and the 2 stays below: $\frac{\sqrt{2x+10}+2}{2}$. At −3: $\frac{2+2}{2}=2$. Forgetting the 2 below would give 4.
+
+11c. $\sin^2\theta=(1-\cos\theta)(1+\cos\theta)$. Cancel: $4(1+\cos\theta)$. At 0: $4\cdot2=8$.
+
+?? Find $\lim_{x\to2}\frac{x^4-x^3-2x^2}{x^2-2x}$.
+=> Top: $x^2(x^2-x-2)=x^2(x-2)(x+1)$. Bottom: $x(x-2)$. Cancel $x(x-2)$: $x(x+1)$. At 2: 6.
 
 ## Summary
 
@@ -162,7 +273,10 @@ So $\frac00$ can end as 0, as a number, or as no limit. It depends on whether th
 | $1\pm\cos x$ and $\sin^2x$ | Pythagorean identity | $\frac{\sin^2x}{1-\cos x}\to1+\cos x$ |
 | $\sin(2x)$ or $\cos(2x)$ | double-angle identity | $\frac{\sin(2x)}{\cos x}\to2\sin x$ |
 
-First line always: substitute. Last line always: substitute.
+- First line always: substitute. Last line always: substitute.
+- Cancel whole factors only. Opposite factors give −1. If nothing is left on top, write 1.
+- Cancelling changes the function at one point. The limit does not notice.
+- $\frac00$ can end as a number, as 0, or as no limit.
 
 ## Check yourself
 
@@ -181,37 +295,54 @@ First line always: substitute. Last line always: substitute.
 5. Find $\lim_{x\to4}\frac{4-x}{x^2-16}$.
 => $\frac{-(x-4)}{(x-4)(x+4)}=-\frac{1}{x+4}\to-\frac18$.
 
-6. Find $\lim_{x\to9}\frac{\sqrt x-3}{x-9}$.
+6. Find $\lim_{x\to-3}\frac{x^3-9x}{x^2+3x}$. How many holes does the graph have?
+=> $\frac{x(x-3)(x+3)}{x(x+3)}=x-3\to-6$. Two factors were cancelled, $x$ and $x+3$, so there are two holes: at $x=0$ and at $x=-3$.
+
+7. Find $\lim_{x\to9}\frac{\sqrt x-3}{x-9}$.
 => $\frac{x-9}{(x-9)(\sqrt x+3)}=\frac{1}{\sqrt x+3}\to\frac16$.
 
-7. Find $\lim_{x\to-1}\frac{x+1}{\sqrt{x+5}-2}$.
+8. Find $\lim_{x\to-1}\frac{x+1}{\sqrt{x+5}-2}$.
 => Multiply by $\sqrt{x+5}+2$. The bottom becomes $x+5-4=x+1$. What is left is $\sqrt{x+5}+2\to4$.
 
-8. Find $\lim_{x\to2}\frac{\sqrt{4x+1}-3}{x-2}$.
+9. Find $\lim_{x\to2}\frac{\sqrt{4x+1}-3}{x-2}$.
 => The top becomes $4x+1-9=4(x-2)$. $\frac{4}{\sqrt{4x+1}+3}\to\frac46=\frac23$.
 
-9. Find $\lim_{x\to0}\frac{1-\cos x}{3\sin^2x}$.
+10. Find $\lim_{x\to1}\frac{x-1}{\sqrt{6x+3}-3}$.
+=> Multiply by $\sqrt{6x+3}+3$. The bottom becomes $6x+3-9=6(x-1)$. What is left is $\frac{\sqrt{6x+3}+3}{6}\to\frac66=1$.
+
+11. Find $\lim_{x\to0}\frac{1-\cos x}{3\sin^2x}$.
 => $\frac{1-\cos x}{3(1-\cos x)(1+\cos x)}=\frac{1}{3(1+\cos x)}\to\frac16$.
 
-10. Find $\lim_{x\to\frac\pi2}\frac{\cos^2x}{1-\sin x}$.
+12. Find $\lim_{x\to\frac\pi2}\frac{\cos^2x}{1-\sin x}$.
 => $\cos^2x=1-\sin^2x=(1-\sin x)(1+\sin x)$. What is left is $1+\sin x\to2$.
 
-11. Find $\lim_{x\to\pi}\frac{\sin(2x)}{\sin x}$.
+13. Find $\lim_{x\to\pi}\frac{\sin(2x)}{\sin x}$.
 => $2\cos x\to2\cos\pi=-2$.
 
-12. Find $\lim_{h\to0}\frac{(4+h)^2-16}{h}$.
+14. Find $\lim_{x\to-\frac\pi2}\frac{1+\sin x}{\cos^2x}$. (At $-\frac\pi2$ the point of the unit circle is $(0,-1)$.)
+=> Top $1-1=0$, bottom 0. $\cos^2x=(1-\sin x)(1+\sin x)$. What is left is $\frac{1}{1-\sin x}\to\frac{1}{1-(-1)}=\frac12$.
+
+15. Find $\lim_{h\to0}\frac{(4+h)^2-16}{h}$.
 => $\frac{16+8h+h^2-16}{h}=\frac{h(8+h)}{h}=8+h\to8$. This is a derivative in disguise.
 
-13. Choose all limits that exist. (a) $\lim_{x\to1}\frac{x^2-1}{(x-1)^2}$. (b) $\lim_{x\to1}\frac{(x-1)^2}{x^2-1}$. (c) $\lim_{x\to1}\frac{x^2-1}{x-1}$. (d) $\lim_{x\to1}\frac{x^2+1}{x-1}$.
+16. Choose all limits that exist. (a) $\lim_{x\to1}\frac{x^2-1}{(x-1)^2}$. (b) $\lim_{x\to1}\frac{(x-1)^2}{x^2-1}$. (c) $\lim_{x\to1}\frac{x^2-1}{x-1}$. (d) $\lim_{x\to1}\frac{x^2+1}{x-1}$.
 => (b): $\frac{x-1}{x+1}\to0$. (c): $x+1\to2$. Not (a): $\frac{x+1}{x-1}$ gives $\frac20$. Not (d): $\frac20$ at once.
 
-14. Find the mistake. “$\frac{x^2-9}{x-3}$: cancel $x$ and 3 to get $x-3$, so the limit at 3 is 0.”
+17. Find the mistake. “$\frac{x^2-9}{x-3}$: cancel $x$ and 3 to get $x-3$, so the limit at 3 is 0.”
 => Terms were cancelled. Factor first: $\frac{(x-3)(x+3)}{x-3}=x+3\to6$.
 
-15. Find the mistake. “$\lim_{x\to5}\frac{\sqrt{x-1}-2}{x-5}$: multiply the top by $\sqrt{x-1}+2$ to get $\frac{x-5}{x-5}=1$.”
+18. Find the mistake. “$\lim_{x\to5}\frac{\sqrt{x-1}-2}{x-5}$: multiply the top by $\sqrt{x-1}+2$ to get $\frac{x-5}{x-5}=1$.”
 => The bottom has to be multiplied too: $\frac{x-5}{(x-5)(\sqrt{x-1}+2)}\to\frac14$.
 
-16. **Mixed review (unit 1, lesson 6).** Find $\lim_{x\to3}\frac{x^2+x-6}{x^2-2x}$. Do you need the algebra of this lesson?
+19. Find the mistake. “$\frac{x-6}{(x-6)(x+2)}$: cancel, and $x+2$ is left. So the limit at 6 is 8.”
+=> After cancelling, a 1 stays on top: $\frac{1}{x+2}$. The limit is $\frac18$.
+
+20. A ball falls $5t^2$ meters in $t$ seconds. Its average speed between second 2 and second $t$ is $\frac{5t^2-20}{t-2}$ meters per second. What does this speed approach as $t\to2$?
+=> $\frac{5(t-2)(t+2)}{t-2}=5(t+2)\to20$ meters per second. That is the speed at the moment $t=2$, the first step into unit 2.
+
+21. **Mixed review (unit 1, lesson 6).** Find $\lim_{x\to3}\frac{x^2+x-6}{x^2-2x}$. Do you need the algebra of this lesson?
 => No. Substitution gives $\frac{9+3-6}{9-6}=\frac63=2$. Always try it first.
 
-**Ready for the practice sets?** The exercises are **Limits by factoring**, **Limits using conjugates** and **Limits using trig identities**. If questions 3, 8 and 9 went well, go ahead.
+**Ready for the practice sets?** The exercises are **Limits by factoring**, **Limits using conjugates** and **Limits using trig identities**. If questions 3, 9 and 11 went well, go ahead.
+
+**Next: lesson 1.8, a strategy for limits.** It puts all the methods of lessons 1.3 to 1.7 into one flow chart, so that you know which tool to pick up first.

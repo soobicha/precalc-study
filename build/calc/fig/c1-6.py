@@ -14,3 +14,13 @@ fig(3,'trig','Left: the values of sine and cosine to know by heart. Right: tange
 p=lambda c,t:P((-1.6,4.4),(-3.6,5.4),t,step=1,ystep=1).f(lambda x:x*x-1,B,a=-1.6,b=2,lw=2.4).f(lambda x:c-2*x,R,a=2,b=4.3,lw=2.4)
 fig(4,'piece','The rule changes at $x=2$. (a) Both pieces reach height 3, so the limit is 3. (b) The left piece heads for 3, the right piece for 1: no limit.',
  [p(7,'(a) $7-2x$ on the right').pt(2,3,'(2, 3)',c=K,dx=10,dy=4),p(5,'(b) $5-2x$ on the right').hole(2,3,c=B).pt(2,1,c=R)],h=4.4)
+fig(0,'abs','The graph of $\\frac{|x-3|}{x-3}$: $-1$ on the left of 3, $1$ on the right. The sides disagree.',
+ [P((-1.4,7.4),(-1.9,2.1),step=1,ystep=1).seg((-1.3,-1),(2.9,-1),R).seg((3.1,1),(7.2,1),B).hole(3,-1,c=R).hole(3,1,c=B).dash((3,-1.75),(3,1.9),K).txt(.9,-1.45,'inside negative: $\\frac{-(x-3)}{x-3}=-1$',c=R,fs=13,bg=True).txt(5.3,1.5,'inside positive: $\\frac{x-3}{x-3}=1$',c=B,fs=13,bg=True)],w=7.6,h=3.9)
+q=P((0,10),(0,6.4),axes=False)
+def bx(x,y,w,h_,t,fc,ec,fs=12.5): q.rect(x-w/2,y-h_/2,w,h_,fc=fc,ec=ec).txt(x,y,t,fs=fs)
+bx(5,5.85,5.4,.8,'Does the rule change at the target?\n(boundary, absolute value)','#fff6df',O)
+bx(1.75,3.75,3.1,1.3,'left side and right side,\neach with its own rule;\ncompare','#efe3f8',V)
+bx(7,3.9,2.6,.8,'substitute $x=a$','#dfeaf8',B)
+bx(4.55,1.6,1.9,1.25,'a number:\nthat is\nthe limit','#e2f2e2',G); bx(7,1.6,1.9,1.25,'$\\frac{b}{0}$, $b\\neq 0$:\nno limit','#fbe0dd',R); bx(9,1.6,1.6,1.25,'$\\frac{0}{0}$:\nlessons\n1.7 to 1.9','#eeeeee',K)
+q.arr((3.4,5.42),(1.9,4.45),V,1.6).arr((6.2,5.42),(6.9,4.35),B,1.6).arr((6.3,3.48),(4.8,2.28),G,1.6).arr((7,3.48),(7,2.28),R,1.6).arr((7.7,3.48),(8.8,2.28),K,1.6).txt(2.2,5.05,'yes',c=V).txt(6.95,5.0,'no',c=B)
+fig(0,'plan','One plan for this lesson: look for a boundary first, then substitute.',[q],w=8.6,h=5.2)

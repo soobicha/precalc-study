@@ -5,11 +5,13 @@ The one idea behind the whole lesson: **the floor holds the inputs, the height i
 
 **Where you will use this.** A slice is the picture behind the partial derivative, the first topic of unit 2. Contour maps show the gradient. And the “loss landscape” that people draw for a neural network is exactly such a surface. Training walks downhill on it.
 
-@fig floor | The surface z = x² + y², a bowl. The input (1, 2) is marked on the floor. A vertical dashed line goes up 5 to the point (1, 2, 5) on the surface.
+**A good place to stop.** Steps 1 to 6 are about points in space and the surface itself. Steps 7 to 11 are about the two knives. Two days are fine.
+
+@fig floor | The surface z = x² + y², a bowl. The input (2, 1) is marked on the floor. A vertical dashed line goes up 5 to the point (2, 1, 5) on the surface.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) For $f(x,y)=x^2+y^2$ find $f(1,2)$.
+(a) For $f(x,y)=x^2+y^2$ find $f(2,1)$.
 
 (b) What does the graph of $y=x^2-4$ look like, and where is its lowest point?
 
@@ -18,18 +20,36 @@ The one idea behind the whole lesson: **the floor holds the inputs, the height i
 (d) On the graph of $y=f(x)$, where do you see the input and where the output?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $1+4=5$. See lesson 1.1.
+=> (a) $4+1=5$. See lesson 1.1.
 => (b) A parabola, open upward, lowest point $(0,-4)$.
 => (c) A circle around the origin with radius $\sqrt9=3$. See Precalculus lesson 5.2.
-=> (d) The input on the $x$-axis, the output as the height.
+=> (d) The input on the $x$-axis, the output as the height. See Step 4.
 
-## Step 1. Points in space
+## Step 1. Background: a pair of numbers is a place
 
-A point in space needs three numbers, $(x,y,z)$. They are instructions for a walk: first go $x$ along the $x$-axis, then $y$ parallel to the $y$-axis, then $z$ up.
+You know this since school: two axes, perpendicular to each other, and a point $(4,3)$. Read the pair as **instructions for a walk**. Go 4 along the $x$-axis, then 3 up, parallel to the $y$-axis.
+
+It also works backward. Every place in the plane has its own pair. So you can always switch between the two:
+
+| You have | You may think of |
+| --- | --- |
+| a pair of numbers | a point in the plane |
+| a point in the plane | a pair of numbers |
+
+This sounds harmless, but it is a strong tool. The height and weight of a person are two numbers. As soon as you call them a point, you can draw a thousand persons, see groups, and see who stands far away from the others. Whenever you meet a pair, ask yourself: what would it look like in the plane?
+
+?? You walk from $(4,3)$: 5 to the left and 1 down. Where are you?
+=> At $(-1,2)$.
+
+## Step 2. Three numbers are a place in space
+
+A third axis stands perpendicular on both others: the $z$-axis. Now a place needs three numbers, $(x,y,z)$. The walk has three parts: $x$ along the $x$-axis, then $y$ parallel to the $y$-axis, then $z$ up.
 
 @fig walk | Three axes in space. The walk to (3, 2, 4): 3 along x, 2 parallel to y, 4 straight up. The point (3, 2, 0) on the floor is marked below it.
 
-Look at the point on the floor straight below, $(3,2,0)$. It is the “shadow” of the point at noon. In a picture of space you can't tell where a point is without its shadow, so draw it always.
+Look at the point on the floor straight below, $(3,2,0)$. It is the “shadow” of the point at noon. A picture of space is drawn on flat paper. Without the shadow you can't tell whether a point is near and low, or far and high. So always draw the shadow and the dashed line up. On a screen it also helps to turn the picture.
+
+@anim um1l3_walk | **Watch it move: walk to a point in space.** Three numbers, three parts of the walk. Then the picture turns. | The walk to (3, 2, 4): first 3 along the x-axis, then 2 parallel to the y-axis, then 4 up. At the end the whole picture turns, and the point stays above its shadow
 
 Some flat sheets have very short equations:
 
@@ -42,29 +62,100 @@ Some flat sheets have very short equations:
 
 !! In space, $x=0$ is a whole wall, not a point. | Only $x$ is fixed. $y$ and $z$ are free, and so they fill a plane. On a number line $x=0$ was one point, in the $xy$-plane it was a line.
 
-?? Which sheet contains all points $(x,3,z)$?
-=> The wall $y=3$. It is parallel to the floor lines in $x$-direction.
+?? Which sheet contains all points $(x,3,z)$? And how high above the floor is $(-1,5,2)$?
+=> The wall $y=3$. It is parallel to the $xz$-plane. The point $(-1,5,2)$ is 2 above the floor. Only the third number is the height.
 
-## Step 2. A graph over the plane
+## Step 3. Points and arrows in space
 
-For a function of one variable you plotted the pairs $(x,f(x))$. Now you plot **triples**:
+Three numbers can also mean an arrow. The arrow from the origin to the point $(3,2,4)$ has the same three numbers. To keep the two apart, many people write the point in a row and the vector in a column:
 
-$$ (x,\;y,\;f(x,y))
+$$ \text{point }(3,2,4)\qquad\text{vector }\begin{pmatrix}3\\2\\4\end{pmatrix}
 
-For $f(x,y)=x^2+y^2$ the input $(1,2)$ gives the output 5. So the point $(1,2,5)$ belongs to the graph. In {floor} you go to $(1,2)$ on the floor and then 5 up. Do this for all inputs, and the points form a **surface**. This one is a bowl. Its name is **paraboloid**.
+| | Point | Vector |
+| --- | --- | --- |
+| means | a place | a movement |
+| may it start elsewhere? | no, a place is a place | yes, it is the same vector anywhere |
+| can you add two? | not in a useful way | yes, tail on tip |
+
+**Same vector, other place.** Start the vector at $(1,0,1)$. Its tip is at $(1+3,\;0+2,\;1+4)=(4,2,5)$. It still goes 3, 2 and 4 in the three directions.
+
+**Adding** works part by part, as in the plane. First walk $(3,2,4)$, then $(1,-2,1)$. Together that is $(4,0,5)$. Adding two places, Paris plus Rome, makes no sense. If you add points anyway, you secretly think of them as arrows from the origin.
+
+?? A vector starts at $(2,1,0)$ and ends at $(0,4,5)$. Write it as a column.
+=> End minus start: $\begin{pmatrix}-2\\3\\5\end{pmatrix}$.
+
+## Step 4. From a curve to a surface
+
+How did a graph come about for one variable? Take $f(x)=x^2$. Put in 3, out comes 9. That is one **pair**, input and output: $(3,9)$. Draw it as a point. The input $-2$ gives the pair $(-2,4)$. Do this for all inputs, and the points join up to a curve. So a graph is a picture of all pairs at once. The inputs live on the $x$-axis, and the height is the output.
+
+Now take $f(x,y)=x^2+y^2$. The input is itself a pair, for example $(2,1)$, and the output is $4+1=5$. Input and output together are a **triple**:
+
+$$ (x,\;y,\;f(x,y))\qquad\text{here }(2,\,1,\,5)
+
+A triple is a point in space. In {floor} you go to $(2,1)$ on the floor and then 5 up. Do this for all inputs on the floor, and the points join up to a **surface**. This one is a bowl. Its name is **paraboloid**, because every wall through the middle cuts it in a parabola.
 
 Often you see the equation $z=x^2+y^2$. The letter $z$ is only a name for the output, as $y$ was before.
 
-**Change the formula, change the height.** $g(x,y)=\frac12(x^2+y^2)$ halves every height, so the bowl gets flatter. $x^2+y^2+3$ lifts the whole bowl by 3. And $-(x^2+y^2)$ turns it upside down into a hill.
+| | One input | Two inputs |
+| --- | --- | --- |
+| The inputs live | on the $x$-axis | on the floor, the $xy$-plane |
+| One input with its output is | a pair, a point in the plane | a triple, a point in space |
+| All of them together are | a curve | a surface |
+| The output is | the height | the height |
 
 !! $z$ is the output, $y$ is an input. | In Calculus 1 the height was called $y$. Here $y$ lies on the floor. If you mix them up, everything else goes wrong.
 
-?? Does the point $(2,-1,5)$ lie on the graph of $f(x,y)=x^2+y^2$? And $(1,1,3)$?
-=> $f(2,-1)=4+1=5$, so yes. $f(1,1)=2$, not 3, so no.
+?? Does the point $(3,-1,10)$ lie on the graph of $f(x,y)=x^2+y^2$? And $(1,1,3)$?
+=> $f(3,-1)=9+1=10$, so yes. $f(1,1)=2$, not 3, so no.
 
-## Step 3. Cut with a vertical knife: slices
+## Step 5. Change the formula, change the height
+
+The floor stays, only the heights change. So you can say what a change in the formula does without a computer. Look at the input $(2,1)$, where the bowl has the height 5:
+
+| Formula | Height over $(2,1)$ | What happens to the bowl |
+| --- | --- | --- |
+| $x^2+y^2$ | 5 | |
+| $\frac12(x^2+y^2)$ | 2.5 | every height is halved, the bowl gets flatter |
+| $\frac1{10}(x^2+y^2)$ | 0.5 | very flat, it almost lies on the floor |
+| $3(x^2+y^2)$ | 15 | narrow and steep |
+| $x^2+y^2+3$ | 8 | the whole bowl moves up by 3 |
+| $-(x^2+y^2)$ | −5 | upside down: a hill with its top at the origin |
+
+@fig heights | Three bowls over the same floor. Left x² + y², in the middle half of it, on the right a tenth of it, almost flat.
+
+Remember the third line. **A surface close to the floor means: the outputs are small.** Not more and not less.
+
+?? Over the input $(-2,3)$, how high is the surface $2(x^2+y^2)-6$?
+=> $2\cdot13-6=20$.
+
+## Step 6. When is there a graph at all?
+
+It is tempting to draw every function as a graph. But count the numbers first. One triple $(x,y,f)$ has two inputs and one output. Together that is three, and space has three directions. It just fits.
+
+| Inputs | Outputs | Numbers together | Graph? |
+| --- | --- | --- | --- |
+| 1 | 1 | 2 | a curve in the plane |
+| 2 | 1 | 3 | a surface in space |
+| 1 | 2 | 3 | possible, but people rarely draw it |
+| 3 | 1 | 4 | no, nobody can draw four directions |
+| 3 | 2 | 5 | no |
+
+For all others you need another kind of picture. You saw their names in lesson 1.1, and the next lessons use them:
+
+- The **contour map** draws only the floor, the input space, and writes the outputs into it (Steps 9 and 10).
+- The **parametric curve or surface** draws only the outputs (lesson 1.4).
+- The **vector field** draws the input space, with the output as an arrow at each point (lesson 1.4).
+
+A neural network with a million weights has a loss function with a million inputs. Nobody has ever seen its graph. The pictures of “loss landscapes” in articles show only two directions out of the million.
+
+?? The temperature in a room depends on three coordinates. Can you draw its graph? What else could you draw?
+=> No: three inputs and one output are four numbers. But you can draw the places in the room that have 20 degrees. They form a surface inside the room, a “contour surface”.
+
+## Step 7. Cut with a vertical knife: slices
 
 A new surface looks confusing. The best help is to **hold one input fixed**. Then only one variable is left, and you have an ordinary graph.
+
+**The recipe.** (1) Choose the letter you freeze, and its value. (2) Replace the letter by the value everywhere. (3) Draw the curve that is left, over the other axis.
 
 Take $f(x,y)=x^2-y^2$.
 
@@ -76,22 +167,46 @@ Take $f(x,y)=x^2-y^2$.
 
 So this surface goes up in one direction and down in the other. It looks like a **saddle**, or like a mountain pass. You found that out with two short calculations, without a computer.
 
-@anim um1l3_slice | **Watch it move: the wall slides.** | The surface x² − y² with a wall y = c. The wall slides from y = 0 to y = 2, and next to it the slice z = x² − c² sinks
+Why is $y=0$ a wall? Because only $y$ is fixed there. $x$ and $z$ are free. They fill the flat sheet from Step 2, and this sheet is the knife.
 
-**A wavy example.** $f(x,y)=\cos x\,\sin y$. Fix $x=0$: $\cos0=1$, so the slice is $\sin y$. Fix $y=0$: $\sin0=0$, so the slice is the constant 0, a straight line on the floor. Fix $y=\frac{\pi}{2}$: the slice is $\cos x$.
+@anim um1l3_slice | **Watch it move: the wall slides.** | The surface x² − y² with a wall y = c. The wall slides from y = 0 to y = 2, and next to it the slice z = x² − c² sinks
 
 !! The number belongs to the letter in front of it. | “Slice at $x=2$” means: replace every $x$ by 2 and keep $y$. The curve that is left lives over the $y$-axis. Say it aloud: “$x$ is frozen, $y$ runs.”
 
 ?? $f(x,y)=x^2+3y$. What does the slice at $x=2$ look like?
 => $z=4+3y$. A straight line with slope 3, over the $y$-axis.
 
-## Step 4. Cut with a horizontal knife: contour lines
+## Step 8. A wavy surface, understood by slices
 
-Now hold the **output** fixed. Cut the bowl $z=x^2+y^2$ at the height 4:
+Here is a surface that nobody can guess from the formula: $f(x,y)=y\,\sin x$. Slices make it easy. First freeze $y$.
+
+| Frozen | Slice | What you see |
+| --- | --- | --- |
+| $y=0$ | $z=0$ | a straight line on the floor |
+| $y=1$ | $z=\sin x$ | the usual sine wave |
+| $y=2$ | $z=2\sin x$ | the same wave, twice as high |
+| $y=-1$ | $z=-\sin x$ | the wave upside down |
+
+So the number that you froze is the **amplitude**, the height of the wave. Slide the wall back and forth in your mind: the wave grows, shrinks to nothing at $y=0$, and comes out on the other side upside down.
+
+Now freeze $x$ instead. At $x=\frac{\pi}{2}$ the sine is 1, and the slice is $z=y$, a straight line with slope 1. At $x=0$ it is $z=0$. At every other $x$ it is a straight line too, with slope $\sin x$.
+
+@fig wave | The surface z = y sin x. Left: the wall y = 2 cuts out a sine wave with height 2. Right: the wall x = π/2 cuts out a straight line.
+
+@anim um1l3_wave | **Watch it move: the frozen number is the height of the wave.** | The surface y sin x with a wall y = c sliding from 2 over 1 and 0 to −1. Next to it the slice c sin x: a high wave, a small wave, a flat line, a wave upside down
+
+It is a strange, twisted sheet: waves in one direction, straight lines in the other. But each slice for itself is something from Precalculus. **Holding one variable constant turns a hard picture into an easy one.** In unit 2 you will ask how steep such a slice is. That is the partial derivative, and nothing more.
+
+?? $f(x,y)=e^x\cos y$. Give the slices at $x=0$ and at $y=0$. What happens to the wave when the wall $x=c$ moves to the right?
+=> $z=\cos y$ and $z=e^x$. The slice at $x=c$ is $e^c\cos y$, a wave with the height $e^c$. It gets higher and higher.
+
+## Step 9. Cut with a horizontal knife: contour lines
+
+Surfaces are hard to draw by hand. This way needs only a flat sheet of paper. Now hold the **output** fixed. Cut the bowl $z=x^2+y^2$ at the height 4:
 
 $$ x^2+y^2=4
 
-That is a circle with radius 2. Cut at the heights 1, 2, 3, 4 and lay all the cuts down on the floor. The result is a **contour map** (or contour plot).
+That is a circle with radius 2. Cut at the heights 1, 2, 3, 4 with knives that are all parallel to the floor. Then press all the cuts flat onto the floor. The result is a **contour map** (or contour plot).
 
 @fig contour | Left: the bowl z = x² + y² with the cuts at the heights 1, 2, 3, 4. Right: the same cuts seen from above, circles with radius 1, 1.41, 1.73 and 2, with the heights written on them.
 
@@ -106,33 +221,41 @@ To find a contour line for the height $c$, set the formula equal to $c$ and ask 
 | $y-x^2$ | $y=x^2+c$ | shifted parabolas |
 | $xy$ | $y=\frac cx$ | hyperbolas |
 
+The heights are your choice. Usually people take equal steps, such as 1, 2, 3, 4, and write the number on each line. Without the numbers you can't know which output a line belongs to.
+
+@anim um1l3_flood | **Watch it move: the water rises.** | Water fills the bowl x² + y² from height 0 to height 4. On the right the shoreline is drawn as a growing circle, and the lines at 1, 2, 3 and 4 stay
+
 !! The map shows only inputs. | Both axes of a contour map are inputs, $x$ and $y$. The output is the number written on the line. A contour map lies on the floor, there is no height in it.
 
 ?? $f(x,y)=x+2y$. What is the contour line for the output 6? Name two points on it.
 => $x+2y=6$, a straight line. For example $(6,0)$ and $(0,3)$.
 
-## Step 5. Read a contour map
-
-Three things to look for, if the heights have equal steps:
-
-**1. Lines close together: steep.** You need only a small step on the floor to climb one unit. **Lines far apart: flat.** In {contour} the circles come closer together on the outside, because the bowl gets steeper there.
-
-**2. Closed rings inside each other: a peak or a low point.** The picture alone doesn't tell you which one. Read the numbers. If they grow toward the middle, it is a peak.
-
-**3. Two lines that cross: a saddle.** At the height of the pass, the contour line looks like an X.
+## Step 10. Read a contour map
 
 @fig read | A contour map with rings around a peak at the left, numbers growing toward the middle, rings around a low point at the right, and close lines between them, where it is steep.
 
-You know such maps from hiking, where the output is the altitude. On weather maps, the lines of equal pressure are isobars and the lines of equal temperature are isotherms. “Iso” means “the same”.
+Look for five things. They hold when the heights have equal steps.
 
-@anim um1l3_flood | **Watch it move: the water rises.** | Water fills the bowl x² + y² from height 0 to height 4. On the right the shoreline is drawn as a growing circle, and the lines at 1, 2, 3 and 4 stay
+**1. Lines close together: steep.** You need only a small step on the floor to climb one unit. **Lines far apart: flat.** There you need a large step for the same climb. In {contour} the circles come closer together on the outside, because the bowl gets steeper there.
 
-Sometimes the areas between the lines are colored, blue for low and orange for high. That is a heat map, with the same information.
+**2. Closed rings inside each other: a peak or a low point.** The picture alone doesn't tell you which one. Read the numbers. If they grow toward the middle, it is a peak. If they fall, it is a low point.
 
-?? Rings with the numbers 10, 8, 6 from outside to inside. A peak or a low point?
-=> A low point. The numbers fall toward the middle.
+**3. Two lines that cross: a saddle.** At the height of the pass, the contour line looks like an X. For $x^2-y^2$ set $c=0$: then $y=x$ or $y=-x$, two lines that cross at the origin.
 
-## Step 6. Match a formula, a surface and a map
+**4. Two separate curves with the same number.** One height can have more than one piece. Two hills of the same mountain both have a ring for 800 meters. All points on both rings belong to the contour line “800”.
+
+**5. Between two lines.** A point between the lines 3 and 4 has an output between 3 and 4. If it lies in the middle, 3.5 is a good guess. So the map doesn't show everything, but it shows a lot.
+
+**Colors.** Often the areas between the lines are colored. Warm colors such as orange stand for high outputs, cool colors such as blue for low ones. The contour lines are then the borders between two colors.
+
+@fig colors | The saddle x² − y² as a colored contour map. Orange areas left and right are high, blue areas above and below are low. The two lines with the number 0 cross in the middle.
+
+You know such maps from hiking, where the output is the altitude. On weather maps, the lines of equal pressure are isobars and the lines of equal temperature are isotherms. “Iso” means “the same”. On a map of disease rates, regions with the same color have about the same rate.
+
+?? Rings with the numbers 10, 8, 6 from outside to inside. A peak or a low point? And what is a fair guess for a point halfway between the rings 8 and 6?
+=> A low point. The numbers fall toward the middle. Halfway between the rings, 7 is a fair guess.
+
+## Step 11. Match a formula, a surface and a map
 
 A small procedure that works for every simple function:
 
@@ -140,12 +263,18 @@ A small procedure that works for every simple function:
 2. Slice at $y=0$ and at $x=0$. That gives the shape along the axes.
 3. Set the formula equal to a number $c$. That gives the contour lines.
 
-**Example:** $f(x,y)=4-x^2-y^2$. At $(0,0)$ the height is 4. The slices $4-x^2$ and $4-y^2$ are parabolas that open downward. The contour lines $x^2+y^2=4-c$ are circles, and the largest output, 4, is in the middle. So it is a round hill with a peak at height 4.
+@fig match | Three surfaces in the top row, a hill, a tilted plane and a gutter. Below each one its contour map: circles, parallel slanted lines, horizontal lines in pairs.
 
-**Example:** $f(x,y)=e^{-(x^2+y^2)}$. Here $x^2+y^2$ is the square of the distance from the origin. In the middle the output is $e^0=1$. Far away it is nearly 0. So it is a bell, a round one, because the formula depends only on the distance. This is the shape of the two-dimensional normal distribution.
+**The hill, $f(x,y)=4-x^2-y^2$.** At $(0,0)$ the height is 4. The slices $4-x^2$ and $4-y^2$ are parabolas that open downward. The contour lines $x^2+y^2=4-c$ are circles, and the largest output, 4, is in the middle. So it is a round hill with a peak at height 4.
 
-?? $f(x,y)=y^2$. The formula has no $x$. What does the surface look like?
-=> The slice over the $y$-axis is a parabola, and it is the same for every $x$. So the surface is a long gutter in $x$-direction.
+**The tilted plane, $f(x,y)=x+2y$.** The slices $z=x$ and $z=2y$ are straight lines. The contour lines $x+2y=c$ are parallel, and for equal steps in $c$ their distances are equal. The same steepness everywhere means a flat, tilted sheet.
+
+**The gutter, $f(x,y)=y^2$.** The formula has no $x$. The slice over the $y$-axis is a parabola, and it is the same for every $x$. So the surface is a long gutter in $x$-direction. For $c=4$ you get $y=2$ and $y=-2$: one height, two lines.
+
+**A bell, $f(x,y)=e^{-(x^2+y^2)}$.** Here $x^2+y^2$ is the square of the distance from the origin. In the middle the output is $e^0=1$. Far away it is nearly 0. The contour lines are circles, because the formula depends only on the distance. This is the shape of the two-dimensional normal distribution.
+
+?? A surface has straight lines as contour lines, but their distances get smaller and smaller to the right. Is it a tilted plane?
+=> No. A plane has the same steepness everywhere, so its lines have equal distances. This surface gets steeper to the right, for example $f(x,y)=x^2$ for $x>0$.
 
 ## Summary
 
@@ -156,56 +285,65 @@ A small procedure that works for every simple function:
 | $y=b$ | $z=f(x,b)$ | a vertical slice over the $x$-direction |
 | $z=c$ | $f(x,y)=c$ | a contour line on the floor |
 
-Close lines mean steep. Rings mean a peak or a low point. A crossing means a saddle.
+A triple is a point in space: two inputs on the floor, the output as the height. Close contour lines mean steep. Rings mean a peak or a low point. A crossing means a saddle.
 
 ## Check yourself
 
 1. Describe the walk to the point $(2,-3,1)$.
 => 2 along the $x$-axis, 3 in the negative $y$-direction, 1 up.
 
-2. What are the points with $z=-2$?
-=> A flat sheet parallel to the floor, 2 below it.
+2. What are the points with $z=-2$? And the points with $x=5$?
+=> $z=-2$: a flat sheet parallel to the floor, 2 below it. $x=5$: a wall parallel to the $yz$-plane.
 
-3. $f(x,y)=3x-y^2$. Which point of the graph lies over $(2,1)$?
+3. The vector $(1,4,-2)$ starts at the point $(3,0,2)$. Where is its tip?
+=> At $(4,4,0)$.
+
+4. $f(x,y)=3x-y^2$. Which point of the graph lies over $(2,1)$?
 => $f(2,1)=6-1=5$, so $(2,1,5)$.
 
-4. Which points lie on the graph of $z=xy$? Choose all. (a) $(2,3,6)$. (b) $(3,2,5)$. (c) $(-1,4,-4)$. (d) $(0,7,0)$.
+5. Which points lie on the graph of $z=xy$? Choose all. (a) $(2,3,6)$. (b) $(3,2,5)$. (c) $(-1,4,-4)$. (d) $(0,7,0)$.
 => (a), (c) and (d).
 
-5. $f(x,y)=x^2+4y^2$. Give the slices at $y=0$, at $x=0$ and at $y=1$.
+6. For which of these can you draw a graph as a curve or a surface? Choose all. (a) one input, one output. (b) two inputs, one output. (c) two inputs, two outputs. (d) four inputs, one output.
+=> (a) and (b). The others need 4 and 5 numbers per point.
+
+7. $f(x,y)=x^2+4y^2$. Give the slices at $y=0$, at $x=0$ and at $y=1$.
 => $z=x^2$, $z=4y^2$ and $z=x^2+4$.
 
-6. $f(x,y)=\cos x\,\sin y$. What is the slice at $x=\pi$?
-=> $\cos\pi=-1$, so $z=-\sin y$. A sine wave upside down.
+8. $f(x,y)=x\cos y$. What is the slice at $x=3$? And at $y=\pi$?
+=> $z=3\cos y$, a wave with height 3. And $\cos\pi=-1$, so $z=-x$, a falling straight line.
 
-7. For $f(x,y)=x^2+y^2$, which radius has the contour line for the output 25? And for 16?
+9. For $f(x,y)=x^2+y^2$, which radius has the contour line for the output 25? And for 16?
 => 5 and 4. The radius is the square root of the output.
 
-8. What do the contour lines of $f(x,y)=y-2x$ look like?
+10. What do the contour lines of $f(x,y)=y-2x$ look like?
 => $y=2x+c$. Parallel lines with slope 2.
 
-9. What do the contour lines of $f(x,y)=x^2-y$ look like?
+11. What do the contour lines of $f(x,y)=x^2-y$ look like?
 => $y=x^2-c$. Parabolas, one below the other.
 
-10. On a map with equal steps, the lines are 1 mm apart at A and 8 mm apart at B. Where is it steeper?
+12. On a map with equal steps, the lines are 1 mm apart at A and 8 mm apart at B. Where is it steeper?
 => At A. A smaller step on the floor is enough for the same climb.
 
-11. Is there a contour line of $x^2+y^2$ for the output $-1$?
+13. Is there a contour line of $x^2+y^2$ for the output $-1$?
 => No. The output is never negative, so no input belongs to it.
 
-12. The function $f(x,y)=x^2+y^2$ is changed to $f(x,y)=x^2+y^2-5$. What happens to the surface? What happens to the map?
+14. The function $f(x,y)=x^2+y^2$ is changed to $f(x,y)=x^2+y^2-5$. What happens to the surface? What happens to the map?
 => The bowl sinks by 5. The circles stay in place, only the numbers on them get smaller by 5.
 
-13. Can two contour lines with different numbers cross?
+15. Can two contour lines with different numbers cross?
 => No. The crossing point would have two outputs, and a function gives only one.
 
-14. Find the mistake. “The slice of $z=x^2-y^2$ at $x=1$ is $z=x^2-1$.”
+16. Find the mistake. “The slice of $z=x^2-y^2$ at $x=1$ is $z=x^2-1$.”
 => $x$ is frozen, so replace $x$ by 1: $z=1-y^2$. A parabola over the $y$-axis, open downward.
 
-15. A loss function is $L(w,b)=w^2+10b^2$. Slice it at $b=0$ and at $w=0$. In which direction is it steeper?
+17. Find the mistake. “The map shows rings inside each other, so there is a peak.”
+=> It may also be a low point. Only the numbers tell: growing toward the middle is a peak, falling is a low point.
+
+18. A loss function is $L(w,b)=w^2+10b^2$. Slice it at $b=0$ and at $w=0$. In which direction is it steeper?
 => $w^2$ and $10b^2$. It is much steeper in the direction of $b$, a long narrow valley along the $w$-axis. Such valleys make training slow (unit 3).
 
-16. **Mixed review (unit 1, lesson 2).** Are the vectors $(1,2,5)$ and $(3,1,-1)$ perpendicular?
+19. **Mixed review (unit 1, lesson 2).** Are the vectors $(1,2,5)$ and $(3,1,-1)$ perpendicular?
 => $3+2-5=0$. Yes, the dot product is 0.
 
 **Ready for the videos?** This lesson has no practice set. Watch **Interpreting graphs with slices** with a pencil in your hand: calculate each slice before it appears.

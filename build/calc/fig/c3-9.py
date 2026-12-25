@@ -9,3 +9,11 @@ p.arr((3.65,1.85),(5.25,1.85),K,2).arr((8.95,1.85),(10.25,1.85),K,2).txt(4.45,.5
 fig(2,'given','Only the rule for the slope is known, and that is enough.',[p],w=9.6,h=2.4)
 q=P((-6.5,7.5),(0,8.6),None,step=2,ystep=2).f(lambda x:sqrt(9+x*x),B,-6.3,7.4,lw=2.8).tan(lambda x:sqrt(9+x*x),4,R,half=3.6).pt(4,5,'$(4,5)$',c=R,dx=12,dy=-14,ha='left').txt(-6.2,3.4,'$y^2-x^2=9$\n(upper branch)',c=B,ha='left',fs=13,bg='white').txt(.5,1.3,'slope 0.8, second derivative 0.072:\nthe curve lies above the line',c=R,ha='left',fs=12.5)
 fig(3,'bend','A positive second derivative: the curve bends upward, away from its tangent line.',[q],w=7,h=4.4)
+ps=[]
+for t,f,c,a,b in(("$f'>0,\\ f''>0$",lambda x:.35*np.exp(.95*x)+.3,G,0,2.6),("$f'>0,\\ f''<0$",lambda x:2.4*np.sqrt(x+.02)+.2,O,0,2.6),("$f'<0,\\ f''<0$",lambda x:4.2-.35*np.exp(.95*x),R,0,2.6),("$f'<0,\\ f''>0$",lambda x:4*np.exp(-1.0*x)+.3,B,0,2.6)):
+    ps.append(P((-.3,3),(-.3,5),t,step=9,ystep=9).f(f,c,a=a,b=b,lw=3))
+fig(0,'cases','Rising and steeper, rising and flatter, falling and steeper, falling and flatter.',ps,w=10.4,h=3)
+N=lambda t:1000/(1+np.exp(6-t));Np=lambda t:N(t)*(1-N(t)/1000)
+a=P((-.8,13),(-90,1150),'total cases $N(t)$',step=3,ystep=250,xl='t',yl='N').f(N,B,a=0,b=12.6).dash((6,0),(6,500)).pt(6,500,'week 6',dx=10,dy=-12).txt(.4,640,"$N''>0$",c=G,ha='left',fs=14).txt(8.6,640,"$N''<0$",c=R,ha='left',fs=14)
+b=P((-.8,13),(-25,300),"new cases per week $N'(t)$",step=3,ystep=100,xl='t',yl="N'").f(Np,O,a=0,b=12.6).dash((6,0),(6,250)).pt(6,250,'250',dx=8,dy=6,c=O)
+fig(0,'epidemic',"Until week 6 the total bends upward, then downward. At week 6 the number of new cases has its top.",[a,b],w=9.4,h=3.8)

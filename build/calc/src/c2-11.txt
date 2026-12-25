@@ -11,6 +11,8 @@ $$ \left(\frac fg\right)'=\frac{f'\,g-f\,g'}{g^2}
 
 {idea} shows the bookkeeping. The blue pair comes first, because it has the derivative of the **top**. The red pair gets the minus.
 
+Between the two pairs there is a minus. Below stands the bottom function squared, here $(x^2)^2=x^4$. If you draw this small box with four entries before every exercise, you only have to copy.
+
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Find $\frac{d}{dx}(x^2\sin x)$.
@@ -23,19 +25,47 @@ $$ \left(\frac fg\right)'=\frac{f'\,g-f\,g'}{g^2}
 
 => All four answers, with the place to look if one was hard:
 => (a) $2x\sin x+x^2\cos x$. See lesson 2.10.
-=> (b) $3x^2+3-6x^2=3-3x^2$. See Step 2.
-=> (c) $\frac{x\cos x-2\sin x}{x^3}$, because every term has the factor $x$. See Step 1.
-=> (d) $-\frac14$. See Step 5.
+=> (b) $3x^2+3-6x^2=3-3x^2$. See Step 4.
+=> (c) $\frac{x\cos x-2\sin x}{x^3}$, because every term has the factor $x$. See Step 3.
+=> (d) $-\frac14$. See Step 8.
 
 ## Step 1. The rule, and a test
 
 $$ \frac{d}{dx}\left[\frac{f(x)}{g(x)}\right]=\frac{f'(x)\,g(x)-f(x)\,g'(x)}{[g(x)]^2}
 
-Test: $\frac{x^5}{x^2}=x^3$ has the derivative $3x^2$.
+Compare it with the product rule, $f'g+fg'$. The same two pairs appear on top. Three things are new: the pairs have a fixed **order**, there is a **minus** between them, and everything is divided by the **square** of the bottom.
+
+Test the rule with something you know. $\frac{x^5}{x^2}=x^3$ has the derivative $3x^2$.
 
 $$ \frac{5x^4\cdot x^2-x^5\cdot2x}{(x^2)^2}=\frac{5x^6-2x^6}{x^4}=3x^2
 
-Correct. Derivative over derivative would give $\frac{5x^4}{2x}$, which is wrong.
+Correct. “Derivative over derivative” would give $\frac{5x^4}{2x}=\frac52x^3$, which is wrong.
+
+People remember the rule with a small rhyme: “low d-high minus high d-low, over the square of what's below”. “High” is the function on top, “low” the one at the bottom, and “d” means its derivative.
+
+?? Test the rule on $\frac{x^3}{x}$.
+=> $\frac{3x^2\cdot x-x^3\cdot1}{x^2}=\frac{2x^3}{x^2}=2x$. And $\frac{x^3}{x}=x^2$ has the derivative $2x$.
+
+## Step 2. Why a minus? Why a square?
+
+Think of a cake for $g$ people, with $f$ pieces: each person gets $\frac fg$. If there are more pieces, everyone gets more. If there are more people, everyone gets **less**. So a growing top must raise the fraction, and a growing bottom must lower it. That is why $f'$ has a plus and $g'$ a minus.
+
+The square has a reason, too. Take $f=60$ pieces and $g=20$ people: 3 pieces each. One more person comes. Now it is $\frac{60}{21}\approx2.857$, a loss of about 0.143. If there were 200 people and 600 pieces, also 3 each, one more person would only cost about 0.015. The larger the group, the less one person matters. With $f'=0$ and $g'=1$ the rule gives $\frac{0-60\cdot1}{20^2}=-0.15$ and $\frac{-600}{200^2}=-0.015$. It fits.
+
+!! the order counts. | $f'g-fg'$ and $fg'-f'g$ have opposite signs. Start with the derivative of the top. A check: when only the top grows, the fraction must grow, so $f'$ needs the plus.
+
+@anim uc2l11_share | **Watch it move: top up, bottom up.** Two bars and their quotient. | Bars for f = 60 and g = 20 and the quotient 3; first f grows to 80 and the quotient rises to 4, then f goes back and g grows to 30 and the quotient falls to 2
+
+**A proof with the product rule.** Call the quotient $q=\frac fg$. Then $f=q\cdot g$. Differentiate both sides, the right one with the product rule: $f'=q'g+qg'$. Solve for $q'$:
+
+$$ q'=\frac{f'-q\,g'}{g}=\frac{f'-\frac fg\,g'}{g}=\frac{f'g-fg'}{g^2}
+
+In the last move, top and bottom were multiplied by $g$. That is where the square comes from. So if you ever forget the rule, you can find it again from the product rule in three lines.
+
+?? A town has a growing number of doctors and a growing number of people. Which of the two raises “doctors per person”, and which lowers it?
+=> More doctors (the top) raise it, more people (the bottom) lower it. Together it depends on which effect is stronger.
+
+## Step 3. First examples, and how to simplify
 
 **First example**, as in {idea}:
 
@@ -43,14 +73,34 @@ $$ \frac{d}{dx}\frac{\sin x}{x^2}=\frac{\cos x\cdot x^2-\sin x\cdot2x}{x^4}=\fra
 
 At the end one $x$ was cancelled. That is allowed, because $x$ is a **factor of every term** on top.
 
-!! the order counts. | $f'g-fg'$ and $fg'-f'g$ have opposite signs. Start with the derivative of the top. A check: when only the top grows, the fraction must grow, so $f'$ needs the plus.
+Look closely at the canceling. On top there are two terms, $x^2\cos x$ and $2x\sin x$. Both contain a factor $x$: $\ x(x\cos x-2\sin x)$. Below there is $x^4$. One $x$ goes away, $x^3$ remains.
 
 @anim uc2l11_build | **Watch it move: build the fraction.** Each piece goes to its place. | The derivative of sin x over x² is put together piece by piece: cos x times x², minus sin x times 2x, over x squared squared, then x is cancelled
+
+**A negative derivative at the bottom.** $y=\frac{x^3}{\cos x}$. Entries: $x^3$, $3x^2$, $\cos x$, $-\sin x$.
+
+$$ y'=\frac{3x^2\cos x-x^3(-\sin x)}{(\cos x)^2}=\frac{3x^2\cos x+x^3\sin x}{\cos^2x}
+
+Minus times minus gives plus. $\cos^2x$ is only another way to write $(\cos x)^2$.
+
+**A root.** $y=\frac{\cos x}{\sqrt x}$. Entries: $\cos x$, $-\sin x$, $\sqrt x$, $\frac{1}{2\sqrt x}$. The denominator is $(\sqrt x)^2=x$.
+
+$$ y'=\frac{-\sin x\,\sqrt x-\cos x\cdot\frac{1}{2\sqrt x}}{x}=\frac{-2x\sin x-\cos x}{2x\sqrt x}
+
+In the last move, top and bottom were multiplied by $2\sqrt x$, to remove the small fraction inside the large one: $\sqrt x\cdot2\sqrt x=2x$.
+
+**$\frac{\cos x}{\sin x}$ in full.** This one comes up in the next lesson as well.
+
+$$ \frac{-\sin x\sin x-\cos x\cos x}{\sin^2x}=\frac{-(\sin^2x+\cos^2x)}{\sin^2x}=-\frac{1}{\sin^2x}
+
+You take out the minus and use $\sin^2x+\cos^2x=1$.
 
 ?? Find $\frac{d}{dx}\frac{e^x}{x}$.
 => $\frac{e^x\cdot x-e^x\cdot1}{x^2}=\frac{e^x(x-1)}{x^2}$.
 
-## Step 2. Rational functions: brackets, brackets
+## Step 4. Rational functions: brackets, brackets
+
+A rational function is a polynomial divided by a polynomial. The derivatives are easy here. The danger lies in the algebra.
 
 $$ y=\frac{3x}{x^2+1}
 
@@ -79,7 +129,23 @@ $$ y'=\frac{3x^2-10x-15}{(x^2+3x)^2}
 ?? Find $\frac{d}{dx}\frac{x}{x+4}$.
 => $\frac{1\cdot(x+4)-x\cdot1}{(x+4)^2}=\frac{4}{(x+4)^2}$.
 
-## Step 3. When you don't need the rule
+?? Find $\frac{d}{dx}\frac{x^2+3}{x-1}$.
+=> $\frac{2x(x-1)-(x^2+3)\cdot1}{(x-1)^2}=\frac{2x^2-2x-x^2-3}{(x-1)^2}=\frac{x^2-2x-3}{(x-1)^2}$.
+
+## Step 5. A value at a point: put the number in early
+
+If you only need $f'(a)$ for one number $a$, you do not have to simplify. Let $f(x)=\frac{2x^2-1}{x+3}$, find $f'(-2)$. Entries at −2: top $2\cdot4-1=7$, derivative $4x=-8$, bottom $1$, derivative $1$.
+
+$$ f'(-2)=\frac{-8\cdot1-7\cdot1}{1^2}=-15
+
+Four small numbers instead of a long expansion. But the order of work matters: differentiate the top and the bottom **before** you put the number in.
+
+Typical wrong choices in the exercise: $+15$ (the two products exchanged), and $-1$ (from $-8+7$, a plus instead of the minus).
+
+?? $g(x)=\frac{x+4}{x^2-5}$. Find $g'(2)$.
+=> Entries at 2: 6, 1, −1, 4. $\frac{1\cdot(-1)-6\cdot4}{(-1)^2}=-25$.
+
+## Step 6. When you don't need the rule
 
 | Function | Better way |
 | --- | --- |
@@ -88,18 +154,20 @@ $$ y'=\frac{3x^2-10x-15}{(x^2+3x)^2}
 | $\frac{6}{x^4}$ | power: $6x^{-4}$, so $-24x^{-5}$ |
 | $\frac{\ln x}{x^2}$ | quotient rule, or $x^{-2}\ln x$ with the product rule |
 
-Every quotient is a product, $\frac fg=f\cdot g^{-1}$. The quotient rule saves you the trip.
+Every quotient is a product, $\frac fg=f\cdot g^{-1}$. If the bottom is a single power, you can choose. $\frac{e^x}{x^3}=x^{-3}e^x$ with the product rule: $-3x^{-4}e^x+x^{-3}e^x=\frac{e^x(x-3)}{x^4}$. With the quotient rule: $\frac{e^xx^3-e^x3x^2}{x^6}$, and after canceling $x^2$ the same. Some people use only the product rule, because it is easier to remember. For a bottom such as $x^2+1$ this way needs the chain rule from unit 3. Until then use the quotient rule there.
 
 ?? Which rule for $\frac{x^2}{\sin x}$, and what is the result?
 => Quotient rule: $\frac{2x\sin x-x^2\cos x}{\sin^2x}$.
 
-## Step 4. Values from tables
+## Step 7. Values from tables
 
 | $x$ | $f(x)$ | $g(x)$ | $f'(x)$ | $g'(x)$ |
 | --- | --- | --- | --- | --- |
 | 1 | 6 | −2 | 5 | 3 |
 
 $$ \left(\frac fg\right)'(1)=\frac{5\cdot(-2)-6\cdot3}{(-2)^2}=\frac{-10-18}{4}=-7
+
+Say the order while you write: “derivative of the top times bottom, minus top times derivative of the bottom, over bottom squared.” Put every negative number in brackets. The denominator $(-2)^2=4$ is positive. A square can never be negative.
 
 **One table value, one formula.** $f(4)=2$, $f'(4)=-3$. Find the derivative of $\frac{f(x)}{\sqrt x}$ at 4:
 
@@ -109,9 +177,17 @@ $$ \left(\frac fg\right)'(1)=\frac{5\cdot(-2)-6\cdot3}{(-2)^2}=\frac{-10-18}{4}=
 ?? $f(0)=1$, $g(0)=5$, $f'(0)=2$, $g'(0)=-4$. Find $\left(\frac fg\right)'(0)$.
 => $\frac{2\cdot5-1\cdot(-4)}{25}=\frac{14}{25}$.
 
-## Step 5. Tangent line and normal line
+!! a zero in the table is a value. | If $f'(a)=0$, the first product is 0, and the second one is still there. If $g(a)=0$, there is no derivative at all, because you would divide by 0.
+
+## Step 8. Tangent line and normal line
 
 The **normal line** goes through the same point as the tangent line, at a right angle to it. Its slope is $-\frac1m$ when the tangent has slope $m$.
+
+Why turned over and with a minus? A line that goes 1 across and $m$ up is turned by a quarter turn. Then “across” becomes “up” and “up” becomes “to the left”. It now goes $m$ to the left and 1 up. Its slope is $\frac{1}{-m}$.
+
+| Tangent slope | $2$ | $-\frac34$ | $1$ | $0$ |
+| --- | --- | --- | --- | --- |
+| Normal slope | $-\frac12$ | $\frac43$ | $-1$ | none, vertical |
 
 $$ y=\frac{e^x}{x^2+1}\qquad\text{at }x=0
 
@@ -125,14 +201,79 @@ $$ y=\frac{e^x}{x^2+1}\qquad\text{at }x=0
 
 If the tangent is level ($m=0$), the normal line is vertical: $x=a$.
 
+**With $e$ in the numbers.** Find the tangent line and the normal line to $y=\frac{e^x}{x^3}$ at $x=1$. Point: $(1,e)$. Slope from Step 6: $\frac{e^x(x-3)}{x^4}$, at 1: $-2e$. Tangent: $y-e=-2e(x-1)$, so $y=-2e\,x+3e$. Normal: slope $\frac{1}{2e}$, $y-e=\frac{1}{2e}(x-1)$. Treat $e$ like any other number, about 2.718.
+
+**A level one.** $y=\frac{e^x}{x+1}$ at $x=0$: point $(0,1)$. Slope $\frac{e^x(x+1)-e^x}{(x+1)^2}=\frac{x\,e^x}{(x+1)^2}$, at 0: 0. The tangent line is $y=1$, and the normal line is the vertical line $x=0$. If a slope turns out to be 0, this is not a mistake. A quick look at the graph confirms it.
+
+@fig level | The curve y = eˣ over (x + 1) for x > −1. It comes down steeply from the left, is level at (0, 1) and then climbs. The tangent line y = 1 is drawn.
+
 ?? The tangent line at a point has slope $-\frac25$. What is the slope of the normal line?
 => $\frac52$.
 
-## Step 6. The practice sets
+## Step 9. Percent growth of a rate
 
-- **Differentiate quotients:** write $f$, $g$, $f'$, $g'$ first. Then derivative of the top first.
-- **Quotient rule with tables:** the denominator is $g^2$, not $g$. A squared number is positive.
-- **Differentiate rational functions:** the second product goes in brackets. Leave the denominator as a square.
+Lesson 2.10 showed that in a product the percent growths add. In a quotient they are **subtracted**:
+
+$$ \frac{(f/g)'}{f/g}=\frac{f'}{f}-\frac{g'}{g}
+
+A rate such as “cases per 100,000 people” is a quotient. Suppose the number of cases grows by 5% per year and the population by 2% per year. Then the rate grows by about $5\%-2\%=3\%$ per year. If the population grew faster than the cases, the rate would fall, although there are more cases than before.
+
+So a newspaper can truthfully write “more cases than ever” and “the risk is falling” in the same week. The first is about the top, the second about the quotient. When you read such a sentence, ask first: is this a number, or a number divided by something? And what does the something do?
+
+You find the formula by dividing the quotient rule by $\frac fg$. Try it: $\frac{f'g-fg'}{g^2}\cdot\frac gf=\frac{f'g-fg'}{fg}=\frac{f'}{f}-\frac{g'}{g}$.
+
+?? A hospital's costs grow by 6% per year, its number of patients by 4% per year. How do the costs per patient change?
+=> They grow by about 2% per year.
+
+## Step 10. A trick for fractions of two lines
+
+In $\frac{x+7}{x+2}$ top and bottom are almost equal. Write the top as bottom plus rest: $x+7=(x+2)+5$. Then
+
+$$ \frac{x+7}{x+2}=1+\frac{5}{x+2}
+
+The derivative of 1 is 0. For the second part the quotient rule has only a number on top: $\frac{0\cdot(x+2)-5\cdot1}{(x+2)^2}=-\frac{5}{(x+2)^2}$. The rule for the original fraction gives the same: $\frac{(x+2)-(x+7)}{(x+2)^2}$.
+
+What is the use? You see the graph at once. It is the graph of $\frac5x$, moved 2 to the left and 1 up. It falls on both sides of $-2$. The new form is also a good check of your sign.
+
+Remember the short rule for a number on top: $\ \frac{d}{dx}\frac{c}{g(x)}=-\frac{c\,g'(x)}{g(x)^2}$.
+
+?? Find $\frac{d}{dx}\frac{3}{x^2+1}$ with the short rule.
+=> $-\frac{3\cdot2x}{(x^2+1)^2}=-\frac{6x}{(x^2+1)^2}$.
+
+## Step 11. Five problems from start to finish
+
+**Problem 1.** $f(x)=\frac{4-x}{2x+1}$. Find $f'(x)$. $\frac{-1\cdot(2x+1)-(4-x)\cdot2}{(2x+1)^2}=\frac{-2x-1-8+2x}{(2x+1)^2}=\frac{-9}{(2x+1)^2}$. The $x$ terms on top disappear. The slope is negative everywhere.
+
+@anim uc2l11_top | **Watch it move: the top decides.** The derivative of $\frac{x^2}{x+1}$ has a square below, so only its top can change the sign. | The curve y = x² over (x + 1) for x > −1 with a moving tangent line at −0.6, 0, 1 and 3; the top x² + 2x and the bottom (x + 1)² of the derivative are shown
+
+**Problem 2.** Where does $y=\frac{x^2}{x+1}$ have level tangent lines? $\frac{2x(x+1)-x^2}{(x+1)^2}=\frac{x^2+2x}{(x+1)^2}$. A fraction is 0 when its **top** is 0: $x(x+2)=0$, so $x=0$ and $x=-2$. (At $x=-1$ the function does not exist.)
+
+**Problem 3.** $f(3)=-6$, $f'(3)=2$, and $g(x)=x^2-8$. Find the derivative of $\frac{f(x)}{g(x)}$ at 3. $g(3)=1$, $g'(3)=6$. $\frac{2\cdot1-(-6)\cdot6}{1}=38$.
+
+**Problem 4.** Find $\frac{d}{dx}\frac{\ln x}{x^2}$ and the place with a level tangent line. $\frac{\frac1x\cdot x^2-\ln x\cdot2x}{x^4}=\frac{x-2x\ln x}{x^4}=\frac{1-2\ln x}{x^3}$. Zero when $\ln x=\frac12$, so $x=\sqrt e\approx1.65$.
+
+**Problem 5: average cost.** A lab has fixed costs of 900 dollars a day and 5 dollars per test. For $n$ tests the total is $900+5n$, so one test costs on average $A(n)=\frac{900+5n}{n}$. Derivative: $\frac{5n-(900+5n)}{n^2}=-\frac{900}{n^2}$. At $n=30$: −1 dollar per additional test. At $n=300$: −0.01. The average cost falls, quickly at first and then hardly at all. You could also divide first: $A(n)=\frac{900}{n}+5$.
+
+## Step 12. The practice sets
+
+- **Differentiate quotients:** write $f$, $g$, $f'$, $g'$ first. Then derivative of the top first. In multiple choice the signs are the trap.
+- **Quotient rule with tables:** the denominator is $g^2$, not $g$. A squared number is positive. Two of the four types have a table, two have a formula for the bottom.
+- **Differentiate rational functions:** the second product goes in brackets. Leave the denominator as a square. For a value at a point, put the number in early.
+
+**Five problems like the ones you will meet.** **12a.** $f(x)=\frac{\sin x}{x}$. **12b.** $g(x)=\frac{\sqrt x}{\cos x}$. **12c.** At $x=-1$: $f=6$, $h=-3$, $f'=0$, $h'=2$. Evaluate $\frac{d}{dx}\left[\frac{f(x)}{h(x)}\right]$ at $x=-1$. **12d.** $f(-1)=5$, $f'(-1)=4$, $g(x)=3x^3$. Find $F'(-1)$ for $F=\frac fg$. **12e.** $f(x)=\frac{x^2-3}{x+2}$, find $f'(-1)$.
+
+12a. $\frac{x\cos x-\sin x}{x^2}$.
+
+12b. $\frac{\frac{1}{2\sqrt x}\cos x+\sqrt x\sin x}{\cos^2x}=\frac{\cos x+2x\sin x}{2\sqrt x\cos^2x}$.
+
+12c. $\frac{0\cdot(-3)-6\cdot2}{9}=-\frac{12}{9}=-\frac43$.
+
+12d. $g(-1)=-3$, $g'(x)=9x^2$, $g'(-1)=9$. $\frac{4\cdot(-3)-5\cdot9}{9}=-\frac{57}{9}=-\frac{19}{3}$.
+
+12e. Entries: top −2, derivative −2, bottom 1, derivative 1. $\frac{-2\cdot1-(-2)\cdot1}{1}=0$.
+
+?? Find $\frac{d}{dx}\frac{x-2}{x^2+4}$.
+=> $\frac{(x^2+4)-(x-2)\cdot2x}{(x^2+4)^2}=\frac{-x^2+4x+4}{(x^2+4)^2}$.
 
 ## Summary
 
@@ -143,6 +284,10 @@ If the tangent is level ($m=0$), the normal line is vertical: $x=a$.
 | Bracket | around the whole $f\cdot g'$ |
 | Avoid it when | you can divide, or the bottom is a number or one power |
 | Normal line | slope $-\frac1m$ |
+
+- Four entries first, then copy them into the rule.
+- Only factors cancel. The denominator stays a square.
+- For one value: differentiate, put in the number, and do not expand.
 
 ## Check yourself
 
@@ -182,19 +327,30 @@ If the tangent is level ($m=0$), the normal line is vertical: $x=a$.
 12. Find the normal line to $y=\frac{e^x}{x}$ at $x=1$.
 => The slope is $\frac{e(1-1)}{1}=0$, so the tangent is level and the normal is vertical: $x=1$.
 
-13. The number of cases is $C(t)$ and the population is $P(t)$, so the rate is $R=\frac CP$. Now $C=500$, $C'=20$ per year, $P=100{,}000$, $P'=1{,}000$ per year. Find $R'$. Does the rate rise?
+13. $f(x)=\frac{x^2+1}{x-2}$. Find $f'(3)$ without expanding.
+=> Entries at 3: 10, 6, 1, 1. $\frac{6\cdot1-10\cdot1}{1}=-4$.
+
+14. Where does $y=\frac{x}{x^2+9}$ have level tangent lines?
+=> $\frac{(x^2+9)-x\cdot2x}{(x^2+9)^2}=\frac{9-x^2}{(x^2+9)^2}$. At $x=3$ and $x=-3$.
+
+15. The number of cases is $C(t)$ and the population is $P(t)$, so the rate is $R=\frac CP$. Now $C=500$, $C'=20$ per year, $P=100{,}000$, $P'=1{,}000$ per year. Find $R'$. Does the rate rise?
 => $\frac{20\cdot100000-500\cdot1000}{100000^2}=\frac{1{,}500{,}000}{10^{10}}=0.00015$ per year, or 15 more per 100,000 each year. It rises, because cases grow by 4% and people by only 1%.
 
-14. The logistic function is $s(x)=\frac{e^x}{1+e^x}$. Show that $s'(x)=\frac{e^x}{(1+e^x)^2}$ and find $s'(0)$.
+16. The logistic function is $s(x)=\frac{e^x}{1+e^x}$. Show that $s'(x)=\frac{e^x}{(1+e^x)^2}$ and find $s'(0)$.
 => $\frac{e^x(1+e^x)-e^x\cdot e^x}{(1+e^x)^2}=\frac{e^x}{(1+e^x)^2}$. At 0: $\frac14$. This curve turns any number into a probability.
 
-15. Choose all that are correct. (a) $\left(\frac fg\right)'=\frac{f'}{g'}$. (b) $\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$. (c) $\left(\frac{1}{g}\right)'=-\frac{g'}{g^2}$. (d) $\left(\frac f5\right)'=\frac{f'}5$. (e) $\left(\frac fg\right)'=\frac{fg'-f'g}{g^2}$.
+17. Choose all that are correct. (a) $\left(\frac fg\right)'=\frac{f'}{g'}$. (b) $\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$. (c) $\left(\frac{1}{g}\right)'=-\frac{g'}{g^2}$. (d) $\left(\frac f5\right)'=\frac{f'}5$. (e) $\left(\frac fg\right)'=\frac{fg'-f'g}{g^2}$.
 => (b), (c) and (d). For (c) use $f=1$ with $f'=0$.
 
-16. Find the mistake. “$\frac{d}{dx}\frac{x^2}{x-3}=\frac{2x(x-3)-x^2}{x-3}$.”
+18. Find the mistake. “$\frac{d}{dx}\frac{x^2}{x-3}=\frac{2x(x-3)-x^2}{x-3}$.”
 => The denominator is not squared. It must be $(x-3)^2$.
 
-17. **Mixed review (unit 2, lesson 10).** Find $\frac{d}{dx}\left(e^x(x^2-2x+2)\right)$.
+19. Find the mistake. “$\frac{d}{dx}\frac{x}{x+5}=\frac{x\cdot1-1\cdot(x+5)}{(x+5)^2}=\frac{-5}{(x+5)^2}$.”
+=> The products are in the wrong order. The derivative of the top comes first: $\frac{5}{(x+5)^2}$. And the fraction does rise for growing $x$.
+
+20. **Mixed review (unit 2, lesson 10).** Find $\frac{d}{dx}\left(e^x(x^2-2x+2)\right)$.
 => $e^x(x^2-2x+2)+e^x(2x-2)=x^2e^x$.
 
 **Ready for the practice sets?** The exercises are **Differentiate quotients**, **Quotient rule with tables** and **Differentiate rational functions**. If questions 5, 8 and 16 went well, go ahead.
+
+**Next: lesson 2.12, tangent, cotangent, secant and cosecant.** They are quotients of sine and cosine, so this rule gives you all four derivatives.

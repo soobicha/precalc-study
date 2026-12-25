@@ -11,7 +11,9 @@ $$ \frac{d}{dx}a^x=a^x\ln a\qquad\qquad\frac{d}{dx}\log_ax=\frac{1}{x\ln a}
 
 All three curves in {idea} go through $(0,1)$. Their slopes there are $\ln2$, 1 and $\ln4$. The number $e$ is the base for which the extra factor is $\ln e=1$, so you never see it.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Look at the order, too. The base 2 is smaller than $e$, so its factor is smaller than 1. The base 4 is larger than $e$, so its factor is larger than 1. For a base below 1, such as $\frac12$, the logarithm is negative and the curve falls.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Find $\frac{d}{dx}e^{3x}$.
 
@@ -21,80 +23,201 @@ All three curves in {idea} go through $(0,1)$. Their slopes there are $\ln2$, 1 
 
 (d) Find $\frac{d}{dx}(x^2+x)^6$.
 
-=> All four answers, with the place to look if one was hard:
+(e) Calculate $16^{-3/4}$ without a calculator.
+
+=> All five answers, with the place to look if one was hard:
 => (a) $3e^{3x}$. See lesson 3.1.
-=> (b) $\frac{\ln x}{\ln5}$. See Step 2.
-=> (c) 7. See Step 1.
+=> (b) $\frac{\ln x}{\ln5}$. See Step 3.
+=> (c) 7. See Step 2.
 => (d) $6(x^2+x)^5(2x+1)$. See lesson 3.1.
+=> (e) $\frac18$. First the fourth root, 2, then the third power, 8, then one over it. See Step 6.
 
-## Step 1. The derivative of $a^x$
+## Step 1. First look: the slopes of $2^x$
 
-The number $a$ can be written as $e^{\ln a}$. So $a^x=\left(e^{\ln a}\right)^x=e^{x\ln a}$, and now it is a chain:
+You know that $e^x$ is its own derivative. What about $2^x$? Try it with small steps. To get the slope at $x$, go a little step $h$ to the right:
+
+$$ \frac{2^{x+h}-2^x}{h}=2^x\cdot\frac{2^h-1}{h}
+
+The factor $2^x$ came out, because $2^{x+h}=2^x\cdot2^h$. What is left, $\frac{2^h-1}{h}$, has no $x$ in it. It is a number that depends only on the base. Let $h$ shrink:
+
+| $h$ | 0.1 | 0.01 | 0.001 | 0.0001 |
+| --- | --- | --- | --- | --- |
+| $\frac{2^h-1}{h}$ | 0.7177 | 0.6956 | 0.6934 | 0.6932 |
+
+It settles near $0.693$. So the slope of $2^x$ is everywhere **0.693 times the height**. At height 1 the slope is 0.693. At height 8 the slope is $8\cdot0.693=5.55$.
+
+@fig prop | The curve y = 2ˣ with tangent lines at x = 0, 1 and 2. The heights are 1, 2 and 4 and the slopes 0.69, 1.39 and 2.77. Slope divided by height is always 0.69.
+
+That is what makes exponential functions special. *The more there is, the faster it grows*, always in the same proportion. For the base $e$ the proportion is exactly 1.
+
+And the number 0.693? Type $\ln2$ into a calculator: $0.6931$. In the next step you see why it must be this one.
+
+@anim uc3l2_prop | **Watch it move: slope and height stay in proportion.** Divide one by the other: always 0.69. | A point moves along y = 2ˣ from x = −1 to 2; height, slope and their quotient are shown and the quotient stays 0.69
+
+?? $2^x$ has the height 32 at $x=5$. How steep is it there, about?
+=> $32\cdot0.693\approx22.2$.
+
+## Step 2. The derivative of $a^x$
+
+The trick is to change the base to $e$, because for $e$ you know the rule. **Every positive number $a$ is a power of $e$:**
+
+$$ a=e^{\ln a}
+
+This is not a new fact. It is what $\ln a$ means. The natural logarithm of $a$ is the exponent you must put on $e$ to get $a$. If you put exactly that exponent on $e$, then of course you get $a$. For example $\ln7\approx1.946$, and $e^{1.946}\approx7$.
+
+Now raise both sides to the power $x$. A power of a power multiplies the exponents:
+
+$$ a^x=\left(e^{\ln a}\right)^x=e^{x\ln a}
+
+And this is a chain. The inner function is $u=x\ln a$. That looks complicated, but $\ln a$ is only a number. So the inside is like $3x$ or $0.7x$, and its derivative is the number $\ln a$. The outer function is $e^u$, which is its own derivative:
 
 $$ \frac{d}{dx}a^x=\frac{d}{dx}e^{x\ln a}=e^{x\ln a}\cdot\ln a=a^x\ln a
 
-$\ln a$ is just a number, for example $\ln2\approx0.693$.
+In the last step you go back to the old form: $e^{x\ln a}$ is $a^x$ again. So here is the rule: *copy the function and multiply by $\ln$ of the base.*
 
-- $\frac{d}{dx}2^x=2^x\ln2$
-- $\frac{d}{dx}(5\cdot3^x)=5\cdot3^x\ln3$
+- $\frac{d}{dx}2^x=2^x\ln2$. This is the 0.693 from Step 1.
+- $\frac{d}{dx}(5\cdot3^x)=5\cdot3^x\ln3$. The factor 5 waits in front, as always.
+- $\frac{d}{dx}10^x=10^x\ln10$, and $\ln10\approx2.303$.
+- $\frac{d}{dx}e^x=e^x\ln e=e^x$. The old rule is a special case.
 - $\frac{d}{dx}\left(\frac12\right)^x=\left(\frac12\right)^x\ln\frac12$, and $\ln\frac12\approx-0.693$ is negative: the curve falls.
 
 !! the power rule is for $x$ in the base. | $x^5$ has the derivative $5x^4$. $5^x$ has $5^x\ln5$. Where is the $x$: below or above? $5^x$ never becomes $x\cdot5^{x-1}$.
+
+Don't multiply the factor in front with the base either. $5\cdot3^x$ is **not** $15^x$. The exponent belongs only to the 3.
 
 @anim uc3l2_base | **Watch it move: change the base.** The slope at 0 is $\ln a$. | The base a grows from 1.5 to 4; the curve aˣ turns around (0, 1) and the slope of the tangent there shows ln a, passing 1 at a = e
 
 ?? Find $\frac{d}{dx}(4\cdot10^x)$.
 => $4\cdot10^x\ln10$.
 
-## Step 2. The derivative of $\log_ax$
+?? Find $\frac{d}{dx}(x^3+3^x)$.
+=> $3x^2+3^x\ln3$. The first is a power, the second an exponential. Two different rules in one line.
 
-Change the base: $\log_ax=\frac{\ln x}{\ln a}$. The denominator is a number and stays where it is:
+## Step 3. The derivative of $\log_ax$
+
+$\log_ax$ asks: *which exponent do I put on $a$ to get $x$?* $\log_28=3$, because $2^3=8$. For the derivative you change the base again, from $a$ to $e$. The rule from precalculus is
+
+$$ \log_ax=\frac{\ln x}{\ln a}
+
+Try it once: $\log_28=\frac{\ln8}{\ln2}=\frac{2.079}{0.693}=3$ ✓. You also need this rule whenever your calculator has only the keys log and ln.
+
+$\ln a$ is a number, so $\frac{1}{\ln a}$ is a constant factor in front of $\ln x$. A constant factor stays, and $\ln x$ becomes $\frac1x$:
 
 $$ \frac{d}{dx}\log_ax=\frac{1}{\ln a}\cdot\frac1x=\frac{1}{x\ln a}
 
 - $\frac{d}{dx}\log_2x=\frac{1}{x\ln2}$
-- $\frac{d}{dx}(-3\log_5x)=-\frac{3}{x\ln5}$
+- $\frac{d}{dx}(-3\log_5x)=-\frac{3}{x\ln5}$. The $-3$ goes on top, where the 1 was.
+- $\frac{d}{dx}\log_\pi x=\frac{1}{x\ln\pi}$. The base may be any positive number except 1.
 - $\log x$ without a base means base 10 on calculators and in this course: $\frac{d}{dx}\log x=\frac{1}{x\ln10}$.
 
 @fig logs | The curves ln x and log base 2 of x and log base 10 of x. All cross the x-axis at 1. Their slopes there are 1, 1.44 and 0.43.
+
+A larger base makes the curve flatter: to reach the height 1, $\log_2x$ needs only $x=2$, but $\log_{10}x$ needs $x=10$. So the slope must be divided by something that grows with the base. That is $\ln a$.
+
+@anim uc3l2_logbase | **Watch it move: change the base of the logarithm.** The slope at 1 is one over $\ln a$. | The curve log base a of x with its tangent at (1, 0) while a goes from 2 to e to 4 to 10; the slope falls from 1.44 to 1 to 0.72 to 0.43
+
+Why can the base not be 1? Because $\ln1=0$, and you would divide by 0. It makes sense: $1^x$ is always 1, so there is no answer to “which exponent gives 5”.
 
 !! $\ln a$ is below for logarithms and on top for powers. | A check at $x=1$ and $a=10$: $\log x$ is a very flat curve, so its slope $\frac{1}{\ln10}\approx0.43$ is small. $10^x$ is very steep, so $\ln10\approx2.3$ multiplies.
 
 ?? Find the slope of $y=\log_3x$ at $x=2$.
 => $\frac{1}{2\ln3}\approx0.455$.
 
-## Step 3. Put a function inside
+?? Find $\frac{d}{dx}(2\log_5x)$.
+=> $\frac{2}{x\ln5}$. Not $\frac{2}{5x}$: the 5 goes into the ln.
 
-The chain rule as before: outer derivative at the unchanged inside, times inner derivative.
+## Step 4. A function in the exponent
+
+Now both rules get a function inside. The chain rule works as in lesson 3.1: outer derivative at the unchanged inside, times inner derivative.
+
+**Example.** $y=7^{x^2-x}$.
+
+1. Inner: $u=x^2-x$, with $u'=2x-1$.
+2. Outer: $7^u$, with derivative $7^u\ln7$.
+3. Put the inside back: $7^{x^2-x}\ln7$.
+4. Times the inner derivative:
 
 $$ \frac{d}{dx}7^{x^2-x}=7^{x^2-x}\ln7\cdot(2x-1)
 
-$$ \frac{d}{dx}\log_4(x^2+x)=\frac{1}{(x^2+x)\ln4}\cdot(2x+1)=\frac{2x+1}{(x^2+x)\ln4}
+The whole exponent is copied, and nothing in it changes. The parentheses around $2x-1$ are needed, because the whole sum is a factor. The order of the factors doesn't matter, so $(2x-1)\cdot\ln7\cdot7^{x^2-x}$ is the same.
 
-!! three factors for $a^u$. | $a^u$ itself, $\ln a$, and $u'$. Count them: forgetting $u'$ is the usual slip.
+!! three factors for $a^u$. | $a^u$ itself, $\ln a$, and $u'$. Count them on your fingers. Forgetting $u'$ is the most frequent slip, forgetting $\ln a$ the second.
+
+Only when the base is $e$ do you see two factors, because $\ln e=1$: $\frac{d}{dx}e^{x^2-x}=e^{x^2-x}(2x-1)$.
+
+**A second example, with a trigonometric function above.** $y=2\cdot5^{\cos x}$. Inner $u=\cos x$ with $u'=-\sin x$. The 2 in front stays. So $y'=2\cdot5^{\cos x}\cdot\ln5\cdot(-\sin x)=-2\ln5\cdot\sin x\cdot5^{\cos x}$. The curve goes up and down forever like a wave. But it is steeper in its upper part than in its lower part, because the slope is also proportional to the height.
+
+**Check it with small numbers.** Take $y=7^{x^2-x}$ at $x=2$. The exponent is $4-2=2$, so the height is 49. The formula gives the slope $49\cdot\ln7\cdot3=286.0$. Now go to $x=2.001$: the exponent is $2.003001$ and the height $49.2870$. The change is $0.2870$ on a step of $0.001$, so about 287. ✓ Without the factor 3 you would have expected 95, without $\ln7$ you would have expected 147. The test shows each missing factor.
 
 ?? Find $\frac{d}{dx}3^{\sin x}$.
 => $3^{\sin x}\ln3\cdot\cos x$.
 
-## Step 4. Roots
+?? Find $\frac{d}{dx}10^{5-2x}$.
+=> $10^{5-2x}\ln10\cdot(-2)=-2\ln10\cdot10^{5-2x}$.
 
-A root is a power: $\sqrt[4]u=u^{1/4}$.
+## Step 5. A function inside a logarithm
 
-$$ y=\sqrt[4]{x^3+4x^2+7}\qquad y'=\tfrac14(x^3+4x^2+7)^{-3/4}(3x^2+8x)
+**Example.** $y=\log_4(x^2+x)$.
 
-Find $y'(-3)$:
+1. Inner: $u=x^2+x$, with $u'=2x+1$.
+2. Outer: $\log_4u$, with derivative $\frac{1}{u\ln4}$.
+3. Put the inside back: $\frac{1}{(x^2+x)\ln4}$. The **whole** inside goes below, with parentheses.
+4. Times the inner derivative:
 
-- Inside: $-27+36+7=16$.
-- $16^{-3/4}=\left(\sqrt[4]{16}\right)^{-3}=2^{-3}=\frac18$.
-- $3\cdot9-24=3$.
-- $y'(-3)=\frac14\cdot\frac18\cdot3=\frac{3}{32}$.
+$$ \frac{d}{dx}\log_4(x^2+x)=\frac{1}{(x^2+x)\ln4}\cdot(2x+1)=\frac{2x+1}{(x^2+x)\ln4}
+
+So for logarithms the pattern is: *derivative of the inside on top, the inside itself below, and $\ln$ of the base below, too.* For the natural logarithm the factor $\ln e=1$ is invisible: $\frac{d}{dx}\ln u=\frac{u'}{u}$.
+
+**An example with a number.** Find the slope of $y=\log_2(x^2+4)$ at $x=2$. The formula is $\frac{2x}{(x^2+4)\ln2}$. At 2: $\frac{4}{8\ln2}=\frac{1}{2\ln2}\approx0.721$. You can also see where the curve is level: the top $2x$ is 0 only at $x=0$. There the inside $x^2+4$ is smallest, and so is its logarithm.
+
+**Simplify first, if the logarithm rules allow it.** From precalculus: a product inside becomes a sum, a quotient becomes a difference, and an exponent comes to the front.
+
+- $\log_2(x^5)=5\log_2x$, so the derivative is $\frac{5}{x\ln2}$. The long way gives $\frac{5x^4}{x^5\ln2}$, which is the same.
+- $\log(6x)=\log6+\log x$. The first part is a constant, so the derivative is $\frac{1}{x\ln10}$.
+- $\log_3\frac{x+1}{x}=\log_3(x+1)-\log_3x$, so the derivative is $\frac{1}{(x+1)\ln3}-\frac{1}{x\ln3}$. No quotient rule needed.
+
+But $\log_4(x^2+x)$ is a logarithm of a **sum**. There is no rule for that. $\log_4x^2+\log_4x$ would be the logarithm of a product.
+
+?? Find $\frac{d}{dx}\log_2(3x+5)$.
+=> $\frac{3}{(3x+5)\ln2}$.
+
+## Step 6. Roots of any order
+
+A root is a power with a fraction in the exponent: $\sqrt u=u^{1/2}$, $\sqrt[3]u=u^{1/3}$, $\sqrt[4]u=u^{1/4}$. After you rewrite it, the power rule and the chain rule do the work.
+
+**Example.** $f(x)=\sqrt[4]{x^3+4x^2+7}$. Rewrite: $(x^3+4x^2+7)^{1/4}$. The new exponent is $\frac14-1=-\frac34$. The inside has the derivative $3x^2+8x$, and the 7 disappears.
+
+$$ f'(x)=\tfrac14(x^3+4x^2+7)^{-3/4}(3x^2+8x)
+
+Now the slope at $x=-3$. Put in the number at the end, piece by piece:
+
+1. The inside: $(-3)^3+4\cdot(-3)^2+7=-27+36+7=16$. Careful with the signs: the third power of $-3$ is negative, the square is positive.
+2. The power: $16^{-3/4}$. Read the exponent in three parts. The 4 below: fourth root, $\sqrt[4]{16}=2$. The 3 on top: third power, $2^3=8$. The minus: one over it, $\frac18$.
+3. The inner derivative: $3\cdot9+8\cdot(-3)=27-24=3$.
+4. Multiply the three factors: $f'(-3)=\frac14\cdot\frac18\cdot3=\frac{3}{32}$.
+
+Take the root first and then the power. $\sqrt[4]{16}$ is easy, but $16^3=4096$ first and then its fourth root is hard. Both orders give the same number.
+
+You can check the result without the rule. At $x=-3$ the height is $\sqrt[4]{16}=2$. At $x=-2.99$ the inside is $-26.7309+35.7604+7=16.0295$, and its fourth root is $2.00092$. The change is $0.00092$ on a step of $0.01$, so about $0.092$. And $\frac{3}{32}=0.09375$. ✓ The slope is small, because a fourth root flattens everything: to double the height, the inside must become 16 times as large.
+
+!! the minus in the exponent does not make the number negative. | $16^{-3/4}=\frac18$, which is positive. A minus in the exponent means “one over”. The same slip happens with $x^{-2}$.
 
 ?? $y=\sqrt[3]{x^2+4}$. Find $y'(2)$.
 => $\frac13(x^2+4)^{-2/3}\cdot2x$, at 2: $\frac13\cdot8^{-2/3}\cdot4=\frac13\cdot\frac14\cdot4=\frac13$.
 
-## Step 5. Trigonometric functions with an inside
+## Step 7. Trigonometric functions with an inside, and a number
 
-Find the slope of $y=\sec\left(\frac{3\pi}2-x\right)$ at $x=\frac\pi4$.
+Many questions ask for a **value**: find the slope of a curve at a certain place. The order that avoids slips is always the same: *derivative first, then the inside as a number, then the rest.*
+
+**Example 1.** $y=\cos\left(4x-\frac\pi3\right)$ at $x=\frac\pi6$.
+
+- Derivative: $y'=-4\sin\left(4x-\frac\pi3\right)$.
+- Inside: $\frac{4\pi}6-\frac\pi3=\frac{2\pi}3-\frac\pi3=\frac\pi3$, that is 60°.
+- Value: $-4\cdot\sin\frac\pi3=-4\cdot\frac{\sqrt3}2=-2\sqrt3\approx-3.46$.
+
+@anim uc3l2_eval | **Watch it move: from the formula to the number.** The order that avoids slips. | For y = cos(4x − π/3) at π/6 the derivative is written first, then the inside is calculated to π/3, then the sine is taken, and the result is −2√3
+
+**Example 2.** Find the slope of $y=\sec\left(\frac{3\pi}2-x\right)$ at $x=\frac\pi4$.
 
 - Outer: $\frac{\sin u}{\cos^2u}$ (this is $\sec u\tan u$). Inner: $u=\frac{3\pi}2-x$ with derivative −1.
 - At $\frac\pi4$: $u=\frac{6\pi}4-\frac\pi4=\frac{5\pi}4$, that is 225°.
@@ -103,15 +226,102 @@ Find the slope of $y=\sec\left(\frac{3\pi}2-x\right)$ at $x=\frac\pi4$.
 
 @fig circle | The unit circle with the angle 5π/4, that is 225 degrees, in the third quadrant. Both coordinates are −√2/2.
 
-@anim uc3l2_eval | **Watch it move: from the formula to the number.** The order that avoids slips. | For y = cos(4x − π/3) at π/6 the derivative is written first, then the inside is calculated to π/3, then the sine is taken, and the result is −2√3
+There are two traps in this example. The angle $\frac{3\pi}2$ is a constant, so it gives 0 in the inner derivative, and only the $-1$ is left. And three minus signs meet: one from the sine of 225°, one from the inner derivative, and the two in $\cos^2$ that cancel each other. Write them all down. Then count.
+
+If you can't remember the value of a sine, draw the unit circle. Start at the positive $x$ axis, turn left by the angle, and read the point: across is the cosine, up is the sine.
 
 ?? $y=\sin\left(2x+\frac\pi6\right)$. Find $y'\!\left(\frac\pi6\right)$.
-=> $2\cos\left(2x+\frac\pi6\right)$, inside $\frac\pi3+\frac\pi6=\frac\pi2$: $2\cdot0=0$.
+=> $2\cos\left(2x+\frac\pi6\right)$, inside $\frac\pi3+\frac\pi6=\frac\pi2$: $2\cdot0=0$. The curve is at the top of a wave.
 
-## Step 6. The practice sets
+## Step 8. Half-lives, doubling times and percent
 
-- **Derivatives of aˣ and logₐx:** $x$ above: multiply by $\ln a$. Logarithm: divide by $\ln a$.
-- **Chain rule capstone:** all four types of this lesson. For values: derivative first, then the inside as a number, then the rest.
+Bases other than $e$ appear in real life, because people count in halves, doubles, tens and percent.
+
+**A half-life.** Of 80 mg of a drug, half is gone after every 4 hours: $D(t)=80\cdot\left(\frac12\right)^{t/4}$. The inner function is $\frac t4$, with derivative $\frac14$. So
+
+$$ D'(t)=80\cdot\left(\tfrac12\right)^{t/4}\cdot\ln\tfrac12\cdot\tfrac14=-0.173\cdot D(t)
+
+At every moment the body loses 17.3 percent of what is there, per hour. After 4 hours, 40 mg are left, and the loss is $0.173\cdot40\approx6.9$ mg per hour. After 8 hours, 20 mg are left, and the loss is only half as fast.
+
+@fig half | The drug curve D(t) = 80 times one half to the t/4 with tangent lines at t = 0, 4 and 8. The heights are 80, 40 and 20 mg, the slopes −13.9, −6.9 and −3.5 mg per hour.
+
+**Growth in percent.** A cost grows by 5% per year: $C(t)=200\cdot1.05^t$. The derivative is $200\cdot1.05^t\cdot\ln1.05$, and $\ln1.05\approx0.0488$. So the speed of growth at any moment is 4.88% per year, a little less than 5%. The missing bit comes from growth on top of growth within the year.
+
+**Doublings.** In a culture, cells double every 3 hours: $N(t)=500\cdot2^{t/3}$. Then $N'(t)=500\cdot2^{t/3}\cdot\frac{\ln2}{3}$. The number $\frac{\ln2}{3}\approx0.231$ is the growth rate per hour. For any doubling time $T$ the rate is $\frac{\ln2}T$, and for any half-life it is $-\frac{\ln2}T$.
+
+?? A radioactive substance has a half-life of 10 days. What fraction of it decays per day, at any moment?
+=> $\frac{\ln2}{10}\approx0.069$, about 6.9% per day.
+
+## Step 9. All rules on one page
+
+You now have every rule for derivatives that this course uses, except the inverse functions (lessons 3.5 and 3.6). Here they are together. $k$ is a constant, $u$ and $v$ are functions of $x$.
+
+| Rule | Formula |
+| --- | --- |
+| constant | $\frac{d}{dx}k=0$ |
+| sum, difference | $(u\pm v)'=u'\pm v'$ |
+| constant factor | $(ku)'=ku'$ |
+| power | $(x^n)'=nx^{n-1}$ |
+| product | $(uv)'=u'v+uv'$ |
+| quotient | $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$ |
+| chain | $f(u)'=f'(u)\cdot u'$ |
+
+| Function | $\sin x$ | $\cos x$ | $\tan x$ | $e^x$ | $\ln x$ | $a^x$ | $\log_ax$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Derivative | $\cos x$ | $-\sin x$ | $\frac{1}{\cos^2x}$ | $e^x$ | $\frac1x$ | $a^x\ln a$ | $\frac{1}{x\ln a}$ |
+
+Copy the two tables onto a card, and cover the right side when you practice.
+
+**Where the chain rule comes from.** You can already understand the plan of the proof. A small step $\Delta x$ changes $u$ by $\Delta u$, and that changes $y$ by $\Delta y$. For the three changes, plain fractions hold:
+
+$$ \frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}
+
+Now let $\Delta x$ shrink. A differentiable function is continuous, so $\Delta u$ shrinks too. Both fractions on the right become derivatives. Two smaller facts are needed on the way, and lesson 3.12 shows them one by one. You also see there how the quotient rule follows from the product rule and the chain rule.
+
+?? Which rules do you need for $y=x^2\cdot3^{5x}$?
+=> The product rule for the two factors. Inside it, the power rule for $x^2$ and the chain rule for $3^{5x}$.
+
+## Step 10. Five problems from start to finish
+
+**Problem 1.** $f(x)=4\cdot10^{x^2-3x}$. Find $f'(x)$ and $f'(3)$.
+
+Inner $u=x^2-3x$, $u'=2x-3$. Three factors, and the 4 in front: $f'(x)=4\cdot10^{x^2-3x}\cdot\ln10\cdot(2x-3)$. At 3 the exponent is $9-9=0$, so $10^0=1$: $f'(3)=4\cdot1\cdot\ln10\cdot3=12\ln10\approx27.6$.
+
+**Problem 2.** $f(x)=\log(x^2-5)$. Find the slope at $x=3$.
+
+No base means base 10. $f'(x)=\frac{2x}{(x^2-5)\ln10}$. At 3: $\frac{6}{4\ln10}=\frac{6}{9.21}\approx0.651$.
+
+**Problem 3.** $f(x)=\sqrt[3]{x^2+3x-2}$. Find $f'(2)$.
+
+Rewrite: $(x^2+3x-2)^{1/3}$. Derivative: $\frac13(x^2+3x-2)^{-2/3}(2x+3)$. At 2 the inside is $4+6-2=8$. Then $8^{-2/3}=\frac{1}{(\sqrt[3]8)^2}=\frac14$. The last factor is 7. Result: $\frac13\cdot\frac14\cdot7=\frac{7}{12}$.
+
+**Problem 4.** Find the tangent line to $y=3^{x-2}$ at $x=2$.
+
+Height: $3^0=1$. Slope: $3^{x-2}\ln3\cdot1$, at 2 just $\ln3\approx1.10$. Line: $y=1+\ln3\cdot(x-2)$. Test at $x=2.1$: the line gives 1.110, the curve $3^{0.1}=1.116$. ✓
+
+**Problem 5.** The pH of a solution is $\text{pH}=-\log c$, where $c$ is the concentration of acid particles. Blood has $c=4\cdot10^{-8}$ mol/L. By how much does the pH change if $c$ grows by $0.1\cdot10^{-8}$?
+
+Derivative: $-\frac{1}{c\ln10}$. At $c=4\cdot10^{-8}$: $-\frac{1}{4\cdot10^{-8}\cdot2.303}\approx-1.09\cdot10^7$ per mol/L. Times the small change $10^{-9}$: about $-0.011$. The pH falls from 7.398 by one hundredth. The minus is right: more acid, lower pH.
+
+?? In Problem 1, what would you get if you forgot $\ln10$?
+=> $4\cdot3=12$ instead of 27.6. A multiple choice test will offer both.
+
+## Step 11. The practice sets
+
+- **Derivatives of aˣ and logₐx** has five kinds of questions: $a^x$ and $\log_ax$, each with a number in front and each written as $f'(x)$ or as $\frac{d}{dx}$, and the plain $\log x$. With $x$ above, multiply by $\ln a$. With a logarithm, divide by $\ln a$. For the plain log the base is 10. The number in front stays.
+- **Chain rule capstone** has four kinds: exponential, logarithmic, trigonometric, radical. The first two ask for a formula, the last two mostly for a value at one place. For values: derivative first, then the inside as a number, then the rest.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**11a.** $f(x)=7\cdot2^x$. Options: (A) $7\cdot2^{x-1}$, (B) $7\cdot2^x\ln2$, (C) $7\cdot2^x\ln x$. ***Answer:*** (B). In (A) someone used the power rule. In (C) the ln has the wrong input: it is $\ln$ of the **base**.
+
+**11b.** $\frac{d}{dx}[-4\log x]=\,?$ ***Answer:*** Base 10: $-\frac{4}{x\ln10}$.
+
+**11c.** $f(x)=5^{x^2+2}$. Find $f'(x)$. ***Answer:*** Three factors: $5^{x^2+2}\cdot\ln5\cdot2x$.
+
+**11d.** $y=\sin\left(3x-\frac\pi2\right)$. Find the slope at $x=\frac\pi3$. ***Answer:*** $3\cos\left(3x-\frac\pi2\right)$. Inside: $\pi-\frac\pi2=\frac\pi2$. $3\cdot\cos\frac\pi2=0$.
+
+**11e.** $f(x)=\sqrt[4]{x^2+7}$. Find $f'(3)$. ***Answer:*** $\frac14\cdot16^{-3/4}\cdot6=\frac14\cdot\frac18\cdot6=\frac{3}{16}$.
 
 ## Summary
 
@@ -122,6 +332,12 @@ Find the slope of $y=\sec\left(\frac{3\pi}2-x\right)$ at $x=\frac\pi4$.
 | $\log_ax$ | $\frac{1}{x\ln a}$ |
 | $\log_au$ | $\frac{u'}{u\ln a}$ |
 | $\sqrt[n]u$ | $\frac1nu^{\frac1n-1}\cdot u'$ |
+
+- Every positive base is a power of $e$: $a=e^{\ln a}$. That is where the factor $\ln a$ comes from.
+- Exponentials: slope is a fixed multiple of the height.
+- Variable above: copy and multiply by $\ln$ of the base. Variable below: power rule.
+- Roots: write them as powers. A minus in the exponent means one over.
+- For a value: derivative first, inside second, the rest last.
 
 ## Check yourself
 
@@ -161,19 +377,30 @@ Find the slope of $y=\sec\left(\frac{3\pi}2-x\right)$ at $x=\frac\pi4$.
 12. For which $a$ does $a^x$ have the slope 2 at 0?
 => $\ln a=2$, so $a=e^2\approx7.39$.
 
-13. A drug has a half-life of 4 hours: $D(t)=80\cdot\left(\frac12\right)^{t/4}$ mg. Find $D'(4)$.
-=> $80\left(\frac12\right)^{t/4}\ln\frac12\cdot\frac14$, at 4: $40\cdot(-0.6931)\cdot0.25\approx-6.93$ mg per hour.
+13. A culture doubles every 5 hours: $N(t)=300\cdot2^{t/5}$. Find $N'(10)$ and say what it means.
+=> $300\cdot2^{t/5}\cdot\ln2\cdot\frac15$, at 10: $1200\cdot0.6931\cdot0.2\approx166$. After ten hours there are 1,200 cells, and they grow by about 166 per hour.
 
 14. The surprise of an event with probability $p$ is $S(p)=-\log_2p$ bits. Find $S'(p)$ at $p=0.25$.
 => $-\frac{1}{p\ln2}=-\frac{4}{0.6931}\approx-5.77$ bits per unit of probability. The rarer the event, the faster the surprise changes.
 
-15. Choose all that are correct. (a) $\frac{d}{dx}6^x=x\,6^{x-1}$. (b) $\frac{d}{dx}6^x=6^x\ln6$. (c) $\frac{d}{dx}x^6=x^6\ln6$. (d) $\frac{d}{dx}\log_6x=\frac{\ln6}{x}$. (e) $\frac{d}{dx}\log_6x=\frac{1}{x\ln6}$.
+15. Loudness in decibels is $L=10\log\frac{I}{I_0}$, where $I$ is the intensity and $I_0$ a constant. Find $\frac{dL}{dI}$.
+=> $\log\frac I{I_0}=\log I-\log I_0$, so $\frac{10}{I\ln10}$. At loud places the same extra intensity adds fewer decibels.
+
+16. Choose all that are correct. (a) $\frac{d}{dx}6^x=x\,6^{x-1}$. (b) $\frac{d}{dx}6^x=6^x\ln6$. (c) $\frac{d}{dx}x^6=x^6\ln6$. (d) $\frac{d}{dx}\log_6x=\frac{\ln6}{x}$. (e) $\frac{d}{dx}\log_6x=\frac{1}{x\ln6}$.
 => (b) and (e).
 
-16. Find the mistake. “$\frac{d}{dx}2^{x^2}=2^{x^2}\ln2$.”
+17. Find the mistake. “$\frac{d}{dx}2^{x^2}=2^{x^2}\ln2$.”
 => The derivative of the inside is missing: $2^{x^2}\ln2\cdot2x$.
 
-17. **Mixed review (unit 3, lesson 1).** $g(2)=3$, $g'(2)=5$. Find the derivative of $2^{g(x)}$ at 2.
+18. Find the mistake. “$\frac{d}{dx}\log_7x=\frac{1}{7x}$.”
+=> The base goes into the ln: $\frac{1}{x\ln7}$. And $\ln7\approx1.95$, not 7.
+
+19. Find the mistake. “$27^{-2/3}=-9$, because the exponent is negative.”
+=> The minus means one over: $\frac{1}{(\sqrt[3]{27})^2}=\frac19$.
+
+20. **Mixed review (unit 3, lesson 1).** $g(2)=3$, $g'(2)=5$. Find the derivative of $2^{g(x)}$ at 2.
 => $2^3\ln2\cdot5=40\ln2\approx27.7$.
 
 **Ready for the practice sets?** The exercises are **Derivatives of aˣ and logₐx** and **Chain rule capstone**. If questions 4, 5 and 9 went well, go ahead.
+
+**Next: lesson 3.3, implicit differentiation.** The chain rule now works on equations in which $y$ is not alone on one side.

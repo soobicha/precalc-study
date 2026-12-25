@@ -14,3 +14,10 @@ def line(q,y,t,segs,pts):
 q=P((-8.6,5.6),(-.7,2.6),axes=False)
 line(q,2,'$\\ln(x^2-4)$',[(-4.9,-2),(2,4.9)],[(-2,1),(2,1)]); line(q,1,'$\\frac{\\sqrt{x+1}}{x-3}$',[(-1,4.9)],[(-1,0),(3,1)]); line(q,0,'$\\frac{1}{e^x-1}$',[(-4.9,4.9)],[(0,1)])
 fig(4,'domains','Three domains (blue). An open circle does not belong to the domain, a closed dot does.',[q],w=9,h=3.4)
+_a=P((-6.4,6.6),(-4.4,5.4),'(a) $f$',step=2,ystep=2,grid=True).band(-3,1,'#fdf0cc').f(lambda x:1.6*np.sin(x*.9)-.4+.5/(3-x)-.2,B,a=-6.2,b=2.89).f(lambda x:.6-1.2/(x-3)+1.8,B,a=3.18,b=6.3).dash((3,-4.4),(3,5.4),R)
+_b=P((-6.4,6.6),(-4.4,5.4),'(b) $g$',step=2,ystep=2,grid=True).band(-3,1,'#fdf0cc').f(lambda x:2+.9*np.sin((x+1)*1.1),B,a=-6.2,b=-1).f(lambda x:-2+.32*(x+1)+.5*np.sin(x+1),B,a=-.9,b=6.3).pt(-1,2,c=B).hole(-1,-2,c=B)
+fig(0,'pair','The interval $[-3,\\ 1]$ is shaded. The break of $f$ is outside of it, the break of $g$ is inside.',[_a,_b],h=4.2)
+fig(0,'shifted','$e^{x-3}$ is defined everywhere, $\\ln(x-3)$ only for $x>3$.',
+ [P((-.8,7.6),(-3.4,4.6),step=1,ystep=1).f(lambda x:np.exp(x-3),B,a=-.7,b=4.5).f(lambda x:np.log(x-3),R,a=3.034,b=7.4).dash((3,-3.4),(3,4.6),K).pt(3,1,'(3, 1)',c=B,dx=-44,dy=8).pt(4,0,c=R).txt(5.35,3.7,'$y=e^{x-3}$',c=B).txt(6.4,.75,'$y=\\ln(x-3)$',c=R,bg=True)],w=7.4,h=4.3)
+fig(0,'halfcircle','$y=\\sqrt{9-x^2}$ over $[-3,\\ 3]$: both ends are reached from the inside.',
+ [P((-4,4.4),(-.6,3.6),step=1,ystep=1).f(lambda x:np.sqrt(np.maximum(9-x*x,0)),B,a=-3,b=3,n=1200).pt(-3,0,'(−3, 0)',c=B,dx=-22,dy=-22).pt(3,0,'(3, 0)',c=B,dx=-14,dy=-22).arr((-2.55,.75),(-2.93,.2),G,2.2).arr((2.55,.75),(2.93,.2),G,2.2)],w=7,h=3.6)

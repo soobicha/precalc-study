@@ -4,3 +4,5 @@ lim(cot(x),2*pi/3,-sqrt(3)/3); lim(sec(x),pi,-1); lim(sec(x),0,1); lim(cot(x),pi
 eq(2**2-1,7-2*2); eq(2**3,Rational(24,3)); lim(2*x**2+5*x-1,-3,2); lim(-x**2-x,-2,-2); lim((x-1)/(12-3*x),6,-Rational(5,6)); lim(sqrt(8-x),-1,3); lim((x-5)/(x**2+1),5,0)
 eq(3*1-1,2); eq(1+2,3); eq(3*(-2)-1,-7); eq(4*2+1,sqrt(4)+7); lim((x**2-9)/(x+3),3,0); lim(cos(x)/(x+2),0,Rational(1,2)); eq((-2)**2+3*(-2),-2); lim((x**2-16)/(x-4),4,8); eq(5*40,200)
 lim((x+2)/Abs(x+2),-2,-1,'-'); lim(Abs(x-3)/(x-3),3,1,'+'); lim(Abs(x-3)/(x-3),3,-1,'-')
+q_=lambda x:-x**2-4*x+3; eq(q_(-2),7); eq(2*(-1)**3-1-5,-8); eq((2*Rational(2)+5)/(-3*2+3),-3); lim((x+3)/log(x),E,E+3); near(4.01/float(log(1.01)),403,0.2)
+lim((4-x**2)/(2*x+1),3,-Rational(5,7)); lim(cot(x),pi/6,sqrt(3)); eq(3**2,Rational(18,2)); eq(Rational(18,6),3); lim(x/log(x),E,E); lim(csc(x),pi/3,2*sqrt(3)/3); eq(cos(pi),-1); eq(sin(pi),0); lim(Abs(2*x+6)/(x+3),-3,2,'+'); lim(Abs(2*x+6)/(x+3),-3,-2,'-'); lim((5*x-15)/Abs(x-3),3,5,'+'); lim((5*x-15)/Abs(x-3),3,-5,'-'); eq(sin(0),0); near(-5/.1**2,-500)

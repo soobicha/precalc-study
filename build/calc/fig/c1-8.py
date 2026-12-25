@@ -13,3 +13,9 @@ fig(2,'approx','$y=\\frac{e^{2x}-1}{x}$ near 0. No algebra removes the $\\frac00
  [P((-.055,.055),(1.92,2.08),xt=[-.05,-.01,.01,.05],yt=[1.95,2.05]).f(f,B,a=-.055,b=-.0008).f(f,B,a=.0008,b=.055).pt(-.01,f(-.01),'(−0.01, 1.980)',c=K,dx=-6,dy=12).pt(.01,f(.01),'(0.01, 2.020)',c=K,dx=8,dy=-12).hole(0,2,'2',c=R,dx=-12,dy=6)],w=7.6,h=4)
 fig(3,'tools','The form of the expression names the tool. These four rows are enough for the practice sets.',
  [table([['you got $\\frac{0}{0}$ and you see','tool','example'],['polynomials on top and below','factor and cancel','$\\frac{x^2-9x+20}{x^2-3x-10}$'],['a square root $\\pm$ a number','conjugate','$\\frac{\\sqrt{5x-6}-2}{x-2}$'],['sine, cosine, double angles','identity','$\\frac{\\cos(2x)}{\\sin x-\\cos x}$'],['$e^x$ or $\\ln x$ mixed with $x$','table or graph','$\\frac{e^{2x}-1}{x}$']])],w=9.4,h=3.9)
+_a=P((-1.2,3.2),(-8,8),'(a) $\\frac{1}{x-1}$',step=1,ystep=4).f(lambda x:1/(x-1),B,a=-1.1,b=.88).f(lambda x:1/(x-1),B,a=1.12,b=3.1).dash((1,-8),(1,8),R).txt(2.4,5,'1.01 gives 100',c=G,fs=12,bg=True).txt(-.1,-6,'0.99 gives −100',c=G,fs=12,bg=True)
+_b=P((-1.2,3.2),(-8,8),'(b) $\\frac{1}{(x-1)^2}$',step=1,ystep=4).f(lambda x:1/(x-1)**2,B,a=-1.1,b=.645).f(lambda x:1/(x-1)**2,B,a=1.355,b=3.1).dash((1,-8),(1,8),R).txt(2.6,5,'up on\nboth sides',c=G,fs=12,bg=True)
+fig(0,'boxb','Box B: a nonzero number over 0. Two test numbers close to 1 show how the curve runs away.',[_a,_b],h=4.2)
+_a=P((2.6,8.2),(-.9,.9),'(a) one zero above, one below',step=1,ystep=.5).f(lambda x:(x-4)/(x+2),B,a=2.7,b=8).hole(5,1/7,'(5, 1/7)',c=R,dx=8,dy=-16)
+_b=P((.6,8.2),(-24,32),'(b) one zero above, two below',step=1,ystep=10).f(lambda x:(x+4)/(x-4),B,a=.8,b=3.67).f(lambda x:(x+4)/(x-4),B,a=4.27,b=8).dash((4,-24),(4,32),R)
+fig(0,'holes','Two endings after factoring: a hole with a height (box C) and an asymptote (box B).',[_a,_b],h=4.2)

@@ -9,3 +9,9 @@ q.txt(-3.027,-.42,'left: smaller',c=R).txt(-2.971,-.42,'right: larger',c=G).txt(
 fig(3,'left','Left of −3 are the smaller numbers, such as −3.01. There $x+3$ is negative.',[q],w=8.6,h=2.2)
 fig(4,'trig','(a) $y=\\frac{1}{1-\\cos x}$: the bottom is never negative. (b) $y=\\frac{x-4}{\\sin x}$: the bottom changes its sign at 0.',
  [P((-3,3),(-3,24),'(a)',step=1,ystep=5).f(lambda x:1/(1-np.cos(x)) if abs(x)>.05 else np.nan,B,b=-.05).f(lambda x:1/(1-np.cos(x)) if abs(x)>.05 else np.nan,B,a=.05),P((-2.4,2.4),(-40,40),'(b)',step=1,ystep=20).f(lambda x:(x-4)/np.sin(x),B,b=-.02).f(lambda x:(x-4)/np.sin(x),B,a=.02)],h=4.1)
+_a=P((-3.4,5.4),(-9,9),'(a) $x=1$ is vertical',step=1,ystep=3).f(lambda x:2/(x-1),B,a=-3.2,b=.777).f(lambda x:2/(x-1),B,a=1.223,b=5.2).dash((1,-9),(1,9),R)
+_b=P((-.6,21),(-.4,6.2),'(b) $y=3$ is horizontal',step=5,ystep=1).f(lambda x:3+5*np.sin(1.6*x)/(x+1.6),B,a=0,b=20.5).dash((0,3),(20.5,3),R)
+fig(0,'both-asym','The outputs run along a vertical asymptote. They settle at a horizontal one, and may cross it.',[_a,_b],h=4.2)
+_f=lambda x:(x+2)/(x*x-9)
+_a=P((-7.4,7.6),(-4.4,4.4),'',step=1,ystep=1).f(_f,B,a=-7.2,b=-3.04).f(_f,B,a=-2.955,b=2.8).f(_f,B,a=3.18,b=7.3).dash((-3,-4.4),(-3,4.4),R).dash((3,-4.4),(3,4.4),R).pt(-2,0,'(−2, 0)',dx=8,dy=10)
+fig(0,'two-asym','One factor changes its sign at each asymptote: down and up at −3, down and up at 3.',[_a],w=6.2,h=4.2)
