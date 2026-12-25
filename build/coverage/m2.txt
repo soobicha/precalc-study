@@ -1,0 +1,131 @@
+@m2-1
+read: every word, 2026-12-25
+V1 Partial derivatives, introduction = S1 small push input change output ratio; S1 graph slope number lines; S2 point plane right up; S2 curly tells only a part of the story; S3 freeze put in before; S4 pretend letter number term; S8 change of the output divided by push
+V2 Graphical understanding of partial derivatives = S7 cut hill upright wall curve; S7 rise over run tangent line; S7 other wall slope; S8 slopes need graph two inputs don't get used; S8 several outputs component
+V3 Formal definition of partial derivatives = S9 new value minus old one; S9 limit not one particular push; S9 only one place one input moves; S9 slopes every direction small change definition
+V4 Symmetry of second partial derivatives = S10 functions again four; S10 notation right to left short left to right; S11 mixed two ways different same; S11 Schwarz continuous exceptions
+P1 Basic partial derivatives = S5 powers added up; S5 sine cosine factor; S5 letter not there at all
+P2 Finding partial derivatives = S6 two separate parts drops out; S6 other letters names; S6 looks like product rule number; S6 looks like quotient rule divide
+P3 Higher order partial derivatives = S12 twice by first power; S12 exponent brings out once more; S12 three times gone after first; S12 mixed both letters survives
+
+@m2-2
+read: every word, 2026-12-25
+V1 Gradient = S2 partial derivatives below each other; S2 number point arrow vector field; S2 nabla arrow of instructions operator memory trick; S2 hundred inputs full derivative
+V2 Gradient and graphs = S3 arrow two times position away from origin; S3 drawn shorter color; S4 fog fast higher steepest ascent; S4 two peaks uphill; S4 length steep near a peak level; S4 obvious surprising
+V3 Gradient and contour maps = S6 perpendicular every contour map; S6 zoom straighter parallel neighbor line; S6 fixed climb shortest way straight across
+V4 Directional derivative = S7 tiny step two parts; S7 dot product any number of inputs; S7 notation nabla small books write; S7 axis partial special
+V5 Directional derivative, formal definition = S9 vectors point unit vector; S9 direction only one place any other vector; S8 step longer changes output more still divide; S8 books put division definition
+V6 Directional derivatives and slope = S8 upright wall angle tangent line; S8 divide by length; S8 same wall same curve three values; S8 velocity length should count
+V7 Why the gradient is the direction of steepest ascent = S10 unit vector largest slope; S10 swing shadow longest; S10 unit vector along gradient length; S10 made for dot products follows; S1 shadow dropped length
+P1 Finding gradients = S2 2 inputs formula; S2 2 inputs at a point; S2 3 inputs formula; S2 3 inputs at a point
+P2 Visual gradient = S5 level ground peak bottom saddle; S5 gradient opposite arrow; S5 ball roll negative
+P3 Finding directional derivatives = S9 directional derivative inputs; S7 three steps gradient point dot product; S7 space nothing changes; S7 straight along axis; S9 limit recognize 2 or 3 inputs; S9 limit only one partial
+
+@m2-3
+read: every word, 2026-12-25
+P1 Introduction to partial derivatives = S1 partial derivative with respect; S1 del two different symbols; S1 difference calculation none more than one input; S2 nudge change; S3 slice parabola straight line slope every; S3 limit definition step along wall slides
+P2 Second partial derivatives = S4 whole tree; S4 mixed two different letters; S4 general term order numbers; S4 Schwarz Clairaut continuous; S5 one order other jump; S6 left to right right to left; S6 product rule three factors
+P3 The gradient = S1 operator derivative gradient similar functions; S1 arrow full operators how many parts; S7 short both parts small almost level; S7 three inputs space million; S8 peak arrows in low point away
+P4 Directional derivatives (introduction) = S9 velocity output changes twice as fast; S9 notations five; S9 nudge only guess both; S9 three inputs backward; S11 run rise length; S11 unit vector gradient dot product; S11 books length definition
+P5 Directional derivatives (going deeper) = S10 definition step divide; S10 split right up different place continuous; S12 puzzle budget dot product lengths; S12 proportion best direction
+
+@m2-4
+read: every word, 2026-12-25
+V1 Vector-valued functions intro = S1 two functions start end; S1 unit vectors along the axes; S1 position vectors nailed origin same length direction; S1 tip draws the curve
+V2 Vector-valued functions differentiation = S2 old position plus arrow new position; S2 not a position vector describes change; S3 part by part divide; S3 difference quotient ordinary limit; S3 shorter divide smaller direction turns along the curve; S7 length how fast curve alone doesn't know; S5 attach tangent line; S3 average change one moment
+V3 Differential of a vector valued function = S11 multiply tiny; S11 step right up negative; S11 books three forms; S11 limit not really a fraction
+V4 Vector valued function derivative example = S7 same path half the time; S7 same place not same time; S7 same direction twice length; S8 velocity how fast direction speed only number Pythagoras
+P1 Vector-valued functions differentiation = S4 rules one kind wrong order added
+P2 Parametric velocity and speed = S8 velocity space product short; S8 speed plane square; S8 helix constant; S6 signs right left up down; S9 speed constant distance; Q9 speed; Q10 speed
+
+@m2-5
+read: every word, 2026-12-25
+V1 Multivariable chain rule = S2 three functions one two numbers; S2 ordinary derivative straight not partial; S2 long way put small example don't need new rule; S3 pattern product rule pieces compare; S3 multivariable chain rule test
+V2 Multivariable chain rule intuition = S4 tiny push place moves; S4 changes both same time sum divide; S4 looks fractions canceled remember; S4 part comes from
+V3 Vector form of the multivariable chain rule = S6 dot product gradient velocity; S6 compare outside inside; S6 100 variables formula
+V4 Multivariable chain rule and directional derivatives = S9 directional derivative along velocity place; S9 speed counts twice; S9 where came from doesn't matter direction fast
+V5 More formal treatment of multivariable chain rule = S11 definition ordinary function small number; S11 straight step gap divide; S11 little anything tiny compared; S11 definition directional derivative vector; S11 leave makes no difference
+P1 Multivariable chain rule intro = S6 numbers belong together gradient given; S6 space three parts; Q1 find; Q3 find
+P2 Multivariable chain rule = S7 linear function; S7 space place gradient velocity; S7 root constant; S8 formula replace every; S8 logarithm; S8 space example sin
+
+@m2-6
+read: every word, 2026-12-25
+V1 Curvature intuition = S1 steering wheel locks drives circle open field; S1 radius of curvature small sharp; S1 number large bends much turn over
+V2 Curvature formula, part 1 = S2 unit tangent vector direction length; S3 arrows places move starting point fan; S3 road doesn't care fast per meter; S3 double bars arrow number
+V3 Curvature formula, part 2 = S2 divide length keep direction; S4 circle speed velocity radius; S2 big small different things
+V4 Curvature formula, part 3 = S4 divide turning second speed; S4 length circle fits canceled; S6 root denominator general curve look up; S6 first and second derivatives
+V5 Curvature formula, part 4 = S7 cross product numerator; S7 second derivative tip velocity arrow; S7 along longer faster slower perpendicular turns; S7 area parallelogram
+V6 Curvature formula, part 5 = S7 twice as fast acceleration area; S7 divide speed three times; S7 third power denominator; S7 same curvature doesn't change
+V7 Curvature of a helix, part 1 = S5 spiral staircase circle climbs; S5 speed velocity constant; S5 best circle tilted
+V8 Curvature of a helix, part 2 = S5 length last part constant; S5 pull apart straighter wire flat; S5 same everywhere no
+V9 Curvature of a cycloid = S6 four derivatives put in; S6 don't learn by heart meaning look up; S8 formula numerator race track
+
+@m2-7
+read: every word, 2026-12-25
+V1 Computing the partial derivative of a vector-valued function = S2 component letter frozen each; S2 two letters two partial derivatives
+V2 Partial derivative of a parametric surface, part 1 = S3 flat sheet point space lifted; S3 straight line becomes curve; S4 tiny push divide; S4 length long arrow small push moves far stretched; S4 signs guess then calculate
+V3 Partial derivative of a parametric surface, part 2 = S5 freeze green curve backward forward; S3 grid lines two families; S4 end arrow larger; S5 two arrows tangent plane; S5 other directions mixtures
+V4 Partial derivatives of vector fields = S7 arrow attached each place; S7 move same starting point tip; S7 divide step limit; S7 walk right tip moves down
+V5 Partial derivatives of vector fields, component by component = S8 right part up part four partial derivatives; S8 theorems books simply expect; S8 three neighbors walking direction; S8 negative longer smaller; S8 look ahead divergence curl
+P1 Visual parametric surfaces = S6 surface choose formula test points; S6 waves nothing changes along
+P2 Partial derivatives of vector valued functions = S9 surfaces letters parts; S9 field plane; S9 field space wrong choices
+
+@m2-8
+read: every word, 2026-12-25
+P1 Derivatives of vector-valued functions = S2 component product rule; S2 arrow shift start place touches curve; S1 place derivative arrow velocity; Q3 speed root square
+P2 Curvature = S3 steering wheel locks circle radius of curvature; S4 unit tangent vector velocity divided length; S4 derivative tip pulls side perpendicular; S5 recipe five steps helix; S5 same everywhere before calculation; Q7 road almost straight; Q5 unit vector direction
+P3 Multivariable chain rule, simple version = S6 number line push machine partner gradient velocity; S6 smaller error proof idea; S6 directional derivative along velocity; S7 without the rule path in influences separately; S7 small task don't need; S9 thermometer never changes formula; S9 perpendicular velocity contour line
+P4 Partial derivatives of parametric surfaces = S10 square function puts somewhere space doughnut; S10 horizontal line constant long way around ring; S11 derivative each component frozen; S11 push step along red circle velocity; S11 height doesn't change third part
+
+@m2-9
+read: every word, 2026-12-25
+V1 Divergence intuition, part 1 = S1 leaf arrow velocity moment somewhere else path; S1 count leaves inside circle; S1 thinner denser; S2 pour in new water source sink drain bathtub; S2 positive electric charge magnetic field
+V2 Divergence intuition, part 2 = S8 takes whole vector field gives function number; S3 slow in fast out difference positive; S3 fast in slow out negative; S3 left right goes out above below cancel
+V3 Divergence formula, part 1 = S5 field only part right left; S5 three cases grows left to right; S5 arrows shorter numbers larger case
+V4 Divergence formula, part 2 = S6 bottom to top grows; S6 arrow split part right upward added; S6 small box four sides diagonal
+V5 Divergence example = S8 place what you see; S8 surprising depends only; S8 balance grow quickly
+V6 Divergence notation = S10 triangle gradient vector operators; S10 dot product first second apply; S10 space three parts 100 variables; S10 letters don't matter first variable
+P1 Visual divergence = S4 sign center small circle; S4 positive spiral out; S4 negative much comes bottom; S4 zero layers slide
+P2 Finding divergence = S7 plane point; S7 plane formula; S7 space point; S7 space formula third component
+
+@m2-10
+read: every word, 2026-12-25
+V1 2d curl intuition = S2 flowing water stick on the water turns; S2 river places with different curls; S2 magnetic field nobody turns wheel; S2 slip video speaker mixes words; S3 C zero corners top right bottom left
+V2 2d curl formula = S3 perfect whirl four neighbors; S4 right up above left down below; S4 Q grows when x grows; S4 P falls minus in front; S3 more surroundings look like this picture
+V3 2d curl example = S8 field full of whirls; S8 one short formula tells each place; S8 whirl counterclockwise whirl clockwise
+V4 2d curl nuance = S5 hold the wheel with finger right side stronger; S5 grows from left to right also true; S6 far out on the right looks like a stream just as fast; S6 unusual constant depends
+V5 Describing rotation in 3d with a vector = S1 turns per second radians sign agreed; S9 axis and the speed vector; S9 right-hand rule fingers thumb; S9 three numbers everything; S9 earth north pole
+V6 3d curl intuition, part 1 = S10 lay them on the floor flat field; S10 counterclockwise arrow points up; S10 clockwise arrow points down; S10 number already know
+V7 3d curl intuition, part 2 = S10 copy every height layer; S10 column tornado; S10 tennis ball floats magic turn; S9 clockwise seen from below
+V8 3d curl formula, part 1 = S11 cross product determinant plane; S11 unit vectors first row; S11 trick instructions functions
+V9 3d curl formula, part 2 = S11 cover column change the sign; S11 third part old curl plane; S11 turning around x-axis; S11 learn long formula by heart remember only
+V10 3d curl computation example = S12 write the determinant six small derivatives; S12 zeros derivatives letter doesn't appear; S11 instructions apply function
+P1 Visual curl = S3 sign center two pairs; S3 runs inward doesn't turn the wheel negative; S3 zero arrows equal
+P2 Finding curl in 2D = S8 asks number point; S8 formula
+P3 Finding curl in 3D = S12 linear constant; S12 quadratic; S12 trigonometric
+P4 Symbols practice: The gradient = S13 scalar field; S13 vector field; S13 undefined
+
+@m2-11
+read: every word, 2026-12-25
+P1 Divergence = S1 arrows same length color speed; S1 operator takes function vector field; S10 sum numbers on the diagonal; S2 drops ink short moment density; S2 patch same drops larger down; S3 confusing think of the field outward plus; S3 source sink steady flow drain; S4 can't be squeezed divergence-free; S3 as many numbers as takes dimensions; S3 more of a source or a sink; S3 in space three parts imagine
+P2 Intuition for divergence formula = S5 small puzzle arrows around signs; S5 from left to right change divide; S5 arrow at the point not used; S6 three cases zero positive negative; S6 all four arrows come in
+P3 Curl warmup, fluid rotation in two dimensions = S7 stick that points up upper end left; S7 stick that points to the right; S7 sum half average angular speed; S9 calculate plug interpret; S8 turning shearing keeps area
+P4 Curl, fluid rotation in three dimensions = S10 flat field floor copied every height; S10 each part flat field plane axis; S10 earth north pole seconds; S11 propeller stick wind arrow with feathers; S11 steepest climb fastest turning; S12 point can't turn smaller and smaller; S7 bicycle wheel spokes nobody says; S13 calculate determinant half length mostly plane
+
+@m2-12
+read: every word, 2026-12-25
+V1 Laplacian intuition = S3 operator function goes in new function comes out; S3 scalar function vector field second derivative; S3 hill uphill arrows sink negative; S3 valley away source positive; S3 saddle two come in two go out; S2 how much like a minimum
+V2 Laplacian computation example = S4 gradient the constant disappears factor comes out; S4 divergence derive first part second part add; S4 test largest value peak
+V3 Explicit Laplacian formula = S5 short way straight pure; S5 variables sum sign; S5 long way understanding short way calculating
+V4 Harmonic Functions = S7 everywhere three lines not an equation; S7 one variable integrate straight lines; S7 curves up in one direction down in the other; S1 left neighbor lower right higher average; S2 whole ring of neighbors; S8 can't see this at once every ring; S10 heat nothing changes settled temperature
+P1 Finding the Laplacian = S6 sum inside sine cosine exponential; S6 divergence gradient same thing; S9 harmonic yes zero for all inputs; S9 harmonic letter is left no
+
+@m2-13
+read: every word, 2026-12-25
+V1 Jacobian prerequisite knowledge = S1 grid lines stay straight parallel evenly spaced; S1 columns where the unit arrows go; S1 point 3 times first arrow plus 2 times second; S2 linear two rules stretch add; S2 every matrix follows both rules
+V2 Local linearity for a multivariable function = S2 function not linear grid bent; S2 matrix needs only four numbers; S3 small piece zoom straighter; S3 at another point different matrix
+V3 The Jacobian matrix = S4 tiny step right change output; S4 change divided by the step fixed numbers; S4 step up second column; S5 one row each output one column each input; S5 row gradient one output
+V4 Computing a Jacobian matrix = S5 name the outputs derive plug in the point; S5 matrix of functions matrix of numbers; S5 check with the picture red green
+P1 Finding the Jacobian = S7 matrix with gaps which output which letter; S7 inputs outputs rows columns; Q6 row column
+V5 The Jacobian Determinant = S8 unit square parallelogram base height area; S8 every shape circle multiplied by the determinant; S9 factor for small areas near this point; S9 half the area; Q12 determinant answer
+P2 Jacobian determinant = S10 leave it the same; S10 expand it finitely; S10 contract it finitely; S10 contract it infinitely; S10 three inputs small volumes

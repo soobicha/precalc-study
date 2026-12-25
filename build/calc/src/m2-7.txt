@@ -1,178 +1,401 @@
 Calculus 3, unit 2, lesson 7 from scratch: partial derivatives when the output is a vector
-Now the output is a point in space or an arrow. The calculation is as easy as always: component by component. The meaning is new. On a surface, a partial derivative is an arrow that touches the surface. In a vector field, it says how the arrows change from place to place.
+Until now the output of $f(x,y)$ was one number. Now it is a point in space or an arrow. The calculation is as easy as before: component by component. The meaning is new. On a surface, a partial derivative is an arrow that touches the surface. In a vector field, it says how the arrows change from place to place.
 
-The one idea behind the whole lesson: **take the partial derivative of every component. The result is again a vector: the way in which the output starts to move.**
+The one idea behind the whole lesson: **take the partial derivative of every component. The result is again a vector. It says in which direction the output starts to move, and how fast.**
 
-**Where you will use this.** Two such arrows span the tangent plane of a surface. Their cross product is in every surface integral (unit 4). And the four partial derivatives of a vector field are the building blocks of divergence and curl, the next two lessons.
+**Where you will use this.** Two such arrows span the tangent plane of a surface, and their cross product is in every surface integral of unit 4. The four partial derivatives of a vector field are the building blocks of divergence and curl, the next lessons. And a layer of a neural network also has many outputs. Its table of partial derivatives is the Jacobian of lesson 2.13.
+
+**A good place to stop.** After Step 6, with the practice set about surfaces. Steps 7 to 9 are about vector fields and the second practice set.
 
 @fig patch | A curved surface with a grid of curves. At one point two arrows touch the surface: one for a step in t, one for a step in s.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) Find $\frac{\partial}{\partial t}(t\,s^2)$.
+(a) Find $\frac{\partial}{\partial t}(s^2t)$ and $\frac{\partial}{\partial s}(s^2t)$.
 
 (b) Which surface is $(u\cos v,\,u\sin v,\,u)$?
 
-(c) In the field $F(x,y)=(xy,\,y^2-x^2)$, which arrow is attached to $(1,2)$?
+(c) In the field $F(x,y)=\left(\frac12x^2,\;3-xy\right)$, which arrow is attached to the point $(2,1)$?
 
 (d) What does the graph of $z=x+y$ look like?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $s^2$. See lesson 2.1.
+=> (a) $s^2$ and $2st$. See lesson 2.1.
 => (b) A cone. See lesson 1.4.
-=> (c) $(2,3)$. See lesson 1.4.
-=> (d) A flat tilted sheet. It rises in $x$- and in $y$-direction. See lesson 1.6.
+=> (c) $(2,1)$. See lesson 1.4.
+=> (d) A flat tilted sheet. It rises in the $x$- and in the $y$-direction. See lesson 1.6.
 
-## Step 1. Calculate
+## Step 1. Background: three kinds of functions with two inputs
 
-Take $\vec v(t,s)=\left(t^2-s^2,\;ts,\;ts^2-st^2\right)$. For $\frac{\partial\vec v}{\partial t}$ the letter $s$ is frozen, in each component:
+You have met all three in unit 1. They differ only in their output, but you draw them in very different ways.
 
-$$ \frac{\partial\vec v}{\partial t}=\begin{pmatrix}2t\\s\\s^2-2st\end{pmatrix}\qquad\frac{\partial\vec v}{\partial s}=\begin{pmatrix}-2s\\t\\2ts-t^2\end{pmatrix}
+| Function | Input | Output | Picture |
+| --- | --- | --- | --- |
+| $f(x,y)$ | a place on the floor | one number | graph: a height over each place |
+| $\vec v(t,s)$ | two parameters | a point in space, 3 numbers | a surface, like a bent sheet |
+| $F(x,y)$ | a place in the plane | an arrow, 2 numbers | a field: an arrow at each place |
 
-Two letters are possible, so there are two partial derivatives. Each of them is a vector with three parts.
+The question in this lesson is always the same: **I change one input a little and keep the other one fixed. What does the output do?** For $f$ the answer was one number, a slope. For the other two the answer needs more numbers, because the output has more parts.
+
+?? A function has 2 inputs and 3 outputs. How many numbers does one of its partial derivatives have?
+=> 3, one for each output.
+
+## Step 2. The calculation: component by component
+
+Take the surface
+
+$$ \vec v(t,s)=\begin{pmatrix}t^2-s\\t+s\\s^2t\end{pmatrix}
+
+For $\frac{\partial\vec v}{\partial t}$ the letter $s$ is frozen, in each component. For $\frac{\partial\vec v}{\partial s}$ the letter $t$ is frozen.
+
+| Component | by $t$ ($s$ is a number) | by $s$ ($t$ is a number) |
+| --- | --- | --- |
+| $t^2-s$ | $2t$ | $-1$ |
+| $t+s$ | $1$ | $1$ |
+| $s^2t$ | $s^2$ | $2st$ |
+
+$$ \frac{\partial\vec v}{\partial t}=\begin{pmatrix}2t\\1\\s^2\end{pmatrix}\qquad\qquad\frac{\partial\vec v}{\partial s}=\begin{pmatrix}-1\\1\\2st\end{pmatrix}
+
+There are two letters, so there are two partial derivatives. Each one is a vector with three parts. Nothing new was needed: three small tasks from lesson 2.1, one below the other.
+
+!! The components never mix. | The first part of the answer comes only from the first component. If you add the parts, or put the derivative by $t$ and the derivative by $s$ into one vector, it is wrong.
 
 ?? $\vec f(v,w)=(v^2,\,vw,\,\cos w)$. Find $\frac{\partial\vec f}{\partial v}$ and $\frac{\partial\vec f}{\partial w}$.
 => $(2v,\,w,\,0)$ and $(0,\,v,\,-\sin w)$.
 
-## Step 2. What it means on a surface
+## Step 3. How a flat sheet becomes a surface
 
-At $(t,s)=(1,1)$ the point is $\vec v=(0,1,0)$. Now move only $t$. The point runs along a curve on the surface, exactly the curve with frozen $s=1$. Its velocity at the start is
+Before you can see the arrows, you have to see the surface. Imagine the input as a flat rubber sheet with a grid on it. Each point of the sheet has two coordinates, $t$ and $s$. The function takes every point and puts it somewhere in space. All together the sheet is lifted, bent and stretched.
 
-$$ \frac{\partial\vec v}{\partial t}(1,1)=(2,\,1,\,-1)
+Where does the point $(t,s)=(1,1)$ go? Put it in: $\vec v(1,1)=(1-1,\;1+1,\;1\cdot1)=(0,2,1)$. A few more:
 
-**Read it like a velocity:** forward in $x$, forward in $y$, down in $z$. The arrow **touches** the surface there, it is tangent to it.
+| $(t,s)$ | $(1,1)$ | $(1.5,1)$ | $(0.5,1)$ | $(1,1.5)$ | $(1,0.5)$ |
+| --- | --- | --- | --- | --- | --- |
+| $\vec v(t,s)$ | $(0,2,1)$ | $(1.25,2.5,1.5)$ | $(-0.75,1.5,0.5)$ | $(-0.5,2.5,2.25)$ | $(0.5,1.5,0.25)$ |
 
-With $s$ you get a second curve through the same point, and a second arrow: $\frac{\partial\vec v}{\partial s}(1,1)=(-2,1,1)$. Backward in $x$, forward in $y$, up in $z$.
+**The grid is the important thing.** On the flat sheet, draw the straight line on which $s=1$ all the time and only $t$ changes. The function turns this line into a curve on the surface. The line with $t=1$, where only $s$ changes, becomes a second curve. Both go through the point $(0,2,1)$, because both lines go through $(1,1)$.
+
+@fig sheet | Left: the flat sheet with the coordinates t and s. A red line s = 1 and a green line t = 1 cross at (1, 1). Right: the surface with the same two lines, now curves through the point (0, 2, 1).
+
+@anim um2l7_morph | **Watch it move: the sheet is lifted.** | A flat grid of t and s bends into a surface in space. The red line s = 1 and the green line t = 1 become curves on it
+
+So every grid line on a surface is a walk with one frozen letter. When you see a picture of a surface with a grid, you see the two families of curves at once.
+
+?? On this surface, which curve do you get for $t=0$?
+=> $\vec v(0,s)=(-s,\,s,\,0)$. A straight line that stays at the height 0.
+
+## Step 4. The first arrow: only $t$ changes
+
+Stand on the surface at $(0,2,1)$ and let only $t$ grow. You walk along the red curve. Give $t$ a tiny push of 0.01:
+
+$$ \vec v(1.01,\,1)-\vec v(1,1)=(0.0201,\;2.01,\;1.01)-(0,2,1)=(0.0201,\;0.01,\;0.01)
+
+This tiny arrow leads from the old point to the new one. Now divide by the push, as always: $(2.01,\,1,\,1)$. It is no longer tiny. With smaller and smaller pushes it becomes
+
+$$ \frac{\partial\vec v}{\partial t}(1,1)=(2,\,1,\,1)
+
+exactly what the formula $(2t,\,1,\,s^2)$ says. You know this from lesson 2.4. It is a **velocity**: $t$ is the time, $s$ is a constant, and the point moves along a curve. So the arrow is tangent to the curve, and the curve lies in the surface. The arrow **touches the surface**.
+
+**Read it like a velocity.** The three signs tell you where the walk goes:
+
+| Part | Value | The point goes |
+| --- | --- | --- |
+| $x$ | $+2$ | forward in $x$ |
+| $y$ | $+1$ | forward in $y$, half as fast |
+| $z$ | $+1$ | up |
+
+You can also do it the other way around: look at the red curve in the picture, guess the signs, and then calculate. That is a good test of your calculation.
+
+**The length also means something.** A long arrow means: a small push in $t$ moves the point far. There the sheet was stretched a lot. A short arrow means: the point hardly moves, the sheet was squeezed together. On our red curve the walker gets faster and faster:
+
+| $(t,s)$ | $(0.5,1)$ | $(1,1)$ | $(1.5,1)$ |
+| --- | --- | --- | --- |
+| Arrow $(2t,\,1,\,s^2)$ | $(1,1,1)$ | $(2,1,1)$ | $(3,1,1)$ |
+| Length | 1.73 | 2.45 | 3.32 |
+
+You know this from the globe. The two parameters there are the longitude (east and west) and the latitude (north and south). One degree to the east is about 111 kilometers at the equator, about 79 kilometers at 45° north, and at the pole it is nothing at all. The step in the parameter is always the same, one degree. But the arrow gets shorter and shorter.
+
+@fig globe | A globe with three circles of latitude. The arrow for a step to the east is long at the equator, shorter at 45° north and very short near the pole.
+
+!! Which end of the arrow? | The curve alone has two directions. The arrow always points to where $t$ gets **larger**. If you aren't sure, calculate one more point with a larger $t$.
+
+?? At a point of a surface $\frac{\partial\vec v}{\partial t}=(0,-1,3)$. In which direction does the point start when $t$ grows?
+=> No change in $x$, backward in $y$, and strongly up.
+
+## Step 5. The second arrow, and the tangent plane
+
+Now freeze $t=1$ and let $s$ grow. You walk along the green curve, and the arrow is
+
+$$ \frac{\partial\vec v}{\partial s}(1,1)=(-1,\;1,\;2)
+
+Backward in $x$, forward in $y$, up in $z$, and up twice as fast as to the side.
 
 @anim um2l7_grid | **Watch it move: two directions on a surface.** | A point on a curved surface. First t grows and the point walks along a red curve with its tangent arrow. Then s grows, along a green curve
 
-The two arrows are not parallel. So together they show the whole **tangent plane**: every direction in which you can leave the point without leaving the surface.
+**Two arrows, one plane.** The red and the green arrow don't point in the same direction. Together they span a flat piece, the **tangent plane**. It touches the surface at this point.
 
-**A doughnut.** $\vec v=\left((3+\cos s)\cos t,\,(3+\cos s)\sin t,\,\sin s\right)$. $\frac{\partial\vec v}{\partial t}=\left(-(3+\cos s)\sin t,\,(3+\cos s)\cos t,\,0\right)$. The third part is 0. That must be so: if only $t$ changes, you walk around the axis at the same height.
+**All other directions are mixtures.** What if $t$ and $s$ both change at the same time? If $t$ grows with the rate $a$ and $s$ with the rate $b$, the point moves with
 
-!! On a graph it was a slope, here it is an arrow. | For $z=f(x,y)$ the output is one number, so $\frac{\partial f}{\partial x}$ is one number. For a parametric surface the output is a point, so the partial derivative has three parts.
+$$ a\,\frac{\partial\vec v}{\partial t}+b\,\frac{\partial\vec v}{\partial s}
 
-?? $\vec v(u,h)=(2\cos u,\,2\sin u,\,h)$, a pipe. Find $\frac{\partial\vec v}{\partial h}$ and say in which direction it points.
-=> $(0,0,1)$. Straight up, along the pipe.
+That is the directional derivative again, only with arrows in place of numbers. For example, with $a=1$ and $b=1$ (diagonally on the sheet): $(2,1,1)+(-1,1,2)=(1,2,3)$. For $a=1$ and $b=-1$: $(3,0,-1)$. All these arrows lie in the tangent plane. So two arrows are enough to know all the directions in which you can leave the point.
 
-## Step 3. What it means in a vector field
+**The plane as an approximation.** Near the point the surface looks almost like its tangent plane. So you can estimate where a nearby point is, without the formula of the surface. Take $t=1.1$ and $s=1.2$, so a push of 0.1 and a push of 0.2:
 
-$F(x,y)=(xy,\;y^2-x^2)$. At $(1,2)$ the arrow is $(2,3)$. Take a small step to the right, to $(1.1,\,2)$. The arrow there is $(2.2,\;2.79)$. It has changed by $(0.2,\,-0.21)$. Per unit of the step that is about $(2,\,-2.1)$.
+$$ (0,2,1)+0.1\cdot(2,1,1)+0.2\cdot(-1,1,2)=(0,\;2.3,\;1.5)
 
-The formula gives
+The true point is $\vec v(1.1,\,1.2)=(0.01,\;2.3,\;1.584)$. Not bad for two arrows. This is the same idea as the tangent line in Calculus 1, and it comes back in lesson 3.1.
 
-$$ \frac{\partial F}{\partial x}=\begin{pmatrix}y\\-2x\end{pmatrix}\qquad\text{at }(1,2):\;\begin{pmatrix}2\\-2\end{pmatrix}
+**Perpendicular to the surface.** The cross product of the two arrows is perpendicular to both, so it is perpendicular to the surface:
 
-So **the partial derivative says how the arrow changes** when you walk a little to the right: it gets longer to the right and tips down.
+$$ \begin{pmatrix}2\\1\\1\end{pmatrix}\times\begin{pmatrix}-1\\1\\2\end{pmatrix}=\begin{pmatrix}1\cdot2-1\cdot1\\1\cdot(-1)-2\cdot2\\2\cdot1-1\cdot(-1)\end{pmatrix}=\begin{pmatrix}1\\-5\\3\end{pmatrix}
 
-@fig change | The field arrows at (1, 2) and at (1.4, 2). Both are moved to the same start. The small arrow from one tip to the other is the change, down to the right.
+You will need this arrow very often in unit 4.
 
-!! $\frac{\partial F}{\partial x}$ is not the arrow of the field. | $F$ is the arrow at the place. $\frac{\partial F}{\partial x}$ is the **change** of the arrows. A constant field has long arrows, but all its partial derivatives are zero.
+**Surfaces that you know.** On simple surfaces you can guess both arrows before you calculate:
 
-?? $F(x,y)=(3,\,x)$. What does $\frac{\partial F}{\partial x}$ say?
-=> $(0,1)$. If you go to the right, the arrows get longer upward. The part to the right stays 3.
+| Surface | $\vec v$ | First arrow | Second arrow |
+| --- | --- | --- | --- |
+| pipe | $(2\cos u,\,2\sin u,\,h)$ | $\frac{\partial\vec v}{\partial u}=(-2\sin u,\,2\cos u,\,0)$, around the pipe | $\frac{\partial\vec v}{\partial h}=(0,0,1)$, straight up |
+| cone | $(r\cos u,\,r\sin u,\,r)$ | $\frac{\partial\vec v}{\partial u}=(-r\sin u,\,r\cos u,\,0)$, around, and longer higher up | $\frac{\partial\vec v}{\partial r}=(\cos u,\,\sin u,\,1)$, up along the side |
+| graph | $(x,\,y,\,f(x,y))$ | $\frac{\partial\vec v}{\partial x}=(1,\,0,\,f_x)$ | $\frac{\partial\vec v}{\partial y}=(0,\,1,\,f_y)$ |
 
-## Step 4. Four questions about a field
+@fig known | A pipe, a cone and a graph, each with one point and its two tangent arrows.
 
-Write the field as $F=(P,\,Q)$. $P$ is the part to the right, $Q$ is the part upward. Then there are four partial derivatives:
+Look at the last row. For an ordinary graph the arrow is “one step to the right, and $f_x$ up”. The old slope is in the third part. So nothing you learned before was wrong. It was a special case.
 
-| | step to the right ($x$) | step up ($y$) |
-| --- | --- | --- |
-| **right part** $P$ | $P_x$ | $P_y$ |
-| **up part** $Q$ | $Q_x$ | $Q_y$ |
+**One surface, two descriptions.** The bowl $z=x^2+y^2$ can be written as a graph, $(x,\,y,\,x^2+y^2)$, or with radius and angle, $(r\cos u,\,r\sin u,\,r^2)$. Take the point $(0,1,1)$. In the first description it belongs to $x=0$, $y=1$, in the second one to $r=1$, $u=\frac{\pi}{2}$.
 
-For $F=(xy,\,y^2-x^2)$: $P_x=y$, $P_y=x$, $Q_x=-2x$, $Q_y=2y$.
+| | First arrow | Second arrow | Cross product |
+| --- | --- | --- | --- |
+| graph | $(1,\,0,\,2x)=(1,0,0)$ | $(0,\,1,\,2y)=(0,1,2)$ | $(0,-2,1)$ |
+| radius and angle | $(\cos u,\,\sin u,\,2r)=(0,1,2)$ | $(-r\sin u,\,r\cos u,\,0)=(-1,0,0)$ | $(0,-2,1)$ |
 
-**Read a sign from the picture.** Take a place on the $x$-axis with $x=2$, $y=0$. There $P_y=2>0$. So if you go up, $P$ grows: below the axis the arrows point a little to the left, above it a little to the right. And $Q_x=-4<0$: if you go to the right, the arrows point down more and more.
+The arrows are not the same, because the two walks are not the same. But they span the same plane, and the cross product points in the same direction. The tangent plane belongs to the surface. The two arrows belong to the way you describe it.
 
-Next lesson: $P_x$ and $Q_y$ will make the **divergence**. The lesson after that: $Q_x$ and $P_y$ will make the **curl**.
+?? On a doughnut $\vec v=\left((5+2\cos s)\cos t,\,(5+2\cos s)\sin t,\,2\sin s\right)$. Find the third part of $\frac{\partial\vec v}{\partial t}$. Why does the result make sense?
+=> 0. If only $t$ changes, you walk around the axis at the same height.
 
-?? You walk to the right in a field. The arrows point up, and they get shorter. Which partial derivative is that, and what sign does it have?
-=> $Q_x$, because $Q$ is the up part. It is negative.
+## Step 6. The practice set about surfaces
 
-## Step 5. The practice sets
+**Visual parametric surfaces** shows you a surface, and you choose the formula, or the other way around. All of them are graphs $z=f(x,y)$. You don't need derivatives here, only a few test points. Do it in this order:
 
-**Partial derivatives of vector valued functions.** The answer must have as many parts as the output. Each part uses only the letter that was asked.
+1. **Find the axes.** The labels are at the positive ends. Turn your head until you know where $x$ and $y$ grow.
+2. **Put in $(0,0)$.** Is the surface at the height 0 there, above it or below it?
+3. **Walk along the $x$-axis**, so $y=0$. Does it go up, down, in waves? Then the same along the $y$-axis.
+4. **Walk along a diagonal** if two choices are left.
 
-**Example.** $f(x,y,z)=(e^{xz},\,y,\,z^2x)$. For $\frac{\partial f}{\partial z}$: $\left(x\,e^{xz},\,0,\,2zx\right)$. The wrong choices are derivatives by another letter, or sums of several derivatives.
-
-**Visual parametric surfaces.** Here they show a surface, and you choose the formula $f(x,y)$, or the other way round. Use the checks from lesson 1.3:
-
-| Formula | How to recognize it |
+| Family | How you recognize it |
 | --- | --- |
-| $x+y$ | flat, highest where both are positive |
-| $x-y$ | flat, highest at large $x$ and small $y$ |
-| $x^2+y^2$ | round bowl, touches 0 |
-| $x^2+y^2-1$ | the same bowl, one lower |
-| $\sin(x)$ | waves in $x$-direction, no change along $y$ |
-| $\sin(x)+\sin(y)$ | hills and valleys like an egg carton |
-| $\lvert x+y\rvert$ | a fold like an open book |
+| $x+y$, $x-y$, $-x+y$, $-x-y$ | flat. It is highest in the corner where both terms are positive. For $x-y$: large $x$, negative $y$ |
+| $x^2+y^2$ | round bowl, open to the top |
+| $4-x^2-y^2$ | the same bowl upside down, with the top at the height 4 |
+| $x^2-y^2$ | saddle: up along $x$, down along $y$ |
+| $\cos x$ | waves along $x$. Nothing changes along $y$, like corrugated iron |
+| $\cos x+\cos y$ | hills and valleys like an egg carton |
+| $\cos(x+y)$ | waves that run diagonally |
+| $\lvert x-y\rvert$ | a fold like an open book. The fold lies where $x=y$ |
 
-@fig gallery | Six small surfaces: the plane x + y, the plane x − y, the bowl x² + y², the waves sin(x), the egg carton sin(x) + sin(y), and the open book |x + y|.
+@fig gallery | Six small surfaces: the plane x + y, the bowl 4 − x² − y² upside down, the saddle x² − y², the waves cos(x), the egg carton cos(x) + cos(y), and the open book |x − y|.
 
-Put in $(0,0)$ first, then a point far away on each axis. Two or three numbers are usually enough. And look which end of the axis is labeled: that is the positive one.
+**The four planes.** They are easy to mix up. Put in the four corners of the floor:
+
+| | $(1,1)$ | $(1,-1)$ | $(-1,1)$ | $(-1,-1)$ | Highest corner |
+| --- | --- | --- | --- | --- | --- |
+| $x+y$ | 2 | 0 | 0 | $-2$ | $x$ and $y$ positive |
+| $x-y$ | 0 | 2 | $-2$ | 0 | $x$ positive, $y$ negative |
+| $-x+y$ | 0 | $-2$ | 2 | 0 | $x$ negative, $y$ positive |
+| $-x-y$ | $-2$ | 0 | 0 | 2 | $x$ and $y$ negative |
+
+So for a plane you only have to find its highest corner in the picture.
+
+**Example.** A surface is at the height $-2$ in the middle and gets higher in all directions, everywhere in the same way. The choices are $x^2+y^2-2$, $x^2+y^2$, $\lvert x+y\rvert-2$ and $2-x^2-y^2$. At $(0,0)$ the values are $-2$, 0, $-2$ and 2, so two choices are left. Now walk along the diagonal $y=-x$: $\lvert x+y\rvert-2$ stays at $-2$, but the surface goes up in all directions. So it is $x^2+y^2-2$.
+
+!! A letter that is missing in the formula means: no change in this direction. | The graph of $\cos x$ is not one curve but a whole surface. Each slice along $y$ is a straight horizontal line.
 
 ?? Which formula fits a surface that is flat along the direction $y=-x$ and folds up on both sides of this line? $\lvert x+y\rvert$ or $\lvert x-y\rvert$?
-=> On $y=-x$ the sum $x+y$ is 0. So it is $\lvert x+y\rvert$.
+=> On $y=-x$ the sum $x+y$ is 0 all the time. So it is $\lvert x+y\rvert$.
+
+## Step 7. In a vector field: how the arrows change
+
+Now the output isn't a point but an arrow, attached to each place. Take
+
+$$ F(x,y)=\begin{pmatrix}\frac12x^2\\3-xy\end{pmatrix}
+
+At $(2,1)$ the arrow is $(2,\,1)$. Take a step of 0.5 to the right, to $(2.5,\,1)$. The arrow there is $(3.125,\,0.5)$. How has the arrow changed? To compare two arrows, move them to the same starting point. The change is the small arrow **from the tip of the old one to the tip of the new one**:
+
+$$ (3.125,\,0.5)-(2,\,1)=(1.125,\,-0.5)
+
+Divide by the step: $(2.25,\,-1)$. With a step of 0.1 you get $(2.05,\,-1)$. In the limit it is $(2,\,-1)$, and that is what the formula says:
+
+$$ \frac{\partial F}{\partial x}=\begin{pmatrix}x\\-y\end{pmatrix}\qquad\text{at }(2,1):\;\begin{pmatrix}2\\-1\end{pmatrix}
+
+In words: if you walk to the right, the tip of the arrow moves to the right and a little down. The arrow gets longer and flatter.
+
+@fig change | Left: two arrows of the field, at (2, 1) and at (2.5, 1). Right: both moved to one starting point. The red arrow from tip to tip is the change, to the right and down.
+
+!! $\frac{\partial F}{\partial x}$ is not the arrow of the field. | $F$ is the arrow at the place. $\frac{\partial F}{\partial x}$ is the **change** of the arrows. A field with long arrows that are all the same has the change $(0,0)$ everywhere.
+
+?? $F(x,y)=(3,\,x)$. What does $\frac{\partial F}{\partial x}$ say?
+=> $(0,1)$. If you go to the right, the right part stays 3, and the up part grows by 1 per unit.
+
+## Step 8. Four questions about a field
+
+It often helps to look at the two components alone. People write the field as $F=(P,\,Q)$. $P$ is the part to the right, $Q$ is the part upward. (Many theorems in books simply say $P$ and $Q$ and expect you to know that.) You can walk in two directions and look at two parts, so there are four partial derivatives:
+
+| | I walk to the right ($x$) | I walk up ($y$) |
+| --- | --- | --- |
+| **right part** $P$ | $\frac{\partial P}{\partial x}$ | $\frac{\partial P}{\partial y}$ |
+| **up part** $Q$ | $\frac{\partial Q}{\partial x}$ | $\frac{\partial Q}{\partial y}$ |
+
+For $P=\frac12x^2$ and $Q=3-xy$, at the place $(2,1)$:
+
+| | Formula | At $(2,1)$ | What you see |
+| --- | --- | --- | --- |
+| $\frac{\partial P}{\partial x}$ | $x$ | 2 | to the right, the arrows get a larger right part |
+| $\frac{\partial P}{\partial y}$ | 0 | 0 | upward, the right part stays the same |
+| $\frac{\partial Q}{\partial x}$ | $-y$ | $-1$ | to the right, the up part gets smaller |
+| $\frac{\partial Q}{\partial y}$ | $-x$ | $-2$ | upward, the up part gets smaller, twice as fast |
+
+@fig four | Two small pieces of the field around (2, 1). Left: three neighbors in a row to the right, with their right parts in red. Right: three neighbors one above the other, with their up parts in green, 3, 1 and −1.
+
+@anim um2l7_walk | **Watch it move: walk through the field.** The bars show the two parts of the arrow. | A walker goes through the field from (2, 1) first to the right and back, then up and back. The arrow changes, and two bars show its right part P and its up part Q
+
+**Read a sign from a picture.** In a test you often have only the drawing. Do it like this:
+
+1. Decide which part you look at: how far do the arrows go to the right ($P$), or how far up ($Q$)?
+2. Look at three neighbors in the walking direction.
+3. Does this part grow? Then the sign is $+$. Does it shrink? Then $-$. No change: 0.
+
+Be careful with negative values. If the up parts are $-1$, $-2$, $-3$, the arrows get **longer**, but $Q$ gets **smaller**. The sign is $-$.
+
+**The same from a table.** A weather service doesn't have a formula. It has measurements. Here is the wind at five stations, in kilometers per hour. $P$ is the part to the east, $Q$ the part to the north:
+
+| Station | 10 km west | center | 10 km east | 10 km south | 10 km north |
+| --- | --- | --- | --- | --- | --- |
+| $P$ | 12 | 15 | 18 | 15 | 15 |
+| $Q$ | 6 | 6 | 6 | 11 | 1 |
+
+From west to east, over 20 kilometers, $P$ grows from 12 to 18. So $\frac{\partial P}{\partial x}\approx\frac{18-12}{20}=0.3$. From south to north, $Q$ falls from 11 to 1: $\frac{\partial Q}{\partial y}\approx\frac{1-11}{20}=-0.5$. The other two are 0. A computer calculates exactly like this, at thousands of places, for every weather forecast.
+
+**Four simple fields** that you should know by sight:
+
+| Field | $\frac{\partial P}{\partial x}$ | $\frac{\partial P}{\partial y}$ | $\frac{\partial Q}{\partial x}$ | $\frac{\partial Q}{\partial y}$ | It looks like |
+| --- | --- | --- | --- | --- | --- |
+| $(x,\,y)$ | 1 | 0 | 0 | 1 | everything runs away from the center |
+| $(-y,\,x)$ | 0 | $-1$ | 1 | 0 | a whirl |
+| $(y,\,0)$ | 0 | 1 | 0 | 0 | layers of water that slide over each other |
+| $(x,\,-y)$ | 1 | 0 | 0 | $-1$ | in from above and below, out to the sides |
+
+@fig fields | Four small vector fields: (x, y) runs away from the center, (−y, x) turns around it, (y, 0) slides in layers, and (x, −y) comes in from above and below and goes out to the sides.
+
+**A look ahead.** $\frac{\partial P}{\partial x}$ and $\frac{\partial Q}{\partial y}$ together make the **divergence** (lesson 2.9). $\frac{\partial Q}{\partial x}$ and $\frac{\partial P}{\partial y}$ together make the **curl** (lesson 2.10). If you understand the four signs, both are easy.
+
+?? You walk to the right in a field. The arrows point up, and they get shorter. Which partial derivative is that, and what sign does it have?
+=> $\frac{\partial Q}{\partial x}$, because $Q$ is the up part. It is negative.
+
+## Step 9. The second practice set
+
+**Partial derivatives of vector valued functions** has three kinds of questions: surfaces (2 letters in, 3 parts out), fields in the plane (2 in, 2 out) and fields in space (3 in, 3 out). The calculation is always the same.
+
+**A surface.** $f(v,w)=(v^3,\;5w,\;e^{v}+w^2)$. For $\frac{\partial f}{\partial v}$: $(3v^2,\;0,\;e^{v})$. The second part is 0, because there is no $v$ in $5w$.
+
+**A field in the plane.** $f(x,y)=\left(x^2y,\;\frac{y}{x}\right)$. For $\frac{\partial f}{\partial x}$: $\left(2xy,\;-\frac{y}{x^2}\right)$. In the second part $y$ is a number, and $\frac1x$ has the derivative $-\frac{1}{x^2}$.
+
+**A field in space.** $f(x,y,z)=(e^{xz},\;y,\;z^2x)$. For $\frac{\partial f}{\partial z}$: $\left(x\,e^{xz},\;0,\;2zx\right)$.
+
+**How the wrong choices are made.** For the last example they could be:
+
+- $\left(z\,e^{xz},\;0,\;z^2\right)$: the derivative by $x$, the wrong letter.
+- $\left(x\,e^{xz}+z\,e^{xz},\;1,\;2zx+z^2\right)$: the derivatives by all letters added.
+- $(0,\;1,\;0)$: the derivative by $y$.
+
+So read first: which letter is below in $\frac{\partial f}{\partial z}$? Underline it. Everything else is a number.
+
+**A layer of a network.** The output doesn't have to be a point or an arrow in a picture. It can be any list of numbers. A small layer takes two inputs $a$ and $b$ and gives two outputs, for example $f(a,b)=(2a-b,\;ab)$. At $a=3$, $b=1$:
+
+$$ \frac{\partial f}{\partial a}=\begin{pmatrix}2\\b\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}\qquad\frac{\partial f}{\partial b}=\begin{pmatrix}-1\\a\end{pmatrix}=\begin{pmatrix}-1\\3\end{pmatrix}
+
+If $a$ grows by 0.01, the first output grows by about 0.02 and the second one by about 0.01. If $b$ grows by 0.01, the first output falls by 0.01 and the second one grows by 0.03. Write the two columns side by side, and you have a table with four numbers. This table is called the **Jacobian**, and lesson 2.13 is all about it.
+
+?? $f(x,y,z)=(xyz,\;\cos(yz),\;x)$. Find $\frac{\partial f}{\partial y}$.
+=> $(xz,\;-z\sin(yz),\;0)$.
 
 ## Summary
 
-| Function | Output | $\frac{\partial}{\partial t}$ or $\frac{\partial}{\partial x}$ means |
+| Function | Output | The partial derivative means |
 | --- | --- | --- |
 | $f(x,y)$ | a number | slope of a slice |
-| $\vec v(t,s)$, surface | a point | arrow along the surface |
-| $F(x,y)$, field | an arrow | change of the arrows |
+| $\vec v(t,s)$, surface | a point | arrow along the surface, velocity on a grid line |
+| $F(x,y)$, field | an arrow | change of the arrows when you walk |
 
-Calculation: component by component, other letters are numbers.
+- Calculation: component by component. The other letters are numbers.
+- Two tangent arrows span the tangent plane. Their cross product is perpendicular to the surface.
+- For a field $F=(P,Q)$ there are four partial derivatives.
 
 ## Check yourself
 
 1. $f(v,w)=(v,\,v^3,\,w^2)$. Find $\frac{\partial f}{\partial v}$.
 => $(1,\,3v^2,\,0)$.
 
-2. $f(v,w)=(v,\,w,\,\cos(v)+\sin(w))$. Find $\frac{\partial f}{\partial w}$.
-=> $(0,\,1,\,\cos w)$.
+2. $f(v,w)=(w,\,2v,\,v\sin w)$. Find $\frac{\partial f}{\partial w}$.
+=> $(1,\,0,\,v\cos w)$.
 
-3. $f(x,y)=(-x^2y,\,x)$. Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$.
-=> $(-2xy,\,1)$ and $(-x^2,\,0)$.
+3. $f(x,y)=(-x^2y,\;x+3y)$. Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$.
+=> $(-2xy,\,1)$ and $(-x^2,\,3)$.
 
-4. $f(x,y)=\left(x,\,\frac yx\right)$. Find $\frac{\partial f}{\partial y}$.
-=> $\left(0,\,\frac1x\right)$.
+4. $f(x,y)=\left(x,\,\frac{5y}{x}\right)$. Find $\frac{\partial f}{\partial y}$.
+=> $\left(0,\,\frac5x\right)$.
 
-5. $f(x,y,z)=(xyz,\,\sin z,\,\cos z)$. Find $\frac{\partial f}{\partial z}$.
-=> $(xy,\,\cos z,\,-\sin z)$.
+5. $f(x,y,z)=(x^2z,\;\ln z,\;y)$. Find $\frac{\partial f}{\partial z}$.
+=> $\left(x^2,\,\frac1z,\,0\right)$.
 
-6. $f(x,y,z)=(e^{yz},\,7,\,y-z^2x)$. Find $\frac{\partial f}{\partial y}$.
-=> $(z\,e^{yz},\,0,\,1)$.
+6. $f(x,y,z)=(e^{xy},\;7,\;y-z^2x)$. Find $\frac{\partial f}{\partial y}$.
+=> $(x\,e^{xy},\,0,\,1)$.
 
-7. A surface is $\vec v(t,s)=(t,\,s,\,t^2-s^2)$. Find the two tangent arrows at $(1,1)$.
-=> $\frac{\partial\vec v}{\partial t}=(1,0,2t)=(1,0,2)$ and $\frac{\partial\vec v}{\partial s}=(0,1,-2s)=(0,1,-2)$.
+7. A surface is $\vec v(t,s)=(t,\,s,\,t^2-s^2)$. Find the two tangent arrows at $(t,s)=(1,1)$.
+=> $(1,0,2t)=(1,0,2)$ and $(0,1,-2s)=(0,1,-2)$.
 
-8. At a point, $\frac{\partial\vec v}{\partial t}=(0,-1,3)$. In which direction does the point start when $t$ grows?
-=> No change in $x$, back in $y$, and strongly up.
+8. Find an arrow that is perpendicular to the surface of question 7 at this point.
+=> The cross product: $(0\cdot(-2)-2\cdot1,\;2\cdot0-1\cdot(-2),\;1\cdot1-0\cdot0)=(-2,\,2,\,1)$.
 
-9. A sphere is $\vec v(\varphi,\theta)=(\sin\varphi\cos\theta,\,\sin\varphi\sin\theta,\,\cos\varphi)$. Which part of $\frac{\partial\vec v}{\partial\theta}$ is zero? Why?
+9. On the surface of question 7, $t$ and $s$ both grow with the rate 1. In which direction does the point move? What happens to its height?
+=> $(1,0,2)+(0,1,-2)=(1,1,0)$. The height stays the same at this moment.
+
+10. A sphere is $\vec v(\varphi,\theta)=(\sin\varphi\cos\theta,\,\sin\varphi\sin\theta,\,\cos\varphi)$. Which part of $\frac{\partial\vec v}{\partial\theta}$ is zero? Why?
 => The third. If only $\theta$ changes, you go around at the same height.
 
-10. $F(x,y)=(2x,\,3y)$. Find $P_x$, $P_y$, $Q_x$, $Q_y$.
-=> 2, 0, 0, 3.
+11. $F(x,y)=(2x,\,3y)$. Find the four partial derivatives of $P$ and $Q$.
+=> $\frac{\partial P}{\partial x}=2$, $\frac{\partial P}{\partial y}=0$, $\frac{\partial Q}{\partial x}=0$, $\frac{\partial Q}{\partial y}=3$.
 
-11. $F(x,y)=(-y,\,x)$. Find the four partial derivatives. Which two are not zero?
-=> $P_x=0$, $P_y=-1$, $Q_x=1$, $Q_y=0$. This field turns, and only the “cross” derivatives are different from 0.
+12. $F(x,y)=(-y,\,x)$. Find the four partial derivatives. Which two aren't zero?
+=> $\frac{\partial P}{\partial y}=-1$ and $\frac{\partial Q}{\partial x}=1$. This field turns around the origin, and only the “crossed” derivatives are different from 0.
 
-12. Walking up in a field, the arrows point to the right and get longer. Which partial derivative is that, and which sign?
-=> $P_y>0$.
+13. You walk up in a field. The arrows point to the right and get longer. Which partial derivative is that, and which sign does it have?
+=> $\frac{\partial P}{\partial y}>0$.
 
-13. Which surface has waves only in $y$-direction? (a) $\sin(x)$. (b) $\sin(y)$. (c) $\sin(x+y)$.
+14. You walk to the right. The arrows point down and get longer. Which partial derivative, and which sign?
+=> $\frac{\partial Q}{\partial x}$. The up part is negative and gets even smaller, so the sign is $-$.
+
+15. Which surface has waves only in the $y$-direction? (a) $\sin(x)$. (b) $\sin(y)$. (c) $\sin(x+y)$.
 => (b). Along $x$ nothing changes. In (c) the waves run diagonally.
 
-14. Find the mistake. “$F=(5,5)$ has large arrows, so $\frac{\partial F}{\partial x}$ is large.”
-=> The field is constant. Its change is $(0,0)$.
+16. Which of these are true for $f(x,y)=-x+y$? Choose all. (a) It is flat. (b) It is 0 at the origin. (c) It is highest where $x$ and $y$ are large and positive. (d) It is highest where $x$ is negative and $y$ is positive.
+=> (a), (b) and (d).
 
-15. Two tangent arrows at a point are $(1,0,2)$ and $(0,1,-2)$. Find an arrow that is perpendicular to the surface there.
-=> The cross product: $(0\cdot(-2)-2\cdot1,\;2\cdot0-1\cdot(-2),\;1)=(-2,\,2,\,1)$.
+17. Find the mistake. “$F=(5,5)$ has large arrows, so $\frac{\partial F}{\partial x}$ is large.”
+=> The field is the same everywhere. Its change is $(0,0)$.
 
-16. **Mixed review (unit 1, lesson 2).** Test the result of question 15 with two dot products.
+18. Find the mistake. “$\vec v(t,s)=(t^2,\,s)$, so $\frac{\partial\vec v}{\partial t}=(2t,\,1)$.”
+=> The second part is $s$, and for $t$ it is a constant. Right is $(2t,\,0)$. The 1 belongs to $\frac{\partial\vec v}{\partial s}=(0,1)$.
+
+19. In a river the water flows to the east. Near the bank it is slow, in the middle it is fast. You swim from the south bank toward the middle, to the north. Which partial derivative do you feel, and which sign does it have?
+=> $\frac{\partial P}{\partial y}$, because the part to the east changes when you go north. It is positive until the middle.
+
+20. The cone $\vec v(r,u)=(r\cos u,\,r\sin u,\,r)$. How long is $\frac{\partial\vec v}{\partial u}$ at $r=1$, and at $r=2$? Why?
+=> $\sqrt{r^2\sin^2u+r^2\cos^2u}=r$, so 1 and 2. Higher up the circle is larger, and one full turn takes the same $2\pi$ in $u$.
+
+21. **Mixed review (unit 1, lesson 2).** Test the result of question 8 with two dot products.
 => $(-2,2,1)\cdot(1,0,2)=-2+2=0$ and $(-2,2,1)\cdot(0,1,-2)=2-2=0$.
 
-**Ready for the practice sets?** **Visual parametric surfaces** (which formula, which picture) and **Partial derivatives of vector valued functions**. For the first one, use the table in Step 5.
+**Ready for the practice sets?** **Visual parametric surfaces** (which formula, which picture) and **Partial derivatives of vector valued functions**. For the first one use the four steps of Step 6. For the second one underline the letter first.

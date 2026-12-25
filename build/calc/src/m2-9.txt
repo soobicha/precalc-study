@@ -1,15 +1,17 @@
 Calculus 3, unit 2, lesson 9 from scratch: divergence
-Think of a vector field as flowing water again. At some places the water flows apart, as if there were a small spring under it. At others it runs together, as if there were a drain. Divergence is a number for that, one for each place.
+Think of a vector field as flowing water. At some places the water flows apart, as if there were a small spring under it. At other places it runs together, as if there were a drain. Divergence is a number for that, one number for each place.
 
-The one idea behind the whole lesson: **divergence measures how much more flows out of a small region than into it. The formula is $P_x+Q_y$.**
+The one idea behind the whole lesson: **divergence measures how much more flows out of a tiny region than into it. The formula is $\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$.**
 
-**Where you will use this.** The divergence theorem in unit 5 says: add up all the springs inside a region, and you know how much flows out through its border. In machine learning, divergence appears in the models that make pictures out of noise. There a field moves points, and its divergence tells whether they get denser.
+**Where you will use this.** The divergence theorem in unit 5 says: add up all the springs inside a region, and you know how much flows out through its border. Electric fields have springs and drains, too: the positive and negative charges. Weather maps show divergence, because air that flows apart near the ground brings sunshine, and air that runs together brings rain. And in machine learning, some models make pictures out of noise by moving points along a field. The divergence tells whether the points get denser on their way.
+
+**A good place to stop.** After Step 4, with the first practice set. There you only judge pictures. Steps 5 to 10 are about the formula, for the second one.
 
 @fig three | Three vector fields. The field (x, y) flows away from the center: positive. The field (−x, −y) flows into the center: negative. The field (−y, x) turns: zero.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) $F=(x^2y,\,3y)$. Find $P_x$ and $Q_y$.
+(a) $F=(x^2y,\,3y)$. Call the components $P$ and $Q$. Find $\frac{\partial P}{\partial x}$ and $\frac{\partial Q}{\partial y}$.
 
 (b) You walk to the right, and the arrows to the right get longer. Which partial derivative is that, and what is its sign?
 
@@ -18,114 +20,264 @@ The one idea behind the whole lesson: **divergence measures how much more flows 
 (d) Compute $(1,2,3)\cdot(4,0,-1)$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $P_x=2xy$, $Q_y=3$. See lesson 2.7.
-=> (b) $P_x$, positive. See lesson 2.7.
+=> (a) $2xy$ and 3. See lesson 2.7.
+=> (b) $\frac{\partial P}{\partial x}$, positive. See lesson 2.7.
 => (c) $-y\sin(xy)$. See lesson 2.1.
 => (d) $4-3=1$. See lesson 1.2.
 
-## Step 1. The idea: draw a small circle
+## Step 1. Background: particles that follow the arrows
 
-Choose a point and draw a small circle around it. Then watch the water that crosses the circle.
+Take a vector field, and put a tiny leaf on the water. At the place where the leaf is, there is an arrow. The arrow is the velocity of the leaf **at this moment**. A little later the leaf is somewhere else, and there it feels a different arrow. So it turns, and it gets faster or slower. Step by step it draws a path.
 
-- **More goes out than in: positive divergence.** The point is a **source**.
-- **More comes in than goes out: negative divergence.** The point is a **sink**.
+@fig leaf | The vector field (1, cos x) with the path of one leaf, a wave. At four moments the arrow at the place of the leaf is drawn in red. Each time it touches the path, but it has a different direction.
+
+**Follow the arrows by hand.** Take the field $F=(1,\,\cos x)$, start at $(0,0)$ and go in small steps. In each step you ask for the arrow at your place and walk along it for the time 0.5:
+
+| Place | Arrow there | Half of it | New place |
+| --- | --- | --- | --- |
+| $(0,\,0)$ | $(1,\,1)$ | $(0.5,\,0.5)$ | $(0.5,\,0.5)$ |
+| $(0.5,\,0.5)$ | $(1,\,0.88)$ | $(0.5,\,0.44)$ | $(1,\,0.94)$ |
+| $(1,\,0.94)$ | $(1,\,0.54)$ | $(0.5,\,0.27)$ | $(1.5,\,1.21)$ |
+| $(1.5,\,1.21)$ | $(1,\,0.07)$ | $(0.5,\,0.04)$ | $(2,\,1.24)$ |
+
+The true path is the wave $y=\sin x$, and at $x=2$ it has the height 0.91. Your path is too high, because you used each arrow a little too long. With steps of 0.1 you arrive at 0.98, and with still smaller steps you come as close as you like. Computers draw flows in exactly this way. And many programs that make pictures out of noise do the same: in 20 or 50 such steps they move a point along the arrows of a field, in a space with a million dimensions.
+
+Now imagine a leaf at **every** place. A picture shows only a few of the arrows, but there is one at each point of the plane, and from point to point they change smoothly. When all the leaves move at once, you see a flow.
+
+Here is a simple question about this flow. Draw a circle around a place and count the leaves inside. Then let the flow run for a moment and count again. Is the number larger, smaller or the same? Take leaves on a regular grid, and at the start 21 of them lie inside a circle around the origin:
+
+| Field | $t=0$ | $t=0.25$ | $t=0.75$ | The flow |
+| --- | --- | --- | --- | --- |
+| $(x,\,y)$ | 21 | 9 | 5 | flows apart, gets thinner |
+| $(-x,\,-y)$ | 21 | 29 | 89 | runs together, gets denser |
+| $(-y,\,x)$ | 21 | 21 | 21 | turns, nothing changes |
+
+That is what divergence is about: **does the flow get thinner or denser around this place?**
+
+@anim um2l9_dots | **Watch it move: out, in, or neither.** | Many dots float in three fields one after the other. In (x, y) the dots leave the circle, in (−x, −y) they crowd into it, in (−y, x) as many come in as go out
+
+?? You see a field with the arrow $(0,0)$ at the center and arrows toward the center all around. What happens to the number of leaves in a small circle around the center?
+=> It grows. Leaves come in from all sides, and none can leave.
+
+## Step 2. Source, drain and balance
+
+Watch the border of a small circle. Something flows in, something flows out.
+
+- **More goes out than comes in: positive divergence.** The leaves spread out. The word says it: they diverge.
+- **More comes in than goes out: negative divergence.** The leaves come together. They converge.
 - **The same amount: divergence 0.**
 
-@anim um2l9_dots | **Watch it move: out, in, or neither.** | Many dots float in three fields one after the other. In (x, y) the dots leave the circle, in (−x, −y) they crowd in it, in (−y, x) as many come in as go out
+There is a second way to say this. Suppose the water should stay equally deep all the time. If more goes out than comes in, somebody has to pour in new water at this place. So a place with positive divergence is called a **source**, like a spring. A place with negative divergence is called a **sink**, like the drain of a bathtub. People use these words for all fields. A positive electric charge is a source of the electric field, although no water flows there. A magnetic field has no sources and no sinks at all: its divergence is 0 everywhere.
 
-Not every arrow has to point away. Water can come in slowly on the left and leave fast on the right. Then more goes out than in, and the divergence is positive, although all arrows point in the same direction.
+**Real water** can't be squeezed. So in a river the divergence is 0 at each place, except at a spring or a drain. That is the reason why a field without divergence “looks like water”, and the other ones look like gas that expands or is pressed together.
 
-!! It is not the length of the arrows that counts, but their change. | A strong river with the same arrow everywhere has divergence 0. What flows in on the left flows out on the right.
+!! Divergence belongs to a point, not to the whole picture. | A field can have a source here and a sink there. That's why you draw a **small** circle and ask only about this place.
 
-?? All arrows point to the right, and to the right they get shorter. Which sign does the divergence have?
-=> More comes in on the left than leaves on the right. Negative.
+?? Air streams out of a hole in a bicycle tire. Is the hole a source or a sink for the air outside?
+=> A source. The divergence there is positive.
 
-## Step 2. Read the sign in a picture
+## Step 3. Each sign has many faces
 
-The practice set **Visual divergence** shows a field and asks for the sign **at the center**. Do it in this order:
+The pictures with all arrows away from the center or toward it are the extreme cases. Usually there is already an arrow at the point itself. Look at these four:
+
+@fig faces | Four fields with a circle around the center. First: all arrows point to the right and get longer, slow in and fast out, positive. Second: all arrows point to the right and get shorter, fast in and slow out, negative. Third: the same arrow everywhere, zero. Fourth: out on the sides and in from above and below, zero.
+
+- **Slow in, fast out.** On the left a little water comes in. On the right much more goes out. The difference is positive, although all the arrows point in the same direction.
+- **Fast in, slow out.** The other way around: negative. Think of cars in front of a traffic jam. They all drive forward, but the first ones are slower, so the cars get denser.
+- **The same everywhere.** What comes in on the left goes out on the right: 0.
+- **Out here, in there.** On the left and on the right the water goes out. From above and below it comes in. If both are equally strong, they cancel: 0.
+
+!! It isn't the length of the arrows that counts, but their change. | A strong river with the same arrow everywhere has the divergence 0. A field with tiny arrows can have a large divergence, if the arrows change quickly.
+
+?? All arrows point up, and they get longer toward the top. Which sign?
+=> A little comes in at the bottom, more goes out at the top. Positive.
+
+## Step 4. The first practice set: read the sign in a picture
+
+**Visual divergence** shows a field and asks for the sign **at the center**. Do it in this order:
 
 1. Draw a small circle around the center in your mind.
-2. Look at the arrows on the right and on the left: does the right part **grow** from left to right?
-3. Look at the arrows on the top and at the bottom: does the up part **grow** from bottom to top?
+2. Compare the arrows on the **right** and on the **left** of it. How far does each arrow go to the right? If this number grows from left to right, that is a plus.
+3. Compare the arrows at the **top** and at the **bottom**. How far does each arrow go up? If this number grows from bottom to top, that is a plus.
 4. Add the two impressions.
 
-@fig four | Four fields with a circle around the center. (x, 0): arrows go out to the left and right, positive. (0, −y): arrows come in from above and below, negative. (1, 0): the same arrow everywhere, zero. (x, −y): out on the sides, in from above and below, zero.
+An arrow to the left counts as a negative number. So from “2 to the left” to “1 to the left” the number grows, from $-2$ to $-1$.
 
-The last one is the most interesting: on the sides the water goes out, from above and below it comes in. Both cancel. **The sign comes from the sum.**
+**An example with lengths.** Around the center you see these arrows: on the left 2 to the right, on the right 3 to the right, at the bottom 1 up, at the top 1 down. From left to right the numbers are 2 and 3, so they grow by 1. From bottom to top they are 1 and $-1$, so they fall by 2. Together: $1-2=-1$, negative. You can check it with the water. In: 2 from the left, 1 from below, 1 from above, together 4. Out: 3 to the right. More comes in than goes out.
 
-?? In a picture the arrows on both sides point toward the center. Above and below the center there are no arrows. Which sign?
-=> Negative.
+**Turning doesn't count.** When all arrows run around the center like a wheel, nothing crosses the circle. In a spiral the arrows do two things at once: they turn, and they go out or in. Forget the turning, and ask only: out or in?
 
-## Step 3. The formula
+@fig six | Six small fields with a circle around the center, marked A to F. A: arrows to the right that get longer. B: in from the sides, out to the top and bottom. C: a spiral outward. D: a spiral inward. E: layers that slide over each other. F: arrows up that get shorter toward the top.
 
-Look at the two steps above. “Does the right part grow from left to right?” is $P_x$. “Does the up part grow from bottom to top?” is $Q_y$. So:
+Try all six before you read on. **A:** positive, slow in and fast out. **B:** zero, in from the sides and out at the top and the bottom. **C:** positive, the spiral goes out. **D:** negative, the spiral goes in. **E:** zero. Each layer moves with its own speed, but along one layer nothing changes. **F:** negative. Much comes in at the bottom, little goes out at the top.
+
+?? On both sides the arrows point away from the center, very long. Above and below the center they point toward it, but they are short. Which sign?
+=> Much goes out, little comes in: positive.
+
+## Step 5. Toward the formula: only left and right
+
+How can you find the sign without a picture? Take a field that has only an $x$-part, $F=(P,\,0)$. All arrows go to the right or to the left. When is the divergence positive? There are three cases, and they have something in common:
+
+| | $P$ left of the point | $P$ at the point | $P$ right of the point | In words |
+| --- | --- | --- | --- | --- |
+| 1 | $-1$ | 0 | 1 | out on both sides |
+| 2 | 1 | 2 | 3 | slow in, fast out |
+| 3 | $-3$ | $-2$ | $-1$ | from the right: slow in, fast out on the left |
+
+@fig cases | Three rows with a point in the middle and an arrow on each side. In the first row the values of P are −1, 0 and 1, in the second 1, 2 and 3, in the third −3, −2 and −1. In each row P grows from left to right.
+
+In each row **$P$ grows** from left to right. And “$P$ grows when you go to the right” is exactly $\frac{\partial P}{\partial x}>0$. In the same way, $\frac{\partial P}{\partial x}<0$ belongs to negative divergence, and $\frac{\partial P}{\partial x}=0$ to the balance.
+
+@anim um2l9_sides | **Watch it move: P from left to right.** | A point with an arrow on its left and on its right. The three cases with growing P come one after the other, then a case with falling P. The number of dots between the arrows falls when P grows
+
+Case 3 is the one that is easy to get wrong. The arrows point to the left and get **shorter** when you go to the right. But the numbers $-3,-2,-1$ get **larger**. Water comes in from the right with the strength 1 and leaves on the left with the strength 3. More goes out: positive.
+
+?? Left of a point $P=-1$, at the point $-2$, right of it $-3$. Which sign does the divergence have?
+=> $P$ falls, so negative. From the right comes 3, to the left goes 1.
+
+## Step 6. The formula
+
+Now take a field with only a $y$-part, $F=(0,\,Q)$. The same thoughts, turned by 90 degrees: it depends on whether $Q$ grows from the bottom to the top, so on $\frac{\partial Q}{\partial y}$. A general field has both parts. Every arrow can be split into its part to the right and its part upward, and the two effects are simply added:
 
 $$ \operatorname{div}F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}
 
-**Test it with {three}.** $(x,y)$: $1+1=2$. $(-x,-y)$: $-1-1=-2$. $(-y,x)$: $0+0=0$. All signs fit.
+**Why are these two enough?** Put a small box around the point instead of a circle. It has four sides. Through the left and the right side only the part $P$ can flow. The part $Q$ runs along these sides and doesn't cross them. Through the top and the bottom only $Q$ can flow. So a diagonal arrow is no problem: its $P$ counts at the sides, its $Q$ counts at the top and the bottom.
 
-**Example.** $F=(x^2y,\;xy^2+3)$ at $(2,-1)$. $P_x=2xy$, $Q_y=2xy$, so $\operatorname{div}F=4xy=-8$. A strong sink.
+**A box with numbers.** $F=\left(\frac12x^2,\;-y\right)$, and a box with the side 1 around the point $(2,1)$. It goes from 1.5 to 2.5 in $x$ and from 0.5 to 1.5 in $y$:
 
-!! Each component by its own letter. | The first one by $x$, the second one by $y$. A term like $P=y^5$ doesn't count at all. And the result is a **number** for each place, not an arrow.
+| Side | Which part counts | Value | Water |
+| --- | --- | --- | --- |
+| right, $x=2.5$ | $P=\frac12x^2$ | 3.125 | 3.125 out |
+| left, $x=1.5$ | $P=\frac12x^2$ | 1.125 | 1.125 in |
+| top, $y=1.5$ | $Q=-y$ | $-1.5$ | 1.5 in |
+| bottom, $y=0.5$ | $Q=-y$ | $-0.5$ | 0.5 out |
 
-?? $F(x,y)=(x,\;xy)$. Find the divergence at $(3,-4)$.
-=> $1+x=4$.
+Out: $3.125+0.5=3.625$. In: $1.125+1.5=2.625$. So 1 more goes out than comes in, and the box has the area 1. The formula says: $\frac{\partial P}{\partial x}=x=2$ and $\frac{\partial Q}{\partial y}=-1$, together $2-1=1$. It fits.
 
-## Step 4. In space
+@fig box | A small box around a point with the flow through its four sides: 3.125 out on the right, 1.125 in on the left, 1.5 in at the top and 0.5 out at the bottom.
 
-With three components a third term joins:
+**In general.** For a box with the sides $h$, the right and the left side give $P\left(x+\frac h2\right)\cdot h-P\left(x-\frac h2\right)\cdot h$. Divide by the area $h^2$, and you have a difference of $P$ divided by the step $h$. For $h\to0$ that is $\frac{\partial P}{\partial x}$. The top and the bottom give $\frac{\partial Q}{\partial y}$ in the same way. So divergence is **outflow minus inflow, per area**.
+
+@anim um2l9_box | **Watch it move: a box walks through the field.** | A small box moves from left to right through the field (½x², −y). Four bars show how much flows out and in, and the sum changes from negative to zero to positive
+
+!! Each component by its own letter. | $P$ by $x$, $Q$ by $y$. The other two partial derivatives, $\frac{\partial P}{\partial y}$ and $\frac{\partial Q}{\partial x}$, don't count here at all. They belong to the curl in the next lesson.
+
+?? Test the formula with {three}. Find the divergence of $(x,\,y)$, of $(-x,\,-y)$ and of $(-y,\,x)$.
+=> $1+1=2$, then $-1-1=-2$, then $0+0=0$. All three signs fit the picture.
+
+## Step 7. The second practice set: calculate
+
+**Finding divergence** has four kinds of questions: with numbers or with letters, in the plane or in space.
+
+**In the plane, at a point.** $F=(x^2y,\;xy^2+3)$ at $(2,-1)$.
+
+1. $\frac{\partial P}{\partial x}=2xy$. Here $y$ is a number.
+2. $\frac{\partial Q}{\partial y}=2xy$. Here $x$ is a number.
+3. Add: $4xy$. Put in the point: $4\cdot2\cdot(-1)=-8$. A strong sink.
+
+**In the plane, as a formula.** $F=\left(\sin(xy),\;y^3\right)$. $\frac{\partial P}{\partial x}=y\cos(xy)$ and $\frac{\partial Q}{\partial y}=3y^2$. Together $y\cos(xy)+3y^2$.
+
+**In space** there is a third component $R$ and a third pair of sides, the floor and the ceiling of a small cube. What flows through them is $R$, and it changes with $z$:
 
 $$ \operatorname{div}F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}
 
-**Example.** $F=\left(x\,e^y,\;\sin(xz),\;z^2-y\right)$. $P_x=e^y$. $Q_y=0$, because there is no $y$ in $\sin(xz)$. $R_z=2z$. Together $e^y+2z$.
+**In space, at a point.** $F=(3x,\,-y^2,\,z^3)$ at $(5,1,2)$: $3-2y+3z^2=3-2+12=13$.
 
-**Example.** $F=(z-y,\;x-z,\;y-x)$. No component contains its own letter. So the divergence is 0 everywhere.
+**In space, as a formula.** $F=\left(x^2z,\;\sin(yz),\;e^{xy}\right)$. $\frac{\partial P}{\partial x}=2xz$, $\frac{\partial Q}{\partial y}=z\cos(yz)$, and $\frac{\partial R}{\partial z}=0$, because there is no $z$ in $e^{xy}$. Together $2xz+z\cos(yz)$.
 
-?? $F(x,y,z)=(3x,\,-y^2,\,z^3)$ at $(5,1,2)$. Find the divergence.
-=> $3-2y+3z^2=3-2+12=13$.
+**What goes wrong most often:**
 
-## Step 5. A field with both signs
+- Terms without their own letter are kept. In $Q=xy^2+3$ the 3 disappears, and in $P=y^5$ everything disappears.
+- The order is wrong: $\frac{\partial P}{\partial y}+\frac{\partial Q}{\partial x}$ instead of $\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$. Say it loud: first component by first letter, second by second.
+- The result is written as a vector, $(2xy,\,2xy)$. Divergence is **one number** for each place. The plus sign is part of it.
 
-$F=(xy,\;y^2-x^2)$. $\operatorname{div}F=y+2y=3y$. So:
+?? $F(x,y,z)=(yz,\;x+y^2,\;5z-x)$. Find the divergence as a formula and at $(1,2,3)$.
+=> $0+2y+5$. At $(1,2,3)$ it is 9.
 
-- On the $x$-axis ($y=0$) it is 0.
-- Above it, positive: the water flows apart. At $y=2$ it is 6.
-- Below it, negative.
+## Step 8. Divergence is a function: color the plane
 
-@fig heat | The field (xy, y² − x²) on a colored ground. Orange where the divergence 3y is positive, blue where it is negative.
+$\operatorname{div}$ takes a whole vector field and gives back a function. This function takes a point and gives a number. So you can color the plane with it. Take
 
-The divergence is a function itself: it takes a point and gives a number. So you can color the plane with it.
+$$ F=\begin{pmatrix}\frac13x^3-x\\[2pt]\frac13y^3\end{pmatrix}\qquad\operatorname{div}F=x^2-1+y^2=x^2+y^2-1
 
-?? Where is the divergence of $F=(x^3,\,-12y)$ zero?
-=> $3x^2-12=0$, so on the two lines $x=2$ and $x=-2$.
+You would never guess the shape from the formula of $F$, and hardly from the arrows. But the result is clear: $x^2+y^2-1$ is 0 on the unit circle, negative inside it and positive outside.
 
-## Step 6. The notation with nabla
+@fig disc | The field (x³/3 − x, y³/3) on a colored ground. Inside the unit circle the ground is blue, the divergence is negative. Outside it is orange, positive.
 
-$\nabla$ was the vector of the operators, $\left(\frac{\partial}{\partial x},\frac{\partial}{\partial y},\frac{\partial}{\partial z}\right)$. Make a dot product with $F=(P,Q,R)$, and you get exactly the formula:
-
-$$ \nabla\cdot F=\frac{\partial}{\partial x}P+\frac{\partial}{\partial y}Q+\frac{\partial}{\partial z}R
-
-So $\operatorname{div}F$ and $\nabla\cdot F$ are the same.
-
-| | takes | gives |
+| Place | $\operatorname{div}F$ | What you see |
 | --- | --- | --- |
-| $\nabla f$, gradient | a scalar function | a vector field |
-| $\nabla\cdot F$, divergence | a vector field | a scalar function |
+| $(0,0)$ | $-1$ | the arrows from the left and from the right point to the center |
+| $(1,0)$ | 0 | balance |
+| $(2,0)$ | 3 | the arrows run away to the right, and they grow quickly |
+| $(0,-2)$ | 3 | the arrows run away downward |
 
-!! The dot matters. | Without the dot: gradient. With the dot: divergence. $\nabla\cdot f$ for a scalar $f$ makes no sense, because a dot product needs two vectors.
+And something else is surprising: the divergence depends only on the distance from the origin. On each circle around the origin it is the same everywhere, although the arrows on this circle are all different. The picture alone wouldn't have told you.
 
-?? $f(x,y)=x^2+y^2$. Compute $\nabla\cdot(\nabla f)$. Is that allowed?
-=> $\nabla f=(2x,2y)$ is a vector field, so yes. $2+2=4$. It has a name of its own, the Laplacian (lesson 2.12).
+Compare the field $\left(\frac12x^2,\,3-xy\right)$ from lesson 2.7. Its arrows look complicated. But $x+(-x)=0$ everywhere. It has no sources and no sinks. So this one could be real water.
+
+?? Where is the divergence of $F=(x^3,\,-12y)$ zero, where is it negative?
+=> $3x^2-12=0$ on the two lines $x=2$ and $x=-2$. Between them it is negative.
+
+## Step 9. What the number says: how fast a patch grows
+
+You know the sign now. But what does “divergence 2” mean? Put a drop of color into the water, a small round patch with the area 1, and let it flow with $F=(x,y)$. After the time $t$ each point is $e^t$ times as far from the origin as before. So the area is $e^t\cdot e^t=e^{2t}$ times as large:
+
+| $t$ | 0 | 0.01 | 0.1 | 0.2 |
+| --- | --- | --- | --- | --- |
+| Area | 1 | 1.0202 | 1.221 | 1.492 |
+
+In the time 0.01 the area grows by about 2 percent, that is $2\cdot0.01$. **Divergence is the growth rate of a small area.** With divergence 2 a patch grows by 2 percent in a hundredth of a second. With divergence $-1$ it shrinks by 1 percent.
+
+| Field | $\operatorname{div}F$ | The round patch becomes | Area |
+| --- | --- | --- | --- |
+| $(x,\,y)$ | 2 | a larger circle | grows |
+| $(x,\,-y)$ | 0 | a long ellipse | stays the same |
+| $(-y,\,x)$ | 0 | the same circle, turned | stays the same |
+| $(-x,\,-y)$ | $-2$ | a smaller circle | shrinks |
+
+The second row is the best one. The patch changes its shape completely, and yet its area stays exactly the same: twice as long, half as wide.
+
+@anim um2l9_patch | **Watch it move: three patches of color.** | Three round patches flow in three fields. In (x, y) the patch grows, in (x, −y) it becomes a long ellipse with the same area, in (−x, −y) it shrinks. The areas are shown as numbers
+
+**In machine learning** this is used directly. If a model moves many points along a field, the points get thinner where the divergence is positive. When a patch gets 2 percent larger, the same points have 2 percent more space, so the density falls by about 2 percent. In this way a model can calculate how likely each generated picture is.
+
+?? A patch of oil has the area 50. At its place the divergence is $-0.4$ per second. How fast does its area change at this moment?
+=> $-0.4\cdot50=-20$ per second. It shrinks.
+
+## Step 10. The notation with the triangle
+
+You know $\nabla$ from the gradient. Think of it as a vector full of operators, that means of instructions that still wait for a function:
+
+$$ \nabla=\begin{pmatrix}\frac{\partial}{\partial x}\\[3pt]\frac{\partial}{\partial y}\end{pmatrix}\qquad\qquad\nabla\cdot F=\begin{pmatrix}\frac{\partial}{\partial x}\\[3pt]\frac{\partial}{\partial y}\end{pmatrix}\cdot\begin{pmatrix}P\\Q\end{pmatrix}=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}
+
+It works like a dot product: first with first, second with second, then add. Only “times” means here: **apply** the instruction $\frac{\partial}{\partial x}$ to $P$. Strictly speaking $\nabla$ isn't a real vector, because its parts aren't numbers. But as a memory aid it is perfect, and everybody writes $\nabla\cdot F$ for $\operatorname{div}F$.
+
+The best thing about it: the pattern goes on by itself. In space, $\nabla$ has three parts and $F$ has three parts, and you get the formula of Step 7. With 100 variables you get 100 terms, and you still write only $\nabla\cdot F$. For example, the field “everything away from the origin”, $F=(x_1,\,x_2,\dots,x_{100})$, has the divergence $1+1+\dots+1=100$. In the plane it was only 2. So in a space with many dimensions a cloud of points gets thinner much faster. The letters don't matter either. The first component goes with the first variable, whatever its name is.
+
+| Written | Takes | Gives |
+| --- | --- | --- |
+| $\nabla f$, gradient | a function with one number as output | a vector field |
+| $\nabla\cdot F$, divergence | a vector field | a function with one number as output |
+
+!! The dot matters. | Without the dot it is the gradient, with the dot the divergence. $\nabla\cdot f$ makes no sense for an ordinary function $f$, because a dot product needs two vectors.
+
+The two fit together. The gradient makes a vector field out of a function, and the divergence can take this field. For $f=x^2+y^2$: $\nabla f=(2x,\,2y)$, and $\nabla\cdot(\nabla f)=2+2=4$. This combination has a name of its own, the **Laplacian**. It is the topic of lesson 2.12.
+
+?? $f(x,y)=x^2y$. Which of these make sense: $\nabla f$, $\nabla\cdot f$, $\nabla\cdot(\nabla f)$? Compute those that do.
+=> $\nabla f=(2xy,\,x^2)$ and $\nabla\cdot(\nabla f)=2y+0=2y$. The one in the middle makes no sense.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| what does it measure? | outflow minus inflow at a point |
-| positive, negative, zero | source, sink, balance |
-| formula | $P_x+Q_y$ (in space $+R_z$) |
-| result | a number for each point |
-| notation | $\operatorname{div}F=\nabla\cdot F$ |
+| What does it measure? | outflow minus inflow, per area, at one place |
+| Positive, negative, zero | source, sink, balance |
+| Formula | $\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}$, in space $+\frac{\partial R}{\partial z}$ |
+| Result | one number for each place |
+| What does the size say? | growth rate of a small patch |
+| Notation | $\operatorname{div}F=\nabla\cdot F$ |
+
+In pictures: does the part to the right grow from left to right? Does the part upward grow from bottom to top? Add both. Turning doesn't count.
 
 ## Check yourself
 
@@ -142,7 +294,7 @@ So $\operatorname{div}F$ and $\nabla\cdot F$ are the same.
 => 0. Neither component contains its own letter.
 
 5. $F(x,y,z)=(x,\,-3y,\,z^2)$ at $(1,1,1)$.
-=> $1-3+2=0$.
+=> $1-3+2z=1-3+2=0$.
 
 6. $F(x,y,z)=(yz,\,xz,\,xy)$. Find $\operatorname{div}F$.
 => 0.
@@ -150,31 +302,43 @@ So $\operatorname{div}F$ and $\nabla\cdot F$ are the same.
 7. $F(x,y,z)=\left(e^x-\frac1y,\;\cos(yz),\;x\right)$. Find $\operatorname{div}F$.
 => $e^x-z\sin(yz)$.
 
-8. In a picture all arrows point toward the center. Which sign?
-=> Negative, a sink.
+8. In a picture all arrows are equal and very long. Which sign at the center?
+=> Zero. What comes in goes out.
 
-9. In a picture all arrows are equal. Which sign?
-=> Zero.
-
-10. In a picture the arrows turn around the center like a wheel. Which sign?
+9. In a picture the arrows turn around the center like a wheel. Which sign?
 => Zero. Along the circle nothing crosses it.
 
-11. All arrows point up. Above they are longer than below. Which partial derivative do you see, and which sign has the divergence?
-=> $Q_y>0$ and $P=0$. Positive.
+10. All arrows point down. At the top they are long, at the bottom short. Which partial derivative do you see, and which sign has the divergence?
+=> $Q$ is negative, and from bottom to top it gets more negative: $\frac{\partial Q}{\partial y}<0$. Negative. Fast in at the top, slow out at the bottom.
+
+11. Left of a point $P=5$, right of it $P=2$. Below it $Q=-1$, above it $Q=1$. The distances are all the same. Which sign?
+=> $P$ falls by 3, $Q$ grows by 2. Together negative.
 
 12. Choose all fields with positive divergence at the origin. (a) $(2x,\,-y)$. (b) $(x,\,-3y)$. (c) $(-y,\,x+y)$. (d) $(5,\,5)$.
 => (a): 1. (b): $-2$. (c): 1. (d): 0. So (a) and (c).
 
-13. For which $k$ has $F=(kx,\,3y)$ divergence 0?
+13. For which $k$ does $F=(kx,\,3y)$ have the divergence 0?
 => $k=-3$.
 
-14. Find the mistake. “$\operatorname{div}(x^2,\,y^3)=(2x,\,3y^2)$.”
+14. $F=\left(\frac12x^2,\,-y\right)$. Take the box with the side 1 around $(0,0)$. How much goes out, how much comes in? Compare with the formula.
+=> Right: $P=0.125$, out. Left: $P=0.125$, in. Top: $Q=-0.5$, in. Bottom: $Q=0.5$, in. Together $0.125-0.125-0.5-0.5=-1$. The formula: $x-1=-1$.
+
+15. Find the mistake. “$\operatorname{div}(x^2,\,y^3)=(2x,\,3y^2)$.”
 => The two must be added: $2x+3y^2$. Divergence is a number, not a vector.
 
-15. The population density flows along a field $F$ (people moving). In a city $\operatorname{div}F<0$. What happens to the number of people there?
+16. Find the mistake. “The arrows are very short here, so the divergence is small.”
+=> The change counts, not the length. In the field $(50x,\,0)$ the arrow at the origin is $(0,0)$, but the divergence is 50.
+
+17. People move through a city along a field $F$. In the center $\operatorname{div}F<0$. What happens to the number of people there?
 => More come in than leave. The number grows.
 
-16. **Mixed review (unit 2, lesson 2).** Find the gradient of $f(x,y)=xy^2$ and then its divergence.
+18. A small patch in the field $(3x,\,-y)$ has the area 2. How fast does its area change?
+=> The divergence is 2, so $2\cdot2=4$ per unit of time.
+
+19. Which expressions make sense for a vector field $F$ in the plane? (a) $\nabla\cdot F$. (b) $\nabla(\nabla\cdot F)$. (c) $\nabla\cdot(\nabla\cdot F)$.
+=> (a) and (b). $\nabla\cdot F$ is an ordinary function, so it has a gradient, but no divergence.
+
+20. **Mixed review (unit 2, lesson 2).** Find the gradient of $f(x,y)=xy^2$ and then its divergence.
 => $\nabla f=(y^2,\,2xy)$, divergence $0+2x=2x$.
 
-**Ready for the practice sets?** **Visual divergence** (only signs) and **Finding divergence** (only formulas). After this lesson comes a quiz.
+**Ready for the practice sets?** **Visual divergence** (only signs) and **Finding divergence** (only formulas). For the first one use the four steps of Step 4. For the second one say “first by first, second by second”. After this lesson comes a quiz.
