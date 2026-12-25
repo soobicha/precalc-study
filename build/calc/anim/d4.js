@@ -295,3 +295,15 @@ A('ud4l14_road', 350, [
   'A rate and a known amount: start at the time of the known amount.',
 ], L => { const T = [['slope and value', '$f(a)+\\int_a^bf^{\\prime}\\,dx$'], ['average value', '$\\frac{1}{b-a}\\int_a^bf\\,dx$'], ['distance', '$\\int_a^b|v|\\,dt$'], ['rate in a story', 'known + $\\int_a^br\\,dt$']];
   return p => { const k = Math.round(p); return T.flatMap((t, i) => { if (i > p + .3) return []; const y = L.Y0 + 12 + 82 * i, c = i === k ? L.RED : L.GRAY; return [L.box(20, y, 235, 66, { fill: 'none', stroke: c, r: 8 }), L.t(137, y + 41, t[0], { size: 19, b: i === k }), L.arr([262, y + 33], [318, y + 33], c, 3), L.box(325, y, 300, 66, { fill: 'none', stroke: c, r: 8 }), L.t(475, y + 42, t[1], { size: 21, b: i === k, c: i === k ? L.RED : L.TX })]; }); }; });
+A('ud4l13_stairs', 390, [
+  '1 step: length $1+1=2$.',
+  '2 steps: every corner is folded in. Length $4\\cdot\\frac12=2$.',
+  '4 steps: closer to the line, length 2.',
+  '8 steps: still 2.',
+  '16 steps: hardly any gap, and still 2. The line has 1.414.',
+], L => { const G = L.graph({ x: [-.05, 1.2], y: [0, 1.12], at: [40, 6, 370, 345], sx: 1, sy: 1 });
+  return p => { const k = Math.min(3, Math.floor(p)), f = Math.min(1, p - k), n = 2 ** k, out = [G.axes(), G.seg([0, 0], [1, 1], L.GRAY, 3)]; let q = [[0, 0]];
+    for (let i = 0; i < n; i++) { const a = i / n, h = 1 / n / 2, c = [a + 2 * h, a], m = [a + h, a + h], z = [2 * m[0] - c[0], 2 * m[1] - c[1]]; const w = [c[0] + (m[0] - c[0]) * f, c[1] + (m[1] - c[1]) * f]; q.push([w[0], a], w, [a + 2 * h, w[1]], [a + 2 * h, a + 2 * h]); }
+    if (f < .001 || f > .999) { const N = f > .999 ? 2 * n : n; q = [[0, 0]]; for (let i = 0; i < N; i++) q.push([(i + 1) / N, i / N], [(i + 1) / N, (i + 1) / N]); }
+    for (let i = 1; i < q.length; i++) out.push(G.seg(q[i - 1], q[i], L.RED, 3.5));
+    out.push(L.t(510, L.Y0 + 90, 'stairs: 2', { size: 21, b: 1, c: L.RED }), L.t(510, L.Y0 + 125, 'line: 1.414', { size: 20 }), L.t(510, L.Y0 + 185, 'gap ' + L.num((f > .999 ? .5 : 1 - f / 2) / n * .7071, 3), { size: 19 })); return out; }; });

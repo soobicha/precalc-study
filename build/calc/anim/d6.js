@@ -319,13 +319,6 @@ A('ud6l1_band', 370, [
   'Thinner still: ±0.06. Inside from $n=15$ on. It works for every width.',
 ], L => { const G = L.graph({ x: [0, 25], y: [-.4, .4], at: [50, 6, 540, 280], sx: 5, sy: .2, xl: 'n', yl: 'a' }), W = [.2, .1, .06];
   return p => { const w = WP(L, W, p), o = [L.poly([G.P(0, w), G.P(25, w), G.P(25, -w), G.P(0, -w)], L.GREEN, .18), G.axes(), G.seg([0, w], [25, w], L.GREEN, 1.6), G.seg([0, -w], [25, -w], L.GREEN, 1.6)]; for (let n = 1; n <= 24; n++) { const v = Math.pow(-1, n) / (n + 2); o.push(G.pt(n, v, Math.abs(v) <= w + 1e-9 ? L.BLUE : L.RED, null, { r: 5 })); } return o; }; });
-A('ud6l2_slide', 390, [
-  '$r=0.5$: the sums settle at 2 after a few steps.',
-  '$r=0.8$: slower, and higher: 5.',
-  '$r=0.95$: the limit is 20. Twelve terms are far from it.',
-  '$r=1.1$: every step is larger than the last. No limit.',
-], L => { const G = L.graph({ x: [0, 13], y: [0, 22], at: [50, 6, 400, 310], sx: 2, sy: 5, xl: 'n', yl: 'S' }), W = [.5, .8, .95, 1.1];
-  return p => { const r = WP(L, W, p), o = [G.axes()]; if (r < .999) { const m = 1 / (1 - r); if (m < 22) o.push(G.seg([0, m], [13, m], L.RED, 1.8)); } let s = 0; for (let n = 0; n < 12; n++) { s += Math.pow(r, n); o.push(G.pt(n + 1, s, L.BLUE, null, { r: 6 })); } o.push(L.t(480, L.Y0 + 70, '$r$ = ' + L.num(r, 2), { size: 20, b: 1 }), L.t(480, L.Y0 + 105, r < .999 ? 'sum ' + L.num(1 / (1 - r), 1) : 'no sum', { size: 19, c: r < .999 ? L.RED : L.GRAY })); return o; }; });
 A('ud6l3_mark', 380, [
   'Mark 2: the sum of $\\frac{1}{n}$ passes it at $n=4$.',
   'Mark 3: at $n=11$.',
@@ -401,14 +394,6 @@ A('ud6l15_exp', 390, [
 ], L => { const G = L.graph({ x: [-3.2, 2.7], y: [-1.6, 9.5], at: [40, 6, 440, 300], sx: 1, sy: 2 }), D = [1, 2, 3, 6], C = [L.ORANGE, L.GREEN, L.PURPLE, L.RED];
   const f = m => x => { let s = 0; for (let k = 0; k <= m; k++) s += x ** k / FAC(k); return s; };
   return p => { const k = Math.min(3, Math.floor(p + 1e-6)); return [G.axes(), G.f(Math.exp, L.TX, { a: -3.2, b: 2.22, w: 3.4 }), G.f(f(D[k]), C[k], { a: k == 2 ? -3 : k == 1 || k == 3 ? -3.2 : -2.55, b: k ? 2.22 : 2.7, w: 2.4 }), L.t(500, L.Y0 + 60, 'degree ' + D[k], { size: 19, c: C[k] }), L.t(500, L.Y0 + 96, 'at 2: ' + L.num(f(D[k])(2), 3), { size: 17, c: C[k] }), L.t(500, L.Y0 + 126, 'e² = 7.389', { size: 17 })]; }; });
-A('ud6l16_ln', 390, [
-  'One term: the line $3x$.',
-  'Two terms: the curve begins to bend.',
-  'Four terms: good up to about 0.2.',
-  'Eight terms: good up to about 0.27. The wall is at $\\frac13$.',
-], L => { const G = L.graph({ x: [-.38, .4], y: [-1, 2.6], at: [40, 6, 420, 300], sx: .1, sy: .5 }), D = [1, 2, 4, 8], C = [L.ORANGE, L.GREEN, L.PURPLE, L.RED];
-  const f = m => x => { let s = 0; for (let k = 1; k <= m; k++) s += (3 * x) ** k / k; return s; };
-  return p => { const k = Math.min(3, Math.floor(p + 1e-6)); return [G.axes(), G.seg([1 / 3, -1], [1 / 3, 2.6], L.MU, 1.4), G.f(x => -Math.log(1 - 3 * x), L.TX, { a: -.38, b: .307, w: 3.4 }), G.f(f(D[k]), C[k], { a: k ? -.36 : -.33, b: k == 3 ? .365 : .39, w: 2.4 }), L.t(480, L.Y0 + 60, D[k] + (k ? ' terms' : ' term'), { size: 19, c: C[k] }), L.t(480, L.Y0 + 96, 'at 0.3: ' + L.num(f(D[k])(.3), 3), { size: 17, c: C[k] }), L.t(480, L.Y0 + 126, '−ln 0.1 = 2.303', { size: 17 })]; }; });
 A('ud6l18_geo', 400, [
   '$r=0.75$: $r^n$ goes to 0, the sums settle at 4.',
   '$r=-0.75$: they jump, but less and less. They settle at 0.571.',
@@ -424,12 +409,38 @@ A('ud6l13_grow', 380, [
   '20 terms: the walls at −1 and 1 are never crossed.',
 ], L => { const G = L.graph({ x: [-1.6, 1.6], y: [-3, 6], at: [50, 6, 520, 290], sx: .5, sy: 2 }), W = [2, 5, 10, 20];
   return p => { const N = Math.round(WP(L, W, p)), f = x => { let s = 0; for (let k = 0; k < N; k++) s += Math.pow(x, k); return s; }; return [G.axes(), G.seg([-1, -3], [-1, 6], L.RED, 1.4), G.seg([1, -3], [1, 6], L.RED, 1.4), G.f(x => 1 / (1 - x), L.TX, { a: -1.55, b: .83, w: 3.4 }), G.f(f, L.BLUE, { a: -1.55, b: 1.55, n: 240, w: 2.4 }), L.t(60, L.Y0 + 30, N + ' terms', { size: 18, c: L.BLUE })]; }; });
+A('ud6l2_slide', 390, [
+  '$r=0.5$: the sums settle at 2 after a few steps.',
+  '$r=0.8$: slower, and higher: 5.',
+  '$r=0.95$: the limit is 20. Twelve terms are far from it.',
+  '$r=1.1$: every step is larger than the last. No limit.',
+], L => { const G = L.graph({ x: [0, 13], y: [0, 22], at: [50, 6, 400, 310], sx: 2, sy: 5, xl: 'n', yl: 'S' }), W = [.5, .8, .95, 1.1];
+  return p => { const r = WP(L, W, p), o = [G.axes()]; if (r < .999) { const m = 1 / (1 - r); if (m < 22) o.push(G.seg([0, m], [13, m], L.RED, 1.8)); } let s = 0; for (let n = 0; n < 12; n++) { s += Math.pow(r, n); o.push(G.pt(n + 1, s, L.BLUE, null, { r: 6 })); } o.push(L.t(480, L.Y0 + 70, '$r$ = ' + L.num(r, 2), { size: 20, b: 1 }), L.t(480, L.Y0 + 105, r < .999 ? 'sum ' + L.num(1 / (1 - r), 1) : 'no sum', { size: 19, c: r < .999 ? L.RED : L.GRAY })); return o; }; });
+A('ud6l2_race', 300, [
+  'The start. The turtle has a lead of 90 meters.',
+  'After 9 s Achilles is where the turtle was. It is 9 meters ahead.',
+  '0.9 s later: the lead is 0.9 meters.',
+  '0.09 s later: 9 centimeters.',
+  'At exactly 10 seconds and 100 meters they are level.',
+], L => { const T = [0, 9, 9.9, 9.99, 10], X = m => 40 + 5.2 * m, Z = [0, 0, 90, 99, 99.9];
+  return p => { const i = Math.min(3, Math.floor(p)), t = L.lerp(T[i], T[i + 1], Math.min(1, p - i)), a = 10 * t, b = 90 + t, k = p < 1.5 ? 0 : 1, l = k ? 88 : 0, s = k ? 38 : 5.2, x = m => 40 + s * (m - l), y = L.Y0 + 120, out = [L.ln([30, y], [620, y], { stroke: L.GRAY, w: 3 })];
+    for (const m of k ? [88, 90, 92, 94, 96, 98, 100, 102] : [0, 20, 40, 60, 80, 100]) out.push(L.ln([x(m), y - 7], [x(m), y + 7], { stroke: L.GRAY, w: 2 }), L.t(x(m), y + 30, String(m), { size: 15 }));
+    if (a >= l) out.push(L.dot(x(a), y - 22, 11, L.BLUE), L.t(x(a), y - 48, 'Achilles', { size: 17, c: L.BLUE, b: 1 }));
+    out.push(L.dot(x(b), y - 4, 9, L.GREEN), L.t(x(b), y + 58, 'turtle', { size: 17, c: L.GREEN, b: 1 }), L.t(320, y + 105, 'time ' + L.num(t, 2) + ' s,  lead ' + L.num(b - a, 2) + ' m', { size: 20, b: 1 })); return out; }; });
 A('ud6l14_int', 380, [
   'Term 1: 0.5 (the area under 1).',
   'Term 2 takes away the area under $x^5$: only 0.0026.',
   'Term 3 gives back 0.00004. The rest is invisible: 0.49744.',
 ], L => { const G = L.graph({ x: [0, 1.15], y: [0, 1.2], at: [50, 6, 390, 270], sx: .5, sy: .5 }), F = [x => 1, x => 1 - x ** 5, x => 1 - x ** 5 + x ** 10], S = [.5, .5 - .5 ** 6 / 6, .5 - .5 ** 6 / 6 + .5 ** 11 / 11];
   return p => { const k = Math.min(2, Math.floor(p + 1e-6)); return [G.area(F[k], 0, .5, L.BLUE, .22), G.axes(), G.f(x => 1 / (1 + x ** 5), L.TX, { a: 0, b: 1.1, w: 3.2 }), G.f(F[k], L.ORANGE, { a: 0, b: 1.06, w: 2.2 }), L.t(465, L.Y0 + 60, (k + 1) + (k ? ' terms' : ' term'), { size: 18, c: L.ORANGE }), L.t(465, L.Y0 + 95, 'area ' + L.num(S[k], 6), { size: 18, c: L.BLUE })]; }; });
+A('ud6l16_ln', 390, [
+  'One term: the line $3x$.',
+  'Two terms: the curve begins to bend.',
+  'Four terms: good up to about 0.2.',
+  'Eight terms: good up to about 0.27. The wall is at $\\frac13$.',
+], L => { const G = L.graph({ x: [-.38, .4], y: [-1, 2.6], at: [40, 6, 420, 300], sx: .1, sy: .5 }), D = [1, 2, 4, 8], C = [L.ORANGE, L.GREEN, L.PURPLE, L.RED];
+  const f = m => x => { let s = 0; for (let k = 1; k <= m; k++) s += (3 * x) ** k / k; return s; };
+  return p => { const k = Math.min(3, Math.floor(p + 1e-6)); return [G.axes(), G.seg([1 / 3, -1], [1 / 3, 2.6], L.MU, 1.4), G.f(x => -Math.log(1 - 3 * x), L.TX, { a: -.38, b: .307, w: 3.4 }), G.f(f(D[k]), C[k], { a: k ? -.36 : -.33, b: k == 3 ? .365 : .39, w: 2.4 }), L.t(480, L.Y0 + 60, D[k] + (k ? ' terms' : ' term'), { size: 19, c: C[k] }), L.t(480, L.Y0 + 96, 'at 0.3: ' + L.num(f(D[k])(.3), 3), { size: 17, c: C[k] }), L.t(480, L.Y0 + 126, '−ln 0.1 = 2.303', { size: 17 })]; }; });
 A('ud6l17_split', 380, [
   'The pieces $\\frac{2}{5}-\\frac{2}{7}$: one bar from 0.4 down to 0.286.',
   'The next one starts where the first one ends.',
@@ -438,3 +449,14 @@ A('ud6l17_split', 380, [
 ], L => { const G = L.graph({ x: [0, 21], y: [0, .46], at: [60, 6, 440, 300], sx: 5, sy: .1, xl: 'n' }), W = [1, 2, 6, 18];
   return p => { const m = WP(L, W, p), o = []; for (let i = 0; i < Math.min(18, Math.ceil(m - 1e-6)); i++) { const n = i + 3, u = 2 / (2 * n - 1), v = 2 / (2 * n + 1), q = Math.min(1, m - i); o.push(L.poly([G.P(n - .4, u), G.P(n + .4, u), G.P(n + .4, v), G.P(n - .4, v)], i % 2 ? L.ORANGE : L.BLUE, .75 * q, i % 2 ? L.ORANGE : L.BLUE)); }
     const N = Math.floor(m + 1e-6) + 2; return [G.axes(), G.hl(.4, L.T2), ...o, L.t(520, L.Y0 + 70, 'sum so far', { size: 16 }), L.t(520, L.Y0 + 100, L.num(.4 - 2 / (2 * N + 1), 3), { size: 22, c: L.RED })]; }; });
+A('ud6l17_rays', 400, [
+  'Start: the ray to $(1,1)$, at $45°$. Nothing added yet.',
+  'First term: up to $(1,2)$. $0.3217$.',
+  'Second term: up to $(1,3)$. Together $0.4636$.',
+  'Third term: up to $(1,4)$. Together $0.5404$.',
+  'It goes on toward the vertical line: $\\frac{\\pi}{4}=0.7854$.',
+], L => { const G = L.graph({ x: [-.3, 5.9], y: [0, 5.6], at: [30, 6, 400, 361], sx: 1, sy: 1 }), C = [L.BLUE, L.GREEN, L.ORANGE, L.PURPLE];
+  return p => { const y = p <= 3 ? 1 + p : 4 + (p - 3) * 40, a = Math.atan(y), out = [G.axes(), G.seg([1, 0], [1, 5.4], L.GRAY, 2, 1)];
+    for (let k = 1; k <= 4; k++) { const e = k < 4 ? Math.atan(k + 1) : 1.5464, s = Math.atan(k); if (a > s + .001) { const t = Math.min(a, e), R = 2.2 + .25 * k, q = [[0, 0]]; for (let i = 0; i <= 20; i++) { const u = s + (t - s) * i / 20; q.push([R * Math.cos(u), R * Math.sin(u)]); } out.push(L.poly(q.map(z => G.P(z[0], z[1])), { fill: C[k - 1], op: .45 })); } }
+    const l = 5.2 / Math.sin(a), m = Math.min(l, 7); out.push(G.seg([0, 0], [m * Math.cos(a), m * Math.sin(a)], L.RED, 4)); for (let k = 1; k <= 5; k++) out.push(G.pt(1, k, L.GRAY, null, { r: 4 }));
+    out.push(L.t(500, L.Y0 + 100, 'angle ' + L.num(a * 180 / Math.PI, 1) + '°', { size: 20 }), L.t(500, L.Y0 + 140, 'sum ' + L.num(a - Math.PI / 4, 4), { size: 21, b: 1, c: L.RED })); return out; }; });

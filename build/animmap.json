@@ -882,7 +882,8 @@
 "d1-2": [
 "ud1l2_slide",
 "ud1l2_trap",
-"ud1l2_err"
+"ud1l2_err",
+"ud1l2_auc"
 ],
 "d1-3": [
 "ud1l3_run",
@@ -957,7 +958,8 @@
 "d2-4": [
 "ud2l4_tri",
 "ud2l4_sector",
-"ud2l4_move"
+"ud2l4_move",
+"ud2l4_tank"
 ],
 "d2-5": [
 "ud2l5_rect",
@@ -1026,7 +1028,8 @@
 "ud3l9_brake",
 "ud3l9_starts",
 "ud3l9_two",
-"ud3l9_logit"
+"ud3l9_logit",
+"ud3l9_rumor"
 ],
 "d4-1": [
 "ud4l1_mvt",
@@ -1092,7 +1095,8 @@
 "d4-13": [
 "ud4l13_pieces",
 "ud4l13_factor",
-"ud4l13_sine"
+"ud4l13_sine",
+"ud4l13_stairs"
 ],
 "d4-14": [
 "ud4l14_motion",
@@ -1159,7 +1163,8 @@
 "d6-2": [
 "ud6l2_square",
 "ud6l2_slide",
-"ud6l2_dose"
+"ud6l2_dose",
+"ud6l2_race"
 ],
 "d6-3": [
 "ud6l3_towers",
@@ -1235,7 +1240,8 @@
 "d6-17": [
 "ud6l17_fold",
 "ud6l17_split",
-"ud6l17_jump"
+"ud6l17_jump",
+"ud6l17_rays"
 ],
 "d6-18": [
 "ud6l18_band",

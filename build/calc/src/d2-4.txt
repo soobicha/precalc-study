@@ -386,6 +386,10 @@ $$ \left(-\frac\pi6-\frac{\sqrt3}4\right)-\left(-\frac\pi2\right)=\frac\pi3-\fra
 
 The whole circle has $\pi\approx3.142$. So only $19.6\%$ of the oil is left, not 25. At the bottom the tank is narrow. This is why the scale on such a dipstick has marks at unequal distances.
 
+@anim ud2l4_tank | **Watch it move: the tank fills up.** | Oil rises in a round tank; next to it a graph shows the share of the volume over the height, flat at the start and at the end, steep in the middle
+
+**Look at the speed of the curve on the right.** If the oil rises by 10 cm, the volume grows most in the middle, where the tank is widest, and hardly at the bottom and at the top. The slope of the share curve is the width of the surface. You know this from unit 1: the derivative of an area is the height, here the width $2\sqrt{1-y^2}$.
+
 @fig tank | A circle of radius 1 filled from the bottom up to half a meter; the oil is 19.6 percent of the area.
 
 ## Step 12. Questions that come up

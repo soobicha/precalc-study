@@ -239,3 +239,12 @@ A('ud3l9_brake', 385, [
   'All 200 are taken. No free place, rate 0.',
 ], L => { const V = [20, 100, 180, 200], y0 = L.Y0 + 270;
   return p => { const i = Math.min(2, Math.floor(p)), P = L.lerp(V[i], V[i + 1], Math.min(1, p - i)), r = .5 * P * (1 - P / 200), w = 2.6; return [L.t(300, L.Y0 + 26, 'places', { size: 18, c: L.MU }), L.box(40, L.Y0 + 42, 200 * w, 50, { fill: 'none', stroke: L.TX, r: 4 }), L.box(40, L.Y0 + 42, P * w, 50, { fill: L.BLUE, stroke: L.BLUE, r: 4 }), L.t(40 + P * w / 2, L.Y0 + 120, L.num(P, 0), { size: 20, c: L.BLUE, b: 1 }), L.t(430, y0 - 40, 'free share ' + L.num(1 - P / 200, 2), { size: 21, c: L.ORANGE, b: 1 }), L.box(150, y0 - r * 4.4, 70, r * 4.4 + .1, { fill: L.RED, stroke: L.RED, r: 3 }), L.ln([120, y0], [250, y0], L.TX, 2), L.t(185, y0 + 22, 'rate ' + L.num(r, 1), { size: 20, c: L.RED, b: 1 })]; }; });
+A('ud3l9_rumor', 380, [
+  'Day 0: both start with 20 people.',
+  'Day 2: 92 and 99. No way to tell them apart.',
+  'Day 4: 334 against 491. Now they separate.',
+  'Day 4.9: 500 people. The logistic curve is at its steepest.',
+  'Day 10: 984. The other curve left the school long ago.',
+], L => { const G = L.graph({ x: [0, 11], y: [0, 1180], at: [60, 6, 440, 320], sx: 2, sy: 250, xl: 'day' }), f = t => 1000 / (1 + 49 * Math.exp(-.8 * t)), g = t => 20 * Math.exp(.8 * t), W = [0, 2, 4, Math.log(49) / .8, 10];
+  return p => { const i = Math.min(3, Math.floor(p)), t = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), u = Math.min(t, 5.05);
+    return [G.axes(), G.seg([0, 1000], [10.6, 1000], L.GRAY, 2, 1), t > .02 ? G.f(g, L.RED, { a: 0, b: u, w: 3 }) : null, t > .02 ? G.f(f, L.BLUE, { a: 0, b: t, w: 4 }) : null, t < 5.05 ? G.pt(t, g(t), L.RED, null, { r: 6 }) : null, G.pt(t, f(t), L.BLUE, null, { r: 7 }), L.t(568, L.Y0 + 90, 'day ' + L.num(t, 1), { size: 19 }), L.t(568, L.Y0 + 130, L.num(f(t), 0), { size: 22, b: 1, c: L.BLUE }), L.t(568, L.Y0 + 165, t < 5.05 ? L.num(g(t), 0) : 'too many', { size: 20, b: 1, c: L.RED })]; }; });

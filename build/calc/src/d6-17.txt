@@ -307,6 +307,8 @@ $$ S_N=\arctan(N+1)-\arctan1\to\frac\pi2-\frac\pi4=\frac\pi4
 
 In a picture: rays from the origin to the points $(1,1),\,(1,2),\,(1,3),\dots$ Each term is the angle between two neighboring rays. All of them together open from $45°$ up to the vertical line, $90°$. Here you can literally see the telescope.
 
+@anim ud6l17_rays | **Watch it move: the angles open like a telescope.** | A ray turns from 45 degrees step by step to the points (1, 2), (1, 3), (1, 4), (1, 5); the angles add up and approach 90 degrees
+
 @fig rays | Rays from the origin to the points (1, 1), (1, 2), (1, 3), (1, 4) and (1, 5); the angles between them are the terms and add up to 45 degrees.
 
 ## Step 8. Questions that come up

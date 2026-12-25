@@ -138,3 +138,12 @@ A('ud2l4_move', 330, [
   'Now it goes from 1 to 7: $y=\\sqrt{9-(x-4)^2}=\\sqrt{8x-x^2-7}$. The area is the same.',
 ], L => { const G = L.graph({ x: [-3.6, 8], y: [0, 3.6], at: [30, 10, 600, 200], sx: 1, sy: 1 });
   return p => { const s = L.lerp(0, 4, Math.min(1, p)), f = x => Math.sqrt(Math.max(0, 9 - (x - s) * (x - s))); return [G.axes(), G.area(f, s - 3, s + 3, L.BLUE, .25), G.f(f, L.BLUE, { a: s - 3, b: s + 3, w: 3 }), G.pt(s, 0, L.RED), L.t(330, L.Y0 + 250, 'middle at $x=' + L.num(s, 1) + '$', { size: 20, b: 1 })]; }; });
+A('ud2l4_tank', 350, [
+  'Empty.',
+  'Half a meter: a quarter of the height, $19.6\\%$ of the oil.',
+  'One meter: exactly half.',
+  '1.5 meters: $80.4\\%$.',
+  'Full: 2 meters.',
+], L => { const G = L.graph({ x: [-1.1, 1.1], y: [-1.1, 1.1], at: [14, 6, 300, 300], nox: 1, noy: 1 }), K = L.graph({ x: [0, 2.3], y: [0, 1.15], at: [370, 20, 255, 270], sx: .5, sy: .5, xl: 'height', yl: 'share' }), S = h => { const y = Math.max(-1, Math.min(1, h - 1)); return (Math.asin(y) + y * Math.sqrt(1 - y * y) + Math.PI / 2) / Math.PI; };
+  return p => { const h = p / 2, y = h - 1, a = Math.asin(Math.max(-1, Math.min(1, y))), q = [], c = []; for (let i = 0; i <= 40; i++) { const u = -Math.PI - a + (2 * a + Math.PI) * i / 40; q.push(G.P(Math.cos(u), Math.sin(u))); } for (let i = 0; i <= 72; i++) c.push([Math.cos(i * Math.PI / 36), Math.sin(i * Math.PI / 36)]);
+    return [h > .01 ? L.poly(q, { fill: L.ORANGE, op: .45 }) : null, ...c.slice(1).map((z, i) => G.seg(c[i], z, L.TX, 3)), K.axes(), h > .01 ? K.f(S, L.ORANGE, { a: 0, b: h, w: 3.5 }) : null, K.pt(h, S(h), L.RED, null, { r: 6 }), L.t(500, L.Y0 + 315, L.num(100 * S(h), 1) + ' %', { size: 21, b: 1, c: L.RED })]; }; });

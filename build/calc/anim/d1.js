@@ -195,15 +195,6 @@ A('ud1l9_sub', 320, [
   'Take it away: $9-3=6$ is left, the area from $a$ to $b$.',
 ], L => { const f = x => 1 + .25 * x, G = L.graph({ x: [0, 6.6], y: [0, 3], at: [40, 6, 400, 226], xl: 't' }), a = 2, b = -4 + Math.sqrt(16 + 72 + 0), F = x => x + .125 * x * x, A0 = 2 * (Math.sqrt(10) - 2), B0 = 2 * (Math.sqrt(22) - 2);
   return p => [G.axes(), L.till(1.6, p, G.area(f, 0, B0, L.BLUE, .25)), L.show(1, p, G.area(f, 0, A0, L.RED, .35)), L.show(2, p, G.area(f, A0, B0, L.GREEN, .4)), G.f(f, L.TX, { a: 0, b: 6.4, w: 2.8 }), G.t(0, -.32, 'c', { size: 18 }), G.t(A0, -.32, 'a', { size: 18 }), G.t(B0, -.32, 'b', { size: 18 }), L.t(456, L.Y0 + 64, '$F(b)=9$', { size: 20, c: L.BLUE }), L.show(1, p, L.t(456, L.Y0 + 100, '$F(a)=3$', { size: 20, c: L.RED })), L.show(2, p, L.t(456, L.Y0 + 140, '9 − 3 = 6', { size: 22, c: L.GREEN, b: 1 }))]; });
-A('ud1l2_trap', 345, [
-  'First strip: the average of the heights 6 and 4, times the width.',
-  'Second strip: heights 4 and 3. The height 4 is used a second time.',
-  'Third strip: heights 3 and 2.4. Now 3 has been used twice.',
-  'Fourth strip: 2.4 and 2. The ends 6 and 2 were used only once. Sum 6.7.',
-], L => { const f = x => 6 / x, H = ['6', '4', '3', '2.4', '2'], G = L.graph({ x: [0, 3.6], y: [0, 7], at: [40, 6, 350, 250], sx: .5, sy: 2 });
-  return p => { const k = Math.min(3, Math.round(p)), R = []; let s = 0; for (let j = 0; j <= k; j++) { const a = 1 + .5 * j, b = a + .5; s += .25 * (f(a) + f(b)); R.push(L.poly([G.P(a, 0), G.P(a, f(a)), G.P(b, f(b)), G.P(b, 0)], j === k ? L.ORANGE : L.GREEN, .3, j === k ? L.ORANGE : L.GREEN)); }
-    return [G.axes(), ...R, G.f(f, L.BLUE, { a: .87, b: 3.4, w: 2.6 }), G.seg([1 + .5 * k, 0], [1 + .5 * k, f(1 + .5 * k)], L.RED, 3.6), G.seg([1.5 + .5 * k, 0], [1.5 + .5 * k, f(1.5 + .5 * k)], L.RED, 3.6),
-      ...H.map((t, i) => { const used = (i <= k ? 1 : 0) + (i >= 1 && i <= k + 1 ? 1 : 0); return h('g', { key: i }, L.t(430, L.Y0 + 60 + 30 * i, 'height ' + t, { size: 18 }), L.t(560, L.Y0 + 60 + 30 * i, used + ' ×', { size: 18, b: 1, c: used === 2 ? L.GREEN : used === 1 ? L.ORANGE : L.T2 })); }), L.t(430, L.Y0 + 30, 'used so far', { size: 16, c: L.T2 }), L.t(430, L.Y0 + 226, 'sum ' + L.num(s, 2), { size: 20, b: 1 })]; }; });
 A('ud1l4_kinds', 340, [
   'Right sum: strip $i$ takes the height at $x_i$, its right end.',
   'Left sum: the height at $x_{i-1}$, its left end.',
@@ -270,3 +261,22 @@ A('ud1l13_mean', 330, [
   'From 1 to 1.1: $c\\approx1.05$. When $h\\to0$, $c$ is caught between $x$ and $x+h$ and goes to $x$.',
 ], L => { const f = t => .3 * (t * t + 1), H = [2, 1, .4, .1], G = L.graph({ x: [0, 3.6], y: [0, 3.4], at: [40, 6, 370, 230], sx: 1, sy: 1, xl: 't' });
   return p => { const i = Math.min(2, Math.floor(p)), h = L.lerp(H[i], H[i + 1], Math.min(1, p - i)), b = 1 + h, c = Math.sqrt((b * b * b - 1) / 3 / h), y = f(c); return [G.axes(), G.area(f, 1, b, L.BLUE, .3), G.f(f, L.TX, { a: 0, b: 3.2, w: 2.8 }), G.seg([1, 0], [1, y], L.ORANGE, 2.4), G.seg([b, 0], [b, y], L.ORANGE, 2.4), G.seg([1, y], [b, y], L.ORANGE, 2.8), G.seg([c, 0], [c, y], L.RED, 1.8), G.pt(c, y, L.RED), L.t(440, L.Y0 + 70, '$h=' + L.num(h, 2) + '$', { size: 20, c: L.BLUE }), L.t(440, L.Y0 + 104, '$c=' + L.num(c, 2) + '$', { size: 20, c: L.RED, b: 1 })]; }; });
+A('ud1l2_trap', 345, [
+  'First strip: the average of the heights 6 and 4, times the width.',
+  'Second strip: heights 4 and 3. The height 4 is used a second time.',
+  'Third strip: heights 3 and 2.4. Now 3 has been used twice.',
+  'Fourth strip: 2.4 and 2. The ends 6 and 2 were used only once. Sum 6.7.',
+], L => { const f = x => 6 / x, H = ['6', '4', '3', '2.4', '2'], G = L.graph({ x: [0, 3.6], y: [0, 7], at: [40, 6, 350, 250], sx: .5, sy: 2 });
+  return p => { const k = Math.min(3, Math.round(p)), R = []; let s = 0; for (let j = 0; j <= k; j++) { const a = 1 + .5 * j, b = a + .5; s += .25 * (f(a) + f(b)); R.push(L.poly([G.P(a, 0), G.P(a, f(a)), G.P(b, f(b)), G.P(b, 0)], j === k ? L.ORANGE : L.GREEN, .3, j === k ? L.ORANGE : L.GREEN)); }
+    return [G.axes(), ...R, G.f(f, L.BLUE, { a: .87, b: 3.4, w: 2.6 }), G.seg([1 + .5 * k, 0], [1 + .5 * k, f(1 + .5 * k)], L.RED, 3.6), G.seg([1.5 + .5 * k, 0], [1.5 + .5 * k, f(1.5 + .5 * k)], L.RED, 3.6),
+      ...H.map((t, i) => { const used = (i <= k ? 1 : 0) + (i >= 1 && i <= k + 1 ? 1 : 0); return h('g', { key: i }, L.t(430, L.Y0 + 60 + 30 * i, 'height ' + t, { size: 18 }), L.t(560, L.Y0 + 60 + 30 * i, used + ' ×', { size: 18, b: 1, c: used === 2 ? L.GREEN : used === 1 ? L.ORANGE : L.T2 })); }), L.t(430, L.Y0 + 30, 'used so far', { size: 16, c: L.T2 }), L.t(430, L.Y0 + 226, 'sum ' + L.num(s, 2), { size: 20, b: 1 })]; }; });
+A('ud1l2_auc', 360, [
+  'Six measurements, five strips of different width.',
+  '0 to 0.5 hours: $1.5$.',
+  '0.5 to 1: plus $3.5$, together 5.',
+  '1 to 2: plus $6.5$, together $11.5$.',
+  '2 to 4: plus 7, together $18.5$.',
+  '4 to 8: low but wide, plus 5. Together $23.5$.',
+], L => { const X = [0, .5, 1, 2, 4, 8], Y = [0, 6, 8, 5, 2, .5], G = L.graph({ x: [0, 8.8], y: [0, 9.2], at: [50, 6, 440, 300], sx: 1, sy: 2, xl: 'hours', yl: 'mg/L' }), C = [L.BLUE, L.GREEN, L.ORANGE, L.PURPLE, L.RED];
+  return p => { const out = [G.axes()]; let s = 0; for (let i = 0; i < 5; i++) { const f = Math.max(0, Math.min(1, p - i)); if (f > .01) { const x = L.lerp(X[i], X[i + 1], f), y = L.lerp(Y[i], Y[i + 1], f); s += (x - X[i]) * (Y[i] + y) / 2; out.push(L.poly([[X[i], 0], [X[i], Y[i]], [x, y], [x, 0]].map(z => G.P(z[0], z[1])), { fill: C[i], op: .4 })); } out.push(G.seg([X[i], Y[i]], [X[i + 1], Y[i + 1]], L.TX, 3)); }
+    X.forEach((x, i) => out.push(G.pt(x, Y[i], L.TX, null, { r: 5 }))); out.push(L.t(568, L.Y0 + 110, 'area', { size: 19 }), L.t(568, L.Y0 + 145, L.num(s, 1), { size: 23, b: 1, c: L.RED })); return out; }; });

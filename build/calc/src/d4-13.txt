@@ -270,6 +270,8 @@ Already for $y=\sin x$ there is no antiderivative of $\sqrt{1+\cos^2x}$. Then th
 
 No. To be close in **position** isn't enough. The stairs always run in the directions “right” and “up”, never in the direction of the line. The broken line of Step 1 is different: its corners lie on the curve, so its pieces also take over the **direction** of the curve. That's why the slope $f'$ stands in the length formula, and why areas (which only ask for the position) are so much more good-natured than lengths. The area below the stairs does go to $\frac12$.
 
+@anim ud4l13_stairs | **Watch it move: more and more steps.** | A staircase from (0, 0) to (1, 1) is replaced by one with twice as many steps, 1, 2, 4, 8, 16; the gap to the line shrinks, the length stays 2
+
 @fig stairs | Three staircases from (0, 0) to (1, 1) with 2, 5 and 12 steps next to the straight line; every staircase has the length 2.
 
 ## Step 9. The practice set, thought aloud

@@ -21,5 +21,5 @@ for n,c in ((2,O),(4,R)):
     g=lambda x,n=n:sum((-x*x)**k for k in range(n)); p.f(g,c,*((-1.24,1.24) if n==2 else (-1.12,1.12)),2)
 for n,c in ((3,G),(5,B)):
     g=lambda x,n=n:sum((-x*x)**k for k in range(n)); p.f(g,c,*((-1.25,1.25) if n==3 else (-1.11,1.11)),2)
-p.dash((-1,-.6),(-1,1.7),D).dash((1,-.6),(1,1.7),D).txt(1.75,.52,'$\\frac{1}{1+x^2}$',fs=17).txt(-1.62,1.5,'odd number of terms',c=G,fs=12).txt(-1.75,-.35,'even number',c=R,fs=12)
+p.dash((-1,-.6),(-1,1.7),D).dash((1,-.6),(1,1.7),D).txt(1.75,.52,'$\\frac{1}{1+x^2}$',fs=17).txt(-1.95,1.6,'odd number',c=G,fs=12).txt(-1.75,-.35,'even number',c=R,fs=12)
 fig(4,'walls','Up to the dashed walls at $-1$ and 1 the partial sums hug the curve. Beyond them they leave, up or down.',[p],w=6.8,h=4)
