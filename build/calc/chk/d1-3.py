@@ -5,3 +5,4 @@ ok([Rational(n_,3*n_-1) for n_ in range(1,5)]==[Rational(1,2),Rational(2,5),Rati
 eq(Sum(5*k-2*n,(n,1,3)).doit(),15*k-12); eq(sum((n_*n_-1) for n_ in range(3,7)),82)
 eq(9+6+1-6,10); eq(12+6+4+3,25); eq(4*55-30,190); eq(sum(range(11,21)),155); near(exp(2)+exp(1)+1,11.107,1e-3); near(exp(2)/(exp(2)+exp(1)+1),.665,1e-3); eq(sum(3-5*n**2 for n in range(4)),3-2-17-42)
 eq(sum(5*n-1 for n in (1,2,3,4)),46); eq(sum(50-6*n for n in range(5)),190); eq(81-27+9-3,60); near(.5*4+.3*10+.2*25,10,1e-9)
+eq(sum(2*k-1 for k in range(4,21)),391); eq(17*23,391)

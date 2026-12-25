@@ -6,3 +6,4 @@ near(pi**2/8,1.2337,1e-3); near(pi**2/24,.4112,1e-3); near(pi**2/12,.8225,1e-3);
 near(sum((-1)**(n+1)/n**1.5 for n in range(1,101)),.7647,1e-4); near(sum(1/n**1.5 for n in range(1,1001)),2.549,1e-3); near(sum((-1)**(n+1)/n**.5 for n in range(1,11)),.4507,1e-4); near(1+1/3.-.5+.2+1/7.+1/9.-.25,1.0373,1e-4); eq(simplify(diff((x+1)/(x**2+2),x)-(2-2*x-x**2)/(x**2+2)**2),0)
 near(1,1,1e-9)
 near(1,1,1e-9)
+near(sum(sqrt(k+1.)-sqrt(float(k)) for k in range(1,100)),9,1e-9)

@@ -2,80 +2,80 @@ unit: What an integral is and how to calculate it, once more and one level deepe
 use: Everything later in this course ends with an integral: volumes, lengths, probabilities, and the test that decides if an infinite sum has a value.
 care: Signs. Below the axis, turned bounds, and the lower value in parentheses. And bounds that depend on x need the chain rule.
 @d1-1
-can: read a total from the area under a rate, also with corners | say what an area under a hazard means | tell a change from an amount
+can: read a total from the area under a rate, also with corners | say what an area under a hazard means | tell a change from an amount | say what an integral means in one sentence with units
 need: c6-1: area under a rate | the area of a triangle and a trapezoid
-go: O S1 V1 V2~ S2 V3~ P1* S3 S4 S5 P2 C
+go: O S1 V1 V2~ S2 S3 S4 S5 V3~ S6 P1* S7 S8 S9 S10 P2 C
 slip: The area gives the change. For the amount at the end, add the amount at the start.
 done: you find the largest and the last number of patients in a ward from the graph of the net rate.
 @d1-2
-can: calculate left, right, midpoint and trapezoidal sums | say why an estimate is too large or too small | say how fast the error shrinks
+can: calculate left, right, midpoint and trapezoidal sums | say why an estimate is too large or too small | say how fast the error shrinks | get a distance from a table of speeds
 need: c6-2: Riemann sums | c5-6: concavity
-go: O S1 V1~ P1* P2 S2 V2~ V4~ P3 S3 V5~ S4 P4* V6~ / S5 V3 S6 S7 P5 V7* P6* C
+go: O S1 V1~ S2 S3 S4 V2~ V4~ P1* S5 V5~ S6 V6~ P4* S7 V3 S8 V7* S9 P6* S10 S11 S12 P2 P3 P5 C
 slip: For left and right look at rising or falling. For trapezoids look at the bend.
 done: you work out a trapezoidal sum from a table with unequal steps without help.
 @d1-3
 can: read and write sums with sigma | move the start of the counter | keep a letter that is not the counter
 need: c6-3: sigma | powers of negative numbers
-go: O S1 V1~ P1* S2 S3 V2 S4 S5 S6 P2 C
+go: O S1 V1~ S2 V2 S3 S4 S5 P1* S6 S7 S8 P2 S9 C
 slip: Bounds one lower, rule with n + 1. Test the first term.
 done: you write 6 − 12 + 24 − 48 with a start at 0 and with a start at 1.
 @d1-4
 can: write left, right and midpoint sums with sigma | choose the right line among four | write the sum with n strips
 need: d1-2: Riemann sums | d1-3: sigma
-go: O S1 V1~ P1* S2 V2 V3~ S3 S4 V4* S5 P2 C
+go: O S1 S2 V1~ S3 V3~ P1* S4 S5 V2 S6 V4* S7 S8 S9 S10 S11 S12 P2 C
 slip: The width stands twice: inside as a step, outside as a factor.
 done: you find the mistake in a sum by putting in i = 1.
 @d1-5
-can: write an integral as a limit of sums | read an integral from such a limit | give several integrals for one limit
+can: write an integral as a limit of sums | read an integral from such a limit | give several integrals for one limit | write the mean of a function as an integral
 need: d1-4: sums with n strips
-go: O S1 V1 V2 S2 V3 P1* S3 S4 S5 P2 C
+go: O S1 V1 S2 S3 V2 S4 V3 P1* S5 S6 S7 S8 S9 S10 P2 C
 slip: Never use the start twice, in the bounds and in the function.
 done: you turn three limits into integrals in five minutes.
 @d1-6
-can: read values of an area function from a graph | differentiate integrals with x in the upper bound | use the chain rule when the bound is a function
+can: read values of an area function from a graph | differentiate integrals with x in the upper bound | use the chain rule when the bound is a function | read a normal table as an area function
 need: d1-1: areas with signs | c3-1: the chain rule
-go: O S1 V1 V2~ P1 S2 V3~ P2 / S3 V4 S4 S5 P3 C
+go: O S1 V2~ P1 S2 V1 S3 V3~ P2 S4 V4 P3 S5 S6 S7 S8 S9 C
 slip: Put the bound into f, then multiply by the derivative of the bound.
 done: you differentiate an integral with cos x on top, first try.
 @d1-7
 can: read from f where the area function rises, bends and turns | give the one reason that fits | find the absolute maximum by adding areas
 need: d1-6: the derivative of an area function | c5-4: maxima and minima
-go: O S1 V1 S2 P1* S3 S4 S5 P2 C
+go: O S1 S2 V1 S3 S4 S5 P1* S6 S7 S8 S9 S10 P2 C
 slip: f falls is not g falls. Ask first if f is above or below the axis.
 done: you explain with one sentence each why g rises, bends and has a maximum.
 @d1-8
 can: find integrals from shapes and from known pieces | use the rules for factors, sums and turned bounds | differentiate with x on both bounds
 need: d1-6: the derivative of an area function | areas of circles and triangles
-go: O S1 V1~ V2 P1 S2 V3~ V5 V8~ V9 V10 P3 / S3 V4~ V6~ V7 P2 S4 S5 V11 V12 V13 V14* S6 P4* C
+go: O S1 V1~ S2 V2 P1 S3 V3~ V7 S4 V8~ V9 V10 S5 V5 V11 S6 V4~ V6~ P2 P4* S7 P3 S8 V12 V13 S9 V14* S10 S11 S12 C
 slip: Below the axis is one minus, right to left is another. Write the turned integral down first.
 done: you get the challenge with x on both bounds right without help.
 @d1-9
 can: calculate an integral when an antiderivative is given | explain why the middle values cancel | match integrals by differentiating
 need: d1-6: the derivative of an area function
-go: O S1 V1 P1 S2 P3* S3 V2~ S4 P2 C
+go: O S1 P1 S2 V1 S3 P3* S4 V2~ S5 P2 S6 S7 C
 slip: If F is given and f is its derivative, only put in the bounds. Lower value in parentheses.
 done: you explain the theorem with the picture of small climbs.
 @d1-10
 can: integrate all powers except −1 | open brackets, split fractions, turn roots into powers | check by differentiating
 need: exponent rules | c2-6: the power rule
-go: O S1 V1~ P1 P2 S2 V2~ P3 S3 V3 S4 V4 S5 P4 P5* C
+go: O S1 P1 S2 V1~ P2 S3 V2~ P3 S4 V3 P4 P5* S5 V4 S6 S7 S8 S9 C
 slip: Up from −4 is −3. Never integrate a product factor by factor.
 done: you integrate a product of a root and a bracket over x in four lines.
 @d1-11
-can: write the table of integrals from memory | explain the absolute value bars in the logarithm rule | spot tan and sec in a fraction
+can: write the table of integrals from memory | explain the absolute value bars in the logarithm rule | spot tan and sec in a fraction | recognize the two forms that lead to arcsin and arctan
 need: c2-9: derivatives of sine, cosine, exponential and logarithm | c2-12: tangent and secant
-go: O S1 V1 S2 P1 S3 V2~ P2 S4 S5 P3 P4* C
+go: O S1 S2 V1 S3 P1 S4 V2~ P2 S5 P3 S6 P4* S7 S8 S9 C
 slip: The integral of the sine has the minus. Check: from 0 the area must grow.
 done: you write nine integrals from memory without a mistake.
 @d1-12
 can: calculate definite integrals of all common functions | cut where the formula changes | handle absolute values
 need: d1-10: the reverse power rule | d1-11: the table of integrals
-go: O S1 V1~ P1 S2 V2 V3~ V4~ V5 P2 / S3 V6 S4 V7 S5 P3 C
+go: O S1 V1~ S2 V2 V3~ P1 S3 V4~ V5 P2 S4 V6 S5 V7 P3 S6 S7 S8 S9 C
 slip: The lower bound counts: cos 0 = 1 and e⁰ = 1.
 done: you find an integral with an absolute value in one minute.
 @d1-13
-can: tell the proof of the fundamental theorem in five sentences | say where continuity is needed | explain how part 2 follows
+can: tell the proof of the fundamental theorem in five sentences | say where continuity is needed | explain how part 2 follows | explain what goes wrong at a jump
 need: d1-6: the statement | c1-9: the squeeze theorem
-go: O S1 S2 S3 V1 S4 S5 V2 C
+go: O S1 S2 S3 S4 V1 S5 S6 S7 V2 S8 S9 C
 slip: Continuity is needed twice: for the lowest and highest value, and for the limit.
 done: you tell the proof aloud without looking.

@@ -18,5 +18,5 @@ p.dash((4,0),(4,.27),R).txt(4.6,.275,'falling from $n=4$ on',c=R,fs=14,ha='left'
 fig(4,'falling','A rising start does not matter.',[p],w=7.2,h=3.3)
 p=P((-1.4,2.9),(-1.5,1.7),axes=False).arr((-1.3,0),(2.8,0),K,1.6).txt(2.8,-.28,'$p$',fs=17)
 for v in(-1,0,1,2): p.seg((v,-.08),(v,.08),K,1.6).txt(v,-.32,str(v),fs=15)
-p.seg((0,.75),(2.8,.75),B,6).hole(0,.75,None,B).txt(1.9,1.12,'I converges',c=B,fs=15).seg((1,.4),(2.8,.4),G,6).hole(1,.4,None,G).txt(2.3,.13,'II converges',c=G,fs=14).seg((0,-.85),(1,-.85),O,8).hole(0,-.85,None,O).pt(1,-.85,None,O,ms=9).txt(.5,-1.22,'only I: $0<p\\leq 1$',c=O,fs=16)
+p.seg((0,.75),(2.8,.75),B,6).hole(0,.75,None,B).txt(1.9,1.12,'I converges',c=B,fs=15).seg((1,.4),(2.8,.4),G,6).hole(1,.4,None,G).txt(2.45,.2,'II converges',c=G,fs=14,bg=False).seg((0,-.85),(1,-.85),O,8).hole(0,-.85,None,O).pt(1,-.85,None,O,ms=9).txt(.5,-1.22,'only I: $0<p\\leq 1$',c=O,fs=16)
 fig(5,'ranges','The orange piece is the answer: 0 is out, 1 is in.',[p],w=7.6,h=3.5)

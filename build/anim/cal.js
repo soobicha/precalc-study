@@ -2,13 +2,32 @@
 // for a moment p (0 = first caption, 1 = second, 1.5 = halfway to the third). Text everywhere takes $math$ with single
 // letters in italics, ^2 or ^{n+1} for a power, _1 or _{n} for an index.
 const core = require('./core.js');
+// Small TeX for the drawings: \frac12 -> 1/2, \sqrt{x+1} -> √(x+1), \sin x -> sin x, \pi -> π ... (SVG text has no KaTeX)
+const SIGN = { cdot: '\u2009·\u2009', times: '×', approx: '≈', to: '→', int: '∫', sum: 'Σ', pi: 'π', theta: 'θ', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', ldots: '…', dots: '…', prime: '′', Delta: 'Δ', varepsilon: 'ε', left: '', right: '', ',': '\u2009', ';': ' ', '!': '' };
+function tex(s) {
+  if (!s.includes('\\')) return s;
+  const arg = i => { while (s[i] === ' ') i++; if (s[i] === '{') { let d = 0, j = i; do { if (s[j] === '{') d++; if (s[j] === '}') d--; j++; } while (d && j < s.length); return [tex(s.slice(i + 1, j - 1)), j]; }
+    if (s[i] === '\\') { const m = (/^\\[a-zA-Z]+/.exec(s.slice(i)) || ['\\'])[0]; return [m.length > 1 ? tex(m) : '', i + m.length]; } return [s[i], i + 1]; };
+  const par = q => /^(√?\w+|√\([^()]*\)|[^\w\s]|\d*[A-Za-zπθ](\^(\w|\{[^{}]*\}))?|\([^()]*\)(\^(\w|\{[^{}]*\}))?)$/.test(q) ? q : '(' + q + ')';
+  let o = '', i = 0;
+  while (i < s.length) {
+    if (s[i] !== '\\') { o += s[i++]; continue; }
+    const m = (/^\\([a-zA-Z]+|.)/.exec(s.slice(i)) || ['', ''])[1]; i += m.length + 1;
+    if (/^[dt]?frac$/.test(m)) { const [a, j] = arg(i), [b, k] = arg(j); if (/[\w)]$/.test(o) && !/\^\{?$/.test(o)) o += '\u2009'; o += par(a) + '/' + par(b); i = k; if (/[\w(∫√]/.test(s[i] || '') || (s[i] === '\\' && s[i + 1] !== ',')) o += '\u2009'; }
+    else if (m === 'sqrt') { const root = s.startsWith('[3]', i) ? '∛' : '√'; if (root === '∛') i += 3; const [a, j] = arg(i); o += root + (/^(\w|\d+)$/.test(a) ? a : '(' + a + ')'); i = j; }
+    else if (m in SIGN) { o += SIGN[m]; if (/^[a-zA-Z]/.test(m)) while (s[i] === ' ') i++; if (m === 'int' && !/[_^]/.test(s[i] || '')) o += '\u2009'; if (m === ',' && /\u2009\u2009$/.test(o)) o = o.slice(0, -1); }
+    else if (/^[a-zA-Z]/.test(m)) { if (/[\w)}·]$/.test(o)) o += ' '; o += m; if (/[\w\\π]/.test(s[i] || '')) o += ' '; }  // sin, ln, lim ...
+    else o += m;
+  }
+  return o;
+}
 const LIB = `
 const F=React.Fragment,h=React.createElement;
 function toks(s){const out=[];s.split("$").forEach((part,k)=>{if(k%2===0){part.split("*").forEach((b,j)=>{if(b)out.push({s:b,i:j%2===1,m:false,v:0})});return}
  let i=0,v=0;const push=(t,vv)=>{t.split(/([A-Za-z]+)/).forEach(w=>{if(w)out.push({s:w.replace(/-/g,"−"),i:/^[A-Za-zθ]$/.test(w),m:true,v:vv})})};
  while(i<part.length){const c=part[i];if(c==="^"||c==="_"){let t;if(part[i+1]==="{"){const e=part.indexOf("}",i);t=part.slice(i+2,e);i=e+1}else{t=part[i+1];i+=2}push(t,c==="^"?1:-1)}
  else{let j=i;while(j<part.length&&part[j]!=="^"&&part[j]!=="_")j++;push(part.slice(i,j),0);i=j}}});return out}
-function rich(s,size){let lv=0;return toks(String(s)).map((t,j)=>{const want=t.v===1?-0.38*size:t.v===-1?0.22*size:0,dy=want-lv;lv=want;return h("tspan",{key:j,dy:dy||undefined,fontFamily:t.m||t.i?SF:undefined,fontStyle:t.i?"italic":"normal",fontSize:t.v?size*0.7:t.m?size*1.06:size},t.s)})}
+function rich(s,size){let lv=0;return toks(tex(String(s))).map((t,j)=>{const want=t.v===1?-0.38*size:t.v===-1?0.22*size:0,dy=want-lv;lv=want;return h("tspan",{key:j,dy:dy||undefined,fontFamily:t.m||t.i?SF:undefined,fontStyle:t.i?"italic":"normal",fontSize:t.v?size*0.7:t.m?size*1.06:size},t.s)})}
 const L={RED,BLUE,GREEN,GRAY,ORANGE,PURPLE,TX,T2,AX,N,Y0,seg,fade,lerp,ease,
  t:(x,y,s,o)=>{const q=o||{},z=q.size||17;return h("text",{key:q.k,x,y,fontSize:z,textAnchor:q.a||"start",fill:q.c||TX,opacity:q.op===undefined?1:q.op,fontWeight:q.b?"700":"400",xmlSpace:"preserve"},rich(s,z))},
  num:(v,d)=>{const s=Number(v).toFixed(d===undefined?2:d);return s.replace("-",/^-0(\\.0*)?$/.test(s)?"":"−")},
@@ -51,8 +70,8 @@ const player = core.PLAYER
   .replace(/React\.useEffect\(\(\)=>\{(let (\w+)=0;let \w+=performance\.now\(\);function (\w+)\(\)\{[^}]*\}\2=requestAnimationFrame\(\3\);return\(\)=>cancelAnimationFrame\(\2\))\},\[\]\)/, 'React.useEffect(()=>{if(!(s.pl||s.p<s.t))return;$1},[(s.pl||s.p<s.t)])')
   .replace('export default()=>', 'return (inp)=>').replace('{scene(p)}', '{h(F,{},...[].concat(scene(p)))}');
 if (!player.includes('inp.s||0') || !player.includes('if(!(s.pl||s.p<s.t))return') || !player.includes('rich(l,18)') || !player.includes('scene(p)))')) throw new Error('cal.js: the player changed, a patch did not match');
-exports.PRELUDE = 'window.CAL=function(CAPS,BODY,make){const Y0=30+Math.max(...CAPS.map(c=>c.length))*24;' + core.HEAD + LIB + 'const scene=make(L);' + player + '};';
+exports.PRELUDE = 'const SIGN=' + JSON.stringify(SIGN) + ';' + tex + 'window.CAL=function(CAPS,BODY,make){const Y0=30+Math.max(...CAPS.map(c=>c.length))*24;' + core.HEAD + LIB + 'const scene=make(L);' + player + '};';
 // captions: cut into lines of about 76 letters, never inside $...$
-exports.wrap = s => { const w = s.match(/(?:\$[^$]*\$|[^\s$]+)+/g), out = []; let cur = '', n = 0; const len = t => t.replace(/[$^_{}*]/g, '').length;
+exports.wrap = s => { s = s.replace(/\$[^$]*\$/g, tex); const w = s.match(/(?:\$[^$]*\$|[^\s$]+)+/g), out = []; let cur = '', n = 0; const len = t => t.replace(/[$^_{}*]/g, '').length;
   for (const t of w) { if (cur && n + 1 + len(t) > 78) { out.push(cur); cur = t; n = len(t); } else { cur = cur ? cur + ' ' + t : t; n += (n ? 1 : 0) + len(t); } } out.push(cur); return out; };
-exports.plain = s => s.replace(/[$*{}]/g, '').replace(/\^/g, '^');
+exports.plain = s => tex(s).replace(/[$*{}]/g, '').replace(/\^/g, '^');

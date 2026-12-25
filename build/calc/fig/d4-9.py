@@ -17,7 +17,7 @@ b=P((-3.6,3.6),(.2,3.9),axes=False,title='flat coins').sol(v,1,3,n=3,k=.12,horiz
 fig(4,'bowl','Around the $y$-axis the coins lie on top of each other, $dy$ thick.',[a,b],w=10,h=3.7)
 Q=[]
 for sh,tt in(('sq','squares: 8'),('semi','half circles: $\\pi$')):
-    q=P3((-.4,4.6),(-1.4,3),tt).base(sqrt,lambda x:0,0,4).cur(lambda x:(x,sqrt(x),0),0,4,B,2)
+    q=P3((-.4,5.4),(-1.4,3.2),tt).base(sqrt,lambda x:0,0,4).cur(lambda x:(x,sqrt(x),0),0,4,B,2)
     for i in range(1,10): q.slx(i*.42,0,sqrt(i*.42),sh,d=.1)
     Q.append(q)
 Q.append(P((-.6,5),(-2.4,2.4),title='turned around the $x$-axis: $8\\pi$',axes=False).sol(sqrt,0,4,n=6).disc(2.6,sqrt(2.6)).seg((-.5,0),(0,0),K,1.2).arr((4.4,0),(5,0),K,1.2))

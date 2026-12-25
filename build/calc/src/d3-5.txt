@@ -245,6 +245,16 @@ The small number at $x_n$ only counts the steps. $x_2$ means: $x$ after two step
 ?? In example 5 with a step of half a day: by which factor does $I$ grow in one step, and in one day?
 => $1+0.3\cdot0.5=1.15$, and $1.15^2=1.3225$ in a day.
 
+**What halving the step buys you.** $y'=y-x$, $y(0)=2$. The exact solution is $y=x+1+e^x$, so $y(1)=4.718$. Euler with three step sizes:
+
+| step | estimate for $y(1)$ | error |
+|---|---|---|
+| 1 | 4 | 0.718 |
+| 0.5 | 4.25 | 0.468 |
+| 0.25 | 4.441 | 0.277 |
+
+Each halving takes away a bit less than half of the error. With smaller steps it gets closer to exactly half. You can use that. If the error halves, then the last step from 4.25 to 4.441 was about as long as the error that is still left. So go the same way once more: $4.441+0.191=4.633$. The error is now only 0.085, without one more Euler step. Programs use the same comparison of two step sizes to choose their step on their own.
+
 ## Step 10. Questions that come up
 
 **“Which slope do I use, the one at the start or at the end of the step?”** At the start. That is the only point you know.

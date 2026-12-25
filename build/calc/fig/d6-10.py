@@ -13,7 +13,7 @@ p=P((0,8.6),(-.004,.047),xl='missing terms used',yl='remainder',step=1,yt=[(.02,
 for i,n in enumerate(range(5,13)): s+=(-1)**(n+1)/n**2; q.append((i+1,s))
 for u,v in zip(q,q[1:]): p.arr(u,v,B if v[1]>u[1] else O,2)
 for u in q[1:]: p.pt(*u,None,K,ms=5)
-p.txt(1.35,.0425,'$\\frac{1}{25}$',c=R,fs=18,ha='left',bg=False).dash((0,.0239),(8.6,.0239),G,1.4).txt(8.5,.0345,'dashed: $R_4\\approx 0.024$',c=G,fs=14,ha='right')
+p.txt(7.9,.0436,'$\\frac{1}{25}$',c=R,fs=18,ha='left',bg=False).dash((0,.0239),(8.6,.0239),G,1.4).txt(8.5,.0345,'dashed: $R_4\\approx 0.024$',c=G,fs=14,ha='right')
 fig(2,'pairs','The first step is the largest. The remainder stays between 0 and $\\frac{1}{25}$.',[p],w=7.6,h=3.8)
 p=P((0,10),(0,2.6),axes=False)
 for i in range(5):

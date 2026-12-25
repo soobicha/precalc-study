@@ -159,23 +159,15 @@ A('ud5l1_fall', 400, [
   '$t=4$: it lands at (26, 0). The red shadow kept its speed, the green one got faster.',
 ], L => { const X = t => 2 + 6 * t, Y = t => 80 - 5 * t * t, G = L.graph({ x: [-2, 30], y: [-6, 90], at: [40, 6, 540, 310], sx: 10, sy: 20 });
   return p => { const t = Math.min(4, p), o = [G.axes(), G.seg([-2, 80], [2, 80], L.TX, 3), PAR(L, G, X, Y, 0, 4, L.GRAY, 1.4), PAR(L, G, X, Y, 0, t, L.BLUE, 3.4), G.seg([X(t), 0], [X(t), Y(t)], L.RED, 1), G.seg([0, Y(t)], [X(t), Y(t)], L.GREEN, 1)]; for (let i = 0; i <= Math.floor(t + .001); i++) o.push(G.pt(X(i), 0, L.RED, null, { r: 4 }), G.pt(0, Y(i), L.GREEN, null, { r: 4 })); o.push(G.pt(X(t), 0, L.RED, null, { r: 7 }), G.pt(0, Y(t), L.GREEN, null, { r: 7 }), G.pt(X(t), Y(t), L.BLUE, null, { r: 8 }), L.t(440, L.Y0 + 30, '$t=' + L.num(t, 1) + '$', { size: 20 })); return o; }; });
-A('ud5l3_pieces', 370, [
-  'One piece, straight from start to end: 8.',
-  'Two pieces: 11.31.',
-  'Four pieces: 11.68. You can hardly see the gaps.',
-  'Eight pieces: 11.79.',
-  'Sixteen: 11.82. The limit is 11.83, the length.',
-], L => { const X = t => 2 * t, Y = t => 4 * t - t * t, G = L.graph({ x: [-.4, 9], y: [-.4, 5], at: [30, 6, 560, 290], sx: 1, sy: 1 });
-  return p => { const n = Math.pow(2, Math.round(p)), o = [G.axes(), PAR(L, G, X, Y, 0, 4, L.BLUE, 3.4)]; let s = 0; for (let i = 0; i < n; i++) { const a = 4 * i / n, b = 4 * (i + 1) / n; s += Math.hypot(X(b) - X(a), Y(b) - Y(a)); o.push(G.seg([X(a), Y(a)], [X(b), Y(b)], L.RED, 2.6), G.pt(X(b), Y(b), L.RED, null, { r: 4 })); } o.push(G.pt(0, 0, L.RED, null, { r: 4 }), L.t(230, L.Y0 + 250, n + (n > 1 ? ' pieces: ' : ' piece: ') + L.num(s, 2), { size: 20, b: 1 })); return o; }; });
 A('ud5l2_lines', 330, [
   'Two equations. First $dx/dt$ = $12e^{3t}$ and $dy/dt$ = $5e^{5t}$.',
   'Line 1: up divided by right. Subtract the exponents.',
   'Line 2: differentiate the slope by $t$. The 2 comes down.',
   'Line 3: the orange box is used again. Divide.',
-], L => p => { const y = L.Y0, o = [L.box(20, y, 250, 60, { fill: '#fdf0e3', stroke: L.ORANGE, r: 8 }), L.t(40, y + 38, '$x=4e^{3t}$,   $dx/dt=12e^{3t}$', { size: 18 }), L.box(300, y, 250, 60, { fill: '#e8f1fb', stroke: L.BLUE, r: 8 }), L.t(320, y + 38, '$y=e^{5t}+2$,   $dy/dt=5e^{5t}$', { size: 18 })];
-  const row = (k, n, s, c) => { if (p >= k - .5) { const yy = y + 95 + (k - 1) * 62; o.push(L.t(20, yy + 20, n, { size: 17, c: c, b: 1 }), L.t(250, yy + 20, s, { size: 20 })); } };
-  row(1, '1  slope', '$5e^{5t}:12e^{3t}$ = $(5/12)\\,e^{2t}$', L.BLUE); row(2, '2  by $t$', '$(5/12)\\cdot2e^{2t}$ = $(5/6)\\,e^{2t}$', L.PURPLE); row(3, '3  divide again', '$(5/6)\\,e^{2t}:12e^{3t}$ = $(5/72)\\,e^{-t}$', L.GREEN);
-  if (p > 2.4) o.push(L.arr(145, y + 64, 330, y + 95 + 124, L.ORANGE)); return o; });
+], L => p => { const y = L.Y0, o = [L.box(20, y, 250, 60, { f: L.ORANGE, c: L.ORANGE, op: .2, r: 8 }), L.t(40, y + 38, '$x=4e^{3t}$,   $dx/dt=12e^{3t}$', { size: 18 }), L.box(300, y, 250, 60, { f: L.BLUE, c: L.BLUE, op: .2, r: 8 }), L.t(320, y + 38, '$y=e^{5t}+2$,   $dy/dt=5e^{5t}$', { size: 18 })];
+  const row = (k, n, s, c) => { if (p >= k - .5) { const yy = y + 95 + (k - 1) * 62; o.push(L.t(20, yy + 20, n, { size: 17, c: c, b: 1 }), L.t(k === 3 ? 270 : 370, yy + 20, s, { size: 20 })); } };
+  row(1, '1  slope', '$5e^{5t}÷12e^{3t}$ = $(5/12)\\,e^{2t}$', L.BLUE); row(2, '2  by $t$', '$(5/12)\\cdot2e^{2t}$ = $(5/6)\\,e^{2t}$', L.PURPLE); row(3, '3  divide again', '$(5/6)\\,e^{2t}÷12e^{3t}$ = $(5/72)\\,e^{-t}$', L.GREEN);
+  if (p > 2.4) o.push(L.arr([215, y + 64], [350, y + 95 + 126], L.ORANGE)); return o; });
 A('ud5l4_speeds', 400, [
   'Both points start at the origin.',
   'The fast one is at (2, 4). Its arrow is (4, 16).',
@@ -188,7 +180,7 @@ A('ud5l5_product', 390, [
   'At (3, 4): when $x$ falls by 2 per second, $y$ grows by 2.67 per second.',
   'At (2, 6): now $y$ grows by 6 per second.',
 ], L => { const G = L.graph({ x: [-.4, 8], y: [-.4, 8], at: [30, 6, 370, 310], sx: 1, sy: 1 }), W = [6, 4, 3, 2];
-  return p => { const x = WP(L, W, p), y = 12 / x, a = G.P(0, y), b = G.P(x, 0), d = 2 * y / x, k = .3; return [L.box(a[0], a[1], b[0] - a[0], b[1] - a[1], { fill: '#e8f1fb', stroke: L.BLUE, r: 1 }), G.axes(), G.f(u => 12 / u, L.BLUE, { a: 1.5, b: 8, w: 3 }), G.arr([x, y], [x - 2 * k, y + d * k], L.RED, 4.4), G.pt(x, y, L.TX, null, { r: 7 }), L.t(430, L.Y0 + 60, '$x$ = ' + L.num(x, 2), { size: 18 }), L.t(430, L.Y0 + 92, '$y$ = ' + L.num(y, 2), { size: 18 }), L.t(430, L.Y0 + 130, 'dx/dt = −2', { size: 18, c: L.ORANGE, b: 1 }), L.t(430, L.Y0 + 162, 'dy/dt = ' + L.num(d, 2), { size: 18, c: L.GREEN, b: 1 })]; }; });
+  return p => { const x = WP(L, W, p), y = 12 / x, a = G.P(0, y), b = G.P(x, 0), d = 2 * y / x, k = .3; return [L.box(a[0], a[1], b[0] - a[0], b[1] - a[1], { f: L.BLUE, c: L.BLUE, op: .2, r: 1 }), G.axes(), G.f(u => 12 / u, L.BLUE, { a: 1.5, b: 8, w: 3 }), G.arr([x, y], [x - 2 * k, y + d * k], L.RED, 4.4), G.pt(x, y, L.TX, null, { r: 7 }), L.t(430, L.Y0 + 60, '$x$ = ' + L.num(x, 2), { size: 18 }), L.t(430, L.Y0 + 92, '$y$ = ' + L.num(y, 2), { size: 18 }), L.t(430, L.Y0 + 130, 'dx/dt = −2', { size: 18, c: L.ORANGE, b: 1 }), L.t(430, L.Y0 + 162, 'dy/dt = ' + L.num(d, 2), { size: 18, c: L.GREEN, b: 1 })]; }; });
 A('ud5l6_rose', 390, [
   'θ from 0 to π/2: $r$ is positive. First petal, first quadrant.',
   'θ from π/2 to π: $r$ is negative. The ray is upper left, the petal lower right.',
@@ -202,15 +194,7 @@ A('ud5l7_mis', 380, [
   'Halved before squaring: 9. Half as large as it is.',
   'Not squared: 3. That is not even an area.',
 ], L => { const V = [18, 36, 9, 3], N = ['½ · 6²', '6²', '(½ · 6)²', '½ · 6'], C = [L.GREEN, L.RED, L.RED, L.RED];
-  return p => { const y = L.Y0, o = [L.t(20, y + 24, '$r$ = 6, a slice with the angle 1 radian', { size: 19, b: 1 })]; for (let i = 0; i < 4; i++) { const g = Math.max(0, Math.min(1, p - i + 1)); if (g <= 0) continue; o.push(L.t(20, y + 82 + i * 62, N[i], { size: 20, c: C[i] }), L.box(150, y + 60 + i * 62, V[i] * 11 * g, 32, { fill: C[i] === L.GREEN ? '#d9efdc' : '#f8dcd8', stroke: C[i], r: 4 }), L.t(160 + V[i] * 11 * g, y + 83 + i * 62, String(V[i]), { size: 19, b: 1, c: C[i] })); } return o; }; });
-A('ud5l8_lemon', 390, [
-  'θ = 0: the ray leaves at once, $4\\sin θ$ is 0.',
-  'θ = π/8: the orange circle is the first edge, at 1.53. The blue one would be at 3.70.',
-  'θ = π/4: both at 2.83. Half of the lemon: 1.14.',
-  'θ = 3π/8: now blue is the first edge.',
-  'θ = π/2: the whole lemon, 2.28.',
-], L => { const f = t => 4 * Math.sin(t), g = t => 4 * Math.cos(t), m = t => Math.min(f(t), g(t)), G = L.graph({ x: [-2.3, 4.4], y: [-2.3, 4.4], at: [20, 6, 320, 320], sx: 2, sy: 2 });
-  return p => { const t = Math.max(.0001, p * Math.PI / 8), q = Math.PI / 4; return [SEC(L, G, f, 0, Math.min(t, q), L.ORANGE, .45), t > q ? SEC(L, G, g, q, t, L.BLUE, .4) : null, G.axes(), POL(L, G, f, 0, Math.PI, L.ORANGE, 2.8), POL(L, G, g, 0, Math.PI, L.BLUE, 2.8), G.seg([0, 0], [4.4 * Math.cos(t), 4.4 * Math.sin(t)], L.GRAY, 1.4), G.seg([0, 0], [m(t) * Math.cos(t), m(t) * Math.sin(t)], L.RED, 4), L.t(370, L.Y0 + 80, 'θ = ' + L.num(t * 180 / Math.PI, 1) + '°', { size: 19 }), L.t(370, L.Y0 + 115, 'area ' + L.num(INT(x => .5 * m(x) * m(x), 0, t), 2), { size: 20, b: 1 })]; }; });
+  return p => { const y = L.Y0, o = [L.t(20, y + 24, '$r$ = 6, a slice with the angle 1 radian', { size: 19, b: 1 })]; for (let i = 0; i < 4; i++) { const g = Math.max(0, Math.min(1, p - i + 1)); if (g <= 0) continue; o.push(L.t(20, y + 82 + i * 62, N[i], { size: 20, c: C[i] }), L.box(150, y + 60 + i * 62, V[i] * 11 * g, 32, { f: C[i] === L.GREEN ? L.GREEN : L.RED, c: C[i], op: .2, r: 4 }), L.t(160 + V[i] * 11 * g, y + 83 + i * 62, String(V[i]), { size: 19, b: 1, c: C[i] })); } return o; }; });
 A('ud5l10_sum', 370, [
   'θ from 0: the spiral is the closer edge. The slices are small.',
   'θ = 1.03: spiral and circle meet. So far 0.182.',
@@ -226,3 +210,19 @@ A('ud5l9_hose', 360, [
   'All rolled out: 4 turns with the average radius 2: about 50.',
 ], L => { const N = 8 * Math.PI, r = t => 1 + 2 * t / N, G = L.graph({ x: [-3.3, 3.3], y: [-3.3, 3.3], at: [10, 6, 230, 230], sx: 9, sy: 9, nox: 1, noy: 1 }), len = (a, b) => (b - a) + (b * b - a * a) / N;
   return p => { const m = N * (1 - p / 4), l = len(m, N), y = L.Y0 + 275; return [m > .05 ? POL(L, G, r, 0, m, L.BLUE, 4) : null, L.ln([20, y], [20 + l * 11, y], L.BLUE, 5), L.t(280, L.Y0 + 90, 'still rolled up: ' + L.num(m / 2 / Math.PI, 1) + ' turns', { size: 18 }), L.t(280, L.Y0 + 125, 'rolled out: ' + L.num(l, 1), { size: 20, b: 1 })]; }; });
+A('ud5l3_pieces', 370, [
+  'One piece, straight from start to end: 8.',
+  'Two pieces: 11.31.',
+  'Four pieces: 11.68. You can hardly see the gaps.',
+  'Eight pieces: 11.79.',
+  'Sixteen: 11.82. The limit is 11.83, the length.',
+], L => { const X = t => 2 * t, Y = t => 4 * t - t * t, G = L.graph({ x: [-.4, 9], y: [-.4, 5], at: [30, 6, 560, 290], sx: 1, sy: 1 });
+  return p => { const n = Math.pow(2, Math.round(p)), o = [G.axes(), PAR(L, G, X, Y, 0, 4, L.BLUE, 3.4)]; let s = 0; for (let i = 0; i < n; i++) { const a = 4 * i / n, b = 4 * (i + 1) / n; s += Math.hypot(X(b) - X(a), Y(b) - Y(a)); o.push(G.seg([X(a), Y(a)], [X(b), Y(b)], L.RED, 2.6), G.pt(X(b), Y(b), L.RED, null, { r: 4 })); } o.push(G.pt(0, 0, L.RED, null, { r: 4 }), L.t(230, L.Y0 + 250, n + (n > 1 ? ' pieces: ' : ' piece: ') + L.num(s, 2), { size: 20, b: 1 })); return o; }; });
+A('ud5l8_lemon', 390, [
+  'θ = 0: the ray leaves at once, $4\\sin θ$ is 0.',
+  'θ = π/8: the orange circle is the first edge, at 1.53. The blue one would be at 3.70.',
+  'θ = π/4: both at 2.83. Half of the lemon: 1.14.',
+  'θ = 3π/8: now blue is the first edge.',
+  'θ = π/2: the whole lemon, 2.28.',
+], L => { const f = t => 4 * Math.sin(t), g = t => 4 * Math.cos(t), m = t => Math.min(f(t), g(t)), G = L.graph({ x: [-2.3, 4.4], y: [-2.3, 4.4], at: [20, 6, 320, 320], sx: 2, sy: 2 });
+  return p => { const t = Math.max(.0001, p * Math.PI / 8), q = Math.PI / 4; return [SEC(L, G, f, 0, Math.min(t, q), L.ORANGE, .45), t > q ? SEC(L, G, g, q, t, L.BLUE, .4) : null, G.axes(), POL(L, G, f, 0, Math.PI, L.ORANGE, 2.8), POL(L, G, g, 0, Math.PI, L.BLUE, 2.8), G.seg([0, 0], [4.4 * Math.cos(t), 4.4 * Math.sin(t)], L.GRAY, 1.4), G.seg([0, 0], [m(t) * Math.cos(t), m(t) * Math.sin(t)], L.RED, 4), L.t(370, L.Y0 + 80, 'θ = ' + L.num(t * 180 / Math.PI, 1) + '°', { size: 19 }), L.t(370, L.Y0 + 115, 'area ' + L.num(INT(x => .5 * m(x) * m(x), 0, t), 2), { size: 20, b: 1 })]; }; });

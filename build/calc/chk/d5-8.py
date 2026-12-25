@@ -7,3 +7,4 @@ eq(J(16-(3+cos(t))**2,0,2*pi),13*pi/2); eq(simplify(J(25*sin(t)**2-(2+sin(t))**2
 eq(J((2+2*cos(t))**2-4,-pi/2,pi/2),8+pi); near(4.91/20.22,.243,2e-3); near(2.25*(2*pi-4),5.137,1e-3)
 eq(simplify(J(9*cos(t)**2-(1+cos(t))**2,-pi/3,pi/3)),pi); near(2*J(4*sin(2*t)**2,0,pi/12)+J(1,pi/12,5*pi/12),.61,5e-3); near(J(4*sin(2*t)**2-1,pi/12,5*pi/12),.96,5e-3); eq(J(4*sin(2*t)**2,0,pi/2),pi/2); eq(J(3*cos(t)**2,-pi/2,pi/2),3*pi/4); near(2*J(4*sin(2*t)**2,0,pi/12),.09,2e-2)
 I(2*(1-cos(x))**2,0,pi/2,3*pi/2-4); near(3*pi/2-4,.712,5e-4)
+I((2+2*sin(x))**2/2,pi,2*pi,3*pi-8); I((2+2*sin(x))**2/2,0,2*pi,6*pi); I(((2+2*sin(x))**2-4)/2,0,pi,8+pi); near(5*pi-8,7.71,1e-3); eq((2+2*sin(x))**2/2,3+4*sin(x)-cos(2*x))

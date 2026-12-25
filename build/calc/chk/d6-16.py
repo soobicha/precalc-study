@@ -10,3 +10,4 @@ eq(expand(series(-3/(1+3*x)**2,x,0,3).removeO()-(-3+18*x-81*x**2)),0); eq(expand
 near(sum(n*n/2.**n for n in range(1,80)),6,1e-9); eq(simplify(x*diff(x/(1-x)**2,x)-x*(1+x)/(1-x)**3),0); eq(series(2/(1-x)**3,x,0,4).removeO().coeff(x,3),20)
 near(1-.25+1/72.-1/2880.,.76354,1e-5); near(2*(sin(1)+cos(1)-1),.763546,1e-6); eq(Rational(1,3)*Rational(4,3)/Rational(8,27),Rational(3,2)); near(sum(k/3.**k for k in range(1,7)),.745,1e-3); near(1/(40320*5.),1/201600.,1e-12); near(log(1.5),.405,1e-3)
 near(4*(.463467+.321745),3.14085,1e-5); near(4*(1-1/3.+1/5.-1/7.),2.8952,1e-4); near(-log(.9),.105361,1e-6); near(1/3.-1/81.+1/1215.-1/15309.,.321745,1e-6)
+eq(series(x**2*log(1+x**2),x,0,10).removeO(),x**4-x**6/2+x**8/3); eq(-Rational(1,2)*720,-360); eq(Rational(40320,3),13440)

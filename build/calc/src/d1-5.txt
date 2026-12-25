@@ -295,6 +295,20 @@ On the right stands a Riemann sum. So for $n\to\infty$ the mean of the values be
 ?? What does $\frac1n\sum_{i=1}^n\sin\left(\frac{\pi i}{n}\right)$ go to?
 => $\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0.637$
 
+**When the width is hidden in a power.** Many limits don't look like a sum of strips at all:
+
+$$\lim_{n\to\infty}\sum_{i=1}^n\frac{16i^3}{n^4}
+
+There is no bracket and no $\Delta x$. So make one. Four letters $n$ stand below. One of them belongs to the width, and three belong to $i^3$, because the place is always $\frac{\text{something}\cdot i}{n}$:
+
+$$\frac{16i^3}{n^4}=\frac{2}{n}\cdot\frac{8i^3}{n^3}=\frac2n\left(\frac{2i}{n}\right)^3
+
+Width $\frac2n$, places $\frac{2i}{n}$ from 0 to 2, function $x^3$. The limit is $\int_0^2x^3\,dx=4$.
+
+Test it with numbers. For $n=10$ the cubes from 1 to 10 add up to 3,025, so the sum is $\frac{16\cdot3025}{10000}=4.84$. For $n=100$ it is 4.08. It falls to 4, as a right sum of a rising function must.
+
+You could also split $16=1\cdot16$: width $\frac1n$, function $16x^3$ from 0 to 1. That is also 4. Two integrals, one limit, as in Step 5.
+
 ## Step 8. Six to try with the solution covered
 **1.** $\int_{-2}^{4}(5-x)\,dx$ as a limit.
 

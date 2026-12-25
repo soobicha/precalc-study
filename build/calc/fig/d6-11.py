@@ -5,7 +5,7 @@ fig(1,'hug','Same value, same slope, same bend at $x=0$.',[p],w=7.6,h=4.4)
 L_=lambda x:np.log(np.maximum(x,1e-9)); u=lambda x:x-1
 q=P((-.2,3.5),(-2.4,2.6),step=1,ystep=1).f(L_,K,.09,3.4,3.2).f(u,O,-.2,3.4,2).f(lambda x:u(x)-u(x)**2/2,G,-.2,3.4,2).f(lambda x:u(x)-u(x)**2/2+u(x)**3/3,B,-.2,3.1,2.2).pt(1,0,None,R,ms=9).txt(3.1,.8,'$\\ln x$',fs=16).txt(2.95,1.65,'1',c=O,fs=17).txt(2.62,-.62,'2',c=G,fs=17).txt(2.45,2.05,'3',c=B,fs=17)
 fig(4,'center','Center 1, degree 1, 2 and 3. Beyond $x=2$ they are no longer useful.',[q],w=7,h=4.6)
-p=P((-.3,4.3),(-3.2,4.2),step=1,ystep=2).f(lambda x:x-2,O,-.3,4.3,2.4).f(lambda x:(x-2)**2,G,-.05,4.05,2.4).f(lambda x:(x-2)**3,B,.55,3.6,2.4).pt(2,0,None,R,ms=9).txt(.55,-2.0,'$x-2$',c=O,fs=16).txt(.95,2.6,'$(x-2)^2$',c=G,fs=16).txt(3.75,3.6,'$(x-2)^3$',c=B,fs=16,ha='left',bg=False)
+p=P((-.3,4.3),(-3.2,4.2),step=1,ystep=2).f(lambda x:x-2,O,-.3,4.3,2.4).f(lambda x:(x-2)**2,G,-.05,4.05,2.4).f(lambda x:(x-2)**3,B,.55,3.6,2.4).pt(2,0,None,R,ms=9).txt(3.95,1.35,'$x-2$',c=O,fs=16).txt(.95,2.6,'$(x-2)^2$',c=G,fs=16).txt(1.35,-2.3,'$(x-2)^3$',c=B,fs=16,ha='left',bg=False)
 fig(3,'blocks','All blocks are 0 at the center. So a new term never spoils an old one.',[p],w=6.6,h=3.8)
 r=table([['question','do','example'],['which power?','$k$','$k=4$'],['differentiate','$k$ times','$f^{(4)}(x)=120x$'],['put in','the center $c$','$f^{(4)}(-3)=-360$'],['divide by','$k!$','$\\frac{-360}{24}=-15$']],w=1.4,h=1,hl={(4,2):R},fs=16)
 fig(5,'coef','The coefficient of $(x+3)^4$ for $f(x)=x^5-2x^3$.',[r],w=8,h=3.7)

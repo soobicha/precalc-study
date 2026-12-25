@@ -13,5 +13,5 @@ q=P((0,4.4),(-2.6,7),title='$f(t)=6-2t$',xl='t',step=1,ystep=2).area(lambda x:6-
 r=P((0,4.6),(0,10.5),title='$g(x)=6x-x^2$',step=1,ystep=2).f(lambda x:6*x-x*x,B,0,4.5,2.8).seg((.1,1.4),(2.2,9.8),O,2.2).pt(1,5,'slope 4',O,40,-10)
 fig(2,'both','The height of $f$ at 1 is the slope of $g$ at 1.',[q,r],w=8.8,h=3.6)
 q=P((-.2,3.4),(-6.6,12),step=1,ystep=3)
-for c_,cl,a_ in((0,B,0),(2,G,1),(6,O,2)): q.f(lambda x,c_=c_:x*x+x-c_,cl,0,3.05,2.6).pt(a_,0,None,cl).txt(3.1,12-c_-.9,'from %d'%a_,c=cl,fs=13,ha='left' if 0 else 'center')
+for c_,cl,a_ in((0,B,0),(2,G,1),(6,O,2)): q.f(lambda x,c_=c_:x*x+x-c_,cl,0,3.05,2.6).pt(a_,0,None,cl).txt({0:2.05,1:2.78,2:3.06}[a_],{0:7.9,1:6.6,2:3.0}[a_],'from %d'%a_,c=cl,fs=13,bg=False)
 fig(4,'lower','Another lower bound moves the curve up or down. The slope stays.',[q],w=6.4,h=3.8)

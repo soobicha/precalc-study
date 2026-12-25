@@ -137,14 +137,14 @@ A('ud3l1_solve', 340, [
   '$y=e^{2x}$ at $x=0$: $y\'\'=4$, $-7y\'=-14$, $10y=10$. The sum is 0.',
   'At $x=0.3$ all three are 1.8 times as big. The sum is still 0.',
   'So it is for every $x$. That is what “solution” means.',
-], L => p => { const x = .3 * Math.min(2, p), e = Math.exp(2 * x), y0 = L.Y0 + 150, k = 4.2, B = (cx, v, c, s) => [L.box(cx - 40, v > 0 ? y0 - v * k : y0, 80, Math.abs(v) * k, { c, a: .4 }), L.t(cx, y0 + (v > 0 ? 24 : -14), s, { size: 20, c }), L.t(cx, v > 0 ? y0 - v * k - 12 : y0 - v * k + 22, L.num(v, 1), { size: 18, b: 1 })];
-  return [L.ln(40, y0, 620, y0), B(130, 4 * e, L.BLUE, "$y''$"), B(280, -14 * e, L.RED, "$-7y'$"), B(430, 10 * e, L.GREEN, '$10y$'), L.t(570, y0 - 30, 'sum $0$', { size: 22, b: 1 }), L.t(570, L.Y0 + 30, '$x=' + L.num(x, 1) + '$', { size: 20 })]; });
+], L => p => { const x = .3 * Math.min(2, p), e = Math.exp(2 * x), y0 = L.Y0 + 140, k = 3.4, B = (cx, v, c, s) => [L.box(cx - 40, v > 0 ? y0 - v * k : y0, 80, Math.abs(v) * k, { c, f: c, op: .35 }), L.t(cx, y0 + (v > 0 ? 24 : -14), s, { size: 20, c, a: 'middle' }), L.t(cx, v > 0 ? y0 - v * k - 8 : y0 - v * k + 22, L.num(v, 1), { size: 18, b: 1, a: 'middle' })];
+  return [L.ln([40, y0], [620, y0]), B(130, 4 * e, L.BLUE, "$y''$"), B(280, -14 * e, L.RED, "$-7y'$"), B(430, 10 * e, L.GREEN, '$10y$'), L.t(570, y0 - 30, 'sum $0$', { size: 22, b: 1 }), L.t(570, L.Y0 + 30, '$x=' + L.num(x, 1) + '$', { size: 20 })]; });
 A('ud3l1_meet', 320, [
   '$y=0$: nobody has it. The rate is 0.',
   '$y=450$: half of the students. The rate is greatest.',
   '$y=900$: nobody is left. The rate is 0 again.',
 ], L => { const G = L.graph({ x: [0, 950], y: [0, 2.3], at: [40, 10, 560, 230], sx: 300, sy: 5, xl: 'y' }), f = y => y * (900 - y) / 1e5;
-  return p => { const y = 450 * Math.min(2, p); return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 900, w: 3 }), y > 1 ? G.area(f, 0, y, L.BLUE, .15) : '', G.pt(y, f(y), L.RED), L.t(130, L.Y0 + 35, '$\\frac{dy}{dt}=ky(900-y)$', { size: 20 })]; }; });
+  return p => { const y = 450 * Math.min(2, p); return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 900, w: 3 }), y > 1 ? G.area(f, 0, y, L.BLUE, .15) : '', G.pt(y, f(y), L.RED), L.t(60, L.Y0 + 24, '$\\frac{dy}{dt}=ky(900-y)$', { size: 20 })]; }; });
 A('ud3l2_m', 385, [
   'The field of $y\'=4x-2y+6$ and a line with $m=0$, $b=2$. The marks along it don\'t have its direction.',
   '$m=1$: better, but still wrong at most places.',
@@ -158,20 +158,13 @@ A('ud3l2_no', 385, [
   'At $x=2$ it says 4: too steep. So $y=3x$ is not a solution.',
 ], L => { const G = L.graph({ x: [-.4, 2.8], y: [-.5, 7], at: [40, 6, 330, 300], sx: .5, sy: 1 }), W = [0, .5, 1.5, 2];
   return p => { const i = Math.min(2, Math.floor(p)), a = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), q = 2 * a, d = .5 / Math.hypot(1, q * .4); return [G.axes(), G.f(x => 3 * x, L.BLUE, { a: -.1, b: 2.3, w: 2.6 }), G.line(a, 3 * a, q, L.RED, 4, { a: a - d, b: a + d }), G.pt(a, 3 * a, L.RED), L.t(420, L.Y0 + 80, '$x=' + L.num(a, 1) + '$', { size: 20 }), L.t(420, L.Y0 + 116, 'slope of the line: 3', { size: 19, c: L.BLUE }), L.t(420, L.Y0 + 152, 'rule $y-x=' + L.num(q, 1) + '$', { size: 19, b: 1, c: L.RED })]; }; });
-A('ud3l5_table', 385, [
-  '$f(1)=4$. The table gives slopes: 3, −1, 2, 5. The step is $0.5$.',
-  'Slope 3 for half a unit: $4+1.5=5.5$.',
-  'Slope −1: $5.5-0.5=5$.',
-  'Slope 2: $5+1=6$. This is $x=2.5$, the goal. The 5 is not needed.',
-], L => { const G = L.graph({ x: [.8, 2.8], y: [3.4, 6.6], at: [60, 6, 330, 300], sx: .5, sy: 1 }), P = [[1, 4], [1.5, 5.5], [2, 5], [2.5, 6]], M = [3, -1, 2, 5];
-  return p => [G.axes(), G.pt(1, 4, L.BLUE), ...[0, 1, 2].flatMap(i => { const t = L.till(p, i, i + 1); if (p <= i) return []; const [a, b] = P[i], q = [a + .5 * t, b + M[i] * .5 * t]; return [G.seg([a, b], q, L.RED, 3.5), G.pt(q[0], q[1], L.RED)]; }), ...M.map((m, i) => L.t(500, L.Y0 + 60 + i * 52, 'slope at ' + (1 + i * .5) + ': ' + L.num(m), { size: 20, c: p > i && p <= i + 1 && i < 3 ? L.RED : i === 3 && p > 2.6 ? L.MU : L.TX, b: p > i && p <= i + 1 })), p > 2.6 ? L.ln([420, L.Y0 + 60 + 156 - 6], [580, L.Y0 + 60 + 156 - 6], L.RED, 3) : '']; });
 A('ud3l3_out', 385, [
   'Which equation belongs to this field? Five choices.',
   'At $(1,1)$ the mark rises steeply. $-x/y$ gives −1, $x-y$ and $y-x$ give 0. All three are out.',
   'At $(-1,-1)$ the mark falls. $x/y$ gives +1. Out.',
   '$x+y$ gives 2 and −2. It fits.',
 ], L => { const G = L.graph({ x: [-2.6, 2.6], y: [-2.6, 2.6], at: [30, 6, 300, 300], sx: 1, sy: 1 }), X = [-2, -1.5, -1, -.5, 0, .5, 1, 1.5, 2], C = [['$-\\frac{x}{y}$', 1], ['$x-y$', 1], ['$y-x$', 1], ['$\\frac{x}{y}$', 2], ['$x+y$', 9]];
-  return p => [G.axes(), ...FIELD(L, G, (a, b) => a + b, X, X, 9), p > .3 && p < 1.7 ? G.pt(1, 1, L.RED, null, { r: 7 }) : '', p > 1.3 && p < 2.7 ? G.pt(-1, -1, L.RED, null, { r: 7 }) : '', ...C.flatMap(([s, k], i) => { const y = L.Y0 + 50 + i * 50, out = p > k - .3; return [L.t(450, y, s, { size: 23, c: out ? L.MU : k === 9 && p > 2.5 ? L.GREEN : L.TX, b: k === 9 && p > 2.5 }), out ? L.ln([410, y - 7], [500, y - 7], L.RED, 3) : '']; })]; });
+  return p => [G.axes(), ...FIELD(L, G, (a, b) => a + b, X, X, 9), p > .3 && p < 1.7 ? G.pt(1, 1, L.RED, null, { r: 7 }) : '', p > 1.3 && p < 2.7 ? G.pt(-1, -1, L.RED, null, { r: 7 }) : '', ...C.flatMap(([s, k], i) => { const y = L.Y0 + 50 + i * 50, out = p > k - .3; return [L.t(450, y, s, { size: 23, c: out ? L.T2 : k === 9 && p > 2.5 ? L.GREEN : L.TX, b: k === 9 && p > 2.5 }), out ? L.ln([410, y - 7], [500, y - 7], L.RED, 3) : '']; })]; });
 A('ud3l3_flow', 385, [
   'The field of $x-y$ and the line $y=x-1$. Four points start on the left.',
   'They follow the marks. Above $y=x$ they fall, below they rise.',
@@ -184,7 +177,7 @@ A('ud3l4_follow', 385, [
   'To the left: it goes down and gets flat above 0.',
   'A start at $(0,4)$: the slope is negative. The curve comes down to 3.',
 ], L => { const G = L.graph({ x: [-3.4, 5.4], y: [-1.4, 4.6], at: [30, 6, 520, 300], sx: 1, sy: 1 }), X = [], Y = []; for (let i = -3; i < 5.3; i += .5) X.push(i); for (let j = -1; j < 4.6; j += .5) Y.push(j); const F = A => x => 3 / (1 + A * Math.exp(-.75 * x));
-  return p => { const r = 5.2 * L.till(p, 0, 1), l = -3.2 * L.till(p, 1, 2), q = 5.2 * L.till(p, 2, 3); return [G.axes(), ...FIELD(L, G, (a, b) => b * (3 - b) / 4, X, Y, 9), G.f(x => 3, L.GREEN, { w: 2 }), G.f(x => 0, L.GREEN, { w: 2 }), G.f(F(2), L.BLUE, { a: l - .01, b: r + .01, w: 3.5 }), G.pt(p > 1 && p < 2.4 ? l : r, F(2)(p > 1 && p < 2.4 ? l : r), L.BLUE), p > 2.1 ? G.f(F(-.25), L.PURPLE, { a: 0, b: q + .01, w: 3.5 }) : '', p > 2.1 ? G.pt(q, F(-.25)(q), L.PURPLE) : '']; }; });
+  return p => { const r = 5.2 * L.seg(p, 1), l = -3.2 * L.seg(p, 2), q = 5.2 * L.seg(p, 3); return [G.axes(), ...FIELD(L, G, (a, b) => b * (3 - b) / 4, X, Y, 9), G.f(x => 3, L.GREEN, { w: 2 }), G.f(x => 0, L.GREEN, { w: 2 }), G.f(F(2), L.BLUE, { a: l - .01, b: r + .01, w: 3.5 }), G.pt(p > 1 && p < 2.4 ? l : r, F(2)(p > 1 && p < 2.4 ? l : r), L.BLUE), p > 2.1 ? G.f(F(-.25), L.PURPLE, { a: 0, b: q + .01, w: 3.5 }) : '', p > 2.1 ? G.pt(q, F(-.25)(q), L.PURPLE) : '']; }; });
 A('ud3l4_range', 385, [
   'A solution starts at $(0,3)$. Its height is 3. This value is reached.',
   'The point runs to the right and sinks. The bar on the $y$-axis collects all heights.',
@@ -211,7 +204,7 @@ A('ud3l6_flip', 360, [
   'Together: $\\frac{1}{y}=5$. Turn over: $y=\\frac{1}{5}=0.2$.',
   'Term by term: $\\frac{1}{2}+3=3.5$. That is far away from $0.2$.',
   'So $\\frac{1}{y}=x^3+C$ becomes $y=\\frac{1}{x^3+C}$.',
-], L => { const w = 52, y = L.Y0 + 60; const B = (x, y, n, c) => Array.from({ length: n }, (_, i) => L.box(x + i * w, y, w - 5, 40, { fill: c, stroke: c, r: 5 }));
+], L => { const w = 52, y = L.Y0 + 60; const B = (x, y, n, c) => Array.from({ length: n }, (_, i) => L.box(x + i * w, y, w - 5, 40, { f: c, c: c, op: .2, r: 5 }));
   return p => [...B(60, y - 26, 2, L.BLUE), ...B(60 + 2 * w + (p < .6 ? 26 : 0), y - 26, 3, L.ORANGE), L.t(470, y, p > .6 ? '$\\frac{1}{y}=5$' : '$\\frac{1}{y}=2+3$', { size: 25 }), p > .8 ? L.t(200, y + 85, '$y=\\frac{1}{5}=0.2$', { size: 27, c: L.GREEN }) : '', p > 1.6 ? L.t(200, y + 160, '$\\frac{1}{2}+3=3.5$', { size: 27, c: L.RED }) : '', p > 1.9 ? L.ln([90, y + 154], [310, y + 154], L.RED, 3) : '', p > 2.6 ? L.t(450, y + 120, '$y=\\frac{1}{x^3+C}$', { size: 28, c: L.GREEN }) : '']; });
 A('ud3l7_implicit', 385, [
   'The curve $e^y+y^2=x^3$. No formula $y=\\ldots$ is needed.',
@@ -219,26 +212,26 @@ A('ud3l7_implicit', 385, [
   'Where does it meet the curve? $e+1=x^3$.',
   'Straight down: $x=\\sqrt[3]{e+1}\\approx1.55$.',
 ], L => { const G = L.graph({ x: [0, 2.4], y: [-1.4, 2.4], at: [60, 6, 460, 300], sx: 1, sy: 1 }), F = y => Math.cbrt(Math.exp(y) + y * y), P = []; for (let y = -.35; y <= 2.31; y += .05) P.push([F(y), y]); const X = F(1);
-  return p => { const a = L.till(p, 1, 2), b = L.till(p, 2, 3); return [G.axes(), ...P.slice(1).map((q, i) => G.seg(P[i], q, L.BLUE, 3.5)), p > .5 ? G.pt(0, 1, L.ORANGE, null, { r: 7 }) : '', a > 0 ? G.seg([0, 1], [X * a, 1], L.ORANGE, 3) : '', a >= 1 ? G.pt(X, 1, L.RED) : '', b > 0 ? G.seg([X, 1], [X, 1 - b], L.GREEN, 3) : '', b >= 1 ? G.pt(X, 0, L.GREEN) : '', G.t(1.95, 1.2, '$e^y+y^2=x^3$', { size: 18, c: L.BLUE })]; }; });
+  return p => { const a = L.seg(p, 2), b = L.seg(p, 3); return [G.axes(), ...P.slice(1).map((q, i) => G.seg(P[i], q, L.BLUE, 3.5)), p > .5 ? G.pt(0, 1, L.ORANGE, null, { r: 7 }) : '', a > 0 ? G.seg([0, 1], [X * a, 1], L.ORANGE, 3) : '', a >= 1 ? G.pt(X, 1, L.RED) : '', b > 0 ? G.seg([X, 1], [X, 1 - b], L.GREEN, 3) : '', b >= 1 ? G.pt(X, 0, L.GREEN) : '', G.t(1.95, 1.2, '$e^y+y^2=x^3$', { size: 18, c: L.BLUE })]; }; });
 A('ud3l8_rate', 385, [
   '$P=10e^{0.5t}$. At the start: amount 10, rate 5.',
   'Later: amount 27, rate 13.6. The rate is always half of the amount.',
   'Amount 60: rate 30. The more there are, the faster it grows.',
 ], L => { const G = L.graph({ x: [0, 4], y: [0, 65], at: [50, 6, 330, 300], sx: 1, sy: 20, xl: 't', yl: 'P' }), f = t => 10 * Math.exp(.5 * t), y0 = L.Y0 + 290;
-  return p => { const t = p <= 1 ? 2 * p : 2 + (p - 1) * 1.584, a = f(t), k = 4; return [G.axes(), G.f(f, L.BLUE, { w: 2 }), G.f(f, L.BLUE, { a: 0, b: t + .01, w: 4 }), G.pt(t, a, L.RED), L.box(440, y0 - a * k, 60, a * k, { fill: L.BLUE, stroke: L.BLUE, r: 3 }), L.box(550, y0 - a * k / 2, 60, a * k / 2, { fill: L.RED, stroke: L.RED, r: 3 }), L.t(470, y0 - a * k - 8, L.num(a, 0), { size: 19, b: 1 }), L.t(580, y0 - a * k / 2 - 8, L.num(a / 2, 1), { size: 19, b: 1 }), L.t(470, y0 + 22, 'amount', { size: 17 }), L.t(580, y0 + 22, 'rate', { size: 17 })]; }; });
+  return p => { const t = p <= 1 ? 2 * p : 2 + (p - 1) * 1.584, a = f(t), k = 4; return [G.axes(), G.f(f, L.BLUE, { w: 2 }), G.f(f, L.BLUE, { a: 0, b: t + .01, w: 4 }), G.pt(t, a, L.RED), L.box(440, y0 - a * k, 60, a * k, { f: L.BLUE, c: L.BLUE, op: .7, r: 3 }), L.box(550, y0 - a * k / 2, 60, a * k / 2, { f: L.RED, c: L.RED, op: .7, r: 3 }), L.t(470, y0 - a * k - 8, L.num(a, 0), { size: 19, b: 1 }), L.t(580, y0 - a * k / 2 - 8, L.num(a / 2, 1), { size: 19, b: 1 }), L.t(470, y0 + 22, 'amount', { size: 17 }), L.t(580, y0 + 22, 'rate', { size: 17 })]; }; });
 A('ud3l8_middle', 385, [
   'A price falls from 40 to 10 in 6 years. What is it after 3 years?',
   'With a straight line: 25. But then the factors are $0.625$ and $0.4$.',
   'With equal factors: 40, 20, 10. Each half of the time multiplies by $\\frac{1}{2}$.',
 ], L => { const G = L.graph({ x: [0, 6.6], y: [0, 44], at: [60, 6, 460, 300], sx: 1, sy: 10, xl: 't' }), f = t => 40 * Math.pow(.25, t / 6);
-  return p => { const a = L.till(p, 0, 1), b = L.till(p, 1, 2); return [G.axes(), G.seg([0, 40], [6 * a, 40 - 30 * a], L.GRAY, 3), a >= 1 ? G.pt(3, 25, L.GRAY) : '', a >= 1 ? G.t(3.2, 27, '25', { size: 20, c: L.MU, b: 1 }) : '', b > 0 ? G.f(f, L.BLUE, { a: 0, b: 6 * b + .01, w: 4 }) : '', b > .5 ? G.pt(3, 20, L.BLUE) : '', b > .5 ? G.t(2.4, 14.5, '20', { size: 20, c: L.BLUE, b: 1 }) : '', G.pt(0, 40, L.RED), G.pt(6, 10, L.RED)]; }; });
+  return p => { const a = L.seg(p, 1), b = L.seg(p, 2); return [G.axes(), G.seg([0, 40], [6 * a, 40 - 30 * a], L.GRAY, 3), a >= 1 ? G.pt(3, 25, L.GRAY) : '', a >= 1 ? G.t(3.2, 27, '25', { size: 20, c: L.T2, b: 1 }) : '', b > 0 ? G.f(f, L.BLUE, { a: 0, b: 6 * b + .01, w: 4 }) : '', b > .5 ? G.pt(3, 20, L.BLUE) : '', b > .5 ? G.t(2.4, 14.5, '20', { size: 20, c: L.BLUE, b: 1 }) : '', G.pt(0, 40, L.RED), G.pt(6, 10, L.RED)]; }; });
 A('ud3l9_brake', 385, [
   '200 places, 20 are taken. Free share $0.9$, rate 9.',
   '100 are taken. Free share $0.5$. The rate is highest: 25.',
   '180 are taken. Free share $0.1$, rate 9 again.',
   'All 200 are taken. No free place, rate 0.',
 ], L => { const V = [20, 100, 180, 200], y0 = L.Y0 + 270;
-  return p => { const i = Math.min(2, Math.floor(p)), P = L.lerp(V[i], V[i + 1], Math.min(1, p - i)), r = .5 * P * (1 - P / 200), w = 2.6; return [L.t(300, L.Y0 + 26, 'places', { size: 18, c: L.MU }), L.box(40, L.Y0 + 42, 200 * w, 50, { fill: 'none', stroke: L.TX, r: 4 }), L.box(40, L.Y0 + 42, P * w, 50, { fill: L.BLUE, stroke: L.BLUE, r: 4 }), L.t(40 + P * w / 2, L.Y0 + 120, L.num(P, 0), { size: 20, c: L.BLUE, b: 1 }), L.t(430, y0 - 40, 'free share ' + L.num(1 - P / 200, 2), { size: 21, c: L.ORANGE, b: 1 }), L.box(150, y0 - r * 4.4, 70, r * 4.4 + .1, { fill: L.RED, stroke: L.RED, r: 3 }), L.ln([120, y0], [250, y0], L.TX, 2), L.t(185, y0 + 22, 'rate ' + L.num(r, 1), { size: 20, c: L.RED, b: 1 })]; }; });
+  return p => { const i = Math.min(2, Math.floor(p)), P = L.lerp(V[i], V[i + 1], Math.min(1, p - i)), r = .5 * P * (1 - P / 200), w = 2.6; return [L.t(300, L.Y0 + 26, 'places', { size: 18, c: L.T2 }), L.box(40, L.Y0 + 42, 200 * w, 50, { c: L.TX, r: 4 }), L.box(40, L.Y0 + 42, P * w, 50, { f: L.BLUE, c: L.BLUE, op: .7, r: 4 }), L.t(40 + P * w / 2, L.Y0 + 120, L.num(P, 0), { size: 20, c: L.BLUE, b: 1 }), L.t(430, y0 - 40, 'free share ' + L.num(1 - P / 200, 2), { size: 21, c: L.ORANGE, b: 1 }), L.box(150, y0 - r * 4.4, 70, r * 4.4 + .1, { f: L.RED, c: L.RED, op: .7, r: 3 }), L.ln([120, y0], [250, y0], L.TX, 2), L.t(185, y0 + 22, 'rate ' + L.num(r, 1), { size: 20, c: L.RED, b: 1 })]; }; });
 A('ud3l9_rumor', 380, [
   'Day 0: both start with 20 people.',
   'Day 2: 92 and 99. No way to tell them apart.',
@@ -248,3 +241,10 @@ A('ud3l9_rumor', 380, [
 ], L => { const G = L.graph({ x: [0, 11], y: [0, 1180], at: [60, 6, 440, 320], sx: 2, sy: 250, xl: 'day' }), f = t => 1000 / (1 + 49 * Math.exp(-.8 * t)), g = t => 20 * Math.exp(.8 * t), W = [0, 2, 4, Math.log(49) / .8, 10];
   return p => { const i = Math.min(3, Math.floor(p)), t = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), u = Math.min(t, 5.05);
     return [G.axes(), G.seg([0, 1000], [10.6, 1000], L.GRAY, 2, 1), t > .02 ? G.f(g, L.RED, { a: 0, b: u, w: 3 }) : null, t > .02 ? G.f(f, L.BLUE, { a: 0, b: t, w: 4 }) : null, t < 5.05 ? G.pt(t, g(t), L.RED, null, { r: 6 }) : null, G.pt(t, f(t), L.BLUE, null, { r: 7 }), L.t(568, L.Y0 + 90, 'day ' + L.num(t, 1), { size: 19 }), L.t(568, L.Y0 + 130, L.num(f(t), 0), { size: 22, b: 1, c: L.BLUE }), L.t(568, L.Y0 + 165, t < 5.05 ? L.num(g(t), 0) : 'too many', { size: 20, b: 1, c: L.RED })]; }; });
+A('ud3l5_table', 385, [
+  '$f(1)=4$. The table gives slopes: 3, −1, 2, 5. The step is $0.5$.',
+  'Slope 3 for half a unit: $4+1.5=5.5$.',
+  'Slope −1: $5.5-0.5=5$.',
+  'Slope 2: $5+1=6$. This is $x=2.5$, the goal. The 5 is not needed.',
+], L => { const G = L.graph({ x: [.8, 2.8], y: [3.4, 6.6], at: [60, 6, 330, 300], sx: .5, sy: 1 }), P = [[1, 4], [1.5, 5.5], [2, 5], [2.5, 6]], M = [3, -1, 2, 5];
+  return p => [G.axes(), G.pt(1, 4, L.BLUE), ...[0, 1, 2].flatMap(i => { const t = L.seg(p, i + 1); if (p <= i) return []; const [a, b] = P[i], q = [a + .5 * t, b + M[i] * .5 * t]; return [G.seg([a, b], q, L.RED, 3.5), G.pt(q[0], q[1], L.RED)]; }), ...M.map((m, i) => L.t(500, L.Y0 + 60 + i * 52, 'slope at ' + (1 + i * .5) + ': ' + L.num(m), { size: 20, c: p > i && p <= i + 1 && i < 3 ? L.RED : i === 3 && p > 2.6 ? L.T2 : L.TX, b: p > i && p <= i + 1 })), p > 2.6 ? L.ln([494, L.Y0 + 60 + 156 - 6], [650, L.Y0 + 60 + 156 - 6], L.RED, 3) : '']; });

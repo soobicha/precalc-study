@@ -6,3 +6,4 @@ near(sum(1./k**3 for k in range(1,11)),1.19753,1e-4); near(zeta(3).evalf(),1.202
 near(log(3)/4,.27465,1e-4); eq(simplify(diff(log((2*x-1)/(2*x+1))/4,x)-1/(4*x**2-1)),0); eq(simplify(diff(2*x/(x**2+1)**2,x)-(2-6*x**2)/(x**2+1)**3),0); near(exp(-1)/3,.1226,1e-3); near(diff(2*sqrt(log(x)),x).subs(x,3.),1/(3*sqrt(log(3.))),1e-9)
 near(sum(1/k**2 for k in range(1,11)),1.5498,1e-4); near(1.549768+1/11,1.6407,1e-4); near(1.549768+.1,1.6498,1e-4); near(3*pi**2/32,.925,1e-3); near(exp(-2)/2,.068,1e-3); D(atan(x)**2/2,atan(x)/(1+x**2)); D(log(x/(x+1)),1/(x*(x+1)))
 D(-(log(x)+1)/x,log(x)/x**2); D(atan((x+1)/2)/2,1/(x**2+2*x+5)); near(sum(1/k**3 for k in range(1,6)),1.18566,1e-5); near((1.19955+1.20566)/2,1.2026,1e-4)
+near(sum(1/k**4 for k in range(1,8)),1.0815,1e-4); near(pi**4/90,1.0823,1e-4); near(1/.003,333.3,1e-3); near((10/.001)**10,1e40,1e-6)

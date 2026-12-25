@@ -220,6 +220,21 @@ A factor may have moved: $\frac12\int16\sin^2\theta$ is written as $8\int\sin^2\
 ?? Two regions have the areas 10 and 8, the overlap is 6. The score?
 => $\frac{6}{10+8-6}=0.5$
 
+**One more, and a check that costs nothing.** What do the circle $r=2$ and the heart $r=2+2\sin\theta$ share?
+
+They meet where $\sin\theta=0$, so at 0 and at $\pi$. Send rays:
+
+- Up, for $0<\theta<\pi$: the heart is farther out. The ray leaves the shared region at the circle.
+- Down, for $\pi<\theta<2\pi$: the heart is closer. The ray leaves at the heart.
+
+Different rays, different ends: add. The upper half is half of the circle, $2\pi$. The lower half:
+
+$$\frac12\int_\pi^{2\pi}(2+2\sin\theta)^2\,d\theta=\int_\pi^{2\pi}\left(3+4\sin\theta-\cos2\theta\right)d\theta=3\pi-8
+
+Together $5\pi-8\approx7.71$.
+
+**The check.** The whole heart has the area $6\pi$. The part of the heart outside the circle is, by the same rays, $\frac12\int_0^\pi\left((2+2\sin\theta)^2-4\right)d\theta=8+\pi$. Shared plus outside must be the whole heart: $5\pi-8+8+\pi=6\pi$. Exactly.
+
 ## Step 8. Questions that come up
 **Can I subtract the areas one after the other, as two integrals?** Yes: $\frac12\int R^2-\frac12\int r^2$. That's allowed if both have the **same bounds**, or if each one has the bounds of its own piece.
 

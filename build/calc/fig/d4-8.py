@@ -15,7 +15,7 @@ for i in range(0,10): q.slx(i*.2,0,4-.4*i,'semi',d=.1)
 fig(2,'semi','The strip $4-2x$ is the diameter of the half circle.',[q],w=6.2,h=4)
 p=P((-.6,6.6),(-1,3.9),title='hypotenuse on the base',axes=False,eq=True).poly([(0,0),(6,0),(3,3)],'#cfe2f5',B,2.4).dash((3,0),(3,3)).seg((0,0),(6,0),R,4).txt(3,-.55,'$s$',c=R,fs=18).txt(1.1,1.85,'$a$',c=B,fs=18).txt(4.9,1.85,'$a$',c=B,fs=18).txt(3.15,1.1,'$\\frac{s}{2}$',fs=17,ha='left').txt(.95,.3,'45°',fs=13).txt(5.05,.3,'45°',fs=13)
 ff=lambda x:4*x-x*x
-q=P3((-.4,4.2),(-2,3.6),'half of a rugby ball').base(ff,lambda x:x,0,3)
+q=P3((-.4,5.4),(-1.5,3.2),'half of a rugby ball').base(ff,lambda x:x,0,3)
 for i in range(1,15): q.slx(i*.2,i*.2,ff(i*.2),'hyp',d=.1)
 fig(3,'hyp','Height $\\frac{s}{2}$, area $\\frac12\\cdot s\\cdot\\frac{s}{2}=\\frac14s^2$.',[p,q],w=10,h=3.8)
 import numpy as np
@@ -27,6 +27,6 @@ d=P((-.6,7),(-.6,3.9),title='triangle, cut along $x$',step=1,ystep=1).poly([(0,0
 fig(5,'bases','The red strip is $s$. It always runs from edge to edge.',[a,b,c,d],w=10,h=7.4,cols=2)
 a=P((-.3,3.4),(-.4,1.5),title='lying strips, $s=e^y$',step=1,ystep=1).op(lambda ax:ax.fill_betweenx(np.linspace(0,1,80),0,np.exp(np.linspace(0,1,80)),color=B,alpha=.18,lw=0)).f(lambda x:np.log(x),B,.8,3.2,lw=3).seg((0,1),(3.2,1),D,1.8)
 for v in(.1,.3,.5,.7,.9): a.seg((0,v),(np.exp(v),v),R,3)
-b=P3((-.4,3),(-.8,2.6),'one leg on the base')
+b=P3((-.4,3.7),(-.8,3.4),'one leg on the base')
 for i in range(9,-1,-1): b.sly(i*.1+.05,0,np.exp(i*.1+.05),'leg',d=.06)
 fig(6,'ridge','The strips get longer toward the top of the page, so the triangles grow.',[a,b],w=10,h=3.7)

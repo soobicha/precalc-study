@@ -265,6 +265,14 @@ If the size is like $\frac{1}{n^p}$, the table is a number line: $p\le0$ diverge
 ?? $\sum(-1)^n\frac{4^n}{3^n+4^n}$?
 => The size goes to 1: divergent.
 
+**A disguised one.** $\sum_{n=1}^\infty(-1)^n\left(\sqrt{n+1}-\sqrt n\right)$. Two roots that both grow. Does the size even go to 0? Multiply top and bottom by the sum of the roots:
+
+$$\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}
+
+Now you see it. The bottom grows, so the size falls and goes to 0. With signs the series converges.
+
+Without signs almost everything cancels: $(\sqrt2-1)+(\sqrt3-\sqrt2)+\dots$. After $N$ terms $\sqrt{N+1}-1$ is left. After 99 terms that is 9, and it grows without end. So it diverges without signs. The answer: conditional convergence.
+
 ## Step 8. Six to try with the solution covered
 **1.** $\sum\frac{(-1)^n}{\sqrt{n^2+n}}$.
 

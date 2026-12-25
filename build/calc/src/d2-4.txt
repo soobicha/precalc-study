@@ -392,6 +392,16 @@ The whole circle has $\pi\approx3.142$. So only $19.6\%$ of the oil is left, not
 
 @fig tank | A circle of radius 1 filled from the bottom up to half a meter; the oil is 19.6 percent of the area.
 
+**A root that hides its circle.** $\int_0^3\sqrt{6x-x^2}\,dx$. None of the three patterns fits, because there is an $x$ without a square. Complete the square first:
+
+$$6x-x^2=9-(x^2-6x+9)=9-(x-3)^2
+
+Now it is $a^2-u^2$ with $a=3$ and $u=x-3$. So $x-3=3\sin\theta$, $dx=3\cos\theta\,d\theta$, and the root is $3\cos\theta$. Bounds: $x=0$ gives $\sin\theta=-1$, so $-\frac\pi2$. $x=3$ gives 0.
+
+$$\int_{-\pi/2}^0 9\cos^2\theta\,d\theta=\frac92\cdot\frac\pi2=\frac{9\pi}{4}\approx7.07
+
+The picture says the same. $y=\sqrt{9-(x-3)^2}$ is the upper half of a circle with radius 3 around $(3,0)$. From 0 to 3 you get a quarter of the disc: $\frac14\cdot9\pi$.
+
 ## Step 12. Questions that come up
 
 **“How do I know which angle is $\theta$?”** You choose it. The substitution fixes it. $x=a\sin\theta$ means: $x$ lies opposite, $a$ is the hypotenuse. Draw the triangle **after** you have written the substitution, not before.

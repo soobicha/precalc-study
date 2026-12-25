@@ -115,6 +115,12 @@ Don't mix up $n$ and the power. In the second row $x^4$ belongs to $n=2$, not to
 
 ?? The same $f$, $f^{(5)}(0)$ and $f^{(4)}(0)$?
 => $5!\cdot\frac13=40$, and 0, because there is no $x^4$.
+**One more, with a product.** $g(x)=x^2\ln(1+x^2)$. What are $g^{(6)}(0)$ and $g^{(7)}(0)$? Six derivatives of a product by hand would fill a page. With the series:
+
+$$\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}-\dots\quad\Rightarrow\quad g(x)=x^4-\frac{x^6}{2}+\frac{x^8}{3}-\dots
+
+The number at $x^6$ is $-\frac12$. So $g^{(6)}(0)=-\frac12\cdot6!=-360$. There is no $x^7$, so $g^{(7)}(0)=0$. And $g^{(8)}(0)=\frac13\cdot8!=13{,}440$. You read them off, one after the other.
+
 ## Step 3. Differentiate in sigma notation
 You can also stay in sigma notation. That is more general: you get **all** terms of the derivative at once.
 

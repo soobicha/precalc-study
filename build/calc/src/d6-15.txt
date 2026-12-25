@@ -354,6 +354,21 @@ For the last one l'Hôpital has to work four times. The series shows at one glan
 ?? $f(0)=0$, $f'(0)=0$, $f''(0)=2$. Is it $x\sin x$ or $\cos x-1$?
 => $x\sin x=x^2-\dots$: coefficient 1, so $f''(0)=2$. $\cos x-1$ would give $-1$. It is $x\sin x$.
 
+**A square without multiplying series.** You need the series of $\sin^2x$. You could multiply the sine series with itself, but that is long. An identity from Unit 2 does it in three lines:
+
+$$\sin^2x=\frac{1-\cos2x}{2}
+
+1. Replace $x$ by $2x$ in the cosine: $\cos2x=1-\frac{4x^2}{2}+\frac{16x^4}{24}-\frac{64x^6}{720}+\dots=1-2x^2+\frac{2x^4}{3}-\frac{4x^6}{45}+\dots$
+2. Take it from 1: the 1 disappears and all signs turn: $2x^2-\frac{2x^4}{3}+\frac{4x^6}{45}-\dots$
+3. Halve: $\sin^2x=x^2-\frac{x^4}{3}+\frac{2x^6}{45}-\dots$
+
+Does it fit? The sine starts like $x$, so its square must start like $x^2$. Yes. And at $x=0.5$ the three terms give $0.25-0.02083+0.00069=0.22986$. The calculator says $\sin^2(0.5)=0.22985$.
+
+So before you multiply two series, look for an identity first.
+
+?? What is the series of $\cos^2x$ up to $x^4$?
+=> $\cos^2x=1-\sin^2x=1-x^2+\frac{x^4}{3}-\dots$
+
 ## Step 8. Find a number
 A series full of numbers is a function at one place.
 

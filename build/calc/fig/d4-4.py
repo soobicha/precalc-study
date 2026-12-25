@@ -7,9 +7,9 @@ b=P((0,6.6),(-.2,2.5),title='between two crossings',ystep=1,xt=[(pi/2,'$\\frac{\
 fig(6,'more','Left: a bound that you must find. Right: the crossings lie at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$.',[a,b],w=10.4,h=3.7)
 a=P((-.3,6.8),(-1.35,1.45),ystep=1,xt=[(pi,'$\\pi$'),(2*pi,'$2\\pi$')]).area(lambda x:sin(x),0,pi,B,.25).area(lambda x:sin(x),pi,2*pi,R,.22).f(lambda x:sin(x),B,0,6.6,lw=3).txt(pi/2,.42,'$+2$',c=B,fs=21).txt(3*pi/2,-.45,'$-2$',c=R,fs=21)
 fig(2,'net','Integral: $2-2=0$. Area: $2+2=4$.',[a],w=6.6,h=3.2)
-a=P((-.3,2.8),(-4.6,4.9),title='both above: 8 − 2 = 6',step=1,ystep=2,yl='').area(lambda x:4+0*x,0,2,B,.22,g=lambda x:x).f(lambda x:4+0*x,B,-.2,2.5,lw=3).f(lambda x:x,O,-.2,2.5,lw=3).dash((2,0),(2,4))
-b=P((-.3,2.8),(-4.6,4.9),title='axis between: 4 − (−2) = 6',step=1,ystep=2,yl='').area(lambda x:2+0*x,0,2,B,.22,g=lambda x:-x).f(lambda x:2+0*x,B,-.2,2.5,lw=3).f(lambda x:-x,O,-.2,2.5,lw=3).dash((2,-2),(2,2))
-c=P((-.3,2.8),(-4.6,4.9),title='both below: −2 − (−6) = 4',step=1,ystep=2,yl='').area(lambda x:-1+0*x,0,2,B,.22,g=lambda x:x-4).f(lambda x:-1+0*x,B,-.2,2.5,lw=3).f(lambda x:x-4,O,-.2,2.5,lw=3).dash((2,-2),(2,-1))
+a=P((-.3,2.8),(-4.6,4.9),title='both above: 8 − 2 = 6',step=1,ystep=2,yl='~').area(lambda x:4+0*x,0,2,B,.22,g=lambda x:x).f(lambda x:4+0*x,B,-.2,2.5,lw=3).f(lambda x:x,O,-.2,2.5,lw=3).dash((2,0),(2,4))
+b=P((-.3,2.8),(-4.6,4.9),title='axis between: 4 − (−2) = 6',step=1,ystep=2,yl='~').area(lambda x:2+0*x,0,2,B,.22,g=lambda x:-x).f(lambda x:2+0*x,B,-.2,2.5,lw=3).f(lambda x:-x,O,-.2,2.5,lw=3).dash((2,-2),(2,2))
+c=P((-.3,2.8),(-4.6,4.9),title='both below: −2 − (−6) = 4',step=1,ystep=2,yl='~').area(lambda x:-1+0*x,0,2,B,.22,g=lambda x:x-4).f(lambda x:-1+0*x,B,-.2,2.5,lw=3).f(lambda x:x-4,O,-.2,2.5,lw=3).dash((2,-2),(2,-1))
 fig(3,'cases','Blue minus orange is the height of the strip in all three pictures.',[a,b,c],w=11.4,h=3.8)
 u=lambda x:x**4-3*x*x+5
 v=lambda x:x*x+2

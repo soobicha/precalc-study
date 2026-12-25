@@ -199,6 +199,18 @@ The fourth step without the second one is only half an answer. $\frac{3}{1+4x^2}
 ?? $2x-6x^3+18x^5-\dots$: which function, where?
 => $a=2x$, $r=-3x^2$: $\frac{2x}{1+3x^2}$ for $\lvert x\rvert<\frac{1}{\sqrt3}$
 
+**One function, two centers.** Take $f(x)=\frac{1}{5-x}$. Around 0 you divide by 5:
+
+$$\frac{1}{5-x}=\frac{1/5}{1-x/5}=\sum_{n=0}^\infty\frac{x^n}{5^{n+1}}\qquad-5<x<5
+
+Now you want powers of $(x-3)$. Write the bottom with $x-3$ and correct the number: $5-x=2-(x-3)$. Test it at $x=3$: both are 2. Then divide by 2:
+
+$$\frac{1}{5-x}=\frac{1/2}{1-\frac{x-3}{2}}=\sum_{n=0}^\infty\frac{(x-3)^n}{2^{n+1}}\qquad1<x<5
+
+At $x=4$ the second one gives $\frac12+\frac14+\frac18+\dots=1$, and $\frac{1}{5-4}=1$. It fits.
+
+Look at the two intervals. Both end at 5, because there the bottom is 0. From the center 0 the wall is 5 away, from the center 3 it is 2 away. That distance is the radius. So you can say the interval before you calculate anything.
+
 ## Step 5. Integrate: the arctangent
 $\arctan(3x)$ is not a fraction. But its derivative is:
 

@@ -4,60 +4,60 @@ care: Every formula here comes from two old ones, the chain rule and Pythagoras.
 @d5-1
 can: draw a path from a table with t | remove t | find the slope as dy/dt over dx/dt | find horizontal and vertical tangents
 need: the chain rule | cos and sin on the unit circle | c2-9: equation of a tangent line
-go: O S1 V1 S2 S3 V2 / S4 S5 S6 P1 C
+go: O S1 V1 S2 S3 S4 S5 S6 S7 V2 S8 P1 S9 S10 C
 slip: The y goes on top. Put the number for t in at the end.
 done: you give the slope of a path at one t and say in which direction it runs.
 @d5-2
 can: find the second derivative of a path in three lines | say where a path bends up | explain why you divide twice
 need: d5-1: the slope of a path | exponent rules
-go: O S1 S2 V1 S3 S4 S5 P1 C
+go: O S1 S2 S3 V1 S4 S5 S6 S7 P1 S8 S9 C
 slip: The last division by dx/dt gets forgotten most often.
 done: you find the second derivative and test it with a path where t can be removed.
 @d5-3
 can: explain the speed with Pythagoras | set up the length of a path | tell the length of a curve from the way traveled
 need: d4-13: arc length | d5-1: paths with t
-go: O S1 V1 S2 V2 S3 S4 S5 S6 P1 C
+go: O S1 S2 V1 S3 S4 S5 V2 S6 S7 P1 S8 S9 S10 S11 C
 slip: Derivatives, squared, with a plus.
 done: you write the length integral and compare the value with the straight distance.
 @d5-4
 can: read a vector-valued function | differentiate it part by part, once and twice | say what the arrow of the derivative means
 need: d5-1: paths with t | vectors from Precalculus, unit 6
-go: O S1 V1 S2 V2 S3 P1 / S4 V3 S5 P2 C
+go: O S1 S2 V1 S3 S4 V2 S5 V3 S6 S7 P1 P2 S8 S9 S10 S11 C
 slip: The answer has two parts again. Never add them.
 done: you give the first and second derivative without mixing up the parts.
 @d5-5
 can: find velocity, acceleration and their magnitudes | find a missing speed on a given curve | get from velocity to position
 need: d5-4: vectors with t | c4-4: related rates | d4-2: displacement and distance
-go: O S1 V1 S2 P1 / S3 V2 V3 P2 / S4 V4 S5 S6 P3 C
+go: O S1 V1 S2 S3 V2 S4 V3 S5 V4 S6 S7 P1 P2 P3 S8 S9 S10 S11 C
 slip: For the displacement: first integrate, then Pythagoras. For the distance the other way around.
 done: you tell position, displacement, its magnitude and distance apart for one motion.
 @d5-6
 can: read polar coordinates, also with negative r | find dx/dθ and dy/dθ | find the slope and the tangent line | find horizontal and vertical tangents
 need: cos and sin on the unit circle | the product rule | d5-1: slope of a path
-go: O S1 S2 V1 S3 V2 P1 / S4 S5 S6 P2 C
+go: O S1 S2 V1 S3 V2 S4 S5 S6 P1 P2 S7 S8 S9 S10 C
 slip: x takes the cosine, y the sine. And dr/dθ is not the slope.
 done: you find the slope of a polar curve at one angle by writing r and r' as numbers first.
 @d5-7
 can: explain the slice formula | choose the bounds for a loop, a quadrant or a whole curve | handle negative r
 need: d5-6: polar curves | the half-angle formulas for sine squared and cosine squared
-go: O S1 V1 S2 P1 / S3 V2 S4 S5 S6 P2 C
+go: O S1 V1 S2 S3 V2 S4 S5 S6 P1 P2 S7 S8 S9 S10 C
 slip: Square first, then halve.
 done: you find the area of a closed loop and check it with a circle you know.
 @d5-8
 can: find crossings, also at the origin | decide between adding and subtracting with a ray | set up the integrals
 need: d5-7: polar area | d4-11: the difference of squares
-go: O S1 S2 S3 V1 S4 S5 P1 C
+go: O S1 S2 S3 S4 V1 S5 S6 P1 S7 S8 S9 C
 slip: Inside both means the curve closer to the origin.
 done: you say for a given picture if it is a plus or a minus, and why.
 @d5-9
 can: explain the formula with a small triangle | set up the length of a polar curve | find exact lengths of circles and the heart curve
 need: d5-3: length of a path | d5-6: polar curves
-go: O S1 V1 S2 S3 S4 V2 S5 S6 P1 C
+go: O S1 V1 S2 S3 S4 S5 V2 S6 S7 P1 S8 S9 S10 S11 C
 slip: The middle term when you square r.
 done: you write the length integral with the right bounds for one time around.
 @d5-10
 can: type a polar area correctly | find crossings with the calculator | check a result with a rough picture
 need: d5-7 and d5-8: polar areas | a graphing calculator or Desmos
-go: O S1 V1 S2 S3 S4 S5 S6 P1 C
+go: O S1 V1 S2 S3 S4 S5 S6 S7 P1 S8 S9 S10 C
 slip: Radians, parentheses, exact bounds.
 done: your answer is right to three decimal places and fits the picture.
