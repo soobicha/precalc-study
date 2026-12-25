@@ -1,161 +1,428 @@
-Calculus 3, unit 4, lesson 14 from scratch: flux in space, second pass
-Orientation, closed surfaces, and one complete example. This is the last lesson of the unit, and it ends exactly where unit 5 begins.
+Calculus 3, unit 4, lesson 14 from scratch: flux in 3D (articles)
+Three articles end this unit. The first one builds the unit normal of a surface and explains its two sides. The second one asks how much of a fluid leaves a closed region. The third one goes through a whole flux integral, from the first line to the last. At the end you will see a small wonder, and it is the door to unit 5.
 
-The one idea behind the whole lesson: **for a closed surface the normal points outward. Then the flux says how much more leaves than enters, and that is what sources inside must supply.**
+The one idea behind the whole lesson: **choose the side first. For a closed surface this is always the outside. Then the flux is “out minus in”, and it tells you what happens inside without looking inside.**
 
-**Where you will use this.** If you know the flux out of a region, you know what is produced inside, without looking inside. A doctor does this when measuring what flows into and out of an organ.
+**Where you will use this.** A doctor measures what flows into an organ and what flows out of it. The difference is what the organ uses. Weather models do the same with every box of air, thousands of times. And physicists find a hidden charge or a hidden mass from the flux around it.
 
-@fig outward | Left: a sphere with outward normals. Right: a paraboloid cap with upward normals over its disk on the floor.
+**A good place to stop.** After Step 3 (first article) and after Step 7 (second article).
+
+@fig outward | Left: a sphere with outward normals. Right: a dome with upward normals over a disk on the floor.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) Which formula computes flux from a map $\vec r(u,v)$?
+(a) Which double integral gives the flux through a surface $\vec v(t,s)$?
 
-(b) A normal vector for $z=f(x,y)$ that points up?
+(b) $z=2-\frac12x^2-\frac12y^2$. Find a normal vector that points up.
 
-(c) $\int_0^{2\pi}\int_0^1(1+r^2)\,r\,dr\,d\theta$
+(c) Compute $\int_0^{2\pi}\int_0^2r^2\left(2-\frac12r^2\right)r\,dr\,d\theta$.
 
-(d) $\operatorname{div}(x,y,z)$?
+(d) Compute the divergence of $(xz,\;yz,\;x)$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $\iint\vec F\cdot(\vec r_u\times\vec r_v)\,du\,dv$. See lesson 4.13.
-=> (b) $(-f_x,-f_y,1)$. See lesson 4.10.
-=> (c) $2\pi\left(\frac12+\frac14\right)=\frac{3\pi}2$. See lesson 4.6.
-=> (d) 3. See lesson 2.9.
+=> (a) $\iint_T\vec F\cdot(\vec v_t\times\vec v_s)\,dt\,ds$. See lesson 4.13.
+=> (b) $(-g_x,\,-g_y,\,1)=(x,\,y,\,1)$. See lesson 4.10.
+=> (c) $2\pi\left[\frac12r^4-\frac1{12}r^6\right]_0^2=2\pi\left(8-\frac{16}3\right)=\frac{16\pi}3$. See lesson 4.6.
+=> (d) $z+z+0=2z$. See lesson 2.9.
 
-## Step 1. A unit normal for every point
+## Step 1. What “perpendicular to a surface” means
 
-$\vec v(t,s)=(t,\;s-2,\;t^2-s)$. Find $\hat n$ as a function of $t$ and $s$.
+A curved surface has no single direction. So the first article says it exactly. An arrow is a **normal vector** at a point if it is perpendicular to the **tangent plane** at this point. In other words, it is perpendicular to **every** arrow that touches the surface there.
 
-- $\vec v_t=(1,0,2t)$, $\vec v_s=(0,1,-1)$.
-- Cross product: $(0\cdot(-1)-2t\cdot1,\;2t\cdot0-1\cdot(-1),\;1)=(-2t,\,1,\,1)$.
-- Length: $\sqrt{4t^2+2}$.
+That sounds like a lot of work, because there are endlessly many tangent arrows. But two of them are enough. All the others are mixtures of $\vec v_t$ and $\vec v_s$. If an arrow is perpendicular to these two, it is perpendicular to every mixture.
 
-$$ \hat n=\pm\frac{(-2t,\,1,\,1)}{\sqrt{4t^2+2}}
+The article lets you choose between three ways to put the two arrows together. Think about what each one gives:
 
-At $t=1$: $\frac1{\sqrt6}(-2,1,1)$. The sign $\pm$ stays open until you decide on a side.
+| Expression | Result | Perpendicular to the surface? |
+| --- | --- | --- |
+| $\vec v_t\cdot\vec v_s$ | a number, and no arrow at all | no |
+| $\vec v_t+\vec v_s$ | another tangent arrow | no |
+| $\vec v_t\times\vec v_s$ | an arrow perpendicular to both | **yes** |
 
-?? Check that $(-2t,1,1)$ is perpendicular to both derivatives.
-=> $-2t+0+2t=0$ and $0+1-1=0$.
+A normal vector with the length 1 is a **unit normal vector** $\hat n$. There are always two of them, and they point in opposite directions.
 
-## Step 2. Choose a side
+?? $\vec v_t=(1,0,2)$ and $\vec v_s=(0,1,-1)$. Is $(2,1,1)$ perpendicular to the surface?
+=> With the first arrow: $2+0+2=4$. So no. The cross product is $(-2,1,1)$, and it works: $-2+0+2=0$ and $0+1-1=0$.
 
-- **Open surface** (a cap, a net): somebody must tell you the side, for example “upward”.
-- **Closed surface** (a sphere, a box, a cap with its bottom): the normal points **outward**.
+## Step 2. One formula for all points
 
-Test with one point: compute your vector at an easy point and look whether it points outward. If not, change the sign once, for the whole surface.
+Here is a surface with the parameters $t$ and $s$:
 
-!! Don't trust the order $u$, $v$. | $\vec r_u\times\vec r_v$ knows nothing about inside and outside. Test it.
+$$ \vec v(t,s)=(2t,\;\;s,\;\;t^2+ts)
 
-**Example.** For the sphere with the order $\theta,\varphi$: at $\varphi=\frac\pi2$, $\theta=0$ you get $\vec r_\theta\times\vec r_\varphi=(0,R,0)\times(0,0,-R)=(-R^2,0,0)$. The point is $(R,0,0)$, so this points inward. Take the opposite.
+**First: some normal vector.** Take both derivatives and their cross product. Don't put in numbers yet. Then the result is good for every point:
 
-?? The surface $z=9-x^2-y^2$ with its bottom is closed. Which direction has the outward normal on the bottom?
-=> Straight down: $(0,0,-1)$.
+$$ \vec v_t\times\vec v_s=(2,\,0,\,2t+s)\times(0,\,1,\,t)=(-2t-s,\;\;-2t,\;\;2)
 
-## Step 3. The steps for flux
+For example, at $t=\frac12$ and $s=1$ the point is $\left(1,1,\frac34\right)$, and the normal vector is $(-2,-1,2)$.
 
-1. Cut the surface into tiny pieces, each one nearly flat.
-2. One piece passes $\vec F\cdot\hat n\,dS$ per second.
-3. Add up: $\iint_S\vec F\cdot\hat n\,dS$.
+**Second: make its length 1.** At this point the length is $\sqrt{4+1+4}=3$. So $\hat n=\left(-\frac23,\,-\frac13,\,\frac23\right)$. For all points:
 
-For a closed surface the result is **out minus in**. If the flow is a fluid with constant density, then a positive flux means: mass leaves the region, the amount inside goes down, or there is a source.
+$$ \hat n(t,s)=\frac{(-2t-s,\;-2t,\;2)}{\sqrt{(2t+s)^2+4t^2+4}}
+
+@fig unit | A curved sheet with a small tangent plane. A long green normal arrow and on it the short red unit normal.
+
+This is a function. You put in a point $(t,s)$ of the flat sheet, and an arrow comes out. It always has the length 1, and it always stands perpendicular on the surface. The root changes from point to point. So you can't use the 3 anywhere else.
+
+!! Divide by the length at the same point. | People calculate the length once, for one point, and use it everywhere. For a flat surface this is fine. For a curved one it is wrong.
+
+?? Find $\hat n$ of this surface at $t=0$, $s=0$.
+=> $(0,0,2)$ divided by 2: $(0,0,1)$. The surface is level there.
+
+## Step 3. Choose a side
+
+Put a minus in front of $\hat n$, and it is still a unit normal. So you have to choose, for the whole surface at once. This choice is called the **orientation** of the surface. It is like the direction of a curve: you may walk a curve from left to right or from right to left, and for the work of a field you have to say which one you mean.
+
+- **An open surface** (a net, a dome without a floor, a roof): somebody must tell you the side, for example “upward”.
+- **A closed surface** (a sphere, a box, a ring): the two choices are called **outward** and **inward**. Without another word, everybody takes outward.
+
+**Test your side.** The cross product knows nothing about inside and outside. So put in **one easy point** and look. Take the sphere with the address $(R\cos t\sin s,\;R\sin t\sin s,\;R\cos s)$. At $t=0$, $s=\frac\pi2$ you stand at $(R,0,0)$. There
+
+$$ \vec v_t\times\vec v_s=(0,\,R,\,0)\times(0,\,0,\,-R)=(-R^2,\;0,\;0)
+
+At the point $(R,0,0)$ this arrow points back to the center. So it is the inward one. Change the sign once, for the whole surface, and you are done. One point is enough, because the arrow can't jump to the other side on the way.
+
+**A strange exception.** Take a strip of paper, twist it once by half a turn and glue its ends together. This is a **Möbius strip**. Walk along its middle line with a normal arrow in your hand. After one round you are back at the same point, but your arrow points to the other side! This strip has only one side. So no choice is possible, and nobody can define a flux through it.
+
+@fig moebius | A Möbius strip with normal arrows along its middle line. The arrows turn slowly, and after one round the last arrow is opposite to the first one.
+
+@anim um4l14_moebius | **Watch it move: carry the arrow around.** | A normal arrow is carried once around a Möbius strip. When it comes back to its starting point, it points to the other side
+
+?? The dome $z=9-x^2-y^2$ together with its floor is a closed surface. Which direction has the outward normal on the floor?
+=> Straight down: $(0,0,-1)$. Down is outside there.
+
+## Step 4. A question about a blob
+
+The second article begins with a question. A fluid flows through space, and somewhere in it you imagine a closed surface, a blob. The fluid passes through it freely. **How much fluid leaves the blob per second, and how much enters it?** Or shorter: how fast does the mass inside change?
+
+To keep it simple, the fluid has the density 1, so 1 kilogram per cubic meter. Then volume and mass have the same number, and the velocity field $\vec F(x,y,z)$ itself is the flow.
+
+The plan is the old one:
+
+1. Break the surface into many tiny pieces. Each piece has the area $d\Sigma$ and is almost flat.
+2. Find out how much fluid passes through **one** piece.
+3. Add up all pieces with a surface integral.
+
+Only the second point needs a new thought.
+
+?? Why may you treat a tiny piece of a curved surface as flat?
+=> Because a smooth surface looks flat if you only look at a very small part of it. The mistake gets smaller and smaller, even in percent (see lesson 4.12).
+
+## Step 5. A slanted prism of fluid
+
+Look at one tiny piece during a short time $\Delta t$. All particles that pass through it have almost the same velocity $\vec F$. In the time $\Delta t$ each one moves by the arrow $\vec F\,\Delta t$. So the fluid that has passed fills a slanted prism. Its base is the piece $d\Sigma$, and its slanted edge is $\vec F\,\Delta t$.
+
+@fig prism | A tiny flat piece and the slanted prism of fluid above it. Its slanted edge is F times Δt. The dashed height along the normal is shorter than the edge.
+
+The volume of a prism is base times height. And the height isn't the slanted edge. It is only the part of the edge along the normal:
+
+$$ \text{volume}=\left(\vec F\cdot\hat n\right)\Delta t\;d\Sigma
+
+**With numbers.** $\vec F=(2,1,4)$ meters per second. The piece is level, so $\hat n=(0,0,1)$, and it has $0.01$ square meters. In half a second:
+
+- The slanted edge is $\vec F\,\Delta t=(1,\;0.5,\;2)$.
+- The height is $2$ meters, and the edge is longer: $\sqrt{1+0.25+4}\approx2.29$.
+- The volume is $2\cdot0.01=0.02$ cubic meters.
+
+Divide by the time, and you get the rate: $0.04$ cubic meters per second. The time cancels in this step. What remains is exactly $\vec F\cdot\hat n\;d\Sigma=4\cdot0.01$.
+
+@anim um4l14_prism | **Watch it move: the prism grows.** | Fluid rises at an angle through a small square. The slanted prism grows with the time. A second box, straight and with the same height, always has the same volume
+
+**The sign.** With the outward normal the rate is positive where fluid leaves the blob, and negative where it enters.
+
+?? The same piece, but $\vec F=(2,1,-4)$. What changes?
+=> The rate is $-0.04$. The same amount goes through the piece, but down, against $\hat n$.
+
+## Step 6. Add up: out minus in
+
+Now add up the rates of all pieces:
+
+$$ \text{flux}=\iint_S\vec F\cdot\hat n\;d\Sigma
+
+There are two functions in this integral, and both give arrows. $\vec F$ tells you how the fluid moves at a point. $\hat n$ tells you where outside is at this point. Their dot product is a number, and numbers can be added up.
+
+On some parts of the surface fluid leaves, on others it enters. The integral counts the first with plus and the second with minus. So for a closed surface **the flux is “out minus in”**.
 
 @anim um4l14_sphere | **Watch it move: out minus in.** | The sphere is scanned from the south pole to the north pole. First in a steady upward flow, where the sum returns to 0. Then in an outward flow, where it grows to 4 pi
 
-?? A steady wind blows through a closed cage made of wire. What is the flux out of the cage?
-=> 0. As much enters as leaves.
+**What does it say about the mass inside?** If more leaves than enters, the mass inside becomes smaller. So a **positive** flux belongs to a **negative** rate of change:
 
-## Step 4. A complete example
+$$ \iint_S\vec F\cdot\hat n\;d\Sigma=-\,\frac{d(\text{mass inside})}{dt}
 
-$S$ is the cap $z=1-x^2-y^2$ above the floor, with the normal upward. $\vec F=(x,\,y,\,z)$.
+**Example.** A tank holds 500 kilograms of water. Through one pipe 5 kilograms per second come in, through another one 17 go out. The flux out of the tank is $-5+17=12$. So the mass changes by $-12$ kilograms per second. After 10 seconds 380 kilograms are left.
 
-**Map.** $\vec v=(t,\;s,\;1-t^2-s^2)$. Above the floor means $t^2+s^2\le1$: the unit disk.
+!! This holds only if nothing is made or destroyed inside. | If there is a source inside, for example a tap, then the flux can be positive and the mass inside stays the same. Such sources are the topic of the divergence.
 
-**Normal vector.** $(-f_x,-f_y,1)=(2t,\,2s,\,1)$. It points up. Good.
+?? You blow up a balloon. Which sign has the flux of the air through its closed surface (with the opening), if the normal points outward?
+=> Negative. Air enters, and the mass inside grows.
 
-**Dot product.** $\vec F\cdot\vec N=2t^2+2s^2+1-t^2-s^2=1+t^2+s^2$.
+## Step 7. Not only water
 
-**Integrate.** A disk, so use polar coordinates: $\int_0^{2\pi}\int_0^1(1+r^2)\,r\,dr\,d\theta=\frac{3\pi}2$, the warm-up.
+The article says that many things can be seen as a flow. And the surface doesn't have to be closed.
 
-?? What would be the flux with the normal downward?
-=> $-\frac{3\pi}2$.
+**A drug in a kidney.** Imagine a closed surface around a kidney. The artery and the vein pass through it.
 
-## Step 5. Close the surface
+| | Blood per minute | Drug per mL | Drug per minute |
+| --- | --- | --- | --- |
+| artery, in | 600 mL | 0.10 mg | $-60$ mg |
+| vein, out | 600 mL | 0.08 mg | $+48$ mg |
 
-Add the bottom, the unit disk on the floor, normal $(0,0,-1)$. There $\vec F=(x,y,0)$, so $\vec F\cdot\hat n=0$. The flux through the closed surface is $\frac{3\pi}2+0=\frac{3\pi}2$.
+The flux of the drug through this surface is $-12$ mg per minute. More comes in than goes out with the blood. So the kidney takes 12 mg out of the blood each minute. Nobody had to look into the kidney. This way of measuring is more than 150 years old, and hospitals still use it.
 
-Now something different. $\operatorname{div}\vec F=3$ everywhere. The volume under the cap is $2\pi\int_0^1(1-r^2)\,r\,dr=\frac\pi2$. Multiply:
+@fig kidney | A closed dashed line around a kidney. An artery brings 60 mg per minute in, a vein carries 48 mg per minute out. The difference of 12 stays in the kidney.
 
-$$ 3\cdot\frac\pi2=\frac{3\pi}2
+**Heat.** Heat flows from warm to cold. Its flux through the walls and the roof of a house tells you how strong the heating must be, so that the temperature stays the same.
 
-The same number. The divergence, added up over the inside, is the flux through the outside. That is the divergence theorem, and you will meet it in unit 5.
+**A steady wind through a closed cage** of wire: what enters on one side leaves on the other side. The flux is 0, whatever form the cage has.
 
-?? Use this idea: the flux of $(x,y,z)$ out of a cube with side 2?
-=> $3\cdot8=24$. Without six separate integrals.
+**Electric fields.** Here nothing really moves. But the same integral is useful. The flux of the field out of a closed surface tells you how much charge is inside.
 
-## Step 6. The whole unit in one table
+?? Radioactive dust lies in a closed barrel, and the barrel is dense. Is the flux of the dust through its surface 0? And the flux of the radiation?
+=> The dust stays inside, so its flux is 0. The radiation can pass the wall, and it only goes out. So its flux is positive.
 
-| | on a curve | on a surface |
+## Step 8. A whole example: the plan and the address
+
+The third article calculates one flux from the beginning to the end. Here is the same way with another surface and another field. $S$ is the dome
+
+$$ z=2-\tfrac12x^2-\tfrac12y^2\qquad\text{above the floor},\qquad\vec F(x,y,z)=(xz,\;\;yz,\;\;x)
+
+The normal should point outward, away from the space under the dome. The plan has four steps:
+
+1. Rewrite the integral with an address for $S$.
+2. Put in the formula for $\hat n$. Do this **before** you calculate anything, because a part of it cancels.
+3. Simplify what stands inside the integral.
+4. Calculate the double integral.
+
+**The address.** The surface is a graph. So $x$ and $y$ become the parameters:
+
+$$ \vec v(t,s)=\left(t,\;\;s,\;\;2-\tfrac12t^2-\tfrac12s^2\right)
+
+**The region.** “Above the floor” means $z\ge0$. Translate this into $t$ and $s$:
+
+$$ 2-\tfrac12t^2-\tfrac12s^2\ge0\quad\Longleftrightarrow\quad t^2+s^2\le4
+
+So $T$ is a disk with the radius 2 around the origin. Give it the short name $D$ for now. The bounds can wait until step 4.
+
+@fig dome | Left: the dome over the floor with a few normals. Right: the flat disk with the radius 2, cut into vertical strips. One strip goes from the lower half circle to the upper half circle.
+
+?? The dome is cut off at $z\ge1$ instead. Which region do you get?
+=> $2-\frac12(t^2+s^2)\ge1$, so $t^2+s^2\le2$. A disk with the radius $\sqrt2$.
+
+## Step 9. Put in the normal
+
+With the address the flux becomes a double integral over the disk:
+
+$$ \iint_D\vec F\cdot\frac{\vec v_t\times\vec v_s}{\left|\vec v_t\times\vec v_s\right|}\;\left|\vec v_t\times\vec v_s\right|dA=\iint_D\vec F\cdot\left(\vec v_t\times\vec v_s\right)dA
+
+The length cancels, as in lesson 4.13. If you like to calculate long roots, the article asks you to wait a moment. You don't need this one.
+
+**What does the short form mean?** Go back to one tiny piece. Its two edges are $\vec v_t\,dt$ and $\vec v_s\,ds$. In one second the fluid above it fills a slanted box with **three** edges: $\vec v_t\,dt$, $\vec v_s\,ds$ and $\vec F$. The cross product of the first two is an arrow. Its length is the area of the base, and it stands perpendicular on the base. So the dot product with $\vec F$ is “area of the base times height”:
+
+$$ \vec F\cdot\left(\vec v_t\,dt\times\vec v_s\,ds\right)=\text{volume of the slanted box}
+
+Such a box has its own long name, **parallelepiped**. The formula is good for every box: the volume with the edges $\vec a$, $\vec b$, $\vec c$ is $\lvert\vec a\cdot(\vec b\times\vec c)\rvert$. This number is also the determinant of the three arrows, from lesson 4.8.
+
+?? A slanted box has the edges $\vec a=(1,1,3)$, $\vec b=(2,0,0)$ and $\vec c=(0,1,1)$. Find its volume.
+=> $\vec b\times\vec c=(0,-2,2)$. $\vec a\cdot(0,-2,2)=-2+6=4$.
+
+## Step 10. Everything in the letters t and s
+
+**The derivatives.** $\vec v_t=(1,\,0,\,-t)$ and $\vec v_s=(0,\,1,\,-s)$.
+
+**The cross product.** Component by component:
+
+- First: $0\cdot(-s)-(-t)\cdot1=t$
+- Second: $(-t)\cdot0-1\cdot(-s)=s$
+- Third: $1\cdot1-0\cdot0=1$
+
+So $\vec v_t\times\vec v_s=(t,\,s,\,1)$, the same as in warm-up (b).
+
+**Outward or inward?** Test the easiest point, $t=s=0$, the top of the dome. The arrow is $(0,0,1)$. It points straight up, away from the space under the dome. So this is outward. If it were not, you would put a minus in front of the integral.
+
+**The field.** Put the address into $\vec F=(xz,\,yz,\,x)$. To save space, write $z$ for $2-\frac12t^2-\frac12s^2$:
+
+$$ \vec F\bigl(\vec v(t,s)\bigr)=(tz,\;\;sz,\;\;t)
+
+**The dot product.**
+
+$$ (tz,\,sz,\,t)\cdot(t,\,s,\,1)=t^2z+s^2z+t=(t^2+s^2)\left(2-\tfrac12t^2-\tfrac12s^2\right)+t
+
+Now $\vec F$, $\hat n$ and $d\Sigma$ are gone. One function of $t$ and $s$ is left.
+
+!! Replace every letter of the field. | After this step there must be no $x$, $y$ or $z$ in the integral. The $z$ is the one that people forget, because it already looks like a finished number.
+
+?? The same dome, but $\vec F=(0,0,z)$. What is the dot product, in $t$ and $s$?
+=> $2-\frac12t^2-\frac12s^2$.
+
+## Step 11. Three ways to the end
+
+**The bounds.** Cut the disk into vertical strips. $t$ goes from $-2$ to 2. For a fixed $t$, the theorem of Pythagoras gives the ends of the strip: $s$ goes from $-\sqrt{4-t^2}$ to $\sqrt{4-t^2}$. So you have to calculate
+
+$$ \int_{-2}^2\int_{-\sqrt{4-t^2}}^{\sqrt{4-t^2}}\left((t^2+s^2)\left(2-\tfrac12t^2-\tfrac12s^2\right)+t\right)ds\,dt
+
+The article names three ways to finish. It is honest about the first one:
+
+1. **The painful way.** Integrate over $s$, put in the roots, integrate again. It works, and it takes an hour.
+2. **The practical way.** Give this line to a computer. It answers 16.755.
+3. **The clever way.** Look at the integral before you begin.
+
+**Be clever.** Take the two parts one by one.
+
+- **The lonely $t$.** On the right half of the disk it is positive, on the left half it is negative, and the two halves are mirror images. So it cancels, and its integral is 0. You need no antiderivative. Such a function is called **odd** in $t$: with $-t$ instead of $t$ it changes its sign.
+- **The rest** contains only $t^2+s^2$. That calls for polar coordinates. $t^2+s^2=r^2$ and $dA=r\,dr\,d\theta$:
+
+$$ \int_0^{2\pi}\int_0^2r^2\left(2-\tfrac12r^2\right)r\,dr\,d\theta=\frac{16\pi}3\approx16.76
+
+This is warm-up (c). It agrees with the computer ✓. The flux is positive, so on the whole the fluid leaves through the dome.
+
+@fig odd | The disk with the radius 2. The right half is orange with plus signs, the left half is blue with minus signs. Each point has a mirror point with the opposite value.
+
+@anim um4l14_odd | **Watch it move: the sum goes down and comes back.** | The strips of the disk are added up from left to right. The sum of t falls to -5.33 in the middle and returns to 0 at the right edge
+
+In the article's example, the clever way is even shorter. Look for odd functions before you give the integral to a computer.
+
+?? Which of these have the integral 0 over the disk? (a) $s$. (b) $t^2$. (c) $ts$. (d) $t^3+s$.
+=> (a), (c) and (d). $t^2$ is never negative, so nothing can cancel.
+
+## Step 12. Close the dome, and a small wonder
+
+The dome is open at the bottom. Add the floor, a disk with the radius 2 at the height $z=0$. Now the surface is closed. On the floor the outward normal is $(0,0,-1)$, and the field is $(0,\,0,\,x)$. So $\vec F\cdot\hat n=-x$. This is odd, and its integral over the disk is 0.
+
+@fig closed | The dome together with its floor. The normals on the dome point up and out, the normals on the floor point down.
+
+**The flux out of the closed surface** is $\frac{16\pi}3+0=\frac{16\pi}3$.
+
+Now do something completely different. Calculate the divergence of the field. It is $2z$, from warm-up (d). It says at each point how much the fluid spreads there. Add it up over the whole space under the dome. Take the height from 0 to $h=2-\frac12r^2$ for each place $(r,\theta)$ on the floor:
+
+$$ \iiint2z\,dV=\int_0^{2\pi}\int_0^2\left(2-\tfrac12r^2\right)^2r\,dr\,d\theta
+
+The inner integral of $2z$ was simply $h^2$. With $w=2-\frac12r^2$ and $dw=-r\,dr$ you get $2\pi\int_0^2w^2\,dw=2\pi\cdot\frac83=\frac{16\pi}3$.
+
+**The same number.** All the spreading inside is equal to what comes out at the border. This is no accident. It is the **divergence theorem**, and lesson 5.7 is about it. The article could not tell you yet, but you have just checked it.
+
+?? Use this idea without a proof: $\vec F=(x,y,z)$ has the divergence 3 everywhere. How large is its flux out of a cube with the side 2?
+=> $3\cdot8=24$. Without six single integrals.
+
+## Step 13. A lamp in a glass ball
+
+A small lamp shines evenly in all directions. At the distance $\rho$ its light has the strength $\frac1{\rho^2}$ and points away from the lamp. Put a glass ball with the radius $R$ around it, with the lamp in the center. How much light passes through the glass?
+
+- The light goes straight through, along $\hat n$. So $\vec F\cdot\hat n=\frac1{R^2}$ everywhere on the ball.
+- The area of the ball is $4\pi R^2$.
+- The flux is $\frac1{R^2}\cdot4\pi R^2=4\pi$.
+
+**$R$ has disappeared.** A small ball gets strong light on a small area. A large ball gets weak light on a large area. The total is the same, because light doesn't get lost on the way. That is the reason why light, radiation and gravity become weaker with the **square** of the distance. The area of a ball grows with the square.
+
+@anim um4l14_lamp | **Watch it move: a larger and larger ball.** | A ball around a lamp grows from the radius 1 to 3. The arrows of light on it become shorter, the area grows, and the product stays 4 pi
+
+@fig lamp | Two balls around a lamp. On the small ball the light arrows are long, on the large ball they are short. The same rays pass through both.
+
+And if the lamp stands **outside** the ball? Then the light enters on one side and leaves on the other side. The flux is 0.
+
+?? At 1 meter from a source the radiation has the strength 90. How strong is it at 3 meters?
+=> The ball is 9 times as large. So the strength is 10.
+
+## Step 14. The whole unit in one table
+
+This is the last lesson of unit 4. All its integrals follow one plan: **tiny piece, times what sits on it, add up.**
+
+| You add up over | A function $f$ | A field $\vec F$ |
 | --- | --- | --- |
-| tiny piece | $ds=\left|\vec r^{\,\prime}\right|dt$ | $dS=\left|\vec r_u\times\vec r_v\right|du\,dv$ |
-| scalar function | $\int_Cf\,ds$ | $\iint_Sf\,dS$ |
-| field | $\int_C\vec F\cdot d\vec r$ | $\iint_S\vec F\cdot d\vec S$ |
-| direction matters | for the field | for the field |
+| a curve | $\int_Cf\,ds$ with $ds=\lvert\vec r^{\,\prime}\rvert\,dt$ | work: $\int_C\vec F\cdot\vec r^{\,\prime}\,dt$ |
+| a flat region | $\iint f\,dA$ with $dA=dx\,dy$ or $r\,dr\,d\theta$ | |
+| a body | $\iiint f\,dV$ with $dV=dx\,dy\,dz$, $r\,dz\,dr\,d\theta$ or $\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$ | |
+| a surface | $\iint_Sf\,dS$ with $dS=\lvert\vec v_t\times\vec v_s\rvert\,dt\,ds$ | flux: $\iint\vec F\cdot(\vec v_t\times\vec v_s)\,dt\,ds$ |
 
-And flat regions and bodies: $dA=dx\,dy=r\,dr\,d\theta$, $dV=dx\,dy\,dz=r\,dz\,dr\,d\theta=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
+- With a function there is always a length in the formula, and the direction doesn't matter.
+- With a field the length cancels, and you have to choose a direction or a side.
+- With new letters there is always a factor: $r$, $\rho^2\sin\varphi$, $\lvert\det J\rvert$ or the length of a cross product.
+
+?? Which integral answers each question? (a) How heavy is a curved wire? (b) How much energy costs a way through the wind? (c) How much rain falls on a tent?
+=> (a) $\int_Cf\,ds$ with the density $f$. (b) The work $\int_C\vec F\cdot d\vec r$. (c) The flux $\iint_S\vec F\cdot\hat n\,dS$.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| unit normal | cross product divided by its length, $\pm$ |
-| closed surface | normal outward |
-| test | look at one easy point |
-| positive flux | more leaves than enters |
-| cap with bottom | compute both, add |
+| Normal vector | perpendicular to the tangent plane: $\vec v_t\times\vec v_s$ |
+| Unit normal | divided by its length at the same point, with $+$ or $-$ |
+| Orientation | the choice of the side; closed surface: outward |
+| Which side did I get? | put in one easy point |
+| One tiny piece | a slanted prism: $\vec F\cdot\hat n\,\Delta t\,d\Sigma$ |
+| Closed surface | flux = out minus in |
+| Mass inside | its rate of change is minus the flux |
+| To calculate | $\iint_T\vec F\cdot(\vec v_t\times\vec v_s)\,dt\,ds$ |
+| Before you integrate | look for odd functions, then for polar coordinates |
 
 ## Check yourself
 
-1. $\vec v(t,s)=(t,\,s,\,3t-2s)$. Both unit normals?
-=> $\pm\frac1{\sqrt{14}}(-3,2,1)$.
+1. $\vec v(t,s)=(t,\;s,\;3t-2s)$. Find both unit normals.
+=> $(1,0,3)\times(0,1,-2)=(-3,2,1)$. $\pm\frac1{\sqrt{14}}(-3,2,1)$.
 
-2. $\vec v(t,s)=(t+1,\,s,\,ts)$ at $t=2$, $s=2$. The upward unit normal.
-=> $(1,0,s)\times(0,1,t)=(-s,-t,1)=(-2,-2,1)$. $\left(-\frac23,-\frac23,\frac13\right)$.
+2. $\vec v(t,s)=(t,\;2s,\;ts)$. Find a normal vector for all $t$ and $s$.
+=> $(1,0,s)\times(0,2,t)=(-2s,\;-t,\;2)$.
 
-3. $\vec F=(0,0,2)$ through the cap of Step 4, upward.
-=> $2\cdot1$ over the disk: $2\pi$.
+3. Find the unit normal of this surface at $t=2$, $s=\frac12$ that points up.
+=> $(-1,-2,2)$ has the length 3. So $\left(-\frac13,\,-\frac23,\,\frac23\right)$.
 
-4. The same field through the bottom, outward. And through the closed surface?
-=> $-2\pi$. Together 0.
-
-5. $\vec F=(0,0,z)$ through the cap $z=4-x^2-y^2$ above the floor, upward.
-=> $2\pi\int_0^2(4-r^2)\,r\,dr=8\pi$.
-
-6. $\vec F=(y,-x,0)$ through any cap that is round around the $z$-axis.
-=> With $(2x,2y,1)$: $2xy-2xy=0$. The flow turns along the surface.
-
-7. $\vec F=(x,y,z)$ out of the unit sphere.
-=> $\vec F\cdot\hat n=1$, flux $4\pi$.
-
-8. $\vec F=\dfrac{(x,y,z)}{\rho^3}$ out of the sphere with radius $R$.
-=> $\vec F\cdot\hat n=\frac1{R^2}$, area $4\pi R^2$: $4\pi$, for every $R$. This is the law for light and gravity.
-
-9. A box $0\le x\le2$, $0\le y\le3$, $0\le z\le1$. $\vec F=(x,0,0)$. Flux outward?
-=> Only the face $x=2$ counts: $2\cdot3=6$. (Divergence 1 times volume 6.)
-
-10. Water flows into a tank with a flux of $-5$ through its surface. The outward normal is used. What happens?
-=> The tank gains 5 units per second.
-
-11. Choose all closed surfaces. (a) A sphere. (b) A disk. (c) The side of a can. (d) A can with bottom and lid.
+4. Which of these is perpendicular to the surface? (a) $\vec v_s\times\vec v_t$. (b) $\vec v_t+\vec v_s$. (c) $\vec v_t\cdot\vec v_s$. (d) $-5\,(\vec v_t\times\vec v_s)$.
 => (a) and (d).
 
-12. Find the mistake. “Cap plus bottom, both with the normal upward, gives the flux out of the body.”
-=> On the bottom, outward means downward.
+5. What does the orientation of a surface have in common with the direction of a curve?
+=> Both are a choice between two possibilities. The other choice changes the sign of the flux or of the work.
 
-13. Find the mistake. “$\vec F\cdot\hat n=0$ at one point, so the flux is 0.”
-=> It must be added up over the whole surface.
+6. $\vec F=(3,0,-1)$ meters per second. How much fluid passes up through a level piece of 0.2 square meters in 2 seconds?
+=> $-1\cdot0.2\cdot2=-0.4$. So 0.4 cubic meters pass down.
 
-14. **Mixed review (lesson 4.5).** $\int_0^1\int_0^{1-x}6y\,dy\,dx$
+7. In question 6, how long is the slanted edge of the prism, and how high is the prism?
+=> The edge is $(6,0,-2)$ with the length $\sqrt{40}\approx6.32$ meters. The height is 2 meters.
+
+8. A closed region loses 30 kilograms of water in 5 seconds. Nothing is made inside. Find the flux.
+=> $+6$ kilograms per second, with the outward normal.
+
+9. A river brings 8 cubic meters per second into a lake, and another one takes 6 out. What is the flux out of the lake, and what happens to the lake?
+=> $6-8=-2$. The lake gains 2 cubic meters per second.
+
+10. The dome of Step 8 and $\vec F=(0,0,2)$. Find the flux up through the dome.
+=> $\vec F\cdot(t,s,1)=2$. The disk has the area $4\pi$. So $8\pi$.
+
+11. The same field. Find the outward flux through the floor, and through the closed surface.
+=> Floor: $\vec F\cdot(0,0,-1)=-2$, so $-8\pi$. Together 0. It is a steady flow.
+
+12. The dome and $\vec F=(x,y,z)$. Find the flux through the dome.
+=> $t^2+s^2+2-\frac12(t^2+s^2)=2+\frac12r^2$. $2\pi\int_0^2\left(2+\frac12r^2\right)r\,dr=2\pi\,(4+2)=12\pi$.
+
+13. Check question 12 with the divergence. The space under the dome has the volume $4\pi$.
+=> On the floor $\vec F\cdot\hat n=-z=0$. So the closed surface has the flux $12\pi$. And $3\cdot4\pi=12\pi$ ✓.
+
+14. The dome and $\vec F=(y,-x,0)$. Find the flux.
+=> $(s,-t,0)\cdot(t,s,1)=st-ts=0$. The flow turns along the dome.
+
+15. A box $0\le x\le2$, $0\le y\le3$, $0\le z\le1$, and $\vec F=(x,0,0)$. Find the flux out of the box.
+=> Only the face $x=2$ counts: $2\cdot3=6$.
+
+16. Which integrals over a disk around the origin are 0 without any calculation? (a) $\iint t^3\,dA$. (b) $\iint t^2s\,dA$. (c) $\iint(t^2+s^2)\,dA$. (d) $\iint5\,dA$.
+=> (a) and (b).
+
+17. A slanted box has the edges $(2,0,1)$, $(0,3,0)$ and $(1,1,1)$. Find its volume.
+=> $(0,3,0)\times(1,1,1)=(3,0,-3)$. $(2,0,1)\cdot(3,0,-3)=6-3=3$.
+
+18. How much light of the lamp in Step 13 passes through a ball with the radius 10?
+=> $4\pi$, the same as for every radius.
+
+19. **Choose all** closed surfaces. (a) A sphere. (b) A disk. (c) The side of a can. (d) A can with floor and lid.
+=> (a) and (d).
+
+20. Why can't you calculate a flux through a Möbius strip?
+=> It has only one side. If you carry the normal around once, it comes back with the opposite direction. So you can't choose a side for the whole strip.
+
+21. Find the mistake. “The dome with the normal up plus the floor with the normal up gives the flux out of the body.”
+=> On the floor, outward means down.
+
+22. Find the mistake. “At the top of the dome $\vec F\cdot\hat n=0$. So the flux is 0.”
+=> The flux adds up all points of the surface. One point says nothing.
+
+23. **Mixed review (lesson 4.5).** Compute $\int_0^1\int_0^{1-x}6y\,dy\,dx$.
 => Inner: $3(1-x)^2$. Outer: 1.
 
-**Ready for the articles?** Three articles: **Unit normal vector of a surface**, **Flux in three dimensions** and **Flux in 3D example**. Then comes the **unit test** of unit 4. Repeat first what you found hardest: usually the bounds (4.5, 4.7) and the factors (4.8, 4.9).
+**Ready for the articles?** Three articles: **Unit normal vector of a surface** (Steps 1 to 3), **Flux in three dimensions** (Steps 4 to 7) and **Flux in 3D example** (Steps 8 to 11). In the third one you type in the derivatives, the cross product and the dot product yourself. Then comes the **unit test** of unit 4. Repeat first what you found hardest. For most people these are the bounds (4.5 and 4.7) and the factors (4.8 and 4.9).

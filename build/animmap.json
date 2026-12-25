@@ -1597,7 +1597,11 @@
 "um4l13_swap"
 ],
 "m4-14": [
-"um4l14_sphere"
+"um4l14_moebius",
+"um4l14_prism",
+"um4l14_sphere",
+"um4l14_odd",
+"um4l14_lamp"
 ],
 "m5-1": [
 "um5l1_shrink"

@@ -80,8 +80,8 @@ go: O S1~ S2 S3 S4 S5 S6 V1 / S7 S8 S9 V2* S10 S11 V3 S12 S13 C
 slip: A strong flow along the surface has the flux 0. Only the part along the normal counts.
 done: you say the flux of (0, 0, 3) through a level square with side 2, and through a tent over the same square.
 @m4-14
-can: choose the side of a surface | calculate a flux in steps | say what a flux through a closed surface means
-need: m4-13: flux in space
-go: O S1 P1 S2 S3 P2 / S4 P3 S5 S6 C
-slip: On a closed surface the normal points outward, so at the bottom it points down.
-done: you say which of the integrals of this unit give a number for a curve, a region, a body and a surface.
+can: build the unit normal of a surface and choose its side | explain why the flux out of a closed surface is out minus in | calculate a whole flux integral, from the address to the number
+need: m4-13: flux in space | m4-12: the same steps for a function on a surface | m4-6: integrals over a disk in polar coordinates | m2-9: divergence
+go: O S1 S2 S3 P1 S4 S5 S6 S7 P2 / S8 S9 S10 S11 P3 S12~ S13~ S14 C
+slip: On a closed surface the normal points outward. So on the floor of a dome it points down.
+done: you say for a curve, a region, a body and a surface which integrals this unit has, and which of them need a direction or a side.
