@@ -74,6 +74,7 @@ h1 { font-size: 27px; line-height: 1.25; margin: 4px 0 4px; }
 .guide :not(.math) > .katex-display { overflow-x: auto; overflow-y: hidden; } /* a long formula in an answer of the first unit pack scrolls by itself, not the page */
 .guide figure.fig { margin: 16px 0; }
 .guide figure.fig img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.guide figure.fig.tall img { width: min(100%, calc(min(560px, 72vh) * var(--r))); margin: 0 auto; } /* a narrow figure at full width would be taller than the screen; --r = its width / height */
 .guide details.ans { border: 1px solid var(--line); border-radius: 10px; padding: 4px 12px; margin: 6px 0 16px; background: var(--bg2); }
 .guide details.ans summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
 .guide code { background: var(--bg2); padding: 1px 4px; border-radius: 4px; }

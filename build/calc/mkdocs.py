@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); APP='https:/
 # ---------- TeX -> tree ----------
 SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β','Phi':'Φ','varphi':'φ','Sigma':'Σ','rho':'ρ','gamma':'γ','omega':'ω','tau':'τ','nabla':'∇','partial':'∂','phi':'φ','kappa':'κ','imath':'ı','jmath':'ȷ','Vert':'‖','prime':'′','nu':'ν','lVert':'‖','rVert':'‖','eta':'η','chi':'χ','_':'_'}
 BIN={'cdot':'·','pm':'±','mp':'∓','times':'×','div':'÷','cup':'∪','cap':'∩','circ':'∘'}
-REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','Leftrightarrow':'⇔','Longleftrightarrow':'⇔','gt':'>','lt':'<','longrightarrow':'→','ll':'≪','gg':'≫','mapsto':'↦','in':'∈'}
+REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','Leftrightarrow':'⇔','Longleftrightarrow':'⇔','gt':'>','lt':'<','longrightarrow':'→','ll':'≪','gg':'≫','mapsto':'↦','in':'∈','equiv':'≡','iff':'⇔','mid':'|'}
 FN='cosh sinh tanh sin cos tan sec csc cot arcsin arccos arctan ln log max min det'.split()
 def tok(s): return re.findall(r'\\(?:[a-zA-Z]+|.)|\{,\}|\d+(?:(?:\.|\{,\})\d+)*|\.\d+|\s+|.',s)
 class P:
@@ -65,7 +65,7 @@ class P:
             if c=='rangle': return N('close','⟩')
             if c in FN: return N('fn',c)
             if c=='lim': return N('big','lim')
-            if c in('int','iint','iiint','oint'): return N('big',{'int':'∫','iint':'∬','iiint':'∭','oint':'∮'}[c])
+            if c in('int','iint','iiint','oint','oiint'): return N('big',{'int':'∫','iint':'∬','iiint':'∭','oint':'∮','oiint':'∯'}[c])
             if c=='sum': return N('big','Σ')
             if c in SYM: return N('ord',SYM[c])
             if c in BIN: return N('bin',BIN[c])
@@ -189,7 +189,9 @@ def runs(ns,lv=0):
             if pa: put('(')
             o.extend(runs(a,lv))
             if pa: put(')')
-            put('/'); pb=not(whole(b) or diff(b))
+            put('/')
+            if len(b)==1 and b[0]['k']=='fn' and re.fullmatch('[a-z]+',tb.strip()): put(tb.strip()); script(n,o,lv); prev='frac'; continue  # 1/tan, only the name
+            pb=not(whole(b) or diff(b))
             if pb: put('(')
             o.extend(runs(b,lv))
             if pb: put(')')
@@ -269,6 +271,19 @@ def rows(s):  # a line with a matrix: the matrix gets a line of its own, and the
         if '\\begin{' in x: a,b=x[1:].rsplit('$',1); o.append(code(a+('' if b=='.' else b if not b.endswith('”') else '\\text{'+b+'}'))); STAT['own line']+=1
         elif x.strip(): o.append(para(x.strip()))
     return o
+def tall(n):  # a picture that would be higher than the screen in the 672 px wide text column gets a smaller display size
+    from PIL import Image
+    w,h=Image.open(f'{B}/app/figs/{n}.webp').size
+    return {'dims':{'w':round(560*w/h),'h':560},'align':'center'} if min(672,w)*h/w>560 else {}
+def cell(s):  # a table cell of a document takes no typeset formula: a matrix in it is written with tall brackets, one line for each of its rows
+    o=[]
+    for x in re.split(r'((?<!\\)\$\\begin\{[bp]matrix\}[^$]*\\end\{[bp]matrix\}\$)',s):
+        if '\\begin{' in x:
+            k,b=re.fullmatch(r'\$\\begin\{([bp])matrix\}(.*)\\end\{[bp]matrix\}\$',x).groups(); R=[[plain(trim(runs(math(e)))) for e in r.split('&')] for r in b.split('\\\\')]; n=len(R); assert n>1 and len({len(r) for r in R})==1,(s,R)
+            w=[max(len(r[c]) for r in R) for c in range(len(R[0]))]; L,G=('⎡⎢⎣','⎤⎥⎦') if k=='b' else ('⎛⎜⎝','⎞⎟⎠')
+            for m,r in enumerate(R): h=0 if m==0 else 2 if m==n-1 else 1; o.append({'type':'paragraph','content':[T(f"{L[h]} "+'  '.join(e.rjust(w[c],'\u2007') for c,e in enumerate(r))+f" {G[h]}",None)]})
+        elif x.strip(): o.append(para(x.strip()))
+    return o or [{'type':'paragraph'}]
 def split(s,q=False):  # a line whose last formula is big: the line, then the formula on its own
     if re.search(r'\\begin\{[a-z]matrix\}',s): return rows(s)
     m=re.search(r'(?<!\\)\$([^$\n]+)\$([.,;]?)$',s)
@@ -292,7 +307,7 @@ def blocks(L,key,blobs,used,inner=False):
         m=re.match(r'^&#91;image: Figure (\d+)\. (.*)\\\]$',ln)
         if m:
             n=f"u{key.split('-')[0]}l{key.split('-')[1]}-f{m[1]}"; used.append(n); alt=re.sub(r'\$([^$]+)\$',lambda x:plain(runs(math(x[1]))),prime(m[2])).replace('\\','')
-            o.append({'type':'paragraph','content':[{'type':'media','attrs':{'blob':blobs[n],'alt':f'Figure {m[1]}. {alt}'}}]}); i+=1; continue
+            o.append({'type':'paragraph','content':[{'type':'media','attrs':{'blob':blobs[n],'alt':f'Figure {m[1]}. {alt}',**tall(n)}}]}); i+=1; continue
         m=re.match(r'^\*Diagram: Step-by-step animation \((.*)\)\*$',ln)
         if m: o.append({'type':'paragraph','content':[T('▶ ',None),T('Play this animation in the app',[{'type':'link','href':f'{APP}#/lesson/{key}'}]),*inline(': '+m[1][0].lower()*(not m[1][1:2].isupper())+m[1][0]*m[1][1:2].isupper()+prime(m[1][1:])+'.')]}); i+=1; continue
         if ln.startswith('> '): o.append({'type':'blockquote','content':split(ln[2:])}); i+=1; continue
@@ -322,7 +337,7 @@ def blocks(L,key,blobs,used,inner=False):
             R=[]
             while i<len(L) and L[i].startswith('|'): R.append([c.strip().replace('\x02','|') for c in re.split(r'(?<!\\)\|',re.sub(r'(?<!\\)\$[^$\n]+\$',lambda x:x[0].replace('|','\x02'),L[i]))[1:-1]]); i+=1
             assert set(''.join(R[1]))<=set('-: '),(key,R[1]); assert len({len(r) for r in R})==1,(key,R)
-            o.append({'type':'table','content':[{'type':'row','content':[{'type':'cell',**({'attrs':{'header':True}} if j==0 else {}),'content':[para(c) if c else {'type':'paragraph'}]} for c in r]} for j,r in enumerate(R) if j!=1]}); continue
+            o.append({'type':'table','content':[{'type':'row','content':[{'type':'cell',**({'attrs':{'header':True}} if j==0 else {}),'content':cell(c)} for c in r]} for j,r in enumerate(R) if j!=1]}); continue
         o+=ask(split(ln,True),1) if ln.startswith('**Quick check.**') else split(ln); i+=1
     return o
 def prime(s): return re.sub(r"\b([a-zA-Z])('{1,2})(?=\W|$)",lambda m:m[1]+'′'*len(m[2]),s)

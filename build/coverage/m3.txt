@@ -7,6 +7,7 @@ P1 Finding tangent planes = S6 explicit fill in the blanks; S6 multiple choice s
 V4 Local linearization = S10 local one place linearization complicated replaced linear; S10 vectors gradient dot step; S10 100 inputs bold letters; S2 linear only multiplied by a number no squares roots; S12 speed no formula only measurements
 P2 Tangent planes = S1 touch not a good definition; S2 constant slopes affine linear; S3 point slopes knobs; S5 angle roots leave as they are
 P3 Local linearization = S10 simplest function same value same partial derivatives; S10 input plane without a graph contour map; S10 three inputs value gradient; S11 estimate root chain rule twice value slope step; S12 measurements backwards inverse question solve; S12 thousands of times per second
+# added: what a level tangent plane says, the gradient as the normal vector of a surface given by an equation, Newton's method
 
 @m3-2
 read: every word, 2026-12-25
@@ -20,6 +21,7 @@ V6 Expressing a quadratic form with a matrix = S11 quadratic form nothing else; 
 V7 Vector form of multivariable quadratic approximation = S12 gradient dot step; S12 factor half parentheses quadratic form matrix hessian; S12 one variable many variables compare; S11 transposed column laid on its side row; S12 billion
 P2 The Hessian = S9 one output; S9 matrix of functions point; S9 determinant word context; S9 first derivative gradient second matrix; S13 peak valley curving second derivative direction
 P3 Quadratic approximation = S2 order 0 level useless; S2 order 1; S3 order of a term number of variables multiplied; S4 bowl trough saddle pulled along a line; S5 height right slopes steps; S7 angle mixed term tangent plane; S12 half step hessian step parentheses; S13 programs few people by hand thinking
+# added: how large a training step may be, a jump to the lowest point at once, why training is slow in a narrow valley, standard errors in statistics
 
 @m3-3
 read: every word, 2026-12-25
@@ -33,6 +35,7 @@ V5 Second partial derivative test intuition = S11 product axes agree sign; S11 s
 V6 Second partial derivative test example, part 1 = S12 find classify exam question; S12 factor two branches; S12 put branch other equation; S4 product 0 factor or
 V7 Second partial derivative test example, part 2 = S12 classify kind height point; S12 sign counts not its size; S12 without looking at the surface; S13 four points saddle minimum maximum
 P3 Classifying critical points = S14 four choices point is given; S14 minimum maximum saddle; S14 inconclusive test question; S14 mixed derivative second derivative is 0; Q13 classify; Q14 classify
+# added: a line fitted to data by hand, two balls near a saddle
 
 @m3-4
 read: every word, 2026-12-25
@@ -41,6 +44,7 @@ P2 Second partial derivative test = S3 square add subtract determinant Hessian; 
 P3 Reasoning behind second partial derivative test = S4 one variable square never negative approximation; S4 middle part gone quadratic form vector; S4 every step goes up down both signs flat; S5 parabola crosses quadratic formula root; S5 one line enough touches at 0; S5 complete the square determinant; S6 positive definite semidefinite; S6 eigenvalues more than two variables; S6 gap proof real analysis
 P4 Examples: Second partial derivative test = S7 long example slopes both 0; S7 cases classify kind volume; S7 symmetry swap saves calculation; S8 solve one equation put into the other check each pair; S8 computer real work; S8 subtract the equations look alike; S8 only the sign counts divide
 P5 Gradient descent = S9 fog downhill steepest; S9 symbols millions of variables number not a formula; S9 value at any point formula; S9 when do you stop; S9 maximum uphill; S10 step by hand; S11 small slow large explodes diverges converges; S12 start decides valley stuck global; S12 corners differentiable; S13 momentum velocity; S14 polynomial sine coefficients least squares integral; S11 steps never
+# added: a comparison of four learning rates, momentum by hand, covariance matrices
 
 @m3-5
 read: every word, 2026-12-25
@@ -52,9 +56,11 @@ V5 Lagrange multiplier example, part 2 = S9 fraction name; S9 multiply both side
 V6 The Lagrangian = S10 packed into one function curly; S10 partial derivatives variable fixed number; S10 the constraint third; S10 computer program without constraint; S10 by hand nothing new
 V7 Meaning of the Lagrange multiplier = S11 best value depends derivative; S11 budget one more dollar tests; S11 compare with 1 more budget; Q14 profit advertising; Q2 maximum grows
 V8 Proof for the meaning of Lagrange multipliers = S12 chain rule best point moves; S12 Lagrangian and the best value same; S12 fourth variable directly; S12 three ways bring nothing; S12 one input four free inputs partial derivative; S12 numbers
+# added: an example that keeps the weights of a model small, three special cases (multiplier 0, a minimum, a whole region)
 
 @m3-6
 read: every word, 2026-12-25
 P1 Lagrange multipliers, introduction = S1 slanted plane circle ring highest; S1 lines parallel slide touches; S1 no common point reached; S1 write with first then find; S2 one number as output goals; S2 same inputs fixed number; S2 more than one constraint multiplier; S3 gradient three components variable; S3 plus or minus books sign; S3 leave out critical points; S5 line goes through the top; S5 ellipse shrunk to a single point; Q12 correct Lagrangians
 P2 Lagrange multipliers, examples = S6 budget dollars letters staff; S6 derivatives system computer programs; S6 plan full thousands; S7 vector length 1 largest dot product; S7 same factor multiple; S7 divide by its length; S8 why write at all by hand blackboard theories
 P3 Interpretation of Lagrange multipliers = S9 solution changes when constraint changes star; S9 best value depends derivative; S9 shadow price economics; S9 one unit less costs; S10 professor student shorter; S10 equal at the solution; S10 four inputs chain rule; S10 first three terms; S10 only at the solution shortcut
+# added: how to tell a maximum from a minimum, the direction in which data spread most (principal components), the most uncertain probabilities (entropy), softmax
