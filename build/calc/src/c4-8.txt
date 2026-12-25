@@ -1,4 +1,6 @@
 Calculus 1, unit 4, lesson 8 from scratch: limits with a variable in the exponent
+
+Calculus 1, unit 4, lesson 8 from scratch: limits with a variable in the exponent
 What is $\lim_{x\to\infty}\left(1+\frac1x\right)^x$? The base goes to 1, the exponent to infinity. Does 1 win, because $1^{\text{anything}}=1$? Or does infinity win? The answer is neither. It is a number you know well.
 
 The one idea behind the whole lesson: **call the expression $y$, find the limit of $\ln y$ with L'Hôpital's rule, then go back with $e$.**
@@ -7,27 +9,61 @@ The one idea behind the whole lesson: **call the expression $y$, find the limit 
 
 @fig idea | The curve (1 + 1/x)^x for x up to 40. It rises and approaches the dashed line at e ≈ 2.718.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Read {idea} from left to right. At $x=1$ the value is $(1+1)^1=2$. At $x=10$ it is $1.1^{10}\approx2.594$. The base has become smaller, from 2 to 1.1, and still the result has grown, because now you multiply ten times. For larger $x$ the curve rises more and more slowly and stays below the dashed line at $e\approx2.7183$. That line is the limit.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Write $\ln(a^b)$ without an exponent.
 
-(b) If $\ln y=2$, what is $y$?
+(b) If $\ln y=2$, what is $y$? And if $\ln y=0$?
 
 (c) Find $\lim_{x\to0}\frac{\ln(1+3x)}{x}$.
 
-(d) Find $\frac{d}{dx}\ln(1+5e^x)$.
+(d) Find $\frac{d}{dx}\ln(4+3e^{2x})$.
 
-=> All four answers, with the place to look if one was hard:
-=> (a) $b\ln a$. See lesson 3.11.
-=> (b) $e^2$. See Step 1.
+(e) Which form does $\frac{\ln x}{x}$ have for $x\to\infty$, and what is the limit?
+
+=> All five answers, with the place to look if one was hard:
+=> (a) $b\ln a$. See lesson 3.11 and Step 1.
+=> (b) $e^2$, and $e^0=1$. See Step 1.
 => (c) $\frac00$; $\frac{3}{1+3x}\to3$. See lesson 4.7.
-=> (d) $\frac{5e^x}{1+5e^x}$. See lesson 3.1.
+=> (d) $\frac{6e^{2x}}{4+3e^{2x}}$. See lesson 3.1.
+=> (e) $\frac\infty\infty$; $\frac{1/x}{1}\to0$. See lesson 4.7.
 
-## Step 1. Four moves
+## Step 1. What the logarithm does with a power
+
+L'Hôpital's rule needs a quotient. In $(1+3x)^{1/x}$ there is no quotient, there is a power. So you need a tool that turns a power into a quotient. You know it from lesson 3.11: the natural logarithm.
+
+$$ \ln\left(a^b\right)=b\cdot\ln a
+
+The exponent comes down and becomes a factor. If the exponent is itself a fraction such as $\frac1x$, the factor $\frac1x$ means “divided by $x$”, and there is your quotient:
+
+$$ \ln\left(a^{1/x}\right)=\frac1x\cdot\ln a=\frac{\ln a}{x}
+
+**The way back.** $\ln y$ is the answer to the question “$e$ to what power gives $y$?” So if $\ln y=3$, then $y=e^3$. In general
+
+$$ y=e^{\ln y}
+
+| $\ln y$ | $y$ | with a calculator |
+| --- | --- | --- |
+| 2 | $e^2$ | 7.389 |
+| 1 | $e$ | 2.718 |
+| 0 | 1 | 1 |
+| $-1$ | $\frac1e$ | 0.368 |
+| $\frac12$ | $\sqrt e$ | 1.649 |
+
+!! the base must be positive. | $\ln$ only exists for positive numbers. All bases in this lesson are positive near the place in question. That is the reason why some limits come only from the right, $x\to0^+$.
+
+?? Write $\ln\left((2+x)^{5/x}\right)$ as one quotient.
+=> $\frac{5\ln(2+x)}{x}$.
+
+**An example with numbers only.** Which is larger, $1.01^{70}$ or 2? $\ln\left(1.01^{70}\right)=70\cdot\ln1.01\approx70\cdot0.00995=0.6965$. Back: $e^{0.6965}\approx2.007$. So something that grows by 1 % doubles in about 70 steps. You used all the tools of this lesson: ln brought the exponent 70 down, and $e$ brought you back.
+
+## Step 2. Four moves
 
 $$ \lim_{x\to0}(1+3x)^{1/x}
 
-**Test:** the base goes to 1, the exponent to infinity: “$1^\infty$”. Not finished.
+**Test:** the base goes to $1+0=1$. The exponent $\frac1x$ grows without end. The form is “$1^\infty$”. Not finished.
 
 **1. Name it.** $y=(1+3x)^{1/x}$.
 
@@ -39,12 +75,53 @@ $$ \lim_{x\to0}(1+3x)^{1/x}
 
 @anim uc4l8_moves | **Watch it move: down with ln, back with e.** | The four moves for (1 + 3x)^(1/x) appear one by one, with an arrow down labelled ln and an arrow up labelled e
 
-!! 3 is not the answer. | It is the limit of $\ln y$. In the practice set 3 is not even among the choices, but $e$ and $e^3$ are. Always finish with move 4.
+A table of numbers shows that the result is right:
+
+| $x$ | $1+3x$ | exponent $\frac1x$ | $(1+3x)^{1/x}$ |
+| --- | --- | --- | --- |
+| 0.1 | 1.3 | 10 | 13.79 |
+| 0.01 | 1.03 | 100 | 19.22 |
+| 0.001 | 1.003 | 1000 | 19.996 |
+
+The values climb toward $e^3\approx20.086$. The base goes to 1, but the result is nowhere near 1.
+
+In the test, look at the base and at the exponent **separately**. Write down two small limits: “base: 1, exponent: $\infty$”. That is quicker and safer than looking at the whole thing.
+
+(For $x\to0^-$ the exponent goes to $-\infty$ and the base is a little less than 1. The same calculation covers both sides, because $\frac{3}{1+3x}\to3$ from the left, too.)
+
+!! 3 is not the answer. | It is the limit of $\ln y$. This is the most frequent slip of the lesson: you have worked hard, you have a nice number, and you stop. Write “$\ln y\to3$” and not just “3”. Then you see that something is still missing.
 
 ?? Find $\lim_{x\to0}(1+5x)^{1/x}$.
 => $\ln y=\frac{\ln(1+5x)}{x}\to5$, so $e^5$.
 
-## Step 2. Why $1^\infty$ is open
+## Step 3. Why you may go back with $e$
+
+Move 4 looks harmless, but it uses something. You know that $\ln y$ goes to 3. Why does $y$ itself have to go to $e^3$?
+
+Because $e^u$ is a continuous function (lesson 1.10). Continuous means: if the input $u$ comes close to 3, the output $e^u$ comes close to $e^3$. No jump can happen on the way. Here the input is $u=\ln y$, and the output is $e^{\ln y}=y$.
+
+$$ \lim y=\lim e^{\ln y}=e^{\lim\ln y}=e^3
+
+The limit moves into the exponent. This is allowed for every continuous outer function.
+
+@anim uc4l8_back | **Watch it move: from $\ln y$ up to $y$.** | The curve e^u. The input runs 2, 2.7, 2.9, 3 on the horizontal axis; the output on the vertical axis runs 7.4, 14.9, 18.2, 20.1
+
+Two results at the edges are easy to confuse:
+
+| $\ln y$ goes to | $y$ goes to | why |
+| --- | --- | --- |
+| 0 | 1 | $e^0=1$ |
+| $-\infty$ | 0 | $e^{-10}$ is already 0.00005 |
+| $\infty$ | $\infty$ | $e^{10}$ is already 22,026 |
+
+@fig back | A table with two rows: the limit of ln y (3, 1, 0, −2, −∞, ∞) and below it the limit of y (e³, e, 1, e⁻², 0, ∞).
+
+{back} puts all six cases side by side. The red column is where most slips happen: $\ln y\to0$ does not mean $y\to0$.
+
+?? $\ln y\to-3$. What does $y$ go to? And if $\ln y\to-\infty$?
+=> $e^{-3}\approx0.05$. And 0.
+
+## Step 4. Why $1^\infty$ is open
 
 Two forces work against each other. The base is a little more than 1, and it is raised to a huge power.
 
@@ -54,61 +131,225 @@ Two forces work against each other. The base is a little more than 1, and it is 
 | 100 | 1.01 | 2.7048 |
 | 1000 | 1.001 | 2.7169 |
 
-The result goes to $e\approx2.7183$. With $1+\frac2x$ it goes to $e^2$. So “$1^\infty$” can become any positive number.
+The first force wants to pull the result down to 1. The second one wants to push it up without end. Who wins depends on how fast the base comes to 1.
 
-Three forms are open: $1^\infty$, $\infty^0$ and $0^0$. All three are treated with ln. A form like $2^\infty$ or $3^0$ is **not** open: $\infty$ and 1.
+@fig fight | Four curves with a base that goes to 1 and an exponent that goes to infinity: (1 + 1/x²)^x goes to 1, (1 + 1/x)^x to e, (1 + 2/x)^x to e², and (1 + 1/√x)^x grows without end.
 
-@anim uc4l8_interest | **Watch it move: more and more often interest.** | One dollar at 100 percent interest: paid once a year gives 2, twice 2.25, four times 2.44, twelve times 2.61, daily 2.71. Bars approach the line e
+{fight} shows four examples, all with the form $1^\infty$. For $\left(1+\frac{1}{x^2}\right)^x$ the base is so quickly at 1 that the result is 1. For $1+\frac1x$ and $1+\frac2x$ the two forces are balanced, and you get $e$ and $e^2$. For $1+\frac{1}{\sqrt x}$ the base is too slow, and the result grows without end. So “$1^\infty$” can become anything from 1 to $\infty$, and with bases below 1 also anything from 0 to 1.
+
+Let's check the second one with the four moves: $\ln y=x\ln\left(1+\frac1x\right)$. For $x\to\infty$ write $h=\frac1x$, which goes to 0. Then $\ln y=\frac{\ln(1+h)}{h}\to\frac{1/(1+h)}{1}\to1$, so $y\to e$. The number $e$ falls out by itself.
+
+?? Find $\lim_{x\to\infty}\left(1+\frac{1}{x^2}\right)^x$ with $h=\frac1x$.
+=> $\ln y=\frac{\ln(1+h^2)}{h}\to\frac{2h/(1+h^2)}{1}\to0$, so $y\to1$.
+
+## Step 5. Three forms are open, the others are not
+
+| Base | Exponent | Form | open? |
+| --- | --- | --- | --- |
+| 1 | $\infty$ | $1^\infty$ | **yes** |
+| $\infty$ | 0 | $\infty^0$ | **yes** |
+| 0 (from above) | 0 | $0^0$ | **yes** |
+| 0 (from above) | $\infty$ | $0^\infty$ | no: 0 |
+| 2 | $\infty$ | $2^\infty$ | no: $\infty$ |
+| $\frac12$ | $\infty$ | | no: 0 |
+| 3 | 0 | $3^0$ | no: 1 |
+| $\infty$ | $\infty$ | $\infty^\infty$ | no: $\infty$ |
+
+Why just these three? Take $\ln$ of each form. $1^\infty$ becomes $\infty\cdot\ln1=\infty\cdot0$. $\infty^0$ becomes $0\cdot\infty$, and $0^0$ becomes $0\cdot(-\infty)$. All three turn into “zero times infinity”, and that is open (lesson 4.7, Step 11). With $0^\infty$ you get $\infty\cdot(-\infty)=-\infty$. That is decided: $y\to0$.
+
+!! $1^\infty$ is not $1^{\text{big number}}$. | $1^{1000}$ is exactly 1. But in the limit the base is never exactly 1. It is 1.001 or 0.9998, and a huge exponent makes much out of a small difference: $1.001^{10000}\approx21{,}917$.
 
 ?? Is $\lim_{x\to0}(2+x)^{1/x^2}$ an open form?
 => No: base 2, exponent $\infty$: the limit is $\infty$.
 
-## Step 3. An inside derivative in the exponent
+## Step 6. Something more in the exponent
+
+In the practice set the exponent is often $\frac{1}{\sin x}$ or $\frac{1}{\tan(x-2)}$ instead of $\frac1x$. Nothing changes:
 
 $$ \lim_{x\to0}(1+4x)^{1/\sin(2x)}
 
-$\ln y=\frac{\ln(1+4x)}{\sin(2x)}$, form $\frac00$. Top: $\frac{4}{1+4x}$. Bottom: $2\cos(2x)$. At 0: $\frac42=2$. So $y\to e^2$.
+- Test: base 1, exponent $\frac{1}{\sin(2x)}\to\pm\infty$. Open.
+- $\ln y=\frac{\ln(1+4x)}{\sin(2x)}$, form $\frac{\ln1}{\sin0}=\frac00$.
+- Top: $\frac{4}{1+4x}$. Bottom: $2\cos(2x)$. Two inner derivatives, the 4 and the 2.
+- At 0: $\frac{4}{2}=2$.
+- Back: $y\to e^2$.
 
-At another place it works in the same way:
+**At a place other than 0.**
 
-$$ \lim_{x\to3}(x-2)^{1/(x-3)}:\quad\ln y=\frac{\ln(x-2)}{x-3}\to\frac{1/(x-2)}{1}\to1,\quad y\to e
+$$ \lim_{x\to5}(11-2x)^{1/\tan(x-5)}
+
+Base: $11-10=1$. Exponent: $\tan0=0$ below, so $\pm\infty$. $\ln y=\frac{\ln(11-2x)}{\tan(x-5)}$, $\frac00$. Top: $\frac{-2}{11-2x}\to-2$. Bottom: $\sec^2(x-5)\to\sec^20=1$. So $\ln y\to-2$ and $y\to e^{-2}=\frac{1}{e^2}$.
+
+A negative number for $\ln y$ is no problem. It only means that $y$ goes to something less than 1.
 
 ?? Find $\lim_{x\to1}(3-2x)^{1/(x-1)}$.
 => $\ln y=\frac{\ln(3-2x)}{x-1}$: $\frac{-2/(3-2x)}{1}\to-2$. So $e^{-2}=\frac1{e^2}$.
 
-## Step 4. With $x\to\infty$
+!! the exponent belongs under the fraction bar, not the base. | $\ln y=\frac{\ln(1+4x)}{\sin(2x)}$. If the exponent is $\frac{1}{\sin(2x)}$, then $\sin(2x)$ goes into the denominator. If the exponent is $\sin(2x)$ itself, it is a factor: $\ln y=\sin(2x)\cdot\ln(1+4x)$. This one isn't open at 0: $0\cdot\ln1=0$, so $y\to1$.
 
-$$ \lim_{x\to\infty}x^{1/x}
+## Step 7. With $x\to\infty$
 
-Form $\infty^0$. $\ln y=\frac{\ln x}{x}$, form $\frac\infty\infty$. $\frac{1/x}{1}\to0$. So $y\to e^0=1$.
+$$ \lim_{x\to\infty}x^{2/x}
 
-$$ \lim_{x\to\infty}(1+5e^x)^{1/x}
+The base goes to $\infty$, the exponent to 0: $\infty^0$. $\ln y=\frac{2\ln x}{x}$, form $\frac\infty\infty$. L'Hôpital: $\frac{2/x}{1}\to0$. So $y\to e^0=1$. The numbers agree, although slowly: $100^{0.02}\approx1.096$, and $10000^{0.0002}\approx1.0018$.
 
-$\ln y=\frac{\ln(1+5e^x)}{x}$, $\frac{\infty}{\infty}$. $\frac{5e^x}{1+5e^x}$: divide top and bottom by $e^x$: $\frac{5}{e^{-x}+5}\to1$. So $y\to e$.
+$$ \lim_{x\to\infty}\left(4+3e^{2x}\right)^{1/x}
 
-!! $e^0$ is 1, not 0. | If $\ln y\to0$, then $y\to1$. If $\ln y\to-\infty$, then $y\to0$. If $\ln y\to\infty$, then $y\to\infty$.
+Again $\infty^0$. $\ln y=\frac{\ln(4+3e^{2x})}{x}$, form $\frac\infty\infty$. The top gives $\frac{6e^{2x}}{4+3e^{2x}}$, the bottom 1. This is still $\frac\infty\infty$. You have two ways to go on:
 
-@fig back | A table with two rows: the limit of ln y (3, 1, 0, −2, −∞, ∞) and below it the limit of y (e³, e, 1, e⁻², 0, ∞).
+- one more round: $\frac{12e^{2x}}{6e^{2x}}=2$,
+- or divide top and bottom by $e^{2x}$: $\frac{6}{4e^{-2x}+3}\to\frac63=2$.
 
-?? Find $\lim_{x\to\infty}(x^2)^{1/x}$.
-=> $\ln y=\frac{2\ln x}{x}\to0$: 1.
+So $\ln y\to2$ and $y\to e^2$. You can also see it: for large $x$ the 4 doesn't matter, and $\left(3e^{2x}\right)^{1/x}=3^{1/x}\cdot e^2\to1\cdot e^2$.
 
-## Step 5. A hard one from the video
+!! the 3 has no influence. | A frequent wrong answer here is $e^6$ or $e^3$. The factor 3 in front of $e^{2x}$ disappears, because $3^{1/x}\to3^0=1$. Only the 2 in the exponent survives.
 
-$$ \lim_{x\to0^+}(\sin x)^{1/\ln x}
+?? Find $\lim_{x\to\infty}(x+8)^{1/x}$.
+=> $\infty^0$. $\ln y=\frac{\ln(x+8)}{x}\to\frac{1}{x+8}\to0$: 1.
 
-Form $0^0$: the base goes to 0, and $\frac1{\ln x}\to\frac{1}{-\infty}=0$.
+## Step 8. Zero to the power zero
 
-$\ln y=\frac{\ln(\sin x)}{\ln x}$: both go to $-\infty$. L'Hôpital: $\frac{\cos x/\sin x}{1/x}=\frac{x}{\sin x}\cdot\cos x\to1\cdot1=1$. So $y\to e$.
+What is $0^0$? Some say 1, because everything to the power 0 is 1. Some say 0, because 0 to any power is 0. As a form in a limit it is open, and it depends on the functions.
 
-Here the known limit $\frac{\sin x}{x}\to1$ saves a second round.
+$$ \lim_{x\to0^+}x^x
 
-?? Find $\lim_{x\to0^+}x^x$.
-=> $\ln y=x\ln x=\frac{\ln x}{1/x}\to\frac{1/x}{-1/x^2}=-x\to0$. So 1.
+$\ln y=x\ln x$, form $0\cdot(-\infty)$. Make it a quotient: $\frac{\ln x}{1/x}$, form $\frac{-\infty}{\infty}$. L'Hôpital: $\frac{1/x}{-1/x^2}=-x\to0$. So $y\to e^0=1$.
 
-## Step 6. The practice set
+@fig xx | The curve x^x for x from 0 to 1.6. It starts at an open circle at height 1, falls to its lowest point (0.37, 0.69), passes (1, 1) and rises.
 
-**L'Hôpital's rule (composite exponential functions):** all tasks follow the four moves. If the form isn't open, put the number in and you are done.
+{xx} shows the curve. It is not simply 1 everywhere: it dips down to about 0.69 at $x=\frac1e\approx0.37$. But toward 0 it climbs back to 1. It only comes from the right, because $x^x$ with a negative base isn't defined for most numbers.
+
+?? Find $\lim_{x\to0^+}x^{3x}$ from this result.
+=> $\left(x^x\right)^3\to1^3=1$.
+
+Is there also a $0^0$ whose limit isn't 1? Yes. Take $\left(x\right)^{2/\ln x}$ for $x\to0^+$. The base goes to 0, the exponent to $\frac{2}{-\infty}=0$. But $\ln y=\frac{2}{\ln x}\cdot\ln x=2$, for every $x$. So the value is always $e^2$. Here you see it without any rule: $0^0$ can become any positive number.
+
+## Step 9. A hard one, piece by piece
+
+The video shows a limit in which both the base and the exponent contain functions. Here is one of the same kind:
+
+$$ \lim_{x\to0^+}(1-\cos x)^{1/\ln x}
+
+**Why only from the right?** $\ln x$ exists only for $x>0$.
+
+**Test.** Base: $1-1=0$. Exponent: $\ln x\to-\infty$, so $\frac{1}{\ln x}\to0$. Form $0^0$. Open.
+
+**Take ln.** $\ln y=\frac{1}{\ln x}\cdot\ln(1-\cos x)=\frac{\ln(1-\cos x)}{\ln x}$. Both go to $-\infty$: form $\frac{-\infty}{-\infty}$, so the rule may be used.
+
+**Differentiate.** Top: $\frac{\sin x}{1-\cos x}$. Bottom: $\frac1x$. Dividing by $\frac1x$ means multiplying by $x$:
+
+$$ \frac{\sin x}{1-\cos x}\cdot x=\frac{x\sin x}{1-\cos x}\qquad\left(\tfrac00\right)
+
+**Once more.** Top, product rule: $\sin x+x\cos x$. Bottom: $\sin x$. Split it:
+
+$$ \frac{\sin x+x\cos x}{\sin x}=1+\frac{x}{\sin x}\cdot\cos x\to1+1\cdot1=2
+
+Here the known limit $\frac{x}{\sin x}\to1$ saves a third round. **Back:** $\ln y\to2$, so $y\to e^2\approx7.389$.
+
+@anim uc4l8_slow | **Watch it move: a limit that comes slowly.** | For x = 0.1, 0.01, 0.0001 and 0.00000001 the value of (1 − cos x)^(1/ln x) is 9.99, 8.59, 7.97 and 7.67. The limit 7.389 is reached only very slowly
+
+This example has a second lesson. With $x=0.01$ your calculator shows 8.59. That is not close to 7.389 at all. Even $x=0.0001$ gives 7.97. Limits with logarithms can be very slow. So a check with one number isn't enough here: take two or three and see if they **move toward** your result.
+
+?? In the test you found $0^0$. Someone says: “base 0, so the limit is 0.” What do you answer?
+=> The exponent goes to 0 at the same time and pulls the result toward 1. The form is open, and the limit is $e^2$.
+
+## Step 10. A quick check for $1^\infty$
+
+From lesson 4.6 you know: near 0 the tangent of $\ln(1+u)$ is $u$. So if the base is $1+u$ with a tiny $u$:
+
+$$ \ln y=\text{exponent}\cdot\ln(1+u)\approx\text{exponent}\cdot u
+
+In words: **(base minus 1) times exponent** already gives the limit of $\ln y$. Try it on the examples:
+
+| Limit | $u$ | $u\cdot$ exponent | result |
+| --- | --- | --- | --- |
+| $(1+3x)^{1/x}$ | $3x$ | 3 | $e^3$ |
+| $(1+4x)^{1/\sin(2x)}$ | $4x$ | $\frac{4x}{\sin(2x)}\to2$ | $e^2$ |
+| $(\cos x)^{1/x^2}$ | $\cos x-1$ | $\frac{\cos x-1}{x^2}\to-\frac12$ | $e^{-1/2}$ |
+
+Use it as a check of the four moves, only for the form $1^\infty$. For $\infty^0$ and $0^0$ the base isn't near 1, and the shortcut gives nonsense.
+
+?? Check $\lim_{x\to5}(11-2x)^{1/\tan(x-5)}=e^{-2}$ with the shortcut.
+=> $u=10-2x=-2(x-5)$, and $\frac{-2(x-5)}{\tan(x-5)}\to-2$. It fits.
+
+## Step 11. Check with small numbers
+
+Put a small number into the original expression, not into $\ln y$. For $(1+4x)^{1/\sin(2x)}$, whose limit should be $e^2\approx7.389$:
+
+| $x$ | $1+4x$ | $\frac{1}{\sin(2x)}$ | value |
+| --- | --- | --- | --- |
+| 0.1 | 1.4 | 5.0335 | 5.439 |
+| 0.01 | 1.04 | 50.003 | 7.108 |
+| 0.001 | 1.004 | 500 | 7.360 |
+
+The numbers move toward 7.389. (The calculator must be set to radians. In degrees $\sin(0.02)$ would be 0.00035, and the values would be absurd.) And if you had forgotten move 4 and answered 2, the table would show it at once.
+
+?? You think that a limit is 1, and the calculator gives 1.0963 for $x=100$ and 1.0139 for $x=1000$. What do you say?
+=> It fits: the numbers move toward 1.
+
+## Step 12. Interest, rare diseases and deep networks
+
+**Interest.** A bank pays 100 % per year on one dollar. Paid once, you have 2 dollars. Paid in $n$ parts, each part is $\frac1n$, and you have $\left(1+\frac1n\right)^n$. More and more parts give more and more money, but not without end: at most $e\approx2.72$ dollars.
+
+@anim uc4l8_interest | **Watch it move: more and more often interest.** | One dollar at 100 percent interest: paid once a year gives 2, twice 2.25, four times 2.44, twelve times 2.61, daily 2.71. Bars approach the line e
+
+With a rate $r$ and $t$ years: $\left(1+\frac rn\right)^{nt}\to e^{rt}$. So this is where the growth formula from lesson 3.1 comes from. It isn't a new law, it is the limit of small steps.
+
+**Rare diseases.** In a county with $n$ people you expect 2 cases of a rare cancer per year. Each person has the risk $\frac2n$. The chance that **no one** gets it is $\left(1-\frac2n\right)^n$. For large $n$ this is $e^{-2}\approx0.135$. So in about one year out of seven there will be no case at all, by chance alone. The size of the county no longer matters, only the expected number 2. This is the first number of the Poisson distribution, the standard tool for registry counts.
+
+| people $n$ | $\left(1-\frac2n\right)^n$ |
+| --- | --- |
+| 10 | 0.1074 |
+| 100 | 0.1326 |
+| 10,000 | 0.1353 |
+
+**Deep networks.** A signal passes through $n$ layers, and each one multiplies it by a factor. With a fixed factor of 1.1 and 100 layers it becomes $1.1^{100}\approx13{,}781$ times as large: it explodes. With 0.9 it becomes 0.00003: it vanishes. But with the factor $1+\frac cn$ it stays at about $e^c$, no matter how deep the network is. Networks with many layers are set up so that every layer changes the signal only a little.
+
+?? You expect 3 cases per year. What is the chance of a year without a case, about?
+=> $e^{-3}\approx0.05$.
+
+Look at what the three stories have in common. Something is done in $n$ tiny parts, each part changes the amount by a tiny factor $1+\frac cn$, and $n$ is huge. Whenever you meet this pattern, the answer is close to $e^c$. For interest $c$ is positive, for the chance of no case it is negative, and for the network it can be either.
+
+## Step 13. Five problems from start to finish
+
+**Problem 1.** $\lim_{x\to0}(1-6x)^{1/(2x)}$
+
+$1^\infty$. $\ln y=\frac{\ln(1-6x)}{2x}$, $\frac00$. $\frac{-6/(1-6x)}{2}\to-3$. So $e^{-3}$.
+
+**Problem 2.** $\lim_{x\to\infty}\left(\frac{x+3}{x}\right)^{2x}$
+
+Rewrite the base: $1+\frac3x$. $1^\infty$. With $h=\frac1x$: $\ln y=\frac{2\ln(1+3h)}{h}\to\frac{6}{1+3h}\to6$. So $e^6$.
+
+**Problem 3.** $\lim_{x\to0^+}(\sin x)^x$
+
+$0^0$. $\ln y=x\ln(\sin x)=\frac{\ln(\sin x)}{1/x}$, $\frac{-\infty}{\infty}$. $\frac{\cos x/\sin x}{-1/x^2}=-\frac{x}{\sin x}\cdot x\cos x\to-1\cdot0=0$. So $e^0=1$.
+
+**Problem 4.** $\lim_{x\to\infty}(\ln x)^{1/x}$
+
+$\infty^0$. $\ln y=\frac{\ln(\ln x)}{x}$, $\frac\infty\infty$. $\frac{1}{x\ln x}\to0$. So 1.
+
+**Problem 5.** Find $c$ so that $\lim_{x\to0}(1+cx)^{1/x}=9$.
+
+$\ln y\to c$, so the limit is $e^c$. $e^c=9$, $c=\ln9\approx2.197$.
+
+?? In Problem 5, what would $c$ be if the limit were $\frac12$?
+=> $\ln\frac12\approx-0.693$.
+
+## Step 14. The practice set
+
+**L'Hôpital's rule (composite exponential functions)** has two kinds of tasks: $x$ goes to a number (mostly $1^\infty$), or $x$ goes to $\infty$ (mostly $\infty^0$). The choices are often 1, $e$, a power of $e$ and “the limit doesn't exist”. You get 1 if you believe that $1^\infty=1$. All of them follow the four moves.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**14a.** $\lim_{x\to0}(1+7x)^{1/\sin x}$ ***Answer:*** $\ln y=\frac{\ln(1+7x)}{\sin x}\to7$: $e^7$.
+
+**14b.** $\lim_{x\to3}(10-3x)^{1/\tan(x-3)}$ ***Answer:*** $\frac{-3/(10-3x)}{\sec^2(x-3)}\to-3$: $\frac{1}{e^3}$.
+
+**14c.** $\lim_{x\to\infty}(2+9e^x)^{1/x}$ ***Answer:*** $\frac{9e^x}{2+9e^x}\to1$: $e$.
+
+**14d.** $\lim_{x\to\infty}(5x)^{1/x}$ ***Answer:*** $\frac{\ln(5x)}{x}\to\frac1x\to0$: 1.
+
+**14e.** $\lim_{x\to0}(5+x)^{1/x^2}$ ***Answer:*** not open. Base 5, exponent $\infty$: the limit is $\infty$, so it doesn't exist as a number.
 
 ## Summary
 
@@ -119,6 +360,12 @@ Here the known limit $\frac{\sin x}{x}\to1$ saves a second round.
 | 2 | $\ln y=$ exponent · ln(base), written as a quotient |
 | 3 | L'Hôpital: $\ln y\to L$ |
 | 4 | $y\to e^L$ |
+
+- Test the base and the exponent separately.
+- The number you get from L'Hôpital's rule is the limit of $\ln y$. Finish with $e$.
+- $\ln y\to0$ means $y\to1$.
+- For $1^\infty$ only, a quick check: $\ln y\to$ limit of (base minus 1) times exponent.
+- Going back is allowed because $e^u$ is continuous.
 
 ## Check yourself
 
@@ -158,19 +405,30 @@ Here the known limit $\frac{\sin x}{x}\to1$ saves a second round.
 12. $\lim_{x\to\infty}(3x)^{1/x}$
 => $\frac{\ln(3x)}{x}\to0$: 1.
 
-13. The chance of no case among $n$ people with an expected number of 2 is $\left(1-\frac2n\right)^n$. What is it for very large $n$?
+13. $\lim_{x\to0^+}(2x)^x$
+=> $0^0$. $(2x)^x=2^x\cdot x^x\to1\cdot1=1$.
+
+14. Find $c$ with $\lim_{x\to\infty}\left(1+\frac cx\right)^x=5$.
+=> $e^c=5$, $c=\ln5\approx1.609$.
+
+15. The chance of no case among $n$ people with an expected number of 2 is $\left(1-\frac2n\right)^n$. What is it for very large $n$?
 => $e^{-2}\approx0.135$. This is the Poisson distribution: the chance of 0 when 2 are expected.
 
-14. In a neural network with $n$ layers, a signal is multiplied by $1+\frac cn$ in each layer. What factor results for very many layers?
+16. In a neural network with $n$ layers, a signal is multiplied by $1+\frac cn$ in each layer. What factor results for very many layers?
 => $e^c$. With a fixed factor such as 1.1 per layer, it would grow without bound; that is a known problem (exploding signals).
 
-15. Choose all open forms. (a) $1^\infty$. (b) $0^\infty$. (c) $\infty^0$. (d) $0^0$. (e) $2^\infty$.
+17. Choose all open forms. (a) $1^\infty$. (b) $0^\infty$. (c) $\infty^0$. (d) $0^0$. (e) $2^\infty$.
 => (a), (c) and (d). ($0^\infty$ is simply 0.)
 
-16. Find the mistake. “$\lim_{x\to\infty}\left(1+\frac1x\right)^x=1$, since the base goes to 1 and $1^x=1$.”
+18. Find the mistake. “$\lim_{x\to\infty}\left(1+\frac1x\right)^x=1$, since the base goes to 1 and $1^x=1$.”
 => The base is never exactly 1. The exponent grows at the same time. The true limit is $e$.
 
-17. **Mixed review (unit 4, lesson 7).** Find $\lim_{x\to0}\frac{\sin(4x)}{e^x-1}$.
+19. Find the mistake. “$\lim_{x\to0}(1+x)^{1/(4x)}$: $\frac{\ln(1+x)}{4x}\to\frac14$. The limit is $\frac14$.”
+=> $\frac14$ is the limit of $\ln y$. The answer is $e^{1/4}\approx1.284$.
+
+20. **Mixed review (unit 4, lesson 7).** Find $\lim_{x\to0}\frac{\sin(4x)}{e^x-1}$.
 => $\frac{4\cos4x}{e^x}\to4$.
 
 **Ready for the practice set?** The exercise is **L'Hôpital's rule (composite exponential functions)**. If questions 3, 7 and 9 went well, go ahead. After it comes the unit test: first the one in the app, then the one on Khan Academy.
+
+**Next: unit 5, analyzing functions.** With derivatives you will find where a function rises and falls, and where it has its highest and lowest points.

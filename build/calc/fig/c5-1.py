@@ -22,3 +22,16 @@ u=P((-.3,3.5),(-.3,2.9),'corner inside',step=1).f(lambda x:abs(x-2),B,0,3,lw=3,n
 v=P((-.3,3.5),(-.3,2.9),'jump at the edge',xt=[(.4,'$a$'),(3,'$b$')],yt=[]).f(lambda x:.8+.18*x*x,B,.4,2.99,lw=3).hole(3,.8+.18*9).seg((.4,.8+.18*.16),(3,.35),O,2.4).pt(.4,.8+.18*.16,None,c=O).pt(3,.35,None,c=O).txt(1.45,2.05,'always up',c=B,fs=13).txt(1.35,.3,'average: down',c=O,fs=13)
 w=P((-2,2),(-4,4),'gap inside',step=1,ystep=2).f(lambda x:1/x,B,-2,-.25,lw=3).f(lambda x:1/x,B,.25,2,lw=3).seg((-1,-1),(1,1),O,2.4).pt(-1,-1,None,c=O).pt(1,1,None,c=O).txt(-1.05,2.6,'slopes all\nnegative',c=B,fs=12).txt(1.15,-2.2,'average 1',c=O,fs=13)
 fig(4,'fail','In each picture one condition fails, and no tangent line is parallel to the orange line.',[u,v,w],w=10.6,h=3.5,cols=3)
+
+F_=lambda x:4*x-x*x
+a=P((-.35,3.6),(-.4,4.7),'curve and secant line',step=1,ystep=1).f(F_,B,0,3.25,lw=3).seg((0,0),(3,3),O,2.6)
+for x0 in(.5,1,1.5,2,2.5): a.seg((x0,x0),(x0,F_(x0)),R if x0==1.5 else G,2.6)
+a.pt(0,0,None,c=O).pt(3,3,None,c=O).txt(2.55,1.75,'secant line,\nslope 1',c=O,fs=13)
+b=P((-.35,3.6),(-.4,4.7),'their distance $D(x)$',step=1,ystep=1).f(lambda x:3*x-x*x,G,0,3,lw=3)
+for x0 in(.5,1,1.5,2,2.5): b.seg((x0,0),(x0,3*x0-x0*x0),R if x0==1.5 else G,2.6)
+b.pt(0,0,None,c=O).pt(3,0,None,c=O).seg((.8,2.25),(2.2,2.25),R,2.4).txt(1.5,2.62,'level at $c=1.5$',c=R,fs=14).txt(1.57,.5,'2.25',c=R,fs=13,ha='left')
+fig(0,'gapcurve','The distance is 0 at both ends. Where it is largest, the slopes are equal.',[a,b],w=9.6,h=4.2,cols=2)
+r=P((-6.7,8.7),(-3.2,4.6),None,step=2,ystep=2).f(lambda x:1+.2*(x+3)**2,B,-6,-3,lw=3).f(lambda x:-2+5*((x+3)/5)**.8 if x>-2.999 else -2,B,-2.98,2,lw=3).f(lambda x:3-(x-2),B,2,5,lw=3)
+r.op(lambda ax:ax.plot([6.5-1.5*np.cos(s)**3 if s<np.pi/2 else 6.5+1.5*abs(np.cos(s))**3 for s in np.linspace(0,np.pi,300)],[1+(-1)*np.cos(s) for s in np.linspace(0,np.pi,300)],color=B,lw=3,zorder=3))
+r.pt(-3,1,None,c=B).hole(-3,-2,c=B).pt(2,3,'corner (2, 3)',c=R,dx=0,dy=12,ha='center').pt(-6,2.8,None,c=B).pt(8,2,None,c=B).txt(-2.7,1.25,'jump at $-3$',c=R,fs=13,ha='left').dash((6.5,-.6),(6.5,2.9)).txt(6.5,-1.15,'vertical tangent\nat 6.5',c=R,fs=12.5)
+fig(0,'read','A jump, a corner and a vertical tangent. Check the interval before you use the theorem.',[r],w=8,h=4.4)

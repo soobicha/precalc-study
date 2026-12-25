@@ -219,3 +219,31 @@ A('uc5l13_count', 380, [
   'And two more: 3.301 and 3.795. Five changes of sign, five inflection points.',
 ], L => { const G = L.graph({ x: [0, 4.3], y: [-1.9, 1.5], at: [30, 4, 450, 262], sx: 1, sy: 1 }), g = x => Math.cos(x * x) + x / 3 - 1, W = [0.5, 1.5, 3, 4], Z = [0.8889, 2.2298, 2.79, 3.3008, 3.79546];
   return p => { const i = Math.min(2, Math.floor(p)), x = L.lerp(W[i], W[i + 1], Math.min(1, p - i)), k = Z.filter(z => z <= x).length; return [G.axes(), G.f(g, L.T2, { a: 0.5, b: 4, w: 1.4, n: 300 }), x > 0.51 ? G.f(g, L.BLUE, { a: 0.5, b: x, w: 3.6, n: 300 }) : null, ...Z.slice(0, k).map(z => G.pt(z, 0, L.RED, null, { r: 7 })), G.pt(x, g(x), g(x) >= 0 ? L.GREEN : L.ORANGE, null, { r: 7 }), L.t(500, L.Y0 + 60, 'crossings: ' + k, { size: 22, b: 1, c: L.RED }), L.t(500, L.Y0 + 94, g(x) >= 0 ? 'concave up' : 'concave down', { size: 18, c: g(x) >= 0 ? L.GREEN : L.ORANGE })]; }; });
+A('uc5l1_push', 354, [
+  'The curve $y = 4x − x^2$ from 0 to 3. The orange secant line has slope 1.',
+  'Push it up without turning it. It still cuts the curve twice.',
+  'Here it touches the curve in only one place, at $x = 1.5$. It is a tangent line, and its slope is still 1.',
+  'Higher up it no longer meets the curve.',
+], L => { const G = L.graph({ x: [0, 3.6], y: [0, 5.4], at: [50, L.Y0 + 6, 360, 256], sx: 1, sy: 1, xl: 'x', yl: 'y' }), W = [0, 1.25, 2.25, 2.8];
+  return p => { const q = Math.max(p, 0), n = Math.min(2, Math.floor(q)), d = q >= 3 ? 2.8 : L.lerp(W[n], W[n + 1], q - n), r = 9 - 4 * d, on = Math.abs(d - 2.25) < .015, o = [G.axes(), G.f(x => 4 * x - x * x, L.BLUE, { a: 0, b: 3.3, w: 3 }), G.seg([0, 0], [3, 3], L.GRAY, 2, 1), G.seg([0, d], [Math.min(3.3, 5.3 - d), d + Math.min(3.3, 5.3 - d)], on ? L.RED : L.ORANGE, 3)]; if (on) o.push(G.pt(1.5, 3.75, L.RED), L.t(440, L.Y0 + 130, '$c$ = 1.5', { size: 23, b: 1, c: L.RED })); else if (r > 0) { const s = Math.sqrt(r); for (const x of [(3 - s) / 2, (3 + s) / 2]) o.push(G.pt(x, 4 * x - x * x, L.ORANGE)); } o.push(L.t(440, L.Y0 + 60, 'slope of the line: 1', { size: 20, c: L.ORANGE }), L.t(440, L.Y0 + 94, 'pushed up by ' + L.num(d, 2), { size: 20 })); return o; }; });
+A('uc5l1_mid', 354, [
+  'The parabola $y = x^2/4$ from 0 to 2. The place $c$ is 1.',
+  'The interval grows to 4. The secant line gets steeper, and $c$ moves to 2.',
+  'Up to 6: $c = 3$.',
+  'Up to 8: $c = 4$. Always the middle.',
+], L => { const G = L.graph({ x: [0, 9], y: [0, 17], at: [50, L.Y0 + 6, 350, 256], sx: 1, sy: 4, xl: 'x', yl: 'y' }), f = x => x * x / 4;
+  return p => { const b = 2 + 2 * Math.max(0, Math.min(3, p)), c = b / 2, m = c / 2, u = Math.max(c - 2.2, 0.01), v = c + 2.2; return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 8.15, w: 3 }), G.seg([0, 0], [b, f(b)], L.ORANGE, 3), G.pt(0, 0, L.ORANGE), G.pt(b, f(b), L.ORANGE), G.seg([Math.max(u, c / 2), f(c) + m * (Math.max(u, c / 2) - c)], [v, f(c) + m * (v - c)], L.RED, 3), G.pt(c, f(c), L.RED), L.t(430, L.Y0 + 60, 'end: $b$ = ' + L.num(b, 1), { size: 21, c: L.ORANGE }), L.t(430, L.Y0 + 98, 'both slopes: ' + L.num(m, 2), { size: 21 }), L.t(430, L.Y0 + 146, '$c$ = ' + L.num(c, 1), { size: 24, b: 1, c: L.RED })]; }; });
+A('uc5l2_scan', 354, [
+  'At $x = −0.5$ the tangent line falls: slope −2.06. Not critical.',
+  'At $x = 0$ it is level: slope 0. A critical point.',
+  'At $x = 1$ it rises.',
+  'At $x = 2$ it is level again. A second critical point.',
+  'After that it falls, but only a little. No more level places.',
+], L => { const G = L.graph({ x: [-1, 5], y: [0, 0.85], at: [30, L.Y0 + 6, 380, 256], sx: 1, sy: 0.2, xl: 'x', yl: 'y' }), f = x => x * x * Math.exp(-x), d = x => x * (2 - x) * Math.exp(-x), W = [-0.5, 0, 1, 2, 3.6];
+  return p => { const q = Math.max(p, 0), n = Math.min(3, Math.floor(q)), a = q >= 4 ? 3.6 : L.lerp(W[n], W[n + 1], q - n), m = d(a), w = 0.75 / Math.sqrt(1 + 16 * m * m) + .12, z = Math.abs(m) < 0.02, c = z ? L.GREEN : L.RED; return [G.axes(), G.f(f, L.BLUE, { a: -0.66, b: 4.9, w: 3 }), G.seg([a - w, f(a) - m * w], [a + w, f(a) + m * w], c, 4), G.pt(a, f(a), c), p >= 1 ? G.pt(0, 0, L.GREEN) : null, p >= 3 ? G.pt(2, f(2), L.GREEN) : null, L.t(440, L.Y0 + 60, '$x$ = ' + L.num(a, 2), { size: 21 }), L.t(440, L.Y0 + 98, 'slope: ' + L.num(m, 2), { size: 21, c, b: 1 }), z ? L.t(440, L.Y0 + 140, 'critical point', { size: 21, c: L.GREEN, b: 1 }) : null]; }; });
+A('uc5l2_stop', 354, [
+  'A loss curve. The ball lies exactly on the hilltop at 0. The slope is 0, so it does not move.',
+  'It starts at −0.3 and rolls into the left valley. It stops at −2: a relative minimum.',
+  'It starts at 0.3 and rolls to the right. It stops at 3: the absolute minimum.',
+], L => { const G = L.graph({ x: [-4, 5], y: [0, 4], at: [40, L.Y0 + 6, 440, 256], sx: 1, sy: 1, xl: 'w', yl: 'L' }), f = x => .1 * (x ** 4 / 4 - x ** 3 / 3 - 3 * x * x) + 2;
+  return p => { const k = L.seg(p, 1), j = L.seg(p, 2), a = L.lerp(-0.3, -2, k), b = L.lerp(0.3, 3, j), o = [G.axes(), G.f(f, L.BLUE, { a: -3.35, b: 4.75, w: 3 })]; if (p < 0.02) o.push(G.pt(0, f(0), L.ORANGE), L.t(500, L.Y0 + 70, 'slope 0', { size: 20, c: L.ORANGE })); else { o.push(G.pt(a, f(a), L.RED), L.t(500, L.Y0 + 70, 'left: $w$ = ' + L.num(a, 1), { size: 19, c: L.RED })); } if (j > 0) o.push(G.pt(b, f(b), L.GREEN), L.t(500, L.Y0 + 104, 'right: $w$ = ' + L.num(b, 1), { size: 19, c: L.GREEN })); return o; }; });

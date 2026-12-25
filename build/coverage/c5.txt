@@ -1,0 +1,23 @@
+# Calculus 1, unit 5: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c5-1
+read: every word, 2026-12-25
+V1 Introducing the mean value theorem = S2 closed interval, open interval, continuous and differentiable; S1 secant line and tangent line, parallel; S2 at least one, there exists a c
+V2 Applying the mean value theorem example: polynomial = S4 a polynomial, set the equal to the average; S4 both solutions, inside or outside
+V3 Applying the mean value theorem example: square root function = S5 a square root, inner derivative, square both sides; S5 check, between the; S5 the average two
+V4 Justifying use of the mean value theorem: table = S11 table, conditions, average, conclusion; S11 the theorem promises value
+V5 Justifying use of the mean value theorem: equation = S7 a gap at 0, not defined; S10 quotients where they are defined
+V6 Applying the mean value theorem = S14 toll road, average speed, faster than allowed; S14 the speed at some moment
+P1 Using the mean value theorem = S4 polynomial, find c; S5 square root; S16 cross out choices outside
+P2 Establishing differentiability for MVT = S7 corner inside; S7 jump at the edge, end points; S8 read it from a graph, vertical tangent; S9 the theorem says nothing, a c may exist; S10 differentiable includes continuous, larger interval; S13 three theorems
+P3 Justification with the mean value theorem = S12 conditions are missing; S12 average is not; S12 complete
+P4 Mean value theorem review = S6 midpoint of a parabola; S2 formula, slope at one point is the average slope
+# # added: why the theorem has to be true (pushing the line, distance curve), Rolle's theorem, midpoint fact, graph with a jump, a corner and a vertical tangent, bounds for the change, at most one solution, five problems from start to finish, five practice problems
+
+@c5-2
+read: every word, 2026-12-25
+V1 Introducing the extreme value theorem = S2 continuous on a closed interval, absolute maximum and minimum; S2 smallest and largest value inside or at the ends, constant function; S3 not continuous, hole, 4.9 and 4.99; S3 open interval, the end is not allowed
+V2 Introducing critical points = S1 relative and absolute maximum and minimum; S4 slope 0 on a rounded top, no derivative on the tip; S5 critical point, 0 or undefined; S6 not every critical point is an extremum, level and rising
+V3 Finding critical points = S8 product rule and chain rule with e; S8 factor out, never 0; S7 where is it 0, where is it undefined
+P1 Find critical points = S9 root, numerator; S10 quotient, not in the domain; S16 defined everywhere or a forbidden place
+# # added: table of four intervals, why a sloped place can't be an extremum in numbers, tangent line search, logarithm, sine and cosine, critical points read from a graph, check with small numbers, dose and training that stops, five problems from start to finish, five practice problems

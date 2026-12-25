@@ -2,50 +2,50 @@ unit: What derivatives are good for: rates in real life, motion, quantities that
 use: Approximating a function by its tangent line and taking a small step is how every neural network is trained. The rest of the unit trains turning a text into an equation.
 care: Lesson 5 is the hardest of the unit. Plan three sittings for it, and always write down the six steps, also when a problem looks easy.
 @c4-1
-can: say what a derivative means in one sentence | give its unit | tell a moment from an interval
+can: say what a derivative means in one sentence | give its unit | tell a moment from an interval | estimate the next value | calculate a rate from a formula
 need: c2-1: heights and slopes
-go: O S1 V1 S2 S3 S4 S5 S6 P2 P1 C
+go: O S1 V1 S2 S3 S4 S5 S6 S7 S8 P2 S9 P1 S10 S11 S12 S13 C
 slip: The unit always has the word “per”. A minus sign becomes the word “decreasing”.
 done: you say M′(5) = −1.5 in a correct sentence at once.
 @c4-2
-can: get velocity and acceleration from position | tell if something speeds up or slows down | find the total distance
+can: get velocity and acceleration from position | read the direction from a position graph and from a velocity graph | tell if something speeds up or slows down | find the total distance
 need: c3-9: second derivatives | factoring a quadratic
-go: O S1 V1 S2 V2 V3 S3 S4 V4 P1 S5 V5 S6 V6 V7 S7 P2 C
+go: O S1 S2 V1 S3 S4 V2 S5 V3 S6 S7 S8 V4 P1 S9 V5 S10 S11 V7 S12 V6 S13 P2 S14 S15 S16 C
 slip: Read the label of the vertical axis first: position or velocity? Compare the signs of v and a for the speed.
 done: you find when a point turns and how far it has gone.
 @c4-3
 can: choose between amount, average rate and instantaneous rate | calculate a rate with the right unit | explain marginal cost
 need: c4-1: the sentence for a derivative | c3-1: the chain rule
-go: O S1 V1 S2 S3 S4 V2 S5 S6 P1 C
+go: O S1 V1 S2 S3 S4 S5 S6 S7 S8 V2 S9 S10 S11 S12 S13 S14 P1 C
 slip: Do not forget the inner derivative. Check at the end if the sign makes sense.
 done: you find V′(10) for a draining tank and say it with its unit.
 @c4-4
-can: sort the information of a text | choose the equation | differentiate it with respect to time
+can: sort the information of a text | give each rate its sign | choose the equation | differentiate it with respect to time | find a missing quantity from the original equation
 need: c3-3: implicit differentiation | c2-10: the product rule
-go: O S1 V1 S2 P1 V2 P2 / S3 S4 V3 V4 P3 / S5 V5 V6 S6 P4 C
+go: O S1 V1 S2 S3 S4 P1 V2 P2 S5 S6 V3 S7 V4 P3 S8 S9 S10 V5 S11 V6 P4 S12 S13 S14 S15 C
 slip: Decreasing means a negative rate. Differentiate first, put the numbers in after that.
 done: you write dA/dt for a circle and for a triangle without help.
 @c4-5
-can: solve ladder and car problems | get rid of a letter before differentiating | handle shadows and angles
+can: solve ladder and car problems | get rid of a letter before differentiating | handle shadows and angles | go over a hidden length from one rate to another
 need: c4-4: the set-up | right triangles and similar triangles
-go: O S1 P1 P2 S2 V2 / S3 V1 P3 S4 V3 / S5 V4 S6 V5 / S7 S8 P4 C
+go: O S1 P1 S2 P2 S3 V2 S4 S5 V1 S6 P3 S7 V3 S8 S9 V4 S10 V5 S11 P4 S12 S13 S14 S15 C
 slip: Before you put numbers in, check that you know every length. A missing one comes from the first equation.
 done: you solve a ladder problem with new numbers from start to end.
 @c4-6
-can: approximate a value with the tangent line | read f(a) and f′(a) from a given line | say if the result is too large or too small
+can: approximate a value with the tangent line | read f(a) and f′(a) from a given line | say if the result is too large or too small | find a linear approximation as an equation
 need: c2-1: the tangent line | c3-9: second derivatives
-go: O S1 V2 S2 V1 S3 S4 / V3 S5 P1 S6 V4 S7 C
+go: O S1 S2 V2 S3 V1 S4 S5 S6 S7 S8 V3 S9 P1 S10 V4 S11 S12 S13 S14 S15 S16 C
 slip: The step is x − a and can be negative.
 done: you find the root of 9.3 in your head.
 @c4-7
 can: test if the rule may be used | find 0/0 and ∞/∞ limits | bring other forms into a quotient
 need: c1-7: open forms | c3-1: the chain rule
-go: O S1 V1 S2 V6* S3 S4 V2 P1 S5 V3 P2 S6 V4 V5 S7 C
+go: O S1 S2 V1 S3 S4 V6* S5 S6 P1 S7 V2 S8 V3 S9 P2 S10 V4 S11 S12 V5 S13 S14 S15 S16 C
 slip: Write 0/0 next to the limit first. Without it the rule must not be used.
 done: you find the limit of (1 − cos x)/x² in two rounds.
 @c4-8
 can: see an open power form | use ln and L’Hôpital’s rule | go back with e at the end
 need: c4-7: L’Hôpital’s rule | c3-11: ln of a power
-go: O S1 S2 S3 S4 S5 V1 S6 P1 P2* C
+go: O S1 S2 S3 S4 S5 S6 S7 S8 S9 V1 S10 S11 S12 S13 S14 P1 P2* C
 slip: The limit of ln y is not the answer. The last move is e to that power.
 done: you find the limit of (1 + 2x) to the power 1/x.
