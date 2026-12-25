@@ -1,11 +1,11 @@
 Calculus 3, unit 1, lesson 6 from scratch: choose the picture, and build your own curve
-Khan Academy ends this unit with eight articles. Most of them repeat the videos. This guide does not say everything twice. It puts the five pictures side by side, shows how to choose the right one, and then does the one thing that is really new: you start with a curve or a surface and **build the function** that draws it.
+Khan Academy ends this unit with eight articles. They go through all five pictures once more, in writing and with new examples. This guide does the same: it puts the pictures side by side, shows how to choose the right one, and then does the one thing that is really new. You start with a curve or a surface and **build the function** that draws it.
 
 The one idea behind the whole lesson: **count the inputs and the outputs, and you know which picture fits. To build a curve, think of a pencil: where does it start, and which movements happen at the same time?**
 
 **Where you will use this.** In unit 4, almost every problem starts with “parametrize the curve” or “parametrize the surface”. If you can do it, those problems become ordinary integrals.
 
-**A good place to stop.** After Step 3. The doughnut in Step 5 is optional on the first pass.
+**A good place to stop.** Steps 1 to 6 are about reading pictures. Steps 7 to 10 are about building curves and surfaces. Steps 11 and 12 are about arrows and movements. The doughnut in Step 10 may wait for a second pass.
 
 @fig choose | A chart. 2 in and 1 out: graph or contour map. 1 in and 2 or 3 out: parametric curve. 2 in and 3 out: parametric surface. As many in as out: vector field or transformation. Everything else: transformation.
 
@@ -25,7 +25,50 @@ The one idea behind the whole lesson: **count the inputs and the outputs, and yo
 => (c) Along the line the output stays the same. See lesson 1.3.
 => (d) The square of its distance from the origin (Pythagoras).
 
-## Step 1. Which picture fits?
+## Step 1. Background: four kinds of functions
+
+A function takes something in and gives something out. In this course, both can be a number or a list of numbers. That makes four kinds:
+
+| | One number out | A list out |
+| --- | --- | --- |
+| **One number in** | $f(x)=\sqrt x$ | $f(t)=(3\cos t,\,\sin t)$ |
+| **A list in** | $f(x,y)=x^2-xy$ | $f(u,v)=(u+v,\;uv)$ |
+
+Everything except the first box is called **multivariable**. Some authors use the word only for the lower row. If one number comes out, the function is **scalar-valued**. If a list comes out, it is **vector-valued**. The room where the inputs live is the **input space** or **domain**. The room of the outputs is the **output space** or **codomain**.
+
+**Where such functions come from.** One number in and one number out is rare in real life:
+
+| Situation | Inputs | Outputs |
+| --- | --- | --- |
+| temperature over a country | longitude, latitude | 1: the temperature |
+| a satellite in space | time | 3: its position |
+| a website guesses what you do next | thousands: age, clicks, time of day … | several probabilities |
+| wind on a weather map | 2: the place | 2: speed to the east and to the north |
+
+A list of outputs can always be taken apart. The satellite is one function $\vec s(t)$, or three ordinary functions $x(t)$, $y(t)$, $z(t)$. Both ways say the same.
+
+By habit, people think of the input as a **point** and of a list that comes out as a **vector**. It is only a habit. In the end it is all numbers. A computer that turns a hundred numbers into a thousand still does it one number at a time.
+
+?? A scale in a hospital measures weight and height and shows the body mass index. What kind of function is that? And a GPS watch, which shows your position for each moment?
+=> The scale: two in, one out, scalar-valued. The watch: one in, two or three out, vector-valued.
+
+## Step 2. A graph is not the function
+
+Ask somebody what a derivative is, and you hear “the slope”. Ask for the integral, and you hear “the area under the curve”. Both answers belong to one picture, the graph. In this course you will often have no graph. So learn the two meanings that always work:
+
+| | In a graph | Always |
+| --- | --- | --- |
+| **Derivative** | slope | How does the output change when I move the input a little? |
+| **Integral** | area under the curve | Add up very many very small pieces. |
+
+An example without slope: a drone has the position $\vec s(t)$. Move the time a little, and all three coordinates change a little. The derivative is the arrow of these three changes, the **velocity**. No slope anywhere.
+
+An example without area: push a cart along a winding path, with a force that changes all the time. The work is the sum of very many small amounts, force times a small piece of way. That is an integral. There is no curve and no area under it.
+
+?? The function $\vec s(t)$ gives the position of a particle. Name two rates of change that somebody might want to know.
+=> For example the velocity as a vector, the acceleration as a vector, or how fast only the $x$-coordinate changes.
+
+## Step 3. Which picture fits?
 
 | In | Out | Best picture | What is drawn |
 | --- | --- | --- | --- |
@@ -36,29 +79,96 @@ The one idea behind the whole lesson: **count the inputs and the outputs, and yo
 | 2 | 2 | vector field, transformation | input with the output attached |
 | 3 | 3 | vector field, transformation | the same |
 
-For 3 in and 1 out, for example the temperature in a room, there is a trick: **level surfaces**. Instead of lines of equal output there are sheets of equal output, like the skins of an onion. For $x^2+y^2+z^2$ they are spheres.
+There is a rule behind it. Ask which room has more directions. A **graph** needs a direction for every number, inputs and outputs together, so it runs out of space at three. If there are **more outputs than inputs**, draw only the outputs. If there are **equally many**, attach arrows. A **transformation** always works, but it is a movie in your head and not an exact drawing.
 
-A graph and a function are not the same thing. The derivative as a slope belongs to the graph. The derivative as an answer to “how does the output change when I move the input a little?” belongs to the function, and it works in every picture.
+**Three in, one out**, for example the temperature in a room, has a trick: **level surfaces**. Instead of lines of equal output there are sheets of equal output, like the skins of an onion. For $x^2+y^2+z^2$ they are spheres.
+
+**Even more inputs.** Nobody can draw $f(x_1,\dots,x_{50})=x_1^2+\dots+x_{50}^2$. What do people do? They think of the small sister $x^2+y^2$, the bowl, and calculate with the large one. The bowl gives the idea, the formulas do the work. You will do that all the time in machine learning.
+
+**What will calculus ask?** Each picture gets its own questions. Here is a look ahead:
+
+| Picture | The derivative asks | The integral adds up |
+| --- | --- | --- |
+| graph, contour map | How steep is it in this direction? | the volume under the surface, an average |
+| curve | How fast and where to? | its length, the work along it |
+| surface | How much is a small square stretched? | its area |
+| vector field | Does it flow apart? Does it turn? | the flow through a line or a surface |
+
+When you learn something new in this course, ask yourself what it means in each of these pictures. That is the best test whether you have understood it.
 
 ?? The function takes a point of a lake surface and gives the depth there. Which pictures fit?
 => Two in, one out: a graph or a contour map. Nautical charts are contour maps.
 
-## Step 2. Read a graph through its formula
+## Step 4. Read a graph through its formula
 
-**The bell** $f(x,y)=e^{-(x^2+y^2)}$. Say $d$ for the distance from the origin. Then the formula is $e^{-d^2}$. The output depends only on the distance. So the surface looks the same from every side, and its contour lines are circles.
+You don't need a computer to know roughly what a surface looks like. Look for something in the formula that you know.
 
-**The wave** $f(x,y)=\cos x\sin y$. Freeze $x=2$. $\cos2\approx-0.42$, so the slice is $z=-0.42\sin y$. A sine wave, less than half as high and upside down.
+**The bell**, $f(x,y)=3e^{-(x^2+y^2)/2}$. Say $d$ for the distance from the origin. Then $x^2+y^2=d^2$, and the formula is $3e^{-d^2/2}$. In the middle $d=0$, and the output is $3e^0=3$. Far away the exponent is a large negative number, and the output is nearly 0. So there is a bump in the middle and flat land all around.
 
-**The slope** $f(x,y)=x+2y$. The graph is a flat tilted plane, and its contour lines are parallel lines with equal distances. Equal distances because a plane is equally steep everywhere.
+And one more thing: **the output depends only on the distance.** If you turn the plane around the origin, no distance changes. So the surface looks the same from every side.
+
+**The wave**, $f(x,y)=\sin x\,\sin y$. Freeze $x=4$. The points of the slice are $(4,\;y,\;\sin4\,\sin y)$, and only $y$ is free. With $\sin4\approx-0.76$ the slice is $z=-0.76\sin y$. A sine wave, lower than usual and upside down. Each slice is a sine wave with another height.
+
+**The tilted plane**, $f(x,y)=2x-y$. The slices are $z=2x$ and $z=-y$, straight lines. There is no curvature anywhere.
 
 @fig three | Three contour maps. The bell: circles, closest together at a middle distance. The wave: a checkerboard of peaks and lows. The tilted plane: parallel lines with equal distances.
 
-On the map of the wave, peaks and lows look exactly the same. **Only the numbers tell them apart.**
+Look at the three contour maps in {three}. For the bell the lines are circles. For the plane they are parallel, with equal distances, because a plane is equally steep everywhere. On the map of the wave, peaks and lows look exactly the same. **Only the numbers tell them apart.**
 
 ?? Where are the contour lines of the bell farthest apart: near the middle, or halfway down?
 => Near the middle (and very far out), where it is flat. Halfway down it is steep, so they are close together.
 
-## Step 3. Build a curve: one movement at a time
+## Step 5. Make a contour map yourself
+
+The recipe has four steps. Here it is with $f(x,y)=x^2+y^2-2x$.
+
+**1. Choose heights with equal steps.** Say 0, 3, 6 and 9. Equal steps are important. Otherwise “close together” would no longer mean “steep”.
+
+**2. Set the formula equal to each height.** For 3 that is $x^2+y^2-2x=3$.
+
+**3. Find the shape.** Complete the square, as in Precalculus unit 5. $x^2-2x=(x-1)^2-1$, so
+
+$$ (x-1)^2+y^2=3+1=4
+
+A circle with the center $(1,0)$ and the radius 2. For the height $c$ the radius is $\sqrt{c+1}$:
+
+| Height $c$ | 0 | 3 | 6 | 9 |
+| --- | --- | --- | --- | --- |
+| Radius $\sqrt{c+1}$ | 1 | 2 | 2.65 | 3.16 |
+
+**4. Draw the lines and write the heights on them.**
+
+@fig process | Left: the bowl x² + y² − 2x with flat cuts at the heights 0, 3, 6 and 9. Right: the contour map, circles around (1, 0) with the radii 1, 2, 2.65 and 3.16 and their heights.
+
+What does the map tell? The rings lie inside each other, and the numbers fall toward the middle. So there is a low point at $(1,0)$, with the output $1-2=-1$. The distances between the rings are 1, then 0.65, then 0.51. It gets steeper and steeper toward the outside.
+
+**A real map.** On a hiking map of a crater the lines go from 860 m to 820 m within a finger's width. At the bottom there is only one more line, 818 m, and then nothing. So the wall is steep and the floor is almost flat. Nobody had to draw the crater from the side.
+
+| Name of the lines | Equal output of |
+| --- | --- |
+| contour line, level set | anything |
+| isotherm | temperature |
+| isobar | air pressure |
+
+?? Find the contour lines of $f(x,y)=x^2+4x+y^2$ for the height 5.
+=> $(x+2)^2+y^2=5+4=9$. A circle around $(-2,0)$ with radius 3.
+
+## Step 6. One input, two outputs: a graph with two shadows
+
+Usually you draw $f(x)=\left(\cos x,\;\frac{x^2}{4}\right)$ as a parametric curve. But one input and two outputs are three numbers, so a graph is possible, too. Plot the points $\left(x,\;\cos x,\;\frac{x^2}{4}\right)$ in space. Only $x$ is free, so it is a curve in space, not a surface.
+
+Now look at this curve from two sides. From straight **above** you don't see the heights. What you see are the points $(x,\cos x)$, the ordinary cosine curve. From the **side** you see $\left(x,\frac{x^2}{4}\right)$, a parabola. These two views are called **projections**. They are the shadows of the curve on the floor and on the wall.
+
+@fig shadows | A curve in space with its two shadows. On the floor the cosine curve, on the back wall the parabola x²/4.
+
+@anim um1l6_turn | **Watch it move: one curve, two faces.** The picture turns, the curve doesn't change. | A curve in space, first seen at an angle, then from straight above, where it is the cosine curve, then from the side, where it is a parabola
+
+So one picture holds both functions at once. People rarely draw it, because the parametric curve is easier to read. But remember the word projection. Shadows on the floor will tell you the limits of triple integrals in unit 4.
+
+?? The graph of $f(x)=(x,\;x^3)$ is the curve $(x,\,x,\,x^3)$ in space. What is its shadow on the floor, the $xy$-plane?
+=> The points $(x,x)$: the straight line $y=x$.
+
+## Step 7. Build a curve: one movement at a time
 
 You see a curve and need a function. The question is always the same: **how would a pencil draw it?**
 
@@ -66,7 +176,11 @@ You see a curve and need a function. The question is always the same: **how woul
 
 $$ f(t)=\begin{pmatrix}3+2\cos t\\1+2\sin t\end{pmatrix}\qquad0\le t\le2\pi
 
-**A loopy curve.** The pencil draws circles with radius 1, counterclockwise, while the paper is pulled so that the hand moves steadily to the right, 3 units for each loop. It starts at $(1,0)$.
+**Another start.** $(\cos t,\sin t)$ starts on the right. If you want to start at the top, begin a quarter turn later: $\left(\cos\left(t+\frac{\pi}{2}\right),\;\sin\left(t+\frac{\pi}{2}\right)\right)$. For $t=0$ that is $(0,1)$. The circle is the same, only the start is different. In a drawing you see it only if you write some values of $t$ next to the curve.
+
+@fig starts | Two unit circles with marks. Left (cos t, sin t): t = 0 is on the right. Right: the same circle, but t = 0 is at the top.
+
+**A loopy curve.** The pencil draws circles with radius 1, counterclockwise. At the same time somebody pushes your hand steadily to the right, 3 units for each loop. It starts at $(1,0)$.
 
 1. The circle alone: $(\cos t,\;\sin t)$. One loop takes $2\pi$.
 2. The steady push: add $ct$ to the first part.
@@ -79,14 +193,51 @@ $$ f(t)=\begin{pmatrix}\cos t+\frac{3}{2\pi}t\\\sin t\end{pmatrix}\qquad0\le t\l
 
 @anim um1l6_loopy | **Watch it move: circle plus push.** | A point runs around a circle whose center moves steadily to the right. Its trail is the loopy curve
 
+If the curve should start at $(-4,0)$ instead, subtract 5 from the first part. A shift is one more number, nothing else changes.
+
 The idea “position = movement 1 + movement 2” is all you need. You simply add vectors.
+
+**A path with a corner.** First straight from $(0,0)$ to $(3,0)$, then a quarter circle around the origin up to $(0,3)$. One formula for both would be ugly. So use two pieces, each with its own range:
+
+$$ \begin{pmatrix}t\\0\end{pmatrix}\;\;0\le t\le3\qquad\text{then}\qquad\begin{pmatrix}3\cos t\\3\sin t\end{pmatrix}\;\;0\le t\le\frac{\pi}{2}
+
+Check the seam: the first piece ends at $(3,0)$, and the second one starts at $(3,0)$. In unit 4 you will calculate along such paths piece by piece and add the results.
+
+**Which way around?** $(\cos t,\sin t)$ runs counterclockwise, $(\cos t,-\sin t)$ clockwise. And if you replace $t$ by $1-t$ in a segment, you walk back from the end to the start. The set of points is the same, but the direction is not. Later the sign of a result will depend on it.
 
 !! A parametrization needs two parts: the formula and the range of $t$. | Without the range nobody knows where the curve starts and ends. $(\cos t,\sin t)$ with $0\le t\le\pi$ is only the upper half of the circle.
 
 ?? Parametrize the left half of the unit circle, from $(0,1)$ to $(0,-1)$.
 => $(\cos t,\sin t)$ with $\frac{\pi}{2}\le t\le\frac{3\pi}{2}$.
 
-## Step 4. Build a surface: easy cases
+## Step 8. A surface from two parameters
+
+Before you build a surface, read one. Take
+
+$$ f(s,t)=\begin{pmatrix}s+t\\s-t\\st\end{pmatrix}\qquad0\le s\le2,\;-1\le t\le1
+
+**The range** is a rectangle in the $st$-plane. This is the piece of the input space that is used. Every point of the rectangle goes to a point in space. This table shows a few of them:
+
+| Input $(s,t)$ | Output |
+| --- | --- |
+| $(0,0)$ | $(0,0,0)$ |
+| $(1,0)$ | $(1,1,0)$ |
+| $(1,1)$ | $(2,0,1)$ |
+| $(2,1)$ | $(3,1,2)$ |
+| $(1,-1)$ | $(0,2,-1)$ |
+
+Of course nobody calculates all of them. Freeze a parameter instead. For $s=1$ you get $(1+t,\;1-t,\;t)$. All three parts are straight in $t$, so it is a straight line. For $t=1$ you get $(s+1,\;s-1,\;s)$, a straight line too. So the surface is woven from straight lines, and still it is curved.
+
+@fig weave | Left: the rectangle of inputs in the st-plane with red and green grid lines. Right: the surface in space, woven from the same red and green straight lines. It is a piece of a saddle.
+
+What is it? With $x=s+t$ and $y=s-t$ you get $x^2-y^2=4st=4z$. So $z=\frac14(x^2-y^2)$. It is a piece of the saddle from lesson 1.3.
+
+!! Don't mix it up with a graph. | A graph over the plane has two inputs and **one** output. Here there are **three** outputs. All three axes show outputs, and $s$ and $t$ are not on any axis. A real graph of this function would need five directions.
+
+?? Which point belongs to $(s,t)=(2,-1)$? Check that it lies on the saddle $4z=x^2-y^2$.
+=> $(1,3,-2)$. $1-9=-8=4\cdot(-2)$. It fits.
+
+## Step 9. Build a surface: easy cases
 
 **A graph.** $z=g(x,y)$ is always $(x,\,y,\,g(x,y))$. The two inputs are the parameters.
 
@@ -98,55 +249,114 @@ $$ f(u,v)=\begin{pmatrix}2\cos u\\2\sin u\\v\end{pmatrix}\qquad0\le u\le2\pi,\;0
 
 @fig pieces | Three surfaces with their two families of curves: a parallelogram in space, a pipe with radius 2, and a piece of the bowl z = x² + y².
 
+**A path on a hill.** Sometimes you want only a curve on a given surface. Walk on the floor and lift every point to the surface. On the hill $z=4-x^2-2y^2$ take the unit circle on the floor:
+
+$$ \begin{pmatrix}\cos t\\\sin t\\4-\cos^2t-2\sin^2t\end{pmatrix}=\begin{pmatrix}\cos t\\\sin t\\3-\sin^2t\end{pmatrix}
+
+For $t=0$ you are at the height 3, for $t=\frac{\pi}{2}$ at the height 2, for $t=\pi$ at 3 again. The path on the floor is flat and round. The path on the hill goes down and up twice.
+
+To find a surface like the pipe or the parallelogram, ask the pencil question twice: **which curve do I draw, and how do I move this curve?** The pipe is a circle that is moved up. The parallelogram is a segment that is moved sideways.
+
 ?? Parametrize the parallelogram with the corner $(1,0,2)$ and the sides $(2,1,0)$ and $(0,1,3)$.
 => $(1+2u,\;u+v,\;2+3v)$ with $0\le u,v\le1$.
 
-## Step 5. The doughnut: a circle on a circle
+## Step 10. The doughnut: a circle on a circle
 
-A torus: a tube with radius 1, whose middle line is a circle with radius 3 on the floor. Every point on it is reached in two moves.
+In lesson 1.4 the formula of the doughnut fell from the sky. Now you build it. A torus is a tube, here with radius 2. The middle line of the tube is a circle with radius 5 on the floor. You don't know how to describe a doughnut. But you know how to describe circles. So reach every point of the skin in **two moves**.
 
-@fig torus | A torus cut open. A long orange arrow goes from the origin to the middle of the tube, length 3. A short red arrow goes from there to the surface, length 1.
+@fig torus | A torus cut open. A long orange arrow goes from the origin to the middle of the tube, length 5. A short red arrow goes from there to the surface, length 2.
 
 **Move 1, to the middle of the tube.** It lies on the large circle:
 
-$$ \vec c(t)=3\begin{pmatrix}\cos t\\\sin t\\0\end{pmatrix}
+$$ \vec c(t)=5\begin{pmatrix}\cos t\\\sin t\\0\end{pmatrix}
 
-**Move 2, from there to the skin.** A small circle again, but it stands upright. On the ordinary unit circle you go “$\cos u$ to the right and $\sin u$ up”. Here “to the right” becomes “away from the origin”. The unit vector for that is $(\cos t,\sin t,0)$. And “up” is $\hat k=(0,0,1)$:
+**Move 2, from there to the skin.** A small circle again, but it stands upright. On the ordinary unit circle you go “$\cos u$ to the right and $\sin u$ up”. Keep the sentence and change the two directions:
 
-$$ \vec d(u,t)=\cos u\begin{pmatrix}\cos t\\\sin t\\0\end{pmatrix}+\sin u\begin{pmatrix}0\\0\\1\end{pmatrix}
+- “To the right” becomes “**away from the origin**”. That is the direction of $\vec c$, but with length 1: $(\cos t,\sin t,0)$.
+- “Up” is $\hat k=(0,0,1)$.
+
+The radius is 2, so both parts get the factor 2:
+
+$$ \vec d(u,t)=2\cos u\begin{pmatrix}\cos t\\\sin t\\0\end{pmatrix}+2\sin u\begin{pmatrix}0\\0\\1\end{pmatrix}
 
 **Add both moves:**
 
-$$ f(u,t)=\begin{pmatrix}3\cos t+\cos u\cos t\\3\sin t+\cos u\sin t\\\sin u\end{pmatrix}\qquad0\le u,t\le2\pi
+$$ f(u,t)=\vec c+\vec d=\begin{pmatrix}5\cos t+2\cos u\cos t\\5\sin t+2\cos u\sin t\\2\sin u\end{pmatrix}\qquad0\le u,t\le2\pi
 
-$t$ says where on the large circle, $u$ says where on the tube. Test it with $t=0,u=0$: $(4,0,0)$, the outer rim. And $t=0,u=\pi$: $(2,0,0)$, the inner rim.
+If you factor out $\cos t$ and $\sin t$, it is $(5+2\cos u)\cos t$ and $(5+2\cos u)\sin t$, exactly the formula from lesson 1.4.
+
+@anim um1l6_moves | **Watch it move: two moves reach every point.** | An orange arrow of length 5 goes to the middle line of the tube. A red arrow of length 2 goes on to the skin and draws a small circle. Then the orange arrow turns, and the small circle sweeps out the whole doughnut
+
+$t$ says where on the large circle, $u$ says where on the tube. Test it: $t=0,u=0$ gives $(7,0,0)$, the outer rim. $t=0,u=\pi$ gives $(3,0,0)$, the inner rim.
+
+!! Move 2 depends on $t$ as well. | The small circle must turn along with the tube. If you write $\vec d=(2\cos u,0,2\sin u)$ without $t$, all small circles stand parallel, and no doughnut comes out.
 
 ?? What would change for a tube with radius 0.5 and a large circle with radius 4?
 => $(4\cos t+0.5\cos u\cos t,\;4\sin t+0.5\cos u\sin t,\;0.5\sin u)$.
 
-## Step 6. Vector fields from their formulas
+## Step 11. Vector fields from their formulas
+
+**One arrow first.** A cyclist rides at 20 km/h to the left, a walker goes at 5 km/h to the left. Draw an arrow on each of them. How long? That is up to you. But the first arrow must be **four times as long** as the second one. The true length doesn't matter, the ratio does. And by custom the tail of the arrow sits on the thing that moves.
+
+**Then very many arrows.** In a river every drop has its own velocity. You draw arrows for a sample of places only. Neighbors move almost alike, so each arrow speaks for its neighborhood. Follow the arrows with your eyes, from one to the next, and you see the current.
 
 To sketch a field, read each component like a small function.
 
-**Example:** $F(x,y)=\begin{pmatrix}0\\y\sin x\end{pmatrix}$. The first part is 0, so arrows only go up or down. The factor $y$ makes them longer away from the $x$-axis. The factor $\sin x$ changes the sign as you walk to the right.
+**Example 1:** $F(x,y)=(x\cos y,\;0)$. The second part is 0, so arrows only go left or right. The factor $x$ makes them longer away from the $y$-axis. The factor $\cos y$ changes the sign as you walk up.
 
-**Example:** $F(x,y)=\begin{pmatrix}\sin x+\sin y\\\sin x-\sin y\end{pmatrix}$. At $\left(\frac{\pi}{2},0\right)$ it is $(1,1)$, up to the right. At $\left(0,\frac{\pi}{2}\right)$ it is $(1,-1)$, down to the right. A few points like these, and you know the flow.
+**Example 2, with a graph as a helper:** $F(x,y)=(1,\;x^2-4x+3)$. The letter $y$ does not appear. So moving up or down changes nothing. The first part is always 1. For the second part look at the parabola $g(x)=x^2-4x+3=(x-1)(x-3)$. It is negative between 1 and 3 and positive elsewhere.
 
-@fig fields | Left: the field (0, y sin x), only vertical arrows, longer away from the x-axis. Right: the field (sin x + sin y, sin x − sin y) with the two calculated arrows in red.
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| Arrow | $(1,3)$ | $(1,0)$ | $(1,-1)$ | $(1,0)$ | $(1,3)$ |
 
-?? $F(x,y)=(0,\,y\sin x)$. Which way does the arrow at $\left(\frac{\pi}{2},-2\right)$ point?
-=> $y\sin x=-2\cdot1=-2$, so 2 down.
+So the current goes steeply up, gets flat, dips a little between 1 and 3, and climbs again.
+
+@fig fields | Left: the field (x cos y, 0), only horizontal arrows, longer away from the y-axis. Right: the field (1, x² − 4x + 3), all arrows in one column are equal, and between x = 1 and x = 3 they point slightly down.
+
+**In space** the same works, for example with air currents. But there the arrows hide each other. Such a picture is good as a loose idea in your head, not for exact reading.
+
+?? $F(x,y)=(\cos y,\;\sin x)$. Find the arrows at $(0,0)$, $\left(\frac{\pi}{2},0\right)$ and $(0,\pi)$. In which direction does each one point?
+=> $(1,0)$ to the right. $(1,1)$ up to the right. $(-1,0)$ to the left.
+
+## Step 12. Transformations: an idea, not a drawing
+
+The fifth picture has a great strength. It works for any number of inputs and outputs. A function from 100 numbers to 20 numbers flattens 80 directions. You can't see it, but you can imagine it, as if space were pressed onto a line. Its weakness: it is not exact. Nobody reads values from it.
+
+It makes some properties easy to say:
+
+| Property | As a movement |
+| --- | --- |
+| constant function | the whole space collapses to one point |
+| continuous | neighbors stay neighbors |
+| a jump in the function | the space is torn apart |
+| level set | all points that are pressed onto the same spot |
+
+**A small detective question.** $f(x,y)=(x^2+y^2,\;2xy)$. After the movement all points lie in a wedge, to the right, between the lines $b=a$ and $b=-a$. Why?
+
+@fig wedge | Left: a square grid around the origin. Right: the grid after (x² + y², 2xy). Everything lies in a wedge that opens to the right, between the two diagonals.
+
+Call the goal $(a,b)$ with $a=x^2+y^2$ and $b=2xy$. First, $a$ is a sum of squares, so it is never negative. Second, look at $a-b$ and $a+b$:
+
+$$ a-b=x^2-2xy+y^2=(x-y)^2\ge0\qquad a+b=(x+y)^2\ge0
+
+So $b$ is never larger than $a$ and never smaller than $-a$. That is the wedge.
+
+?? $f(x,y)=(x^2,\;x^2+y^2)$. In which part of the plane do all goals lie?
+=> The first part is never negative, and the second part is at least as large as the first. So above the line $b=a$, on the right side of the vertical axis.
 
 ## Summary
 
 | Task | Do this |
 | --- | --- |
 | choose a picture | count inputs and outputs |
+| make a contour map | equal steps in height, set equal to $c$, find the shape, write the numbers |
 | circle around $(a,b)$, radius $r$ | $(a+r\cos t,\;b+r\sin t)$ |
 | two movements at once | add the two vectors |
 | push of $p$ per loop | add $\frac{p}{2\pi}t$ |
 | graph as a surface | $(x,\,y,\,g(x,y))$ |
 | flat piece | $P+u\vec a+v\vec b$ |
+| read a vector field | one part at a time, first the sign |
 | never forget | the range of the parameters |
 
 ## Check yourself
@@ -160,43 +370,58 @@ To sketch a field, read each component like a small function.
 3. What are the level surfaces of $f(x,y,z)=x+y+z$?
 => Parallel planes, $x+y+z=c$.
 
-4. $f(x,y)=e^{-(x^2+y^2)}$. Find $f(0,0)$ and $f(1,1)$ as a decimal number.
-=> 1 and $e^{-2}\approx0.14$.
+4. $f(x,y)=3e^{-(x^2+y^2)/2}$. Find $f(0,0)$ and $f(1,1)$ as a decimal number.
+=> 3 and $3e^{-1}\approx1.10$.
 
-5. Parametrize the circle with radius 5 around $(-1,2)$.
+5. Where on that bell are all points with the output 1? Give the distance from the origin.
+=> $3e^{-d^2/2}=1$, so $d^2=2\ln3$ and $d\approx1.48$. A circle.
+
+6. Find the contour lines of $f(x,y)=x^2+y^2-6y$ for the heights 0 and 7.
+=> $x^2+(y-3)^2=c+9$. Circles around $(0,3)$ with radius 3 and 4.
+
+7. Parametrize the circle with radius 5 around $(-1,2)$.
 => $(-1+5\cos t,\;2+5\sin t)$, $0\le t\le2\pi$.
 
-6. Parametrize the lower half of the circle with radius 3 around the origin.
+8. Parametrize the lower half of the circle with radius 3 around the origin.
 => $(3\cos t,3\sin t)$, $\pi\le t\le2\pi$. It runs from $(-3,0)$ to $(3,0)$.
 
-7. A loopy curve like in Step 3, but pushed 1 unit to the right for each loop, six loops. Give the formula and the range.
-=> $\left(\cos t+\frac{t}{2\pi},\;\sin t\right)$, $0\le t\le12\pi$.
+9. A loopy curve like in Step 7, but pushed 2 units to the right for each loop, five loops, start at $(0,0)$. Give the formula and the range.
+=> $\left(\cos t-1+\frac{t}{\pi},\;\sin t\right)$, $0\le t\le10\pi$.
 
-8. A helix with radius 2 climbs 3 units per turn. Parametrize it.
+10. A helix with radius 2 climbs 3 units per turn. Parametrize it.
 => $\left(2\cos t,\;2\sin t,\;\frac{3}{2\pi}t\right)$.
 
-9. Parametrize the graph $z=x^2-y$ as a surface.
+11. Walk on the floor along $(t,\,2t)$, and above you is the surface $z=x^2+y$. Give the path on the surface. How high is it at $t=3$?
+=> $(t,\;2t,\;t^2+2t)$. At $t=3$ the height is $9+6=15$.
+
+12. Parametrize the graph $z=x^2-y$ as a surface.
 => $(x,\;y,\;x^2-y)$ with parameters $x$ and $y$.
 
-10. Parametrize a pipe with radius 1 around the $x$-axis, from $x=0$ to $x=4$.
+13. Parametrize a pipe with radius 1 around the $x$-axis, from $x=0$ to $x=4$.
 => $(v,\;\cos u,\;\sin u)$, $0\le u\le2\pi$, $0\le v\le4$. Now the circle uses $y$ and $z$.
 
-11. On the doughnut of Step 5, which point belongs to $t=\frac{\pi}{2}$, $u=\frac{\pi}{2}$?
-=> $\cos t=0$, $\sin t=1$, $\cos u=0$, $\sin u=1$: $(0,3,1)$. On top of the tube, over the $y$-axis.
+14. On the doughnut of Step 10, which point belongs to $t=\frac{\pi}{2}$, $u=\frac{\pi}{2}$?
+=> $\cos t=0$, $\sin t=1$, $\cos u=0$, $\sin u=1$: $(0,5,2)$. On top of the tube, over the $y$-axis.
 
-12. $F(x,y)=(\sin x+\sin y,\;\sin x-\sin y)$. Find the arrow at $\left(\pi,\frac{\pi}{2}\right)$.
-=> $(0+1,\,0-1)=(1,-1)$, down to the right.
+15. $F(x,y)=(x\cos y,\;0)$. Find the arrows at $(2,0)$, $(2,\pi)$ and $(-1,0)$.
+=> $(2,0)$, $(-2,0)$ and $(-1,0)$.
 
-13. A map shows rings. You can't read the numbers. What do you know, and what not?
+16. A vector field shows two arrows, 1 cm and 3 cm long. The short one stands for 4 m/s. What does the long one stand for?
+=> If all arrows are scaled by the same factor, 12 m/s. The ratio counts.
+
+17. A map shows rings. You can't read the numbers. What do you know, and what not?
 => There is a peak or a low point in the middle. Which one, only the numbers can tell.
 
-14. Find the mistake. “The circle with radius 2 around $(3,0)$ is $(2\cos t+3t,\;2\sin t)$.”
+18. Which sentences are true? Choose all. (a) The derivative is always a slope. (b) A constant function squashes everything onto one point. (c) A parametric curve shows its inputs on an axis. (d) Contour maps show only the input space.
+=> (b) and (d).
+
+19. Find the mistake. “The circle with radius 2 around $(3,0)$ is $(2\cos t+3t,\;2\sin t)$.”
 => $3t$ is a steady push, not a shift. Correct: $(3+2\cos t,\;2\sin t)$.
 
-15. A clinical model gives a probability from dose and age. A colleague wants one picture of it for a poster. What do you suggest?
+20. A clinical model gives a probability from dose and age. A colleague wants one picture of it for a poster. What do you suggest?
 => Two in, one out. A contour map (or heat map) with dose and age on the axes and the probabilities on the lines. A 3D graph on paper hides its back side.
 
-16. **Mixed review (unit 1, lesson 2).** Find the unit vector in the direction from the origin to $(3\cos t,3\sin t,0)$.
-=> The length is $3\sqrt{\cos^2t+\sin^2t}=3$. So $(\cos t,\sin t,0)$. This is the vector from Step 5.
+21. **Mixed review (unit 1, lesson 2).** Find the unit vector in the direction from the origin to $(5\cos t,5\sin t,0)$.
+=> The length is $5\sqrt{\cos^2t+\sin^2t}=5$. So $(\cos t,\sin t,0)$. This is the vector from Step 10.
 
-**Ready for the articles?** Read **Parametric functions, one parameter** and **Contour maps** completely, and work out the loopy curve there yourself. If questions 5, 7 and 10 went well, you are ready for unit 2.
+**Ready for the articles?** Read **Parametric functions, one parameter** and **Contour maps** completely, and work out the loopy curve there yourself. If questions 7, 9 and 13 went well, you are ready for unit 2.

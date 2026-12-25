@@ -1187,23 +1187,34 @@
 ],
 "m1-2": [
 "um1l2_dot",
-"um1l2_grid"
+"um1l2_cross",
+"um1l2_grid",
+"um1l2_det"
 ],
 "m1-3": [
+"um1l3_walk",
 "um1l3_slice",
+"um1l3_wave",
 "um1l3_flood"
 ],
 "m1-4": [
 "um1l4_spiral",
+"um1l4_speed",
 "um1l4_torus",
+"um1l4_attach",
 "um1l4_flow"
 ],
 "m1-5": [
 "um1l5_line",
-"um1l5_plane"
+"um1l5_wrap",
+"um1l5_bend",
+"um1l5_plane",
+"um1l5_roll"
 ],
 "m1-6": [
-"um1l6_loopy"
+"um1l6_turn",
+"um1l6_loopy",
+"um1l6_moves"
 ],
 "m2-1": [
 "um2l1_slopes"

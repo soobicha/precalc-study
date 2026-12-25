@@ -1,11 +1,11 @@
 Calculus 3, unit 1, lesson 2 from scratch: the vectors and matrices you need
-This lesson is a toolbox. Khan Academy gives it as seven articles. You know much of it from precalculus, units 6 and 7. Two tools are new: the dot product and the cross product, which are two ways to multiply vectors. You will need the dot product in almost every lesson of units 2 and 3.
+This lesson is a toolbox. Khan Academy gives it as seven articles and no videos. You know a part of it from Precalculus, units 6 and 7. Two tools may be new to you: the dot product and the cross product, two ways to multiply vectors. You will need the dot product in almost every lesson of units 2 and 3.
 
 The one idea behind the whole lesson: **a vector is a list of numbers that you can see as an arrow. A matrix is a machine that moves arrows, and its columns tell you where the basic arrows go.**
 
-**Where you will use this.** The dot product gives the slope in any direction (unit 2). The cross product gives the area of a small tilted piece of a surface (unit 4). In a language model, “how much do these two words have to do with each other?” is a dot product. That is the core of attention.
+**Where you will use this.** The dot product gives the slope in any direction (unit 2). The cross product gives the area of a small tilted piece of a surface (unit 4). The determinant tells how much areas grow when you change coordinates (unit 4, too). In a language model, “how much do these two words have to do with each other?” is a dot product. That is the core of attention.
 
-**A good place to stop.** After Step 4 you have everything about vectors. Matrices can wait for the next day.
+**A good place to stop.** Steps 1 to 7 are about vectors, Steps 8 to 13 about matrices. Take them on two or three different days. Nobody learns a whole toolbox in one evening.
 
 @fig tools | Four small pictures. A vector (4, 2) as an arrow. Two arrows and the angle between them for the dot product. Two arrows in space with a third arrow perpendicular to both for the cross product. A tilted grid for a matrix.
 
@@ -13,243 +13,511 @@ The one idea behind the whole lesson: **a vector is a list of numbers that you c
 
 (a) Add $(3,-1)+(2,5)$.
 
-(b) How long is the vector $(3,4)$?
+(b) How long is the arrow $(3,4)$?
 
 (c) What are $\cos0$, $\cos\frac{\pi}{2}$ and $\cos\pi$?
 
-(d) How many rows and columns does a $2\times3$ matrix have?
+(d) How many rows and how many columns does a $2\times3$ matrix have?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $(5,4)$. Add part by part. See Precalculus lesson 6.5.
-=> (b) $\sqrt{9+16}=5$. See Precalculus lesson 6.3.
-=> (c) 1, 0 and $-1$. The $x$-coordinates at 0°, 90° and 180° on the unit circle. See Precalculus lesson 2.1.
-=> (d) 2 rows and 3 columns. Rows come first. See Precalculus lesson 7.1.
+=> (a) $(5,4)$. Add part by part. See Step 3 and Precalculus lesson 6.5.
+=> (b) $\sqrt{9+16}=5$. See Step 3 and Precalculus lesson 6.3.
+=> (c) 1, 0 and $-1$. They are the $x$-coordinates at 0°, 90° and 180° on the unit circle. See Precalculus lesson 2.1.
+=> (d) 2 rows and 3 columns. Rows come first. See Step 8 and Precalculus lesson 7.1.
 
-## Step 1. Vectors: add, stretch, measure
+## Step 1. Background: what to bring along
 
-A **vector** is a list of numbers. You draw $(4,2)$ as an arrow that goes 4 to the right and 2 up. The arrow may start anywhere. Only its length and its direction count.
+The first article is a packing list. Multivariable calculus is built from two things: calculus with one variable, and vectors with matrices. The second part is this lesson. Here is the first part, with the place where you find each topic in this app.
 
-You will see three ways to write the same vector:
+| Topic | What you will do with it here | Where it is |
+| --- | --- | --- |
+| limits | the exact meaning of “slope at a point” | Calculus 1, unit 1 |
+| derivatives with the power, product, quotient and chain rules | every partial derivative is an ordinary derivative | Calculus 1, units 2 and 3 |
+| what a derivative means | slope, speed, “how much does the output react?” | Calculus 1, units 2 and 4 |
+| critical points and optimization | the highest and lowest points of a surface (unit 3) | Calculus 1, unit 5 |
+| integrals and the Fundamental Theorem | double and triple integrals (unit 4) | Calculus 1, units 6 and 8 |
+| parametric equations and polar coordinates | curves in space, round regions | Calculus 2, unit 5 |
+
+You don't need everything at your fingertips. Units 1 and 2 use the derivative rules. The integrals start only in unit 4. When a guide needs an old rule, it repeats it on the spot.
+
+?? Five small tasks to see where you stand. (1) The derivative of $(3x+1)^4$. (2) The derivative of $xe^x$. (3) The smallest value of $x^2-6x+10$. (4) $\int_0^2 3x^2\,dx$. (5) An antiderivative of $\cos(2x)$.
+=> (1) $12(3x+1)^3$, the chain rule. (2) $e^x+xe^x$, the product rule. (3) The derivative $2x-6$ is 0 at $x=3$, and the value there is 1. (4) $\left[x^3\right]_0^2=8$. (5) $\frac12\sin(2x)$. Three or more right: go on. Fewer: go on too, but keep the table above at hand.
+
+## Step 2. A vector: a list that you can see
+
+A **vector** is a list. Usually it is a list of numbers, such as age, weight and blood pressure of one person: $(54,71,130)$. Later in this course you will even meet a list of instructions, “take the derivative in the direction $x$, take the derivative in the direction $y$”. For now, numbers are enough.
+
+A list of two numbers can be drawn. $(4,2)$ is an arrow that goes 4 to the right and 2 up. Its start is called the **tail**, its end is called the **tip**.
+
+@fig where | Left: the arrow (4, 2) from the origin. Orange lines show 4 to the right and 2 up. Right: the same arrow twice, once from the origin to (4, 2) and once from (−3, 1) to (1, 3).
+
+**The arrow may start anywhere.** On the right side of {where} the second arrow starts at $(-3,1)$ and ends at $(1,3)$. It still goes 4 to the right and 2 up. So it is the same vector $(4,2)$, although no end of it touches the point $(4,2)$. Only the length and the direction count.
+
+**From one point to another.** To get the arrow from $A$ to $B$, subtract: end minus start. From $A=(1,5)$ to $B=(4,3)$:
+
+$$ (4-1,\;3-5)=(3,-2)
+
+You go 3 to the right and 2 down.
+
+**Point or vector?** A point is a place. A vector is a movement. If the arrow starts at the origin, its tip is the point with the same numbers. That is why this course writes both the same way, and why it rarely makes a difference.
+
+**Three ways to write the same vector.** You will meet all three:
 
 $$ \vec v=(1,2,3)=\begin{pmatrix}1\\2\\3\end{pmatrix}=1\,\hat\imath+2\,\hat\jmath+3\,\hat k
 
-$\hat\imath$ (“i hat”) is the arrow of length 1 in the $x$-direction, $(1,0,0)$. $\hat\jmath$ is $(0,1,0)$ and $\hat k$ is $(0,0,1)$. A hat always means: this arrow has length 1. Such an arrow is called a **unit vector**.
-
-| Operation | How | Example |
+| Way | Good for | Where you see it |
 | --- | --- | --- |
-| add | part by part | $(1,2,3)+(4,0,-1)=(5,2,2)$ |
-| multiply by a number | every part | $3\,(1,2,3)=(3,6,9)$ |
-| length (magnitude) | Pythagoras | $\Vert(2,3,6)\Vert=\sqrt{4+9+36}=7$ |
+| a row in parentheses, $(1,2,3)$ | saves space, any number of parts | exercises, this guide |
+| a column, $\begin{pmatrix}1\\2\\3\end{pmatrix}$ | matrices, from Step 8 on | many videos |
+| with hats, $\hat\imath+2\hat\jmath+3\hat k$ | the plane and space only | many videos, physics books |
 
-The double bars $\Vert\vec v\Vert$ mean the length. In space, Pythagoras has three squares under the root.
+$\hat\imath$ is read “i hat”. It is the arrow of length 1 in the $x$-direction, $(1,0,0)$. $\hat\jmath$ is $(0,1,0)$ and $\hat k$ is $(0,0,1)$. A hat always means: this arrow has length 1. Such an arrow is called a **unit vector**. The little arrow on $\vec v$ only says “this letter is a vector”.
 
-**Make a unit vector.** Divide the vector by its length. $(3,4)$ has length 5, so $\left(\frac35,\frac45\right)$ has the same direction and length 1. You will need this step often.
+?? Write $-2\hat\imath+5\hat k$ as a list. And which vector leads from $(2,-1)$ to $(0,4)$?
+=> $(-2,0,5)$. There is no $\hat\jmath$, so the second part is 0. The second answer is $(0-2,\;4-(-1))=(-2,5)$.
 
-?? Find the unit vector in the direction of $(2,3,6)$.
-=> The length is 7, so it is $\left(\frac27,\frac37,\frac67\right)$.
+## Step 3. Add, stretch, measure
 
-## Step 2. The dot product: compute it
+Three operations are enough for almost everything.
 
-The **dot product** multiplies two vectors and gives **one number**. Multiply first with first, second with second, third with third. Then add everything.
+**1. Add: part by part.**
+
+$$ (3,1)+(-1,2)=(3-1,\;1+2)=(2,3)
+
+In the picture you put the tail of the second arrow on the tip of the first. The sum goes from the first tail to the last tip. Think of two walks, one after the other. The order doesn't matter: both ways lead to the same corner.
+
+**2. Multiply by a number: every part.** In this course a plain number is often called a **scalar**, because it scales arrows.
+
+$$ 2\,(1.5,1)=(3,2)\qquad 0.5\,(3,2)=(1.5,1)\qquad -1\,(3,2)=(-3,-2)
+
+Times 2 makes the arrow twice as long. Times 0.5 makes it half as long. Times $-1$ turns it around. The line on which the arrow lies stays the same.
+
+@fig addscale | Left: the arrow (3, 1), then from its tip the arrow (−1, 2), and the sum (2, 3) from the origin. Middle: (1.5, 1) and twice that, (3, 2). Right: (3, 2) and its opposite (−3, −2).
+
+Subtraction is both together: $\vec a-\vec b=\vec a+(-1)\vec b$. The arrow $\vec a-\vec b$ goes from the tip of $\vec b$ to the tip of $\vec a$. It is “end minus start” again.
+
+**3. Measure: the length, or magnitude.** The arrow is the long side of a right triangle, so use Pythagoras. The double bars mean “length of”:
+
+$$ \Vert(5,12)\Vert=\sqrt{5^2+12^2}=\sqrt{169}=13
+
+In space you use Pythagoras twice. For $(2,3,6)$ go first across the floor: $\sqrt{2^2+3^2}=\sqrt{13}$. Then up: $\sqrt{13+6^2}=\sqrt{49}=7$. So there are simply three squares under the root:
+
+$$ \Vert(a,b,c)\Vert=\sqrt{a^2+b^2+c^2}
+
+It goes on like this in every dimension: $\Vert(1,2,2,4)\Vert=\sqrt{1+4+4+16}=5$. Some books write single bars, $|\vec v|$, and some say **norm** instead of length. It means the same.
+
+**The distance between two points** is the length of the arrow between them. From $(1,2,3)$ to $(3,5,9)$ the arrow is $(2,3,6)$, so the distance is 7.
+
+**Make a unit vector.** Divide the vector by its own length. $(3,4)$ has length 5, so $\left(\frac35,\frac45\right)$ has the same direction and length 1. You will need this step again and again in unit 2.
+
+!! The length is not the sum of the parts. | $\Vert(3,4)\Vert$ is 5, not 7. And a minus sign disappears in the square: $\Vert(-3,4)\Vert$ is also 5. A length is never negative.
+
+?? Find the unit vector in the direction of $(-6,8)$. Then compute $2(1,0,-1)+(0,3,2)$.
+=> The length is $\sqrt{36+64}=10$, so the unit vector is $(-0.6,\;0.8)$. The second result is $(2,0,-2)+(0,3,2)=(2,3,0)$.
+
+## Step 4. The dot product: how to compute it
+
+You can add vectors part by part. To multiply two vectors, there are two different products. The first one is easy and used all the time.
+
+The **dot product** takes two vectors and gives **one number**. Multiply first with first, second with second, third with third. Then add everything.
 
 $$ (1,2,3)\cdot(4,5,6)=1\cdot4+2\cdot5+3\cdot6=4+10+18=32
 
-It works in every dimension, as long as both vectors have the same number of parts.
+Why would anybody do that? Take prices $(2,3,5)$ in dollars and amounts $(4,1,2)$. The dot product $8+3+10=21$ is the total on the bill. Whenever you multiply pairs and add up, you compute a dot product.
+
+It works for lists of every length, as long as both have the same number of parts. With hats you do the same. Only equal hats meet:
+
+$$ (3\hat\imath-\hat\jmath+2\hat k)\cdot(2\hat\imath+4\hat\jmath-\hat k)=6-4-2=0
+
+**What you may do with it.** These rules feel natural, because each one is a rule for ordinary numbers used several times.
+
+| Rule | Example with $\vec a=(1,2)$, $\vec b=(3,1)$, $\vec c=(0,4)$ |
+| --- | --- |
+| $\vec a\cdot\vec b=\vec b\cdot\vec a$ | $3+2=5$ both times |
+| $(2\vec a)\cdot\vec b=2(\vec a\cdot\vec b)$ | $(2,4)\cdot(3,1)=10$ |
+| $\vec a\cdot(\vec b+\vec c)=\vec a\cdot\vec b+\vec a\cdot\vec c$ | $(1,2)\cdot(3,5)=13=5+8$ |
+| $\vec a\cdot\vec a=\Vert\vec a\Vert^2$ | $1+4=5$, and the length is $\sqrt5$ |
+
+The last line is worth a second look. **A vector dotted with itself is its length squared.** You will use it in Step 6.
 
 !! The result is a number, not a vector. | $(2,1)\cdot(3,5)$ is $6+5=11$, not $(6,5)$. The adding belongs to it. And $\vec a\cdot\vec b\cdot\vec c$ makes no sense: after the first dot you have a number, and a number has no dot product with a vector.
 
-?? Compute $(3,-1,2)\cdot(2,4,-1)$.
-=> $6-4-2=0$.
+?? Compute $(-2,5)\cdot(4,3)$. Then compute $(1,0,2,-1)\cdot(3,7,1,5)$.
+=> $-8+15=7$. And $3+0+2-5=0$. Four parts are no problem.
 
-## Step 3. The dot product: what it means
+## Step 5. The dot product: what it means
 
-The same number has a second formula:
+The same number has a second formula. It uses the picture instead of the coordinates:
 
 $$ \vec a\cdot\vec b=\Vert\vec a\Vert\,\Vert\vec b\Vert\cos\theta
 
-$\theta$ is the angle between the two arrows. So the dot product says **how much two arrows point the same way**.
+$\theta$ (“theta”) is the angle between the two arrows when both start at the same point. Read it factor by factor. Longer arrows give a bigger product. And the cosine says how well the directions agree. So the dot product says **how much two arrows point the same way**.
+
+Take an arrow of length 2 and one of length 3, and open the angle:
+
+| Angle | $\cos\theta$ | Dot product $6\cos\theta$ | In words |
+| --- | --- | --- | --- |
+| 0° | 1 | 6 | same direction, as large as possible |
+| 60° | 0.5 | 3 | roughly the same direction |
+| 90° | 0 | **0** | perpendicular |
+| 120° | −0.5 | −3 | rather against each other |
+| 180° | −1 | −6 | opposite, as small as possible |
 
 @fig dot | Three pairs of arrows. Small angle: dot product positive. Right angle: dot product zero. Large angle: dot product negative.
 
-| Angle | $\cos\theta$ | Dot product |
-| --- | --- | --- |
-| 0°, same direction | 1 | as large as possible: length times length |
-| less than 90° | positive | positive |
-| exactly 90° | 0 | **zero** |
-| more than 90° | negative | negative |
-| 180°, opposite | $-1$ | as negative as possible |
+The most important line is the middle one: **dot product zero means perpendicular.** In Step 4 you found $(3,-1,2)\cdot(2,4,-1)=0$. So these two arrows in space make a right angle. Nobody could see that from the numbers.
 
-The most important line is the third one: **dot product zero means perpendicular.** In the last quick check you found 0. So those two arrows in space make a right angle, although nobody could see that from the numbers.
+@anim um1l2_dot | **Watch it move: the dot product as the arrow turns.** One arrow lies still, the other one turns around it. | An arrow of length 2 turns around the origin while another one of length 3 stays on the x-axis. The dot product falls from 6 over 0 to −6
 
-**The shadow.** Let $\hat u$ be a unit vector. Then $\vec a\cdot\hat u$ is the length of the shadow that $\vec a$ throws on the line of $\hat u$. That is, how far $\vec a$ goes in that direction.
+**The shadow.** Let the sun shine straight down on the line of $\vec b$. Then $\vec a$ throws a shadow on that line. A small angle gives a long shadow, an angle near 90° gives a short one, and at 90° the shadow is a single point. The length of the shadow is $\Vert\vec a\Vert\cos\theta$. So the dot product is **the shadow of $\vec a$ times the length of $\vec b$**. If $\hat u$ is a unit vector, that second factor is 1, and $\vec a\cdot\hat u$ is just the shadow: how far $\vec a$ goes in the direction of $\hat u$.
 
 @fig shadow | The vector a = (3, 4) and the horizontal unit vector. A dashed line falls from the tip of a onto the axis. The shadow has length 3.
 
-**Find an angle.** Solve the formula for the cosine. For $\vec a=(1,0)$ and $\vec b=(1,1)$:
+**The sign from a picture alone.** You often need only the sign. Hold a corner of a sheet of paper between the arrows. Smaller than the corner: positive. Exactly the corner: zero. Larger: negative. The lengths play no role for the sign.
 
-$$ \cos\theta=\frac{\vec a\cdot\vec b}{\Vert\vec a\Vert\,\Vert\vec b\Vert}=\frac{1}{1\cdot\sqrt2}\quad\Rightarrow\quad\theta=\frac{\pi}{4}
+**Find an angle.** Solve the formula for the cosine. For $\vec a=(2,0)$ and $\vec b=(3,3)$:
 
-In machine learning this fraction has its own name, **cosine similarity**. It is close to 1 when two texts have a similar meaning.
+$$ \cos\theta=\frac{\vec a\cdot\vec b}{\Vert\vec a\Vert\,\Vert\vec b\Vert}=\frac{6}{2\cdot\sqrt{18}}=\frac{1}{\sqrt2}\quad\Rightarrow\quad\theta=\frac{\pi}{4}
 
-@anim um1l2_dot | **Watch it move: the dot product as the arrow turns.** | An arrow of length 2 turns around the origin while another one of length 3 stays on the x-axis. The dot product falls from 6 over 0 to −6
+That is 45°, as the picture says. In machine learning this fraction has its own name, **cosine similarity**. Texts are stored as long lists of numbers, and the fraction is close to 1 when two lists point in nearly the same direction.
 
 ?? $\vec a=(2,k)$ and $\vec b=(3,-1)$ are perpendicular. Find $k$.
 => $6-k=0$, so $k=6$.
 
-## Step 4. The cross product: an arrow perpendicular to both
+?? One arrow points to the upper left, at 150°. The other one points to the right, at 10°. Is the dot product positive, negative or zero?
+=> The angle between them is 140°. That is more than 90°, so it is negative.
 
-The **cross product** exists only in space. It takes two vectors and gives a **new vector**:
+## Step 6. Why do the two formulas agree?
 
-$$ \vec a\times\vec b=\begin{pmatrix}a_2b_3-a_3b_2\\a_3b_1-a_1b_3\\a_1b_2-a_2b_1\end{pmatrix}
+One formula multiplies coordinates. The other one uses an angle. Why do they always give the same number? You may skip this step on the first reading. But the reason is short, and it uses only the law of cosines from Precalculus.
 
-It has two properties, and they matter more than the formula:
+@fig why | A triangle. Two sides are the arrows a = (2, 1) and b = (1, 3) from the origin. The third side is the arrow b minus a from the tip of a to the tip of b. The angle at the origin is theta.
 
-- It is **perpendicular** to $\vec a$ and to $\vec b$.
-- Its **length** is $\Vert\vec a\Vert\,\Vert\vec b\Vert\sin\theta$. That is the **area of the parallelogram** between the two arrows.
+The third side of the triangle is the arrow $\vec b-\vec a$. The **law of cosines** gives its length from the two other sides and the angle:
+
+$$ \Vert\vec b-\vec a\Vert^2=\Vert\vec a\Vert^2+\Vert\vec b\Vert^2-2\,\Vert\vec a\Vert\,\Vert\vec b\Vert\cos\theta
+
+Now compute the same length with coordinates. A length squared is the vector dotted with itself, and you may multiply out:
+
+$$ (\vec b-\vec a)\cdot(\vec b-\vec a)=\Vert\vec b\Vert^2-2\,\vec a\cdot\vec b+\Vert\vec a\Vert^2
+
+Compare the two right sides. $\Vert\vec a\Vert^2$ and $\Vert\vec b\Vert^2$ stand on both. So the rest must agree too: $\vec a\cdot\vec b=\Vert\vec a\Vert\,\Vert\vec b\Vert\cos\theta$. Nothing in this argument needs the plane. It works in every dimension.
+
+Test it with the numbers of {why}. $\vec a=(2,1)$ and $\vec b=(1,3)$ have $\vec a\cdot\vec b=5$, $\Vert\vec a\Vert^2=5$ and $\Vert\vec b\Vert^2=10$. The third side is $(-1,2)$ with length squared 5. And indeed $5=5+10-2\cdot5$.
+
+?? Find the angle in this triangle at the origin.
+=> $\cos\theta=\dfrac{5}{\sqrt5\,\sqrt{10}}=\dfrac{5}{\sqrt{50}}=\dfrac{1}{\sqrt2}$, so $\theta=45°$.
+
+## Step 7. The cross product: an arrow perpendicular to both
+
+The second product gives an arrow. The **cross product** $\vec a\times\vec b$ (“a cross b”) takes two vectors in space and returns a **new vector**. Two properties matter more than its formula.
+
+- **Direction:** it is perpendicular to $\vec a$ and perpendicular to $\vec b$.
+- **Length:** it is $\Vert\vec a\Vert\,\Vert\vec b\Vert\sin\theta$. That is the **area of the parallelogram** with the sides $\vec a$ and $\vec b$.
 
 @fig cross | Two arrows a and b in space span a parallelogram. A third arrow stands perpendicular on it. Its length is the area of the parallelogram.
 
-There are two perpendicular directions, one on each side. The **right-hand rule** chooses: index finger along $\vec a$, middle finger along $\vec b$, then your thumb shows $\vec a\times\vec b$. If you swap the two vectors, the result turns around: $\vec b\times\vec a=-\,\vec a\times\vec b$.
+Why the area? A parallelogram has the area base times height. The base is $\Vert\vec a\Vert$. The height is $\Vert\vec b\Vert\sin\theta$. At 90° the sine is 1, and the area is largest. When both arrows point the same way, the parallelogram is flat, the area is 0, and the cross product is the zero vector.
+
+**Why only in space?** In the plane, no arrow is perpendicular to two different directions. You would have to leave the sheet. In four dimensions there would be too many perpendicular arrows to choose from. Only in space is there exactly one line perpendicular to both.
+
+**Which of the two directions?** On that line an arrow can go up or down. The **right-hand rule** decides. Point the index finger of your right hand along $\vec a$ and the middle finger along $\vec b$. Your thumb shows $\vec a\times\vec b$. It is only an agreement, but everybody keeps it. If you swap the vectors, the thumb points the other way: $\vec b\times\vec a=-\,\vec a\times\vec b$.
+
+@anim um1l2_cross | **Watch it move: area and arrow belong together.** The arrow b swings toward a and past it. | The arrow a of length 2 lies still on the floor, the arrow b of length 1.5 turns from 90 degrees to 30, 0 and −60 degrees. The parallelogram gets flat, the vertical arrow shrinks from 3 to 1.5 to 0 and then points down
+
+**The formula.** Here it is once:
+
+$$ \vec a\times\vec b=\begin{pmatrix}a_2b_3-a_3b_2\\a_3b_1-a_1b_3\\a_1b_2-a_2b_1\end{pmatrix}
+
+Each line leaves out its own number. The first line has only the numbers 2 and 3. In Step 12 you get a trick, so that you don't have to memorize this.
 
 **Example.** $\vec a=(1,2,0)$ and $\vec b=(3,1,2)$:
 
 $$ \vec a\times\vec b=\begin{pmatrix}2\cdot2-0\cdot1\\0\cdot3-1\cdot2\\1\cdot1-2\cdot3\end{pmatrix}=\begin{pmatrix}4\\-2\\-5\end{pmatrix}
 
-**Always test it with the dot product.** $(1,2,0)\cdot(4,-2,-5)=4-4+0=0$ and $(3,1,2)\cdot(4,-2,-5)=12-2-10=0$. Both are zero, so the arrow is perpendicular to both. This test takes ten seconds and finds almost every slip.
+**Always test it with the dot product.** $(1,2,0)\cdot(4,-2,-5)=4-4+0=0$ and $(3,1,2)\cdot(4,-2,-5)=12-2-10=0$. Both are zero, so the arrow is perpendicular to both, as it must be. This test takes ten seconds and finds almost every slip. The area of the parallelogram is $\sqrt{16+4+25}=\sqrt{45}\approx6.7$.
 
 | | Dot product | Cross product |
 | --- | --- | --- |
 | gives | a number | a vector |
 | works in | every dimension | only space |
 | uses | $\cos\theta$ | $\sin\theta$ |
+| measures | how much the arrows agree | how far they point apart |
 | is zero when | perpendicular | parallel |
 
-?? What is $\hat\imath\times\hat\jmath$? Think of the right-hand rule, or use the formula.
-=> $\hat k=(0,0,1)$. It stands perpendicular on the $xy$-plane, and the parallelogram is a square of area 1.
+?? What is $\hat\imath\times\hat\jmath$? Think of the right-hand rule, or use the formula. And $\hat\jmath\times\hat\imath$?
+=> $\hat k=(0,0,1)$. It stands perpendicular on the $xy$-plane, and the parallelogram is a square of area 1. Swapped, it is $-\hat k$.
 
-## Step 5. A matrix moves the plane
+## Step 8. Matrices: tables that you can calculate with
 
-A **matrix** is a table of numbers. Its size is rows times columns. How a $2\times2$ matrix moves the plane, you can read off its columns:
+A **matrix** is a table of numbers in brackets. Its size is **rows times columns**. Matrices get capital letters, their entries small ones. The two little numbers of an entry say first the row, then the column.
+
+$$ A=\begin{pmatrix}2&0&-1\\5&3&4\end{pmatrix}\qquad a_{1,3}=-1\qquad a_{2,1}=5
+
+$A$ is a $2\times3$ matrix. If the number of rows equals the number of columns, the matrix is **square**. The entries don't have to be numbers. In unit 2 you will write derivatives into such a table.
+
+**The transpose** $A^T$ turns rows into columns:
+
+$$ A^T=\begin{pmatrix}2&5\\0&3\\-1&4\end{pmatrix}
+
+The entry in row 1, column 3 is now in row 3, column 1. A $2\times3$ matrix becomes $3\times2$.
+
+**A vector is a thin matrix.** Written as a column it is $3\times1$, written as a row it is $1\times3$. Transposing changes one into the other. In matrix products, vectors stand as columns.
+
+**Add and stretch** as with vectors, entry by entry. For adding, both matrices need the same size.
+
+$$ \begin{pmatrix}1&4\\-2&0\end{pmatrix}+\begin{pmatrix}3&-1\\5&2\end{pmatrix}=\begin{pmatrix}4&3\\3&2\end{pmatrix}\qquad3\begin{pmatrix}1&4\\-2&0\end{pmatrix}=\begin{pmatrix}3&12\\-6&0\end{pmatrix}
+
+**Multiplying is different.** You do not multiply entry by entry. Each entry of the product is a dot product: **a row of the left matrix dot a column of the right matrix.**
+
+@fig product | The product of two 2 by 2 matrices. Row 1 of the left matrix and column 1 of the right matrix are marked. Their dot product 2 times 4 plus 1 times 5 is 13, the entry in row 1, column 1 of the result.
+
+$$ \begin{pmatrix}2&1\\-1&3\end{pmatrix}\begin{pmatrix}4&0\\5&-2\end{pmatrix}=\begin{pmatrix}2\cdot4+1\cdot5&2\cdot0+1\cdot(-2)\\-1\cdot4+3\cdot5&-1\cdot0+3\cdot(-2)\end{pmatrix}=\begin{pmatrix}13&-2\\11&-6\end{pmatrix}
+
+A dot product needs two lists of the same length. So the left matrix must have **as many columns as the right one has rows**. Write the sizes side by side. The two inner numbers must agree, and the two outer numbers are the size of the result.
+
+| Left | Right | Fits? | Size of the product |
+| --- | --- | --- | --- |
+| $2\times3$ | $3\times2$ | yes, 3 = 3 | $2\times2$ |
+| $3\times2$ | $2\times3$ | yes, 2 = 2 | $3\times3$ |
+| $2\times3$ | $2\times3$ | no, 3 ≠ 2 | none |
+| $1\times3$ | $3\times1$ | yes, 3 = 3 | $1\times1$, a single number |
+
+The last line is the dot product in new clothes: a row times a column.
+
+?? $M$ is $4\times2$ and $N$ is $2\times5$. Which of $MN$ and $NM$ exists, and what is its size?
+=> $MN$ exists, the inner numbers are 2 and 2. Its size is $4\times5$. For $NM$ the inner numbers would be 5 and 4, so it doesn't exist.
+
+## Step 9. A matrix moves the plane
+
+Why this strange rule for multiplying? Because a matrix is more than a table. A $2\times2$ matrix **moves the whole plane**. And you can read off how, if you look at its columns.
 
 $$ A=\begin{pmatrix}2&-1\\1&1\end{pmatrix}\qquad\hat\imath\to\begin{pmatrix}2\\1\end{pmatrix}\qquad\hat\jmath\to\begin{pmatrix}-1\\1\end{pmatrix}
 
-**First column: where $\hat\imath$ lands. Second column: where $\hat\jmath$ lands.** The rest of the grid follows. Lines stay straight, parallel and evenly spaced, and the origin stays where it is.
+**First column: where $\hat\imath$ lands. Second column: where $\hat\jmath$ lands.** The rest of the grid follows. The lines stay straight, parallel and evenly spaced, and the origin stays where it is. Such a movement is called a **linear transformation**. Lesson 1.5 shows movements that bend the lines.
 
-@anim um1l2_grid | **Watch it move: a matrix moves the grid.** | The square grid with the arrows (1, 0) and (0, 1). The matrix with columns (2, 1) and (−1, 1) moves the grid, and the point (1, 2) rides along to (0, 3)
+@anim um1l2_grid | **Watch it move: a matrix moves the grid.** The point rides along with the grid. | The square grid with the arrows (1, 0) and (0, 1). The matrix with columns (2, 1) and (−1, 1) moves the grid, and the point (1, 2) rides along to (0, 3)
 
-**Where does any other vector land?** $(1,2)$ is one $\hat\imath$ plus two $\hat\jmath$. After the move it is still one of the new $\hat\imath$ plus two of the new $\hat\jmath$:
+Three simple movements are good to know by sight:
+
+@fig moves | Three grids. A stretch with columns (2, 0) and (0, 0.5): wide and flat. A quarter turn with columns (0, 1) and (−1, 0). A shear with columns (1, 0) and (1, 1): the squares lean to the right.
+
+| Matrix | Columns | Movement |
+| --- | --- | --- |
+| $\begin{pmatrix}2&0\\0&0.5\end{pmatrix}$ | $(2,0)$ and $(0,0.5)$ | stretch: twice as wide, half as high |
+| $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ | $(0,1)$ and $(-1,0)$ | quarter turn to the left |
+| $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ | $(1,0)$ and $(1,1)$ | shear: the squares lean, their base stays |
+
+**In space** it is the same with three columns. The third column says where $\hat k$ lands.
+
+!! Read columns, not rows. | The first **row** of $A$ is $(2,-1)$. That is not where $\hat\imath$ goes. The first row collects the two $x$-coordinates. $\hat\imath$ lands on the first **column**, $(2,1)$.
+
+?? A picture shows $\hat\imath$ after the movement as the arrow $(1,-1)$ and $\hat\jmath$ as the arrow $(1,2)$. Write down the matrix.
+=> $\begin{pmatrix}1&1\\-1&2\end{pmatrix}$. The two arrows are the columns.
+
+## Step 10. Where does any arrow land?
+
+You know where $\hat\imath$ and $\hat\jmath$ go. That is enough for every other vector. Take $(1,2)$. It is one $\hat\imath$ plus two $\hat\jmath$. **After the movement it is still one of the new $\hat\imath$ plus two of the new $\hat\jmath$.** In symbols:
+
+$$ A\begin{pmatrix}1\\2\end{pmatrix}=A(1\hat\imath+2\hat\jmath)=1\,A\hat\imath+2\,A\hat\jmath
+
+Put in the two columns:
 
 $$ A\begin{pmatrix}1\\2\end{pmatrix}=1\begin{pmatrix}2\\1\end{pmatrix}+2\begin{pmatrix}-1\\1\end{pmatrix}=\begin{pmatrix}0\\3\end{pmatrix}
 
-You get the same with rows: **each row dot the vector.** First row: $(2,-1)\cdot(1,2)=0$. Second row: $(1,1)\cdot(1,2)=3$.
+You get the same with the rule of Step 8, **each row dot the vector**: $(2,-1)\cdot(1,2)=0$ and $(1,1)\cdot(1,2)=3$. Columns explain it, rows are quicker by hand.
 
-**Two matrices.** $AB$ means: first $B$, then $A$. You read it from right to left, like $f(g(x))$. Each entry is a row of $A$ dot a column of $B$:
+**Two movements in a row.** $AB$ means: first $B$, then $A$. You read it from right to left, like $f(g(x))$. Let $B$ stretch the $x$-direction to double, and let $A$ be the quarter turn:
 
-$$ \begin{pmatrix}2&-1\\1&1\end{pmatrix}\begin{pmatrix}1&3\\0&2\end{pmatrix}=\begin{pmatrix}2&4\\1&5\end{pmatrix}
+$$ A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\qquad B=\begin{pmatrix}2&0\\0&1\end{pmatrix}
 
-**The transpose** $A^T$ swaps rows and columns. A $2\times3$ matrix becomes $3\times2$.
+Follow the two basic arrows. $B$ sends $\hat\imath$ to $(2,0)$, and then the quarter turn sends that to $(0,2)$. $B$ leaves $\hat\jmath$ at $(0,1)$, and the turn sends it to $(-1,0)$. So the columns of $AB$ are $(0,2)$ and $(-1,0)$:
 
-!! Matrix products do not commute. | $AB$ and $BA$ are usually different, just as $f(g(x))$ and $g(f(x))$ are. And $A$ needs as many columns as $B$ has rows.
+$$ AB=\begin{pmatrix}0&-1\\2&0\end{pmatrix}
 
-?? $M=\begin{pmatrix}0&2\\1&-1\end{pmatrix}$. Where does $(3,1)$ land?
-=> $\begin{pmatrix}0\cdot3+2\cdot1\\1\cdot3-1\cdot1\end{pmatrix}=\begin{pmatrix}2\\2\end{pmatrix}$.
+@fig two | Three grids in a row. The start with the arrows (1, 0) and (0, 1). After the stretch B the arrows are (2, 0) and (0, 1). After the quarter turn A the arrows are (0, 2) and (−1, 0).
 
-## Step 6. The determinant: how much area grows
+Now you can see where “row dot column” comes from. Column 1 of $AB$ is $A$ applied to column 1 of $B$. And applying $A$ means: each row of $A$ dot that column. For all $2\times2$ matrices at once:
 
-The small square with the sides $\hat\imath$ and $\hat\jmath$ has area 1. A matrix turns it into a parallelogram. The **determinant** is the area of that parallelogram. So it is the factor by which every area grows.
+$$ \begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}e&f\\g&h\end{pmatrix}=\begin{pmatrix}ae+bg&af+bh\\ce+dg&cf+dh\end{pmatrix}
 
-$$ \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc
+!! The order matters. | In the other order, first the turn and then the stretch, you get $BA=\begin{pmatrix}0&-2\\1&0\end{pmatrix}$. That is another movement. Matrix products do not commute, just as $f(g(x))$ and $g(f(x))$ are different.
 
-For the matrix of Step 5: $\det\begin{pmatrix}2&-1\\1&1\end{pmatrix}=2\cdot1-(-1)\cdot1=3$. Every area becomes three times as large.
+?? $M=\begin{pmatrix}0&3\\1&-2\end{pmatrix}$. Say in words where $(2,1)$ lands, then compute it.
+=> Two times the place where $\hat\imath$ lands, plus the place where $\hat\jmath$ lands: $2\begin{pmatrix}0\\1\end{pmatrix}+\begin{pmatrix}3\\-2\end{pmatrix}=\begin{pmatrix}3\\0\end{pmatrix}$.
+
+## Step 11. The determinant: how much areas grow
+
+The small square with the sides $\hat\imath$ and $\hat\jmath$ has area 1. A matrix turns it into a parallelogram. The **determinant** is the area of that parallelogram, with a sign. Because all little squares of the grid change in the same way, it is the factor for **every** area.
+
+$$ \det\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc
+
+There are two ways to write it: the word det, or straight bars instead of brackets. For the matrix of Step 9: $2\cdot1-(-1)\cdot1=3$. Every area becomes three times as large.
 
 @fig det | Three grids. Determinant 3: the unit square becomes a larger parallelogram. Determinant 0: the square is squashed to a line. Determinant −1: the square is flipped over like a mirror image.
 
-| Determinant | What happens to areas |
+| Determinant | What happens |
 | --- | --- |
-| larger than 1 | they grow |
-| between 0 and 1 | they shrink |
-| 0 | everything is squashed onto a line |
-| negative | the plane is flipped, and areas change by the factor without the minus |
+| larger than 1 | areas grow |
+| exactly 1 | areas stay the same, for example in a turn or a shear |
+| between 0 and 1 | areas shrink |
+| 0 | everything is squashed onto a line: the columns point in the same or opposite directions |
+| negative | the plane is flipped over, and areas change by the factor without the minus |
 
-**Three by three.** Go along the top row. For each number, cover its row and its column, take the $2\times2$ determinant of what is left, and multiply. The signs are $+,-,+$.
+**What does “flipped” mean?** At the start, you turn left to get from $\hat\imath$ to $\hat\jmath$. After a flip, you turn right. People say that the **orientation** has changed. You can't get from one to the other without passing through a flat moment, and there the determinant is 0.
 
-$$ \det\begin{pmatrix}2&1&3\\0&4&1\\1&2&1\end{pmatrix}=2(4-2)-1(0-1)+3(0-4)=4+1-12=-7
+@anim um1l2_det | **Watch it move: the determinant goes through zero.** The green arrow sinks, and the area follows. | The red arrow (2, 0) stays. The green arrow moves from (0, 1.5) to (1, 1.5), (1.5, 0.75), (1.5, 0) and (1.5, −0.75). The area goes 3, 3, 1.5, 0, −1.5
 
-The factor $4-2$ comes from $4\cdot1-1\cdot2$. In space the determinant tells how much **volume** grows.
+**Why $ad-bc$?** Two easy cases first. If $b=c=0$, the square becomes a rectangle, $a$ wide and $d$ high, so the area is $ad$. If only one of them is not 0, the rectangle leans, but base and height stay, and so does the area. In general, draw a box around the parallelogram and take away the corners:
 
-**The trick for the cross product.** You don't have to learn the formula of Step 4 by heart. Write $\hat\imath,\hat\jmath,\hat k$ in the top row and the two vectors below, and go through the same recipe:
+@fig adbc | A box 5 wide and 4 high. Inside, the parallelogram with the sides (4, 1) and (1, 3). Around it four triangles and two small rectangles in the corners. Box 20 minus corners 9 is 11.
 
-$$ \vec a\times\vec b=\det\begin{pmatrix}\hat\imath&\hat\jmath&\hat k\\1&2&0\\3&1&2\end{pmatrix}=\hat\imath(4-0)-\hat\jmath(2-0)+\hat k(1-6)=(4,-2,-5)
+In {adbc} the columns are $(4,1)$ and $(1,3)$. The box is $5\cdot4=20$. The corner pieces are $4\cdot1$ (two triangles), $1\cdot3$ (two triangles) and two rectangles of $1\cdot1$, together 9. What is left is 11. And $ad-bc=4\cdot3-1\cdot1=11$.
 
-It is the same result as before.
+**Only square matrices** have a determinant. A $2\times3$ matrix takes vectors from space into the plane. There is no area before and after to compare.
 
-!! The middle term has a minus. | It is the slip that everybody makes at least once. The dot product test from Step 4 finds it.
+?? Compute $\det\begin{pmatrix}3&1\\4&-2\end{pmatrix}$. What does the sign say?
+=> $3\cdot(-2)-1\cdot4=-10$. Areas become ten times as large, and the plane is flipped over.
 
-?? Compute $\det\begin{pmatrix}3&-1\\-2&3\end{pmatrix}$.
-=> $9-(-1)(-2)=9-2=7$.
+## Step 12. Three by three, and the trick for the cross product
+
+In space, a $3\times3$ matrix turns the unit cube into a slanted box. Its determinant is the **volume** of that box, again with a sign. You compute it with three small determinants. Go along the top row:
+
+$$ \det\begin{pmatrix}2&1&3\\0&4&1\\1&2&1\end{pmatrix}
+
+@fig anchor | The same 3 by 3 matrix three times. Each time one number of the top row is marked, its row and column are covered, and the 2 by 2 matrix that is left is framed. The signs are plus, minus, plus.
+
+1st number: 2. Cover its row and its column. What is left is $\begin{pmatrix}4&1\\2&1\end{pmatrix}$ with determinant $4-2=2$. That gives $+2\cdot2=4$.
+
+2nd number: 1. What is left is $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ with determinant $0-1=-1$. The middle sign is a **minus**: $-1\cdot(-1)=1$.
+
+3rd number: 3. What is left is $\begin{pmatrix}0&4\\1&2\end{pmatrix}$ with determinant $0-4=-4$. That gives $+3\cdot(-4)=-12$.
+
+$$ 4+1-12=-7
+
+The signs follow a checkerboard. It starts with a plus in the upper left corner:
+
+$$ \begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}
+
+You could also go along another row. The second row, with the signs $-,+,-$, gives $-0+4(2-3)-1(4-1)=-4-3=-7$, the same. So choose the row with the most zeros. Learn the way, not the long formula.
+
+**The trick for the cross product.** Write $\hat\imath,\hat\jmath,\hat k$ in the top row and the two vectors below. Then go through the same recipe:
+
+$$ \begin{vmatrix}\hat\imath&\hat\jmath&\hat k\\1&2&0\\3&1&2\end{vmatrix}=\hat\imath\,(4-0)-\hat\jmath\,(2-0)+\hat k\,(1-6)=(4,-2,-5)
+
+It is the result of Step 7. Strictly speaking, arrows have no place among the numbers of a determinant. But the trick always works, and most people remember it more easily than the formula.
+
+!! The middle term has a minus. | Everybody forgets it at least once. The dot product test from Step 7 finds the slip: the result must be perpendicular to both vectors.
+
+?? Compute $\det\begin{pmatrix}1&0&2\\3&1&0\\2&4&1\end{pmatrix}$.
+=> $1\,(1-0)-0+2\,(12-2)=1+20=21$.
+
+## Step 13. All tools on one problem
+
+A triangle in space has the corners $P=(1,0,2)$, $Q=(3,1,2)$ and $R=(1,2,4)$. Find its angle at $P$, its area, and an arrow perpendicular to it. Exactly this comes back in unit 4, where surfaces are cut into small triangles.
+
+**The sides as vectors.** End minus start: $\vec a=Q-P=(2,1,0)$ and $\vec b=R-P=(0,2,2)$.
+
+**The angle: dot product.** $\vec a\cdot\vec b=0+2+0=2$. The lengths are $\sqrt5$ and $\sqrt8$.
+
+$$ \cos\theta=\frac{2}{\sqrt5\,\sqrt8}=\frac{2}{\sqrt{40}}\approx0.316\quad\Rightarrow\quad\theta\approx71.6°
+
+**The perpendicular arrow: cross product.**
+
+$$ \begin{vmatrix}\hat\imath&\hat\jmath&\hat k\\2&1&0\\0&2&2\end{vmatrix}=\hat\imath\,(2-0)-\hat\jmath\,(4-0)+\hat k\,(4-0)=(2,-4,4)
+
+Test: $(2,1,0)\cdot(2,-4,4)=4-4=0$ and $(0,2,2)\cdot(2,-4,4)=-8+8=0$. Good.
+
+**The area.** The length of the cross product is $\sqrt{4+16+16}=6$. That is the parallelogram. The triangle is half of it: **3**.
+
+**Which tool when?** This table sorts the questions you will meet:
+
+| The question says … | Take |
+| --- | --- |
+| how long, how far | length: squares, add, root |
+| only the direction, “per unit” | divide by the length |
+| angle, perpendicular, how much in this direction | dot product |
+| perpendicular **to both**, area in space | cross product |
+| where does it move | matrix times vector |
+| by which factor does an area or volume change | determinant |
+
+?? Are the points $(0,0,0)$, $(1,2,3)$ and $(2,4,6)$ corners of a real triangle? Answer without calculating a length.
+=> No. $(2,4,6)$ is $2(1,2,3)$, so both arrows lie on one line. Their cross product is the zero vector, and the area is 0.
 
 ## Summary
 
 | Tool | Result | Remember |
 | --- | --- | --- |
-| $\vec a\cdot\vec b$ | a number | multiply part by part, add. Zero means perpendicular |
-| $\vec a\cdot\hat u$ | a number | how far $\vec a$ goes in the direction $\hat u$ |
-| $\vec a\times\vec b$ | a vector | perpendicular to both, length = area |
+| $\Vert\vec v\Vert$ | a number | Pythagoras, any number of squares |
+| $\vec v/\Vert\vec v\Vert$ | a unit vector | same direction, length 1 |
+| $\vec a\cdot\vec b$ | a number | multiply part by part, add. Also $\Vert\vec a\Vert\,\Vert\vec b\Vert\cos\theta$. Zero means perpendicular |
+| $\vec a\cdot\hat u$ | a number | the shadow of $\vec a$ in the direction $\hat u$ |
+| $\vec a\times\vec b$ | a vector | perpendicular to both, length = area of the parallelogram |
 | $A\vec v$ | a vector | each row dot $\vec v$ |
 | columns of $A$ | vectors | where $\hat\imath$ and $\hat\jmath$ land |
-| $\det A$ | a number | factor for areas or volumes |
+| $AB$ | a matrix | first $B$, then $A$. Row dot column |
+| $\det A$ | a number | factor for areas or volumes, negative when flipped |
 
 ## Check yourself
 
-1. $\vec a=(2,-1,3)$, $\vec b=(1,4,0)$. Find $\vec a+\vec b$ and $2\vec a$.
-=> $(3,3,3)$ and $(4,-2,6)$.
+1. $\vec a=(2,-1,3)$, $\vec b=(1,4,0)$. Find $\vec a+\vec b$, $2\vec a$ and $\vec a-\vec b$.
+=> $(3,3,3)$, $(4,-2,6)$ and $(1,-5,3)$.
 
-2. Find the length of $(1,-2,2)$ and the unit vector in its direction.
+2. An arrow starts at $(2,1)$ and ends at $(-1,5)$. Which vector is it, and how long is it?
+=> $(-3,4)$, length 5.
+
+3. Find the length of $(1,-2,2)$ and the unit vector in its direction.
 => $\sqrt{1+4+4}=3$ and $\left(\frac13,-\frac23,\frac23\right)$.
 
-3. Compute $(5,-2)\cdot(3,4)$.
+4. $\vec v$ has length 4. How long are $3\vec v$ and $-\frac12\vec v$? Which of them points the other way?
+=> 12 and 2. The second one points the other way.
+
+5. Compute $(5,-2)\cdot(3,4)$.
 => $15-8=7$.
 
-4. Are $(2,-3,1)$ and $(4,2,-2)$ perpendicular?
+6. Are $(2,-3,1)$ and $(4,2,-2)$ perpendicular?
 => $8-6-2=0$. Yes.
 
-5. Find the angle between $(1,1)$ and $(0,3)$.
+7. Find the angle between $(1,1)$ and $(0,3)$.
 => $\cos\theta=\frac{3}{\sqrt2\cdot3}=\frac{1}{\sqrt2}$, so $\theta=\frac{\pi}{4}$ (45°).
 
-6. $\Vert\vec a\Vert=4$, $\Vert\vec b\Vert=5$ and the angle is 120°. Find $\vec a\cdot\vec b$.
-=> $\cos120°=-\frac12$, so $20\cdot(-\frac12)=-10$.
+8. $\Vert\vec a\Vert=4$, $\Vert\vec b\Vert=5$ and the angle is 120°. Find $\vec a\cdot\vec b$ and $\Vert\vec a\times\vec b\Vert$.
+=> $20\cos120°=-10$. And $20\sin120°=20\cdot\frac{\sqrt3}{2}=10\sqrt3\approx17.3$.
 
-7. Compute $(3,0,2)\times(1,4,1)$, and test the result with one dot product.
+9. Compute $(3,0,2)\times(1,4,1)$, and test the result with one dot product.
 => $(0\cdot1-2\cdot4,\;2\cdot1-3\cdot1,\;3\cdot4-0\cdot1)=(-8,-1,12)$. Test: $(3,0,2)\cdot(-8,-1,12)=-24+24=0$.
 
-8. What is the area of the parallelogram between $(2,0,0)$ and $(0,3,0)$?
-=> The cross product is $(0,0,6)$, so the area is 6.
-
-9. What is $\vec a\times\vec a$?
+10. What is $\vec a\times\vec a$, and why?
 => $(0,0,0)$. The parallelogram is flat, so its area is 0.
 
-10. $B=\begin{pmatrix}3&1\\0&-2\end{pmatrix}$. Where do $\hat\imath$, $\hat\jmath$ and $(2,1)$ land?
+11. $A=\begin{pmatrix}1&4&0\\-2&3&6\end{pmatrix}$. What is its size, what is $a_{2,1}$, and what is the first row of $A^T$?
+=> $2\times3$. $a_{2,1}=-2$. The first row of $A^T$ is the first column of $A$: $(1,-2)$.
+
+12. $B=\begin{pmatrix}3&1\\0&-2\end{pmatrix}$. Where do $\hat\imath$, $\hat\jmath$ and $(2,1)$ land?
 => $\hat\imath\to(3,0)$, $\hat\jmath\to(1,-2)$, and $(2,1)\to2(3,0)+(1,-2)=(7,-2)$.
 
-11. Compute $\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}3&0\\1&4\end{pmatrix}$.
+13. Compute $\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}3&0\\1&4\end{pmatrix}$.
 => $\begin{pmatrix}5&8\\1&4\end{pmatrix}$.
 
-12. By which factor does $B$ from question 10 change areas? Is the plane flipped?
+14. By which factor does $B$ from question 12 change areas? Is the plane flipped?
 => $\det B=3\cdot(-2)-1\cdot0=-6$. Areas grow by the factor 6, and the plane is flipped.
 
-13. Compute $\det\begin{pmatrix}1&0&2\\3&1&0\\2&4&1\end{pmatrix}$.
-=> $1(1-0)-0+2(12-2)=1+20=21$.
+15. Compute $\det\begin{pmatrix}2&0&1\\1&3&-1\\4&1&2\end{pmatrix}$.
+=> $2\,(6+1)-0+1\,(1-12)=14-11=3$.
 
-14. Choose all that are numbers, not vectors. (a) $\vec a\cdot\vec b$. (b) $\vec a\times\vec b$. (c) $\Vert\vec a\Vert$. (d) $A\vec v$. (e) $\det A$.
-=> (a), (c) and (e).
+16. Choose all that are numbers, not vectors. (a) $\vec a\cdot\vec b$. (b) $\vec a\times\vec b$. (c) $\Vert\vec a\Vert$. (d) $A\vec v$. (e) $\det A$. (f) $(\vec a\times\vec b)\cdot\vec c$.
+=> (a), (c), (e) and (f). In (f) the cross product gives a vector, and its dot product with $\vec c$ is a number.
 
-15. Find the mistake. “$(1,2)\cdot(3,4)=(3,8)$.”
+17. Find the mistake. “$(1,2)\cdot(3,4)=(3,8)$.”
 => The two products must be added: $3+8=11$. A dot product is a number.
 
-16. Two words are stored as $(2,1,0)$ and $(4,2,0)$. Find their cosine similarity. What does it say?
-=> $\frac{8+2}{\sqrt5\cdot\sqrt{20}}=\frac{10}{10}=1$. Same direction, so as similar as possible. Length plays no role.
+18. Find the mistake. “The matrix $\begin{pmatrix}1&5\\2&3\end{pmatrix}$ sends $\hat\imath$ to $(1,5)$.”
+=> $(1,5)$ is the first row. $\hat\imath$ lands on the first column, $(1,2)$.
 
-17. **Mixed review (Precalculus, unit 2, lesson 2).** For which angles between 0 and $\pi$ is $\cos\theta$ negative? What does that say about dot products?
+19. Two words are stored as $(2,1,0)$ and $(4,2,0)$. Find their cosine similarity. What does it say?
+=> $\frac{8+2}{\sqrt5\cdot\sqrt{20}}=\frac{10}{10}=1$. Same direction, so as similar as possible. The length plays no role.
+
+20. **Mixed review (Precalculus, unit 2, lesson 2).** For which angles between 0 and $\pi$ is $\cos\theta$ negative? What does that say about dot products?
 => Between $\frac{\pi}{2}$ and $\pi$. If two arrows make more than a right angle, their dot product is negative.
 
-**Ready for the articles?** Read **Dot products**, **Cross products** and **Determinants** first. The other four you can skim if questions 1, 10 and 11 went well.
+**Ready for the articles?** Read **Dot products**, **Cross products** and **Determinants** first. If questions 2, 12 and 13 went well, you can skim **Vectors and notation**, **Matrices, intro** and **Visualizing matrices**. Their small tasks are the same kind as the ones here, with other numbers.
