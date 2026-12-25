@@ -17,7 +17,7 @@ def D(f,df,v=x): eq(sp.diff(f,v),df)
 def I(f,lo,hi,val,v=x): 
     got=sp.integrate(f,(v,lo,hi)); _c(abs(complex(sp.N(got-val)))<1e-9,'integral',f,'is',got,'not',val)
 def A(f,F,v=x): eq(sp.diff(F,v),f)
-def root(f,*rs,v=x): _c(sorted(map(sp.N,sp.solveset(f,v,sp.S.Reals)))==sorted(map(sp.N,rs)) or all(abs(sp.N(f.subs(v,q)))<1e-9 for q in rs),'roots',sp.solveset(f,v,sp.S.Reals),rs)
+def root(f,*rs,v=x): _c(all(abs(sp.N(f.subs(v,q)))<1e-9 for q in rs) or sorted(map(sp.N,sp.solveset(f,v,sp.S.Reals)))==sorted(map(sp.N,rs)),'roots',f,rs)  # putting the numbers in comes first: solving can take minutes
 def S(f,pts,signs,v=x):
     """the signs of f at the test points: S(f,[-1,2],'+-')"""
     got=''.join('+' if q>0 else '-' if q<0 else '0' for q in (float(sp.N(sp.sympify(f).subs(v,p))) for p in pts)); _c(got==signs,'signs',f,'are',got,'not',signs)

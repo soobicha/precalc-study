@@ -17,7 +17,113 @@ P4 Mean value theorem review = S6 midpoint of a parabola; S2 formula, slope at o
 @c5-2
 read: every word, 2026-12-25
 V1 Introducing the extreme value theorem = S2 continuous on a closed interval, absolute maximum and minimum; S2 smallest and largest value inside or at the ends, constant function; S3 not continuous, hole, 4.9 and 4.99; S3 open interval, the end is not allowed
-V2 Introducing critical points = S1 relative and absolute maximum and minimum; S4 slope 0 on a rounded top, no derivative on the tip; S5 critical point, 0 or undefined; S6 not every critical point is an extremum, level and rising
+V2 Introducing critical points = S1 relative and absolute maximum and minimum; S4 slope 0 on a rounded top, no derivative on the tip; S5 critical point, 0 or undefined; S6 not every critical point is an extremum, level and
 V3 Finding critical points = S8 product rule and chain rule with e; S8 factor out, never 0; S7 where is it 0, where is it undefined
-P1 Find critical points = S9 root, numerator; S10 quotient, not in the domain; S16 defined everywhere or a forbidden place
+P1 Find critical points = S9 root, numerator; S10 quotient, not in the; S16 defined everywhere or a forbidden place
 # # added: table of four intervals, why a sloped place can't be an extremum in numbers, tangent line search, logarithm, sine and cosine, critical points read from a graph, check with small numbers, dose and training that stops, five problems from start to finish, five practice problems
+
+@c5-3
+read: every word, 2026-12-25
+V1 Finding decreasing interval given the function = S5 level at 0 and decreasing, heights left and right; S3 a product is negative if the factors have different signs, two cases, one is empty; S2 factor, the places where the sign can change; S6 even power is negative
+V2 Finding increasing interval given the derivative = S7 only the is given, quotient; S7 numerator is a square, denominator decides; S2 test one number from each interval; S4 two of the answer
+P1 Increasing and decreasing intervals = S2 test numbers; S5 in one piece; S4 the entire domain; S13 five problems
+P2 Increasing and decreasing intervals review = S14 and a; S14 top or bottom decides
+# # added: why the sign decides (mean value theorem), three ways to find signs, even and odd powers, gap against missing derivative, logarithm and cosine, reading from the graph of f', check with heights, epidemic and training, five problems from start to finish, five practice problems
+
+@c5-4
+read: every word, 2026-12-25
+V1 Introducing minimum and maximum points = S1 small open interval, relative and absolute; S1 between c h and c h, all x; S1 local, value and place
+V2 Finding relative extrema (first derivative test) = S2 before and after, positive to; S3 the doesn't exist at the tip; S2 no of sign, neither
+V3 Working an example: finding relative extrema = S4 factor, candidates, one test number per interval; S4 relative maximum up to down; S4 positive for small x
+V4 Analyzing mistakes when finding extrema (example 1) = S8 not tested, up and up; S8 step 1 is right, step 3 is the mistake
+V5 Analyzing mistakes when finding extrema (example 2) = S8 undefined, missing candidates, test numbers lie beyond them; S6 three critical points
+P1 Finding relative extrema (first derivative test) = S7 quotient, sign in interval, a gap; S8 point doesn't exist; S8 candidate missing, test number too far away; S9 only the is given, count
+P2 Relative minima and maxima = S5 product, factor; S15 maximum or minimum, a place or a number of points
+P3 Relative minima and maxima review = S4 put the number into the right function, height; S15 no change at 0, minimum
+# # added: window definition with an animation, why the test is right, crossing and touching on the graph of f', exponential, logarithm and sine examples, check with neighbors, best threshold for a medical test, five problems from start to finish, five practice problems
+
+@c5-5
+read: every word, 2026-12-25
+V1 Finding absolute extrema on a closed interval = S1 left end, right end, inside; S1 rounded hilltop and sharp tip; S4 cross out, critical point outside; S5 without a calculator, logarithm, estimate
+V2 Analyzing absolute minima and maxima (entire domain) = S8 whole domain, no end points; S8 one critical point, sign changes there, absolute minimum; S8 down and up forever; S9 no absolute maximum, far ends
+P1 Absolute minima and maxima (closed intervals) = S2 table of heights, value or place; S14 closed interval; S13 both absolute extrema
+P2 Absolute minima and maxima (entire domain) = S3 sign chart with the ends, before and after; S9 polynomial, both ends; S8 walk from far left to far right
+P3 Absolute minima and maxima review = S14 the far ends, no maximum value; S13 minimum an; S9 several critical points
+# # added: level lines from above and below, sharp tip inside, cosine example, four cases for the far ends, open and half-open intervals, check with extra heights, dose with a limit, search range for a setting, five problems from start to finish, five practice problems
+
+@c5-6
+read: every word, 2026-12-25
+V1 Introducing concavity = S4 three graphs, the function, its derivative and its second derivative; S1 slope increasing, slope decreasing, concave up and down; S3 second derivative positive, cup; S12 level place in a cap is a maximum, in a cup a minimum; S4 hilltop, valley, going from + to -
+V2 Analyzing concavity (graphical) = S5 up and flatter, signs of the and; S6 direction and bend in two passes, interval
+V3 Introducing inflection points = S7 the concavity changes, second derivative changes its sign; S7 the slope has an extremum there
+V4 Analyzing inflection points (graphical) = S9 count, cap and cup, three changes; S9 ruler as a tangent line, turning direction
+P1 Concavity intro = S6 choice longer or shorter than a piece; S16 select all intervals
+P2 Inflection points intro = S10 labeled points, every letter; S16 falls, flatter and steeper; S8 level is no
+# # added: above or below the tangent line, string test, four kinds of inflection points, vertical tangent, concavity from a table, S-curve of an epidemic, midpoint check, five problems from start to finish, five practice problems
+
+@c5-7
+read: every word, 2026-12-25
+V1 Analyzing concavity (algebraic) = S2 two derivatives, factor, one test number per interval; S2 why one test number is enough, continuous and never 0; S2 concave down in two places, concave up between
+V2 Analyzing inflection points (algebraic) = S4 only a candidate, a square is never negative; S1 candidate, inflection point is an extremum of the derivative
+V3 Exploring mistakes when finding inflection points: second derivative undefined = S5 undefined, cube root, candidate; S7 only half of the candidates, undefined at 0; S5 sign for every x on that side
+V4 Exploring mistakes when finding inflection points: not checking candidates = S7 only a candidate, positive on both sides; S4 even power is the trap, test both sides
+P1 Analyzing the second derivative to find inflection points = S7 four mistakes, wrong floor, extremum; S4 candidates 0 and 3, only at 3; S1 four lines, sign chart; S7 does the point exist
+P2 Analyze concavity = S2 polynomial, intervals; S6 simple quotient, the gap, sign of the top
+P3 Find inflection points = S16 choose all, two points; S16 none; S15 fourth power, only one
+P4 Concavity review = S16 concave down only; S6 where is the quotient concave up or down; S12 concave up everywhere, single cup
+P5 Inflection points review = S10 graph of a derivative, count the hilltops and valleys; S3 the points, numbers; S9 logarithm
+# # added: slope at the inflection point, clinic with four wrong solutions, logarithm, sine plus cosine, missing numbers, convex loss, dose-response curve, checks with three heights and three slopes, five problems from start to finish, five practice problems
+
+@c5-8
+read: every word, 2026-12-25
+V1 Applying the second derivative test = S1 level, cup, relative minimum, cap, relative maximum; S3 inconclusive, not enough information; S2 height, slope, bend, one sentence with both reasons
+P1 Second derivative test = S15 minimum point, maximum point; S15 not enough information; S2 the height is not needed
+# # added: the graph of the derivative crossing 0, comparison of the two tests, sine example, cup everywhere, size of the second derivative, standard error from a log-likelihood, Newton step, table of facts, estimate of the bend from three heights, five problems from start to finish, five practice problems
+
+@c5-9
+read: every word, 2026-12-25
+V1 Sketching a curve with calculus: polynomial = S2 polynomial, neither a maximum nor a minimum; S3 maximum, minimum or neither, second derivative test; S3 bend, one table, inflection point; S3 level inflection point; S4 points, slope, draw the pieces; S5 second polynomial, mirror image; S2 both ends, absolute minimum
+V2 Sketching a curve with calculus: logarithm = S6 logarithm, chain rule, quotient rule; S7 minimum, cup in the middle, caps outside; S7 zero that doesn't count, no change of sign; S6 only the top decides, positive bottom; S13 computer, window; S5 even powers, left and right the same; S7 heights; S8 both sides of a candidate; S6 only critical point, nowhere undefined
+V3 Analyzing a function with its derivative = S10 parabola, zeros, above and below the axis; S10 maximum and minimum from the crossing; S10 heights, sketch; S14 heights fit the directions
+# # added: plan with six questions, symmetry, quotient with asymptote, gap with vertical asymptote, curve from a list of facts, concentration of a drug, misleading window, checking a sketch, five problems from start to finish, five short tasks
+
+@c5-10
+read: every word, 2026-12-25
+V1 Establishing a calculus-based justification for a function increasing = S4 increasing, calculus, derivative is positive; S6 four students, comments, name the function; S3 derivative increasing and still negative
+V2 Justifying a function's features using the first derivative = S5 crosses from below to above, change of sign; S5 the change of sign is the reason, not the zero; S4 decreasing, derivative is negative; S3 positive and decreasing
+V3 Identifying inflection points from graphs of function and derivatives = S7 watch the tangent line, the bend changes; S7 look for a turning point, valley; S7 crossing, a touch is not enough
+V4 Justifying a function's features using the second derivative: inflection point = S8 changes its sign, crosses; S8 increasing isn't enough; S6 name the function, three parts
+V5 Justifying a function's features using the second derivative: maximum point = S9 read the height, cap means maximum; S9 choices about the shape; S9 same shape, other height
+V6 Connecting f, f', and f'' graphically = S10 hilltop or a valley, zero; S11 window shows only a part, more turning points; S11 sketch the derivative yourself
+V7 Connecting f, f', and f'' graphically (another example) = S12 gap, signs do the work; S12 falls on the left, falls on the right, size of the slope
+P1 Justification using first derivative = S2 above and below the axis, up, down, up; S5 maximum and minimum, crossing; S4 no calculus; S6 below the axis, what is
+P2 Justification using first derivative = S4 increasing, decreasing, reason; S16 hilltop, highest point nearby; S5 lowest point nearby, minimum; S4 with an interval, the same part
+P3 Justification using second derivative = S1 dictionary, concave up, increasing, positive; S8 which function is drawn; S9 cup, minimum and maximum; S8 inflection point, crosses the axis
+P4 Justification using second derivative = S16 concave down, shape of a cap; S16 inflection point, changes its concavity; S9 one number is enough, maximum
+P5 Connecting f, f', and f'' graphically = S10 three graphs without names, sign; S11 work in this order, turning points; S16 zeros, hilltop and valley
+# # added: four kinds of derivative, pattern of a good sentence, dashboard with three charts, three quick tests, counterexample test, five problems from start to finish, six practice problems
+
+@c5-11
+read: every word, 2026-12-25
+V1 Applying optimization: sum of squares = S3 sum of their squares, product; S3 put it in, x to the fourth; S3 second derivative, minima; S3 trying numbers, never sure
+V2 Applying optimization: box volume (Part 1) = S4 sheet of cardboard, square cut out of each corner, fold; S4 height, bottom has lost x on both sides; S4 interval, volume at both ends is 0; S4 table, graphing calculator, near 5
+V3 Applying optimization: box volume (Part 2) = S5 multiply out, derivative, factor; S5 quadratic formula, only the first one is possible; S5 second derivative, cap, maximum
+V4 Applying optimization: profit = S7 thousands, revenue minus cost; S7 minus belongs to the whole cost, parentheses; S7 formula, two positive zeros; S7 smallest and maximum
+V5 Applying optimization: cost of materials = S8 open container, volume, price of the bottom and the sides; S8 bottom wide, four sides, two sizes; S8 constraint for the height, one; S8 what does it cost
+V6 Applying optimization: area of triangle & square (Part 1) = S10 wire, two pieces, length x and the rest; S10 triangle with three equal sides, Pythagoras, area; S10 total area
+V7 Applying optimization: area of triangle & square (Part 2) = S11 chain rule, inner derivative; S11 cup, minimum; S11 triangle, number of the cut
+V8 Optimization problem: extreme normaline to y=x² = S15 normal line, perpendicular to the tangent line; S15 second point turns around, extreme; S15 objective is a place; S16 slope of the normal line; S16 equation of the normal line; S16 set both equal, one side; S16 two solutions, one is known; S16 of q, maximum; S16 put it into the equation, check
+V9 Analyzing motion problems: finding the maximum acceleration = S14 acceleration, derivative of the velocity; S14 parabola opens downward, highest point; S14 one step further, set to 0
+P1 Optimization = S20 letter treated like a number; S13 vertical distance, top minus bottom; S12 closest point, square of the distance; S12 two closest points, choose all; S9 open box with a square bottom, surface
+# # added: sorting objective and constraint, fences, box with a lid, largest area at an end, closest point at an end, rectangle under a parabola, testing in groups, checks, five problems from start to finish, five practice problems
+
+@c5-12
+read: every word, 2026-12-25
+V1 Determining horizontal tangent to implicit curve = S4 rough drawing, two horizontal tangents; S4 top is 0, bottom not 0; S4 put it into the curve, two points; S4 above the axis, equation of a horizontal line
+P1 Tangents to graphs of implicit relations = S5 vertical, both letters, equation of the tangent; S7 products, each factor a case; S10 find the error, three steps, product rule; S10 missing points, solution is correct; S14 horizontal, point or equation
+# # added: why the constant disappears, both parts 0 (a loop), no such point, checks with small numbers, confidence ellipse and frame, five problems from start to finish, five practice problems
+
+@c5-13
+read: every word, 2026-12-25
+P1 Analyze functions (calculator-active) = S4 decreases, below the axis; S5 relative minimum, touches, no change of sign; S7 absolute value, concave up, rises; S8 count the crossings, inflection points; S10 what is given, what is asked; S14 on which interval, choices
+# # added: what the machine does when it finds a zero, zero and intersection, f itself given, rounding, an outbreak, five problems from start to finish, five practice problems
