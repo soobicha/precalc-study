@@ -84,3 +84,21 @@ read: every word, 2026-12-25
 V1 Parametrizing a surface, part 1 = S1 surface needs two letters; S2 torus skin doughnut; S2 circle turned around axis; S2 cut circle tube radius center distance; S2 above flat ring; S3 around the tube around the axis; S3 hold one letter constant straight line circle; S3 outer rim top hole bottom; S3 scaffold; S3 field quarter patch square; S3 slip three pi over four
 V2 Determining a position vector-valued function for a parametrization of two parameters = S5 three functions; S5 right triangle hypotenuse opposite; S5 height no point gets higher; S5 distance axis center further; S5 cosine negative nearer; S6 second right triangle; S6 sine cosine changed places; S6 test points; S6 position bounds; S1 position vector origin tip; S4 edges count twice
 V3 Partial derivatives of vector-valued functions = S8 hold constant push; S8 limit difference; S8 component ordinary partial derivative one number; S8 exchange the letters; S9 strict mathematicians; S9 $dy=2\,dx$ twice; S9 arrow between two neighbors on the surface; S9 other letter
+
+@m4-11
+read: every word, 2026-12-25
+V1 Introduction to the surface integral = S2 edges sheet edges surface; S2 step both directions new position minus old position; S3 parallelogram flat rectangles under a curve; S3 area length cross product perpendicular; S3 numbers take out; S3 double integral over the flat region; S1 only the name of the surface, not sum; S10 value multiply each tiny area; S10 replace components
+P1 Find area elements = S4 sphere outward; S5 cylinder height inward; S5 plane perpendicular multiple; Q1 sphere; Q3 cylinder; Q4 plane
+V2 Example of calculating a surface integral part 1 = S6 tube radius center axis; S6 torus ring from lesson; S1 tiny piece $d\sigma$; S6 both angles run; S6 $\vec r_s=(-a\sin s\cos t$
+V3 Example of calculating a surface integral part 2 = S3 scheme cross out column row checkerboard minus; S6 cross product component pull out; S6 third component helped; S6 terrible
+V4 Example of calculating a surface integral part 3 = S6 length under the root; S6 integral both angles; S6 $4\pi^2ab$ circumference middle line
+P2 Surface integrals to find surface area = S7 linear constant factor bounds; S7 letter bounds inside; S8 friendly sine cosine; S8 letter stays factor integrate; S8 root right bounds; Q5 sheet; Q7 factor
+V5 Surface integral example, part 1 = S9 side height circle radius; S9 above circle angle; S9 latitude half a turn; S9 longitude equator
+V6 Surface integral example part 2 = S9 $dS=\cos t\,ds\,dt$; S3 scheme minus; S11 factor; S9 measured equator factor; S4 pull out common
+V7 Surface integral example part 3: The home stretch = S9 bars cosine never negative; S11 function from the address; S11 splits single; S11 cosine split off $\cos t\,(1-\sin^2t)$; S11 accident volume ball
+V8 Surface integral ex2 part 1 = S12 equation solve letter; S12 metal denser mass; S12 sheet shadow parabola
+V9 Surface integral ex2 part 2 = S12 cross product length; S12 depends integral left; S12 factor square $4u^2+5$
+V10 Surface integral ex3 part 1 = S13 three floor side lid; S13 floor zeros; S13 unit circle height free; S13 upper bound no number
+V11 Surface integral ex3 part 2 = S13 inner variable; S13 order first the variable whose bound; S13 three parts $2\cos^2\theta$
+V12 Surface integral ex3 part 3 = S14 disk polar radius points inside; S14 letter position vector $\vec p$; S14 cross product length bars never negative; S14 second component; S14 height from the plane
+V13 Surface integral ex3 part 4 = S14 integral $4-2r\cos\theta$; S14 together

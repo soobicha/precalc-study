@@ -62,11 +62,11 @@ go: O S1 S2 S3 S4* V1 S5 S6 V2 S7 / S8 S9 V3 S10 S11 S12 S13* C
 slip: b ends in the middle of the tube, not at the hole. And all of b + a cos s is turned, not only b.
 done: you write down the ring with b = 5 and a = 2, find both arrows, and say why a patch at the outer rim is larger than one at the hole.
 @m4-11
-can: calculate the area element of a surface | find a surface area | integrate a function over a surface
-need: m4-10: normal vector of a surface
-go: O S1 V1 S2 P1 S3 P2 / S4 V2 V3* V4* S5 V5 V6* V7* / S6 V8 V9 V10* V11* V12* V13* C
-slip: First the cross product, then its length. The length comes with a square root.
-done: you find the area of a plane piece over the unit square and check it with a drawing.
+can: find the arrow and the factor of a sphere, a cylinder and a plane | find the area of a surface | integrate a function over a sphere, a graph and a body with several sides | see when symmetry saves you the integral
+need: m4-10: address of a surface and its two arrows | m1-2: cross product | m4-9: spherical coordinates | m4-6: polar coordinates
+go: O S1 S2 S3 V1 S4 S5 P1 S6 V2 V3 V4 S7 S8 P2 / S9 S10 S11 V5 V6 V7 S12 V8 V9 S13 V10 V11 S14 V12 V13 S15 S16* C
+slip: First the cross product, then its length. Square each component before you add, and take the area of the sheet, not of the shadow.
+done: you find the area of the cone z = r up to the height 1 with an address and two arrows, and you get the root of 2 times pi.
 @m4-12
 can: go the five steps of a surface integral | use the shortcut for graphs | check the size of the result
 need: m4-11: area element
