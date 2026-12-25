@@ -1,0 +1,9338 @@
+{
+"1-1": [
+[
+"video",
+"Intro to composing functions",
+656
+],
+[
+"article",
+"Intro to composing functions",
+656
+],
+[
+"article",
+"Composing functions",
+691
+],
+[
+"video",
+"Evaluating composite functions",
+685
+],
+[
+"exercise",
+"Evaluate composite functions",
+0
+],
+[
+"video",
+"Evaluating composite functions: using tables",
+698
+],
+[
+"video",
+"Evaluating composite functions: using graphs",
+507
+],
+[
+"exercise",
+"Evaluate composite functions: graphs & tables",
+0
+],
+[
+"video",
+"Finding composite functions",
+502
+],
+[
+"exercise",
+"Find composite functions",
+0
+],
+[
+"video",
+"Evaluating composite functions (advanced)",
+678
+]
+],
+"1-2": [
+[
+"video",
+"Modeling with composite functions",
+1179
+],
+[
+"video",
+"Modeling with composite functions: skydiving",
+520
+],
+[
+"video",
+"Meaningfully composing functions",
+678
+],
+[
+"exercise",
+"Model with composite functions",
+0
+]
+],
+"1-3": [
+[
+"video",
+"Determining if a function is invertible",
+698
+],
+[
+"article",
+"Intro to invertible functions",
+399
+],
+[
+"exercise",
+"Determine if a function is invertible",
+0
+],
+[
+"video",
+"Restricting domains of functions to make them invertible",
+1058
+],
+[
+"exercise",
+"Restrict domains of functions to make them invertible",
+0
+]
+],
+"1-4": [
+[
+"video",
+"Reading inverse values from a graph",
+730
+],
+[
+"video",
+"Reading inverse values from a table",
+379
+],
+[
+"exercise",
+"Inverse functions: graphs and tables",
+0
+]
+],
+"1-5": [
+[
+"video",
+"Verifying inverse functions from tables",
+772
+],
+[
+"video",
+"Using specific values to test for inverses",
+616
+],
+[
+"video",
+"Verifying inverse functions by composition",
+493
+],
+[
+"video",
+"Verifying inverse functions by composition: not inverse",
+699
+],
+[
+"article",
+"Verifying inverse functions by composition",
+493
+],
+[
+"exercise",
+"Verify inverse functions",
+0
+],
+[
+"article",
+"Composite and inverse functions: FAQ",
+330
+]
+],
+"2-1": [
+[
+"video",
+"Cosine, sine and tangent of π/6 and π/3",
+1657
+],
+[
+"video",
+"Trig values of π/4",
+1411
+],
+[
+"exercise",
+"Trig values of π/6, π/4, and π/3",
+0
+]
+],
+"2-2": [
+[
+"video",
+"Sine & cosine identities: symmetry",
+1266
+],
+[
+"video",
+"Tangent identities: symmetry",
+1089
+],
+[
+"video",
+"Sine & cosine identities: periodicity",
+1092
+],
+[
+"video",
+"Tangent identities: periodicity",
+695
+],
+[
+"exercise",
+"Trig identities from reflections and rotations",
+0
+],
+[
+"exercise",
+"Trig values of special angles",
+0
+]
+],
+"2-3": [
+[
+"video",
+"Intro to arcsine",
+1740
+],
+[
+"video",
+"Intro to arctangent",
+1757
+],
+[
+"video",
+"Intro to arccosine",
+2311
+],
+[
+"exercise",
+"Evaluate inverse trig functions",
+0
+],
+[
+"video",
+"Restricting domains of functions to make them invertible",
+1058
+],
+[
+"video",
+"Domain & range of inverse tangent function",
+1567
+],
+[
+"video",
+"Using inverse trig functions with a calculator",
+649
+],
+[
+"article",
+"Inverse trigonometric functions review",
+184
+]
+],
+"2-4": [
+[
+"video",
+"Solving for a side with the law of sines",
+956
+],
+[
+"video",
+"Solving for an angle with the law of sines",
+911
+],
+[
+"exercise",
+"Solve triangles using the law of sines",
+0
+],
+[
+"video",
+"Proof of the law of sines",
+1030
+]
+],
+"2-5": [
+[
+"video",
+"Solving for a side with the law of cosines",
+720
+],
+[
+"video",
+"Solving for an angle with the law of cosines",
+949
+],
+[
+"exercise",
+"Solve triangles using the law of cosines",
+0
+],
+[
+"video",
+"Proof of the law of cosines",
+1416
+]
+],
+"2-6": [
+[
+"video",
+"Trig word problem: stars",
+832
+],
+[
+"exercise",
+"General triangle word problems",
+0
+],
+[
+"article",
+"Laws of sines and cosines review",
+430
+]
+],
+"2-7": [
+[
+"video",
+"Solving sinusoidal equations of the form sin(x)=d",
+1108
+],
+[
+"video",
+"Cosine equation algebraic solution set",
+1036
+],
+[
+"video",
+"Cosine equation solution set in an interval",
+942
+],
+[
+"video",
+"Sine equation algebraic solution set",
+964
+],
+[
+"video",
+"Solving cos(θ)=1 and cos(θ)=-1",
+979
+],
+[
+"exercise",
+"Solve sinusoidal equations (basic)",
+0
+],
+[
+"exercise",
+"Solve sinusoidal equations",
+0
+]
+],
+"2-8": [
+[
+"video",
+"Interpreting solutions of trigonometric equations",
+625
+],
+[
+"exercise",
+"Interpret solutions of trigonometric equations in context",
+0
+],
+[
+"video",
+"Trig word problem: solving for temperature",
+1259
+],
+[
+"exercise",
+"Sinusoidal models word problems",
+0
+],
+[
+"article",
+"Trigonometric equations review",
+223
+]
+],
+"2-9": [
+[
+"video",
+"Trig angle addition identities",
+1856
+],
+[
+"video",
+"Using the cosine angle addition identity",
+798
+],
+[
+"video",
+"Using the cosine double-angle identity",
+498
+],
+[
+"exercise",
+"Use the trig angle addition identities",
+0
+],
+[
+"video",
+"Proof of the sine angle addition identity",
+1238
+],
+[
+"video",
+"Proof of the cosine angle addition identity",
+957
+],
+[
+"video",
+"Proof of the tangent angle sum and difference identities",
+1127
+]
+],
+"2-10": [
+[
+"video",
+"Finding trig values using angle addition identities",
+1456
+],
+[
+"video",
+"Using the tangent angle addition identity",
+1120
+],
+[
+"exercise",
+"Find trig values using angle addition identities",
+0
+],
+[
+"video",
+"Using trig angle addition identities: finding side lengths",
+750
+],
+[
+"video",
+"Using trig angle addition identities: manipulating expressions",
+846
+],
+[
+"video",
+"Using trigonometric identities",
+441
+],
+[
+"article",
+"Trig identity reference",
+145
+],
+[
+"article",
+"Trigonometry: FAQ",
+480
+]
+],
+"3-1": [
+[
+"video",
+"Plotting numbers on the complex plane",
+206
+],
+[
+"article",
+"The complex plane",
+412
+],
+[
+"exercise",
+"Plot numbers on the complex plane",
+0
+],
+[
+"exercise",
+"Graphically add & subtract complex numbers",
+0
+]
+],
+"3-2": [
+[
+"video",
+"Distance & midpoint of complex numbers",
+992
+],
+[
+"exercise",
+"Distance of complex numbers",
+0
+],
+[
+"exercise",
+"Midpoint of complex numbers",
+0
+]
+],
+"3-3": [
+[
+"video",
+"Intro to complex number conjugates",
+1317
+],
+[
+"video",
+"Complex number conjugates",
+0
+],
+[
+"exercise",
+"Complex number conjugates",
+0
+],
+[
+"video",
+"Dividing complex numbers",
+790
+],
+[
+"exercise",
+"Divide complex numbers",
+0
+],
+[
+"article",
+"Dividing complex numbers review",
+191
+]
+],
+"3-4": [
+[
+"video",
+"Complex numbers & sum of squares factorization",
+637
+],
+[
+"video",
+"Factoring sum of squares",
+376
+],
+[
+"video",
+"Factoring polynomials using complex numbers",
+528
+],
+[
+"exercise",
+"Factor polynomials: complex numbers",
+0
+]
+],
+"3-5": [
+[
+"video",
+"Absolute value of complex numbers",
+570
+],
+[
+"video",
+"Complex numbers with the same modulus (absolute value)",
+488
+],
+[
+"exercise",
+"Modulus (absolute value) of complex numbers",
+0
+],
+[
+"video",
+"Absolute value & angle of complex numbers",
+2003
+],
+[
+"exercise",
+"Angle of complex numbers",
+0
+],
+[
+"exercise",
+"Complex numbers from absolute value & angle",
+0
+],
+[
+"article",
+"Complex number absolute value & angle review",
+452
+]
+],
+"3-6": [
+[
+"video",
+"Polar & rectangular forms of complex numbers",
+0
+],
+[
+"video",
+"Converting a complex number from polar to rectangular form",
+398
+],
+[
+"exercise",
+"Complex plane and polar form",
+0
+],
+[
+"exercise",
+"Polar & rectangular forms of complex numbers",
+0
+],
+[
+"article",
+"Complex number forms review",
+364
+]
+],
+"3-7": [
+[
+"video",
+"Multiplying complex numbers graphically example: -3i",
+362
+],
+[
+"video",
+"Multiplying complex numbers graphically example: -1-i",
+563
+],
+[
+"exercise",
+"Graphically multiply complex numbers",
+0
+],
+[
+"article",
+"Visualizing complex number multiplication",
+845
+]
+],
+"3-8": [
+[
+"video",
+"Multiplying complex numbers in polar form",
+398
+],
+[
+"video",
+"Dividing complex numbers in polar form",
+510
+],
+[
+"exercise",
+"Multiply & divide complex numbers in polar form",
+0
+],
+[
+"video",
+"Taking and visualizing powers of a complex number",
+1033
+],
+[
+"video",
+"Complex number equations: x³=1",
+1920
+],
+[
+"article",
+"Visualizing complex number powers",
+1060
+],
+[
+"exercise",
+"Powers of complex numbers",
+0
+],
+[
+"article",
+"Complex number polar form review",
+413
+]
+],
+"3-9": [
+[
+"video",
+"The Fundamental theorem of Algebra",
+759
+],
+[
+"video",
+"Quadratics & the Fundamental Theorem of Algebra",
+1037
+],
+[
+"video",
+"Number of possible real roots of a polynomial",
+589
+],
+[
+"article",
+"Complex numbers: FAQ",
+742
+]
+],
+"4-1": [
+[
+"article",
+"Intro to rational expressions",
+364
+],
+[
+"video",
+"Reducing rational expressions to lowest terms",
+882
+],
+[
+"article",
+"Reducing rational expressions to lowest terms",
+882
+],
+[
+"exercise",
+"Reduce rational expressions to lowest terms: Error analysis",
+0
+],
+[
+"exercise",
+"Reduce rational expressions to lowest terms",
+0
+]
+],
+"4-2": [
+[
+"video",
+"End behavior of rational functions",
+0
+],
+[
+"exercise",
+"End behavior of rational functions",
+0
+]
+],
+"4-3": [
+[
+"video",
+"Discontinuities of rational functions",
+1190
+],
+[
+"exercise",
+"Rational functions: zeros, asymptotes, and undefined points",
+0
+]
+],
+"4-4": [
+[
+"video",
+"Graphing rational functions according to asymptotes",
+1751
+],
+[
+"video",
+"Graphs of rational functions: y-intercept",
+577
+],
+[
+"video",
+"Graphs of rational functions: horizontal asymptote",
+567
+],
+[
+"video",
+"Graphs of rational functions: vertical asymptotes",
+997
+],
+[
+"video",
+"Graphs of rational functions: zeros",
+1416
+],
+[
+"exercise",
+"Graphs of rational functions",
+0
+]
+],
+"4-5": [
+[
+"video",
+"Analyzing structure word problem: pet store (1 of 2)",
+981
+],
+[
+"video",
+"Analyzing structure word problem: pet store (2 of 2)",
+466
+],
+[
+"video",
+"Combining mixtures example",
+847
+],
+[
+"video",
+"Rational equations word problem: combined rates",
+846
+],
+[
+"video",
+"Rational equations word problem: combined rates (example 2)",
+852
+],
+[
+"exercise",
+"Mixtures and combined rates word problems",
+0
+],
+[
+"video",
+"Rational equations word problem: eliminating solutions",
+1307
+],
+[
+"video",
+"Reasoning about unknown variables",
+1098
+],
+[
+"video",
+"Reasoning about unknown variables: divisibility",
+539
+],
+[
+"video",
+"Structure in rational expression",
+866
+]
+],
+"4-6": [
+[
+"video",
+"Multiplying & dividing rational expressions: monomials",
+1124
+],
+[
+"video",
+"Multiplying rational expressions",
+960
+],
+[
+"video",
+"Dividing rational expressions",
+1040
+],
+[
+"exercise",
+"Multiply & divide rational expressions: Error analysis",
+0
+],
+[
+"exercise",
+"Multiply & divide rational expressions",
+0
+]
+],
+"4-7": [
+[
+"article",
+"Intro to adding & subtracting rational expressions",
+563
+],
+[
+"video",
+"Adding & subtracting rational expressions: like denominators",
+609
+],
+[
+"video",
+"Intro to adding rational expressions with unlike denominators",
+468
+],
+[
+"video",
+"Adding rational expression: unlike denominators",
+718
+],
+[
+"video",
+"Subtracting rational expressions: unlike denominators",
+809
+],
+[
+"exercise",
+"Add & subtract rational expressions (basic)",
+0
+],
+[
+"article",
+"Adding & subtracting rational expressions",
+761
+],
+[
+"video",
+"Least common multiple of polynomials",
+1268
+],
+[
+"video",
+"Subtracting rational expressions: factored denominators",
+794
+],
+[
+"video",
+"Subtracting rational expressions",
+818
+],
+[
+"exercise",
+"Add & subtract rational expressions",
+0
+],
+[
+"article",
+"Rational functions: FAQ",
+555
+]
+],
+"5-1": [
+[
+"video",
+"Intro to conic sections",
+1956
+]
+],
+"5-2": [
+[
+"video",
+"Intro to ellipses",
+2314
+],
+[
+"exercise",
+"Graph & features of ellipses",
+0
+],
+[
+"exercise",
+"Center & radii of ellipses from equation",
+0
+],
+[
+"video",
+"Ellipse standard equation from graph",
+462
+],
+[
+"video",
+"Ellipse graph from standard equation",
+283
+],
+[
+"exercise",
+"Ellipse standard equation & graph",
+0
+],
+[
+"article",
+"Ellipse features review",
+145
+],
+[
+"article",
+"Ellipse equation review",
+66
+]
+],
+"5-3": [
+[
+"video",
+"Foci of an ellipse from equation",
+0
+],
+[
+"exercise",
+"Foci of an ellipse from radii",
+0
+],
+[
+"exercise",
+"Foci of an ellipse from equation",
+0
+],
+[
+"exercise",
+"Equation of an ellipse from features",
+0
+],
+[
+"article",
+"Ellipse foci review",
+240
+]
+],
+"5-4": [
+[
+"video",
+"Intro to hyperbolas",
+2501
+],
+[
+"video",
+"Vertices & direction of a hyperbola",
+0
+],
+[
+"video",
+"Vertices & direction of a hyperbola (example 2)",
+445
+],
+[
+"exercise",
+"Vertices & direction of a hyperbola",
+0
+],
+[
+"video",
+"Graphing hyperbolas (old example)",
+1357
+]
+],
+"5-5": [
+[
+"video",
+"Foci of a hyperbola from equation",
+0
+],
+[
+"exercise",
+"Foci of a hyperbola from equation",
+0
+],
+[
+"exercise",
+"Equation of a hyperbola from features",
+0
+],
+[
+"video",
+"Proof of the hyperbola foci formula",
+2349
+]
+],
+"5-6": [
+[
+"video",
+"Equation of a hyperbola not centered at the origin",
+1650
+],
+[
+"article",
+"Conic sections: FAQ",
+394
+]
+],
+"6-1": [
+[
+"video",
+"Intro to vectors and scalars",
+1324
+],
+[
+"video",
+"Representing quantities with vectors",
+515
+],
+[
+"video",
+"Interpreting statements about vectors",
+487
+],
+[
+"exercise",
+"Vectors intro",
+0
+]
+],
+"6-2": [
+[
+"video",
+"Introduction to vector components",
+1015
+],
+[
+"video",
+"Finding the components of a vector",
+596
+],
+[
+"video",
+"Comparing the components of vectors",
+498
+],
+[
+"exercise",
+"Components of vectors from endpoints",
+0
+]
+],
+"6-3": [
+[
+"video",
+"Vector magnitude from graph",
+671
+],
+[
+"video",
+"Vector magnitude from components",
+500
+],
+[
+"video",
+"Vector magnitude from initial & terminal points",
+906
+],
+[
+"exercise",
+"Magnitude of vectors",
+0
+]
+],
+"6-4": [
+[
+"video",
+"Scalar multiplication: component form",
+960
+],
+[
+"video",
+"Scalar multiplication: magnitude and direction",
+891
+],
+[
+"exercise",
+"Scalar multiplication",
+0
+]
+],
+"6-5": [
+[
+"video",
+"Adding & subtracting vectors",
+1282
+],
+[
+"video",
+"Adding & subtracting vectors end-to-end",
+1012
+],
+[
+"video",
+"Parallelogram rule for vector addition",
+436
+],
+[
+"exercise",
+"Add vectors",
+0
+],
+[
+"video",
+"Subtracting vectors end-to-end",
+308
+],
+[
+"video",
+"Subtracting vectors with parallelogram rule",
+450
+],
+[
+"exercise",
+"Subtract vectors",
+0
+],
+[
+"video",
+"Vector addition & magnitude",
+773
+]
+],
+"6-6": [
+[
+"video",
+"Direction of vectors from components: 1st & 2nd quadrants",
+1557
+],
+[
+"video",
+"Direction of vectors from components: 3rd & 4th quadrants",
+1073
+],
+[
+"exercise",
+"Direction of vectors",
+0
+]
+],
+"6-7": [
+[
+"video",
+"Vector components from magnitude & direction",
+0
+],
+[
+"exercise",
+"Vector components from magnitude & direction",
+0
+],
+[
+"video",
+"Vector components from magnitude & direction: word problem",
+1349
+],
+[
+"article",
+"Vector components from magnitude & direction (advanced)",
+54
+],
+[
+"article",
+"Converting between vector components and magnitude & direction review",
+505
+]
+],
+"6-8": [
+[
+"video",
+"Adding vectors in magnitude and direction form",
+1276
+],
+[
+"exercise",
+"Add vectors: magnitude & direction",
+0
+]
+],
+"6-9": [
+[
+"video",
+"Vector word problem: resultant velocity",
+1642
+],
+[
+"video",
+"Vector word problem: hiking",
+1099
+],
+[
+"video",
+"Vector word problem: resultant force",
+1190
+],
+[
+"exercise",
+"Vector word problems",
+0
+],
+[
+"article",
+"Vectors: FAQ",
+247
+]
+],
+"7-1": [
+[
+"video",
+"Intro to matrices",
+205
+],
+[
+"article",
+"Intro to matrices",
+205
+]
+],
+"7-2": [
+[
+"video",
+"Using matrices to represent data: Networks",
+1009
+],
+[
+"video",
+"Using matrices to represent data: Payoffs",
+1228
+],
+[
+"exercise",
+"Use matrices to represent data",
+0
+]
+],
+"7-3": [
+[
+"video",
+"Multiplying matrices by scalars",
+220
+],
+[
+"article",
+"Multiplying matrices by scalars",
+220
+],
+[
+"exercise",
+"Multiply matrices by scalars",
+0
+]
+],
+"7-4": [
+[
+"video",
+"Adding matrices (with -1 scalar also)",
+960
+],
+[
+"article",
+"Adding & subtracting matrices",
+505
+],
+[
+"exercise",
+"Add & subtract matrices",
+0
+]
+],
+"7-5": [
+[
+"article",
+"Intro to zero matrices",
+664
+],
+[
+"article",
+"Properties of matrix addition",
+973
+],
+[
+"article",
+"Properties of matrix scalar multiplication",
+859
+]
+],
+"7-6": [
+[
+"video",
+"Using matrices to manipulate data: Pet store",
+644
+],
+[
+"video",
+"Using matrices to manipulate data: Game show",
+586
+],
+[
+"exercise",
+"Use matrices to manipulate data",
+0
+]
+],
+"7-7": [
+[
+"video",
+"Matrices as transformations of the plane",
+1415
+],
+[
+"video",
+"Working with matrices as transformations of the plane",
+800
+],
+[
+"video",
+"Intro to determinant notation and computation",
+540
+],
+[
+"video",
+"Interpreting determinants in terms of area",
+754
+],
+[
+"video",
+"Finding area of figure after transformation using determinant",
+324
+],
+[
+"exercise",
+"Understand matrices as transformations of the plane",
+0
+],
+[
+"video",
+"Proof: Matrix determinant gives area of image of unit square under mapping",
+766
+],
+[
+"article",
+"Matrices as transformations",
+1176
+],
+[
+"article",
+"Matrix from visual representation of transformation",
+202
+]
+],
+"7-8": [
+[
+"video",
+"Using matrices to transform the plane: Mapping a vector",
+703
+],
+[
+"video",
+"Using matrices to transform the plane: Composing matrices",
+875
+],
+[
+"exercise",
+"Use matrices to transform the plane",
+0
+]
+],
+"7-9": [
+[
+"video",
+"Using matrices to transform a 4D vector",
+995
+],
+[
+"video",
+"Composing 3x3 matrices",
+570
+],
+[
+"exercise",
+"Use matrices to transform 3D and 4D vectors",
+0
+]
+],
+"7-10": [
+[
+"video",
+"Intro to matrix multiplication",
+1046
+],
+[
+"article",
+"Multiplying matrices",
+795
+],
+[
+"video",
+"Multiplying matrices",
+795
+],
+[
+"exercise",
+"Multiply matrices",
+0
+]
+],
+"7-11": [
+[
+"video",
+"Defined matrix operations",
+591
+],
+[
+"article",
+"Matrix multiplication dimensions",
+722
+],
+[
+"video",
+"Intro to identity matrix",
+1272
+],
+[
+"article",
+"Intro to identity matrices",
+479
+],
+[
+"video",
+"Dimensions of identity matrix",
+577
+],
+[
+"video",
+"Is matrix multiplication commutative?",
+1181
+],
+[
+"video",
+"Associative property of matrix multiplication",
+1038
+],
+[
+"video",
+"Zero matrix & matrix multiplication",
+708
+],
+[
+"article",
+"Properties of matrix multiplication",
+932
+],
+[
+"video",
+"Using properties of matrix operations",
+567
+],
+[
+"video",
+"Using identity & zero matrices",
+688
+]
+],
+"7-12": [
+[
+"video",
+"Representing systems of equations with matrices",
+1187
+],
+[
+"video",
+"Representing systems of any number of equations with matrices",
+845
+],
+[
+"exercise",
+"Use matrices to represent systems of equations",
+0
+]
+],
+"7-13": [
+[
+"video",
+"Inverse matrix introduction",
+1182
+],
+[
+"video",
+"Invertible matrices and determinants",
+822
+],
+[
+"video",
+"Invertible matrices and transformations",
+1098
+],
+[
+"video",
+"Inverse matrices and matrix equations",
+1378
+],
+[
+"exercise",
+"Determine invertible matrices",
+0
+]
+],
+"7-14": [
+[
+"video",
+"Finding inverses of 2x2 matrices",
+404
+],
+[
+"exercise",
+"Find the inverse of a 2x2 matrix",
+0
+]
+],
+"7-15": [
+[
+"video",
+"Solving linear systems with matrices",
+1053
+],
+[
+"exercise",
+"Use matrices to solve systems of equations",
+0
+],
+[
+"article",
+"Matrices: FAQ",
+361
+]
+],
+"8-1": [
+[
+"video",
+"Probability with Venn diagrams",
+1746
+],
+[
+"video",
+"Addition rule for probability",
+1752
+],
+[
+"article",
+"Addition rule for probability (basic)",
+57
+],
+[
+"exercise",
+"Two-way tables, Venn diagrams, and probability",
+0
+]
+],
+"8-2": [
+[
+"video",
+"Compound probability of independent events",
+1085
+],
+[
+"video",
+"Independent events example: test taking",
+731
+],
+[
+"video",
+"General multiplication rule example: independent events",
+396
+],
+[
+"video",
+"Dependent probability introduction",
+1054
+],
+[
+"video",
+"General multiplication rule example: dependent events",
+426
+],
+[
+"exercise",
+"Probability with general multiplication rule",
+0
+],
+[
+"video",
+"Interpreting general multiplication rule",
+679
+],
+[
+"exercise",
+"Interpret probabilities of compound events",
+0
+]
+],
+"8-3": [
+[
+"video",
+"Factorial and counting seat arrangements",
+1080
+],
+[
+"video",
+"Permutation formula",
+1337
+],
+[
+"video",
+"Possible three letter words",
+1065
+],
+[
+"video",
+"Zero factorial or 0!",
+743
+],
+[
+"video",
+"Ways to arrange colors",
+605
+],
+[
+"video",
+"Ways to pick officers",
+404
+],
+[
+"exercise",
+"Permutations",
+0
+]
+],
+"8-4": [
+[
+"video",
+"Intro to combinations",
+1129
+],
+[
+"video",
+"Combination formula",
+1852
+],
+[
+"video",
+"Handshaking combinations",
+1189
+],
+[
+"video",
+"Combination example: 9 card hands",
+1242
+],
+[
+"exercise",
+"Combinations",
+0
+]
+],
+"8-5": [
+[
+"video",
+"Probability using combinations",
+1513
+],
+[
+"video",
+"Example: Lottery probability",
+715
+],
+[
+"video",
+"Example: Different ways to pick officers",
+346
+],
+[
+"video",
+"Probability with permutations & combinations example: taste testing",
+597
+],
+[
+"video",
+"Probability with combinations example: choosing groups",
+644
+],
+[
+"video",
+"Probability with combinations example: choosing cards",
+377
+],
+[
+"exercise",
+"Probability with permutations and combinations",
+0
+],
+[
+"video",
+"Mega millions jackpot probability",
+999
+]
+],
+"8-6": [
+[
+"video",
+"Constructing a probability distribution for random variable",
+1026
+],
+[
+"video",
+"Valid discrete probability distribution examples",
+571
+],
+[
+"exercise",
+"Graph probability distributions",
+0
+],
+[
+"video",
+"Probability with discrete random variable example",
+581
+],
+[
+"exercise",
+"Probability with discrete random variables",
+0
+]
+],
+"8-7": [
+[
+"video",
+"Theoretical probability distribution example: tables",
+558
+],
+[
+"video",
+"Theoretical probability distribution example: multiplication",
+615
+],
+[
+"exercise",
+"Develop probability distributions: Theoretical probabilities",
+0
+],
+[
+"video",
+"Probability distributions from empirical data",
+432
+],
+[
+"exercise",
+"Develop probability distributions: Empirical probabilities",
+0
+]
+],
+"8-8": [
+[
+"video",
+"Using probabilities to make fair decisions example",
+567
+],
+[
+"exercise",
+"Use probabilities to make fair decisions",
+0
+]
+],
+"8-9": [
+[
+"video",
+"Mean (expected value) of a discrete random variable",
+0
+],
+[
+"exercise",
+"Mean (expected value) of a discrete random variable",
+0
+],
+[
+"video",
+"Interpreting expected value",
+489
+],
+[
+"exercise",
+"Interpret expected value",
+0
+],
+[
+"video",
+"Expected payoff example: lottery ticket",
+592
+],
+[
+"video",
+"Expected payoff example: protection plan",
+401
+],
+[
+"exercise",
+"Find expected payoffs",
+0
+],
+[
+"article",
+"Probability and combinatorics: FAQ",
+692
+]
+],
+"9-1": [
+[
+"video",
+"Geometric series introduction",
+1074
+],
+[
+"video",
+"Geometric series intro",
+558
+],
+[
+"video",
+"Finite geometric series formula",
+1100
+],
+[
+"video",
+"Worked examples: finite geometric series",
+1115
+],
+[
+"exercise",
+"Geometric series formula",
+0
+],
+[
+"video",
+"Geometric series word problems: swing",
+1049
+],
+[
+"video",
+"Geometric series word problems: hike",
+1074
+],
+[
+"exercise",
+"Finite geometric series word problems",
+0
+]
+],
+"9-2": [
+[
+"video",
+"Understanding summation notation",
+711
+],
+[
+"exercise",
+"Summation notation intro",
+0
+],
+[
+"video",
+"Geometric series with sigma notation",
+634
+],
+[
+"video",
+"Worked example: finite geometric series (sigma notation)",
+472
+],
+[
+"exercise",
+"Finite geometric series",
+0
+],
+[
+"video",
+"Finite geometric series word problem: social media",
+1185
+],
+[
+"video",
+"Finite geometric series word problem: mortgage",
+2623
+]
+],
+"9-3": [
+[
+"video",
+"Intro to the Binomial Theorem",
+2115
+],
+[
+"video",
+"Pascal's triangle and binomial expansion",
+1445
+],
+[
+"video",
+"Expanding binomials",
+1507
+],
+[
+"exercise",
+"Expand binomials",
+0
+],
+[
+"video",
+"Expanding binomials w/o Pascal's triangle",
+766
+],
+[
+"video",
+"Binomial expansion & combinatorics",
+741
+],
+[
+"video",
+"Pascal's triangle & combinatorics",
+760
+]
+],
+"9-4": [
+[
+"video",
+"Arithmetic series intro",
+678
+],
+[
+"video",
+"Arithmetic series formula",
+1226
+],
+[
+"article",
+"Arithmetic series",
+0
+],
+[
+"video",
+"Worked example: arithmetic series (sigma notation)",
+1253
+],
+[
+"video",
+"Worked example: arithmetic series (sum expression)",
+1056
+],
+[
+"video",
+"Worked example: arithmetic series (recursive formula)",
+773
+],
+[
+"article",
+"Arithmetic series worksheet",
+16
+],
+[
+"exercise",
+"Arithmetic series",
+0
+],
+[
+"video",
+"Proof of finite arithmetic series formula",
+641
+],
+[
+"article",
+"Series: FAQ",
+233
+]
+],
+"10-1": [
+[
+"video",
+"Introducing limits",
+1989
+],
+[
+"article",
+"Limits intro",
+0
+],
+[
+"exercise",
+"Limits intro",
+0
+]
+],
+"10-2": [
+[
+"video",
+"Estimating limit values from graphs",
+0
+],
+[
+"video",
+"Examining unbounded limits",
+463
+],
+[
+"article",
+"Estimating limit values from graphs",
+0
+],
+[
+"exercise",
+"Estimating limit values from graphs",
+0
+],
+[
+"video",
+"Estimating one-sided limits from graphs",
+1472
+],
+[
+"video",
+"Estimating one-sided limits from graphs: asymptote",
+404
+],
+[
+"exercise",
+"One-sided limits from graphs",
+0
+],
+[
+"video",
+"Connecting limits and graphical behavior",
+0
+],
+[
+"exercise",
+"Connecting limits and graphical behavior",
+0
+]
+],
+"10-3": [
+[
+"video",
+"Approximating limits using tables",
+857
+],
+[
+"video",
+"Estimating limits from tables",
+0
+],
+[
+"article",
+"Using tables to approximate limit values",
+756
+],
+[
+"exercise",
+"Creating tables for approximating limits",
+0
+],
+[
+"exercise",
+"Estimating limits from tables",
+0
+],
+[
+"video",
+"Estimating one-sided limits from tables",
+1125
+],
+[
+"exercise",
+"One-sided limits from tables",
+0
+]
+],
+"10-4": [
+[
+"video",
+"Introducing properties of limits",
+869
+],
+[
+"video",
+"Determining limits of combined functions",
+770
+],
+[
+"video",
+"Determining limits of combined functions: piecewise functions",
+798
+],
+[
+"exercise",
+"Limits of combined functions: sums and differences",
+0
+],
+[
+"exercise",
+"Limits of combined functions: products and quotients",
+0
+],
+[
+"video",
+"Examining the theorem for limits of composite functions",
+506
+],
+[
+"video",
+"Examining the theorem for limits of composite functions: when conditions aren't met",
+550
+],
+[
+"video",
+"Determining limits of composite functions: internal limit doesn't exist",
+668
+],
+[
+"video",
+"Determining limits of composite functions: external limit doesn't exist",
+615
+],
+[
+"exercise",
+"Limits of composite functions",
+0
+]
+],
+"10-5": [
+[
+"video",
+"Finding limits by direct substitution",
+379
+],
+[
+"exercise",
+"Limits by direct substitution",
+0
+],
+[
+"video",
+"Examining undefined limits by direct substitution",
+357
+],
+[
+"exercise",
+"Direct substitution with limits that don't exist",
+0
+],
+[
+"video",
+"Determining limits of trigonometric functions",
+984
+],
+[
+"exercise",
+"Limits of trigonometric functions",
+0
+],
+[
+"video",
+"Determining limits of piecewise functions",
+702
+],
+[
+"exercise",
+"Limits of piecewise functions",
+0
+],
+[
+"video",
+"Determining limits of piecewise functions: absolute value",
+1142
+]
+],
+"10-6": [
+[
+"video",
+"Determining limits by factoring",
+990
+],
+[
+"exercise",
+"Limits by factoring",
+0
+],
+[
+"video",
+"Determining limits by rationalizing",
+1710
+],
+[
+"exercise",
+"Limits using conjugates",
+0
+],
+[
+"video",
+"Using the Pythagorean identity to determine trig limits",
+1255
+],
+[
+"video",
+"Using double angle identities to determine trig limits",
+1764
+],
+[
+"exercise",
+"Limits using trig identities",
+0
+]
+],
+"10-7": [
+[
+"video",
+"Exploring strategies to find limits",
+2149
+],
+[
+"article",
+"Strategy in finding limits",
+0
+],
+[
+"exercise",
+"Conclusions from direct substitution (finding limits)",
+0
+],
+[
+"exercise",
+"Next steps after indeterminate form (finding limits)",
+0
+],
+[
+"exercise",
+"Strategy in finding limits",
+0
+]
+],
+"10-8": [
+[
+"video",
+"Introducing the squeeze theorem",
+1032
+],
+[
+"exercise",
+"Squeeze theorem",
+0
+],
+[
+"video",
+"Determining the limit of sin(x)/x as x approaches 0",
+1621
+],
+[
+"video",
+"Determining the limit of (1-cos(x))/x as x approaches 0",
+673
+]
+],
+"10-9": [
+[
+"video",
+"Exploring types of discontinuities",
+1232
+],
+[
+"exercise",
+"Classify discontinuities",
+0
+]
+],
+"10-10": [
+[
+"video",
+"Exploring continuity at a point",
+1451
+],
+[
+"video",
+"Working an example: Continuity at a point (graphical)",
+1270
+],
+[
+"exercise",
+"Continuity at a point (graphical)",
+0
+],
+[
+"video",
+"Working an example: point where a function is continuous",
+655
+],
+[
+"video",
+"Working an example: point where a function isn't continuous",
+670
+],
+[
+"exercise",
+"Continuity at a point (algebraic)",
+0
+]
+],
+"10-11": [
+[
+"video",
+"Exploring continuity over an interval",
+1534
+],
+[
+"exercise",
+"Continuity over an interval",
+0
+],
+[
+"video",
+"Determining if functions are continuous on all real numbers",
+552
+],
+[
+"video",
+"Determining if functions are continuous at specific x-values",
+726
+],
+[
+"exercise",
+"Continuity and common functions",
+0
+]
+],
+"10-12": [
+[
+"video",
+"Removing discontinuities (factoring)",
+828
+],
+[
+"video",
+"Removing discontinuities (rationalization)",
+951
+],
+[
+"exercise",
+"Removable discontinuities",
+0
+]
+],
+"10-13": [
+[
+"video",
+"Introducing infinite limits",
+798
+],
+[
+"video",
+"Exploring infinite limits and asymptotes",
+744
+],
+[
+"exercise",
+"Infinite limits: graphical",
+0
+],
+[
+"video",
+"Analyzing unbounded limits: rational function",
+815
+],
+[
+"video",
+"Analyzing unbounded limits: mixed function",
+1073
+],
+[
+"exercise",
+"Infinite limits: algebraic",
+0
+]
+],
+"10-14": [
+[
+"video",
+"Introducing limits at infinity",
+485
+],
+[
+"video",
+"Exploring functions with same limit at infinity",
+729
+],
+[
+"exercise",
+"Limits at infinity: graphical",
+0
+],
+[
+"video",
+"Determining limits at infinity of quotients (Part 1)",
+765
+],
+[
+"video",
+"Determining limits at infinity of quotients (Part 2)",
+855
+],
+[
+"exercise",
+"Limits at infinity of quotients",
+0
+],
+[
+"video",
+"Determining limits at infinity of quotients with square roots (odd power)",
+881
+],
+[
+"video",
+"Determining limits at infinity of quotients with square roots (even power)",
+660
+],
+[
+"exercise",
+"Limits at infinity of quotients with square roots",
+0
+]
+],
+"10-15": [
+[
+"video",
+"Discovering the intermediate value theorem",
+1451
+],
+[
+"video",
+"Working an example: using the intermediate value theorem",
+1164
+],
+[
+"exercise",
+"Using the intermediate value theorem",
+0
+],
+[
+"video",
+"Applying the intermediate value theorem: table",
+878
+],
+[
+"video",
+"Applying the intermediate value theorem: equation",
+479
+],
+[
+"exercise",
+"Justification with the intermediate value theorem",
+0
+],
+[
+"article",
+"Intermediate value theorem review",
+232
+],
+[
+"article",
+"Limits and continuity: FAQ",
+333
+]
+],
+"c1-1": [
+[
+"video",
+"Introducing limits",
+1989
+],
+[
+"article",
+"Limits intro",
+1946
+],
+[
+"exercise",
+"Limits intro",
+3
+]
+],
+"c1-2": [
+[
+"video",
+"Estimating limit values from graphs",
+1039
+],
+[
+"video",
+"Examining unbounded limits",
+463
+],
+[
+"article",
+"Estimating limit values from graphs",
+1307
+],
+[
+"exercise",
+"Estimating limit values from graphs",
+4
+],
+[
+"video",
+"Estimating one-sided limits from graphs",
+1472
+],
+[
+"video",
+"Estimating one-sided limits from graphs: asymptote",
+404
+],
+[
+"exercise",
+"One-sided limits from graphs",
+4
+],
+[
+"video",
+"Connecting limits and graphical behavior",
+837
+],
+[
+"exercise",
+"Connecting limits and graphical behavior",
+2
+],
+[
+"video",
+"Connecting limits and graphical behavior (more examples)",
+1019
+]
+],
+"c1-3": [
+[
+"video",
+"Approximating limits using tables",
+857
+],
+[
+"video",
+"Estimating limits from tables",
+562
+],
+[
+"article",
+"Using tables to approximate limit values",
+1679
+],
+[
+"exercise",
+"Creating tables for approximating limits",
+2
+],
+[
+"exercise",
+"Estimating limits from tables",
+3
+],
+[
+"video",
+"Estimating one-sided limits from tables",
+1125
+],
+[
+"exercise",
+"One-sided limits from tables",
+2
+]
+],
+"c1-4": [
+[
+"video",
+"Exploring the formal definition of limits Part 1: intuition review",
+646
+],
+[
+"video",
+"Exploring the formal definition of limits Part 2: building the idea",
+1041
+],
+[
+"video",
+"Exploring the formal definition of limits Part 3: the definition",
+1036
+],
+[
+"video",
+"Exploring the formal definition of limits Part 4: using the definition",
+1460
+]
+],
+"c1-5": [
+[
+"video",
+"Introducing properties of limits",
+869
+],
+[
+"video",
+"Determining limits of combined functions",
+770
+],
+[
+"video",
+"Determining limits of combined functions: piecewise functions",
+798
+],
+[
+"exercise",
+"Limits of combined functions: sums and differences",
+4
+],
+[
+"exercise",
+"Limits of combined functions: products and quotients",
+4
+],
+[
+"video",
+"Examining the theorem for limits of composite functions",
+506
+],
+[
+"video",
+"Examining the theorem for limits of composite functions: when conditions aren't met",
+550
+],
+[
+"video",
+"Determining limits of composite functions: internal limit doesn't exist",
+668
+],
+[
+"video",
+"Determining limits of composite functions: external limit doesn't exist",
+615
+],
+[
+"exercise",
+"Limits of composite functions",
+3
+]
+],
+"c1-6": [
+[
+"video",
+"Finding limits by direct substitution",
+379
+],
+[
+"exercise",
+"Limits by direct substitution",
+3
+],
+[
+"video",
+"Examining undefined limits by direct substitution",
+357
+],
+[
+"exercise",
+"Direct substitution with limits that don't exist",
+2
+],
+[
+"video",
+"Determining limits of trigonometric functions",
+984
+],
+[
+"exercise",
+"Limits of trigonometric functions",
+3
+],
+[
+"video",
+"Determining limits of piecewise functions",
+702
+],
+[
+"exercise",
+"Limits of piecewise functions",
+4
+],
+[
+"video",
+"Determining limits of piecewise functions: absolute value",
+1142
+]
+],
+"c1-7": [
+[
+"video",
+"Determining limits by factoring",
+990
+],
+[
+"exercise",
+"Limits by factoring",
+2
+],
+[
+"video",
+"Determining limits by rationalizing",
+1710
+],
+[
+"exercise",
+"Limits using conjugates",
+2
+],
+[
+"video",
+"Using the Pythagorean identity to determine trig limits",
+1255
+],
+[
+"video",
+"Using double angle identities to determine trig limits",
+1764
+],
+[
+"exercise",
+"Limits using trig identities",
+1
+]
+],
+"c1-8": [
+[
+"video",
+"Exploring strategies to find limits",
+2149
+],
+[
+"article",
+"Strategy in finding limits",
+2012
+],
+[
+"exercise",
+"Conclusions from direct substitution (finding limits)",
+3
+],
+[
+"exercise",
+"Next steps after indeterminate form (finding limits)",
+3
+],
+[
+"exercise",
+"Strategy in finding limits",
+7
+]
+],
+"c1-9": [
+[
+"video",
+"Introducing the squeeze theorem",
+1032
+],
+[
+"exercise",
+"Squeeze theorem",
+3
+],
+[
+"video",
+"Determining the limit of sin(x)/x as x approaches 0",
+1621
+],
+[
+"video",
+"Determining the limit of (1-cos(x))/x as x approaches 0",
+673
+]
+],
+"c1-10": [
+[
+"video",
+"Exploring types of discontinuities",
+1232
+],
+[
+"exercise",
+"Classify discontinuities",
+3
+]
+],
+"c1-11": [
+[
+"video",
+"Exploring continuity at a point",
+1451
+],
+[
+"video",
+"Working an example: Continuity at a point (graphical)",
+1270
+],
+[
+"exercise",
+"Continuity at a point (graphical)",
+6
+],
+[
+"video",
+"Working an example: point where a function is continuous",
+655
+],
+[
+"video",
+"Working an example: point where a function isn't continuous",
+670
+],
+[
+"exercise",
+"Continuity at a point (algebraic)",
+2
+]
+],
+"c1-12": [
+[
+"video",
+"Exploring continuity over an interval",
+1534
+],
+[
+"exercise",
+"Continuity over an interval",
+2
+],
+[
+"video",
+"Determining if functions are continuous on all real numbers",
+552
+],
+[
+"video",
+"Determining if functions are continuous at specific x-values",
+726
+],
+[
+"exercise",
+"Continuity and common functions",
+2
+]
+],
+"c1-13": [
+[
+"video",
+"Removing discontinuities (factoring)",
+828
+],
+[
+"video",
+"Removing discontinuities (rationalization)",
+951
+],
+[
+"exercise",
+"Removable discontinuities",
+2
+]
+],
+"c1-14": [
+[
+"video",
+"Introducing infinite limits",
+798
+],
+[
+"video",
+"Exploring infinite limits and asymptotes",
+744
+],
+[
+"video",
+"Connecting limits at infinity notation and graph",
+345
+],
+[
+"exercise",
+"Infinite limits: graphical",
+2
+],
+[
+"video",
+"Analyzing unbounded limits: rational function",
+815
+],
+[
+"video",
+"Analyzing unbounded limits: mixed function",
+1073
+],
+[
+"exercise",
+"Infinite limits: algebraic",
+2
+]
+],
+"c1-15": [
+[
+"video",
+"Introducing limits at infinity",
+485
+],
+[
+"video",
+"Exploring functions with same limit at infinity",
+729
+],
+[
+"exercise",
+"Limits at infinity: graphical",
+2
+],
+[
+"video",
+"Determining limits at infinity of quotients (Part 1)",
+765
+],
+[
+"video",
+"Determining limits at infinity of quotients (Part 2)",
+855
+],
+[
+"exercise",
+"Limits at infinity of quotients",
+3
+],
+[
+"video",
+"Determining limits at infinity of quotients with square roots (odd power)",
+881
+],
+[
+"video",
+"Determining limits at infinity of quotients with square roots (even power)",
+660
+],
+[
+"exercise",
+"Limits at infinity of quotients with square roots",
+3
+],
+[
+"video",
+"Limits at infinity of quotients with trig",
+535
+],
+[
+"video",
+"Limits at infinity of quotients with trig (limit undefined)",
+436
+],
+[
+"exercise",
+"Limits at infinity of quotients with trig",
+3
+],
+[
+"video",
+"Limit at infinity of a difference of functions",
+855
+]
+],
+"c1-16": [
+[
+"video",
+"Discovering the intermediate value theorem",
+1451
+],
+[
+"video",
+"Working an example: using the intermediate value theorem",
+1164
+],
+[
+"exercise",
+"Using the intermediate value theorem",
+2
+],
+[
+"video",
+"Applying the intermediate value theorem: table",
+878
+],
+[
+"video",
+"Applying the intermediate value theorem: equation",
+479
+],
+[
+"exercise",
+"Justification with the intermediate value theorem",
+3
+],
+[
+"article",
+"Intermediate value theorem review",
+537
+]
+],
+"c2-1": [
+[
+"video",
+"Connecting Newton, Leibniz, and Usain Bolt",
+1631
+],
+[
+"video",
+"Exploring derivatives as a concept",
+1250
+],
+[
+"video",
+"Connecting secant lines and average rate of change",
+941
+],
+[
+"exercise",
+"Secant lines and average rate of change",
+2
+],
+[
+"article",
+"Derivative notation review",
+499
+],
+[
+"video",
+"Exploring the derivative as slope of a curve",
+1029
+],
+[
+"exercise",
+"Derivative as slope of curve",
+2
+],
+[
+"video",
+"Connecting the derivative and tangent line equations",
+1263
+],
+[
+"exercise",
+"The derivative and tangent line equations",
+2
+]
+],
+"c2-2": [
+[
+"video",
+"Slope of a line secant to a curve",
+1296
+],
+[
+"video",
+"Secant line with arbitrary difference",
+731
+],
+[
+"video",
+"Secant line with arbitrary point",
+722
+],
+[
+"exercise",
+"Secant lines & average rate of change with arbitrary points",
+2
+],
+[
+"video",
+"Secant line with arbitrary difference (with simplification)",
+512
+],
+[
+"video",
+"Secant line with arbitrary point (with simplification)",
+647
+],
+[
+"exercise",
+"Secant lines & average rate of change with arbitrary points (with simplification)",
+2
+],
+[
+"video",
+"Secant lines: challenging problem 1",
+1148
+],
+[
+"video",
+"Secant lines: challenging problem 2",
+979
+]
+],
+"c2-3": [
+[
+"video",
+"Exploring the formal definition of the derivative as a limit",
+2838
+],
+[
+"video",
+"Understanding the formal and alternate form of the derivative",
+797
+],
+[
+"video",
+"Working an example: Derivative as a limit",
+916
+],
+[
+"video",
+"Working an example: Derivative from limit expression",
+845
+],
+[
+"exercise",
+"Derivative as a limit",
+4
+],
+[
+"video",
+"Finding the derivative of x² at x=3 using the formal definition",
+1464
+],
+[
+"video",
+"Finding the derivative of x² at any point using the formal definition",
+2085
+],
+[
+"article",
+"Finding tangent line equations using the formal definition of a limit",
+1038
+],
+[
+"video",
+"Limit expression for the derivative of function (graphical)",
+665
+]
+],
+"c2-4": [
+[
+"video",
+"Estimating derivatives",
+1114
+],
+[
+"exercise",
+"Estimate derivatives",
+1
+]
+],
+"c2-5": [
+[
+"video",
+"Exploring differentiability and continuity",
+1727
+],
+[
+"video",
+"Understanding differentiability at a point: graphical",
+982
+],
+[
+"exercise",
+"Differentiability at a point: graphical",
+2
+],
+[
+"video",
+"Examining differentiability at a point: algebraic (function is differentiable)",
+849
+],
+[
+"video",
+"Examining differentiability at a point: algebraic (function isn't differentiable)",
+1189
+],
+[
+"exercise",
+"Differentiability at a point: algebraic",
+3
+],
+[
+"article",
+"Proof: Differentiability implies continuity",
+82
+]
+],
+"c2-6": [
+[
+"video",
+"Exploring the power rule",
+646
+],
+[
+"exercise",
+"Power rule (positive integer powers)",
+1
+],
+[
+"exercise",
+"Power rule (negative & fractional powers)",
+4
+],
+[
+"video",
+"Applying the power rule (with rewriting the expression)",
+810
+],
+[
+"exercise",
+"Power rule (with rewriting the expression)",
+4
+],
+[
+"article",
+"Justifying the power rule",
+109
+]
+],
+"c2-7": [
+[
+"video",
+"Exploring basic derivative rules",
+1728
+],
+[
+"video",
+"Applying basic derivative rules: find the error",
+890
+],
+[
+"exercise",
+"Basic derivative rules: find the error",
+4
+],
+[
+"video",
+"Applying basic derivative rules: table",
+1452
+],
+[
+"exercise",
+"Basic derivative rules: table",
+2
+],
+[
+"article",
+"Justifying the basic derivative rules",
+142
+]
+],
+"c2-8": [
+[
+"video",
+"Differentiating polynomials",
+1114
+],
+[
+"exercise",
+"Differentiate polynomials",
+4
+],
+[
+"video",
+"Differentiating integer powers (mixed positive and negative)",
+814
+],
+[
+"exercise",
+"Differentiate integer powers (mixed positive and negative)",
+4
+],
+[
+"video",
+"Finding equations of tangents to polynomials",
+792
+],
+[
+"exercise",
+"Tangents of polynomials",
+2
+]
+],
+"c2-9": [
+[
+"video",
+"Exploring derivatives of sin(x) and cos(x)",
+682
+],
+[
+"video",
+"Working an example: Derivatives of sin(x) and cos(x)",
+893
+],
+[
+"exercise",
+"Derivatives of sin(x) and cos(x)",
+4
+],
+[
+"article",
+"Proving the derivatives of sin(x) and cos(x)",
+137
+],
+[
+"video",
+"Finding the derivative of 𝑒ˣ",
+536
+],
+[
+"video",
+"Finding the derivative of ln(x)",
+389
+],
+[
+"exercise",
+"Derivatives of 𝑒ˣ and ln(x)",
+4
+],
+[
+"article",
+"Proof: The derivative of 𝑒ˣ is 𝑒ˣ",
+84
+],
+[
+"article",
+"Proof: the derivative of ln(x) is 1/x",
+110
+]
+],
+"c2-10": [
+[
+"video",
+"Discovering the product rule",
+457
+],
+[
+"video",
+"Differentiating products",
+801
+],
+[
+"exercise",
+"Differentiate products",
+2
+],
+[
+"video",
+"Working an example: Product rule with table",
+557
+],
+[
+"video",
+"Working an example: Product rule with mixed implicit and explicit",
+513
+],
+[
+"exercise",
+"Product rule with tables",
+4
+],
+[
+"article",
+"Proving the product rule",
+101
+],
+[
+"article",
+"Product rule review",
+539
+]
+],
+"c2-11": [
+[
+"video",
+"Discovering the quotient rule",
+639
+],
+[
+"exercise",
+"Differentiate quotients",
+2
+],
+[
+"video",
+"Working an example: Quotient rule with table",
+969
+],
+[
+"exercise",
+"Quotient rule with tables",
+4
+],
+[
+"video",
+"Differentiating rational functions",
+1008
+],
+[
+"exercise",
+"Differentiate rational functions",
+2
+],
+[
+"article",
+"Quotient rule review",
+640
+],
+[
+"video",
+"Tangent to y=𝑒ˣ/(2+x³)",
+1196
+],
+[
+"video",
+"Normal to y=𝑒ˣ/x²",
+884
+]
+],
+"c2-12": [
+[
+"video",
+"Finding derivatives of tan(x) and cot(x)",
+643
+],
+[
+"video",
+"Finding derivatives of sec(x) and csc(x)",
+728
+],
+[
+"exercise",
+"Derivatives of tan(x), cot(x), sec(x), and csc(x)",
+4
+]
+],
+"c2-13": [
+[
+"video",
+"Exploring the proof: Differentiability implies continuity",
+1965
+],
+[
+"video",
+"Justifying the power rule",
+1239
+],
+[
+"video",
+"Proving the power rule for positive integer powers",
+1101
+],
+[
+"video",
+"Proving the power rule for the square root function",
+807
+],
+[
+"video",
+"Determining the limit of sin(x)/x as x approaches 0",
+1621
+],
+[
+"video",
+"Determining the limit of (1-cos(x))/x as x approaches 0",
+673
+],
+[
+"video",
+"Proving the derivative of sin(x)",
+904
+],
+[
+"video",
+"Proving the derivative of cos(x)",
+569
+],
+[
+"video",
+"Proving the product rule",
+1588
+]
+],
+"c3-1": [
+[
+"video",
+"Using the chain rule",
+993
+],
+[
+"video",
+"Examining common chain rule misunderstandings",
+1182
+],
+[
+"article",
+"Chain rule",
+1618
+],
+[
+"video",
+"Identifying composite functions",
+1423
+],
+[
+"exercise",
+"Identify composite functions",
+2
+],
+[
+"video",
+"Working an example: Derivative of cos³(x) using the chain rule",
+1669
+],
+[
+"video",
+"Working an example: Derivative of √(3x²-x) using the chain rule",
+908
+],
+[
+"video",
+"Working an example: Derivative of ln(√x) using the chain rule",
+1248
+],
+[
+"exercise",
+"Chain rule intro",
+3
+],
+[
+"video",
+"Working an example: Chain rule with table",
+430
+],
+[
+"exercise",
+"Chain rule with tables",
+2
+]
+],
+"c3-2": [
+[
+"video",
+"Determining the derivative of aˣ (for any positive base a)",
+880
+],
+[
+"video",
+"Determining the derivative of logₐx (for any positive base a≠1)",
+720
+],
+[
+"exercise",
+"Derivatives of aˣ and logₐx",
+5
+],
+[
+"video",
+"Working an example: Derivative of 7^(x²-x) using the chain rule",
+634
+],
+[
+"video",
+"Working an example: Derivative of log₄(x²+x) using the chain rule",
+727
+],
+[
+"video",
+"Working an example: Derivative of sec(3π/2-x) using the chain rule",
+1192
+],
+[
+"video",
+"Working an example: Derivative of ∜(x³+4x²+7) using the chain rule",
+1051
+],
+[
+"exercise",
+"Chain rule capstone",
+4
+],
+[
+"article",
+"Proving the chain rule",
+202
+],
+[
+"article",
+"Derivative rules review",
+160
+]
+],
+"c3-3": [
+[
+"video",
+"Exploring implicit differentiation",
+1357
+],
+[
+"video",
+"Working an example: Implicit differentiation",
+757
+],
+[
+"video",
+"Working an example: Evaluating derivative with implicit differentiation",
+860
+],
+[
+"exercise",
+"Implicit differentiation",
+2
+],
+[
+"video",
+"Showing explicit and implicit differentiation give same result",
+1273
+],
+[
+"article",
+"Implicit differentiation review",
+434
+]
+],
+"c3-4": [
+[
+"video",
+"Implicit differentiation (advanced example)",
+611
+],
+[
+"video",
+"Implicit differentiation (advanced example)",
+1139
+],
+[
+"video",
+"Implicit differentiation (advanced example)",
+867
+],
+[
+"video",
+"Derivative of ln(x) from derivative of 𝑒ˣ and implicit differentiation",
+486
+],
+[
+"article",
+"Implicit differentiation review",
+434
+]
+],
+"c3-5": [
+[
+"video",
+"Exploring the derivatives of inverse functions",
+913
+],
+[
+"video",
+"Exploring the derivatives of inverse functions: from equations",
+919
+],
+[
+"video",
+"Exploring the derivatives of inverse functions: from tables",
+885
+],
+[
+"exercise",
+"Derivatives of inverse functions",
+2
+]
+],
+"c3-6": [
+[
+"video",
+"Determining the derivative of inverse sine",
+877
+],
+[
+"video",
+"Determining the derivative of inverse cosine",
+630
+],
+[
+"video",
+"Determining the derivative of inverse tangent",
+1051
+],
+[
+"exercise",
+"Derivatives of inverse trigonometric functions",
+3
+],
+[
+"article",
+"Differentiating inverse trig functions review",
+55
+]
+],
+"c3-7": [
+[
+"video",
+"Differentiating functions: Find the error",
+1883
+],
+[
+"video",
+"Manipulating functions before differentiation",
+2018
+],
+[
+"article",
+"Strategy in differentiating functions",
+2017
+],
+[
+"exercise",
+"Differentiating functions: Find the error",
+3
+],
+[
+"exercise",
+"Manipulating functions before differentiation",
+3
+]
+],
+"c3-8": [
+[
+"video",
+"Differentiating using multiple rules: strategy",
+962
+],
+[
+"exercise",
+"Differentiating using multiple rules: strategy",
+4
+],
+[
+"video",
+"Applying the chain rule and product rule",
+1007
+],
+[
+"video",
+"Applying the chain rule twice",
+503
+],
+[
+"video",
+"Determining the derivative of eᶜᵒˢˣ⋅cos(eˣ)",
+1048
+],
+[
+"video",
+"Determining the derivative of sin(ln(x²))",
+790
+],
+[
+"exercise",
+"Differentiating using multiple rules",
+4
+],
+[
+"video",
+"Product rule to find derivative of product of three functions",
+547
+]
+],
+"c3-9": [
+[
+"video",
+"Exploring second derivatives",
+389
+],
+[
+"exercise",
+"Second derivatives",
+2
+],
+[
+"video",
+"Exploring second derivatives (implicit equations): find expression",
+858
+],
+[
+"video",
+"Exploring second derivatives (implicit equations): evaluate derivative",
+839
+],
+[
+"exercise",
+"Second derivatives (implicit equations)",
+2
+],
+[
+"article",
+"Second derivatives review",
+399
+]
+],
+"c3-10": [
+[
+"video",
+"Exploring disguised derivatives",
+797
+],
+[
+"exercise",
+"Disguised derivatives",
+5
+]
+],
+"c3-11": [
+[
+"video",
+"Composite exponential function differentiation",
+1517
+],
+[
+"video",
+"Worked example: Composite exponential function differentiation",
+1410
+],
+[
+"exercise",
+"Composite exponential function differentiation",
+2
+]
+],
+"c3-12": [
+[
+"video",
+"Exploring the proof: Differentiability implies continuity",
+1965
+],
+[
+"video",
+"Exploring if function u is continuous at x, then Δu→0 as Δx→0 ",
+1042
+],
+[
+"video",
+"Proving the chain rule",
+882
+],
+[
+"video",
+"Exploring the quotient rule from product and chain rules",
+879
+]
+],
+"c4-1": [
+[
+"video",
+"Interpreting the meaning of the derivative in context",
+673
+],
+[
+"article",
+"Analyzing problems involving rates of change in applied contexts",
+1727
+],
+[
+"exercise",
+"Interpreting the meaning of the derivative in context",
+4
+]
+],
+"c4-2": [
+[
+"video",
+"Introducing one-dimensional motion with calculus",
+1217
+],
+[
+"video",
+"Interpreting direction of motion from position-time graph",
+449
+],
+[
+"video",
+"Interpreting direction of motion from velocity-time graph",
+286
+],
+[
+"video",
+"Interpreting change in speed from velocity-time graph",
+712
+],
+[
+"exercise",
+"Interpret motion graphs",
+3
+],
+[
+"video",
+"Working an example: Motion problems with derivatives",
+900
+],
+[
+"exercise",
+"Motion problems (differential calc)",
+3
+],
+[
+"video",
+"Analyzing straight-line motion graphically",
+878
+],
+[
+"video",
+"Total distance traveled with derivatives",
+1729
+]
+],
+"c4-3": [
+[
+"video",
+"Exploring applied rate of change: forgetfulness",
+703
+],
+[
+"exercise",
+"Rates of change in other applied contexts (non-motion problems)",
+2
+],
+[
+"video",
+"Examining marginal cost and differential calculus",
+798
+]
+],
+"c4-4": [
+[
+"video",
+"Introducing related rates",
+1283
+],
+[
+"article",
+"Analyzing problems involving related rates",
+1847
+],
+[
+"video",
+"Analyzing related rates problems: expressions",
+1453
+],
+[
+"exercise",
+"Analyzing related rates problems: expressions",
+2
+],
+[
+"video",
+"Analyzing related rates problems: equations (Pythagoras)",
+595
+],
+[
+"video",
+"Analyzing related rates problems: equations (trig)",
+1365
+],
+[
+"exercise",
+"Analyzing related rates problems: equations",
+1
+],
+[
+"video",
+"Differentiating related functions intro",
+579
+],
+[
+"video",
+"Working an example: Differentiating related functions",
+1424
+],
+[
+"exercise",
+"Differentiate related functions",
+2
+]
+],
+"c4-5": [
+[
+"exercise",
+"Related rates intro",
+2
+],
+[
+"exercise",
+"Related rates (multiple rates)",
+1
+],
+[
+"video",
+"Exploring related rates: Approaching cars",
+1205
+],
+[
+"video",
+"Exploring related rates: Falling ladder",
+1040
+],
+[
+"exercise",
+"Related rates (Pythagorean theorem)",
+3
+],
+[
+"video",
+"Exploring related rates: water pouring into a cone",
+2027
+],
+[
+"exercise",
+"Related rates (advanced)",
+6
+],
+[
+"video",
+"Exploring related rates: shadow",
+1722
+],
+[
+"video",
+"Exploring related rates: balloon",
+1377
+]
+],
+"c4-6": [
+[
+"video",
+"Introducing local linearity",
+1550
+],
+[
+"video",
+"Relating local linearity and differentiability",
+1144
+],
+[
+"video",
+"Working an example: Approximation with local linearity",
+705
+],
+[
+"exercise",
+"Approximation with local linearity",
+2
+],
+[
+"video",
+"Using linear approximation of a rational function",
+1209
+]
+],
+"c4-7": [
+[
+"video",
+"Introducing L'Hôpital's rule",
+1395
+],
+[
+"video",
+"Applying L'Hôpital's rule: limit at 0 example",
+1340
+],
+[
+"exercise",
+"L'Hôpital's rule: 0/0",
+1
+],
+[
+"video",
+"Applying L'Hôpital's rule: limit at infinity example",
+855
+],
+[
+"exercise",
+"L'Hôpital's rule: ∞/∞",
+1
+],
+[
+"video",
+"L'Hôpital's rule: challenging problem",
+1379
+],
+[
+"video",
+"L'Hôpital's rule: solve for a variable",
+789
+],
+[
+"video",
+"Proving a special case of l'Hôpital's rule",
+912
+]
+],
+"c4-8": [
+[
+"video",
+"L’Hôpital’s rule (composite exponential functions)",
+2344
+],
+[
+"exercise",
+"L’Hôpital’s rule (composite exponential functions)",
+2
+],
+[
+"article",
+"L'Hôpital's rule review",
+919
+]
+],
+"c5-1": [
+[
+"video",
+"Introducing the mean value theorem",
+983
+],
+[
+"video",
+"Applying the mean value theorem example: polynomial",
+781
+],
+[
+"video",
+"Applying the mean value theorem example: square root function",
+1083
+],
+[
+"exercise",
+"Using the mean value theorem",
+2
+],
+[
+"video",
+"Justifying use of the mean value theorem: table",
+600
+],
+[
+"video",
+"Justifying use of the mean value theorem: equation",
+443
+],
+[
+"article",
+"Establishing differentiability for MVT",
+1957
+],
+[
+"exercise",
+"Justification with the mean value theorem",
+3
+],
+[
+"video",
+"Applying the mean value theorem",
+1144
+],
+[
+"article",
+"Mean value theorem review",
+675
+]
+],
+"c5-2": [
+[
+"video",
+"Introducing the extreme value theorem",
+1290
+],
+[
+"video",
+"Introducing critical points",
+1294
+],
+[
+"video",
+"Finding critical points",
+860
+],
+[
+"exercise",
+"Find critical points",
+2
+]
+],
+"c5-3": [
+[
+"video",
+"Finding decreasing interval given the function",
+943
+],
+[
+"video",
+"Finding increasing interval given the derivative",
+1075
+],
+[
+"exercise",
+"Increasing and decreasing intervals",
+2
+],
+[
+"article",
+"Increasing and decreasing intervals review",
+868
+]
+],
+"c5-4": [
+[
+"video",
+"Introducing minimum and maximum points",
+891
+],
+[
+"video",
+"Finding relative extrema (first derivative test)",
+863
+],
+[
+"video",
+"Working an example: finding relative extrema",
+1268
+],
+[
+"video",
+"Analyzing mistakes when finding extrema (example 1)",
+853
+],
+[
+"video",
+"Analyzing mistakes when finding extrema (example 2)",
+907
+],
+[
+"article",
+"Finding relative extrema (first derivative test)",
+2100
+],
+[
+"exercise",
+"Relative minima and maxima",
+2
+],
+[
+"article",
+"Relative minima and maxima review",
+913
+]
+],
+"c5-5": [
+[
+"video",
+"Finding absolute extrema on a closed interval",
+1303
+],
+[
+"exercise",
+"Absolute minima and maxima (closed intervals)",
+2
+],
+[
+"video",
+"Analyzing absolute minima and maxima (entire domain)",
+1597
+],
+[
+"exercise",
+"Absolute minima and maxima (entire domain)",
+2
+],
+[
+"article",
+"Absolute minima and maxima review",
+1646
+]
+],
+"c5-6": [
+[
+"video",
+"Introducing concavity",
+1528
+],
+[
+"video",
+"Analyzing concavity (graphical)",
+452
+],
+[
+"exercise",
+"Concavity intro",
+1
+],
+[
+"video",
+"Introducing inflection points",
+403
+],
+[
+"video",
+"Analyzing inflection points (graphical)",
+496
+],
+[
+"exercise",
+"Inflection points intro",
+1
+]
+],
+"c5-7": [
+[
+"video",
+"Analyzing concavity (algebraic)",
+1532
+],
+[
+"video",
+"Analyzing inflection points (algebraic)",
+918
+],
+[
+"video",
+"Exploring mistakes when finding inflection points: second derivative undefined",
+1069
+],
+[
+"video",
+"Exploring mistakes when finding inflection points: not checking candidates",
+759
+],
+[
+"article",
+"Analyzing the second derivative to find inflection points",
+1794
+],
+[
+"exercise",
+"Analyze concavity",
+2
+],
+[
+"exercise",
+"Find inflection points",
+3
+],
+[
+"article",
+"Concavity review",
+1099
+],
+[
+"article",
+"Inflection points review",
+1264
+]
+],
+"c5-8": [
+[
+"video",
+"Applying the second derivative test",
+1060
+],
+[
+"exercise",
+"Second derivative test",
+3
+]
+],
+"c5-9": [
+[
+"video",
+"Sketching a curve with calculus: polynomial",
+3585
+],
+[
+"video",
+"Sketching a curve with calculus: logarithm",
+4329
+],
+[
+"video",
+"Analyzing a function with its derivative",
+1632
+]
+],
+"c5-10": [
+[
+"video",
+"Establishing a calculus-based justification for a function increasing",
+589
+],
+[
+"video",
+"Justifying a function's features using the first derivative",
+1025
+],
+[
+"article",
+"Justification using first derivative",
+1877
+],
+[
+"exercise",
+"Justification using first derivative",
+4
+],
+[
+"video",
+"Identifying inflection points from graphs of function and derivatives",
+871
+],
+[
+"video",
+"Justifying a function's features using the second derivative: inflection point",
+668
+],
+[
+"video",
+"Justifying a function's features using the second derivative: maximum point",
+741
+],
+[
+"article",
+"Justification using second derivative",
+1500
+],
+[
+"exercise",
+"Justification using second derivative",
+3
+],
+[
+"video",
+"Connecting f, f', and f'' graphically",
+1063
+],
+[
+"video",
+"Connecting f, f', and f'' graphically (another example)",
+798
+],
+[
+"exercise",
+"Connecting f, f', and f'' graphically",
+1
+]
+],
+"c5-11": [
+[
+"video",
+"Applying optimization: sum of squares",
+1286
+],
+[
+"video",
+"Applying optimization: box volume (Part 1)",
+1679
+],
+[
+"video",
+"Applying optimization: box volume (Part 2)",
+1318
+],
+[
+"video",
+"Applying optimization: profit",
+1687
+],
+[
+"video",
+"Applying optimization: cost of materials",
+1973
+],
+[
+"video",
+"Applying optimization: area of triangle & square (Part 1)",
+1010
+],
+[
+"video",
+"Applying optimization: area of triangle & square (Part 2)",
+892
+],
+[
+"video",
+"Optimization problem: extreme normaline to y=x²",
+3766
+],
+[
+"exercise",
+"Optimization",
+3
+],
+[
+"video",
+"Analyzing motion problems: finding the maximum acceleration",
+764
+]
+],
+"c5-12": [
+[
+"video",
+"Determining horizontal tangent to implicit curve",
+558
+],
+[
+"exercise",
+"Tangents to graphs of implicit relations",
+3
+]
+],
+"c5-13": [
+[
+"exercise",
+"Analyze functions (calculator-active)",
+4
+]
+],
+"c6-1": [
+[
+"video",
+"Introducing integral calculus",
+852
+],
+[
+"video",
+"Introducing definite integrals",
+419
+],
+[
+"article",
+"Exploring accumulation of change",
+2478
+],
+[
+"video",
+"Working an example: accumulation of change",
+1101
+],
+[
+"exercise",
+"Accumulation of change",
+1
+]
+],
+"c6-2": [
+[
+"video",
+"Introducing Riemann approximations",
+1045
+],
+[
+"video",
+"Over- and under-estimating of Riemann sums",
+733
+],
+[
+"article",
+"Left and right Riemann sums",
+2387
+],
+[
+"video",
+"Working an example: finding a Riemann sum using a table",
+1149
+],
+[
+"exercise",
+"Left and right Riemann sums",
+3
+],
+[
+"video",
+"Working an example: over- and under-estimation of Riemann sums",
+843
+],
+[
+"exercise",
+"Over- and under-estimation of Riemann sums",
+3
+],
+[
+"video",
+"Approximating area using midpoint sums",
+877
+],
+[
+"video",
+"Approximating area using trapezoidal sums",
+1497
+],
+[
+"article",
+"Understanding the trapezoidal rule",
+695
+],
+[
+"exercise",
+"Midpoint & trapezoidal sums",
+4
+],
+[
+"article",
+"Riemann sums review",
+1436
+],
+[
+"video",
+"Motion problem with Riemann sum approximation",
+1628
+]
+],
+"c6-3": [
+[
+"video",
+"Understanding summation notation",
+711
+],
+[
+"article",
+"Summation notation",
+657
+],
+[
+"video",
+"Working examples: Summation notation",
+961
+],
+[
+"exercise",
+"Summation notation",
+2
+]
+],
+"c6-4": [
+[
+"video",
+"Using Riemann sums in summation notation",
+1391
+],
+[
+"article",
+"Riemann sums in summation notation",
+1376
+],
+[
+"video",
+"Working an example: Riemann sums in summation notation",
+1128
+],
+[
+"exercise",
+"Riemann sums in summation notation",
+3
+],
+[
+"video",
+"Midpoint and trapezoidal sums in summation notation",
+1400
+],
+[
+"video",
+"Riemann sums in summation notation: challenge problem",
+1253
+]
+],
+"c6-5": [
+[
+"video",
+"Representing a definite integral as the limit of a Riemann sum",
+761
+],
+[
+"article",
+"Definite integral as the limit of a Riemann sum",
+1937
+],
+[
+"video",
+"Working an example: Rewriting definite integral as limit of Riemann sum",
+925
+],
+[
+"video",
+"Working an example: Rewriting limit of Riemann sum as definite integral",
+1038
+],
+[
+"exercise",
+"Definite integral as the limit of a Riemann sum",
+2
+]
+],
+"c6-6": [
+[
+"video",
+"Introducing the fundamental theorem of calculus and accumulation functions",
+1316
+],
+[
+"video",
+"Understanding functions defined by definite integrals (accumulation functions)",
+735
+],
+[
+"exercise",
+"Functions defined by definite integrals (accumulation functions)",
+1
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus",
+616
+],
+[
+"exercise",
+"Finding derivative with fundamental theorem of calculus",
+5
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus: chain rule",
+541
+],
+[
+"exercise",
+"Finding derivative with fundamental theorem of calculus: chain rule",
+5
+]
+],
+"c6-7": [
+[
+"video",
+"Interpreting the behavior of accumulation functions",
+1519
+],
+[
+"article",
+"Interpreting the behavior of accumulation functions",
+1202
+],
+[
+"exercise",
+"Interpreting the behavior of accumulation functions",
+4
+]
+],
+"c6-8": [
+[
+"video",
+"Understanding definite integrals with a negative value",
+953
+],
+[
+"video",
+"Finding definite integrals using area formulas",
+814
+],
+[
+"exercise",
+"Finding definite integrals using area formulas",
+4
+],
+[
+"video",
+"Evaluating a definite integral over a single point",
+428
+],
+[
+"video",
+"Integrating scaled version of function",
+986
+],
+[
+"video",
+"Switching bounds of definite integral",
+760
+],
+[
+"video",
+"Integrating sums of functions",
+1227
+],
+[
+"video",
+"Working examples: Finding definite integrals using algebraic properties",
+420
+],
+[
+"exercise",
+"Finding definite integrals using algebraic properties",
+4
+],
+[
+"video",
+"Evaluating definite integrals on adjacent intervals",
+549
+],
+[
+"video",
+"Working an example: Breaking up the integral's interval",
+1233
+],
+[
+"video",
+"Working an example: Merging definite integrals over adjacent intervals",
+721
+],
+[
+"exercise",
+"Definite integrals over adjacent intervals",
+4
+],
+[
+"video",
+"Evaluating functions defined by integrals: switched interval",
+487
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus: x is on lower bound",
+514
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus: x is on both bounds",
+888
+],
+[
+"video",
+"Functions defined by integrals: challenge problem",
+1601
+],
+[
+"article",
+"Definite integrals properties review",
+452
+]
+],
+"c6-9": [
+[
+"video",
+"Exploring the fundamental theorem of calculus and definite integrals",
+733
+],
+[
+"exercise",
+"The fundamental theorem of calculus and definite integrals",
+1
+],
+[
+"video",
+"Exploring antiderivatives and indefinite integrals",
+539
+],
+[
+"exercise",
+"Antiderivatives and indefinite integrals",
+2
+],
+[
+"article",
+"Proof of fundamental theorem of calculus",
+189
+]
+],
+"c6-10": [
+[
+"video",
+"Determining the reverse power rule",
+1001
+],
+[
+"exercise",
+"Reverse power rule",
+1
+],
+[
+"exercise",
+"Reverse power rule: negative and fractional powers",
+2
+],
+[
+"video",
+"Exploring indefinite integrals: sums and multiples",
+736
+],
+[
+"exercise",
+"Reverse power rule: sums and multiples",
+1
+],
+[
+"video",
+"Rewriting before integrating",
+907
+],
+[
+"exercise",
+"Reverse power rule: rewriting before integrating",
+3
+],
+[
+"video",
+"Rewriting before integrating: challenge problem",
+1059
+],
+[
+"article",
+"Reverse power rule review",
+813
+]
+],
+"c6-11": [
+[
+"video",
+"Determining the indefinite integral of 1/x",
+1339
+],
+[
+"video",
+"Determining the indefinite integrals of sin(x), cos(x), and eˣ",
+711
+],
+[
+"exercise",
+"Indefinite integrals: eˣ and 1/x",
+1
+],
+[
+"exercise",
+"Indefinite integrals: sine and cosine",
+2
+],
+[
+"exercise",
+"Integrating trig functions",
+4
+],
+[
+"article",
+"Common integrals review",
+199
+]
+],
+"c6-12": [
+[
+"video",
+"Evaluating definite integrals: reverse power rule",
+682
+],
+[
+"exercise",
+"Definite integrals: reverse power rule",
+4
+],
+[
+"video",
+"Evaluating definite integral of a rational function",
+873
+],
+[
+"video",
+"Evaluating definite integral of a radical function",
+690
+],
+[
+"video",
+"Evaluating definite integral of a trig function",
+808
+],
+[
+"video",
+"Evaluating definite integral involving a natural log function",
+1241
+],
+[
+"exercise",
+"Definite integrals: common functions",
+5
+],
+[
+"video",
+"Evaluating definite integral of a piecewise function",
+1045
+],
+[
+"video",
+"Evaluating definite integral of an absolute value function",
+1157
+],
+[
+"exercise",
+"Definite integrals of piecewise functions",
+5
+]
+],
+"c6-13": [
+[
+"video",
+"Introducing 𝘶-substitution",
+848
+],
+[
+"video",
+"Using 𝘶-substitution: multiplying by a constant",
+919
+],
+[
+"video",
+"Using 𝘶-substitution: defining 𝘶",
+597
+],
+[
+"video",
+"Using 𝘶-substitution: defining 𝘶 (more examples)",
+709
+],
+[
+"article",
+"𝘶-substitution",
+1557
+],
+[
+"exercise",
+"𝘶-substitution: defining 𝘶",
+1
+],
+[
+"video",
+"Using 𝘶-substitution: rational function",
+632
+],
+[
+"video",
+"Using 𝘶-substitution: logarithmic function",
+587
+],
+[
+"article",
+"𝘶-substitution warmup",
+390
+],
+[
+"exercise",
+"𝘶-substitution: indefinite integrals",
+2
+],
+[
+"video",
+"Using 𝘶-substitution: definite integrals",
+1036
+],
+[
+"article",
+"𝘶-substitution with definite integrals",
+1096
+],
+[
+"exercise",
+"𝘶-substitution: definite integrals",
+1
+],
+[
+"video",
+"Using 𝘶-substitution: definite integral of exponential function",
+1401
+],
+[
+"video",
+"𝘶-substitution: special application",
+898
+],
+[
+"video",
+"𝘶-substitution: double substitution",
+1367
+],
+[
+"video",
+"𝘶-substitution: challenging application",
+1589
+]
+],
+"c6-14": [
+[
+"video",
+"Integrating using long division",
+832
+],
+[
+"exercise",
+"Integration using long division",
+2
+],
+[
+"video",
+"Integrating using completing the square and the derivative of arctan(x)",
+936
+],
+[
+"exercise",
+"Integration using completing the square",
+3
+]
+],
+"c6-15": [
+[
+"video",
+"Integral of cos^3(x)",
+967
+],
+[
+"video",
+"Integral of sin^2(x) cos^3(x)",
+661
+],
+[
+"video",
+"Integral of sin^4(x)",
+859
+],
+[
+"exercise",
+"Integration using trigonometric identities",
+3
+]
+],
+"c6-16": [
+[
+"video",
+"Proving the fundamental theorem of calculus",
+2227
+],
+[
+"video",
+"Proving the second part of fundamental theorem of calculus",
+1987
+]
+],
+"c7-1": [
+[
+"video",
+"Introducing differential equations",
+1278
+],
+[
+"video",
+"Writing a differential equation",
+397
+],
+[
+"exercise",
+"Write differential equations",
+1
+]
+],
+"c7-2": [
+[
+"video",
+"Verifying solutions to differential equations",
+1052
+],
+[
+"exercise",
+"Verify solutions to differential equations",
+2
+]
+],
+"c7-3": [
+[
+"video",
+"Introducing slope fields",
+952
+],
+[
+"video",
+"Working an example: equation from slope field",
+1048
+],
+[
+"video",
+"Working an example: slope field from equation",
+595
+],
+[
+"video",
+"Working an example: forming a slope field",
+549
+],
+[
+"exercise",
+"Slope fields and equations",
+3
+]
+],
+"c7-4": [
+[
+"video",
+"Approximating solution curves in slope fields",
+1238
+],
+[
+"video",
+"Working an example: range of solution curve from slope field",
+430
+],
+[
+"exercise",
+"Reasoning using slope fields",
+2
+]
+],
+"c7-5": [
+[
+"video",
+"Introducing separable equations",
+1538
+],
+[
+"video",
+"Addressing treating differentials algebraically",
+855
+],
+[
+"article",
+"Separable differential equations",
+845
+],
+[
+"exercise",
+"Separable differential equations: find the error",
+4
+],
+[
+"video",
+"Working examples: separable differential equations",
+734
+],
+[
+"exercise",
+"Separable differential equations",
+7
+],
+[
+"video",
+"Working an example: identifying separable equations",
+850
+],
+[
+"article",
+"Identifying separable equations",
+470
+],
+[
+"exercise",
+"Identify separable equations",
+3
+]
+],
+"c7-6": [
+[
+"video",
+"Finding particular solutions to differential equations: rational function",
+748
+],
+[
+"video",
+"Finding particular solutions to differential equations: exponential function",
+608
+],
+[
+"exercise",
+"Particular solutions to differential equations",
+3
+],
+[
+"video",
+"Working an example: finding a specific solution to a separable equation",
+892
+],
+[
+"video",
+"Working an example: separable equation with an implicit solution",
+564
+],
+[
+"exercise",
+"Particular solutions to separable differential equations",
+5
+]
+],
+"c7-7": [
+[
+"video",
+"Exploring exponential models and differential equations (Part 1)",
+1277
+],
+[
+"video",
+"Exploring exponential models and differential equations (Part 2)",
+697
+],
+[
+"video",
+"Working an example: exponential solution to differential equation",
+814
+],
+[
+"exercise",
+"Differential equations: exponential model equations",
+2
+],
+[
+"exercise",
+"Differential equations: exponential model word problems",
+4
+]
+],
+"c8-1": [
+[
+"video",
+"Calculating average value over a closed interval",
+913
+],
+[
+"video",
+"Calculating average value of function over interval",
+845
+],
+[
+"exercise",
+"Average value of a function",
+2
+],
+[
+"video",
+"Exploring the mean value theorem for integrals",
+1442
+]
+],
+"c8-2": [
+[
+"video",
+"Solving motion problems with integrals: displacement vs. distance",
+1305
+],
+[
+"video",
+"Analyzing motion problems: position",
+484
+],
+[
+"video",
+"Analyzing motion problems: total distance traveled",
+488
+],
+[
+"article",
+"Motion problems (with definite integrals)",
+1536
+],
+[
+"exercise",
+"Analyzing motion problems (integral calculus)",
+3
+],
+[
+"video",
+"Working an example: motion problems (with definite integrals)",
+1511
+],
+[
+"exercise",
+"Motion problems (with integrals)",
+3
+],
+[
+"video",
+"Finding the average acceleration over interval",
+909
+]
+],
+"c8-3": [
+[
+"video",
+"Determining area under rate function gives the net change",
+1185
+],
+[
+"video",
+"Interpreting definite integral as net change",
+874
+],
+[
+"video",
+"Working examples: interpreting definite integrals in context",
+747
+],
+[
+"exercise",
+"Interpreting definite integrals in context",
+3
+],
+[
+"video",
+"Analyzing problems involving definite integrals",
+1066
+],
+[
+"article",
+"Analyzing problems involving definite integrals",
+1039
+],
+[
+"exercise",
+"Analyzing problems involving definite integrals",
+2
+],
+[
+"video",
+"Working an example: problem involving definite integral (algebraic)",
+1251
+],
+[
+"exercise",
+"Problems involving definite integrals (algebraic)",
+1
+]
+],
+"c8-4": [
+[
+"video",
+"Calculating area between a curve and the x-axis",
+1007
+],
+[
+"video",
+"Calculating area between a curve and the x-axis: negative area",
+1222
+],
+[
+"exercise",
+"Area between a curve and the x-axis",
+3
+],
+[
+"video",
+"Calculating the area between curves",
+1128
+],
+[
+"video",
+"Working an example: area between curves",
+900
+],
+[
+"exercise",
+"Area between two curves given end points",
+4
+],
+[
+"exercise",
+"Area between two curves",
+3
+],
+[
+"video",
+"Calculating the composite area between curves",
+1140
+]
+],
+"c8-5": [
+[
+"video",
+"Calculating area between a curve and the 𝘺-axis",
+680
+],
+[
+"video",
+"Calculating horizontal area between curves",
+1237
+],
+[
+"exercise",
+"Horizontal areas between curves",
+2
+]
+],
+"c8-6": [
+[
+"exercise",
+"Area between curves that intersect at more than two points (calculator-active)",
+2
+]
+],
+"c8-7": [
+[
+"video",
+"Introducing volume with cross sections",
+999
+],
+[
+"exercise",
+"Volumes with cross sections: squares and rectangles (intro)",
+3
+],
+[
+"video",
+"Exploring volume with cross sections: squares and rectangles (no graph)",
+1048
+],
+[
+"video",
+"Exploring volume with cross sections perpendicular to y-axis",
+778
+],
+[
+"exercise",
+"Volumes with cross sections: squares and rectangles",
+3
+]
+],
+"c8-8": [
+[
+"video",
+"Exploring volume with cross sections: semicircle",
+1250
+],
+[
+"video",
+"Exploring volume with cross sections: triangle",
+1410
+],
+[
+"exercise",
+"Volumes with cross sections: triangles and semicircles",
+6
+]
+],
+"c8-9": [
+[
+"video",
+"Using the disc method around x-axis",
+1596
+],
+[
+"video",
+"Generalizing the disc method around x-axis",
+506
+],
+[
+"video",
+"Using the disc method around y-axis",
+1355
+],
+[
+"exercise",
+"Disc method: revolving around x- or y-axis",
+4
+]
+],
+"c8-10": [
+[
+"video",
+"Using the disc method: rotation around horizontal line",
+1704
+],
+[
+"video",
+"Using the disc method: rotation around vertical line",
+938
+],
+[
+"video",
+"Calculating integral: disc around vertical line",
+958
+],
+[
+"exercise",
+"Disc method: revolving around other axes",
+4
+]
+],
+"c8-11": [
+[
+"video",
+"Finding the solid of revolution between two functions (leading up to the washer method)",
+1631
+],
+[
+"video",
+"Generalizing the washer method",
+1533
+],
+[
+"exercise",
+"Washer method: revolving around x- or y-axis",
+2
+]
+],
+"c8-12": [
+[
+"video",
+"Using the washer method: rotating around horizontal line (not x-axis), part 1",
+1169
+],
+[
+"video",
+"Using the washer method: rotating around horizontal line (not x-axis), part 2",
+1262
+],
+[
+"video",
+"Using the washer method: rotating around vertical line (not y-axis), part 1",
+1397
+],
+[
+"video",
+"Using the washer method: rotating around vertical line (not y-axis), part 2",
+857
+],
+[
+"exercise",
+"Washer method: revolving around other axes",
+4
+]
+],
+"c8-13": [
+[
+"exercise",
+"Contextual and analytical applications of integration (calculator-active)",
+4
+]
+],
+"d1-1": [
+[
+"video",
+"Introducing integral calculus",
+852
+],
+[
+"video",
+"Introducing definite integrals",
+419
+],
+[
+"article",
+"Exploring accumulation of change",
+2478
+],
+[
+"video",
+"Working an example: accumulation of change",
+1101
+],
+[
+"exercise",
+"Accumulation of change",
+1
+]
+],
+"d1-2": [
+[
+"video",
+"Introducing Riemann approximations",
+1045
+],
+[
+"video",
+"Over- and under-estimating of Riemann sums",
+733
+],
+[
+"article",
+"Left and right Riemann sums",
+2387
+],
+[
+"video",
+"Working an example: finding a Riemann sum using a table",
+1149
+],
+[
+"exercise",
+"Left and right Riemann sums",
+3
+],
+[
+"video",
+"Working an example: over- and under-estimation of Riemann sums",
+843
+],
+[
+"exercise",
+"Over- and under-estimation of Riemann sums",
+3
+],
+[
+"video",
+"Approximating area using midpoint sums",
+877
+],
+[
+"video",
+"Approximating area using trapezoidal sums",
+1497
+],
+[
+"article",
+"Understanding the trapezoidal rule",
+695
+],
+[
+"exercise",
+"Midpoint & trapezoidal sums",
+4
+],
+[
+"article",
+"Riemann sums review",
+1436
+],
+[
+"video",
+"Motion problem with Riemann sum approximation",
+1628
+]
+],
+"d1-3": [
+[
+"video",
+"Understanding summation notation",
+711
+],
+[
+"article",
+"Summation notation",
+657
+],
+[
+"video",
+"Working examples: Summation notation",
+961
+],
+[
+"exercise",
+"Summation notation",
+2
+]
+],
+"d1-4": [
+[
+"video",
+"Using Riemann sums in summation notation",
+1391
+],
+[
+"article",
+"Riemann sums in summation notation",
+1376
+],
+[
+"video",
+"Working an example: Riemann sums in summation notation",
+1128
+],
+[
+"exercise",
+"Riemann sums in summation notation",
+3
+],
+[
+"video",
+"Midpoint and trapezoidal sums in summation notation",
+1400
+],
+[
+"video",
+"Riemann sums in summation notation: challenge problem",
+1253
+]
+],
+"d1-5": [
+[
+"video",
+"Representing a definite integral as the limit of a Riemann sum",
+761
+],
+[
+"article",
+"Definite integral as the limit of a Riemann sum",
+1937
+],
+[
+"video",
+"Working an example: Rewriting definite integral as limit of Riemann sum",
+925
+],
+[
+"video",
+"Working an example: Rewriting limit of Riemann sum as definite integral",
+1038
+],
+[
+"exercise",
+"Definite integral as the limit of a Riemann sum",
+2
+]
+],
+"d1-6": [
+[
+"video",
+"Introducing the fundamental theorem of calculus and accumulation functions",
+1316
+],
+[
+"video",
+"Understanding functions defined by definite integrals (accumulation functions)",
+735
+],
+[
+"exercise",
+"Functions defined by definite integrals (accumulation functions)",
+1
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus",
+616
+],
+[
+"exercise",
+"Finding derivative with fundamental theorem of calculus",
+5
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus: chain rule",
+541
+],
+[
+"exercise",
+"Finding derivative with fundamental theorem of calculus: chain rule",
+5
+]
+],
+"d1-7": [
+[
+"video",
+"Interpreting the behavior of accumulation functions",
+1519
+],
+[
+"article",
+"Interpreting the behavior of accumulation functions",
+1202
+],
+[
+"exercise",
+"Interpreting the behavior of accumulation functions",
+4
+]
+],
+"d1-8": [
+[
+"video",
+"Understanding definite integrals with a negative value",
+953
+],
+[
+"video",
+"Finding definite integrals using area formulas",
+814
+],
+[
+"exercise",
+"Finding definite integrals using area formulas",
+4
+],
+[
+"video",
+"Evaluating a definite integral over a single point",
+428
+],
+[
+"video",
+"Integrating scaled version of function",
+986
+],
+[
+"video",
+"Switching bounds of definite integral",
+760
+],
+[
+"video",
+"Integrating sums of functions",
+1227
+],
+[
+"video",
+"Working examples: Finding definite integrals using algebraic properties",
+420
+],
+[
+"exercise",
+"Finding definite integrals using algebraic properties",
+4
+],
+[
+"video",
+"Evaluating definite integrals on adjacent intervals",
+549
+],
+[
+"video",
+"Working an example: Breaking up the integral's interval",
+1233
+],
+[
+"video",
+"Working an example: Merging definite integrals over adjacent intervals",
+721
+],
+[
+"exercise",
+"Definite integrals over adjacent intervals",
+4
+],
+[
+"video",
+"Evaluating functions defined by integrals: switched interval",
+487
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus: x is on lower bound",
+514
+],
+[
+"video",
+"Finding derivative with fundamental theorem of calculus: x is on both bounds",
+888
+],
+[
+"video",
+"Functions defined by integrals: challenge problem",
+1601
+],
+[
+"article",
+"Definite integrals properties review",
+452
+]
+],
+"d1-9": [
+[
+"video",
+"Exploring the fundamental theorem of calculus and definite integrals",
+733
+],
+[
+"exercise",
+"The fundamental theorem of calculus and definite integrals",
+1
+],
+[
+"video",
+"Exploring antiderivatives and indefinite integrals",
+539
+],
+[
+"exercise",
+"Antiderivatives and indefinite integrals",
+2
+],
+[
+"article",
+"Proof of fundamental theorem of calculus",
+189
+]
+],
+"d1-10": [
+[
+"video",
+"Determining the reverse power rule",
+1001
+],
+[
+"exercise",
+"Reverse power rule",
+1
+],
+[
+"exercise",
+"Reverse power rule: negative and fractional powers",
+2
+],
+[
+"video",
+"Exploring indefinite integrals: sums and multiples",
+736
+],
+[
+"exercise",
+"Reverse power rule: sums and multiples",
+1
+],
+[
+"video",
+"Rewriting before integrating",
+907
+],
+[
+"exercise",
+"Reverse power rule: rewriting before integrating",
+3
+],
+[
+"video",
+"Rewriting before integrating: challenge problem",
+1059
+],
+[
+"article",
+"Reverse power rule review",
+813
+]
+],
+"d1-11": [
+[
+"video",
+"Determining the indefinite integral of 1/x",
+1339
+],
+[
+"video",
+"Determining the indefinite integrals of sin(x), cos(x), and eˣ",
+711
+],
+[
+"exercise",
+"Indefinite integrals: eˣ and 1/x",
+1
+],
+[
+"exercise",
+"Indefinite integrals: sine and cosine",
+2
+],
+[
+"exercise",
+"Integrating trig functions",
+4
+],
+[
+"article",
+"Common integrals review",
+199
+]
+],
+"d1-12": [
+[
+"video",
+"Evaluating definite integrals: reverse power rule",
+682
+],
+[
+"exercise",
+"Definite integrals: reverse power rule",
+4
+],
+[
+"video",
+"Evaluating definite integral of a rational function",
+873
+],
+[
+"video",
+"Evaluating definite integral of a radical function",
+690
+],
+[
+"video",
+"Evaluating definite integral of a trig function",
+808
+],
+[
+"video",
+"Evaluating definite integral involving a natural log function",
+1241
+],
+[
+"exercise",
+"Definite integrals: common functions",
+5
+],
+[
+"video",
+"Evaluating definite integral of a piecewise function",
+1045
+],
+[
+"video",
+"Evaluating definite integral of an absolute value function",
+1157
+],
+[
+"exercise",
+"Definite integrals of piecewise functions",
+5
+]
+],
+"d1-13": [
+[
+"video",
+"Proving the fundamental theorem of calculus",
+2227
+],
+[
+"video",
+"Proving the second part of fundamental theorem of calculus",
+1987
+]
+],
+"d2-1": [
+[
+"video",
+"Introducing 𝘶-substitution",
+848
+],
+[
+"video",
+"Using 𝘶-substitution: multiplying by a constant",
+919
+],
+[
+"video",
+"Using 𝘶-substitution: defining 𝘶",
+597
+],
+[
+"video",
+"Using 𝘶-substitution: defining 𝘶 (more examples)",
+709
+],
+[
+"article",
+"𝘶-substitution",
+1557
+],
+[
+"exercise",
+"𝘶-substitution: defining 𝘶",
+1
+],
+[
+"video",
+"Using 𝘶-substitution: rational function",
+632
+],
+[
+"video",
+"Using 𝘶-substitution: logarithmic function",
+587
+],
+[
+"article",
+"𝘶-substitution warmup",
+390
+],
+[
+"exercise",
+"𝘶-substitution: indefinite integrals",
+2
+],
+[
+"video",
+"Using 𝘶-substitution: definite integrals",
+1036
+],
+[
+"article",
+"𝘶-substitution with definite integrals",
+1096
+],
+[
+"exercise",
+"𝘶-substitution: definite integrals",
+1
+],
+[
+"video",
+"Using 𝘶-substitution: definite integral of exponential function",
+1401
+],
+[
+"video",
+"𝘶-substitution: special application",
+898
+],
+[
+"video",
+"𝘶-substitution: double substitution",
+1367
+],
+[
+"video",
+"𝘶-substitution: challenging application",
+1589
+]
+],
+"d2-2": [
+[
+"video",
+"Integrating using long division",
+832
+],
+[
+"exercise",
+"Integration using long division",
+2
+],
+[
+"video",
+"Integrating using completing the square and the derivative of arctan(x)",
+936
+],
+[
+"exercise",
+"Integration using completing the square",
+3
+]
+],
+"d2-3": [
+[
+"video",
+"Integral of cos^3(x)",
+967
+],
+[
+"video",
+"Integral of sin^2(x) cos^3(x)",
+661
+],
+[
+"video",
+"Integral of sin^4(x)",
+859
+],
+[
+"exercise",
+"Integration using trigonometric identities",
+3
+]
+],
+"d2-4": [
+[
+"video",
+"Introduction to trigonometric substitution",
+1588
+],
+[
+"video",
+"Substitution with  x=sin(theta)",
+917
+],
+[
+"video",
+"More trig sub practice",
+1262
+],
+[
+"video",
+"Trig and u substitution together (part 1)",
+1359
+],
+[
+"video",
+"Trig and u substitution together (part 2)",
+1129
+],
+[
+"video",
+"Trig substitution with tangent",
+775
+],
+[
+"video",
+"More trig substitution with tangent",
+1287
+],
+[
+"video",
+"Long trig sub problem",
+2870
+],
+[
+"exercise",
+"Trigonometric substitution",
+5
+]
+],
+"d2-5": [
+[
+"video",
+"Integrating by parts intro",
+610
+],
+[
+"video",
+"Integrating by parts: ∫x⋅cos(x)dx",
+686
+],
+[
+"video",
+"Integrating by parts: ∫ln(x)dx",
+658
+],
+[
+"video",
+"Integrating by  parts: ∫x²⋅𝑒ˣdx",
+1131
+],
+[
+"video",
+"Integrating by parts: ∫𝑒ˣ⋅cos(x)dx",
+1216
+],
+[
+"exercise",
+"Integration by parts",
+1
+],
+[
+"video",
+"Integrating by parts: definite integrals",
+992
+],
+[
+"exercise",
+"Integration by parts: definite integrals",
+1
+],
+[
+"article",
+"Integration by parts challenge",
+500
+],
+[
+"article",
+"Integration by parts review",
+722
+]
+],
+"d2-6": [
+[
+"video",
+"Integrating with partial fractions",
+1270
+],
+[
+"exercise",
+"Integration with partial fractions",
+3
+]
+],
+"d2-7": [
+[
+"video",
+"Introducing improper integrals",
+645
+],
+[
+"video",
+"Determining if an improper integral diverges",
+427
+],
+[
+"exercise",
+"Improper integrals",
+2
+],
+[
+"article",
+"Improper integrals review",
+784
+],
+[
+"video",
+"Improper integral with two infinite bounds",
+1659
+]
+],
+"d3-1": [
+[
+"video",
+"Introducing differential equations",
+1278
+],
+[
+"video",
+"Writing a differential equation",
+397
+],
+[
+"exercise",
+"Write differential equations",
+1
+]
+],
+"d3-2": [
+[
+"video",
+"Verifying solutions to differential equations",
+1052
+],
+[
+"exercise",
+"Verify solutions to differential equations",
+2
+]
+],
+"d3-3": [
+[
+"video",
+"Introducing slope fields",
+952
+],
+[
+"video",
+"Working an example: equation from slope field",
+1048
+],
+[
+"video",
+"Working an example: slope field from equation",
+595
+],
+[
+"video",
+"Working an example: forming a slope field",
+549
+],
+[
+"exercise",
+"Slope fields and equations",
+3
+]
+],
+"d3-4": [
+[
+"video",
+"Approximating solution curves in slope fields",
+1238
+],
+[
+"video",
+"Working an example: range of solution curve from slope field",
+430
+],
+[
+"exercise",
+"Reasoning using slope fields",
+2
+]
+],
+"d3-5": [
+[
+"video",
+"Introducing Euler's method",
+1883
+],
+[
+"video",
+"Working an example: Euler's method",
+770
+],
+[
+"exercise",
+"Euler's method",
+4
+]
+],
+"d3-6": [
+[
+"video",
+"Introducing separable equations",
+1538
+],
+[
+"video",
+"Addressing treating differentials algebraically",
+855
+],
+[
+"article",
+"Separable differential equations",
+845
+],
+[
+"exercise",
+"Separable differential equations: find the error",
+4
+],
+[
+"video",
+"Working examples: separable differential equations",
+734
+],
+[
+"exercise",
+"Separable differential equations",
+7
+],
+[
+"video",
+"Working an example: identifying separable equations",
+850
+],
+[
+"article",
+"Identifying separable equations",
+470
+],
+[
+"exercise",
+"Identify separable equations",
+3
+]
+],
+"d3-7": [
+[
+"video",
+"Finding particular solutions to differential equations: rational function",
+748
+],
+[
+"video",
+"Finding particular solutions to differential equations: exponential function",
+608
+],
+[
+"exercise",
+"Particular solutions to differential equations",
+3
+],
+[
+"video",
+"Working an example: finding a specific solution to a separable equation",
+892
+],
+[
+"video",
+"Working an example: separable equation with an implicit solution",
+564
+],
+[
+"exercise",
+"Particular solutions to separable differential equations",
+5
+]
+],
+"d3-8": [
+[
+"video",
+"Exploring exponential models and differential equations (Part 1)",
+1277
+],
+[
+"video",
+"Exploring exponential models and differential equations (Part 2)",
+697
+],
+[
+"video",
+"Working an example: exponential solution to differential equation",
+814
+],
+[
+"exercise",
+"Differential equations: exponential model equations",
+2
+],
+[
+"exercise",
+"Differential equations: exponential model word problems",
+4
+]
+],
+"d3-9": [
+[
+"video",
+"Growth models: introduction",
+1568
+],
+[
+"video",
+"The logistic  growth model",
+1798
+],
+[
+"video",
+"Worked example: Logistic model word problem",
+1420
+],
+[
+"exercise",
+"Differential equations: logistic model word problems",
+3
+],
+[
+"video",
+"Logistic equations (Part 1)",
+2235
+],
+[
+"video",
+"Logistic equations (Part 2)",
+1725
+],
+[
+"video",
+"Worked example: logistic model equations",
+1325
+]
+],
+"d4-1": [
+[
+"video",
+"Calculating average value over a closed interval",
+913
+],
+[
+"video",
+"Calculating average value of function over interval",
+845
+],
+[
+"exercise",
+"Average value of a function",
+2
+],
+[
+"video",
+"Exploring the mean value theorem for integrals",
+1442
+]
+],
+"d4-2": [
+[
+"video",
+"Solving motion problems with integrals: displacement vs. distance",
+1305
+],
+[
+"video",
+"Analyzing motion problems: position",
+484
+],
+[
+"video",
+"Analyzing motion problems: total distance traveled",
+488
+],
+[
+"article",
+"Motion problems (with definite integrals)",
+1536
+],
+[
+"exercise",
+"Analyzing motion problems (integral calculus)",
+3
+],
+[
+"video",
+"Working an example: motion problems (with definite integrals)",
+1511
+],
+[
+"exercise",
+"Motion problems (with integrals)",
+3
+],
+[
+"video",
+"Finding the average acceleration over interval",
+909
+]
+],
+"d4-3": [
+[
+"video",
+"Determining area under rate function gives the net change",
+1185
+],
+[
+"video",
+"Interpreting definite integral as net change",
+874
+],
+[
+"video",
+"Working examples: interpreting definite integrals in context",
+747
+],
+[
+"exercise",
+"Interpreting definite integrals in context",
+3
+],
+[
+"video",
+"Analyzing problems involving definite integrals",
+1066
+],
+[
+"article",
+"Analyzing problems involving definite integrals",
+1039
+],
+[
+"exercise",
+"Analyzing problems involving definite integrals",
+2
+],
+[
+"video",
+"Working an example: problem involving definite integral (algebraic)",
+1251
+],
+[
+"exercise",
+"Problems involving definite integrals (algebraic)",
+1
+]
+],
+"d4-4": [
+[
+"video",
+"Calculating area between a curve and the x-axis",
+1007
+],
+[
+"video",
+"Calculating area between a curve and the x-axis: negative area",
+1222
+],
+[
+"exercise",
+"Area between a curve and the x-axis",
+3
+],
+[
+"video",
+"Calculating the area between curves",
+1128
+],
+[
+"video",
+"Working an example: area between curves",
+900
+],
+[
+"exercise",
+"Area between two curves given end points",
+4
+],
+[
+"exercise",
+"Area between two curves",
+3
+],
+[
+"video",
+"Calculating the composite area between curves",
+1140
+]
+],
+"d4-5": [
+[
+"video",
+"Calculating area between a curve and the 𝘺-axis",
+680
+],
+[
+"video",
+"Calculating horizontal area between curves",
+1237
+],
+[
+"exercise",
+"Horizontal areas between curves",
+2
+]
+],
+"d4-6": [
+[
+"exercise",
+"Area between curves that intersect at more than two points (calculator-active)",
+2
+]
+],
+"d4-7": [
+[
+"video",
+"Introducing volume with cross sections",
+999
+],
+[
+"exercise",
+"Volumes with cross sections: squares and rectangles (intro)",
+3
+],
+[
+"video",
+"Exploring volume with cross sections: squares and rectangles (no graph)",
+1048
+],
+[
+"video",
+"Exploring volume with cross sections perpendicular to y-axis",
+778
+],
+[
+"exercise",
+"Volumes with cross sections: squares and rectangles",
+3
+]
+],
+"d4-8": [
+[
+"video",
+"Exploring volume with cross sections: semicircle",
+1250
+],
+[
+"video",
+"Exploring volume with cross sections: triangle",
+1410
+],
+[
+"exercise",
+"Volumes with cross sections: triangles and semicircles",
+6
+]
+],
+"d4-9": [
+[
+"video",
+"Using the disc method around x-axis",
+1596
+],
+[
+"video",
+"Generalizing the disc method around x-axis",
+506
+],
+[
+"video",
+"Using the disc method around y-axis",
+1355
+],
+[
+"exercise",
+"Disc method: revolving around x- or y-axis",
+4
+]
+],
+"d4-10": [
+[
+"video",
+"Using the disc method: rotation around horizontal line",
+1704
+],
+[
+"video",
+"Using the disc method: rotation around vertical line",
+938
+],
+[
+"video",
+"Calculating integral: disc around vertical line",
+958
+],
+[
+"exercise",
+"Disc method: revolving around other axes",
+4
+]
+],
+"d4-11": [
+[
+"video",
+"Finding the solid of revolution between two functions (leading up to the washer method)",
+1631
+],
+[
+"video",
+"Generalizing the washer method",
+1533
+],
+[
+"exercise",
+"Washer method: revolving around x- or y-axis",
+2
+]
+],
+"d4-12": [
+[
+"video",
+"Using the washer method: rotating around horizontal line (not x-axis), part 1",
+1169
+],
+[
+"video",
+"Using the washer method: rotating around horizontal line (not x-axis), part 2",
+1262
+],
+[
+"video",
+"Using the washer method: rotating around vertical line (not y-axis), part 1",
+1397
+],
+[
+"video",
+"Using the washer method: rotating around vertical line (not y-axis), part 2",
+857
+],
+[
+"exercise",
+"Washer method: revolving around other axes",
+4
+]
+],
+"d4-13": [
+[
+"video",
+"Arc length intro",
+1081
+],
+[
+"video",
+"Worked example: arc length",
+1063
+],
+[
+"exercise",
+"Arc length",
+1
+],
+[
+"video",
+"Worked example: arc length (advanced)",
+1537
+]
+],
+"d4-14": [
+[
+"exercise",
+"Contextual and analytical applications of integration (calculator-active)",
+4
+]
+],
+"d5-1": [
+[
+"video",
+"Parametric equations intro",
+1961
+],
+[
+"video",
+"Parametric equations differentiation",
+958
+],
+[
+"exercise",
+"Parametric equations differentiation",
+2
+]
+],
+"d5-2": [
+[
+"video",
+"Second derivatives (parametric functions)",
+1020
+],
+[
+"exercise",
+"Second derivatives (parametric functions)",
+1
+]
+],
+"d5-3": [
+[
+"video",
+"Parametric curve arc length",
+1082
+],
+[
+"video",
+"Worked example: Parametric arc length",
+762
+],
+[
+"exercise",
+"Parametric curve arc length",
+1
+]
+],
+"d5-4": [
+[
+"video",
+"Vector-valued functions intro",
+1261
+],
+[
+"video",
+"Vector-valued functions differentiation",
+2609
+],
+[
+"exercise",
+"Vector-valued functions differentiation",
+1
+],
+[
+"video",
+"Second derivatives (vector-valued functions)",
+692
+],
+[
+"exercise",
+"Second derivatives (vector-valued functions)",
+1
+]
+],
+"d5-5": [
+[
+"video",
+"Planar motion example: acceleration vector",
+743
+],
+[
+"exercise",
+"Planar motion (differential calc)",
+4
+],
+[
+"video",
+"Motion along a curve: finding rate of change",
+978
+],
+[
+"video",
+"Motion along a curve: finding velocity magnitude",
+1080
+],
+[
+"exercise",
+"Motion along a curve (differential calc)",
+2
+],
+[
+"video",
+"Planar motion (with integrals)",
+1248
+],
+[
+"exercise",
+"Planar motion (with integrals)",
+2
+]
+],
+"d5-6": [
+[
+"video",
+"Polar functions derivatives",
+1666
+],
+[
+"video",
+"Worked example: differentiating polar functions",
+1027
+],
+[
+"exercise",
+"Differentiate polar functions",
+3
+],
+[
+"exercise",
+"Tangents to polar curves",
+3
+]
+],
+"d5-7": [
+[
+"video",
+"Area bounded by polar curves",
+1072
+],
+[
+"video",
+"Worked example: Area enclosed by cardioid",
+1065
+],
+[
+"exercise",
+"Area bounded by polar curves intro",
+4
+],
+[
+"exercise",
+"Area bounded by polar curves",
+3
+]
+],
+"d5-8": [
+[
+"video",
+"Worked example: Area between two polar graphs",
+914
+],
+[
+"exercise",
+"Area between two polar curves",
+2
+]
+],
+"d5-9": [
+[
+"video",
+"Arc length of polar curves",
+1895
+],
+[
+"video",
+"Worked example: Arc length of polar curves",
+885
+],
+[
+"exercise",
+"Arc length of polar curves",
+4
+]
+],
+"d5-10": [
+[
+"video",
+"Evaluating definite integral with calculator",
+503
+],
+[
+"exercise",
+"Area with polar functions (calculator-active)",
+5
+]
+],
+"d6-1": [
+[
+"video",
+"Convergent and divergent sequences",
+845
+],
+[
+"video",
+"Worked example: sequence convergence/divergence",
+726
+],
+[
+"exercise",
+"Sequence convergence/divergence",
+3
+],
+[
+"video",
+"Partial sums intro",
+971
+],
+[
+"video",
+"Partial sums: formula for nth term from partial sum",
+659
+],
+[
+"video",
+"Partial sums: term value from partial sum",
+664
+],
+[
+"exercise",
+"Partial sums intro",
+3
+],
+[
+"video",
+"Infinite series as limit of partial sums",
+749
+],
+[
+"exercise",
+"Partial sums & series",
+2
+]
+],
+"d6-2": [
+[
+"video",
+"Worked example: convergent geometric series",
+612
+],
+[
+"video",
+"Worked example: divergent geometric series",
+500
+],
+[
+"exercise",
+"Infinite geometric series",
+3
+],
+[
+"video",
+"Infinite geometric series word problem: bouncing ball",
+793
+],
+[
+"video",
+"Infinite geometric series word problem: repeating decimal",
+1159
+],
+[
+"article",
+"Proof of infinite geometric series formula",
+121
+],
+[
+"video",
+"Convergent & divergent geometric series (with manipulation)",
+1204
+]
+],
+"d6-3": [
+[
+"video",
+"nth term divergence test",
+1349
+],
+[
+"exercise",
+"nth term test",
+3
+]
+],
+"d6-4": [
+[
+"video",
+"Integral test",
+1410
+],
+[
+"video",
+"Worked example: Integral test",
+1343
+],
+[
+"exercise",
+"Integral test",
+2
+]
+],
+"d6-5": [
+[
+"video",
+"Harmonic series and 𝑝-series",
+941
+],
+[
+"video",
+"Worked example: p-series",
+474
+],
+[
+"exercise",
+"p-series",
+2
+],
+[
+"article",
+"Proof of p-series convergence criteria",
+78
+]
+],
+"d6-6": [
+[
+"video",
+"Direct comparison test",
+760
+],
+[
+"video",
+"Worked example: direct comparison test",
+843
+],
+[
+"exercise",
+"Direct comparison test",
+3
+],
+[
+"video",
+"Limit comparison test",
+1156
+],
+[
+"video",
+"Worked example: limit comparison test",
+831
+],
+[
+"exercise",
+"Limit comparison test",
+2
+],
+[
+"video",
+"Proof: harmonic series diverges",
+1076
+]
+],
+"d6-7": [
+[
+"video",
+"Alternating series test",
+917
+],
+[
+"video",
+"Worked example: alternating series",
+570
+],
+[
+"exercise",
+"Alternating series test",
+3
+]
+],
+"d6-8": [
+[
+"video",
+"Ratio test",
+1480
+],
+[
+"exercise",
+"Ratio test",
+3
+]
+],
+"d6-9": [
+[
+"video",
+"Conditional & absolute convergence",
+765
+],
+[
+"exercise",
+"Determine absolute or conditional convergence",
+2
+]
+],
+"d6-10": [
+[
+"video",
+"Alternating series remainder",
+1439
+],
+[
+"video",
+"Worked example: alternating series remainder",
+1650
+],
+[
+"exercise",
+"Alternating series remainder",
+2
+]
+],
+"d6-11": [
+[
+"video",
+"Taylor & Maclaurin polynomials intro (part 1)",
+2418
+],
+[
+"video",
+"Taylor & Maclaurin polynomials intro (part 2)",
+1289
+],
+[
+"video",
+"Worked example: Maclaurin polynomial",
+822
+],
+[
+"video",
+"Worked example: coefficient in Maclaurin polynomial",
+568
+],
+[
+"video",
+"Worked example: coefficient in Taylor polynomial",
+673
+],
+[
+"exercise",
+"Taylor & Maclaurin polynomials",
+4
+],
+[
+"video",
+"Visualizing Taylor polynomial approximations",
+1276
+]
+],
+"d6-12": [
+[
+"video",
+"Taylor polynomial remainder (part 1)",
+2133
+],
+[
+"video",
+"Taylor polynomial remainder (part 2)",
+3167
+],
+[
+"video",
+"Worked example: estimating sin(0.4) using Lagrange error bound",
+1344
+],
+[
+"video",
+"Worked example: estimating eˣ using Lagrange error bound",
+1545
+],
+[
+"exercise",
+"Lagrange error bound",
+3
+]
+],
+"d6-13": [
+[
+"video",
+"Power series intro",
+1178
+],
+[
+"video",
+"Worked example: interval of convergence",
+1409
+],
+[
+"exercise",
+"Interval of convergence",
+1
+]
+],
+"d6-14": [
+[
+"video",
+"Function as a geometric series",
+754
+],
+[
+"video",
+"Geometric series as a function",
+857
+],
+[
+"video",
+"Power series of arctan(2x)",
+1817
+],
+[
+"video",
+"Power series of ln(1+x³)",
+2234
+],
+[
+"exercise",
+"Function as a geometric series",
+1
+],
+[
+"video",
+"Geometric series interval of convergence",
+900
+]
+],
+"d6-15": [
+[
+"video",
+"Maclaurin series of cos(x)",
+1015
+],
+[
+"video",
+"Maclaurin series of sin(x)",
+1201
+],
+[
+"video",
+"Maclaurin series of eˣ",
+1093
+],
+[
+"video",
+"Worked example: power series from cos(x)",
+1396
+],
+[
+"video",
+"Worked example: cosine function from power series",
+1094
+],
+[
+"video",
+"Worked example: recognizing function from Taylor series",
+793
+],
+[
+"exercise",
+"Maclaurin series of sin(x), cos(x), and eˣ",
+4
+],
+[
+"video",
+"Visualizing Taylor series approximations",
+1109
+],
+[
+"video",
+"Euler's formula & Euler's identity",
+1854
+]
+],
+"d6-16": [
+[
+"video",
+"Integrating power series",
+1052
+],
+[
+"video",
+"Differentiating power series",
+1341
+],
+[
+"exercise",
+"Integrate & differentiate power series",
+3
+],
+[
+"video",
+"Finding function from power series by integrating",
+1041
+],
+[
+"exercise",
+"Integrals & derivatives of functions with known power series",
+2
+],
+[
+"video",
+"Interval of convergence for derivative and integral",
+1429
+],
+[
+"video",
+"Converting explicit series terms to summation notation",
+531
+],
+[
+"video",
+"Converting explicit series terms to summation notation (n ≥ 2)",
+703
+]
+],
+"d6-17": [
+[
+"video",
+"Telescoping series",
+1944
+],
+[
+"video",
+"Divergent telescoping series",
+748
+]
+],
+"d6-18": [
+[
+"video",
+"Formal definition for limit of a sequence",
+765
+],
+[
+"video",
+"Proving a sequence converges using the formal definition",
+997
+],
+[
+"video",
+"Finite geometric series formula",
+1100
+],
+[
+"video",
+"Infinite geometric series formula intuition",
+1299
+],
+[
+"video",
+"Proof of infinite geometric series as a limit",
+782
+],
+[
+"video",
+"Proof of p-series convergence criteria",
+1665
+]
+],
+"m1-1": [
+[
+"video",
+"Multivariable functions",
+1267
+]
+],
+"m1-2": [
+[
+"article",
+"Prerequisites overview",
+324
+],
+[
+"article",
+"Vectors and notation",
+1097
+],
+[
+"article",
+"Dot products",
+810
+],
+[
+"article",
+"Cross products",
+1107
+],
+[
+"article",
+"Matrices, intro",
+1049
+],
+[
+"article",
+"Visualizing matrices",
+2083
+],
+[
+"article",
+"Determinants",
+1768
+]
+],
+"m1-3": [
+[
+"video",
+"Representing points in 3d",
+1313
+],
+[
+"video",
+"Introduction to 3d graphs",
+1306
+],
+[
+"video",
+"Interpreting graphs with slices",
+920
+],
+[
+"video",
+"Contour plots",
+1035
+]
+],
+"m1-4": [
+[
+"video",
+"Parametric curves",
+1027
+],
+[
+"video",
+"Parametric surfaces",
+1058
+],
+[
+"video",
+"Vector fields, introduction",
+960
+],
+[
+"video",
+"Fluid flow and vector fields",
+706
+],
+[
+"video",
+"3d vector fields, introduction",
+1032
+],
+[
+"video",
+"3d vector field example",
+882
+]
+],
+"m1-5": [
+[
+"video",
+"Transformations, part 1",
+912
+],
+[
+"video",
+"Transformations, part 2",
+886
+],
+[
+"video",
+"Transformations, part 3",
+699
+]
+],
+"m1-6": [
+[
+"article",
+"What are multivariable functions?",
+1815
+],
+[
+"article",
+"Reduce reliance on graphs",
+940
+],
+[
+"article",
+"Multidimensional graphs",
+1742
+],
+[
+"article",
+"Contour maps",
+1006
+],
+[
+"article",
+"Parametric functions, one parameter",
+1206
+],
+[
+"article",
+"Parametric functions, two parameters",
+2041
+],
+[
+"article",
+"Vector fields",
+2035
+],
+[
+"article",
+"Transformations",
+1520
+]
+],
+"m2-1": [
+[
+"video",
+"Partial derivatives, introduction",
+1964
+],
+[
+"exercise",
+"Basic partial derivatives",
+3
+],
+[
+"exercise",
+"Finding partial derivatives",
+4
+],
+[
+"video",
+"Graphical understanding of partial derivatives",
+1355
+],
+[
+"video",
+"Formal definition of partial derivatives",
+1555
+],
+[
+"video",
+"Symmetry of second partial derivatives",
+1335
+],
+[
+"exercise",
+"Higher order partial derivatives",
+4
+]
+],
+"m2-2": [
+[
+"video",
+"Gradient",
+1037
+],
+[
+"exercise",
+"Finding gradients",
+4
+],
+[
+"video",
+"Gradient and graphs",
+1220
+],
+[
+"exercise",
+"Visual gradient",
+3
+],
+[
+"video",
+"Gradient and contour maps",
+1253
+],
+[
+"video",
+"Directional derivative",
+1470
+],
+[
+"video",
+"Directional derivative, formal definition",
+1256
+],
+[
+"exercise",
+"Finding directional derivatives",
+6
+],
+[
+"video",
+"Directional derivatives and slope",
+1613
+],
+[
+"video",
+"Why the gradient is the direction of steepest ascent",
+1942
+]
+],
+"m2-3": [
+[
+"article",
+"Introduction to partial derivatives",
+2215
+],
+[
+"article",
+"Second partial derivatives",
+1007
+],
+[
+"article",
+"The gradient",
+2122
+],
+[
+"article",
+"Directional derivatives (introduction)",
+2128
+],
+[
+"article",
+"Directional derivatives (going deeper)",
+1649
+]
+],
+"m2-4": [
+[
+"video",
+"Vector-valued functions intro",
+1261
+],
+[
+"video",
+"Vector-valued functions differentiation",
+2609
+],
+[
+"exercise",
+"Vector-valued functions differentiation",
+1
+],
+[
+"video",
+"Differential of a vector valued function",
+865
+],
+[
+"video",
+"Vector valued function derivative example",
+2054
+],
+[
+"exercise",
+"Parametric velocity and speed",
+4
+]
+],
+"m2-5": [
+[
+"video",
+"Multivariable chain rule",
+1679
+],
+[
+"exercise",
+"Multivariable chain rule intro",
+2
+],
+[
+"video",
+"Multivariable chain rule intuition",
+1487
+],
+[
+"exercise",
+"Multivariable chain rule",
+4
+],
+[
+"video",
+"Vector form of the multivariable chain rule",
+932
+],
+[
+"video",
+"Multivariable chain rule and directional derivatives",
+1206
+],
+[
+"video",
+"More formal treatment of multivariable chain rule",
+2251
+]
+],
+"m2-6": [
+[
+"video",
+"Curvature intuition",
+886
+],
+[
+"video",
+"Curvature formula, part 1",
+1179
+],
+[
+"video",
+"Curvature formula, part 2",
+1201
+],
+[
+"video",
+"Curvature formula, part 3",
+1573
+],
+[
+"video",
+"Curvature formula, part 4",
+1670
+],
+[
+"video",
+"Curvature formula, part 5",
+1563
+],
+[
+"video",
+"Curvature of a helix, part 1",
+1133
+],
+[
+"video",
+"Curvature of a helix, part 2",
+1236
+],
+[
+"video",
+"Curvature of a cycloid",
+789
+]
+],
+"m2-7": [
+[
+"video",
+"Computing the partial derivative of a vector-valued function",
+437
+],
+[
+"exercise",
+"Visual parametric surfaces",
+2
+],
+[
+"video",
+"Partial derivative of a parametric surface, part 1",
+1859
+],
+[
+"video",
+"Partial derivative of a parametric surface, part 2",
+1315
+],
+[
+"exercise",
+"Partial derivatives of vector valued functions",
+3
+],
+[
+"video",
+"Partial derivatives of vector fields",
+1723
+],
+[
+"video",
+"Partial derivatives of vector fields, component by component",
+1476
+]
+],
+"m2-8": [
+[
+"article",
+"Derivatives of vector-valued functions",
+958
+],
+[
+"article",
+"Curvature",
+2746
+],
+[
+"article",
+"Multivariable chain rule, simple version",
+2468
+],
+[
+"article",
+"Partial derivatives of parametric surfaces",
+1159
+]
+],
+"m2-9": [
+[
+"video",
+"Divergence intuition, part 1",
+1312
+],
+[
+"video",
+"Divergence intuition, part 2",
+1171
+],
+[
+"exercise",
+"Visual divergence",
+3
+],
+[
+"video",
+"Divergence formula, part 1",
+697
+],
+[
+"video",
+"Divergence formula, part 2",
+1253
+],
+[
+"exercise",
+"Finding divergence",
+4
+],
+[
+"video",
+"Divergence example",
+812
+],
+[
+"video",
+"Divergence notation",
+922
+]
+],
+"m2-10": [
+[
+"video",
+"2d curl intuition",
+832
+],
+[
+"exercise",
+"Visual curl",
+3
+],
+[
+"video",
+"2d curl formula",
+1164
+],
+[
+"video",
+"2d curl example",
+1014
+],
+[
+"exercise",
+"Finding curl in 2D",
+2
+],
+[
+"video",
+"2d curl nuance",
+1042
+],
+[
+"video",
+"Describing rotation in 3d with a vector",
+1264
+],
+[
+"video",
+"3d curl intuition, part 1",
+1158
+],
+[
+"video",
+"3d curl intuition, part 2",
+1823
+],
+[
+"video",
+"3d curl formula, part 1",
+1483
+],
+[
+"video",
+"3d curl formula, part 2",
+1191
+],
+[
+"video",
+"3d curl computation example",
+987
+],
+[
+"exercise",
+"Finding curl in 3D",
+3
+],
+[
+"exercise",
+"Symbols practice: The gradient",
+3
+]
+],
+"m2-11": [
+[
+"article",
+"Divergence",
+1896
+],
+[
+"article",
+"Intuition for divergence formula",
+1111
+],
+[
+"article",
+"Curl warmup, fluid rotation in two dimensions",
+1683
+],
+[
+"article",
+"Curl, fluid rotation in three dimensions",
+4122
+]
+],
+"m2-12": [
+[
+"video",
+"Laplacian intuition",
+1126
+],
+[
+"video",
+"Laplacian computation example",
+909
+],
+[
+"video",
+"Explicit Laplacian formula",
+730
+],
+[
+"video",
+"Harmonic Functions",
+2422
+],
+[
+"exercise",
+"Finding the Laplacian",
+4
+]
+],
+"m2-13": [
+[
+"video",
+"Jacobian prerequisite knowledge",
+1599
+],
+[
+"video",
+"Local linearity for a multivariable function",
+1048
+],
+[
+"video",
+"The Jacobian matrix",
+1242
+],
+[
+"video",
+"Computing a Jacobian matrix",
+745
+],
+[
+"exercise",
+"Finding the Jacobian",
+2
+],
+[
+"video",
+"The Jacobian Determinant",
+1621
+],
+[
+"exercise",
+"Jacobian determinant",
+4
+]
+],
+"m3-1": [
+[
+"video",
+"What is a tangent plane",
+700
+],
+[
+"video",
+"Controlling a plane in space",
+2303
+],
+[
+"video",
+"Computing a tangent plane",
+1806
+],
+[
+"exercise",
+"Finding tangent planes",
+4
+],
+[
+"video",
+"Local linearization",
+1997
+],
+[
+"article",
+"Tangent planes",
+1280
+],
+[
+"article",
+"Local linearization",
+2331
+]
+],
+"m3-2": [
+[
+"video",
+"What do quadratic approximations look like",
+996
+],
+[
+"video",
+"Quadratic approximation formula, part 1",
+1487
+],
+[
+"video",
+"Quadratic approximation formula, part 2",
+2061
+],
+[
+"video",
+"Quadratic approximation example",
+2395
+],
+[
+"video",
+"The Hessian matrix",
+1216
+],
+[
+"exercise",
+"The Hessian matrix",
+2
+],
+[
+"video",
+"Expressing a quadratic form with a matrix",
+1674
+],
+[
+"video",
+"Vector form of multivariable quadratic approximation",
+1599
+],
+[
+"article",
+"The Hessian",
+692
+],
+[
+"article",
+"Quadratic approximation",
+3145
+]
+],
+"m3-3": [
+[
+"video",
+"Multivariable maxima and minima",
+1723
+],
+[
+"exercise",
+"Find critical points of multivariable functions",
+3
+],
+[
+"video",
+"Saddle points",
+1234
+],
+[
+"exercise",
+"Visual zero gradient",
+4
+],
+[
+"video",
+"Warm up to the second partial derivative test",
+2325
+],
+[
+"video",
+"Second partial derivative test",
+2474
+],
+[
+"video",
+"Second partial derivative test intuition",
+2252
+],
+[
+"video",
+"Second partial derivative test example, part 1",
+1175
+],
+[
+"video",
+"Second partial derivative test example, part 2",
+1407
+],
+[
+"exercise",
+"Classifying critical points",
+4
+]
+],
+"m3-4": [
+[
+"article",
+"Maxima, minima, and saddle points",
+2208
+],
+[
+"article",
+"Second partial derivative test",
+1680
+],
+[
+"article",
+"Reasoning behind second partial derivative test",
+3060
+],
+[
+"article",
+"Examples: Second partial derivative test",
+2757
+],
+[
+"article",
+"Gradient descent",
+1492
+]
+],
+"m3-5": [
+[
+"video",
+"Constrained optimization introduction",
+1195
+],
+[
+"video",
+"Lagrange multipliers, using tangency to solve constrained optimization",
+1629
+],
+[
+"video",
+"Finishing the intro lagrange multiplier example",
+1284
+],
+[
+"video",
+"Lagrange multiplier example, part 1",
+1352
+],
+[
+"video",
+"Lagrange multiplier example, part 2",
+1159
+],
+[
+"video",
+"The Lagrangian",
+2348
+],
+[
+"video",
+"Meaning of the Lagrange multiplier",
+1962
+],
+[
+"video",
+"Proof for the meaning of Lagrange multipliers",
+2848
+]
+],
+"m3-6": [
+[
+"article",
+"Lagrange multipliers, introduction",
+2982
+],
+[
+"article",
+"Lagrange multipliers, examples",
+1687
+],
+[
+"article",
+"Interpretation of Lagrange multipliers",
+1938
+]
+],
+"m4-1": [
+[
+"video",
+"Introduction to the line integral",
+3554
+],
+[
+"video",
+"Line integral example 1",
+2391
+],
+[
+"video",
+"Line integral example 2 (part 1)",
+2204
+],
+[
+"video",
+"Line integral example 2 (part 2)",
+1679
+],
+[
+"exercise",
+"Line integrals of scalar functions",
+3
+]
+],
+"m4-2": [
+[
+"article",
+"Arc length of function graphs, introduction",
+2123
+],
+[
+"article",
+"Arc length of function graphs, examples",
+2279
+],
+[
+"article",
+"Arc length of parametric curves",
+1342
+],
+[
+"article",
+"Notation for integrating along a curve",
+1251
+],
+[
+"article",
+"Line integrals in a scalar field",
+2870
+]
+],
+"m4-3": [
+[
+"video",
+"Line integrals and vector fields",
+2729
+],
+[
+"video",
+"Using a line integral to find work",
+2016
+],
+[
+"exercise",
+"Line integrals in vector fields",
+3
+],
+[
+"video",
+"Parametrization of a reverse path",
+1271
+],
+[
+"video",
+"Scalar field line integral independent of path direction",
+2625
+],
+[
+"video",
+"Vector field line integrals dependent on path direction",
+2561
+],
+[
+"video",
+"Path independence for line integrals",
+2688
+],
+[
+"video",
+"Closed curve line integrals of conservative vector fields",
+1327
+],
+[
+"exercise",
+"Line integrals in conservative vector fields",
+2
+],
+[
+"video",
+"Example of closed line integral of conservative field",
+1812
+],
+[
+"video",
+"Second example of line integral of conservative vector field",
+1738
+],
+[
+"exercise",
+"Distinguishing conservative vector fields",
+2
+],
+[
+"exercise",
+"Potential functions",
+1
+]
+],
+"m4-4": [
+[
+"article",
+"Line integrals in a vector field",
+3242
+],
+[
+"article",
+"Fundamental theorem of line integrals",
+2337
+],
+[
+"article",
+"Conservative vector fields",
+2644
+],
+[
+"article",
+"Flux in two dimensions",
+2619
+],
+[
+"article",
+"Constructing a unit normal vector to curve",
+1450
+]
+],
+"m4-5": [
+[
+"video",
+"Double integral 1",
+1885
+],
+[
+"video",
+"Double integrals 2",
+1642
+],
+[
+"exercise",
+"Iterated integrals",
+4
+],
+[
+"video",
+"Double integrals 3",
+1234
+],
+[
+"video",
+"Double integrals 4",
+1764
+],
+[
+"video",
+"Double integrals 5",
+1638
+],
+[
+"video",
+"Double integrals 6",
+1658
+],
+[
+"exercise",
+"Double integrals with variable bounds",
+2
+],
+[
+"exercise",
+"Finding bounds of regions",
+2
+],
+[
+"exercise",
+"Switching bounds on double integrals",
+3
+]
+],
+"m4-6": [
+[
+"article",
+"Double integrals",
+1834
+],
+[
+"article",
+"Double integrals over non-rectangular regions",
+2562
+],
+[
+"article",
+"Double integrals beyond volume",
+2957
+],
+[
+"video",
+"Polar coordinates",
+1835
+],
+[
+"article",
+"Double integrals in polar coordinates",
+2685
+]
+],
+"m4-7": [
+[
+"video",
+"Triple integrals 1",
+1968
+],
+[
+"video",
+"Triple integrals 2",
+1242
+],
+[
+"video",
+"Triple integrals 3",
+2094
+],
+[
+"exercise",
+"Triple integrals",
+3
+],
+[
+"article",
+"Triple integrals",
+3618
+]
+],
+"m4-8": [
+[
+"exercise",
+"Change of variables: Bound",
+3
+],
+[
+"exercise",
+"Change of variables: Factor",
+4
+]
+],
+"m4-9": [
+[
+"exercise",
+"Double integrals in polar",
+2
+],
+[
+"article",
+"Triple integrals in cylindrical coordinates",
+2376
+],
+[
+"article",
+"Triple integrals in spherical coordinates",
+2450
+],
+[
+"exercise",
+"Integrals in spherical and cylindrical coordinates",
+3
+]
+],
+"m4-10": [
+[
+"video",
+"Parametrizing a surface, part 1",
+3282
+],
+[
+"video",
+"Determining a position vector-valued function for a parametrization of two parameters",
+2671
+],
+[
+"video",
+"Partial derivatives of vector-valued functions",
+1705
+]
+],
+"m4-11": [
+[
+"video",
+"Introduction to the surface integral",
+3674
+],
+[
+"exercise",
+"Find area elements",
+3
+],
+[
+"video",
+"Example of calculating a surface integral part 1",
+1792
+],
+[
+"video",
+"Example of calculating a surface integral part 2",
+1662
+],
+[
+"video",
+"Example of calculating a surface integral part 3",
+1553
+],
+[
+"exercise",
+"Surface integrals to find surface area",
+4
+],
+[
+"video",
+"Surface integral example, part 1",
+1955
+],
+[
+"video",
+"Surface integral example part 2",
+2111
+],
+[
+"video",
+"Surface integral example part 3: The home stretch",
+2159
+],
+[
+"video",
+"Surface integral ex2 part 1",
+936
+],
+[
+"video",
+"Surface integral ex2 part 2",
+1600
+],
+[
+"video",
+"Surface integral ex3 part 1",
+1521
+],
+[
+"video",
+"Surface integral ex3 part 2",
+1525
+],
+[
+"video",
+"Surface integral ex3 part 3",
+2276
+],
+[
+"video",
+"Surface integral ex3 part 4",
+673
+]
+],
+"m4-12": [
+[
+"article",
+"Surface area integrals",
+3503
+],
+[
+"article",
+"Surface area example",
+1922
+],
+[
+"article",
+"Surface integrals",
+1621
+],
+[
+"article",
+"Surface integral example",
+1552
+]
+],
+"m4-13": [
+[
+"video",
+"Conceptual understanding of flux",
+1621
+],
+[
+"video",
+"Constructing a unit normal vector",
+1286
+],
+[
+"video",
+"Vector representation of a surface integral",
+1793
+]
+],
+"m4-14": [
+[
+"article",
+"Unit normal vector of a surface",
+1625
+],
+[
+"article",
+"Flux in three dimensions",
+1643
+],
+[
+"article",
+"Flux in 3D example",
+2641
+]
+],
+"m5-1": [
+[
+"article",
+"Why care about the formal definitions of divergence and curl?",
+432
+],
+[
+"article",
+"Formal definition of divergence in two dimensions",
+2341
+],
+[
+"article",
+"Formal definition of divergence in three dimensions",
+823
+],
+[
+"article",
+"Formal definition of curl in two dimensions",
+2456
+],
+[
+"article",
+"Formal definition of curl in three dimensions",
+2975
+]
+],
+"m5-2": [
+[
+"exercise",
+"Simple, closed, connected, piecewise-smooth practice",
+4
+],
+[
+"video",
+"Green's theorem proof (part 1)",
+2320
+],
+[
+"video",
+"Green's theorem proof (part 2)",
+3153
+],
+[
+"video",
+"Green's theorem example 1",
+1559
+],
+[
+"video",
+"Green's theorem example 2",
+1076
+],
+[
+"exercise",
+"Circulation form of Green's theorem",
+3
+]
+],
+"m5-3": [
+[
+"article",
+"Green's theorem",
+3592
+],
+[
+"article",
+"Green's theorem examples",
+3433
+]
+],
+"m5-4": [
+[
+"video",
+"Constructing a unit normal vector to a curve",
+1868
+],
+[
+"video",
+"2D divergence theorem",
+432
+],
+[
+"video",
+"Conceptual clarification for 2D divergence theorem",
+1554
+],
+[
+"exercise",
+"Normal form of Green's theorem",
+3
+]
+],
+"m5-5": [
+[
+"video",
+"Stokes' theorem intuition",
+2360
+],
+[
+"video",
+"Green's and Stokes' theorem relationship",
+1214
+],
+[
+"video",
+"Orienting boundary with surface",
+655
+],
+[
+"video",
+"Orientation and stokes",
+837
+],
+[
+"exercise",
+"Orientations and boundaries",
+4
+],
+[
+"video",
+"Conditions for stokes theorem",
+875
+],
+[
+"video",
+"Stokes example part 1",
+141
+],
+[
+"video",
+"Stokes example part 2",
+735
+],
+[
+"video",
+"Stokes example part 3",
+1421
+],
+[
+"video",
+"Stokes example part 4",
+1213
+],
+[
+"exercise",
+"Stokes' theorem",
+3
+],
+[
+"video",
+"Evaluating line integral directly - part 1",
+1310
+],
+[
+"video",
+"Evaluating line integral directly - part 2",
+1165
+]
+],
+"m5-6": [
+[
+"article",
+"Stokes' theorem",
+2679
+],
+[
+"article",
+"Stokes' theorem examples",
+3573
+],
+[
+"article",
+"Stokes' theorem and the fundamental theorem of calculus",
+905
+]
+],
+"m5-7": [
+[
+"video",
+"3D divergence theorem intuition",
+1622
+],
+[
+"video",
+"Divergence theorem example 1",
+1742
+],
+[
+"video",
+"Explanation of example 1",
+698
+],
+[
+"exercise",
+"The divergence theorem",
+3
+]
+],
+"m5-8": [
+[
+"article",
+"2D divergence theorem",
+2196
+],
+[
+"article",
+"3D divergence theorem",
+1252
+],
+[
+"article",
+"3D divergence theorem examples",
+2409
+]
+],
+"m5-9": [
+[
+"video",
+"Stokes' theorem proof part 1",
+979
+],
+[
+"video",
+"Stokes' theorem proof part 2",
+1358
+],
+[
+"video",
+"Stokes' theorem proof part 3",
+795
+],
+[
+"video",
+"Stokes' theorem proof part 4",
+1212
+],
+[
+"video",
+"Stokes' theorem proof part 5",
+897
+],
+[
+"video",
+"Stokes' theorem proof part 6",
+937
+],
+[
+"video",
+"Stokes' theorem proof part 7",
+2082
+]
+],
+"m5-10": [
+[
+"video",
+"Type I regions in three dimensions",
+1552
+],
+[
+"video",
+"Type II regions in three dimensions",
+1244
+],
+[
+"video",
+"Type III regions in three dimensions",
+1017
+]
+],
+"m5-11": [
+[
+"video",
+"Divergence theorem proof (part 1)",
+1317
+],
+[
+"video",
+"Divergence theorem proof (part 2)",
+1265
+],
+[
+"video",
+"Divergence theorem proof (part 3)",
+1014
+],
+[
+"video",
+"Divergence theorem proof (part 4)",
+1369
+],
+[
+"video",
+"Divergence theorem proof (part 5)",
+546
+]
+]
+}

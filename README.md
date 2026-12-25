@@ -70,7 +70,11 @@ node tests/media.test.js      # unit packs: make one from generated videos, impo
 xvfb-run -a python3 tests/webkit_media.py   # the same in WebKit (after media.test.js; apt: gstreamer1.0-libav)
 node tests/courses.test.js    # units of further courses keep their names and addresses apart
 node test2.js                 # every lesson, figure and animation loads
+python3 tests/depth.py        # is every guide as deep as the precalculus guides, and is every video, article and practice set covered?
+python3 tests/depth_selftest.py   # does that test notice what it promises to notice?
 xvfb-run -a python3 tests/webkit_test.py   # the main flows in WebKit (apt: webkit2gtk-driver xvfb)
 ```
+
+`tests/depth.py` needs no server. It prints one table with all courses and then what falls short; with a course (`calc3`), unit (`m2`) or lesson (`m2-5`) it looks only there. The rules and the format of the coverage records (`build/coverage/<unit>.txt`) are at the top of the file. It fails until a course is done.
 
 Set `CHROME` to use a Chrome binary other than `/usr/bin/google-chrome`.

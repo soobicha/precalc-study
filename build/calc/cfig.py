@@ -181,6 +181,7 @@ class P3(P):
         return s.face(C,fc,ec,lw)
 def fig(n,name,cap,panels,w=None,h=None,cols=None,wr=None,ws=.28,hs=.42):
     """n: figure number, name: file name, cap: caption, panels: list of P (one row unless cols says less)"""
+    n=CTX.get('num',{}).get(name,n)  # the number comes from the order of the @fig lines in the text
     k=len(panels); cols=cols or k; rows=-(-k//cols); w=w or {1:6.6,2:10.6,3:13}.get(cols,13); h=h or 4.1*rows
     f,axs=plt.subplots(rows,cols,figsize=(w,h),squeeze=False,gridspec_kw=dict(wspace=ws,hspace=hs,**({'width_ratios':wr} if wr else {}))); axs=[a for r in axs for a in r]
     for a,p in zip(axs,panels): p.draw(a)
