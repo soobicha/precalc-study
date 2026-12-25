@@ -10,30 +10,30 @@ done: you see “three inputs, two outputs” in a formula without calculating.
 @m1-2
 can: add, stretch and measure vectors | calculate a dot product and say what its sign means | calculate a cross product and a determinant | read a matrix by its columns
 need: precalculus unit 6: vectors | precalculus unit 7: matrices
-go: O S1 P1 P2 S2 S3 P3 / S4 P4 S5 P5 P6* S6 P7 C
+go: O S1~ P1 S2 S3 P2 S4 S5 S6* P3 S7 P4 / S8 P5 S9 S10 P6* S11 S12 P7 S13 C
 slip: A dot product is a number, a cross product is an arrow.
 done: you find the angle question “more or less than 90°?” from the sign of a dot product alone.
 @m1-3
 can: find a point in space | cut a surface into slices | draw and read contour lines | match formula, surface and contour map
 need: m1-1: two inputs, one output | precalculus: graphs of parabolas and circles
-go: O S1 V1 S2 V2 S3 V3 / S4 V4 S5 S6 C
+go: O S1~ S2 S3 V1 S4 S5 S6 V2 / S7 V3 S8 S9 V4 S10 S11 C
 slip: Lines close together mean steep, not high.
 done: you draw three contour lines of x² + y² and say why they get closer.
 @m1-4
 can: draw a curve from its parameter | tell a parametric surface from a graph | draw a vector field and read it as flowing water
 need: m1-2: vectors | precalculus unit 6: parametric ideas of motion
-go: O S1 V1 S2 S3 V2 / S4 V3 S5 V4 S6 V5 V6* C
+go: O S1~ S2 S3 V1 S4 S5 S6 V2 / S7 S8 V3 S9 V4 S10 S11 V5 V6* S12 C
 slip: In the picture of a parametric curve you don't see the input t.
 done: you sketch the field (−y, x) at eight points and say which way the water turns.
 @m1-5
 can: follow points of a line or a plane through a transformation | say where a region is stretched, turned or folded | name the two numbers that a transformation of the plane gives back
 need: m1-2: matrices move the plane
-go: O S1 V1 S2 S3 V2 S4 V3 S5 C
+go: O S1~ S2 S3 S4 V1 S5 S6 S7 V2 S8 S9 V3 S10 C
 slip: Don't look for a graph. Input and output are drawn in the same kind of space.
 done: you say where the unit square goes under (2x, y + x).
 @m1-6
 can: choose the fitting picture | build curves and surfaces from simple movements | build the doughnut from two circles
 need: m1-3: contour maps | m1-4: parametric pictures
-go: O S1 P1 P2* S2 P3 P4 / S3 P5 S4 S5 P6 S6 P7 P8 C
+go: O S1~ P1 S2 S3 P2* S4 S5 P4 S6 P3 / S7 P5 S8 S9 S10 P6 S11 P7 S12 P8 C
 slip: Build one movement at a time. The whole formula at once is too much.
 done: you explain each number in the formula of the doughnut.
