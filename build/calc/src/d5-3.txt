@@ -1,5 +1,5 @@
 Calculus 2, unit 5, lesson 3 from scratch: how far did the point travel?
-In unit 4 you found the length of a curve $y=f(x)$. With a clock it gets easier: you know how fast the point moves to the right and how fast up. Pythagoras makes one speed out of these two, and the integral of the speed is the way.
+In unit 4 you found the length of a curve $y=f(x)$. With a clock it gets easier: you know how fast the point moves to the right and how fast up. Pythagoras makes one speed out of these two, and the integral of the speed is the way. You learn where the formula comes from, how to set it up without slips, when you can solve it, and what it really measures.
 
 The one idea behind the whole lesson: **way = integral of the speed, and the speed is the hypotenuse of $\frac{dx}{dt}$ and $\frac{dy}{dt}$.**
 
@@ -24,9 +24,35 @@ $$ L=\int_a^b\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,d
 => (b) 1, for every angle
 => (c) $\sqrt{36t^2(1+t^2)}=6t\sqrt{1+t^2}$
 => (d) $2(1+t^2)^{3/2}+C$. Substitution, unit 1, lesson 13.
+## Step 1. Many short straight pieces
+A curve is bent, and a ruler is straight. The way out is the same as always in calculus: take short pieces, so short that each one is almost straight, and add.
 
-## Step 1. From one minute to the formula
+Take the boat from lesson 1, $x=2t$, $y=4t-t^2$ from $t=0$ to $t=4$. We know its place at five times:
 
+| $t$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| point | $(0,0)$ | $(2,3)$ | $(4,4)$ | $(6,3)$ | $(8,0)$ |
+
+Connect them with straight lines. The first piece goes 2 to the right and 3 up. That's a right triangle, and the piece is its long side: $\sqrt{2^2+3^2}=\sqrt{13}\approx3.606$. The second: 2 to the right and 1 up, $\sqrt5\approx2.236$. Then the same two again in the other order.
+
+| pieces | together |
+| --- | --- |
+| 1 (straight from start to end) | $8$ |
+| 2 | $11.31$ |
+| 4 | $11.68$ |
+| 8 | $11.79$ |
+| endlessly many | $11.83$ |
+
+The sums get larger, because every straight piece is a shortcut. And they come to rest at a number: this is the length.
+
+@fig pieces | The boat's path with the four straight pieces of lengths 3.61, 2.24, 2.24 and 3.61 and the small right triangle under the first one.
+
+@anim ud5l3_pieces | **Watch it move: straight pieces.** | The path of the boat with 1, 2, 4, 8 and 16 straight pieces; the sum grows from 8 to 11.82
+
+?? A path goes through $(1,1)$, $(4,5)$ and $(9,17)$. The length of the two straight pieces? Is the path itself longer or shorter?
+=> $\sqrt{9+16}+\sqrt{25+144}=5+13=18$. The path is at least that long.
+
+## Step 2. From one minute to the formula
 In a tiny time $dt$ the point moves by $dx=\frac{dx}{dt}\,dt$ and $dy=\frac{dy}{dt}\,dt$. The way is the hypotenuse:
 
 $$ ds=\sqrt{(dx)^2+(dy)^2}=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\;dt
@@ -39,9 +65,21 @@ The root is the **speed**. All tiny ways together: the integral.
 
 ?? $x=5t$, $y=12t+1$ from 0 to 3?
 => Speed 13, way 39
+**The same thing slowly, with every factor.** In the time $dt$ the point moves to the right by “speed to the right, times time”: $x'(t)\,dt$. If $x'=3$ meters per second and $dt=0.01$ seconds, it's 0.03 meters. Up it's $y'(t)\,dt$. Now Pythagoras and some algebra:
 
-## Step 2. Set it up
+1. $ds=\sqrt{\left(x'\,dt\right)^2+\left(y'\,dt\right)^2}$
+2. Square each product: $\sqrt{(x')^2\,dt^2+(y')^2\,dt^2}$
+3. $dt^2$ is in both parts, so take it out: $\sqrt{dt^2\left((x')^2+(y')^2\right)}$
+4. The root of $dt^2$ is $dt$, and it goes in front of the root: $\sqrt{(x')^2+(y')^2}\;dt$
 
+Line 4 is the reason why there is only one $dt$ at the end, and why it stands outside the root. The integral then adds all the $ds$ from the first clock time $a$ to the last clock time $b$.
+
+!! the bounds are times. | $a$ and $b$ are values of $t$. If the task gives you points, for example “from $(0,0)$ to $(8,0)$”, first find the $t$ of each point.
+
+?? $x'(t)=5$ and $y'(t)=-12$ meters per second at one moment. How fast is the point? How far does it go in the next 0.1 seconds, about?
+=> $\sqrt{25+144}=13$ meters per second, about 1.3 meters. The minus only says “down”.
+
+## Step 3. Set it up
 $x=\cos(4t)$, $y=t^5$ from $t=1$ to $t=2$.
 
 | | derivative | squared |
@@ -57,9 +95,26 @@ That's the whole answer in the practice set.
 
 ?? $x=3t^2$, $y=2e^{-t}$ from 0 to 1. The integral?
 => $\int_0^1\sqrt{36t^2+4e^{-2t}}\,dt$
+**A longer table, for practice.** Cover the right columns and say them aloud:
 
-## Step 3. A length that works out
+| function | derivative | squared |
+| --- | --- | --- |
+| $4t^2$ | $8t$ | $64t^2$ |
+| $3e^{t}$ | $3e^t$ | $9e^{2t}$ |
+| $\sin(5t)$ | $5\cos(5t)$ | $25\cos^2(5t)$ |
+| $-2t^3$ | $-6t^2$ | $36t^4$ |
+| $\sqrt t$ | $\frac{1}{2\sqrt t}$ | $\frac{1}{4t}$ |
+| $\ln t$ | $\frac1t$ | $\frac{1}{t^2}$ |
+| $7-t$ | $-1$ | $1$ |
 
+The integral is for two rows of this table, with a plus between them, under one root. $x=4t^2$, $y=\sin(5t)$ from $a$ to $b$: $\int_a^b\sqrt{64t^2+25\cos^2(5t)}\,dt$.
+
+**The root does not split.** $\sqrt{64t^2+25\cos^2(5t)}$ is **not** $8t+5\cos(5t)$. Test with small numbers: $\sqrt{9+16}=5$, but $3+4=7$. If you split, you walk along the two short sides of the triangle instead of the long one.
+
+?? $x=-2t^3$, $y=\ln t$ from 1 to 3. The integral?
+=> $\int_1^3\sqrt{36t^4+\frac{1}{t^2}}\,dt$
+
+## Step 4. A length that works out
 $x=3t^2$, $y=2t^3$ from 0 to 1. Derivatives $6t$ and $6t^2$:
 
 $$ L=\int_0^1\sqrt{36t^2+36t^4}\,dt=\int_0^16t\sqrt{1+t^2}\,dt=\left[2(1+t^2)^{3/2}\right]_0^1=2\left(2\sqrt2-1\right)\approx3.66
@@ -70,8 +125,31 @@ Is it possible? Straight from $(0,0)$ to $(3,2)$: $\sqrt{13}\approx3.61$. A litt
 
 ?? $x=t^3$, $y=\frac32t^2$ from 0 to 1?
 => $\sqrt{9t^4+9t^2}=3t\sqrt{t^2+1}$, $\left[(1+t^2)^{3/2}\right]_0^1=2\sqrt2-1\approx1.83$
+**When can you solve the integral by hand?** Rarely. There are four lucky cases, and all four appear in this lesson:
 
-## Step 4. Circles, and going around twice
+1. The speed is a **constant** (straight lines, circles).
+2. You can take $t$ out, and the rest is a **substitution** (the example above).
+3. Under the root there is a **perfect square**, so the root disappears.
+4. A **trigonometric identity** makes one square out of it (the wheel in Step 6).
+
+**A perfect square.** $x=t^2$, $y=\frac{t^3}{3}-t$ from 0 to 3. The squares: $4t^2+(t^2-1)^2=4t^2+t^4-2t^2+1=t^4+2t^2+1=(t^2+1)^2$. The root is $t^2+1$, and $\int_0^3(t^2+1)\,dt=9+3=12$. The middle term changed from $-2t^2$ to $+2t^2$: when you see “minus” becoming “plus” like this, a square is near.
+
+**If no case fits,** set up the integral and let a calculator do the number. $x=\cos(4t)$, $y=t^5$ from 1 to 2 gives about 31.30. Straight down from 1 to 32 it would be 31, so that fits.
+
+?? $x=t^2$, $y=t^3$ from 0 to 2? (Take $t$ out.)
+=> $\sqrt{4t^2+9t^4}=t\sqrt{4+9t^2}$, $\left[\frac{1}{27}(4+9t^2)^{3/2}\right]_0^2=\frac{40\sqrt{40}-8}{27}\approx9.07$
+
+## Step 5. Circles, and going around twice
+**First a quarter of a circle, to see that the formula is honest.** $x=2\cos t$, $y=2\sin t$ from 0 to $\frac\pi2$.
+
+1. $\frac{dx}{dt}=-2\sin t$, squared $4\sin^2t$. The minus is gone.
+2. $\frac{dy}{dt}=2\cos t$, squared $4\cos^2t$
+3. Together $4(\sin^2t+\cos^2t)=4$. The root is 2.
+4. $\int_0^{\pi/2}2\,dt=\pi$
+
+Now with geometry, without any calculus: at $t=0$ the point is at $(2,0)$, at $\frac\pi2$ at $(0,2)$. That is a quarter of a circle with the radius 2. The whole circumference is $2\pi r=4\pi$, a quarter of it is $\pi$. The same. A formula you don't trust yet should always be tested on something you know.
+
+**In general:** on a circle with the radius $r$ and the angle $t$ the speed is $r$, and the length is $r$ times the angle. That is the rule for arcs from precalculus.
 
 $x=3\cos t$, $y=3\sin t$: $\sqrt{9\sin^2t+9\cos^2t}=3$. The speed is always 3. From 0 to $2\pi$: $6\pi$, the circumference.
 
@@ -83,9 +161,12 @@ With $x=3\cos(2t)$, $y=3\sin(2t)$ the speed is 6, and from 0 to $2\pi$ you get $
 
 ?? The way of $x=2\sin(5t)$, $y=2\cos(5t)$ from 0 to $\pi$? How many turns?
 => Speed 10, way $10\pi$. One turn is $4\pi$: 2.5 turns.
+@fig circles | Left a quarter of the circle with radius 2 from (2, 0) to (0, 2), length π. Right a circle of radius 3 run through twice.
 
-## Step 5. The wheel
+?? $x=6\sin t$, $y=6\cos t$ from $t=\frac\pi6$ to $\frac\pi2$? First with geometry, then with the formula.
+=> The angle is $\frac\pi3$, times 6: $2\pi$. Formula: speed $\sqrt{36\cos^2t+36\sin^2t}=6$, times $\frac\pi3$: $2\pi$.
 
+## Step 6. The wheel
 A light sits on a wheel with the radius 1 that rolls on the floor. Its path is $x=t-\sin t$, $y=1-\cos t$. One turn: $t$ from 0 to $2\pi$.
 
 1. Derivatives: $1-\cos t$ and $\sin t$
@@ -101,10 +182,87 @@ The wheel itself moves $2\pi\approx6.28$ forward, the light travels exactly 8.
 
 ?? How fast is the light at the top ($t=\pi$) and at the bottom ($t=0$)?
 => $2\sin\frac\pi2=2$ and 0. On the floor it stands still for a moment.
+**Way and distance are two words.** The way (length) is what the odometer shows. The distance is the straight line from start to end. For one turn of the wheel the light has the way 8 and the distance $2\pi$. For a full circle the way is $2\pi r$ and the distance 0. The way can never be the smaller one.
 
-## Step 6. The practice set
+## Step 7. The practice set
+**Parametric curve arc length** has one type: “which integral gives the length?”, with four choices. Write the small table of Step 3 each time. Then compare: plus sign, squares, bounds.
 
-**Parametric curve arc length** has one type: which integral? Write the small table of Step 2 each time. Then compare: plus sign, squares, bounds.
+**One with powers and an exponential.** $x=4t^3$, $y=6e^t$ from $t=-2$ to $t=1$.
+
+| | derivative | squared |
+| --- | --- | --- |
+| $4t^3$ | $12t^2$ | $144t^4$ |
+| $6e^t$ | $6e^t$ | $36e^{2t}$ |
+
+$$ L=\int_{-2}^1\sqrt{144t^4+36e^{2t}}\,dt
+
+**One with a cosine and the letters $a$ and $b$.** $x=\cos(7t)$, $y=3t^4$ from $a$ to $b$. Derivatives $-7\sin(7t)$ and $12t^3$. Squares $49\sin^2(7t)$ and $144t^6$. So $\int_a^b\sqrt{49\sin^2(7t)+144t^6}\,dt$.
+
+**The wrong choices for this one,** and what is wrong with each:
+
+| choice | mistake |
+| --- | --- |
+| $\int_a^b\sqrt{49\sin^2(7t)-144t^6}\,dt$ | a minus. Pythagoras has a plus |
+| $\int_a^b\sqrt{\cos^2(7t)+9t^8}\,dt$ | $x$ and $y$ squared, not their derivatives |
+| $\int_a^b\sqrt{-7\sin(7t)+12t^3}\,dt$ | the squares are missing |
+| $\int_a^b\sqrt{1+144t^6}\,dt$ | that's the formula for $y=f(x)$, but $x$ is not $t$ here |
+| $\int_a^b\left(49\sin^2(7t)+144t^6\right)dt$ | the root is missing |
+
+?? $x=2e^{3t}$, $y=5-t^2$ from 0 to 4. The integral? And what would the slip “squares missing” look like?
+=> $\int_0^4\sqrt{36e^{6t}+4t^2}\,dt$. The slip: $\sqrt{6e^{3t}-2t}$.
+
+## Step 8. Three more, done in full
+**The ball from the roof.** Lesson 1: $x=2+6t$, $y=80-5t^2$ from 0 to 4 seconds. How long is its path through the air? Derivatives 6 and $-10t$. $L=\int_0^4\sqrt{36+100t^2}\,dt\approx85.6$ meters. Test: the straight line from $(2,80)$ to $(26,0)$ is $\sqrt{24^2+80^2}\approx83.5$. A little longer, as it must be. And how fast does the ball hit the ground? $\sqrt{36+1600}\approx40.4$ meters per second. The 6 to the right hardly matters anymore.
+
+**A spiral.** $x=e^t\cos t$, $y=e^t\sin t$ from 0 to $\pi$. Product rule: $x'=e^t(\cos t-\sin t)$, $y'=e^t(\sin t+\cos t)$. Square and add: $e^{2t}\left(\cos^2t-2\sin t\cos t+\sin^2t+\sin^2t+2\sin t\cos t+\cos^2t\right)$. The mixed terms cancel, and $2e^{2t}$ is left. $L=\int_0^\pi\sqrt2\,e^t\,dt=\sqrt2\left(e^\pi-1\right)\approx31.3$.
+
+**The length up to now.** Sometimes the upper bound is not a number but “now”: $s(t)=\int_0^t\sqrt{(x')^2+(y')^2}\,du$ is the odometer at the time $t$. Its derivative is the speed, by the fundamental theorem. For $x=3u$, $y=4u$: $s(t)=5t$, and $s'(t)=5$.
+
+@fig spiral | The spiral x = e^t cos t, y = e^t sin t from t = 0 at (1, 0) to t = π at (−23.1, 0) with the length 31.3 and the straight distance 24.1.
+
+?? The odometer shows $s(t)=t^3+2t$ meters. How fast is the point at $t=2$?
+=> $s'(t)=3t^2+2=14$ meters per second
+
+## Step 9. Two longer ones, thought aloud
+**A root in the path.** Find the length of $x=\frac23t^{3/2}$, $y=2\sqrt t$ from 1 to 4. *Derivatives: $\sqrt t$ and $\frac{1}{\sqrt t}$. Squares: $t$ and $\frac1t$. The integral is $\int_1^4\sqrt{t+\frac1t}\,dt$. Is that one of my four lucky cases? Not constant. Taking out $t$: $\sqrt{t+\frac1t}=\frac{\sqrt{t^2+1}}{\sqrt t}$, no substitution in sight. No square: a square would need a middle term $2$, as in $\left(\sqrt t+\frac{1}{\sqrt t}\right)^2=t+2+\frac1t$.* So it goes into the calculator: about 5.13. The straight distance from $\left(\frac23,2\right)$ to $\left(\frac{16}{3},4\right)$ is about 5.08. The path is almost straight.
+
+**The same, with a small change that helps.** Now $x=\frac{t^2}{2}-\ln t$, $y=2t$, from 1 to $e$. *Derivatives: $t-\frac1t$ and 2. Squares: $t^2-2+\frac{1}{t^2}$ and 4. Together $t^2+2+\frac{1}{t^2}$. The $-2$ became $+2$: that's the signal. It is $\left(t+\frac1t\right)^2$.* So
+
+$$ L=\int_1^e\left(t+\frac1t\right)dt=\left[\frac{t^2}{2}+\ln t\right]_1^e=\frac{e^2}{2}+1-\frac12=\frac{e^2+1}{2}\approx4.19
+
+Exercises with nice answers are almost always built like this. The person who wrote them chose $y$ so that the middle term flips its sign.
+
+**How to check a length without a calculator.** Three quick tests, from rough to fine:
+
+1. It is at least the straight distance.
+2. It is at most “right plus up” if the path never turns back: walking along the two short sides is always longer. For the ball: between $83.5$ and $24+80=104$.
+3. It lies between (smallest speed) × time and (largest speed) × time. For the ball: between $6\cdot4=24$ and $40.4\cdot4=162$.
+
+?? A path goes from $(0,0)$ to $(5,12)$ and never turns back to the left or down. Between which two numbers is its length?
+=> At least 13 (straight), at most $5+12=17$
+
+## Step 10. Questions that come up
+**Is this the same formula as in unit 4?** Yes. With $x=t$ you get $\frac{dx}{dt}=1$, and $\sqrt{1+\left(\frac{dy}{dt}\right)^2}$ is the old one. The new formula is better, because it also works for circles, loops and vertical parts.
+
+**Does the length depend on the clock?** Not if you go through the curve once. A fast clock has a larger speed and a shorter time. $x=6t$, $y=8t$ from 0 to 1 is the same way as $x=3t$, $y=4t$ from 0 to 2: 10.
+
+**Can the length be negative?** No. The root is never negative. If you get a minus, you mixed up the bounds or took out $t$ where $t<0$: $\sqrt{t^2}=\lvert t\rvert$.
+
+**What if the point goes back on its own way?** Then this part counts twice, like on an odometer. $x=t^2$, $y=0$ from $-1$ to 1: the way is 2, the piece of the line is 1 long.
+
+**Why does nobody write $\int ds$ and stop?** People do. $L=\int ds$ is the short form. You will see it in Calculus 3.
+
+## Step 11. Three to try with the solution covered
+Cover everything after the first line of each one. Say your plan aloud, then compare.
+
+**One.** $x=\sin(2t)$, $y=\cos(2t)$ from 0 to $\frac{3\pi}{4}$. *Derivatives $2\cos(2t)$ and $-2\sin(2t)$. Squares together 4, speed 2.* Way $2\cdot\frac{3\pi}{4}=\frac{3\pi}{2}$. The circle has the circumference $2\pi$, so this is three quarters of it. Does the angle agree? $2t$ goes from 0 to $\frac{3\pi}{2}$: three quarters of a turn. Yes.
+
+**Two.** $x=t^3+1$, $y=6-2t^3$ from 0 to 2. *Derivatives $3t^2$ and $-6t^2$. Squares $9t^4+36t^4=45t^4$. Root $3\sqrt5\,t^2$.* Way $\left[\sqrt5\,t^3\right]_0^2=8\sqrt5\approx17.9$. Look at the points: from $(1,6)$ to $(9,-10)$. The straight distance is $\sqrt{64+256}=\sqrt{320}=8\sqrt5$. The same! The path is a straight line; only the speed changes on it.
+
+**Three.** $x=4\sqrt t$, $y=t+3$ from 1 to 9, only the integral. *Derivatives $\frac{2}{\sqrt t}$ and 1. Squares $\frac4t$ and 1.* $\int_1^9\sqrt{\frac4t+1}\,dt$.
+
+?? $x=2-t^2$, $y=2t^2$ from 0 to 3. The way? Is it a straight line?
+=> $\sqrt{4t^2+16t^2}=2\sqrt5\,t$, way $9\sqrt5\approx20.1$. Yes: $y=2(2-x)$.
 
 ## Summary
 
@@ -114,13 +272,13 @@ The wheel itself moves $2\pi\approx6.28$ forward, the light travels exactly 8.
 | way | $\int_a^b$ speed $dt$ |
 | length of the curve | the same, if you go through it once |
 | test | at least the straight distance |
+| lucky cases | constant, take $t$ out, perfect square, identity |
 
 ## Check yourself
-
 1. $x=2t^3$, $y=\sin(3t)$ from 0 to 1. The integral?
 => $\int_0^1\sqrt{36t^4+9\cos^2(3t)}\,dt$
 
-2. $x=e^{5t}$, $y=7t$ from $-1$ to 1?
+2. $x=e^{5t}$, $y=7t$ from $-1$ to 1? The integral?
 => $\int_{-1}^1\sqrt{25e^{10t}+49}\,dt$
 
 3. $x=\ln t$, $y=\sqrt t$ from 1 to 4?
@@ -131,26 +289,35 @@ The wheel itself moves $2\pi\approx6.28$ forward, the light travels exactly 8.
 
 5. $x=5\cos t$, $y=5\sin t$ from 0 to $\frac\pi3$?
 => $5\cdot\frac\pi3=\frac{5\pi}{3}$
+6. $x=5\cos t$, $y=5\sin t$ from 0 to $\frac\pi3$? Check with the circle.
+=> Speed 5, length $\frac{5\pi}{3}$. A sixth of the circumference $10\pi$.
 
-6. $x=t^2$, $y=\frac{t^3}{3}-t$ from 0 to 3?
-=> $4t^2+(t^2-1)^2=(t^2+1)^2$. $\int_0^3(t^2+1)dt=12$
+7. $x=\cos(6t)$, $y=2t^5$ from $a$ to $b$. The integral?
+=> $\int_a^b\sqrt{36\sin^2(6t)+100t^8}\,dt$
 
-7. $x=e^t\cos t$, $y=e^t\sin t$ from 0 to $\pi$? (The squares together are $2e^{2t}$.)
+8. $x=2t^2$, $y=\frac{4t^3}{3}-t$ from 0 to 1. (A perfect square.)
+=> $16t^2+(4t^2-1)^2=(4t^2+1)^2$. $\int_0^1(4t^2+1)\,dt=\frac73$
+
+9. $x=e^t\cos t$, $y=e^t\sin t$ from 0 to $\pi$? (The squares together are $2e^{2t}$.)
 => $\sqrt2\int_0^\pi e^tdt=\sqrt2(e^\pi-1)\approx31.3$
 
-8. The speed is $2t$ from $t=0$ to $t=5$. The way?
+10. The speed is $2t$ from $t=0$ to $t=5$. The way?
 => 25
 
-9. How is $L=\int_a^b\sqrt{1+(f')^2}\,dx$ a special case?
+11. How is $L=\int_a^b\sqrt{1+(f')^2}\,dx$ a special case?
 => Take $x=t$ as the clock: $\frac{dx}{dt}=1$.
 
-10. For which paths is the way from 0 to $2\pi$ equal to $4\pi$? Choose all. (a) $(2\cos t,2\sin t)$ (b) $(\cos2t,\sin2t)$ (c) $(4\cos t,4\sin t)$ (d) $(2\sin t,-2\cos t)$
+12. For which paths is the way from 0 to $2\pi$ equal to $4\pi$? Choose all. (a) $(2\cos t,2\sin t)$ (b) $(\cos2t,\sin2t)$ (c) $(4\cos t,4\sin t)$ (d) $(2\sin t,-2\cos t)$
 => (a), (b), (d). The speed must be 2.
+13. A drone has $x'(t)=3$, $y'(t)=t$ from 0 to 4. The way? Only the integral, and an estimate with the speeds at 0 and 4.
+=> $\int_0^4\sqrt{9+t^2}\,dt$. Speeds 3 and 5, so between 12 and 20 (a calculator says 14.9).
 
-11. Find the mistake. “$x=\cos t$: $\left(\frac{dx}{dt}\right)^2=-\sin^2t$.”
+14. Find the mistake. “$x=\cos t$: $\left(\frac{dx}{dt}\right)^2=-\sin^2t$.”
 => $(-\sin t)^2=+\sin^2t$
+15. Find the mistake. “$\int_0^2\sqrt{9t^4+16t^2}\,dt=\int_0^2(3t^2+4t)\,dt$.”
+=> The root was split. Take $t$ out: $\int_0^2t\sqrt{9t^2+16}\,dt$.
 
-12. **Mixed review (unit 1, lesson 13).** $\int_0^1t\sqrt{4t^2+1}\,dt$?
+16. **Mixed review (unit 1, lesson 13).** $\int_0^1t\sqrt{4t^2+1}\,dt$?
 => $\left[\frac{1}{12}(4t^2+1)^{3/2}\right]_0^1=\frac{5\sqrt5-1}{12}\approx0.85$
 
 **Ready for the practice set?** The exercise is **Parametric curve arc length**. If questions 1 to 4 went well, go ahead.

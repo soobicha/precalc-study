@@ -11,3 +11,6 @@ h=lambda t:1-c(t); o=lambda t:1+0*t
 d=P((-2.3,1.5),(-1.6,1.7),title='add: 1.927',eq=True,xt=[-2,-1,1],yt=[-1,1]).pol(h,0,2*pi,B,2.8).pol(o,0,2*pi,O,2.8).sec(h,-pi/2,pi/2,B,.4).sec(o,pi/2,3*pi/2,O,.35)
 e=P((-2,2),(-.5,3.4),title='subtract: 4.267',eq=True,step=1,ystep=1).pol(lambda t:3*s(t),0,pi,B,2.8).pol(lambda t:t,0,2.7,O,2.8).sec(lambda t:3*s(t),0,2.27886,G,.3,g=lambda t:t).pt(2.27886*c(2.27886),2.27886*s(2.27886),'$2.279$',c=K,dx=-8,dy=5,ha='right',fs=14)
 fig(3,'both','Left the heart curve and a circle, right a circle and a spiral.',[d,e],w=10,h=4.3)
+t0=1.0298665
+w=P((-.25,2.3),(-.25,1.3),eq=True,step=1,ystep=1).pol(lambda t:2*c(t),0,pi/2,B,3).pol(lambda t:t,0,1.35,O,3).sec(lambda t:t,0,t0,O,.4).sec(lambda t:2*c(t),t0,pi/2,O,.4).sec(lambda t:2*c(t),0,t0,B,.2,g=lambda t:t).pt(t0*c(t0),t0*s(t0),'$\\theta=1.030$',c=K,dx=-4,dy=12,ha='center',fs=14).txt(1.35,.4,'1.289',c=B,fs=16).txt(.33,.33,'0.282',c=O,fs=14)
+fig(4,'spiralin','Orange inside both, blue only inside the circle. Together $\\frac{\\pi}{2}$.',[w],w=6.4,h=4)
