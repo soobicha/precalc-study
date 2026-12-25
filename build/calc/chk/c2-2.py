@@ -3,3 +3,8 @@ eq(expand((2+h)**2-3*(2+h)),h**2+h-2); eq((t-5)*(t+3),t**2-2*t-15); eq(expand((-
 g=lambda x:x**2+5*x; eq((g(-1+h)-g(-1))/h,h+3); k=lambda x:x**2-2*x; eq((k(t)-k(5))/(t-5),t+3); m=lambda x:4*x**2+1; eq((m(t)-m(3))/(t-3),4*t+12); q=lambda x:x**2+x; eq((q(t)-q(4))/(t-4),t+5); near((5.4-6)/6,-.1)
 a4=lambda x:2*x**2+3; eq((a4(1+h)-a4(1))/h,4+2*h); a5=lambda x:x**2-7*x+1; eq((a5(3+h)-a5(3))/h,h-1); eq(a5(3),-11); a6=lambda x:x**2+3*x; eq((a6(t)-a6(2))/(t-2),t+5); a7=lambda x:5*x**2-2; eq((a7(t)-a7(1))/(t-1),5*t+5); eq((a7(3)-a7(1))/2,20)
 eq(200*2**3,1600); eq(((3+h)**2-9)/h,6+h); eq(log(10)-log(6),log(Rational(10,6))); eq((sqrt(9+h)-3)/h,1/(sqrt(9+h)+3)); eq(expand((4+h)**2-6),10+8*h+h**2); eq((3-6)/2,-1.5); near((3.8-6)/4,-.55); near((2.8-6)/8,-.4)
+eq(Rational(-1-9,5),-2); f=5*x-2*x**2; eq(f.subs(x,3),-3); h=Symbol('h'); t=Symbol('t'); eq(cancel((f.subs(x,3+h)-f.subs(x,3))/h),-7-2*h); eq(f.subs(x,4),-12)
+q=lambda F,a: cancel((F.subs(x,a+h)-F.subs(x,a))/h); r=lambda F,a: cancel((F.subs(x,t)-F.subs(x,a))/(t-a)); eq(q(x**2+6*x-4,-2),h+2); eq(r(2*x**2-5*x,4),2*t+3); ok(simplify(q(1/x,3)+1/(3*(3+h)))==0); ok(simplify(q(2+x**2/2,4)-(4+h/2))==0); eq(q(3*x**2+2,5),3*h+30); eq(r(6*x**2-1,2),6*t+12); eq(r(x**2+4,-1),t-1); eq(q(7-x**2,2),-4-h); eq(r(x**2-3*x,5),t+2); eq((3*x**2+2).subs(x,5),77)
+F=lambda z:2+1.0417*z-.3125*z*z; ok((2-F(-1.2))/1.2>1 and (F(1.2)-2)/1.2<1 and F(-1.2)<1 and (F(1.2)-F(-1.2))/2.4>(F(1.2)-2)/1.2)
+near((3-6)/2,-1.5,1e-9); near((3.8-6)/4,-.55,1e-9); near((5.4-6)/6,-.1,1e-9); near((2.8-6)/8,-.4,1e-9)
+f=x**2+x; near(f.subs(x,2.5),8.75,1e-9); h=Symbol('h'); eq(expand((2+h)**2+2+h),h**2+5*h+6); eq(expand((5+h)**2-7*(5+h)),h**2+3*h-10); eq(expand(4*(5+h)**2),4*h**2+40*h+100)

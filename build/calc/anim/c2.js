@@ -217,3 +217,196 @@ A('uc2l13_squeeze', 330, [
 ], L => { const k = 300, x0 = 26, y0 = L.Y0 + 262, H = [1, 0.5, 0.2, 0.05];
   return p => { const i = Math.min(Math.floor(p), 2), a = L.lerp(H[i], H[i + 1], L.seg(p, i + 1)), c = Math.cos(a), s = Math.sin(a), T = Math.min(Math.tan(a), 0.86), q = Math.min(1, 0.86 / Math.tan(a)), pt = (x, y) => [x0 + k * x, y0 - k * y], arc = Array.from({ length: 31 }, (_, j) => pt(Math.cos(a * j / 30), Math.sin(a * j / 30))), P = (z, f, o) => h('polygon', { points: z.map(r => r.join(',')).join(' '), fill: f, fillOpacity: o, stroke: f, strokeWidth: 1.6 }), bar = (y, v, t, col) => h('g', { key: t }, L.t(400, y, t, { size: 18, c: col }), L.t(620, y, L.num(v, 4), { size: 19, b: 1, c: col, a: 'end' }));
     return [P([pt(0, 0), pt(1, 0), pt(q, T * (q < 1 ? 1 : 1)), ...(q < 1 ? [] : [])], L.ORANGE, 0.18), q < 1 ? P([pt(1, 0), pt(1, 0.86), pt(q, 0.86)], L.ORANGE, 0.18) : null, P([pt(0, 0), ...arc], L.GREEN, 0.35), P([pt(0, 0), pt(1, 0), pt(c, s)], L.BLUE, 0.35), L.dot(pt(c, s), L.TX, 4), L.t(400, L.Y0 + 50, `$h$ = ${L.num(a, 2)}`, { size: 20, b: 1 }), bar(L.Y0 + 100, 1, 'upper bound', L.T2), bar(L.Y0 + 134, s / a, 'sin $h$/$h$', L.GREEN), bar(L.Y0 + 168, c, 'cos $h$ (lower)', L.BLUE)]; }; });
+A('uc2l1_pairs', 320, [
+  'Left the line $y = 2x + 1$, right the curve $y = x^2$. Two points on each.',
+  'Move one point. On the line the slope stays $2$. On the curve it changes from $2$ to $4$.',
+  'Move the other one too. The line does not care. On the curve the slope is now $6$.',
+], L => p => { const G = L.graph({ x: [0, 4.4], y: [0, 17], at: [40, 40, 270, 220], sx: 1, sy: 4 }), H = L.graph({ x: [0, 4.4], y: [0, 17], at: [380, 40, 270, 220], sx: 1, sy: 4 }), b = L.lerp(2, 4, L.seg(p, 1)), a = L.lerp(0.0001, 2, L.seg(p, 2)), f = x => 2 * x + 1, g = x => x * x, m = (g(b) - g(a)) / (b - a), ln = (P, F, c, s) => { const t = x => F(a) + s * (x - a), lo = Math.max(0, s > 0 ? a - F(a) / s : 0), hi = Math.min(4.4, a + (17 - F(a)) / s); return P.f(t, c, { a: lo, b: hi, w: 2 }); };
+    return [G.axes(), H.axes(), G.f(f, L.BLUE, { a: 0, b: 4.2 }), H.f(g, L.BLUE, { a: 0, b: 4.1 }), ln(H, g, L.RED, m), G.pt(a, f(a), L.RED), G.pt(b, f(b), L.RED), H.pt(a, g(a), L.RED), H.pt(b, g(b), L.RED), L.t(175, L.Y0 + 18, 'slope 2.00', { a: 'middle', b: 1, size: 19, c: L.BLUE }), L.t(515, L.Y0 + 18, `slope ${L.num(m, 2)}`, { a: 'middle', b: 1, size: 19, c: L.RED })]; });
+A('uc2l1_zoom', 320, [
+  'The curve $s = 0.5t^2$ and its tangent line at $(6, 18)$. The window reaches $4$ to each side.',
+  'A window of $±1$. The gap between curve and line is much smaller.',
+  'A window of $±0.1$. Curve and line cannot be told apart. That is why the curve has a slope at this point.',
+], L => p => { const w = p <= 1 ? 4 * Math.pow(0.25, L.seg(p, 1)) : Math.pow(0.1, L.seg(p, 2)), G = L.graph({ x: [6 - w, 6 + w], y: [18 - 8 * w, 18 + 8 * w], at: [60, 14, 340, 250], sx: 1e9, sy: 1e9 }), f = t => 0.5 * t * t, k = t => 18 + 6 * (t - 6), d = w < 0.5 ? 2 : 1;
+    return [L.box(60, L.Y0 + 14, 340, 250, { c: L.GRAY }), G.f(k, L.RED, { a: 6 - w, b: 6 + w, w: 2 }), G.f(f, L.BLUE, { a: 6 - w, b: 6 + w, n: 200, w: 4, op: 0.7 }), G.pt(6, 18, L.TX), L.t(60, L.Y0 + 284, `t = ${L.num(6 - w, d)}`, { size: 15 }), L.t(400, L.Y0 + 284, `t = ${L.num(6 + w, d)}`, { a: 'end', size: 15 }), L.t(430, L.Y0 + 80, `window: 6 ± ${L.num(w, w < 1 ? 2 : 1)}`, { size: 18, b: 1 }), L.t(430, L.Y0 + 116, `largest gap: ${L.num(w * w / 2, 3)}`, { size: 18, b: 1, c: L.RED }), L.t(430, L.Y0 + 152, 'slope of the line: 6', { size: 18, b: 1 })]; });
+A('uc2l2_names', 320, [
+  'The curve $y = √x$, a fixed point $(4, 2)$ and a second point at $9$.',
+  'Its input can be called $t$, here $t = 9$. Or it can be called $4 + h$, with $h = 5$. Slide it to $6$: both names change.',
+  'Slide it past $4$ to the left. $t$ gets smaller than $4$, and $h$ gets negative. The slope is always (change in height) over (change in input).',
+], L => p => { const t = p <= 1 ? L.lerp(9, 6, L.seg(p, 1)) : L.lerp(6, 1, L.seg(p, 2)), u = Math.abs(t - 4) < 0.02 ? 4.02 : t, f = Math.sqrt, G = L.graph({ x: [0, 10.4], y: [-0.9, 3.8], at: [30, 16, 410, 250], sx: 1, sy: 1 }), m = (f(u) - 2) / (u - 4);
+    return [G.axes(), G.f(f, L.BLUE, { a: 0, b: 10.2, n: 300 }), G.f(x => 2 + m * (x - 4), L.RED, { a: 0, b: 10.2, w: 2 }), G.seg([4, 0], [4, 2], L.GRAY, 1.5, 1), G.seg([u, 0], [u, f(u)], L.GRAY, 1.5, 1), G.arr([4, -0.55], [u, -0.55], L.ORANGE, 2.5), L.t(G.X((4 + u) / 2), G.Y(-0.8) + 4, `$h$ = ${L.num(u - 4, 2)}`, { a: 'middle', c: L.ORANGE, b: 1, size: 15 }), G.pt(4, 2, L.TX), G.pt(u, f(u), L.RED), L.t(470, L.Y0 + 60, `$t$ = ${L.num(u, 2)}`, { b: 1, size: 19, c: L.GREEN }), L.t(470, L.Y0 + 92, `$h = t − 4$ = ${L.num(u - 4, 2)}`, { b: 1, size: 19, c: L.ORANGE }), L.t(470, L.Y0 + 130, `up: ${L.num(f(u) - 2, 3)}`, { size: 18 }), L.t(470, L.Y0 + 158, `across: ${L.num(u - 4, 2)}`, { size: 18 }), L.t(470, L.Y0 + 194, `slope: ${L.num(m, 3)}`, { b: 1, size: 19, c: L.RED })]; });
+A('uc2l2_rank', 320, [
+  'One end of the line stays at $A(0, 6)$. The first partner is $B$: slope $−1.5$.',
+  'Partner $C$: slope $−0.55$. Less steep.',
+  'Partner $D$: slope $−0.1$. Almost level.',
+  'Partner $E$: slope $−0.4$. Steeper again.',
+  'All slopes are negative. The greatest is the one closest to $0$: $−0.1$, to the point $D$.',
+], L => { const X = [0, 2, 4, 6, 8, 8.8], Y = [6, 3, 3.8, 5.4, 2.8, 1.1], K = [-2.6, 0, 0.72, 0, -1.9, -2.2], N = ['B', 'C', 'D', 'E'];
+  const g = x => { let i = 0; while (i < X.length - 2 && x > X[i + 1]) i++; const w = X[i + 1] - X[i], t = (x - X[i]) / w, a = Y[i], b = Y[i + 1]; return (2 * t * t * t - 3 * t * t + 1) * a + (t * t * t - 2 * t * t + t) * K[i] * w + (3 * t * t - 2 * t * t * t) * b + (t * t * t - t * t) * K[i + 1] * w; };
+  return p => { const q = Math.min(p, 3), k = Math.floor(q), x = 2 + 2 * k + 2 * (q - k), m = (g(x) - 6) / x, G = L.graph({ x: [0, 9.6], y: [0, 7], at: [36, 14, 390, 250], sx: 2, sy: 1 }), out = [G.axes(), G.f(g, L.BLUE, { a: 0, b: 8.7, n: 200 }), G.f(t => 6 + m * t, L.RED, { a: 0, b: Math.min(9.4, m < 0 ? -6 / m : 9.4), w: 2.5 }), G.pt(0, 6, L.TX, 'A', { dx: 8, dy: -8 })];
+    N.forEach((n, i) => out.push(G.pt(2 + 2 * i, g(2 + 2 * i), L.TX, n, { dx: -4, dy: i == 2 ? -12 : 22 }))); out.push(G.pt(x, g(x), L.RED));
+    N.forEach((n, i) => { if (p >= i - 0.02) { const s = (g(2 + 2 * i) - 6) / (2 + 2 * i), y = L.Y0 + 60 + 44 * i, best = p > 3.5 && i == 2; out.push(L.t(456, y + 5, n, { b: 1, size: 17, c: best ? L.GREEN : L.TX }), L.box(480, y - 9, Math.max(2, -s * 90), 18, { f: best ? L.GREEN : L.RED, op: best ? 0.8 : 0.35 }), L.t(486 - s * 90, y + 5, L.num(s, 2), { size: 16, b: best ? 1 : 0, c: best ? L.GREEN : L.TX })); } });
+    out.push(L.t(456, L.Y0 + 26, 'slope of the line from A', { size: 16, c: L.T2 })); return out; }; });
+A('uc2l3_close', 310, [
+  'Fixed point $(1, 1)$ on $y = x^2$. The second point is $h = 2$ to the right. The secant has the slope $4$.',
+  'Halve the step: $h = 1$, slope $3$.',
+  'Smaller: $h = 0.1$, slope $2.1$.',
+  '$h = 0.001$: slope $2.001$. The second point can no longer be told apart from the first.',
+  'The slopes head for $2$. The line they head for is the tangent.',
+], L => p => { const H = [2, 1, 0.1, 0.001, 0.001], k = Math.min(3, Math.floor(p)), h1 = k >= 3 ? 0.001 : H[k] * Math.pow(H[k + 1] / H[k], L.seg(p, k + 1)), m = 2 + h1, G = L.graph({ x: [-0.6, 3.6], y: [-1, 10], at: [30, 14, 380, 270], sx: 1, sy: 2 }), t = L.seg(p, 4);
+    return [G.axes(), G.f(x => x * x, L.BLUE, { a: -0.6, b: 3.15 }), G.f(x => 1 + m * (x - 1), t > 0.5 ? L.GREEN : L.RED, { a: 0.1, b: Math.min(3.5, 1 + 9 / m), w: 2.5 }), h1 > 0.15 && G.seg([1, 1], [1 + h1, 1], L.ORANGE, 2, 1), h1 > 0.15 && G.seg([1 + h1, 1], [1 + h1, (1 + h1) * (1 + h1)], L.ORANGE, 2, 1), G.pt(1 + h1, (1 + h1) * (1 + h1), L.RED), G.pt(1, 1, L.TX, '(1, 1)', { dx: -46, dy: -8 }), L.t(440, L.Y0 + 70, `$h$ = ${L.num(h1, h1 < 0.02 ? 3 : 2)}`, { size: 20, b: 1, c: L.ORANGE }), L.t(440, L.Y0 + 106, `slope = 2 + $h$ = ${L.num(m, h1 < 0.02 ? 3 : 2)}`, { size: 20, b: 1, c: L.RED }), t > 0 && L.t(440, L.Y0 + 146, 'tangent: slope 2', { size: 20, b: 1, c: L.GREEN, op: t })]; });
+A('uc2l3_match', 290, [
+  'Above the definition, below a limit from a test. Which $f$ and which $a$?',
+  'The end value: $f(a + h)$ is $√(16 + h)$. So the rule takes a root, and $16 + h$ was put in.',
+  'So $f(x) = √x$ and $a = 16$.',
+  'Check the start value: $f(a) = √16 = 4$. It fits.',
+  'The limit is $f ′(16)$ for $f(x) = √x$. (Its value is $1/8$.)',
+], L => p => { const y = L.Y0 + 62, z = L.Y0 + 172, s1 = L.seg(p, 1), s2 = L.seg(p, 2), s3 = L.seg(p, 3), s4 = L.seg(p, 4), out = [], T = (x, yy, t, c, a) => L.t(x, yy, t, { size: 23, a: a || 'middle', c: c || L.TX });
+    const row = (y0, A1, B1, c1, c2) => { out.push(T(62, y0 + 8, 'lim'), L.t(62, y0 + 28, '$h$ → 0', { size: 14, a: 'middle' }), T(170, y0 - 8, A1, c1), T(246, y0 - 8, '−'), T(300, y0 - 8, B1, c2), L.ln([110, y0 + 2], [345, y0 + 2], L.TX, 2), T(226, y0 + 28, '$h$')); };
+    const u = s1 > 0 ? L.BLUE : L.TX, v = s3 > 0 ? L.GREEN : L.TX; row(y, '$f(a + h)$', '$f(a)$', u, v); row(z, '√(16 + $h$)', '4', u, v);
+    if (s1 > 0) out.push(L.box(112, y - 36, 118, 36, { c: L.BLUE, op: s1 * 0.18, f: L.BLUE }), L.box(112, z - 36, 118, 36, { c: L.BLUE, op: s1 * 0.18, f: L.BLUE }), L.arr([170, y + 8], [170, y + 8 + (z - y - 48) * s1], L.BLUE, 2));
+    if (s3 > 0) out.push(L.box(266, y - 36, 70, 36, { c: L.GREEN, op: s3 * 0.18, f: L.GREEN }), L.box(266, z - 36, 70, 36, { c: L.GREEN, op: s3 * 0.18, f: L.GREEN }), L.arr([300, y + 8], [300, y + 8 + (z - y - 48) * s3], L.GREEN, 2));
+    if (s2 > 0) out.push(L.t(400, L.Y0 + 60, '$f(x)$ = √$x$', { size: 21, b: 1, c: L.BLUE, op: s2 }), L.t(400, L.Y0 + 94, '$a$ = 16', { size: 21, b: 1, c: L.BLUE, op: s2 }));
+    if (s3 > 0) out.push(L.t(400, L.Y0 + 132, '$f(a)$ = √16 = 4', { size: 21, b: 1, c: L.GREEN, op: s3 }));
+    if (s4 > 0) out.push(L.t(400, L.Y0 + 184, 'limit = $f ′(16)$', { size: 22, b: 1, c: L.RED, op: s4 })); return out; });
+A('uc2l4_pick', 300, [
+  'The place is $5$. The columns around it are $4$ and $7$: $(43 − 31)/3 = 4$.',
+  'The place is $8$. Now $7$ and $9$ are the neighbors: $(40 − 43)/2 = −1.5$.',
+  'The place is $10$, between $9$ and $14$: $(25 − 40)/5 = −3$.',
+  'The place is $2$, between $0$ and $4$: $(31 − 20)/4 = 2.75$.',
+], L => { const X = [0, 4, 7, 9, 14], Y = [20, 31, 43, 40, 25], Q = [5, 8, 10, 2], I = [1, 2, 3, 0]; return p => { const k = Math.round(p), a = Math.floor(Math.min(p, 3)), q = a >= 3 ? Q[3] : L.lerp(Q[a], Q[a + 1], p - a); let i = 0; while (i < 3 && q > X[i + 1]) i++; const G = L.graph({ x: [0, 15], y: [0, 50], at: [40, 116, 400, 156], sx: 1, sy: 10 }), out = [G.axes()], cx = j => 130 + 92 * j, y0 = L.Y0 + 10, s = (Y[i + 1] - Y[i]) / (X[i + 1] - X[i]);
+    X.forEach((v, j) => { const on = j == i || j == i + 1; out.push(L.box(cx(j) - 40, y0, 80, 32, { f: on ? L.GREEN : L.GRAY, op: on ? 0.3 : 0.08, c: L.GRAY }), L.box(cx(j) - 40, y0 + 34, 80, 32, { f: on ? L.GREEN : L.GRAY, op: on ? 0.3 : 0.08, c: L.GRAY }), L.t(cx(j), y0 + 22, String(v), { a: 'middle', size: 17, b: on ? 1 : 0 }), L.t(cx(j), y0 + 56, String(Y[j]), { a: 'middle', size: 17, b: on ? 1 : 0 }), G.pt(v, Y[j], on ? L.GREEN : L.GRAY)); });
+    out.push(L.t(46, y0 + 22, '$x$', { size: 17 }), L.t(46, y0 + 56, '$f(x)$', { size: 17 }), G.seg([X[i], Y[i]], [X[i + 1], Y[i + 1]], L.RED, 3), G.vl(q, L.ORANGE, { w: 2 }), L.t(470, L.Y0 + 160, `place: ${L.num(q, 1)}`, { size: 19, b: 1, c: L.ORANGE }), L.t(470, L.Y0 + 192, `between ${X[i]} and ${X[i + 1]}`, { size: 18, c: L.GREEN, b: 1 }), L.t(470, L.Y0 + 226, `slope: ${L.num(s, 2)}`, { size: 19, b: 1, c: L.RED })); return out; }; });
+A('uc2l4_three', 300, [
+  'Estimate the slope of $y = x^3$ at $2$. The true value is $12$. Step $1$: left $7$, right $19$, both sides $13$.',
+  'Step $0.5$: left $9.25$, right $15.25$, both sides $12.25$.',
+  'Step $0.1$: left $11.41$, right $12.61$, both sides $12.01$.',
+  'The left one is too small, the right one too large. Together the errors almost cancel.',
+], L => p => { const H = [1, 0.5, 0.1, 0.1], k = Math.min(2, Math.floor(p)), h1 = L.lerp(H[k], H[k + 1], Math.min(1, p - k)), f = x => x * x * x, V = [['left', (f(2) - f(2 - h1)) / h1, L.ORANGE], ['right', (f(2 + h1) - f(2)) / h1, L.RED], ['both', (f(2 + h1) - f(2 - h1)) / (2 * h1), L.GREEN]], x0 = 110, s = 24, out = [];
+    V.forEach(([n, v, c], i) => { const y = L.Y0 + 40 + 62 * i; out.push(L.t(100, y + 23, n, { a: 'end', size: 19, b: 1, c }), L.box(x0, y, v * s, 34, { f: c, op: 0.35, c }), L.t(x0 + Math.max(v, 12) * s + 14, y + 23, L.num(v, 2), { size: 19, b: 1, c })); });
+    out.push(L.ln([x0 + 12 * s, L.Y0 + 26], [x0 + 12 * s, L.Y0 + 214], L.TX, 2, { d: '6 5' }), L.t(x0 + 12 * s, L.Y0 + 234, 'true slope 12', { a: 'middle', size: 16, b: 1 }), L.t(x0, L.Y0 + 14, `step ${L.num(h1, 2)}`, { size: 18, b: 1 })); return out; });
+A('uc2l5_jump', 310, [
+  'The function jumps down from $3$ to $1$ at $x = 2$. The fixed point is $(2, 3)$. Moving point at $3$: slope $−2$.',
+  'Moving point at $2.5$: the drop is still $2$, the width only $0.5$. Slope $−4$.',
+  'At $2.1$: slope $−20$.',
+  'At $2.01$: slope $−200$. The drop stays $2$, the width goes to $0$. No number to settle on.',
+], L => p => { const W = [1, 0.5, 0.1, 0.01], k = Math.min(2, Math.floor(p)), w = p >= 3 ? 0.01 : W[k] * Math.pow(W[k + 1] / W[k], p - k), G = L.graph({ x: [0, 5], y: [0, 4], at: [36, 14, 390, 256], sx: 1, sy: 1 }), m = -2 / w;
+    return [G.axes(), G.seg([0, 3], [2, 3], L.BLUE, 3.5), G.seg([2, 1], [4.7, 1], L.BLUE, 3.5), G.pt(2, 1, L.BLUE, '', { hole: 1 }), G.seg([2 - 0.9 / Math.max(1, -m), 3 + 0.9 * Math.min(1, -m)], [2 + 2.9 / -m, 0.1], L.RED, 2.5), G.seg([2, 0.55], [2 + w, 0.55], L.ORANGE, 3), G.pt(2, 3, L.TX), G.pt(2 + w, 1, L.RED), L.t(450, L.Y0 + 70, `width: ${L.num(w, 2)}`, { size: 19, b: 1, c: L.ORANGE }), L.t(450, L.Y0 + 104, 'drop: −2', { size: 19, b: 1, c: L.BLUE }), L.t(450, L.Y0 + 144, `slope: ${L.num(m, m > -10 ? 1 : 0)}`, { size: 21, b: 1, c: L.RED })]; });
+A('uc2l5_tour', 330, [
+  'Walk along the graph from left to right and stop at every candidate. At $−5$: a hole, the dot is elsewhere. No.',
+  'At $−3$: the top is level. The derivative is $0$. Yes.',
+  'At $−1$: a sharp turn. No.',
+  'At $1$: level for a moment, then up again. Yes, derivative $0$.',
+  'At $3$: the curve goes straight up. No.',
+  'At $6$: a jump. No. Four places in all: $−5$, $−1$, $3$, $6$.',
+], L => { const H = (X, Y, K) => x => { let i = 0; while (i < X.length - 2 && x > X[i + 1]) i++; const w = X[i + 1] - X[i], t = (x - X[i]) / w; return (2 * t * t * t - 3 * t * t + 1) * Y[i] + (t * t * t - 2 * t * t + t) * K[i] * w + (3 * t * t - 2 * t * t * t) * Y[i + 1] + (t * t * t - t * t) * K[i + 1] * w; }, a = H([-7, -5, -3, -1], [1.4, 3.4, 4.6, 0.8], [0.9, 1.1, 0, -2.9]), b = H([-1, 1, 2], [0.8, 2.35, 2.75], [2.2, 0, 0.75]), c = x => 4.1 + 1.35 * Math.sign(x - 3) * Math.pow(Math.abs(x - 3), 1 / 3), d = x => 1.5 + 0.5 * (x - 6), g = x => x < -1 ? a(x) : x < 2 ? b(x) : x <= 6 ? c(x) : d(x), S = [-5, -3, -1, 1, 3, 6], N = ['hole', 'level', 'corner', 'level', 'vertical', 'jump'], O = [0, 1, 0, 1, 0, 0];
+  return p => { const k = Math.min(4, Math.floor(p)), x = p >= 5 ? 6 : L.lerp(S[k], S[k + 1], p - k), G = L.graph({ x: [-7.6, 8.8], y: [0, 6.4], at: [30, 12, 620, 250], sx: 1, sy: 1 }), at = Math.abs(p - Math.round(p)) < 0.06 ? Math.round(p) : -1, out = [G.axes(), G.f(a, L.BLUE, { a: -7, b: -1, n: 200 }), G.f(b, L.BLUE, { a: -1, b: 2 }), G.f(c, L.BLUE, { a: 2, b: 3, n: 600 }), G.f(c, L.BLUE, { a: 3, b: 6, n: 600 }), G.f(d, L.BLUE, { a: 6, b: 8 }), G.pt(6, c(6), L.BLUE), G.pt(6, 1.5, L.BLUE, '', { hole: 1 }), G.pt(-5, 3.4, L.BLUE, '', { hole: 1 }), G.pt(-5, 1.3, L.BLUE)];
+    S.forEach((s, i) => { if (p >= i - 0.02) { const col = O[i] ? L.GREEN : L.RED; out.push(L.t(G.X(s), G.Y(0) + 38, N[i], { a: 'middle', size: 15, b: 1, c: col }), L.t(G.X(s), G.Y(0) + 56, O[i] ? 'yes' : 'no', { a: 'middle', size: 15, b: 1, c: col })); } });
+    out.push(G.vl(x, L.ORANGE, { w: 1.5 }), G.pt(x, x == 6 ? c(6) : g(x), L.ORANGE, '', { r: 6 })); return out; }; });
+A('uc2l6_terms', 320, [
+  'The slope of $x^4$ at $1$ has four parts. With $h = 0.5$ all of them count: together $8.125$.',
+  'With $h = 0.2$ the total is $5.368$.',
+  'With $h = 0.05$ it is $4.3101$. The three small parts melt away.',
+  'With $h = 0.01$ it is $4.0604$. Only $4x^3$ has no $h$, so only $4x^3$ stays.',
+], L => p => { const W = [0.5, 0.2, 0.05, 0.01], k = Math.min(2, Math.floor(p)), w = p >= 3 ? 0.01 : W[k] * Math.pow(W[k + 1] / W[k], p - k), V = [['4x³', 4, L.GREEN], ['6x²h', 6 * w, L.ORANGE], ['4xh²', 4 * w * w, L.RED], ['h³', w * w * w, L.PURPLE]], b0 = L.Y0 + 225, s = 48, out = [L.ln([40, b0], [430, b0], L.AX, 1.5)];
+    V.forEach(([n, v, c], i) => { const X = 60 + 95 * i, H = Math.max(1, v * s); out.push(h('rect', { x: X, y: b0 - H, width: 62, height: H, fill: c, 'fill-opacity': 0.45, stroke: c }), L.t(X + 31, b0 + 24, n, { a: 'middle', size: 18, b: 1, c }), L.t(X + 31, b0 - H - 9, L.num(v, v < 0.1 ? 4 : 2), { a: 'middle', size: 15, c })); });
+    out.push(L.t(470, L.Y0 + 80, `h = ${L.num(w, 2)}`, { size: 20, b: 1 }), L.t(470, L.Y0 + 120, `slope = ${L.num(4 + 6 * w + 4 * w * w + w * w * w, 4)}`, { size: 20, b: 1, c: L.BLUE })); return out; });
+A('uc2l6_slide', 330, [
+  'Left: $y = x^3$ with a tangent line at $−1.3$. Right: its slope as a height, $5.07$.',
+  'At $−0.7$ the slope is $1.47$.',
+  'At $0$ the tangent is level. The green curve touches the axis.',
+  'At $0.7$ the slope is $1.47$ again.',
+  'At $1.3$ it is $5.07$. The slopes have drawn the parabola $3x^2$.',
+], L => p => { const S = [-1.3, -0.7, 0, 0.7, 1.3], k = Math.min(3, Math.floor(p)), a = p >= 4 ? 1.3 : L.lerp(S[k], S[k + 1], p - k), m = 3 * a * a, G = L.graph({ x: [-1.7, 1.8], y: [-3, 3.2], at: [30, 14, 290, 270], sx: 1, sy: 1 }), H = L.graph({ x: [-1.7, 1.8], y: [-0.6, 6], at: [370, 14, 290, 270], sx: 1, sy: 1 }), d = 0.75 / Math.sqrt(1 + m * m / 4);
+    return [G.axes(), H.axes(), G.f(x => x * x * x, L.BLUE, { a: -1.42, b: 1.45 }), G.seg([a - d, a * a * a - m * d], [a + d, a * a * a + m * d], L.RED, 3), G.pt(a, a * a * a, L.TX), H.f(x => 3 * x * x, L.GREEN, { a: -1.3, b: Math.max(a, -1.29) }), H.seg([a, 0], [a, m], L.RED, 2.5), H.pt(a, m, L.RED), L.t(500, L.Y0 + 312 - 14, `slope at ${L.num(a, 2)}: ${L.num(m, 2)}`, { size: 18, b: 1, c: L.RED, a: 'middle' })]; });
+A('uc2l7_scale', 320, [
+  '$f(x) = 0.4x^2 + 0.6$. At $1$: height $1$, slope $0.8$. The factor is $k = 1$.',
+  '$k = 2$: height $2$, slope $1.6$. Every rise is twice as large.',
+  '$k = 3$: height $3$, slope $2.4$.',
+  '$k = −1$: turned over. Height $−1$, slope $−0.8$.',
+], L => p => { const K = [1, 2, 3, -1], i = Math.min(2, Math.floor(p)), k = p >= 3 ? -1 : L.lerp(K[i], K[i + 1], p - i), f = x => 0.4 * x * x + 0.6, G = L.graph({ x: [-0.4, 3], y: [-3, 6], at: [36, 12, 390, 280], sx: 1, sy: 1 }), m = 0.8 * k;
+    return [G.axes(), G.f(f, L.GRAY, { a: 0, b: 2.8, w: 1.5, d: '5 5' }), G.f(x => k * f(x), L.BLUE, { a: 0, b: 2.8, n: 120 }), G.seg([0.2, k - 0.8 * m], [1.9, k + 0.9 * m], L.RED, 2.6), G.pt(1, k, L.TX), L.t(450, L.Y0 + 80, `k = ${L.num(k, 2)}`, { size: 20, b: 1 }), L.t(450, L.Y0 + 118, `height = ${L.num(k, 2)}`, { size: 19, b: 1, c: L.BLUE }), L.t(450, L.Y0 + 152, `slope = ${L.num(m, 2)}`, { size: 19, b: 1, c: L.RED })]; });
+A('uc2l7_table', 290, [
+  'Find $H\'(2)$ for $H(x) = 2f(x) − 4g(x) + 10$. The table row for $x = 2$.',
+  'The formula with primes. The $10$ is gone. Only the green columns are needed.',
+  '$f\'(2) = 5$ goes into the first place.',
+  '$g\'(2) = −3$ goes into the second place, with brackets.',
+  '$10 + 12 = 22$.',
+], L => p => { const N = ['f(2)', 'g(2)', 'f′(2)', 'g′(2)'], V = ['9', '−4', '5', '−3'], cx = i => 120 + 135 * i, y0 = L.Y0 + 14, yf = L.Y0 + 190, a1 = L.seg(p, 1), a2 = L.seg(p, 2), a3 = L.seg(p, 3), a4 = L.seg(p, 4), out = [];
+    N.forEach((n, i) => { const g = i > 1, dim = !g ? 1 - 0.65 * a1 : 1; out.push(L.box(cx(i) - 60, y0, 120, 36, { f: g ? L.GREEN : L.GRAY, op: g ? 0.12 + 0.2 * a1 : 0.12, c: L.GRAY }), L.box(cx(i) - 60, y0 + 38, 120, 36, { f: g ? L.GREEN : L.GRAY, op: g ? 0.08 + 0.14 * a1 : 0.06, c: L.GRAY }), L.t(cx(i), y0 + 24, n, { a: 'middle', size: 17, b: 1, op: dim }), L.t(cx(i), y0 + 62, V[i], { a: 'middle', size: 18, op: dim })); });
+    if (p > 0.02) out.push(L.t(60, yf, 'H′(2) = 2 ·', { size: 22, op: a1 }), L.box(190, yf - 28, 60, 40, { c: L.GREEN, f: L.GREEN, op: 0.1 * a1 }), L.t(262, yf, '−  4 ·', { size: 22, op: a1 }), L.box(330, yf - 28, 70, 40, { c: L.GREEN, f: L.GREEN, op: 0.1 * a1 }));
+    if (a2 > 0) out.push(L.t(L.lerp(cx(2), 220, a2), L.lerp(y0 + 62, yf, a2), '5', { a: 'middle', size: 21, b: 1, c: L.GREEN }));
+    if (a3 > 0) out.push(L.t(L.lerp(cx(3), 365, a3), L.lerp(y0 + 62, yf, a3), a3 > 0.9 ? '(−3)' : '−3', { a: 'middle', size: 21, b: 1, c: L.GREEN }));
+    if (a4 > 0) out.push(L.t(415, yf, '= 10 + 12 = 22', { size: 22, b: 1, c: L.RED, op: a4 })); return out; });
+A('uc2l8_walk', 330, [
+  'At $0.5$: height $4.125$, slope $3.75$. The line climbs.',
+  'At $1$: height $5$, slope $0$. Level line $y = 5$.',
+  'At $2$: height $3$, slope $−3$. The line $y = −3x + 9$.',
+  'At $3$: height $1$, slope $0$. Level line $y = 1$.',
+  'At $3.5$: height $1.875$, slope $3.75$. The same slope as at $0.5$.',
+], L => p => { const S = [0.5, 1, 2, 3, 3.5], k = Math.min(3, Math.floor(p)), a = p >= 4 ? 3.5 : L.lerp(S[k], S[k + 1], p - k), f = x => x * x * x - 6 * x * x + 9 * x + 1, y = f(a), m = 3 * a * a - 12 * a + 9, G = L.graph({ x: [-0.4, 4.6], y: [-1, 7], at: [36, 12, 390, 288], sx: 1, sy: 1 }), d = 1.1 / Math.sqrt(1 + m * m / 3);
+    return [G.axes(), G.f(f, L.BLUE, { a: -0.18, b: 4.2, n: 160 }), G.seg([a - d, y - m * d], [a + d, y + m * d], L.RED, 3), G.pt(a, y, L.TX), L.t(450, L.Y0 + 60, `place: ${L.num(a, 2)}`, { size: 19, b: 1, c: L.ORANGE }), L.t(450, L.Y0 + 94, `height f: ${L.num(y, 2)}`, { size: 19, b: 1, c: L.BLUE }), L.t(450, L.Y0 + 128, `slope f′: ${L.num(m, 2)}`, { size: 19, b: 1, c: L.RED }), L.t(450, L.Y0 + 162, `b: ${L.num(y - m * a, 2)}`, { size: 19, b: 1 })]; });
+A('uc2l8_level', 320, [
+  'The slopes of the cubic: $y = 3x^2 − 12x + 9$. Slope $9$: two places, $0$ and $4$.',
+  'Slope $0$: two places, $1$ and $3$.',
+  'Slope $−3$: only one place, $2$.',
+  'Slope $−4$: no place at all. No tangent line of the curve falls so steeply.',
+], L => p => { const S = [9, 0, -3, -4], k = Math.min(2, Math.floor(p)), s = p >= 3 ? -4 : L.lerp(S[k], S[k + 1], p - k), f = x => 3 * x * x - 12 * x + 9, G = L.graph({ x: [-0.8, 5], y: [-5, 11], at: [36, 12, 390, 280], sx: 1, sy: 3 }), D = (s + 3) / 3, n = D > 0.004 ? 2 : D > -0.004 ? 1 : 0, out = [G.axes(), G.f(f, L.BLUE, { a: -0.15, b: 4.15, n: 140 }), G.seg([-0.7, s], [4.8, s], L.ORANGE, 2.5)];
+    if (n) { const r = Math.sqrt(Math.max(0, D)); out.push(G.pt(2 - r, s, L.RED)); if (n > 1) out.push(G.pt(2 + r, s, L.RED)); }
+    out.push(L.t(450, L.Y0 + 90, `slope ${L.num(s, 1)}`, { size: 20, b: 1, c: L.ORANGE }), L.t(450, L.Y0 + 126, n === 2 ? 'two places' : n ? 'one place' : 'no place', { size: 20, b: 1, c: L.RED })); return out; });
+A('uc2l9_wheel', 340, [
+  'The point starts on the right and moves straight up. Up speed $1$, sideways speed $0$.',
+  'At $40°$ (about $0.70$ radians): up speed cos $x = 0.77$, sideways $−0.64$.',
+  'At the top it moves only to the left. Up speed $0$, sideways $−1$.',
+  'At $150°$ it moves down and to the left. Up speed $−0.87$, sideways $−0.50$.',
+], L => p => { const W = [0, 40, 90, 150], k = Math.min(2, Math.floor(p)), d = p >= 3 ? 150 : L.lerp(W[k], W[k + 1], p - k), t = d * Math.PI / 180, G = L.graph({ x: [-1.9, 2], y: [-1.25, 2.05], at: [30, 10, 360, 304], sx: 1, sy: 1 }), c = Math.cos(t), s = Math.sin(t), q = 0.85;
+    return [G.axes(), G.f(x => Math.sqrt(Math.max(0, 1 - x * x)), L.GRAY, { a: -1, b: 1, n: 300, w: 1.6 }), G.f(x => -Math.sqrt(Math.max(0, 1 - x * x)), L.GRAY, { a: -1, b: 1, n: 300, w: 1.6 }), G.seg([0, 0], [c, s], L.TX, 2.5), G.seg([c, s], [c, s + q * c], L.BLUE, 3.5), G.seg([c, s + q * c], [c - q * s, s + q * c], L.ORANGE, 3.5), G.arr([c, s], [c - q * s, s + q * c], L.RED, 3), G.pt(c, s, L.TX), L.t(430, L.Y0 + 70, `angle x = ${L.num(t, 2)}`, { size: 19, b: 1 }), L.t(430, L.Y0 + 110, `up: cos x = ${L.num(c, 2)}`, { size: 19, b: 1, c: L.BLUE }), L.t(430, L.Y0 + 145, `sideways: −sin x = ${L.num(-s, 2)}`, { size: 19, b: 1, c: L.ORANGE }), L.t(430, L.Y0 + 180, 'red arrow: speed 1', { size: 17, c: L.RED })]; });
+A('uc2l9_base', 320, [
+  'The curve $y = a^x$ with $a = 2$. All these curves go through $(0, 1)$. The slope there is about $0.69$.',
+  '$a = 2.5$: slope about $0.92$.',
+  '$a = 2.718$: the slope is $1$. This base is called $e$.',
+  '$a = 3$: slope about $1.10$. Too much.',
+], L => p => { const W = [2, 2.5, Math.E, 3], k = Math.min(2, Math.floor(p)), a = p >= 3 ? 3 : L.lerp(W[k], W[k + 1], p - k), m = Math.log(a), G = L.graph({ x: [-1.6, 1.6], y: [-0.4, 4], at: [36, 12, 390, 280], sx: 1, sy: 1 });
+    return [G.axes(), G.f(x => Math.pow(a, x), L.BLUE, { a: -1.5, b: Math.min(1.5, Math.log(3.9) / m), n: 120 }), G.f(x => 1 + x, L.GRAY, { a: -1.2, b: 1.4, w: 1.5, d: '5 5' }), G.seg([-1.2, 1 - 1.2 * m], [1.4, 1 + 1.4 * m], L.RED, 2.6), G.pt(0, 1, L.TX), L.t(450, L.Y0 + 90, `a = ${L.num(a, 3)}`, { size: 20, b: 1, c: L.BLUE }), L.t(450, L.Y0 + 126, `slope at 0: ${L.num(m, 2)}`, { size: 20, b: 1, c: L.RED }), L.t(450, L.Y0 + 162, 'gray: slope 1', { size: 17, c: L.GRAY })]; });
+A('uc2l10_terms', 320, [
+  'At $−2$: first term $e^x = 0.14$, second term $x·e^x = −0.27$. Slope $−0.14$: falling.',
+  'At $−1$: $0.37$ and $−0.37$. The two terms cancel. Level.',
+  'At $0$: $1$ and $0$. Slope $1$.',
+  'At $0.8$: $2.23$ and $1.78$. Slope $4.01$.',
+], L => p => { const W = [-2, -1, 0, 0.8], k = Math.min(2, Math.floor(p)), a = p >= 3 ? 0.8 : L.lerp(W[k], W[k + 1], p - k), e = Math.exp(a), t1 = e, t2 = a * e, m = t1 + t2, G = L.graph({ x: [-3.2, 1.5], y: [-1, 3], at: [30, 12, 330, 280], sx: 1, sy: 1 }), d = 0.8 / Math.sqrt(1 + m * m), z = L.Y0 + 205, s = 42, out = [G.axes(), G.f(x => x * Math.exp(x), L.BLUE, { a: -3.1, b: 1.04, n: 160 }), G.seg([a - d, t2 - m * d], [a + d, t2 + m * d], L.RED, 3), G.pt(a, t2, L.TX), L.ln([395, z], [660, z], L.AX, 1.5)];
+    [['eˣ', t1, L.GREEN], ['x·eˣ', t2, L.ORANGE], ['slope', m, L.RED]].forEach(([n, v, c], i) => { const X = 410 + 86 * i, H = Math.max(1.5, Math.abs(v) * s); out.push(h('rect', { x: X, y: v >= 0 ? z - H : z, width: 56, height: H, fill: c, 'fill-opacity': 0.45, stroke: c }), L.t(X + 28, z + 52, n, { a: 'middle', size: 16, b: 1, c }), L.t(X + 28, z + 74, L.num(v, 2), { a: 'middle', size: 16, c })); });
+    return out; });
+A('uc2l11_share', 300, [
+  '$60$ pieces for $20$ people: $3$ pieces each.',
+  'The top grows to $80$: $80/20 = 4$. The share rises.',
+  'Back to $60$, but now $30$ people: $60/30 = 2$. The share falls.',
+  '$60$ people: only $1$ piece each.',
+], L => p => { const F = [60, 80, 60, 60], N = [20, 20, 30, 60], k = Math.min(2, Math.floor(p)), t = p >= 3 ? 1 : p - k, f = L.lerp(F[k], F[k + 1], t), g = L.lerp(N[k], N[k + 1], t), q = f / g, x0 = 190, s = 4.6;
+    return [L.t(180, L.Y0 + 46, 'pieces (top)', { a: 'end', size: 18, b: 1, c: L.BLUE }), L.box(x0, L.Y0 + 24, f * s, 34, { f: L.BLUE, op: 0.35, c: L.BLUE }), L.t(x0 + f * s + 12, L.Y0 + 47, L.num(f, 0), { size: 19, b: 1, c: L.BLUE }), L.t(180, L.Y0 + 110, 'people (bottom)', { a: 'end', size: 18, b: 1, c: L.ORANGE }), L.box(x0, L.Y0 + 88, g * s, 34, { f: L.ORANGE, op: 0.35, c: L.ORANGE }), L.t(x0 + g * s + 12, L.Y0 + 111, L.num(g, 0), { size: 19, b: 1, c: L.ORANGE }), L.t(180, L.Y0 + 184, 'share', { a: 'end', size: 18, b: 1, c: L.GREEN }), L.box(x0, L.Y0 + 162, q * 80, 34, { f: L.GREEN, op: 0.4, c: L.GREEN }), L.t(x0 + q * 80 + 12, L.Y0 + 185, `${L.num(q, 2)} each`, { size: 19, b: 1, c: L.GREEN })]; });
+A('uc2l11_top', 330, [
+  'At $−0.6$: top $−0.84$, bottom $0.16$. Slope $−5.25$. The curve falls.',
+  'At $0$: top $0$. Level.',
+  'At $1$: top $3$, bottom $4$. Slope $0.75$.',
+  'At $3$: top $15$, bottom $16$. Slope $0.94$. The bottom is a square and never negative.',
+], L => p => { const W = [-0.6, 0, 1, 3], k = Math.min(2, Math.floor(p)), a = p >= 3 ? 3 : L.lerp(W[k], W[k + 1], p - k), f = x => x * x / (x + 1), T = a * a + 2 * a, B = (a + 1) * (a + 1), m = T / B, G = L.graph({ x: [-1.2, 4], y: [-1, 3.6], at: [36, 12, 380, 290], sx: 1, sy: 1 }), d = 0.8 / Math.sqrt(1 + m * m);
+    return [G.axes(), G.seg([-1, -0.9], [-1, 3.5], L.GRAY, 1.4, 1), G.f(f, L.BLUE, { a: -0.8, b: 3.9, n: 200 }), G.seg([a - d, f(a) - m * d], [a + d, f(a) + m * d], L.RED, 3), G.pt(a, f(a), L.TX), L.t(440, L.Y0 + 70, `x = ${L.num(a, 2)}`, { size: 19, b: 1 }), L.t(440, L.Y0 + 106, `top x² + 2x = ${L.num(T, 2)}`, { size: 18, b: 1, c: L.GREEN }), L.t(440, L.Y0 + 140, `bottom (x + 1)² = ${L.num(B, 2)}`, { size: 18, b: 1, c: L.ORANGE }), L.t(440, L.Y0 + 178, `slope = ${L.num(m, 2)}`, { size: 20, b: 1, c: L.RED })]; });
+A('uc2l12_sec', 330, [
+  'Blue: $sec x$, one over the cosine (gray). At $−1$ it falls: slope $−2.88$.',
+  'At $0$ both curves have height $1$ and are level.',
+  'At $0.8$: slope $1.48$.',
+  'At $1.1$: slope $4.33$. The cosine is small, so its reciprocal climbs fast.',
+], L => p => { const W = [-1, 0, 0.8, 1.1], k = Math.min(2, Math.floor(p)), a = p >= 3 ? 1.1 : L.lerp(W[k], W[k + 1], p - k), f = x => 1 / Math.cos(x), m = Math.sin(a) / (Math.cos(a) * Math.cos(a)), G = L.graph({ x: [-1.7, 1.8], y: [-0.4, 3.8], at: [36, 12, 380, 290], sx: 1, sy: 1 }), d = 0.55 / Math.sqrt(1 + m * m / 2);
+    return [G.axes(), G.seg([Math.PI / 2, 0], [Math.PI / 2, 3.7], L.GRAY, 1.2, 1), G.seg([-Math.PI / 2, 0], [-Math.PI / 2, 3.7], L.GRAY, 1.2, 1), G.f(Math.cos, L.GRAY, { a: -1.57, b: 1.57, w: 2 }), G.f(f, L.BLUE, { a: -1.29, b: 1.29, n: 200 }), G.seg([a - d, f(a) - m * d], [a + d, f(a) + m * d], L.RED, 3), G.pt(a, f(a), L.TX), L.t(440, L.Y0 + 80, `x = ${L.num(a, 2)}`, { size: 19, b: 1 }), L.t(440, L.Y0 + 116, `cos x = ${L.num(Math.cos(a), 2)}`, { size: 19, b: 1, c: L.GRAY }), L.t(440, L.Y0 + 150, `sec x = ${L.num(f(a), 2)}`, { size: 19, b: 1, c: L.BLUE }), L.t(440, L.Y0 + 186, `slope = ${L.num(m, 2)}`, { size: 20, b: 1, c: L.RED })]; });
+A('uc2l13_gap', 330, [
+  'The curve $y = x^2$ near $c = 1$. At $x = 2$: run $1$, slope $3$, gap $3$.',
+  'At $x = 1.5$: run $0.5$, slope $2.5$, gap $1.25$.',
+  'At $x = 1.1$: run $0.1$, slope $2.1$, gap $0.21$.',
+  'At $x = 1.01$: run $0.01$, slope $2.01$, gap $0.0201$. The slope settles near $2$, so the gap must close.',
+], L => p => { const W = [1, 0.5, 0.1, 0.01], k = Math.min(2, Math.floor(p)), w = p >= 3 ? 0.01 : W[k] * Math.pow(W[k + 1] / W[k], p - k), a = 1 + w, m = 2 + w, G = L.graph({ x: [-0.3, 2.5], y: [-0.4, 4.6], at: [36, 12, 380, 290], sx: 1, sy: 1 });
+    return [G.axes(), G.f(x => x * x, L.BLUE, { a: -0.3, b: 2.13 }), G.seg([0.5, 1 - 0.5 * m], [2.4, 1 + 1.4 * m > 4.6 ? 4.6 : 1 + 1.4 * m], L.GRAY, 1.6), G.seg([1, 1], [a, 1], L.ORANGE, 3.5), G.seg([a, 1], [a, a * a], L.RED, 3.5), G.pt(1, 1, L.TX), G.pt(a, a * a, L.TX), L.t(440, L.Y0 + 80, `run = ${L.num(w, 2)}`, { size: 20, b: 1, c: L.ORANGE }), L.t(440, L.Y0 + 118, `slope = ${L.num(m, 2)}`, { size: 20, b: 1, c: L.GRAY }), L.t(440, L.Y0 + 156, `gap = ${L.num(w * m, 4)}`, { size: 20, b: 1, c: L.RED })]; });
+A('uc2l13_shift', 360, [
+  'Above: $sin x$. Below: its slopes, $cos x$.',
+  'Both curves slide to the left together. The lower one still shows the slopes of the upper one.',
+  'After a quarter turn the upper curve is $cos x$. The lower one starts at $0$ and goes down: $−sin x$.',
+], L => p => { const s = Math.min(1, p / 2) * Math.PI / 2, G = L.graph({ x: [-0.4, 6.8], y: [-1.3, 1.5], at: [30, 8, 420, 155], sx: 1, sy: 1 }), H = L.graph({ x: [-0.4, 6.8], y: [-1.3, 1.5], at: [30, 170, 420, 155], sx: 1, sy: 1 }), a = Math.PI - s, m = Math.cos(a + s);
+    return [G.axes(), H.axes(), G.f(x => Math.sin(x + s), L.RED, { a: -0.3, b: 6.5, n: 200 }), H.f(x => Math.cos(x + s), L.BLUE, { a: -0.3, b: 6.5, n: 200 }), G.seg([a - 0.5, Math.sin(a + s) - 0.5 * m], [a + 0.5, Math.sin(a + s) + 0.5 * m], L.TX, 3), G.pt(a, Math.sin(a + s), L.TX), H.pt(a, m, L.TX), G.vl(a, L.GRAY, { w: 1 }), H.vl(a, L.GRAY, { w: 1 }), L.t(470, L.Y0 + 70, p > 1.9 ? 'cos x' : p < 0.1 ? 'sin x' : 'sliding', { size: 20, b: 1, c: L.RED }), L.t(470, L.Y0 + 235, p > 1.9 ? '−sin x' : p < 0.1 ? 'cos x' : 'sliding', { size: 20, b: 1, c: L.BLUE }), L.t(470, L.Y0 + 150, `shift ${L.num(s, 2)}`, { size: 18, b: 1 })]; });

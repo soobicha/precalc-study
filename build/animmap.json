@@ -565,55 +565,79 @@
 "uc1l16_half"
 ],
 "c2-1": [
+"uc2l1_pairs",
 "uc2l1_slide",
+"uc2l1_zoom",
 "uc2l1_read"
 ],
 "c2-2": [
+"uc2l2_names",
 "uc2l2_expand",
-"uc2l2_h"
+"uc2l2_h",
+"uc2l2_rank"
 ],
 "c2-3": [
+"uc2l3_close",
 "uc2l3_two",
-"uc2l3_func"
+"uc2l3_func",
+"uc2l3_match"
 ],
 "c2-4": [
-"uc2l4_step"
+"uc2l4_pick",
+"uc2l4_step",
+"uc2l4_three"
 ],
 "c2-5": [
 "uc2l5_zoom",
-"uc2l5_sides"
+"uc2l5_jump",
+"uc2l5_sides",
+"uc2l5_tour"
 ],
 "c2-6": [
 "uc2l6_square",
-"uc2l6_moves"
+"uc2l6_terms",
+"uc2l6_moves",
+"uc2l6_slide"
 ],
 "c2-7": [
+"uc2l7_scale",
+"uc2l7_sum",
 "uc2l7_term",
-"uc2l7_sum"
+"uc2l7_table"
 ],
 "c2-8": [
 "uc2l8_poly",
-"uc2l8_tangent"
+"uc2l8_tangent",
+"uc2l8_walk",
+"uc2l8_level"
 ],
 "c2-9": [
 "uc2l9_sin",
+"uc2l9_wheel",
+"uc2l9_base",
 "uc2l9_exp"
 ],
 "c2-10": [
 "uc2l10_rect",
+"uc2l10_terms",
 "uc2l10_table"
 ],
 "c2-11": [
+"uc2l11_share",
 "uc2l11_build",
-"uc2l11_normal"
+"uc2l11_normal",
+"uc2l11_top"
 ],
 "c2-12": [
 "uc2l12_tan",
+"uc2l12_sec",
 "uc2l12_slope"
 ],
 "c2-13": [
+"uc2l13_gap",
 "uc2l13_power",
-"uc2l13_squeeze"
+"uc2l13_squeeze",
+"uc2l13_shift"
 ],
 "c3-1": [
 "uc3l1_layers",
