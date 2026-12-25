@@ -1346,16 +1346,30 @@
 "um2l13_polar"
 ],
 "m3-1": [
-"um3l1_fit"
+"um3l1_knobs",
+"um3l1_fit",
+"um3l1_walk",
+"um3l1_zoom"
 ],
 "m3-2": [
-"um3l2_bend"
+"um3l2_bend",
+"um3l2_slice",
+"um3l2_travel",
+"um3l2_form"
 ],
 "m3-3": [
-"um3l3_turn"
+"um3l3_level",
+"um3l3_turn",
+"um3l3_escape",
+"um3l3_pull",
+"um3l3_four"
 ],
 "m3-4": [
-"um3l4_rate"
+"um3l4_roots",
+"um3l4_walk",
+"um3l4_rate",
+"um3l4_momentum",
+"um3l4_train"
 ],
 "m3-5": [
 "um3l5_walk"
