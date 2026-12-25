@@ -1715,7 +1715,10 @@
 "um5l7_sweep"
 ],
 "m5-8": [
-"um5l8_pyramid"
+"um5l8_rooms",
+"um5l8_shell",
+"um5l8_pyramid",
+"um5l8_close"
 ],
 "m5-9": [
 "um5l9_shadow"

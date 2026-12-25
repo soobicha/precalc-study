@@ -49,4 +49,9 @@ V1 3D divergence theorem intuition = S1 comes in on one side goes out nothing le
 V2 Divergence theorem example 1 = S6 tunnel parabola slanted plane; S6 logarithm constant here disappeared; S6 four surfaces curved try theorem; S6 bounds order inside outside; S6 antiderivative even powers bracket; S6 symmetry finishes
 V3 Explanation of example 1 = S7 ask why sources right drains left stronger; S7 symmetric cancel; S7 half alone right net
 P1 The divergence theorem = S10 multiply missing component derivative backwards; S10 leave out constants extraneous functions; S9 chain rule component missing derivative; S9 positive root divide; S11 necessarily normals inward closed; S11 partly below plane
+@m5-8
+read: every word, 2026-12-25 (the embedded clips are only named in the saved text, not watched)
+P1 2D divergence theorem = S1 global view doors leave enter; S1 local view little outward flows inside; S2 turn swap minus try one and draw; S2 counterclockwise region left outside right; S2 letters changed their roles Green; S2 picture saves time starts as a flux
+P2 3D divergence theorem = S3 edge open surface no inside; S3 half ball disk together closed corner; S4 crumbs outward flow per volume multiply; S11 electric charges local global Gauss; S5 easier ball cylinder good coordinates; S3 rim lid
+P3 3D divergence theorem examples = S5 several pieces simpler than the field; S6 six sides against one box; S7 cylindrical coordinates replace bounds forget; S8 invent field length normal position; S8 dimension skin circle; S8 number volume ball
 

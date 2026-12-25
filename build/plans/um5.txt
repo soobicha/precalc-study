@@ -44,11 +44,11 @@ go: O S1 V1 S2 S3 S4 S5 / S6 V2 S7 V3 S8 / S9 S10 S11 P1 S12~ C
 slip: Each component by its own letter: the first one by x, the second one by y, the third one by z.
 done: you find the flux of (2x, 5y, −z) out of a body from its volume alone.
 @m5-8
-can: decide between surface and volume | find a volume from its surface | read the balance equation for a density
-need: m5-7: divergence theorem | m4-9: spherical coordinates
-go: O S1* P1 S2 S3 P2 / S4 S5 S6 P3 C
-slip: On the surface ρ equals R, inside it doesn't.
-done: you explain with one sentence why the density falls where the divergence of its flow is positive.
+can: explain the theorem with rooms and doors | decide between surface and volume | find an area or a volume with an invented field | close an open surface | use Gauss's law
+need: m5-7: the divergence theorem | m4-9: spherical and cylindrical coordinates | m5-2: Green's theorem
+go: O S1 S2 P1 S3 S4 S5 P2 / S6 S7 S8 P3 S9 S10 S11 S12~ C
+slip: The normal of the added disk points out of the body, at the bottom that is down.
+done: you find the flux through a dome by closing it with a disk, and you can say why.
 @m5-9
 can: tell the plan of the proof | see where the chain rule and Green's theorem are used | check the theorem on one small example with numbers
 need: m5-5: Stokes' theorem | m2-5: chain rule
