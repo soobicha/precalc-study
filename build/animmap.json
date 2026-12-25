@@ -713,43 +713,63 @@
 ],
 "c4-1": [
 "uc4l1_sentence",
-"uc4l1_speed"
+"uc4l1_drug",
+"uc4l1_speed",
+"uc4l1_next"
 ],
 "c4-2": [
 "uc4l2_walk",
+"uc4l2_slopes",
+"uc4l2_speed",
 "uc4l2_distance"
 ],
 "c4-3": [
 "uc4l3_drain",
-"uc4l3_unit"
+"uc4l3_avg",
+"uc4l3_unit",
+"uc4l3_stop"
 ],
 "c4-4": [
 "uc4l4_ring",
-"uc4l4_pick"
+"uc4l4_pick",
+"uc4l4_ladder",
+"uc4l4_corner"
 ],
 "c4-5": [
 "uc4l5_ladder",
-"uc4l5_cone"
+"uc4l5_cars",
+"uc4l5_cone",
+"uc4l5_drop"
 ],
 "c4-6": [
 "uc4l6_zoom",
-"uc4l6_step"
+"uc4l6_step",
+"uc4l6_error",
+"uc4l6_descent"
 ],
 "c4-7": [
 "uc4l7_ratio",
-"uc4l7_rounds"
+"uc4l7_rounds",
+"uc4l7_race",
+"uc4l7_gap"
 ],
 "c4-8": [
 "uc4l8_moves",
+"uc4l8_back",
+"uc4l8_slow",
 "uc4l8_interest"
 ],
 "c5-1": [
 "uc5l1_slide",
+"uc5l1_push",
+"uc5l1_mid",
 "uc5l1_car"
 ],
 "c5-2": [
 "uc5l2_open",
-"uc5l2_rule"
+"uc5l2_rule",
+"uc5l2_scan",
+"uc5l2_stop"
 ],
 "c5-3": [
 "uc5l3_walk",
