@@ -1721,7 +1721,10 @@
 "um5l8_close"
 ],
 "m5-9": [
-"um5l9_shadow"
+"um5l9_lift",
+"um5l9_shadow",
+"um5l9_two",
+"um5l9_cancel"
 ],
 "m5-10": [
 "um5l10_stick"

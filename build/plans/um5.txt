@@ -50,11 +50,11 @@ go: O S1 S2 P1 S3 S4 S5 P2 / S6 S7 S8 P3 S9 S10 S11 S12~ C
 slip: The normal of the added disk points out of the body, at the bottom that is down.
 done: you find the flux through a dome by closing it with a disk, and you can say why.
 @m5-9
-can: tell the plan of the proof | see where the chain rule and Green's theorem are used | check the theorem on one small example with numbers
-need: m5-5: Stokes' theorem | m2-5: chain rule
-go: O S1 S2* V1* V2* V3* S3* / V4* V5* V6* S4* V7* S5 S6* C
-slip: P depends on y in two ways, directly and through z.
-done: you tell the plan in three sentences.
+can: tell the plan of the proof in three sentences | say where each assumption is used | find the whole derivative of a term that contains the height | check the theorem on one example, side by side
+need: m5-5: Stokes' theorem | m5-2: Green's theorem | m2-5: the chain rule with two ways | m4-10: the normal of a graph
+go: O S1 S2 S3 V1* S4 S5 V2* S6 V3* / S7 S8 V4* S9 V5* S10 V6* / S11 S12 V7* S13 S14~ S15 C
+slip: P changes with y in two ways, directly and through the height z.
+done: you explain why the ten terms become six, and which assumption you need for it.
 @m5-10
 can: say which directions a body allows | write a body with two bounding surfaces | choose the inner integral
 need: m4-7: bounds of a body

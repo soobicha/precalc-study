@@ -1,149 +1,471 @@
 Calculus 3, unit 5, lesson 9 from scratch: how Stokes' theorem is proved
-Seven short videos, one plan. This lesson gives you the plan first, so that you don't get lost in the letters.
+You have used Stokes' theorem in many problems. Now you see why it is always true. The seven videos calculate with letters for 47 minutes, and it is easy to get lost. So this lesson gives you the plan first. Then it goes every step twice: once with letters, once with numbers.
 
-The one idea behind the whole lesson: **bring both sides down to the flat $xy$-plane. There Green's theorem finishes the work.**
+The one idea behind the whole lesson: **press both sides of the theorem down to the flat floor. There Green's theorem finishes the work.**
 
-**Where you will use this.** You don't need the proof for any exercise. It is a good training for reading long arguments, the kind that fills the appendix of research papers. If you are short of time, read Steps 1 and 5.
+**Where you will use this.** No exercise asks for this proof. But it trains two skills. You learn to read a long argument: what is assumed, what is the plan, where is each assumption used? And you learn a rule for changes that go two ways, directly and through something else. In epidemiology these are the direct and the indirect effect. A neural network is trained with the same rule (Step 15).
 
-**A good place to stop.** After Step 3.
+**A good place to stop.** After Step 6. Then one of the two sides is finished.
 
-@fig plan | A surface above the plane with its edge C. Below lies the flat region R with its edge C1. Arrows show how both are pressed down to the floor.
+@fig plan | A curved surface above the floor with a red edge C. Below it lies its flat shadow D with an orange edge C1. Dashed lines join the edge and its shadow.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) The normal vector of $z=z(x,y)$, upward?
+(a) Write down Stokes' theorem.
 
-(b) $\operatorname{curl}(P,Q,R)$ in formulas?
+(b) What does Green's theorem say for a field $(M,\,N)$ in the plane?
 
-(c) $z=z(x(t),y(t))$. Find $\dfrac{dz}{dt}$.
+(c) A surface has the height $z=3x-2y$. Find the normal arrow that points up.
 
-(d) $z_{xy}$ and $z_{yx}$: what do you know?
+(d) $z=x^2y$, and $x$ and $y$ change with the time $t$. Find $\dfrac{dz}{dt}$.
 
 => All four answers, with the place to look if one was hard:
-=> (a) $(-z_x,-z_y,1)$. See lesson 4.10.
-=> (b) $(R_y-Q_z,\;P_z-R_x,\;Q_x-P_y)$. See lesson 2.10.
-=> (c) $z_xx^{\prime}+z_yy^{\prime}$. See lesson 2.5.
-=> (d) They are equal, if they are continuous. See lesson 2.3.
+=> (a) $\oint_C\vec F\cdot d\vec r=\iint_S\operatorname{curl}\vec F\cdot d\vec S$. See lesson 5.5.
+=> (b) $\oint M\,dx+N\,dy=\iint(N_x-M_y)\,dA$, counterclockwise. See lesson 5.2.
+=> (c) $(-3,\;2,\;1)$. The slopes with a minus sign, then 1. See lesson 4.10.
+=> (d) $2xy\,x^{\prime}+x^2\,y^{\prime}$. One part for each way. See lesson 2.5.
 
-## Step 1. What is assumed, and what is the plan
+## Step 1. What is assumed
 
-The videos prove a special case: the surface is a graph $z=z(x,y)$ over a flat region $R$, and its second derivatives are continuous.
+Stokes' theorem holds for very many surfaces. The videos prove it for a simpler kind of surface. The calculation gets shorter, and the idea is the same. They assume three things.
 
-| Side | Press it down | Result |
+1. **The surface is a graph.** Its height is a function of the place, $z=z(x,y)$. Above each point of the floor there is exactly one point of the surface.
+2. **The height has continuous second derivatives.** Then the order doesn't matter: $z_{xy}=z_{yx}$ (lesson 2.3).
+3. **The field $\vec F=(P,\,Q,\,R)$ has continuous first derivatives.** Then the curl exists everywhere, and Green's theorem may be used.
+
+There is a quick test for the first point. Hold a vertical stick through the surface. If the stick meets it twice, the surface is no graph.
+
+@fig graph | A hill, a ball and the upper half of a ball, each with a vertical stick through it. The stick meets the hill once, the ball twice, the half ball once.
+
+A whole ball fails this test. Above the middle of the floor there are two points of it, one at the bottom and one at the top. The upper half alone is a graph. Step 14 shows how you get to the ball in the end.
+
+**Three names.** The edge of the surface $S$ is called $C$. The shadow of the surface on the floor is called $D$ here, and the edge of this shadow is $C_1$. The videos call the shadow $R$. But $R$ is also the third component of the field, so this lesson uses two different letters.
+
+!! An assumption is no decoration. | In every proof you can ask: where is this used? In Step 12 two terms cancel only because of $z_{xy}=z_{yx}$. If you never find the place, you have missed something.
+
+?? Which of these surfaces are graphs $z=z(x,y)$? (a) $z=x^2-3y$, (b) a vertical wall, (c) the lower half of a sphere.
+=> (a) and (c). A wall stands above a single line of the floor, with many heights at the same place.
+
+## Step 2. The plan
+
+Stokes' theorem says that two numbers are equal. One is a line integral around an edge. The other one is a surface integral. They look completely different. How can you show that they are always the same?
+
+Two people say that they own the same amount of money. One has dollars, the other one has euros. You change both amounts into one currency, then you compare. Here the common currency is **a double integral over the flat shadow $D$**.
+
+@fig bridge | A diagram. On the left the surface integral goes down with the map of the surface. On the right the line integral goes down with the chain rule and then with Green's theorem. Both end at a double integral over D.
+
+| Side of the theorem | How it comes down | Videos |
 | --- | --- | --- |
-| $\iint_S\operatorname{curl}\vec F\cdot d\vec S$ | map $(x,y,z(x,y))$ | a double integral over $R$ |
-| $\oint_C\vec F\cdot d\vec r$ | chain rule for $dz$ | a line integral around $C_1$, then Green: a double integral over $R$ |
+| $\iint_S\operatorname{curl}\vec F\cdot d\vec S$ | The surface is a map of $D$. This turns $d\vec S$ into $dA$. | 1, 2, 3 |
+| $\oint_C\vec F\cdot d\vec r$ | The chain rule brings the edge $C$ down to $C_1$. Then comes Green's theorem. | 4, 5, 6, 7 |
 
-Then compare the two double integrals. If they are the same, the theorem is proved.
+At the end there are two double integrals over the same region. If the same expression stands inside both, the theorem is proved.
 
-?? Which part of the plan uses a theorem that you already know?
-=> The line integral: Green's theorem in the plane.
+**An example goes along.** Take the field $\vec F=(y,\;xz,\;z)$ and the surface with the height $z=1+xy$. Its shadow $D$ is the rectangle $0\le x\le1$, $0\le y\le2$. After each step with letters you do the same step with this field and this surface.
 
-## Step 2. The surface side (videos 1 to 3)
+@fig example | The surface z = 1 + xy above a rectangle. Three corners have the height 1, the corner over (1, 2) has the height 3.
 
-$d\vec S=(-z_x,\,-z_y,\,1)\,dA$. Dot product with the curl:
+?? Which theorem that you already know does the main work, and on which side?
+=> Green's theorem, on the side of the line integral.
 
-$$ \iint_R\Bigl[(R_y-Q_z)(-z_x)+(P_z-R_x)(-z_y)+(Q_x-P_y)\Bigr]dA
+## Step 3. The surface side begins: the curl
 
-Multiply out, and keep it as **result A**:
+The curl is a determinant with three rows (lesson 2.10):
 
-$$ z_xQ_z-z_xR_y+z_yR_x-z_yP_z+Q_x-P_y
+$$ \operatorname{curl}\vec F=\begin{vmatrix}\hat i&\hat j&\hat k\\[2pt] \partial_x&\partial_y&\partial_z\\[2pt] P&Q&R\end{vmatrix}=\bigl(R_y-Q_z,\;\;P_z-R_x,\;\;Q_x-P_y\bigr)
 
-?? Why does the third term have no $z_x$ or $z_y$?
-=> The third component of the normal is 1.
+For each component you cover its column and the first row, and multiply crosswise what is left. The middle one gets an extra minus sign, because the signs go plus, minus, plus. So it is $-(R_x-P_z)$, and that is the same as $P_z-R_x$.
 
-## Step 3. The line side (videos 4 to 6)
+**With numbers.** $P=y$, $Q=xz$, $R=z$.
 
-On $C$: $\vec F\cdot d\vec r=P\,dx+Q\,dy+R\,dz$. The height depends on the place, so by the chain rule $dz=z_x\,dx+z_y\,dy$. Put it in and collect:
+- First: $R_y-Q_z=0-x=-x$.
+- Second: $P_z-R_x=0-0=0$.
+- Third: $Q_x-P_y=z-1$.
 
-$$ \oint_C\vec F\cdot d\vec r=\oint_{C_1}(P+Rz_x)\,dx+(Q+Rz_y)\,dy
+So $\operatorname{curl}\vec F=(-x,\;0,\;z-1)$. The letter $z$ is still in it. That is all right for now.
 
-The letter $z$ is gone. This is a flat line integral around $C_1$, the shadow of $C$.
+?? Find the curl of $(z,\;x^2,\;xy)$.
+=> $(x-0,\;\;1-y,\;\;2x-0)=(x,\;1-y,\;2x)$.
 
-@anim um5l9_shadow | **Watch it move: the edge and its shadow.** | A point walks along the edge of the surface, its shadow walks below on the floor. A step dz is made of z sub x times dx and z sub y times dy
+## Step 4. The surface as a map of the floor
 
-?? What stands in front of $dx$ in this flat integral?
-=> $M=P+Rz_x$.
+For a surface integral you need a parametrization (lesson 4.10). If the surface is a graph, this is easy. The place on the floor is the parameter:
 
-## Step 4. Green, and a careful chain rule (video 7)
+$$ \vec r(x,y)=\bigl(x,\;\;y,\;\;z(x,y)\bigr),\qquad(x,y)\text{ in }D
 
-Green gives $\iint_R(N_x-M_y)\,dA$ with $N=Q+Rz_y$ and $M=P+Rz_x$.
+Don't forget the second part. A point outside $D$ has a height, too, but it doesn't belong to our surface.
 
-!! $P$, $Q$ and $R$ contain $z(x,y)$. | If $x$ changes, $Q(x,y,z(x,y))$ changes in two ways: directly, and through $z$. So its derivative by $x$ is $Q_x+Q_zz_x$.
+Now you need two arrows that touch the surface. Let only $x$ grow, then only $y$:
 
-- $N_x=Q_x+Q_zz_x+(R_x+R_zz_x)z_y+Rz_{yx}$
-- $M_y=P_y+P_zz_y+(R_y+R_zz_y)z_x+Rz_{xy}$
+$$ \vec r_x=(1,\;0,\;z_x)\qquad\vec r_y=(0,\;1,\;z_y)
 
-Subtract. $R_zz_xz_y$ appears in both and cancels. $Rz_{yx}$ and $Rz_{xy}$ cancel too, because the order doesn't matter. What is left is **result B**:
+Read the first one like a hiker: 1 to the east, nothing to the north, and $z_x$ up. Their cross product is perpendicular to both:
 
-$$ Q_x+Q_zz_x+R_xz_y-P_y-P_zz_y-R_yz_x
+$$ \vec r_x\times\vec r_y=\begin{vmatrix}\hat i&\hat j&\hat k\\ 1&0&z_x\\ 0&1&z_y\end{vmatrix}=(-z_x,\;\;-z_y,\;\;1)
 
-Compare with result A: the same six terms. Done.
+So a small piece of the surface has the arrow
 
-?? Which assumption was needed for $z_{xy}=z_{yx}$?
-=> The continuous second derivatives from Step 1.
+$$ d\vec S=(-z_x,\;-z_y,\;1)\,dA
 
-## Step 5. Try it with numbers
+Take the whole arrow here. For an area you only needed its length. For a flux you need its direction as well.
 
-$\vec F=(0,\,0,\,x)$ and $z=y$ over the unit disk.
+@fig normal | A small piece of the surface with two tangent arrows, one to the east and one to the north, and a normal arrow that points up.
 
-**A.** $\operatorname{curl}\vec F=(0,-1,0)$. Normal $(0,-1,1)$. Dot product 1. Integral $\pi$.
+**With numbers.** $z=1+xy$ has the slopes $z_x=y$ and $z_y=x$. So $d\vec S=(-y,\,-x,\,1)\,dA$. Above the point $(1,\,2)$ this is $(-2,\,-1,\,1)\,dA$. The surface climbs to the east and to the north, so its normal leans to the west and to the south.
 
-**B.** $dz=dy$, so $\oint x\,dz=\oint x\,dy$, the area formula: $\pi$. The same.
+@anim um5l9_lift | **Watch it move: the floor becomes the surface.** | The rectangle on the floor is lifted point by point to the height 1 + xy. Then one cell shows its two tangent arrows and its normal.
 
-?? In this example: which of the six terms is not 0?
-=> $R_xz_y=1\cdot1$.
+?? $z=5-x^2+4y$. Write down $d\vec S$ with the normal up.
+=> $(2x,\;-4,\;1)\,dA$.
 
-## Step 6. From the special case to all surfaces
+## Step 5. Does the direction fit?
 
-A surface that is no graph (a sphere without a small hole, for example) is cut into pieces that are graphs, some over the $xy$-plane, others over one of the walls. For each piece the theorem holds. Along the cuts the line integrals cancel, as in lesson 5.3.
+A cross product has two orders, and they give opposite arrows. Only one of them fits to the direction of the edge $C$. The video takes time for this question. There are three ways to answer it.
 
-?? Why can't a complete half sphere standing on its side be one graph $z=z(x,y)$?
-=> Over some places it has two heights.
+- **The hand.** Point the index finger of your right hand along $\vec r_x$ and the middle finger along $\vec r_y$. The thumb points up.
+- **The walk.** Walk along $C$ with the head up, so that the surface lies on your left side. Seen from above, you walk counterclockwise.
+- **The bottle cap.** Turn a cap counterclockwise, as you do to open a bottle. It moves up.
+
+All three say: the normal up belongs to the edge counterclockwise. And our formula always points up, because its third component is $+1$.
+
+@fig pairs | The same hill twice. On the left the edge runs counterclockwise and the normal points up. On the right the edge runs clockwise and the normal points down.
+
+The other order gives $\vec r_y\times\vec r_x=(z_x,\;z_y,\;-1)$. This arrow points down and belongs to a walk clockwise. Then both sides of the theorem change their sign, and the theorem is still right.
+
+?? Someone walks along $C$ clockwise, seen from above. What is $d\vec S$ for $z=1+xy$?
+=> $(y,\;x,\;-1)\,dA$. The normal must point down.
+
+## Step 6. Result A
+
+Now take the dot product of the curl (Step 3) and $d\vec S$ (Step 4):
+
+$$ (R_y-Q_z)(-z_x)+(P_z-R_x)(-z_y)+(Q_x-P_y)\cdot1
+
+A minus sign in front of a difference turns the difference around: $-(R_y-Q_z)=Q_z-R_y$. So the first two parts lose their minus signs:
+
+$$ \iint_S\operatorname{curl}\vec F\cdot d\vec S=\iint_D\Bigl[z_x(Q_z-R_y)+z_y(R_x-P_z)+(Q_x-P_y)\Bigr]dA
+
+Call this **result A**. The surface integral is now a double integral over the flat region $D$. Inside there are six terms in three groups: two with $z_x$, two with $z_y$, two alone.
+
+**With numbers.** Take $z_x=y$, $z_y=x$, and the derivatives of Step 3:
+
+$$ y\,(x-0)+x\,(0-0)+(z-1)=xy+(1+xy)-1=2xy
+
+$$ \int_0^2\!\int_0^1 2xy\,dx\,dy=\int_0^2 y\,dy=\mathbf 2
+
+The surface side of our example is 2.
+
+!! Put in the height before you integrate. | In $z-1$ the letter $z$ is the height of the surface at this place. In a double integral over $D$ there are only $x$ and $y$. So write $1+xy$ for it.
+
+?? $\vec F=(0,\,0,\,xy)$ and $z=x+y^2$. What stands inside the double integral of result A?
+=> $z_x(Q_z-R_y)=1\cdot(0-x)=-x$ and $z_y(R_x-P_z)=2y\cdot y=2y^2$. Together $2y^2-x$.
+
+## Step 7. The line side begins: a template on the floor
+
+Now start again, with the other side. The videos first go down to the floor, to the edge $C_1$ of the shadow. It is a closed curve in the plane:
+
+$$ x=x(t),\quad y=y(t),\qquad a\le t\le b
+
+At $t=b$ you are back at the start. Now take a flat field $\vec G=(M,\,N)$, where $M$ and $N$ depend only on $x$ and $y$. You can write its line integral in three ways (lesson 4.3):
+
+$$ \oint_{C_1}\vec G\cdot d\vec r\;=\;\oint_{C_1}M\,dx+N\,dy\;=\;\int_a^b\left(M\,\frac{dx}{dt}+N\,\frac{dy}{dt}\right)dt
+
+The middle form says: $M$ times the step to the east, plus $N$ times the step to the north. The last form follows from $dx=\frac{dx}{dt}\,dt$. It is the one that you can calculate.
+
+Remember the last form as a **template**: something times $\frac{dx}{dt}$, plus something times $\frac{dy}{dt}$. If you see this pattern, a flat line integral is hidden in it. You can go from left to right, and also from right to left.
+
+**With numbers.** The field $(y,\,3x)$ around our rectangle, counterclockwise:
+
+- Bottom, $y=0$: only $dx$ counts, and $M=0$. Work 0.
+- Right, $x=1$, $y=t$: $\int_0^2 3\cdot1\,dt=6$.
+- Top, $y=2$, $x=1-t$: $\int_0^1 2\cdot(-1)\,dt=-2$.
+- Left, $x=0$: only $dy$ counts, and $N=0$. Work 0.
+
+Together 4. Green's theorem agrees: $N_x-M_y=3-1=2$, times the area 2.
+
+?? Which field is hidden in $\displaystyle\int_0^1\left(xy\,\frac{dx}{dt}+5\,\frac{dy}{dt}\right)dt$?
+=> $M=xy$ and $N=5$, so the field is $(xy,\;5)$.
+
+## Step 8. The edge and its shadow
+
+The edge $C$ lies exactly above $C_1$. So both have the same $x(t)$ and the same $y(t)$. Only the height is new:
+
+$$ \vec r(t)=\Bigl(x(t),\;\;y(t),\;\;z\bigl(x(t),\,y(t)\bigr)\Bigr),\qquad a\le t\le b
+
+Read the third component from the inside to the outside. The time tells you where you are on the floor. The place tells you how high the surface is there.
+
+**With numbers.** The four sides of our edge, with $z=1+xy$:
+
+| Side | $x$ | $y$ | Height $z=1+xy$ | $t$ from … to |
+| --- | --- | --- | --- | --- |
+| bottom | $t$ | 0 | 1 | 0 to 1 |
+| right | 1 | $t$ | $1+t$ | 0 to 2 |
+| top | $1-t$ | 2 | $1+2(1-t)=3-2t$ | 0 to 1 |
+| left | 0 | $2-t$ | 1 | 0 to 2 |
+
+@fig above | On the left the edge of the surface and its shadow with dashed lines between them. On the right the height along the way: level at 1, up to 3, down to 1, level again.
+
+?? The shadow is the circle $(2\cos t,\;2\sin t)$, and the surface is $z=4-x$. Write down the edge $C$.
+=> $(2\cos t,\;\;2\sin t,\;\;4-2\cos t)$.
+
+## Step 9. How fast does the height change?
+
+For $\vec F\cdot d\vec r$ you need the velocity $\vec r^{\,\prime}(t)$. Its first two components are easy, $\frac{dx}{dt}$ and $\frac{dy}{dt}$. For the third one ask: in which ways can the height change if the time goes on? There are two ways. You move to the east, or you move to the north. Add both (lesson 2.5):
+
+$$ \frac{dz}{dt}=z_x\,\frac{dx}{dt}+z_y\,\frac{dy}{dt}
+
+**A hiker.** To the east the ground climbs 0.2 km per km. To the north it falls 0.1 km per km. A hiker moves 3 km per hour to the east and 4 km per hour to the north. Their height changes by $0.2\cdot3-0.1\cdot4=0.2$ km per hour.
+
+@fig climb | A tilted piece of ground. A step to the east climbs by z sub x times dx, a step to the north climbs by z sub y times dy. Together they give dz.
+
+@anim um5l9_shadow | **Watch it move: the edge and its shadow.** | A point walks along the edge of the surface, its shadow walks below on the floor. A step dz is made of z sub x times dx and z sub y times dy.
+
+Now multiply the field and the step, component by component:
+
+$$ \oint_C\vec F\cdot d\vec r=\int_a^b\left[P\,\frac{dx}{dt}+Q\,\frac{dy}{dt}+R\left(z_x\frac{dx}{dt}+z_y\frac{dy}{dt}\right)\right]dt
+
+**With numbers.** The four sides again. On the right side $x=1$, $y=t$, $z=1+t$, so $\vec F=(t,\;1+t,\;1+t)$. Only $y$ moves, and the height changes by $z_y\cdot1=x=1$.
+
+- Right: $\int_0^2\bigl[(1+t)\cdot1+(1+t)\cdot1\bigr]dt=4+4=8$.
+- Top: $\frac{dx}{dt}=-1$, $P=y=2$, $R=3-2t$, and the height changes by $z_x\cdot(-1)=-2$. So $\int_0^1\bigl[2\cdot(-1)+(3-2t)(-2)\bigr]dt=\int_0^1(4t-8)\,dt=-6$.
+- Bottom: $P=y=0$, and the height doesn't change. Work 0.
+- Left: $Q=xz=0$, and the height doesn't change. Work 0.
+
+Together $8-6=\mathbf 2$. The line side gives 2, like the surface side. But this is only one example. A proof has to do it with letters.
+
+?? $z=3x-y^2$. At one moment $y=4$, $\frac{dx}{dt}=2$ and $\frac{dy}{dt}=1$. How fast does the height change?
+=> $3\cdot2+(-2\cdot4)\cdot1=-2$. It falls.
+
+## Step 10. The edge comes down to the floor
+
+Take the long bracket of Step 9 and multiply out the part with $R$. Then collect: everything with $\frac{dx}{dt}$, and everything with $\frac{dy}{dt}$.
+
+$$ \int_a^b\left[(P+R\,z_x)\,\frac{dx}{dt}+(Q+R\,z_y)\,\frac{dy}{dt}\right]dt
+
+Do you see the template of Step 7? Something times $\frac{dx}{dt}$, plus something times $\frac{dy}{dt}$. So a flat line integral is hidden in it:
+
+$$ \oint_C\vec F\cdot d\vec r=\oint_{C_1}M\,dx+N\,dy,\qquad M=P+R\,z_x,\quad N=Q+R\,z_y
+
+This is the heart of the proof. The walk on the edge high above has become a walk on the floor. $P$, $Q$ and $R$ still contain the height, but the height is a function of $x$ and $y$. So $M$ and $N$ depend only on $x$ and $y$.
+
+**Why is this no trick?** If you walk one step to the east on the surface, you also climb by $z_x$. So the field helps you twice: $P$ helps you to the east, and $R$ helps you with the climb. The flat field gives you both at once, $P+R\,z_x$.
+
+**With numbers.** $M=y+z\cdot y=y+(1+xy)\,y=2y+xy^2$, and $N=xz+z\cdot x=2x(1+xy)=2x+2x^2y$. Try it on the right side, $x=1$: $\int_0^2(2+2y)\,dy=4+4=8$. This is the same 8 as in Step 9.
+
+@fig flat | The rectangle on the floor with the arrows of the flat field. The work on the four sides is 0, 8, minus 6 and 0.
+
+?? $\vec F=(x,\,0,\,y)$ and $z=5x+y^2$. Find $M$ and $N$.
+=> $M=x+y\cdot5=x+5y$ and $N=0+y\cdot2y=2y^2$.
+
+## Step 11. Green's theorem, and a change that goes two ways
+
+$C_1$ is a closed curve in the plane, so Green's theorem may be used:
+
+$$ \oint_{C_1}M\,dx+N\,dy=\iint_D\left[\frac{\partial}{\partial x}(Q+R\,z_y)-\frac{\partial}{\partial y}(P+R\,z_x)\right]dA
+
+Now be careful with the derivatives. $Q$ depends on three letters, and the third one is the height: $Q\bigl(x,\,y,\,z(x,y)\bigr)$. Go a small step to the east. $Q$ changes in two ways:
+
+- **directly**, because $x$ stands in $Q$. This gives $Q_x$.
+- **through the height**, because $z$ changes with $x$, and $Q$ changes with $z$. This gives $Q_z\,z_x$.
+
+There is no third way, because $y$ doesn't change if you go to the east. So
+
+$$ \frac{\partial}{\partial x}\,Q\bigl(x,\,y,\,z(x,y)\bigr)=Q_x+Q_z\,z_x
+
+@fig tree | A tree. Q stands at the top. Two marked ways lead from x to Q, one directly and one through z.
+
+**With numbers.** $Q=xz$ and $z=1+xy$. The formula gives $z+x\cdot y=1+2xy$. Check it by putting in the height first: $Q=x(1+xy)=x+x^2y$, and its derivative by $x$ is $1+2xy$ ✓.
+
+Think of $Q=xz$ as the area of a rectangle with the width $x$ and the height $z$. If $x$ grows, the rectangle gets wider. That is the direct way. But it also gets taller, because the height depends on $x$. That is the way through $z$.
+
+@anim um5l9_two | **Watch it move: one change, two ways.** | A rectangle with the width x and the height z = 1 + 2x. First only the width grows, then the height grows, too. Two strips are added.
+
+!! $Q_x$ is not the whole change. | $Q_x$ means: only the letter $x$ moves, and $z$ is held still. But on the surface $z$ can't stand still if you move. This is the mistake that people make most often in this proof.
+
+?? $P=yz^2$ and $z=x+3y$. Find the whole derivative of $P$ by $y$.
+=> $P_y+P_z\,z_y=z^2+2yz\cdot3=z^2+6yz$.
+
+## Step 12. Ten terms, four cancel
+
+In $R\,z_y$ both factors change with $x$. So you need the product rule as well:
+
+$$ \frac{\partial}{\partial x}(R\,z_y)=(R_x+R_z\,z_x)\,z_y+R\,z_{yx}
+
+The same with $y$ for $R\,z_x$. Write all the terms into a table. In this order it is easy to see what happens.
+
+| Where the change comes from | $\frac{\partial}{\partial x}(Q+Rz_y)$ | $\frac{\partial}{\partial y}(P+Rz_x)$ | First minus second |
+| --- | --- | --- | --- |
+| directly | $Q_x$ | $P_y$ | $Q_x-P_y$ |
+| through the height | $Q_z\,z_x$ | $P_z\,z_y$ | both stay |
+| $R$, directly | $R_x\,z_y$ | $R_y\,z_x$ | both stay |
+| $R$, through the height | $R_z\,z_x\,z_y$ | $R_z\,z_y\,z_x$ | **0** |
+| the slope itself changes | $R\,z_{yx}$ | $R\,z_{xy}$ | **0** |
+
+The fourth line cancels, because the order of a product doesn't matter. The fifth line cancels, because $z_{yx}=z_{xy}$. **Here is the place where the second assumption of Step 1 is used.**
+
+Six terms are left. Sort them: two with $z_x$, two with $z_y$, two alone.
+
+$$ \oint_C\vec F\cdot d\vec r=\iint_D\Bigl[z_x(Q_z-R_y)+z_y(R_x-P_z)+(Q_x-P_y)\Bigr]dA
+
+This is **result B**. Compare it with result A in Step 6. They are the same, letter by letter. So the line integral and the surface integral are equal, for every field and every graph that fits to the assumptions. The theorem is proved.
+
+@fig terms | Ten terms in two rows. The last two pairs are crossed out. The other six are colored in three groups.
+
+@anim um5l9_cancel | **Watch it move: ten terms become six.** | The ten terms of the table. Two pairs cancel. The other six move into three groups, and the groups are result A.
+
+**With numbers.** First column: $z+xy+0+xy+z\cdot1=2+4xy$. Second column: $1+0+0+xy+z\cdot1=2+2xy$. The difference is $2xy$. That is what you found in Step 6, and its integral is **2**.
+
+?? The field has $R=0$ everywhere. Which lines of the table are left?
+=> Only the first two: $Q_x-P_y$ and $Q_z\,z_x-P_z\,z_y$.
+
+## Step 13. The whole proof on one page
+
+In a paper this proof would take about eight lines. Read them slowly. Each line names its reason.
+
+| Line | What is done | Why it is allowed |
+| --- | --- | --- |
+| 1 | $d\vec S=(-z_x,-z_y,1)\,dA$ | $S$ is a graph, normal up |
+| 2 | $\iint_S\operatorname{curl}\vec F\cdot d\vec S$ = double integral over $D$, result A | dot product |
+| 3 | on $C$: $dz=z_x\,dx+z_y\,dy$ | chain rule |
+| 4 | $\oint_C\vec F\cdot d\vec r=\oint_{C_1}(P+Rz_x)\,dx+(Q+Rz_y)\,dy$ | collect the terms |
+| 5 | = double integral of the two derivatives over $D$ | Green's theorem |
+| 6 | ten terms | chain rule through $z$, product rule |
+| 7 | four terms cancel | $z_{xy}=z_{yx}$ |
+| 8 | the rest is result A | compare. ∎ |
+
+The small box ∎ at the end is a common sign. It means: the proof is complete.
+
+**How to read a proof.** Do it in three rounds. First read only the assumptions and the last line. Then find the plan: which steps are the big ones? Here it is line 4 and line 5. Only in the third round check the calculations, best with an example of your own next to them.
+
+?? The height of some surface has $z_{xy}\ne z_{yx}$ at many places. In which line does the proof break?
+=> In line 7. The terms $R\,z_{yx}$ and $R\,z_{xy}$ don't cancel any more.
+
+## Step 14. From graphs to all surfaces
+
+The videos stop at the special case. The way to other surfaces has two more ideas. You don't have to calculate anything new.
+
+**Other directions.** A wall is no graph above the floor. But it can be a graph in another direction, for example $x=x(y,z)$. Then you press everything against a vertical plane. The proof is the same, only with other letters.
+
+**Cutting.** A ball with a hole at the top is no graph in any direction. Cut it into six curved pieces, like the six sides of a die: top, bottom, left, right, front, back. Each piece is a graph in one direction, so the theorem holds for each one. Now add up.
+
+- The six surface integrals together give the whole surface.
+- Every inner cut belongs to two pieces. The two walks run in opposite directions, so they cancel (lesson 5.5).
+- Only the true edge is left, the rim of the hole.
+
+@fig pieces | A ball with a hole at the top, cut into six curved pieces that are moved apart. The rim of the hole is red.
+
+If the ball has no hole, nothing is left. That is why the flux of a curl through a closed surface is 0 (lesson 5.6). And one kind of surface can't be saved: a Möbius strip. The walks along the cuts don't fit together there, because it has only one side (lesson 4.14).
+
+?? How would you cut a can without a lid?
+=> The bottom is a graph above the floor. Cut the wall into four quarters. Each quarter is a graph above a vertical plane.
+
+## Step 15. The same rule in epidemiology and in neural networks
+
+The rule of Step 11 is worth more than the whole theorem. A change goes directly, and it goes through something else. You add both ways.
+
+**A study about exercise.** Here is a small model with invented numbers. $x$ is the hours of exercise per week, $z$ is the body weight in kg, $B$ is the blood pressure:
+
+$$ B=95-1.5x+0.5z,\qquad z=88-2x
+
+Exercise lowers the pressure directly. It also lowers the weight, and a lower weight lowers the pressure, too.
+
+| Way | Calculus | Number | Name in epidemiology |
+| --- | --- | --- | --- |
+| directly | $B_x$ | $-1.5$ | direct effect |
+| through the weight | $B_z\cdot z_x=0.5\cdot(-2)$ | $-1$ | indirect effect |
+| both | $B_x+B_z\,z_x$ | $-2.5$ | total effect |
+
+@fig effects | Three boxes: exercise, weight, blood pressure. One arrow goes directly from exercise to blood pressure, two arrows go through the weight.
+
+If you put the weight into your regression as well, you hold $z$ still. Then you find $-1.5$, not $-2.5$. In such a simple model this is the direct effect only. It is the mistake of the box in Step 11: $B_x$ is not the whole change.
+
+**A neural network.** Many large networks have blocks that add their input to their output: $y=x+f(x)$. The derivative is $1+f^{\prime}(x)$. The 1 is the direct way, and $f^{\prime}(x)$ is the way through the block. Take three blocks with $f^{\prime}=0.1$. Without the direct way the signal for the training shrinks to $0.1^3=0.001$. With the direct way it is $1.1^3=1.331$. This is one reason why networks with very many layers can be trained at all.
+
+?? A risk is $L=2x+3z$ with $z=4x+1$. Find the direct, the indirect and the total effect of $x$.
+=> Direct 2, indirect $3\cdot4=12$, total 14. Check: $L=2x+12x+3=14x+3$ ✓.
 
 ## Summary
 
-| Step | Tool |
-| --- | --- |
-| surface side | normal vector $(-z_x,-z_y,1)$ |
-| line side | $dz=z_x\,dx+z_y\,dy$ |
-| flat line integral | Green |
-| derivatives of $P$, $Q$, $R$ | chain rule through $z$ |
-| last terms cancel | $z_{xy}=z_{yx}$ |
+| Step of the proof | Tool | In our example |
+| --- | --- | --- |
+| surface side | $d\vec S=(-z_x,-z_y,1)\,dA$ | $(-y,\,-x,\,1)\,dA$ |
+| result A | dot product with the curl | $\iint2xy\,dA=2$ |
+| edge and shadow | the same $x(t)$, $y(t)$ | right side: height $1+t$ |
+| line side | $dz=z_x\,dx+z_y\,dy$ | $8-6=2$ |
+| down to the floor | $M=P+Rz_x$, $N=Q+Rz_y$ | $2y+xy^2$ and $2x+2x^2y$ |
+| Green's theorem | whole derivative: $Q_x+Q_z\,z_x$ | $N_x-M_y=2xy$ |
+| four terms cancel | $z_{xy}=z_{yx}$ | $xy$ and $1+xy$ |
+| other surfaces | cut into graphs | |
 
 ## Check yourself
 
-1. $z=x^2+3y$. Write $dz$.
-=> $2x\,dx+3\,dy$.
+1. Choose all surfaces that are graphs above the floor: (a) $z=e^{xy}$, (b) the wall $x^2+y^2=1$, (c) the plane $x+2y+4z=8$, (d) a swimming ring.
+=> (a) and (c). For (c) you find $z=2-\frac x4-\frac y2$.
 
-2. $Q=yz$ and $z=x^2$. The full derivative of $Q$ by $x$?
-=> $Q_x+Q_zz_x=0+y\cdot2x=2xy$.
+2. $z=x^2y-5$. Write down $d\vec S$, normal up.
+=> $(-2xy,\;-x^2,\;1)\,dA$.
 
-3. Check question 2 by putting in first.
-=> $Q=yx^2$, derivative $2xy$. The same.
+3. Find the curl of $\vec F=(xz,\;0,\;y^2)$.
+=> $(2y-0,\;\;x-0,\;\;0-0)=(2y,\;x,\;0)$.
 
-4. $\vec F=(0,0,y)$ and $z=x$ over the unit disk. Side A?
-=> Curl $(1,0,0)$, normal $(-1,0,1)$: $-1$. $-\pi$.
+4. Take the field of question 3 and the plane $z=3x+y$. What stands inside result A?
+=> Normal $(-3,-1,1)$. Dot product: $-6y-x$.
 
-5. Side B of question 4?
-=> $dz=dx$, $\oint y\,dx=-\pi$.
+5. Integrate it over the square $0\le x\le1$, $0\le y\le1$.
+=> $-3-\frac12=-3.5$.
 
-6. What are $M$ and $N$ if $R=0$?
-=> $P$ and $Q$. Only the change through $z$ remains.
+6. Find $M$ and $N$ for the same field and plane.
+=> $M=x(3x+y)+3y^2$ and $N=0+y^2\cdot1=y^2$.
 
-7. The surface is flat, $z=0$. What do results A and B become?
-=> $Q_x-P_y$. Green's theorem.
+7. Find $N_x-M_y$ for question 6 and compare with question 4.
+=> $0-(x+6y)=-x-6y$. The same.
 
-8. In which order do the videos go? Sort: (a) apply Green, (b) write the curl, (c) press the edge down, (d) compute $d\vec S$.
-=> (b), (d), (c), (a).
+8. The shadow of an edge is the circle $(\cos t,\,\sin t)$. The surface is $z=2+x^2-y^2$. How high is the edge at the time $t$?
+=> $2+\cos^2t-\sin^2t=2+\cos2t$. It goes up and down twice.
 
-9. Find the mistake. “$\frac{\partial}{\partial y}P(x,y,z(x,y))=P_y$.”
-=> The way through $z$ is missing: $P_y+P_zz_y$.
+9. $z=xy$, $x=t^2$, $y=3t$. Find $\frac{dz}{dt}$ with the chain rule, then check it by putting in first.
+=> $y\cdot2t+x\cdot3=6t^2+3t^2=9t^2$. Check: $z=3t^3$, derivative $9t^2$ ✓.
 
-10. Find the mistake. “The theorem is proved only for graphs, so it's wrong for a sphere with a hole.”
-=> Cut it into graphs. The cuts cancel.
+10. $R=x+yz$ and $z=x^2$. Find the whole derivative of $R$ by $x$.
+=> $R_x+R_z\,z_x=1+y\cdot2x=1+2xy$.
 
-11. **Mixed review (unit 2, lesson 5).** Draw the tree for $Q(x,y,z(x,y))$. How many ways lead from $x$ to $Q$?
-=> Two: directly, and through $z$.
+11. $\vec F=(0,\,0,\,y)$, and the surface is $z=4x$ above the unit disk. Find both sides.
+=> Curl $(1,0,0)$, normal $(-4,0,1)$: $-4$ times the area $\pi$, so $-4\pi$. Line: $dz=4\,dx$, and $\oint 4y\,dx=-4\pi$. The same.
 
-**Ready for the videos?** Seven videos, about 47 minutes: **Stokes' theorem proof part 1** to **part 7**. Have Step 1 next to you.
+12. Put the steps into the right order: (a) use Green's theorem, (b) write down the curl, (c) bring the edge down to the floor, (d) cancel four terms, (e) find $d\vec S$.
+=> (b), (e), (c), (a), (d).
+
+13. Why can't you use Green's theorem directly for the edge $C$?
+=> Green's theorem is for closed curves in a plane. $C$ goes up and down in space.
+
+14. The surface is flat and lies on the floor, $z=0$. What do results A and B say?
+=> All slopes are 0, so $Q_x-P_y$ is left. Stokes' theorem becomes Green's theorem.
+
+15. Now the flat surface lies higher, $z=5$. What changes?
+=> The slopes are still 0. You put $z=5$ into $Q_x-P_y$.
+
+16. Find the mistake. “On the surface, $\frac{\partial}{\partial y}P(x,y,z(x,y))=P_y$.”
+=> The way through the height is missing. Right is $P_y+P_z\,z_y$.
+
+17. Find the mistake. “$d\vec S=\sqrt{z_x^2+z_y^2+1}\;dA$, so I multiply the curl by this number.”
+=> That is only the length of the arrow. The dot product needs the arrow itself, $(-z_x,-z_y,1)\,dA$.
+
+18. Find the mistake. “The videos prove it only for graphs. So the theorem is wrong for a ball with a hole.”
+=> A special case that is proved says nothing against the other cases. Cut the ball into graphs, then the theorem follows.
+
+19. Choose all that you need for $R\,z_{yx}-R\,z_{xy}=0$: (a) continuous second derivatives of the height, (b) $R=0$, (c) the normal points up.
+=> Only (a).
+
+20. A total effect is $-5$ and the direct effect is $-3.5$. How large is the indirect effect?
+=> $-1.5$.
+
+21. A loss $L(w,h)$ depends on a weight $w$ and on $h(w)$. At one point $L_w=0.4$, $L_h=-2$ and $h^{\prime}(w)=0.3$. Find $\frac{dL}{dw}$.
+=> $0.4+(-2)\cdot0.3=-0.2$.
+
+22. **Mixed review (unit 2, lesson 3).** $z=x^3y^2$. Find $z_{xy}$ and $z_{yx}$.
+=> $z_x=3x^2y^2$, so $z_{xy}=6x^2y$. $z_y=2x^3y$, so $z_{yx}=6x^2y$. The same.
+
+23. **Mixed review (unit 5, lesson 5).** The rim of a bowl runs clockwise, seen from above. Which normal fits?
+=> The one that points down.
+
+**Ready for the videos?** Seven videos, about 47 minutes, **Stokes' theorem proof part 1** to **part 7**. Part 1 belongs to Steps 1 to 3, part 2 to Steps 4 and 5, part 3 to Step 6, part 4 to Steps 7 and 8, part 5 to Step 9, part 6 to Step 10, and part 7 to Steps 11 and 12. Keep the table of Step 12 next to you for the last one.

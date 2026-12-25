@@ -54,4 +54,13 @@ read: every word, 2026-12-25 (the embedded clips are only named in the saved tex
 P1 2D divergence theorem = S1 global view doors leave enter; S1 local view little outward flows inside; S2 turn swap minus try one and draw; S2 counterclockwise region left outside right; S2 letters changed their roles Green; S2 picture saves time starts as a flux
 P2 3D divergence theorem = S3 edge open surface no inside; S3 half ball disk together closed corner; S4 crumbs outward flow per volume multiply; S11 electric charges local global Gauss; S5 easier ball cylinder good coordinates; S3 rim lid
 P3 3D divergence theorem examples = S5 several pieces simpler than the field; S6 six sides against one box; S7 cylindrical coordinates replace bounds forget; S8 invent field length normal position; S8 dimension skin circle; S8 number volume ball
+@m5-9
+read: every word, 2026-12-25
+V1 Stokes' theorem proof part 1 = S1 surface graph height function place; S1 whole ball two points stick; S1 height continuous second derivatives order; S1 field continuous first derivatives; S2 line integral edge surface integral equal; S3 determinant cover column first row; S3 middle extra minus sign
+V2 Stokes' theorem proof part 2 = S4 place floor parameter; S4 point outside doesn't belong; S4 grow arrows touch cross product perpendicular; S4 whole arrow length direction; S5 cross product orders opposite arrows; S5 index finger middle finger thumb; S5 bottle cap moves; S5 walk head surface left side; S5 other order points down clockwise
+V3 Stokes' theorem proof part 3 = S6 dot product curl; S6 surface integral double integral flat region; S6 minus sign front difference turns around; S6 terms three groups
+V4 Stokes' theorem proof part 4 = S7 edge shadow closed curve plane; S7 write line integral three ways; S7 step east north; S8 edge exactly above same height new; S8 third component inside outside time place
+V5 Stokes' theorem proof part 5 = S9 velocity first components easy third; S9 ways height change time; S9 multiply field step component; S9 hiker east north
+V6 Stokes' theorem proof part 6 = S10 multiply collect everything; S10 template hidden flat line integral; S10 walk edge floor heart proof; S11 Green's closed curve plane
+V7 Stokes' theorem proof part 7 = S11 derivatives depends three letters third height; S11 directly through height changes; S11 third way east; S12 factors change product rule; S12 fourth line cancels order product; S12 fifth line cancels second assumption; S12 terms left sort; S12 same letter line integral surface integral equal
 
