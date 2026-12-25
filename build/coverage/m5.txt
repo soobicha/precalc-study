@@ -38,4 +38,9 @@ V9 Stokes example part 4 = S9 curl surface dot product; S9 integrate sine full t
 P2 Stokes' theorem = S12 surface line component missing backwards; S12 extraneous functions disappears; S11 line surface curl components; S11 inwardly outwardly no difference; S8 necessarily apply broken condition
 V10 Evaluating line integral directly - part 1 = S10 one parameter circle plane height; S10 derivative field dot product; S10 choose hard line integral surface easy; S10 draw set up tricks
 V11 Evaluating line integral directly - part 2 = S10 antiderivative substitution derivative; S10 piece trick full turn; Q16 trick antiderivative
+@m5-6
+read: every word, 2026-12-25 (the embedded clips are only named in the saved text, not watched)
+P1 Stokes' theorem = S1 wind helps drone closed flight path; S1 circulate direction clockwise stand look; S2 soap film wire halves cancel along the cut; S3 pieces nearly flat tennis ball spin axis; S3 area piece curl doesn't know how large; S3 errors about equal become; S4 normals point your face counterclockwise; S4 thumb fingers walk body left; S5 bubble surface same edge flux; S6 gradient fields curve only matters; S7 sphere swimming ring no edge closed little walks cancel
+P2 Stokes' theorem examples = S8 anti-curl field antiderivative; S8 puzzle components simple change; S8 divergence test not every field; S8 partial differential equations million dollars; S4 bowl outward minus sign second fits; S9 vertical arrow horizontal ground; S9 net frame shape nobody tells; S9 water flux inside outside positive kilograms; S9 stand front frame counterclockwise; S9 four sides bottom right top left
+P3 Stokes' theorem and the fundamental theorem of calculus = S11 fundamental theorem derivative two points; S11 Green flat closed curve Stokes space; S11 divergence theorem closed surface body; S11 generalized manifold differential form; S11 dimension edge inside
 
