@@ -2,3 +2,8 @@ s_=lambda f,N,a=1:sum(f(Rational(k)) for k in range(a,N+1)); n=Symbol("n",positi
 q=lambda a:simplify(gammasimp(a.subs(n,n+1)/a))
 lim(q(n**5/2**n),oo,Rational(1,2)); near(4,8/2/1); near((3/2)**3/2,1.69,2e-3); near((4/3)**3/2,1.19,5e-3); lim(q(n**2/5**n),oo,Rational(1,5)); lim(q(n**3*4**n/9**n),oo,Rational(4,9)); lim(q(n**100/factorial(n)),oo,0); lim(q(n*Rational(3,2)**(2*n-1)),oo,Rational(9,4)); lim(q(factorial(n)/factorial(2*n)),oo,0); lim(q(1/((n+2)*(n+5))),oo,1)
 lim(q((n+2)**3/6**n),oo,Rational(1,6)); lim(q(n*Rational(4,3)**(2*n)),oo,Rational(16,9)); lim(q(3**n/(n**2*2**n)),oo,Rational(3,2)); lim(q(2**(3*n)/9**n),oo,Rational(8,9)); eq(q(factorial(n)**2/factorial(2*n)),(n+1)**2/((2*n+2)*(2*n+1))); lim((n+1)**2/((2*n+2)*(2*n+1)),oo,Rational(1,4)); eq(q(10**n/factorial(n)),10/(n+1))
+g8=lambda n:n**8/float(factorial(n)); near(g8(2),128,1e-9); near(g8(5),3255.2,1e-3); near(g8(6),2332.8,1e-3); near(g8(6)/g8(5),.7166,1e-3); near(g8(10),27.56,1e-3); near(g8(11),5.37,1e-2); near(g8(11)/g8(10),.195,1e-2); near(g8(21)/g8(20),.0703,1e-2)
+eq(limit((2*x+2)*(2*x+1)/((x+1)**2*5),x,oo),Rational(4,5)); eq(limit((3*x+3)*(3*x+2)*(3*x+1)/((x+1)**3*30),x,oo),Rational(9,10)); eq(limit(((x+1)/x)**x,x,oo),E); eq(Rational(6,5)**2,Rational(36,25)); eq(Rational(2,3)**3,Rational(8,27))
+near(100**3/3.**100*0+(101/100.)**3/3,.343,1e-3); near((5/6.)**5,.4019,1e-4); near((100/101.)**100,.3697,1e-4); near(sum(n/3.**n for n in range(1,9)),.7493,1e-4); near(1/2.718281828,.3679,1e-4)
+near(1e10/1.01**100,3.7e9,.01e9); near(4/exp(1),1.47,.005); near((501/500.)**5/1.01,1,1e-3); near(20/70.,.286,5e-4)
+eq(Rational(6,15),Rational(2,5)); eq(Rational(24,105),Rational(8,35)); near(8/35./(2/5.),.571,1e-3)

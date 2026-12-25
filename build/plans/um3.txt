@@ -2,38 +2,38 @@ unit: What derivatives are good for: tangent planes, quadratic approximations, h
 use: Training is minimizing a loss. The Hessian describes the shape of the valley, gradient descent walks down, and Lagrange multipliers stand behind many probability models.
 care: Write the function values, slopes and second derivatives in a small table before you put anything into a formula. Take your time for lesson 4: it is the bridge to machine learning.
 @m3-1
-can: find a tangent plane | estimate a value without a calculator | use a gradient for a surface given by an equation
+can: find a tangent plane of a graph | find the tangent plane of a surface given by an equation | estimate a value with the linearization and say how good it is
 need: m2-1: partial derivatives | m2-2: gradient | Calculus 1, unit 4: linear approximation
-go: O S1 V1 V2 S2 V3 P1 / S3 P2 S4 V4 P3 S5 S6 C
+go: O S1~ V1 S2 V2 S3 S4 V3 S5 S6 / S7 S8 S9 P1 P2 S10 V4 S11 P3 S12* C
 slip: Put the point into the partial derivatives first. The slopes are numbers.
 done: you find the plane at a point and check that it has the right height there.
 @m3-2
-can: write a quadratic approximation | write the Hessian matrix | say what it tells about the shape
-need: m3-1: linear approximation | m2-1: second partial derivatives
-go: O S1 V1 S2 V2 V3* S3 V4 / S4 V5 P1 P2 S5 V6 S6 V7 P3 C
+can: write a quadratic approximation with six numbers | write the Hessian matrix and use its symmetry | write a quadratic form with a matrix | say what the Hessian tells about the shape
+need: m3-1: linear approximation | m2-1: second partial derivatives | m1-2: matrix times vector
+go: O S1~ S2 V1 S3 S4 V2 S5 V3 S6 V4 S7 S8 / S9 V5 S10 P1 P2 S11 V6 S12 V7 P3 S13* C
 slip: The two pure terms have the factor ½. The mixed term has none, because it appears twice.
 done: you say in one sentence what each number of the Hessian means.
 @m3-3
 can: find all critical points | tell peak, valley and saddle apart with D | say when the test is silent
 need: m2-2: gradient | m2-1: second partial derivatives | algebra: two equations
-go: O S1 V1 S2 P1 S3 V2 P2 / S4 V3* V4 S5 V5 S6 V6 V7 P3 S7 C
+go: O S1~ S2 S3 V1 S4 S5 P1 S6 V2 S7 P2 / S8 V3* S9 S10 V4 S11 V5 S12 V6 V7 S13 S14 P3 C
 slip: Don't divide by x or y, or you lose a critical point.
 done: you find and name all critical points of x³ − 3x + y².
 @m3-4
 can: explain why the second derivative test works | do steps of gradient descent by hand | say what a too large step does
-need: m3-3: critical points | m2-2: gradient
-go: O S1 P1 P2 S2 P3* S3 P4 / S4 P5 S5 S6 S7 C
+need: m3-3: critical points | m2-2: gradient | m3-2: quadratic form
+go: O S1 S2 P1 S3 P2* S4 S5 S6 P3* S7 S8* P4 / S9 S10 S11 S12 S13* S14 P5 C
 slip: Minus the gradient. Plus would climb.
 done: you do two steps on x² + 4y² by hand and say which step size makes it jump.
 @m3-5
 can: write the three equations of Lagrange | solve them and compare the values | say what λ tells you
-need: m2-2: gradient and contour lines | algebra: systems of equations
-go: O S1 V1 S2 V2 S3 V3 S4 / S5 V4 V5 S6 V6 S7 V7 V8* C
+need: m2-2: gradient and contour lines | m3-3: critical points | algebra: systems of equations
+go: O S1 S2 V1 S3 S4 V2 S5 V3 S6 S7 / S8 V4 S9 V5 S10 V6 S11 V7 S12* V8* S13 S14 C
 slip: The constraint is the third equation. Don't forget it.
 done: you find the largest xy with x + y = 10 and explain λ as a price.
 @m3-6
-can: use the Lagrangian as a fixed recipe | tell maximum from minimum by comparing | use a constraint on probabilities
-need: m3-5: Lagrange multipliers
-go: O S1 P1 S2 S3 P2 / S4 S5 P3 S6* C
+can: use the Lagrangian as a fixed recipe | tell maximum from minimum by comparing | read λ as a price | derive softmax from a constraint
+need: m3-5: Lagrange multipliers | m2-2: directional derivatives | c2-9: derivative of ln x
+go: O S1 S2 S3 S4 S5 P1 S6 / S7 S8 P2 S9 S10 P3 S11* S12* S13* C
 slip: The recipe finds candidates. Which one is largest you see only by comparing.
 done: you derive that equal probabilities come out when nothing prefers one of them.

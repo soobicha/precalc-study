@@ -1,2 +1,6 @@
 D(log(-x),1/x); D(7*exp(x)-4*log(x),7*exp(x)-4/x); D(exp(3*x)/3,exp(3*x)); D(tan(x),sec(x)**2); D(sec(x),sec(x)*tan(x)); D(-cot(x),csc(x)**2); D(-csc(x),csc(x)*cot(x)); D(tan(x)-x,tan(x)**2); eq(sin(x)/cos(x)**2,tan(x)*sec(x)); eq(2*log(E)+5,7); I(sin(x),0,pi,2); D(-cot(x)-csc(x),csc(x)*(csc(x)+cot(x)))
 X=Symbol('X',positive=True); D(2*X**Rational(5,2)/5-4*X**Rational(3,2)/3+2*sqrt(X),(X-1)**2/sqrt(X),X); D(x+3*log(x)+exp(x),(x+3)/x+exp(x))
+D(2**x/log(2),2**x); D(atan(x/5)/5,1/(25+x**2)); D(asin(x/4),1/sqrt(16-x**2)); D(1/cos(x),sin(x)/cos(x)**2); D(-1/sin(x),cos(x)/sin(x)**2); D(atan(x/6)/6,1/(36+x**2)); D(3**x/log(3),3**x); D(-8*cos(x)-3*sin(x)+exp(x),8*sin(x)-3*cos(x)+exp(x)); D(6*exp(x)-3*log(x),6*exp(x)-3/x); eq(-cos(pi)+3,4); near(atan(1).evalf(),.785,.001); near(1/log(2).evalf(),1.44,.01)
+A(1/(2*x)+3*exp(x),log(x)/2+3*exp(x)); A((6-x)/x**2,-6/x-log(x)); eq(simplify(diff(-csc(x),x)-cos(x)/sin(x)**2),0); A(log(x),x*log(x)-x); near(log(2),.693,1e-3); near(log(3),1.099,1e-3)
+D(4*sqrt(x),2/sqrt(x)); D(tan(x)-x,tan(x)**2); D(-cot(x)-x,cot(x)**2); D(4*sin(x)+2*cos(x)+3,4*cos(x)-2*sin(x)); D(tan(x)+sin(x),(1+cos(x)**3)/cos(x)**2)
+D(3*log(x)+2*cos(x)+exp(x),3/x-2*sin(x)+exp(x))

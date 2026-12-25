@@ -1,5 +1,5 @@
 Calculus 2, unit 1, lesson 2 from scratch: Riemann sums, and how wrong they are
-Most areas have a curved edge. A Riemann sum covers them with rectangles or trapezoids. You did this in Calculus 1, lesson 6.2. This time we also ask how large the error is, because that question comes back at the end of this course, with series.
+Most areas have a curved edge. A Riemann sum covers them with rectangles or trapezoids and gives a guess you can trust. This guide builds every kind from the start: left, right, midpoint and trapezoids, from a formula, from a graph and from a table. Then it asks how large the error is, because that question comes back at the end of this course, with series.
 
 The one idea behind the whole lesson: **cut the interval into strips, choose one height for each strip, add width times height.** The choice of the height decides whether the sum is too large or too small.
 
@@ -23,71 +23,283 @@ The one idea behind the whole lesson: **cut the interval into strips, choose one
 => (c) Falling: $f'(x)=-\frac{6}{x^2}<0$. Calculus 1, lesson 5.3.
 => (d) $6\ln3\approx6.59$. Calculus 1, lesson 6.12. We use it here only to see how good the sums are.
 
-## Step 1. Left and right
+## Step 1. One left sum, slowly
 
-Cut from 1 to 3 into 4 strips. The cutting points are 1, 1.5, 2, 2.5, 3. The heights there:
+Let us find the area under $f(x)=\frac6x$ from $x=1$ to $x=3$ with 4 rectangles of equal width. Five small steps, always the same.
+
+**1. The width.** The whole way is $3-1=2$. Divide it by the number of strips:
+
+$$ \Delta x=\frac{b-a}{n}=\frac{3-1}{4}=0.5
+
+**2. The cutting points.** Start at $a=1$ and add 0.5 each time: 1, 1.5, 2, 2.5, 3. The last one must be $b$. If it is not, there is a slip.
+
+**3. The heights.** Put the cutting points into $f$:
 
 | $x$ | 1 | 1.5 | 2 | 2.5 | 3 |
 | --- | --- | --- | --- | --- | --- |
 | $\frac6x$ | 6 | 4 | 3 | 2.4 | 2 |
 
-Five points, but four strips. The **left** sum leaves out the last height, the **right** sum leaves out the first:
+**4. Choose the heights.** For a **left** sum, each rectangle gets the height at its *left* edge. The four strips begin at 1, 1.5, 2 and 2.5. So the heights are 6, 4, 3 and 2.4. The top left corner of each rectangle lies on the curve.
 
-$$ L=0.5\,(6+4+3+2.4)=7.7
+**5. Add width times height.** The width is the same everywhere, so factor it out:
 
-$$ R=0.5\,(4+3+2.4+2)=5.7
+$$ L=0.5\cdot6+0.5\cdot4+0.5\cdot3+0.5\cdot2.4=0.5\,(6+4+3+2.4)=0.5\cdot15.4=7.7
+
+For a **right** sum everything is the same except step 4. The strips *end* at 1.5, 2, 2.5 and 3:
+
+$$ R=0.5\,(4+3+2.4+2)=0.5\cdot11.4=5.7
 
 @anim ud1l2_slide | **Watch it move: from left to right.** | The four rectangles take their height first at the left end, then in the middle, then at the right end of each strip; the sum goes from 7.7 to 6.54 to 5.7
 
+Side by side in one table:
+
+| strip | left edge | height | area | right edge | height | area |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 to 1.5 | 1 | 6 | 3 | 1.5 | 4 | 2 |
+| 1.5 to 2 | 1.5 | 4 | 2 | 2 | 3 | 1.5 |
+| 2 to 2.5 | 2 | 3 | 1.5 | 2.5 | 2.4 | 1.2 |
+| 2.5 to 3 | 2.5 | 2.4 | 1.2 | 3 | 2 | 1 |
+| sum | | | $7.7$ | | | $5.7$ |
+
+Look at the two columns with heights. The second is the first, moved up by one line. So for the right sum you calculate only one new height, the last.
+
+{lr} shows both. There are **five points but only four strips**. The left sum leaves out the last height, the right sum leaves out the first.
+
+Two words from the exercises: a **subdivision** or **partition** is a cut into strips. “Four equal (uniform) subdivisions” means four strips of the same width, so four rectangles.
+
+!! count strips, not points. | With 4 strips there are 5 points. If you add five heights, one is too many.
+
+**All four sums for one function.** You'll meet the middle and the trapezoid in Steps 5 and 6. Here is already the goal of the lesson on one page. $f(x)=x^2+1$ from 0 to 4 with 4 strips of the width 1:
+
+| sum | heights | result | compared with the area $25.33$ |
+| --- | --- | --- | --- |
+| left | $1,\,2,\,5,\,10$ | $18$ | $7.33$ too small |
+| right | $2,\,5,\,10,\,17$ | $34$ | $8.67$ too large |
+| middle | $1.25,\,3.25,\,7.25,\,13.25$ | $25$ | $0.33$ too small |
+| trapezoids | $1.5,\,3.5,\,7.5,\,13.5$ | $26$ | $0.67$ too large |
+
+All four use the same strips. Only the question “how high?” gets four different answers. Left and right share three of their four heights: the left sum has the 1, the right sum has the 17. The other two lie much closer, because in each strip the mistake to the left and the mistake to the right nearly cancel.
+
+@fig foursums | Four small pictures of x² + 1 from 0 to 4 with four strips: left rectangles 18, right rectangles 34, midpoint rectangles 25, trapezoids 26.
+
 ?? $f$ has the values 2, 5, 9, 10 at $x=0,2,4,6$. Find the right sum with 3 strips.
-=> $2\cdot(5+9+10)=48$
+=> The width is 2. Right ends: 2, 4, 6. $2\cdot(5+9+10)=48$
 
-## Step 2. Too large or too small, and by how much
+## Step 2. When the left border is negative, or the formula is awkward
 
-Our curve **falls**. So the left end is the highest point of each strip, and $L$ is too large. The right end is the lowest, and $R$ is too small. The truth lies between: $5.7<6.59<7.7$.
+**Powers.** Area under $g(x)=2^x$ from $-2$ to 4, right sum, 3 equal strips. The width is $\frac{4-(-2)}{3}=2$. The points are $-2$, 0, 2, 4. Right ends: 0, 2, 4.
 
-If the curve **rises**, everything is turned around: $L$ is too small, $R$ is too large.
+$$ R=2\left(2^0+2^2+2^4\right)=2\,(1+4+16)=42
 
-Now the new thought. $L$ and $R$ use the same inner heights. Only the first and the last height differ. So
+The left ends are $-2$, 0 and 2. There you need $2^{-2}=\frac14$, not $-4$:
+
+$$ L=2\left(\frac14+1+4\right)=10.5
+
+**Fractions.** Area under $h(x)=\frac{1}{8-x}$ from 1 to 7, left sum, 3 strips. Width 2, left ends 1, 3, 5:
+
+$$ L=2\left(\frac{1}{8-1}+\frac{1}{8-3}+\frac{1}{8-5}\right)=2\left(\frac17+\frac15+\frac13\right)=\frac{142}{105}\approx1.35
+
+**A root.** Area under $\sqrt{x+1}$ from 0 to 3 with 3 strips. The width is 1. Left ends 0, 1, 2: $1+1.414+1.732=4.146$. Right ends 1, 2, 3: $1.414+1.732+2=5.146$. The exact area is $4.667$, in between.
+
+**A formula with two terms.** Area under $10-x^2$ from $-1$ to 2, right sum, 3 strips. Width 1, right ends 0, 1, 2: $10+9+6=25$. Left ends $-1,0,1$: $9+10+9=28$. At $x=-1$ the square is $+1$, so the height is 9 and not 11.
+
+**A point where the function has no value.** Take $\frac4x$ from 0 to 2 with 4 strips. The left sum would need $\frac40$, which does not exist. The right sum has no problem: width 0.5, right ends 0.5, 1, 1.5, 2, sum $0.5\left(8+4+\frac83+2\right)\approx8.33$. But be careful: the true area is not finite here. A sum of a few rectangles always gives a number, even if there is no area. Lesson 13 deals with such cases.
+
+**Heights below the axis.** $k(x)=x^2-4$ from 0 to 3 with 3 strips. The heights at 0, 1, 2, 3 are $-4,-3,0,5$.
+
+- Left: $1\cdot(-4-3+0)=-7$
+- Right: $1\cdot(-3+0+5)=2$
+- Exact: $-3$
+
+A rectangle below the axis counts minus. The two sums have different signs here, and both are correct as sums. With three wide strips you simply don't know much. The gap between them is $(5-(-4))\cdot1=9$, so both can be far away.
+
+?? Left sum of $x^2+2$ from $-1$ to 5 with 3 strips?
+=> Width 2, left ends −1, 1, 3. $2\,(3+3+11)=34$
+
+## Step 3. From a graph
+
+Some questions give only a picture with a few marked points.
+
+@fig graph | A smooth curve through the points (1, 2), (3, 6), (5, 5), (7, 1) with three left rectangles of width 2: heights 2, 6 and 5, total 26.
+
+Use {graph}: area from 1 to 7, left sum, 3 equal strips. The width is $\frac{7-1}{3}=2$. The strips start at 1, 3 and 5. Read the heights there: 2, 6 and 5.
+
+$$ L=2\cdot2+2\cdot6+2\cdot5=4+12+10=26
+
+The right sum would use the points at 3, 5 and 7: $2\,(6+5+1)=24$.
+
+You can also count boxes. The rectangle with the height 6 covers $2\cdot6=12$ boxes.
+
+**Step by step for a graph question:**
+
+1. Read the interval and the number of strips. Divide: that's the width.
+2. Mark the strips on the $x$ axis.
+3. Left sum: put a finger on the left edge of each strip and go up to the curve. Read the height **there**, on the vertical axis.
+4. Add the heights, multiply by the width.
+5. Look at the picture again. Are there as many heights as strips?
+
+!! the wrong answers are chosen on purpose. | The choices usually contain the other sum (24 here) and the sum with twice as many strips. Read “left” or “right” and the number of strips once more before you click.
+
+**A second graph, given in words.** A curve goes through the points $(0,2)$, $(3,4.5)$, $(6,5)$, $(9,3.5)$, $(12,1)$. Sit down with a pencil and mark them on squared paper.
+
+| question | calculation | result |
+| --- | --- | --- |
+| left sum, 4 strips | $3\,(2+4.5+5+3.5)$ | $45$ |
+| right sum, 4 strips | $3\,(4.5+5+3.5+1)$ | $42$ |
+| trapezoids, 4 strips | $\frac{45+42}{2}$ | $43.5$ |
+| middle, 2 strips | $6\,(4.5+3.5)$ | $48$ |
+| left sum, 2 strips | $6\,(2+5)$ | $42$ |
+
+For the middle sum with 2 strips each strip is 6 wide, and its middle lies exactly on one of the marked points: at 3 and at 9. With 4 strips you'd need the heights at $1.5$ and $4.5$, and there you'd have to read between the marks.
+
+**Four reading mistakes,** in the order in which they happen most often: you forget the width, you count the marked points and call them strips (five points are four strips), you use the first **and** the last height, or you read the height at the wrong edge. Say aloud before you start: “left sum, so I begin with the first height and leave out the last one.”
+
+?? Use {graph}. A student finds 13 for the left sum. What was forgotten?
+=> The width. $2+6+5=13$ are only the heights. Times 2 is 26.
+
+## Step 4. Too large or too small?
+
+Our curve $\frac6x$ **falls**. In each strip the left edge is the highest place. So a left rectangle contains the whole piece under the curve plus a corner: $L$ is an **overestimate**. The right edge is the lowest place. A right rectangle fits completely under the curve: $R$ is an **underestimate**. The truth lies between: $5.7<6.59<7.7$.
+
+If the curve **rises**, everything is turned around.
+
+| The function | Left sum | Right sum | From small to large |
+| --- | --- | --- | --- |
+| rises | too small | too large | left, area, right |
+| falls | too large | too small | right, area, left |
+
+You don't have to learn this table. Sketch one falling line and one rectangle, and you see it.
+
+@fig order | A falling curve with left rectangles above it, the curve itself, and right rectangles below it, side by side: right sum smaller than the area, the area smaller than the left sum.
+
+Three remarks that the exercises use:
+
+- The strips do **not** have to be equally wide. The argument works in each strip on its own.
+- The function may stay level for a while. “Never rises” is enough for “left sum not too small”.
+- For a table you are told “continuous and falling”, or “rising”. Then you don't need any calculation to put the three areas in order.
+
+If the function goes up **and** down, nobody can say “too large” without looking. Corners that stick out can cancel against gaps, and the answer can even change with the number of strips.
+
+**An example that goes up and down.** $f(x)=x(4-x)$ from 0 to 4 with 4 strips. The heights are $0,3,4,3,0$.
+
+- Left: $0+3+4+3=10$
+- Right: $3+4+3+0=10$
+- Exact: $10.667$
+
+Both are too small. On the rising half the left sum is too small and on the falling half too large, but nobody promised that the two errors are equal. So for such a function the only honest answer is: you can't tell from the shape alone.
+
+@fig hill | The curve x(4 − x) from 0 to 4 with left rectangles in one panel and right rectangles in the other; both sums are 10, the area is 10.667.
+
+**Say the reason, not only the answer.** The exercise wants you to understand the picture: “$f$ is decreasing, so in each strip the left edge is the highest point. Each left rectangle covers the whole region below the curve and a bit more. So the left sum is an overestimate.” For the underestimate turn each word around.
+
+**How far apart are $L$ and $R$?** They use the same inner heights. Only the first and the last height differ. So
 
 $$ L-R=\left(f(a)-f(b)\right)\Delta x=(6-2)\cdot0.5=2
 
-You know this **without calculating the sums**. The error of $L$ and the error of $R$ are both smaller than 2. With 400 strips instead of 4 they are smaller than 0.02.
-
-!! this needs a curve that only rises or only falls. | If the curve goes up and down, the errors can partly cancel, and nobody can say “too large” without looking.
+Check: $7.7-5.7=2$. You know this without calculating the sums. The error of $L$ and the error of $R$ are both smaller than 2. With 400 strips instead of 4 they are smaller than 0.02.
 
 ?? $f$ rises from 3 to 11 on an interval of length 4. You use 8 strips. How far apart are $L$ and $R$?
-=> $(11-3)\cdot0.5=4$
+=> The width is $\frac48=0.5$. $(11-3)\cdot0.5=4$. Here $R$ is the larger one.
 
-## Step 3. The middle of the strip
+?? A continuous falling function has the values 30, 22, 15, 9 at $x=1,4,7,10$. Order left sum, right sum and area from small to large. Then check with the numbers.
+=> Right sum, area, left sum. Right: $3\,(22+15+9)=138$. Left: $3\,(30+22+15)=201$.
 
-Take the height in the middle of each strip: at 1.25, 1.75, 2.25 and 2.75.
+## Step 5. The middle of the strip
 
-$$ M=0.5\left(\frac{6}{1.25}+\frac{6}{1.75}+\frac{6}{2.25}+\frac{6}{2.75}\right)\approx6.54
+A **midpoint sum** takes the height in the middle of each strip. The middle is the average of the two edges. For the strips from 1 to 1.5, 1.5 to 2, 2 to 2.5 and 2.5 to 3 the middles are 1.25, 1.75, 2.25 and 2.75.
 
-That is very close to 6.59. In each strip the rectangle has a little too much on one side and a little too little on the other.
+$$ M=0.5\left(\frac{6}{1.25}+\frac{6}{1.75}+\frac{6}{2.25}+\frac{6}{2.75}\right)\approx0.5\,(4.8+3.429+2.667+2.182)\approx6.54
+
+That is very close to 6.59. In each strip the rectangle has a little too much on one side and a little too little on the other, and these nearly cancel.
+
+@fig mid | The curve 6/x with four midpoint rectangles. Each rectangle sticks out over the curve on its right half and misses a corner on its left half.
+
+One more with all three sums side by side: $x^2+1$ from $-2$ to 4 with 3 strips of width 2.
+
+| Strip | left height | middle height | right height |
+| --- | --- | --- | --- |
+| −2 to 0 | $f(-2)=5$ | $f(-1)=2$ | $f(0)=1$ |
+| 0 to 2 | $f(0)=1$ | $f(1)=2$ | $f(2)=5$ |
+| 2 to 4 | $f(2)=5$ | $f(3)=10$ | $f(4)=17$ |
+| sum times 2 | 22 | 28 | 46 |
+
+The exact area is 30. The midpoint sum wins clearly.
+
+**From a table you can only take what is there.** $x$: 0, 2, 4, 6, 8 and $f$: 1, 5, 8, 9, 7. A midpoint sum with **2** strips: width 4, the strips are 0 to 4 and 4 to 8, their middles are 2 and 6. Both are in the table: $4\,(5+9)=56$. With 4 strips you'd need $f(1),f(3),\dots$ They aren't there. So a table with 5 points allows trapezoids with 4 strips, but midpoints with only 2.
+
+!! the middle of the **strip**, not of the heights. | $M$ uses $f$ at the middle. That is not the average of the two edge heights. The average belongs to the trapezoid.
 
 ?? Midpoint sum of $x^2$ from 0 to 4 with 2 strips?
 => The middles are 1 and 3, the width is 2: $2\,(1+9)=20$.
 
-## Step 4. Trapezoids
+## Step 6. Trapezoids
 
-Join neighboring points with a straight line. Each strip becomes a trapezoid: width times the **average** of the two heights. All together:
+Rectangles have a flat top. Join neighboring points of the curve with a **slanted** straight line instead. Each strip becomes a trapezoid that lies on its side: the two parallel sides are the heights $f(x_0)$ and $f(x_1)$, and the width of the strip is the distance between them.
+
+$$ \text{one trapezoid}=\Delta x\cdot\frac{f(x_0)+f(x_1)}{2}
+
+It is width times the **average** of the two heights. For $\frac6x$:
+
+| Strip | heights | area |
+| --- | --- | --- |
+| 1 to 1.5 | 6 and 4 | $0.5\cdot5=2.5$ |
+| 1.5 to 2 | 4 and 3 | $0.5\cdot3.5=1.75$ |
+| 2 to 2.5 | 3 and 2.4 | $0.5\cdot2.7=1.35$ |
+| 2.5 to 3 | 2.4 and 2 | $0.5\cdot2.2=1.1$ |
+
+Together $T=6.7$. If one of the heights is 0, the trapezoid is just a triangle, and the formula still works.
+
+**The formula in the books.** Write the four areas under each other and factor out $\frac{\Delta x}{2}$. Every inner height belongs to two neighbors, so it appears twice. The first and the last appear once:
+
+$$ T=\frac{\Delta x}{2}\left(f(x_0)+2f(x_1)+2f(x_2)+2f(x_3)+f(x_4)\right)
+
+$$ T=\frac{0.5}{2}\,(6+2\cdot4+2\cdot3+2\cdot2.4+2)=0.25\cdot26.8=6.7
+
+@anim ud1l2_trap | **Watch it move: why the inner heights count twice.** | Four trapezoids are filled one after the other; each inner height is used by the strip on its left and by the strip on its right
+
+**One from start to end.** $x^2$ from 2 to 5 with 3 strips. Width 1, points 2, 3, 4, 5, heights 4, 9, 16, 25.
+
+| strip | average height | area |
+| --- | --- | --- |
+| 2 to 3 | $\frac{4+9}{2}$ | $6.5$ |
+| 3 to 4 | $\frac{9+16}{2}$ | $12.5$ |
+| 4 to 5 | $\frac{16+25}{2}$ | $20.5$ |
+
+Together $39.5$. The exact area is 39. The midpoints $2.5,3.5,4.5$ give $6.25+12.25+20.25=38.75$. So $T$ is $0.5$ too large and $M$ is $0.25$ too small.
+
+**A little bonus.** The error of $M$ is half as large and has the opposite sign. Mix them, two parts $M$ and one part $T$: $\frac{2\cdot38.75+39.5}{3}=39$. Exactly right. This mixture has a name, **Simpson's rule**, and calculators use refined versions of it.
+
+**The shortcut.** The trapezoid lies exactly in the middle between the left and the right rectangle, so
 
 $$ T=\frac{L+R}{2}=\frac{7.7+5.7}{2}=6.7
 
-You can also write it in one line. The inner heights count twice, the two ends count once:
+**Exact expressions.** Some questions want no decimal. For $4\ln x$ from 2 to 8 with 3 strips, $\Delta x=2$, so $\frac{\Delta x}{2}=1$:
 
-$$ T=\frac{\Delta x}{2}\left(f(x_0)+2f(x_1)+2f(x_2)+2f(x_3)+f(x_4)\right)
+$$ T=1\cdot\left(4\ln2+2\cdot4\ln4+2\cdot4\ln6+4\ln8\right)=4\left(\ln2+2\ln4+2\ln6+\ln8\right)
+
+The number in front is $\frac{\Delta x}{2}$ **times** the factor 4 of the function. Wrong choices usually have only the number in front wrong.
 
 For trapezoids, rising or falling doesn't matter. The **bend** matters. Our curve is bent upward, like a bowl. The straight lines lie above it, so $T$ is too large.
 
 @fig bend | Left: a curve bent upward; the straight top of the trapezoid lies above it, T is too large. Right: a curve bent downward; the straight top lies below it, T is too small.
 
+**Shape and sum in one table.** Rising or falling decides about $L$ and $R$, the bend decides about $T$ and $M$:
+
+| curve | $L$ | $R$ | $T$ | $M$ |
+| --- | --- | --- | --- | --- |
+| rises, bent upward | too small | too large | too large | too small |
+| rises, bent downward | too small | too large | too small | too large |
+| falls, bent upward | too large | too small | too large | too small |
+| falls, bent downward | too large | too small | too small | too large |
+
+So $L$ and $R$ are always on different sides of the truth, and so are $T$ and $M$. Test it with the first example of this lesson: it falls and is bent upward. Third row: $L=7.7$ too large, $R=5.7$ too small, $T=6.7$ too large. Correct.
+
 ?? $f''(x)<0$ on the whole interval. Is $T$ too large or too small?
 => The curve is bent downward. The straight lines lie below it. $T$ is too small.
 
-## Step 5. Tables with unequal steps
+## Step 7. Tables with unequal steps
+
+A table is often all you have. Nobody knows what the function does between the points. It could be smooth, it could jump around wildly. The sum is still the best guess from these data, but you cannot say how good it is.
 
 Blood samples give the rate at which a drug is absorbed:
 
@@ -105,10 +317,65 @@ The widths are 2, 1, 4 and 3. Each strip gets its own width:
 
 !! first write the widths. | In a table with unequal steps there is no common $\Delta x$. Write the widths between the columns before you do anything else.
 
+For the trapezoids here you can use $\frac{L+R}{2}$ too. But the formula with $\frac{\Delta x}{2}$ in front is **not allowed**: it needs equal widths.
+
+**One with four strips, all different.**
+
+| $x$ | $2$ | $3$ | $6$ | $10$ | $11$ |
+| --- | --- | --- | --- | --- | --- |
+| $f(x)$ | $5$ | $8$ | $4$ | $6$ | $2$ |
+
+Write the widths **between** the columns first: $1,3,4,1$. Together 9, the whole way from 2 to 11. That's a test which costs nothing.
+
+- Left: $1\cdot5+3\cdot8+4\cdot4+1\cdot6=51$
+- Right: $1\cdot8+3\cdot4+4\cdot6+1\cdot2=46$
+- Trapezoids: $1\cdot6.5+3\cdot6+4\cdot5+1\cdot4=48.5$, and also $\frac{51+46}{2}=48.5$
+
+The shortcut $\frac{L+R}{2}$ works here too, since it holds in every single strip. But the book formula with $\frac{\Delta x}{2}$ in front doesn't, because there is no common $\Delta x$. With the average width $\frac94$ you would get $51.75$ for the left sum: close enough to look right, and wrong.
+
 ?? $x$ is 0, 1, 5 and $f$ is 4, 6, 2. Find the trapezoidal sum.
 => $1\cdot5+4\cdot4=21$
 
-## Step 6. How fast does the error shrink?
+## Step 8. Distance from a table of speeds
+
+This is the lesson's last video, with other numbers. A cyclist starts from rest. Every 3 seconds the speed is measured:
+
+| $t$ (s) | 0 | 3 | 6 | 9 | 12 |
+| --- | --- | --- | --- | --- | --- |
+| $v$ (m/s) | 0 | 4 | 6 | 7 | 7.5 |
+
+How far does the cyclist get? With constant speed, distance is speed times time. The speed changes, but in each 3 seconds you can pretend it is constant. Take the speed at the **end** of each interval:
+
+$$ R_4=3\,(4+6+7+7.5)=3\cdot24.5=73.5\ \text{m}
+
+Each rectangle is $\frac{\text{m}}{\text{s}}\cdot\text{s}=\text{m}$, a distance. ($R_4$ means: right sum with 4 rectangles.) The cyclist speeds up all the time, so the end speed is the fastest of each interval: 73.5 is too much. With the speeds at the **start**, $L_4=3\,(0+4+6+7)=51$ m is too little. The average, the trapezoids, gives 62.25 m.
+
+@fig bike | The speeds of the cyclist at 0, 3, 6, 9 and 12 seconds with a smooth curve through them and four right rectangles; the total 73.5 meters is too large.
+
+**With units that don't fit.** A train starts at a station and stops at the next one:
+
+| minutes | 0 | 2 | 4 | 8 | 10 | 12 |
+| --- | --- | --- | --- | --- | --- | --- |
+| km per hour | 0 | 60 | 90 | 90 | 60 | 0 |
+
+Trapezoids: the widths are 2, 2, 4, 2, 2 and the averages 30, 75, 90, 75, 30. Sum: $60+150+360+150+60=780$. But 780 what? Kilometers per hour times **minutes**. An hour has 60 minutes, so $780:60=13$ kilometers. First change the units, or divide at the end. But never forget it.
+
+**Is the answer too large or too small here?** The speed rises, stays and falls, so left and right can't be ordered. The curve is bent downward (it rises fast at first, later slowly), so the trapezoids lie below it. The train probably went a little more than 13 kilometers.
+
+**Define the pieces before you calculate.** In a motion problem write: “velocity $v(t)$ in meters per second, $t$ in seconds, area in meters”. It takes one line and it decides how you read the answer. And the axis: the time is horizontal, the velocity vertical.
+
+**The same with cases of an illness.** An office reports once a week how many new cases per day there are just now:
+
+| day | $0$ | $7$ | $14$ | $21$ | $28$ |
+| --- | --- | --- | --- | --- | --- |
+| cases per day | $12$ | $20$ | $35$ | $28$ | $10$ |
+
+How many new cases in the four weeks? Rate times time, so again an area. Trapezoids: $7\left(\frac{12}{2}+20+35+28+\frac{10}{2}\right)=7\cdot94=658$. Many people take the mean of the five numbers and multiply by 28: $21\cdot28=588$. That's too small, because the two low values at the ends get the full weight although they stand for only half a week each. In a trapezoidal sum the ends count half. That's the whole difference between the two results.
+
+?? The brakes: speeds 10, 7, 3, 0 m/s at 0, 1, 2, 3 seconds. Give a distance that is surely too large and one that is surely too small.
+=> The speed falls. Left: $10+7+3=20$ m is too large. Right: $7+3+0=10$ m is too small.
+
+## Step 9. How fast does the error shrink?
 
 The same area with more and more strips. The exact value is 6.5917.
 
@@ -122,14 +389,93 @@ Twice as many strips: the error of $L$ is cut in **half**, the error of $T$ to a
 
 @anim ud1l2_err | **Watch it move: 4, 8, 16 strips.** | Left rectangles and trapezoids are refined side by side, with bars that show the two errors
 
+**All three errors, for another curve.** The area under $\frac1x$ from 1 to 2 is $\ln2=0.6931$:
+
+| strips | $L$ | $T$ | $M$ |
+| --- | --- | --- | --- |
+| 1 | $1.0000$ | $0.7500$ | $0.6667$ |
+| 2 | $0.8333$ | $0.7083$ | $0.6857$ |
+| 4 | $0.7595$ | $0.6970$ | $0.6912$ |
+| 8 | $0.7254$ | $0.6941$ | $0.6927$ |
+
+With 8 strips $L$ still has a wrong first digit after the point (rounded), $T$ and $M$ are right to two digits. The truth lies between $M$ and $T$ in every row, since the curve is bent upward. If you have both, you have a guarantee: $0.6927<\ln2<0.6941$.
+
 ?? $T$ with 10 strips has the error 0.08. What do you expect with 20 strips?
 => About a quarter: 0.02.
 
-## Step 7. The practice sets
+## Step 10. Six to try with the solution covered
+**1.** Left sum of $\frac{12}{x}$ from 2 to 6 with 2 strips.
 
-1. **Left and right Riemann sums:** from a table (often unequal), an equation or a graph. Write the widths first.
-2. **Over- and under-estimation:** rising or falling? Then order the three areas.
-3. **Midpoint and trapezoidal sums:** the same data, other heights.
+=> Width 2, left ends 2 and 4: $2\,(6+3)=18$
+
+**2.** The same with trapezoids.
+
+=> Heights 6, 3, 2: $2\left(\frac{6+3}{2}+\frac{3+2}{2}\right)=14$. Exact: $12\ln3\approx13.18$. The curve is bent upward, so $T$ is too large.
+
+**3.** The same with midpoints.
+
+=> Middles 3 and 5: $2\,(4+2.4)=12.8$. Too small.
+
+**4.** $x$: 1, 2, 6, 8 and $f$: 10, 7, 4, 3. Right sum, 3 strips.
+
+=> Widths 1, 4, 2: $7+16+6=29$
+
+**5.** The same table. $f$ falls all the time. Between which two numbers does the area lie?
+
+=> Left: $10+28+8=46$. Right 29. So between 29 and 46.
+
+**6.** How many strips do you need in question 1 so that $L-R$ is at most $0.4$?
+
+=> $L-R=(6-2)\cdot\frac4n=\frac{16}{n}\le0.4$, so $n\ge40$
+
+**From the clinic: the area under a drug curve.** After one tablet the blood level is measured six times:
+
+| hours | $0$ | $0.5$ | $1$ | $2$ | $4$ | $8$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| mg per liter | $0$ | $6$ | $8$ | $5$ | $2$ | $0.5$ |
+
+The area under this curve says how much of the drug the body has “seen”. It is reported in every drug study, and it's calculated with trapezoids:
+
+| from, to | width | mean height | area |
+| --- | --- | --- | --- |
+| $0,\;0.5$ | $0.5$ | $3$ | $1.5$ |
+| $0.5,\;1$ | $0.5$ | $7$ | $3.5$ |
+| $1,\;2$ | $1$ | $6.5$ | $6.5$ |
+| $2,\;4$ | $2$ | $3.5$ | $7$ |
+| $4,\;8$ | $4$ | $1.25$ | $5$ |
+
+@anim ud1l2_auc | **Watch it move: one strip after the other.** | Six measured points of a drug curve are joined by straight lines; the five trapezoids are filled from left to right and the total grows to 23.5
+
+Together $23.5$ (mg per liter, times hours). A left sum gives 29, a right sum 18. The level rises first and falls later, so neither of them is a safe bound. And notice the times of the measurements: close together where the curve changes quickly, far apart where it is calm. That's how you get a good sum from few points. In the last strip the curve is bent upward, so there the trapezoid is a bit too large.
+
+## Step 11. Questions that come up
+**Which method should I use if nobody says?** With a table: trapezoids. With a formula: midpoints or trapezoids, they are about equally much work and much better than left or right.
+
+**Then why learn left and right sums at all?** They give safe bounds: for a rising function the area lies between them. And the definition of the integral (lesson 4) uses right sums, because they are the easiest to write.
+
+**What does “equal subdivisions” mean?** All strips have the same width. “Unequal” means that you must read each width by itself.
+
+**What if the function is below the axis?** Then the heights are negative and the sum too. The method doesn't change.
+
+**Is a midpoint sum too large or too small?** For a curve bent upward too small, for one bent downward too large. Exactly the opposite of the trapezoids.
+
+## Step 12. The practice sets
+**The twelve kinds of questions in one table:**
+
+| given | asked | first thing to do |
+| --- | --- | --- |
+| table, unequal steps | left, right or trapezoid | write the widths |
+| table, equal steps | the same | one width for all |
+| equation | any of the four | list the points, then the heights |
+| graph with marked points | left, right, trapezoid | read heights at the edges |
+| graph or words, “rising” or “falling” | order of the areas | sketch one strip |
+| equation | midpoint | list the **middles** |
+
+1. **Left and right Riemann sums:** from a table (often unequal), an equation or a graph. Write the widths first, then mark which edge gives the height.
+2. **Over- and under-estimation:** rising or falling? Then order the three areas. No calculation.
+3. **Midpoint and trapezoidal sums:** graph, equation or table. For trapezoids average the heights, for midpoints first find the middles.
+
+The routine: width, points, heights, choose, add. Then one check: does the number lie between (smallest height) times (whole width) and (largest height) times (whole width)? For $\frac6x$ this says between 4 and 12.
 
 ## Summary
 
@@ -139,6 +485,9 @@ Twice as many strips: the error of $L$ is cut in **half**, the error of $T$ to a
 | right | at the right end | rises |
 | trapezoid | average of both ends | is bent upward |
 | midpoint | in the middle | is bent downward |
+| table with unequal steps | each strip gets its own width | |
+| $L-R$ | $(f(a)-f(b))\,\Delta x$ | |
+| more strips | better, and trapezoids improve faster | |
 
 ## Check yourself
 
@@ -178,7 +527,22 @@ Twice as many strips: the error of $L$ is cut in **half**, the error of $T$ to a
 12. Find the mistake. “From 0 to 10 with 5 strips there are the points 0, 2, 4, 6, 8, 10. The left sum is $2\,(f(0)+f(2)+f(4)+f(6)+f(8)+f(10))$.”
 => Six heights for five strips. The left sum stops at $f(8)$.
 
-13. **Mixed review (Calculus 1, lesson 5.6).** Is $y=\sqrt x$ bent upward or downward? What does that say about its trapezoidal sum?
+13. A curve goes through (0, 4), (2, 7), (4, 5), (6, 3). Find the trapezoidal sum from 0 to 6 with 3 strips.
+=> $\frac22\,(4+2\cdot7+2\cdot5+3)=31$
+
+14. Which describes the picture: five rectangles, all 2 wide, each touching the curve with its top right corner? (a) left sum, five uniform subdivisions (b) right sum, five uniform subdivisions (c) right sum, six nonuniform subdivisions
+=> (b)
+
+15. Trapezoidal sum of $6\ln x$ from 1 to 7 with 4 strips, as an exact expression?
+=> $\Delta x=1.5$, so $\frac{\Delta x}{2}\cdot6=4.5$: $4.5\,(\ln1+2\ln2.5+2\ln4$ $+\,2\ln5.5+\ln7)$
+
+16. Right sum of $3^x$ from $-1$ to 2 with 3 strips?
+=> Width 1, right ends 0, 1, 2: $1+3+9=13$
+
+17. A runner's speed is 0, 3, 5, 6 m/s at 0, 2, 4, 6 seconds and rises all the time. Find $R_3$. Is it more or less than the distance?
+=> $2\,(3+5+6)=28$ m. More, because the speed rises.
+
+18. **Mixed review (Calculus 1, lesson 5.6).** Is $y=\sqrt x$ bent upward or downward? What does that say about its trapezoidal sum?
 => $y''=-\frac14x^{-3/2}<0$: bent downward. The trapezoidal sum is too small.
 
-**Ready for the practice sets?** The exercises are **Left and right Riemann sums**, **Over- and under-estimation of Riemann sums** and **Midpoint and trapezoidal sums**. If questions 5, 7 and 11 went well, go ahead.
+**Ready for the practice sets?** The exercises are **Left and right Riemann sums**, **Over- and under-estimation of Riemann sums** and **Midpoint and trapezoidal sums**. If questions 5, 7, 11 and 13 went well, go ahead.

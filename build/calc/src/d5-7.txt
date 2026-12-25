@@ -1,5 +1,5 @@
 Calculus 2, unit 5, lesson 7 from scratch: area from pizza slices
-Under a usual curve you add thin rectangles. Around a polar curve you add thin slices of pizza that all have their tip at the origin. That gives a new formula with a $\frac12$ and a square, and with the angle as the variable.
+Under a usual curve you add thin rectangles. Around a polar curve you add thin slices of pizza that all have their tip at the origin. That gives a new formula with a $\frac12$ and a square, and with the angle as the variable. The formula is short. The work lies in the square, in the bounds, and in places where $r$ is negative.
 
 The one idea behind the whole lesson: **a thin slice with the angle $d\theta$ has the area $\frac12r^2\,d\theta$. Add all slices from the first to the last angle.**
 
@@ -24,8 +24,10 @@ $$ A=\frac12\int_\alpha^\beta\left(r(\theta)\right)^2d\theta
 => (b) $1+2\cos\theta+\cos^2\theta$. Three terms, the middle one is easy to lose.
 => (c) $\frac{1+\cos2\theta}{2}$ and $\frac{1-\cos2\theta}{2}$. Precalculus, unit 2.
 => (d) $\frac12\sin(2\theta)+C$
+## Step 1. Why no rectangles?
+Stand at the origin of a polar curve and turn around slowly. For each angle you see the curve at some distance. If you turn by a small angle, what have you passed over? Not a rectangle. A thin triangle with its tip at your feet and a slightly round end: a **sector**, a slice of pizza.
 
-## Step 1. The slice
+So the plan is the old one with a new shape: cut the region into thin pieces whose area you know, add them, let the pieces get thinner. All we need is the area of one slice.
 
 A full circle has the angle $2\pi$ and the area $\pi r^2$. A slice with the angle $\theta$ is the share $\frac{\theta}{2\pi}$ of it:
 
@@ -41,9 +43,22 @@ For a curve, $r$ is different for every angle. In a very thin slice it is nearly
 
 ?? A slice with $r=4$ and the angle $\frac\pi8$?
 => $\frac12\cdot16\cdot\frac\pi8=\pi$
+**Three slices by hand.** The heart curve $r=1+\cos\theta$, only the part in the first quadrant, $0$ to $\frac\pi2$. Cut it into 3 slices of 30° $\left(\frac\pi6\right)$, and take $r$ in the middle of each:
+
+| middle angle | $15°$ | $45°$ | $75°$ |
+| --- | --- | --- | --- |
+| $r$ | $1.966$ | $1.707$ | $1.259$ |
+| $r^2$ | $3.865$ | $2.914$ | $1.585$ |
+| $\frac12r^2\cdot\frac\pi6$ | $1.012$ | $0.763$ | $0.415$ |
+
+Together 2.190. The exact area is $1+\frac{3\pi}{8}\approx2.178$ (you will calculate it in Step 3). Three slices, and only half a percent wrong.
+
+@fig three | The part of the heart curve r = 1 + cos θ in the first quadrant with three slices of 30 degrees, areas 1.012, 0.763 and 0.415.
+
+?? Why is there an $r^2$ and not an $r$ in the formula? Think of a slice whose radius is doubled.
+=> It gets twice as long **and** twice as wide at the end: four times the area. That's the square.
 
 ## Step 2. Three steps, three typical mistakes
-
 The region inside $r=6\cos\theta$ for $0\le\theta\le\frac\pi4$.
 
 1. **Square** the whole $r$: $36\cos^2\theta$
@@ -61,9 +76,24 @@ The region inside $r=6\cos\theta$ for $0\le\theta\le\frac\pi4$.
 
 ?? $r=2+3\sin\theta$. $\frac12r^2$, multiplied out?
 => $\frac12\left(4+12\sin\theta+9\sin^2\theta\right)=2+6\sin\theta+\frac92\sin^2\theta$
+**Read $\left(r(\theta)\right)^2$ aloud:** “first calculate the whole $r$, then square it.” If $r$ has two parts, you need the binomial formula, and it has three terms. If $r$ is already a square, the exponent doubles:
+
+| $r$ | $r^2$ | $\frac12r^2$ |
+| --- | --- | --- |
+| $5\sin(3\theta)$ | $25\sin^2(3\theta)$ | $\frac{25}{2}\sin^2(3\theta)$ |
+| $\cos^2\theta$ | $\cos^4\theta$ | $\frac12\cos^4\theta$ |
+| $3-3\sin\theta$ | $9-18\sin\theta+9\sin^2\theta$ | $\frac92-9\sin\theta+\frac92\sin^2\theta$ |
+| $2+\sin^2\theta$ | $4+4\sin^2\theta+\sin^4\theta$ | $2+2\sin^2\theta+\frac12\sin^4\theta$ |
+| $\sqrt{\theta}$ | $\theta$ | $\frac12\theta$ |
+
+The third line has a nice short form: $\frac12\cdot9(1-\sin\theta)^2=\frac92(1-\sin\theta)^2$. A common factor comes out squared: $3$ becomes $9$.
+
+@anim ud5l7_mis | **Watch it move: one slice, four answers.** | Four bars for r = 6: the right value 18 and the three wrong ones 36, 9 and 3
+
+?? $r=4\sin^3\theta$. $\frac12r^2$?
+=> $\frac12\cdot16\sin^6\theta=8\sin^6\theta$
 
 ## Step 3. A whole closed curve
-
 **Which bounds?** Those where the pen goes around exactly once.
 
 **The circle $r=2\sin\theta$** is complete from 0 to $\pi$ (not $2\pi$):
@@ -71,20 +101,44 @@ The region inside $r=6\cos\theta$ for $0\le\theta\le\frac\pi4$.
 $$ \frac12\int_0^\pi4\sin^2\theta\,d\theta=\int_0^\pi(1-\cos2\theta)\,d\theta=\pi
 
 Correct: it's a circle with the radius 1.
+**The heart curve, with every line.** $r=1+\cos\theta$, closed after a full turn. We need the bounds first: at $\theta=0$ the pen is at $(2,0)$, at $\pi$ in the origin, at $2\pi$ back at $(2,0)$. So 0 to $2\pi$.
 
-**The heart curve $r=1+\cos\theta$** needs 0 to $2\pi$:
+1. Set up: $A=\frac12\int_0^{2\pi}(1+\cos\theta)^2\,d\theta$
+2. Multiply out: $\frac12\int_0^{2\pi}\left(1+2\cos\theta+\cos^2\theta\right)d\theta$
+3. $1$ and $2\cos\theta$ are easy. $\cos^2\theta$ has no direct antiderivative, so use the identity $\cos^2\theta=\frac12+\frac12\cos2\theta$:
 
-$$ \frac12\int_0^{2\pi}\left(1+2\cos\theta+\frac{1+\cos2\theta}{2}\right)d\theta=\frac12\cdot\frac32\cdot2\pi=\frac{3\pi}{2}\approx4.71
+$$ A=\frac12\int_0^{2\pi}\left(\frac32+2\cos\theta+\frac12\cos2\theta\right)d\theta
 
-Over a full turn all cosine terms give 0. Only the constants $1+\frac12$ are left.
+4. Integrate each term: $\frac12\left[\frac32\theta+2\sin\theta+\frac14\sin2\theta\right]_0^{2\pi}$. Test the last term backward: $\left(\frac14\sin2\theta\right)'=\frac14\cdot2\cos2\theta=\frac12\cos2\theta$. Good.
+5. At $2\pi$ all sines are 0, only $\frac32\cdot2\pi=3\pi$ is left. At 0 everything is 0. $A=\frac12\cdot3\pi=\frac{3\pi}{2}\approx4.71$
+
+**For the quarter in Step 1** use the same antiderivative from 0 to $\frac\pi2$: $\frac12\left(\frac{3\pi}{4}+2+0\right)=1+\frac{3\pi}{8}$.
+
+**A shortcut that is worth knowing.** Over a full turn every pure sine and cosine term gives 0, and $\cos^2$ and $\sin^2$ have the average $\frac12$. So $\frac12\left(1+0+\frac12\right)\cdot2\pi=\frac{3\pi}{2}$ in one line.
 
 !! once around, not twice. | With 0 to $2\pi$ the circle $r=2\sin\theta$ is drawn twice, and you would get $2\pi$. Look at the zeros of $r$: between two of them there is one closed loop.
 
 ?? One petal of $r=4\cos(3\theta)$: the bounds and the area?
 => $\cos3\theta=0$ at $\pm\frac\pi6$. $\frac12\int_{-\pi/6}^{\pi/6}16\cos^23\theta\,d\theta=8\cdot\frac12\cdot\frac\pi3=\frac{4\pi}{3}$
+**Use symmetry.** The heart is the same above and below the $x$-axis. So you may take $2\cdot\frac12\int_0^\pi$. For a rose, calculate one petal and multiply by the number of petals.
+
+**Closed curves in one table.** Bounds and areas of the curves that you'll meet most often:
+
+| curve | once around | area |
+| --- | --- | --- |
+| $r=3$ | $0$ to $2\pi$ | $9\pi$ |
+| $r=4\sin\theta$ | $0$ to $\pi$ | $4\pi$ |
+| $r=2+2\cos\theta$ | $0$ to $2\pi$ | $6\pi$ |
+| $r=5+\sin\theta$ | $0$ to $2\pi$ | $\frac{51\pi}{2}$ |
+| $r=2\cos(3\theta)$, 3 petals | $0$ to $\pi$ | $\pi$ |
+| $r=2\cos(2\theta)$, 4 petals | $0$ to $2\pi$ | $2\pi$ |
+
+Look at the last two. A rose with an odd number has as many petals as the number and fills a quarter of the big circle ($4\pi$ here). A rose with an even number has twice as many and fills half of it. The curves $r=a+b\cos\theta$ with $a\ge b$ all have the area $\pi\left(a^2+\frac{b^2}{2}\right)$: the circle with the radius $a$ and a little more. The wobble doesn't cancel, because the bulge outside gains more area than the dent inside loses.
+
+?? $r=3+\cos\theta$, a full turn. Use the shortcut.
+=> $\frac12\left(9+0+\frac12\right)2\pi=\frac{19\pi}{2}\approx29.8$
 
 ## Step 4. Curve and axes
-
 The region in the **second quadrant** between $r=\theta+1$ and the axes. The axes are rays: the second quadrant goes from $\theta=\frac\pi2$ to $\theta=\pi$.
 
 $$ A=\frac12\int_{\pi/2}^\pi(\theta+1)^2\,d\theta=\left[\frac{(\theta+1)^3}{6}\right]_{\pi/2}^\pi\approx9.01
@@ -100,9 +154,11 @@ $$ A=\frac12\int_{\pi/2}^\pi(\theta+1)^2\,d\theta=\left[\frac{(\theta+1)^3}{6}\r
 
 ?? The spiral $r=\theta$ from 0 to $\pi$, closed by the $x$-axis?
 => $\frac12\int_0^\pi\theta^2d\theta=\frac{\pi^3}{6}\approx5.17$
+**One more, with a sum.** $r=\theta+\cos\theta$ in the second quadrant. The bounds are $\frac\pi2$ to $\pi$ again, read from the axes. Squared: $\theta^2+2\theta\cos\theta+\cos^2\theta$. The set asks only for the integral: $\frac12\int_{\pi/2}^\pi(\theta+\cos\theta)^2\,d\theta$. (A calculator gives about 2.34.)
+
+**What does “enclosed by the curve and the axes” mean?** The region has three borders: a piece of one axis, the curve, a piece of the other axis. In polar thinking both axis pieces are just rays, and rays are bounds of the integral. You don't need them anywhere else.
 
 ## Step 5. When $r$ is negative
-
 $r=1+2\cos\theta$ has a small loop inside the large one. Where?
 
 1. $r=0$: $\cos\theta=-\frac12$, $\theta=\frac{2\pi}{3}$ and $\frac{4\pi}{3}$
@@ -119,10 +175,143 @@ $$ A=\frac12\int_{2\pi/3}^{4\pi/3}(1+2\cos\theta)^2\,d\theta=\pi-\frac{3\sqrt3}{
 
 ?? The inner loop of $r=1-2\sin\theta$: which angles?
 => $\sin\theta=\frac12$: from $\frac\pi6$ to $\frac{5\pi}{6}$, there $r<0$.
+**A half loop next to the axis.** $r=1-\sqrt2\cos\theta$ for $0\le\theta\le\pi$. There is a tiny region in the **third** quadrant, between the curve and the $x$-axis. Which bounds?
+
+1. Wrong idea: “third quadrant, so $\pi$ to $\frac{3\pi}{2}$.” But the curve is only drawn up to $\pi$.
+2. $r=0$: $\cos\theta=\frac{1}{\sqrt2}$, $\theta=\frac\pi4$.
+3. Test an angle between 0 and $\frac\pi4$: $r(0)=1-1.41=-0.41$. Negative. The ray is in the first quadrant, the pen behind you, in the third. That's our region.
+4. Bounds 0 to $\frac\pi4$:
+
+$$ \frac12\int_0^{\pi/4}\left(1-\sqrt2\cos\theta\right)^2d\theta=\frac\pi4-\frac34\approx0.035
+
+**A small table for the exam:** if $r<0$, the ray and the pen are in opposite quadrants.
+
+| region lies in | ray is in, if $r<0$ |
+| --- | --- |
+| first | third |
+| second | fourth |
+| third | first |
+| fourth | second |
+
+@fig halfloop | The curve r = 1 − √2 cos θ from 0 to π near the origin: the tiny region in the third quadrant belongs to the angles 0 to π/4 of the first quadrant.
 
 ## Step 6. The practice sets
+**Area bounded by polar curves intro** is about the integral only, with four choices. Each question has one favorite mistake: no $\frac12$, halving before squaring, no square, wrong square. One of each, with own numbers:
 
-**Area bounded by polar curves intro** trains the four mistakes of Step 2. **Area bounded by polar curves** has the three types of Steps 3 to 5. Compare the bounds first: that often removes half of the choices.
+| task | right | the trap |
+| --- | --- | --- |
+| $r=\cos^3\theta$, $\frac\pi6$ to $\frac\pi3$ | $\int\frac12\cos^6\theta\,d\theta$ | $\int\cos^6\theta\,d\theta$ |
+| $r=6\sin(2\theta)$, $0$ to $\frac\pi8$ | $\int18\sin^2(2\theta)\,d\theta$ | $\int9\sin^2(2\theta)\,d\theta$ |
+| $r=4-4\sin\theta$, $\frac\pi2$ to $\pi$ | $\int8(1-\sin\theta)^2\,d\theta$ | $\int(2-2\sin\theta)\,d\theta$ |
+| $r=3+\sin^2\theta$, $0$ to $\frac\pi4$ | $\int\frac12\left(9+6\sin^2\theta+\sin^4\theta\right)d\theta$ | $\int\frac12\left(9+\sin^4\theta\right)d\theta$ |
+
+The third one: $\frac12\cdot4^2=8$. If you see a factor 2 there, someone took half of 4.
+
+**Area bounded by polar curves** has three types.
+
+1. **Enclosed by the curve and the axes:** Step 4. The quadrant gives the bounds.
+2. **Entirely enclosed by the curve,** for example the right loop of $r=\cos^2\theta$: the curve starts at the origin $\left(\theta=-\frac\pi2\right)$, goes out to 1 and comes back at $\frac\pi2$. $\frac12\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta=\frac{3\pi}{16}\approx0.589$. Look for two neighboring angles with $r=0$.
+3. **$r$ can be negative:** Step 5. Solve $r=0$, test the sign, then choose.
+
+?? $r=\sin^3\theta$: the bounds for the whole loop, and the integral?
+=> $r=0$ at $0$ and $\pi$. $\frac12\int_0^\pi\sin^6\theta\,d\theta$
+
+?? The upper half of the heart curve $r=2-2\cos\theta$: the integral, simplified?
+=> $\int_0^\pi2(1-\cos\theta)^2\,d\theta$ (the value is $3\pi$)
+
+## Step 7. Three more, done in full
+**A petal with a square.** $r=2\sin(3\theta)$, one petal. Zeros: $3\theta=0$ and $3\theta=\pi$, so from 0 to $\frac\pi3$. $\frac12\cdot4\sin^2(3\theta)=2\sin^2(3\theta)=1-\cos(6\theta)$. Careful: the identity doubles the angle that stands there, so $3\theta$ becomes $6\theta$. $\left[\theta-\frac16\sin6\theta\right]_0^{\pi/3}=\frac\pi3$. The rose has 3 petals, together $\pi$. The circle around them has the radius 2 and the area $4\pi$, so the rose fills a quarter of it.
+
+**Backward.** The region inside $r=k\theta$ from 0 to $\pi$ has the area $6\pi^3$. $k$? $\frac12k^2\cdot\frac{\pi^3}{3}=6\pi^3$, $k^2=36$, $k=6$.
+
+**Does it agree with a triangle?** The line $x=3$ is a polar curve too: $r\cos\theta=3$, $r=\frac{3}{\cos\theta}$. From 0 to $\frac\pi4$ it closes the triangle $(0,0),(3,0),(3,3)$ with the area 4.5. Formula: $\frac12\int_0^{\pi/4}\frac{9}{\cos^2\theta}\,d\theta=\frac92\left[\tan\theta\right]_0^{\pi/4}=\frac92$. The pizza formula also works for straight lines.
+
+?? One petal of $r=6\cos(2\theta)$: bounds and area?
+=> $-\frac\pi4$ to $\frac\pi4$. $\frac12\cdot36\cdot\frac12\cdot\frac\pi2=\frac{9\pi}{2}$
+
+## Step 8. Four more: slow, two loops, measured data, and a trap
+**Every line of an integral with bounds that aren't nice.** $r=4\sin\theta$ from $\frac\pi6$ to $\frac\pi3$.
+
+1. $\frac12r^2=8\sin^2\theta$
+2. Identity: $8\cdot\frac{1-\cos2\theta}{2}=4-4\cos2\theta$
+3. Antiderivative: $4\theta-2\sin2\theta$
+4. At $\frac\pi3$: $\frac{4\pi}{3}-2\cdot\frac{\sqrt3}{2}=\frac{4\pi}{3}-\sqrt3$
+5. At $\frac\pi6$: $\frac{2\pi}{3}-2\cdot\frac{\sqrt3}{2}=\frac{2\pi}{3}-\sqrt3$
+6. Difference: $\frac{2\pi}{3}\approx2.09$
+
+**Is that plausible?** The distance runs from 2 to 3.46, in the middle $4\sin45°\approx2.83$. One slice with this radius and the angle $\frac\pi6$: $\frac12\cdot8\cdot\frac\pi6\approx2.09$. It fits. One slice in the middle is a good test for every answer.
+
+**The region between the two loops.** $r=1+2\cos\theta$ again, from Step 5. How large is the area inside the large loop but outside the small one?
+
+- The large loop: $r>0$, from $-\frac{2\pi}{3}$ to $\frac{2\pi}{3}$. $\frac12\int(1+2\cos\theta)^2d\theta=2\pi+\frac{3\sqrt3}{2}\approx8.88$
+- The small loop: $\pi-\frac{3\sqrt3}{2}\approx0.54$
+- Between them: $8.88-0.54=8.34$, exactly $\pi+3\sqrt3$
+
+And what do you get if you simply take 0 to $2\pi$? $3\pi\approx9.42$. That's $8.88+0.54$: the small loop lies inside the large one and was counted **twice**. The integral has no idea what the picture looks like. It adds slices.
+
+**Measured data, no formula.** A radar measures the distance to the coast every 30°, always in the middle of the sector: 4, 5, 5 and 3 kilometers. How large is the water area in these four sectors? Each sector has the angle $\frac\pi6$:
+
+$$ \frac12\cdot\frac\pi6\left(4^2+5^2+5^2+3^2\right)=\frac{\pi}{12}\cdot75\approx19.6\ \text{km}^2
+
+Square first, then add. The average distance is 4.25, and one single sector of 120° with this radius would give $\frac12\cdot\frac{2\pi}{3}\cdot4.25^2\approx18.9$. Too small: far points count more than near ones, because of the square. This is exactly how a wind rose in a health report can mislead the eye.
+
+**The trap with a full turn.** “Area enclosed by $r=3\cos\theta$.” Someone writes $\frac12\int_0^{2\pi}9\cos^2\theta\,d\theta=\frac{9\pi}{2}$. But this is a circle with the diameter 3, so the area is $\pi\cdot1.5^2=\frac{9\pi}{4}$. Twice too much, because the circle is complete after $\pi$. The warning sign: for $\frac\pi2<\theta<\frac{3\pi}{2}$ the cosine is negative, and the pen draws the same circle again from behind.
+
+| curve | once around |
+| --- | --- |
+| $r=a\sin\theta$, $r=a\cos\theta$ | $\pi$ |
+| $r=a\pm b\sin\theta$, $r=a\pm b\cos\theta$ | $2\pi$ |
+| rose with an odd number, $\sin(3\theta)$ | $\pi$ |
+| rose with an even number, $\sin(2\theta)$ | $2\pi$ |
+
+?? All petals of $r=2\cos(3\theta)$ together. The bounds, and the area?
+=> 0 to $\pi$: $\frac12\int_0^\pi4\cos^2(3\theta)\,d\theta=2\cdot\frac12\cdot\pi=\pi$
+
+**Midpoint slices on the heart.** Upper half of $r=1+\cos\theta$, four slices of $45°=\frac\pi4$, each with the radius at its middle:
+
+| middle | $r$ | $r^2$ |
+| --- | --- | --- |
+| $22.5°$ | $1.924$ | $3.701$ |
+| $67.5°$ | $1.383$ | $1.912$ |
+| $112.5°$ | $0.617$ | $0.381$ |
+| $157.5°$ | $0.076$ | $0.006$ |
+
+Sum of the squares: $6.000$. Times $\frac12\cdot\frac\pi4$: $2.356$. The exact value is $\frac{3\pi}{4}=2.356$. With four slices! For sums of sines and cosines evenly spaced slices are extraordinarily good, since the errors cancel in pairs. Don't expect that from every curve, but remember how far a sheet of paper takes you.
+
+@fig midslices | The upper half of the heart curve r = 1 + cos θ with four slices of 45 degrees, each with the radius at its middle angle.
+
+?? Estimate with one slice in the middle: $r=1+\theta$ from 1 to 2.
+=> Middle 1.5, $r=2.5$: $\frac12\cdot6.25\cdot1\approx3.13$. Exactly $\frac{27-8}{6}\approx3.17$.
+
+## Step 9. Questions that come up
+**Why $\frac12r^2\,d\theta$ and not $r\,d\theta$?** $r\,d\theta$ is a length: the short arc at the end of the slice. The area is “half of base times height” of a thin triangle: $\frac12\cdot(r\,d\theta)\cdot r$. Another way to remember the formula.
+
+**Can I use $\int y\,dx$ instead?** In principle yes, with $x$ and $y$ from lesson 6. It is much more work, and at loops you get signs you don't want.
+
+**Is the area negative where $r$ is negative?** No, $r^2$ is never negative. That's comfortable, and dangerous: a loop drawn twice is counted twice, and nothing warns you.
+
+**How do I find out how many times the curve is drawn?** Take the first angle where the pen is again at the start **and** the ray points the same way or exactly the opposite way with the opposite sign of $r$. For $\sin\theta$, $\cos\theta$ alone: $\pi$. For $1+\cos\theta$: $2\pi$. For $\sin(3\theta)$: $\pi$. For $\sin(2\theta)$: $2\pi$.
+
+**Do I multiply out or not?** Only if you have to integrate by hand. In a list of choices look for both forms.
+
+## Step 10. Five to try with the solution covered
+**One, only the integral.** $r=5\cos(4\theta)$ from $0$ to $\frac\pi{16}$. *Square: $25\cos^2(4\theta)$. Halve: $\frac{25}{2}\cos^2(4\theta)$.* $\int_0^{\pi/16}\frac{25}{2}\cos^2(4\theta)\,d\theta$. The wrong neighbor in the list: $\frac{25}{4}$, that is $\left(\frac52\right)^2$.
+
+**Two, the binomial.** $r=2-5\sin\theta$. *$4-20\sin\theta+25\sin^2\theta$, half of it: $2-10\sin\theta+\frac{25}{2}\sin^2\theta$.* If the minus sign makes you unsure: the last term of a square is always plus.
+
+**Three, a quadrant.** The region in the third quadrant between $r=\theta-1$ and the axes. *From $\pi$ to $\frac{3\pi}{2}$. $r$ is there between 2.1 and 3.7, positive.* $\frac12\int_\pi^{3\pi/2}(\theta-1)^2d\theta=\left[\frac{(\theta-1)^3}{6}\right]_\pi^{3\pi/2}\approx8.53-1.64=6.89$. One slice in the middle: $r\left(\frac{5\pi}{4}\right)=2.93$, $\frac12\cdot8.57\cdot1.571\approx6.73$. It fits.
+
+**Four, a loop.** $r=\sqrt{\cos(2\theta)}$ has two loops. *Only where $\cos(2\theta)\ge0$: from $-\frac\pi4$ to $\frac\pi4$ for the right one.* $\frac12\int_{-\pi/4}^{\pi/4}\cos(2\theta)\,d\theta=\left[\frac14\sin(2\theta)\right]_{-\pi/4}^{\pi/4}=\frac12$. The square removes the root: the nicest integral of the whole lesson.
+
+**Five, find the sign.** $r=3-6\cos\theta$ for a full turn, the inner loop. *$\cos\theta=\frac12$: $\pm\frac\pi3$. Test $\theta=0$: $3-6=-3$. Negative between $-\frac\pi3$ and $\frac\pi3$: this is the inner loop, and it lies on the left.* $\frac12\int_{-\pi/3}^{\pi/3}(3-6\cos\theta)^2d\theta$. If you had taken $\frac\pi3$ to $\frac{5\pi}{3}$, you would have the large loop.
+
+**What you should be able to say without paper:** why there is a square (twice as far means twice as long and twice as wide), where the $\frac12$ comes from (the slice of a disc), and how you know that a curve is drawn only once.
+
+?? $r=\sqrt{\sin(3\theta)}$: one loop. Bounds and area?
+=> $\sin(3\theta)\ge0$ from 0 to $\frac\pi3$. $\frac12\left[-\frac13\cos(3\theta)\right]_0^{\pi/3}=\frac13$
+
+?? Why is the area of $r=3+\cos(2\theta)$ over a full turn $\frac12\left(9+\frac12\right)2\pi$?
+=> $6\cos(2\theta)$ gives 0 over a full turn, and $\cos^2$ has the average $\frac12$. It is $\frac{19\pi}{2}$.
 
 ## Summary
 
@@ -134,43 +323,52 @@ $$ A=\frac12\int_{2\pi/3}^{4\pi/3}(1+2\cos\theta)^2\,d\theta=\pi-\frac{3\sqrt3}{
 | heart curve | $0$ to $2\pi$ |
 
 Always $\frac12\int r^2\,d\theta$, square before halving.
+| $r<0$ | solve $r=0$, test one angle |
 
 ## Check yourself
-
 1. $r=8\sin\theta$ for $0\le\theta\le\frac\pi3$. The integral?
 => $\int_0^{\pi/3}32\sin^2\theta\,d\theta$
 
-2. $r=3$ for a quarter turn. The area?
+2. $r=1+3\cos^2\theta$. $\frac12r^2$, multiplied out?
+=> $\frac12\left(1+6\cos^2\theta+9\cos^4\theta\right)$
+
+3. $r=3$ for a quarter turn. The area?
 => $\frac12\cdot9\cdot\frac\pi2=\frac{9\pi}{4}$
 
-3. $r=e^\theta$ from 0 to 1?
+4. $r=e^\theta$ from 0 to 1?
 => $\frac12\int_0^1e^{2\theta}d\theta=\frac{e^2-1}{4}\approx1.60$
 
-4. $r=\sqrt{\sin\theta}$ from 0 to $\pi$?
+5. $r=\sqrt{\sin\theta}$ from 0 to $\pi$?
 => $\frac12\int_0^\pi\sin\theta\,d\theta=1$
 
-5. $r=10\cos\theta$, the whole curve?
+6. $r=10\cos\theta$, the whole curve?
 => A circle with the radius 5: $25\pi$. As an integral from $-\frac\pi2$ to $\frac\pi2$.
-
-6. $r=2-2\sin\theta$, the whole curve?
+7. $r=2-2\sin\theta$, the whole curve?
 => $\frac12\int_0^{2\pi}(4-8\sin\theta+4\sin^2\theta)d\theta=\frac12(8\pi+4\pi)=6\pi$
 
-7. One petal of $r=\sin(2\theta)$ in the first quadrant?
+8. One petal of $r=\sin(2\theta)$ in the first quadrant?
 => 0 to $\frac\pi2$: $\frac12\cdot\frac12\cdot\frac\pi2=\frac\pi8$
 
-8. All four petals?
+9. All four petals?
 => $\frac\pi2$
+10. The region in the fourth quadrant between $r=\theta$ and the axes. The integral?
+=> $\frac12\int_{3\pi/2}^{2\pi}\theta^2\,d\theta$
 
-9. $r$ is doubled everywhere. The area?
+11. The inner loop of $r=1-2\cos\theta$ (full turn). Which angles?
+=> $\cos\theta=\frac12$, between $-\frac\pi3$ and $\frac\pi3$, where $r<0$. The loop lies on the left.
+
+12. $r$ is doubled everywhere. The area?
 => Four times as large.
 
-10. For which bounds is the circle $r=2\cos\theta$ drawn exactly once? Choose all. (a) $0$ to $\pi$ (b) $0$ to $2\pi$ (c) $-\frac\pi2$ to $\frac\pi2$ (d) $0$ to $\frac\pi2$
+13. For which bounds is the circle $r=2\cos\theta$ drawn exactly once? Choose all. (a) $0$ to $\pi$ (b) $0$ to $2\pi$ (c) $-\frac\pi2$ to $\frac\pi2$ (d) $0$ to $\frac\pi2$
 => (a) and (c). In (b) twice, in (d) only half.
 
-11. Find the mistake. “$r=1+\cos\theta$: $\frac12\int(1+\cos^2\theta)\,d\theta$.”
+14. Find the mistake. “$r=1+\cos\theta$: $\frac12\int(1+\cos^2\theta)\,d\theta$.”
 => The middle term $2\cos\theta$ is missing.
+15. Find the mistake. “One petal of $r=\cos(3\theta)$: $\frac12\int_0^{\pi/3}\cos^2(3\theta)\,d\theta$, because the zeros are $\frac\pi3$ apart.”
+=> The distance is right, but the zeros are $-\frac\pi6$ and $\frac\pi6$. (The number is the same here by luck: two half petals.)
 
-12. **Mixed review (unit 4, lesson 4).** The area under $y=2\sin x$ from 0 to $\pi$? Compare it with $r=2\sin\theta$.
+16. **Mixed review (unit 4, lesson 4).** The area under $y=2\sin x$ from 0 to $\pi$? Compare it with $r=2\sin\theta$.
 => 4, not $\pi$. Rectangles and pizza slices are different.
 
 **Ready for the practice sets?** The exercises are **Area bounded by polar curves intro** and **Area bounded by polar curves**. If questions 1 to 6 went well, go ahead.

@@ -1,5 +1,5 @@
 Calculus 2, unit 5, lesson 1 from scratch: a curve with a clock
-Until now a curve was one equation with $x$ and $y$. In this lesson $x$ and $y$ each get their own equation, and both depend on a third number $t$. You learn to draw such a curve and to find its slope.
+Until now a curve was one equation with $x$ and $y$. In this lesson $x$ and $y$ each get their own equation, and both depend on a third number $t$. You learn why anybody would want a third number, how to draw such a curve, how to get rid of $t$ again, and how to find the slope without getting rid of it.
 
 The one idea behind the whole lesson: **$t$ is a clock. It tells you where the point is now, and the slope is “how fast up” divided by “how fast to the right”.**
 
@@ -8,6 +8,7 @@ $$ \frac{dy}{dx}=\frac{dy/dt}{dx/dt}
 **Where you will use this.** When an AI model is trained, every weight is a function of the step number. Two weights drawn against each other give exactly such a path, and the step number is $t$.
 
 @fig boat | The path x = 2t, y = 4t − t² for t from 0 to 4 with the positions at t = 0, 1, 2, 3, 4 and arrows for the direction.
+Before the warm-up, one word about the title of the unit. **Parametric** means “with a parameter”, and the parameter is the extra number $t$. It is often the time. It can also be an angle, a radius, or the step number of a computer program. The mathematics doesn't care what it is.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -25,8 +26,47 @@ $$ \frac{dy}{dx}=\frac{dy/dt}{dx/dt}
 => (c) $3e^{3t}$. Dividing powers: subtract the exponents. Not $3e^{5t/2t}$.
 => (d) $y-2=-4(x-3)$
 
-## Step 1. Read a table with three rows
+## Step 1. Why a third number? A ball rolls off a roof
+A flat roof is 80 meters high. A ball rolls over the edge, straight to the right, with 6 meters per second. The edge is at $x=2$. Where does the ball fly?
 
+Think about the two directions one at a time. That is the whole trick of this unit.
+
+**To the right.** Without air nothing pushes or brakes the ball sideways. So it keeps its 6 meters per second forever, a constant speed. Start plus speed times time:
+
+$$ x=2+6t
+
+**Up and down.** At the start the ball has no speed downward: it only rolls sideways. But gravity pulls it down, faster and faster. From the physics of falling (unit 4, lesson 1: integrate the acceleration twice) the fallen way is $\frac12\cdot10\cdot t^2=5t^2$, if you round gravity from 9.8 to $10\ \text{m/s}^2$. The ball starts at 80 and loses this:
+
+$$ y=80-5t^2
+
+Two equations, one $t$. They are called **parametric equations**. Now a table with three rows, one column for every second:
+
+| $t$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | --- | --- | --- | --- | --- |
+| $x=2+6t$ | $2$ | $8$ | $14$ | $20$ | $26$ |
+| $y=80-5t^2$ | $80$ | $75$ | $60$ | $35$ | $0$ |
+
+Look at the rows. In every second $x$ grows by the same 6. But $y$ falls by 5, then 15, then 25, then 35. Even steps to the right and growing steps down: that's why the path bends.
+
+@fig fall | The path of a ball from a roof 80 m high with its positions after 0, 1, 2, 3 and 4 seconds, equal steps to the right and growing steps down.
+
+**When does it hit the ground?** The ground is $y=0$: $80=5t^2$, $t^2=16$, $t=4$ seconds. **Where?** At $x=2+24=26$. **Where is it after 1.5 seconds?** $x=11$ and $y=80-11.25=68.75$.
+
+Now you see what the clock gives you that a normal equation can't:
+
+- **The direction.** The drawn curve alone doesn't say if the ball flew down to the right or up to the left. With $t$ you know it. We mark it with an arrow.
+- **The exact place at every time.** Put in $t=1.5$ and you have the point.
+- **The timing.** Marks far apart mean “fast here”, marks close together mean “slow here”.
+- **More directions for free.** A drone needs a third equation, $z=z(t)$. Nothing else changes. That is Calculus 3.
+
+@anim ud5l1_fall | **Watch it move: one ball, two shadows.** | The ball falls along its path while one shadow on the floor moves with a steady speed and one shadow on the wall falls faster and faster
+
+!! the initial speed. | “Rolls straight off” means: at $t=0$ the speed downward is 0. If someone throws the ball up with 15 meters per second, the second equation gets one more term: $y=80+15t-5t^2$. The first equation stays as it is.
+
+?? The same ball, but it rolls off with 9 meters per second. What changes: the time in the air, or the place where it lands?
+=> Only the place. $y$ doesn't know anything about $x$: it is still 4 seconds. The place is $x=2+36=38$.
+
+## Step 2. Read a table with three rows
 A boat is at $x=2t$ and $y=4t-t^2$, where $t$ is the time in minutes. $t$ is called the **parameter**. For each time calculate both numbers:
 
 | $t$ | $0$ | $1$ | $2$ | $3$ | $4$ |
@@ -43,13 +83,27 @@ Now draw the points $(x,y)$: $(0,0),(2,3),(4,4),(6,3),(8,0)$. **You draw $x$ and
 ?? At which time is the boat at the point $(5,\,3.75)$?
 => $2t=5$, $t=2.5$. Test: $y=10-6.25=3.75$. Yes.
 
-## Step 2. Get rid of $t$
+**The other way round takes two tests.** To check if a point lies on the curve, you need **one** $t$ that fits **both** equations. Is $(6,4)$ on the boat's path? $x=6$ gives $t=3$. But then $y=3$, not 4. So no.
 
+**Drawing one by hand.** Take values of $t$ from the smallest to the largest, not only the nice ones, and include negative ones if they are allowed. For $x=t^2$, $y=t+1$ with $-2\le t\le2$:
+
+| $t$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+| --- | --- | --- | --- | --- | --- |
+| $x=t^2$ | $4$ | $1$ | $0$ | $1$ | $4$ |
+| $y=t+1$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+
+The path starts at $(4,-1)$, goes to the left, turns around at $(0,1)$, and goes to the right again up to $(4,3)$: a parabola that lies on its side. No formula $y=f(x)$ could draw this, because at $x=1$ there are two heights. With a clock that's no problem: the point is there at two different times.
+
+?? A path is $x=t^2-1$, $y=2t$. Is the point $(8,-6)$ on it? And $(3,2)$?
+=> $(8,-6)$: $2t=-6$, $t=-3$, $x=9-1=8$. Yes. $(3,2)$: $2t=2$, $t=1$, $x=0$. No.
+
+## Step 3. Get rid of $t$
 Sometimes you can remove the clock. From $x=2t$ comes $t=\frac x2$. Put it into $y$:
 
 $$ y=4\cdot\frac x2-\left(\frac x2\right)^2=2x-\frac{x^2}{4}
 
 A parabola. What gets lost: the time, the direction and the start and end.
+**The recipe:** solve the easier equation for $t$, put it into the other one. The roof works the same way: $t=\frac{x-2}{6}$, so $y=80-5\left(\frac{x-2}{6}\right)^2$. Half of a parabola, open downward, with the top at $(2,80)$. Test with the third point: $x=14$ gives $80-5\cdot4=60$. Correct.
 
 **A circle.** $x=3\cos t$, $y=3\sin t$. Here you use $\cos^2t+\sin^2t=1$: $x^2+y^2=9\cos^2t+9\sin^2t=9$. For $t$ from 0 to $2\pi$ it is one full turn, counterclockwise, with the start at $(3,0)$. With $x=3\cos(2t)$, $y=3\sin(2t)$ it is the same circle, run through **twice**.
 
@@ -57,9 +111,37 @@ A parabola. What gets lost: the time, the direction and the start and end.
 
 ?? Which curve is $x=4\cos t$, $y=2\sin t$?
 => $\frac{x^2}{16}+\frac{y^2}{4}=1$, an ellipse: 4 to the sides and 2 up and down.
+**Exponentials.** $x=e^t$, $y=e^{2t}+1$. You could take the logarithm, but look first: $e^{2t}=(e^t)^2$. So $y=x^2+1$ in one line.
 
-## Step 3. The slope
+!! only a part of the curve. | $x=e^t$ is never 0 and never negative. So the path is only the right half of $y=x^2+1$, without the point $(0,1)$. When you remove $t$, always ask which $x$ the clock can reach.
 
+?? $x=\sqrt t$, $y=t-4$ for $t\ge0$. The curve without $t$, and which part?
+=> $t=x^2$, $y=x^2-4$, only for $x\ge0$
+
+## Step 4. The other way: put a clock on a curve you know
+Many exercises, here and in Calculus 3, need the way back. Three patterns cover most of them.
+
+1. **A function $y=f(x)$:** let $x$ be the clock. $x=t$, $y=f(t)$. For $y=x^3-x$: $x=t$, $y=t^3-t$. It feels like cheating, and it's correct.
+2. **A straight way from $A$ to $B$:** start plus $t$ times the whole step, with $0\le t\le1$. From $(1,5)$ to $(4,-1)$ the step is $3$ to the right and $6$ down: $x=1+3t$, $y=5-6t$. Test: $t=0$ gives $A$, $t=1$ gives $(4,-1)$.
+3. **A circle** with the center $(h,k)$ and the radius $r$: $x=h+r\cos t$, $y=k+r\sin t$.
+
+**One curve has many clocks.** All of these run on the same circle $x^2+y^2=1$:
+
+| equations | start | direction | turns from 0 to $2\pi$ |
+| --- | --- | --- | --- |
+| $(\cos t,\ \sin t)$ | $(1,0)$ | counterclockwise | 1 |
+| $(\cos t,\ -\sin t)$ | $(1,0)$ | clockwise | 1 |
+| $(\sin t,\ \cos t)$ | $(0,1)$ | clockwise | 1 |
+| $(\cos3t,\ \sin3t)$ | $(1,0)$ | counterclockwise | 3 |
+
+To find the direction, don't think, just take a second value: at $t=0$ and at a small $t$ like $\frac\pi6$. For $(\sin t,\cos t)$: first $(0,1)$, then $(0.5,\,0.87)$. From the top to the right: clockwise.
+
+@fig clocks | Three unit circles with the starting point and an arrow: cos t, sin t counterclockwise from the right; cos t, minus sin t clockwise from the right; sin t, cos t clockwise from the top.
+
+?? A straight way from $(2,-3)$ to $(-4,1)$ with $0\le t\le1$?
+=> Step $-6$ and $+4$: $x=2-6t$, $y=-3+4t$
+
+## Step 5. The slope
 At one moment the boat moves to the right with $\frac{dx}{dt}$ and up with $\frac{dy}{dt}$. Slope is “up per right”:
 
 $$ \frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{4-2t}{2}=2-t
@@ -71,12 +153,18 @@ Why it works: this is the chain rule $\frac{dy}{dt}=\frac{dy}{dx}\cdot\frac{dx}{
 @fig slope | A small step of the boat at t = 1: 2 to the right and 2 up per minute, slope 1.
 
 !! $y$ goes on top. | $\frac{dy}{dx}$: the $y$ is on top, so $\frac{dy}{dt}$ is on top. And don't use the quotient rule on $\frac yx$: that is a different question.
+**The roof, once with $t$ and once without.** $\frac{dx}{dt}=6$ and $\frac{dy}{dt}=-10t$, so the slope is $-\frac{10t}{6}=-\frac53t$. After 2 seconds: $-\frac{10}{3}$. When it hits the ground: $-\frac{20}{3}$, almost straight down. Without $t$ you would first need the formula of Step 3, then the chain rule, then the $x$ that belongs to 2 seconds. With $t$ it is one fraction.
+
+It looks as if the two $dt$ cancel like in a normal fraction. That is a good way to remember it. The real reason is the chain rule above.
+
+**Work backward.** If you know two of the three rates, you have the third one. A path has the slope 4 at some moment, and $x$ grows with $\frac{dx}{dt}=-2$. Then $\frac{dy}{dt}=4\cdot(-2)=-8$: the point moves left and down along a rising line.
 
 ?? $x=t^4$, $y=3e^{2t}$. $\frac{dy}{dx}$?
 => $\frac{6e^{2t}}{4t^3}=\frac{3e^{2t}}{2t^3}$. The answer has $t$ in it. That's normal.
+?? At one moment $\frac{dy}{dt}=6$ and $\frac{dx}{dt}=-2$. The slope? In which direction does the point move?
+=> Slope $-3$. It moves left (minus) and up (plus).
 
-## Step 4. Sines and minus signs
-
+## Step 6. Sines and minus signs
 $x=5\cos(2t)$ and $y=-4\sin(3t)$. Find $\frac{dy}{dx}$ at $t=\frac\pi4$.
 
 1. $\frac{dx}{dt}=-5\sin(2t)\cdot2=-10\sin(2t)$
@@ -88,9 +176,20 @@ $x=5\cos(2t)$ and $y=-4\sin(3t)$. Find $\frac{dy}{dx}$ at $t=\frac\pi4$.
 
 ?? $x=\sqrt{2t+1}$, $y=t^3-t$. The slope at $t=4$?
 => $\frac{dx}{dt}=\frac{1}{\sqrt{2t+1}}=\frac13$, $\frac{dy}{dt}=3t^2-1=47$. $47:\frac13=141$
+**What does the number mean on the drawing?** Take the curve $x=3\sin(t-1)$, $y=t^2$ at $t=1$.
 
-## Step 5. Horizontal, vertical, and a curve that crosses itself
+1. $\frac{dx}{dt}=3\cos(t-1)$. The inside $t-1$ has the derivative 1, so nothing extra.
+2. $\frac{dy}{dt}=2t$
+3. Slope $\frac{2t}{3\cos(t-1)}$, at $t=1$: $\frac{2}{3\cos0}=\frac23$
 
+The point is $(3\sin0,\,1)=(0,1)$. The tangent line goes 3 to the right and 2 up from there: $y=1+\frac23x$. Draw this small triangle next to the curve and see if it fits. That's a check no algebra slip survives.
+
+@fig tangent | The curve x = 3 sin(t − 1), y = t² near the point (0, 1) with its tangent line of slope two thirds and the triangle 3 to the right, 2 up.
+
+?? $x=2\sin(3t)$, $y=\cos t$. The slope at $t=\frac\pi6$? (Careful with the bottom.)
+=> $\frac{-\sin t}{6\cos(3t)}$. At $\frac\pi6$ the bottom is $6\cos\frac\pi2=0$ and the top is $-\frac12$. No slope: the tangent line is vertical.
+
+## Step 7. Horizontal, vertical, and a curve that crosses itself
 $x=t^2$, $y=t^3-3t$. $\frac{dy}{dx}=\frac{3t^2-3}{2t}$.
 
 - **Horizontal:** the top is 0 (and the bottom not). $3t^2-3=0$, $t=\pm1$: the points $(1,-2)$ and $(1,2)$.
@@ -105,10 +204,58 @@ A curve that crosses itself is not a function $y=f(x)$. For a curve with a clock
 
 ?? Where does $x=t^3-12t$, $y=t^2$ have a vertical tangent?
 => $3t^2-12=0$, $t=\pm2$ (there $\frac{dy}{dt}=\pm4\neq0$). Points $(-16,4)$ and $(16,4)$.
+**When both are 0.** $x=t^2$, $y=t^3$ at $t=0$: $\frac00$, the formula says nothing. Simplify first: $\frac{3t^2}{2t}=\frac32t$ for $t\ne0$. When $t$ goes to 0, the slope goes to 0. In that moment the point stands still, turns around, and comes back above: the path has a sharp tip there. So “top is 0” is not enough. Look at the bottom too.
 
-## Step 6. The practice set
+| top $\frac{dy}{dt}$ | bottom $\frac{dx}{dt}$ | tangent line |
+| --- | --- | --- |
+| 0 | not 0 | horizontal |
+| not 0 | 0 | vertical |
+| 0 | 0 | simplify, or take the limit |
 
-**Parametric equations differentiation** has two types: find the formula, or find the number at one $t$. Way: two derivatives, one below the other, then the fraction, then simplify. Put the $t$ in only at the end.
+## Step 8. The practice set
+**Parametric equations differentiation** has two types. Here is one of each kind you will meet, thought aloud.
+
+**Type 1: find the formula, with an exponential.** $x=3t^2+4$, $y=5e^t$. *The bottom is $x$: $6t$. The 4 disappears. The top is $5e^t$, it stays the same.* $\frac{dy}{dx}=\frac{5e^t}{6t}$. Among the choices there will be the upside-down fraction, the answer without a bottom ($5e^t$, that is only $\frac{dy}{dt}$), and one that comes from the quotient rule on $\frac{y}{x}$. All three are different questions.
+
+**Type 1 with sines.** $x=-2\cos(5t)$, $y=7\sin(2t)$. *Cosine: minus sine, times 5. The minus in front makes it plus: $10\sin(5t)$. Sine: cosine, times 2: $14\cos(2t)$.* $\frac{dy}{dx}=\frac{7\cos(2t)}{5\sin(5t)}$. The angles $2t$ and $5t$ are different, so nothing else cancels. It is not a cotangent.
+
+**Type 2: a number, with a root.** $x=t^2+3t$, $y=\sqrt{4t+5}$ at $t=1$. *Bottom: $2t+3$, at 1 it is 5. Top: $\frac{4}{2\sqrt{4t+5}}=\frac{2}{\sqrt{4t+5}}$, at 1 it is $\frac23$.* Slope $\frac{2/3}{5}=\frac{2}{15}$. With numbers you may put $t$ in **after** differentiating top and bottom, before the division. Never before differentiating: then everything is a constant.
+
+**Type 2 with a minus in the angle.** $x=4\cos(-t)$, $y=3\sin(2t)$ at $t=\frac\pi3$. *$\cos(-t)=\cos t$, the minus is a decoy.* Bottom $-4\sin\frac\pi3=-2\sqrt3$. Top $6\cos\frac{2\pi}{3}=-3$. Slope $\frac{-3}{-2\sqrt3}=\frac{\sqrt3}{2}$. Without the trick you get the same: $-4\sin(-t)\cdot(-1)=4\sin(-t)=-4\sin t$.
+
+**One table for all slips:**
+
+| You see | What went wrong |
+| --- | --- |
+| an answer without a bottom | that is $\frac{dy}{dt}$ only |
+| the fraction upside down | $x$ on top. The $y$ of $\frac{dy}{dx}$ is on top |
+| a square in the bottom | quotient rule on $\frac yx$ |
+| the wrong sign | cosine gives a minus, sine doesn't |
+| a factor is missing | the inner derivative of $e^{2t}$, $\sin(3t)$, $\sqrt{4t+5}$ |
+
+?? $x=\cos(2t)$, $y=t^2+6t$. The formula, and the slope at $t=\frac\pi4$?
+=> $\frac{2t+6}{-2\sin(2t)}=-\frac{t+3}{\sin(2t)}$. At $\frac\pi4$: $-\left(\frac\pi4+3\right)\approx-3.79$
+
+## Step 9. Three more, done in full
+**A tangent line.** Find the tangent line to $x=t^2+t$, $y=t^3-2$ at $t=2$. You need a point and a slope, as always. Point: $(6,6)$. Slope: $\frac{3t^2}{2t+1}=\frac{12}{5}$. Line: $y-6=\frac{12}{5}(x-6)$. The slip here is to use $t=2$ as the $x$ of the point. The 2 is a time, not a place.
+
+**Only the point is given.** The same curve, tangent line at the point $(2,-1)$. First find the clock: $t^3-2=-1$ gives $t=1$. Test in $x$: $1+1=2$, it fits. Slope at $t=1$: $\frac33=1$. Line: $y+1=x-2$. If you had started with $x$: $t^2+t=2$ has two answers, $t=1$ and $t=-2$, and only one of them fits $y$. So start with the equation that has one answer, or test both.
+
+**Where is the slope a given number?** For $x=t^2$, $y=t^3-3t$, where is the slope $\frac94$? $\frac{3t^2-3}{2t}=\frac94$, so $12t^2-12=18t$, $2t^2-3t-2=0$, $(2t+1)(t-2)=0$. $t=2$ gives the point $(4,2)$, $t=-\frac12$ gives $\left(\frac14,\frac{11}{8}\right)$. Two places with parallel tangent lines.
+
+?? The tangent line to $x=2\cos t$, $y=5\sin t$ at $t=\frac\pi2$?
+=> Point $(0,5)$, slope $\frac{5\cos t}{-2\sin t}=0$. $y=5$.
+
+## Step 10. Questions that come up
+**Is $t$ always the time?** No. On a circle it is an angle. In the training of an AI model it is the step number. It only has to be one number that both equations use.
+
+**Can I choose any $t$ I like for the table?** If no limits are given, yes, also negative ones. If the task says $0\le t\le4$, the curve has a start and an end, and outside there is nothing.
+
+**Why does my answer still have a $t$? The question asks for $\frac{dy}{dx}$.** Because the place on the curve is given by $t$. If you know the $t$, you know the slope. You could replace $t$ by $x$ at the end, but nobody asks for it.
+
+**$\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$. Is the second derivative $\frac{d^2y/dt^2}{d^2x/dt^2}$?** No, and that is the most common mistake of the next lesson. Wait for it.
+
+**The slope is positive, but the point moves to the left. How?** Slope is about the line, not about the direction. Down-left along a rising line is still a rising line: $\frac{-3}{-1}=3$.
 
 ## Summary
 
@@ -120,43 +267,62 @@ A curve that crosses itself is not a function $y=f(x)$. For a curve with a clock
 | horizontal | $\frac{dy}{dt}=0$ |
 | vertical | $\frac{dx}{dt}=0$ |
 | lost without $t$ | time, direction, start and end |
+| falling ball | $x=x_0+v\,t$, $\ y=y_0-\frac12gt^2$ |
+| straight way $A$ to $B$ | start + $t\cdot$ step, $0\le t\le1$ |
 
 ## Check yourself
-
 1. $x=t-3$, $y=t^2$. The points for $t=0,1,2$? The curve without $t$?
 => $(-3,0),(-2,1),(-1,4)$. $y=(x+3)^2$
 
-2. $x=t^3+t$, $y=5t^2$. $\frac{dy}{dx}$?
+2. A stone rolls off a 45-meter cliff at $x=0$ with 8 meters per second to the right. The two equations (gravity 10)? When and where does it land?
+=> $x=8t$, $y=45-5t^2$. $t=3$ seconds, $x=24$ meters.
+
+3. The same stone: where is it after 2 seconds, and what is the slope of its path there?
+=> $(16,25)$. $\frac{-10t}{8}=-\frac{20}{8}=-2.5$
+
+4. $x=t^3+t$, $y=5t^2$. $\frac{dy}{dx}$?
 => $\frac{10t}{3t^2+1}$
 
-3. $x=4e^{t}$, $y=e^{3t}$. $\frac{dy}{dx}$, simplified?
+5. $x=4e^{t}$, $y=e^{3t}$. $\frac{dy}{dx}$, simplified?
 => $\frac{3e^{3t}}{4e^t}=\frac34e^{2t}$
+6. $x=6t^2$, $y=3\sin(4t)$. $\frac{dy}{dx}$?
+=> $\frac{12\cos(4t)}{12t}=\frac{\cos(4t)}{t}$
 
-4. $x=\sin t$, $y=\cos(2t)$. $\frac{dy}{dx}$ at $t=\frac\pi6$?
+7. $x=\sin t$, $y=\cos(2t)$. $\frac{dy}{dx}$ at $t=\frac\pi6$?
 => $\frac{-2\sin(2t)}{\cos t}=\frac{-2\cdot\frac{\sqrt3}{2}}{\frac{\sqrt3}{2}}=-2$
 
-5. $x=\ln t$, $y=t^2$. The slope at $t=3$?
+8. $x=\ln t$, $y=t^2$. The slope at $t=3$?
 => $2t:\frac1t=2t^2=18$
 
-6. The tangent line to $x=2t$, $y=4t-t^2$ at $t=3$?
+9. $x=t^2-5t$, $y=\sqrt{6t+4}$. The slope at $t=2$?
+=> Bottom $2t-5=-1$. Top $\frac{3}{\sqrt{6t+4}}=\frac34$. Slope $-\frac34$.
+
+10. The tangent line to $x=2t$, $y=4t-t^2$ at $t=3$?
 => Point $(6,3)$, slope $-1$: $y-3=-(x-6)$
 
-7. $x=3\cos t$, $y=3\sin t$. The slope at $t=\frac\pi3$?
+11. $x=3\cos t$, $y=3\sin t$. The slope at $t=\frac\pi3$?
 => $\frac{3\cos t}{-3\sin t}=-\frac{1}{\sqrt3}$
 
-8. In which direction does $x=\cos t$, $y=-\sin t$ run around the circle?
+12. In which direction does $x=\cos t$, $y=-\sin t$ run around the circle?
 => Clockwise: from $(1,0)$ first to $(0,-1)$
 
-9. $x=t^2-4t$, $y=t^3$. Where is the tangent vertical?
+13. $x=t^2-4t$, $y=t^3$. Where is the tangent vertical?
 => $2t-4=0$, $t=2$: $(-4,8)$
+14. $x=1+4\sin t$, $y=-2+4\cos t$. Which curve? Start and direction?
+=> The circle with the center $(1,-2)$ and the radius 4. Start at the top, $(1,2)$, then to the right: clockwise.
 
-10. Which equations describe the whole circle $x^2+y^2=1$ at least once for $0\le t\le2\pi$? Choose all. (a) $(\cos t,\sin t)$ (b) $(\sin t,\cos t)$ (c) $(\cos\frac t2,\sin\frac t2)$ (d) $(\cos3t,\sin3t)$
+15. At one moment $\frac{dy}{dx}=-3$ and $\frac{dy}{dt}=12$. $\frac{dx}{dt}$?
+=> $\frac{12}{-3}=-4$: it moves to the left.
+
+16. Which equations describe the whole circle $x^2+y^2=1$ at least once for $0\le t\le2\pi$? Choose all. (a) $(\cos t,\sin t)$ (b) $(\sin t,\cos t)$ (c) $(\cos\frac t2,\sin\frac t2)$ (d) $(\cos3t,\sin3t)$
 => (a), (b), (d). In (c) the angle only goes to $\pi$: half a circle.
 
-11. Find the mistake. “$x=t^2$, $y=t^5$: $\frac{dy}{dx}=5t^4$.”
+17. Find the mistake. “$x=t^2$, $y=t^5$: $\frac{dy}{dx}=5t^4$.”
 => That is $\frac{dy}{dt}$. Divide by $2t$: $\frac52t^3$.
+18. Find the mistake. “Tangent line to $x=t^2$, $y=4t$ at $t=3$: slope $\frac{4}{6}=\frac23$, so $y-12=\frac23(x-3)$.”
+=> The 3 is the time. The point is $(9,12)$: $y-12=\frac23(x-9)$.
 
-12. **Mixed review (unit 4, lesson 13).** The length of $y=2x-\frac{x^2}{4}$ from 0 to 8, only the integral?
+19. **Mixed review (unit 4, lesson 13).** The length of $y=2x-\frac{x^2}{4}$ from 0 to 8, only the integral?
 => $\int_0^8\sqrt{1+\left(2-\frac x2\right)^2}\,dx$. In lesson 3 you will write it with $t$.
 
 **Ready for the practice set?** The exercise is **Parametric equations differentiation**. If questions 2 to 5 went well, go ahead.

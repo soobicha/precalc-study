@@ -24,10 +24,63 @@ $$ f_{\text{avg}}=\frac{1}{b-a}\int_a^bf(x)\,dx
 => (b) $-\sin2$ and $\cos2$. Sine is odd, cosine is even.
 => (c) $-32e^{-t/4}+C$. Divide by $-\frac14$, that is, times $-4$.
 => (d) $5-(-2)=7$
+## Step 1. From an average of numbers to an average height
 
-## Step 1. The formula with signs
+You know how to average five numbers: add them, divide by five. Now take a curve. It has infinitely many heights. You can't add them one by one. So how do you average them?
 
-**Polynomial.** $3x^2-2x$ on $[1,3]$: warm-up (a) gives 18, width 2, average $9$.
+**First idea: take samples.** Measure the height at many places, add, and divide by how many there are. For $n$ places in $[a,b]$, each $\Delta x=\frac{b-a}{n}$ apart:
+
+$$ \frac{f(x_1)+f(x_2)+\ldots+f(x_n)}{n}=\frac{1}{b-a}\left(f(x_1)+f(x_2)+\ldots+f(x_n)\right)\Delta x
+
+(Because $\frac1n=\frac{\Delta x}{b-a}$.) On the right stands a Riemann sum. With more and more samples it becomes the integral. So the average of all heights is $\frac{1}{b-a}\int_a^bf(x)\,dx$.
+
+**Second idea: a rectangle.** Think of the area under the curve as sand between two glass walls at $a$ and $b$. Shake it until the top is flat. The sand has the same amount as before. Its height is now everywhere the same. This height is the average. So
+
+$$ f_{\text{avg}}\cdot(b-a)=\int_a^bf(x)\,dx
+
+Divide by the width, and you have the formula again. You never have to learn it by heart: **area divided by width is height.**
+
+@fig sand | Left: the area under a wavy curve from 0 to 6; right: the same area as a rectangle with the same width and the average height 3.
+
+**Test it with a line.** $f(x)=2x$ on $[1,5]$. The area is a trapezoid with the sides 2 and 10: $\frac{2+10}{2}\cdot4=24$. Average $\frac{24}{4}=6$. For a straight line the average is the height in the middle: $f(3)=6$. For a curve this is not true in general. That is why we need the integral.
+
+?? Four samples of a function are $3$, $5$, $4$, $8$. The average of the samples?
+=> $\frac{20}{4}=5$. It is an estimate for the average of the function.
+
+?? A function has the average 7 on $[2,8]$. What is its integral from 2 to 8?
+=> $7\cdot6=42$
+
+## Step 2. Calculate it: polynomials
+
+The recipe has three lines. Width. Integral. Divide.
+
+**Example 1.** $f(x)=3x^2-2x$ on $[1,3]$. Width $3-1=2$. Integral: warm-up (a) gives 18. Average $\frac{18}{2}=9$. Look at {mvt} again: the piece above the line on the right fills the missing piece on the left.
+
+**Example 2.** $f(x)=6x^2+5$ on $[-1,2]$. Width $2-(-1)=3$. Integral: $\left[2x^3+5x\right]_{-1}^2=(16+10)-(-2-5)=26+7=33$. Average $\frac{33}{3}=11$.
+
+Does 11 make sense? The function has the heights $f(-1)=11$, $f(0)=5$, $f(1)=11$, $f(2)=29$. So 11 lies between the lowest height 5 and the highest 29. This check takes five seconds: **the average must lie between the smallest and the largest value.**
+
+!! three wrong ways that look right. | The average of the two ends: $\frac{f(1)+f(3)}{2}=\frac{1+21}{2}=11$. The height in the middle: $f(2)=8$. The slope of the line between the ends: $\frac{21-1}{2}=10$. All three are different from 9. Only the integral sees all heights.
+
+!! don't forget the factor in front. | The integral 18 is the area. Many wrong choices are simply the area without $\frac{1}{b-a}$.
+
+**Four small ones in a table.** Always three columns: width, integral, average.
+
+| function | interval | width | integral | average |
+| --- | --- | --- | --- | --- |
+| $\sqrt x$ | $[0,9]$ | $9$ | $18$ | $2$ |
+| $x^2$ | $[-3,3]$ | $6$ | $18$ | $3$ |
+| $\frac1x$ | $[1,5]$ | $4$ | $\ln5\approx1.609$ | $\frac{\ln5}{4}\approx0.402$ |
+| $x^3$ | $[-2,2]$ | $4$ | $0$ | $0$ |
+
+Look at the first row. $\sqrt x$ goes from 0 to 3. The middle of 0 and 3 is $1.5$, but the average is 2: the root rises quickly at first and is high most of the time. A curve that bends downward has an average **above** the middle of its end values, a curve that bends upward one **below**. The second row: from 0 up to 9, and the average is only 3.
+
+@fig bend | Left the root of x on 0 to 9 with its average 2 above the middle 1.5. Right x² on 0 to 3 with its average 3 below the middle 4.5.
+
+?? The average of $4x^3$ on $[0,3]$?
+=> $\frac13\left[x^4\right]_0^3=\frac{81}{3}=27$
+
+## Step 3. Sine and cosine with signs
 
 **Cosine on** $[-2,5]$:
 
@@ -41,8 +94,18 @@ $$ \frac14\left[-\cos x\right]_{-5}^{-1}=\frac{-\cos1+\cos5}{4}=\frac{\cos5-\cos
 
 ?? The average of $\sin x$ on $[-3,1]$?
 => $\frac14\left(-\cos1+\cos3\right)$
+**Why does the question look so strange?** The practice set doesn't want decimals. It gives four choices with $\sin5$, $\sin2$, plus or minus, and 7 or 3 below. So two decisions are enough: the width, and the sign. Write down $F(b)-F(a)$ with all minus signs first. Then use
 
-## Step 2. The mean value theorem for integrals
+$$ \sin(-u)=-\sin u,\qquad\cos(-u)=\cos u
+
+**A picture for these two rules.** On the unit circle the angle $-u$ is the mirror image of $u$, down instead of up. The height changes its sign, so the sine does. How far to the right the point lies doesn't change, so the cosine stays.
+
+**Both ends negative.** The average of $\sin x$ on $[-7,-3]$. Width $-3-(-7)=4$. $\left[-\cos x\right]_{-7}^{-3}=-\cos(-3)+\cos(-7)=-\cos3+\cos7$. So $\frac{\cos7-\cos3}{4}$. As a number: $\frac{0.754+0.990}{4}\approx0.44$. The calculator must stand on radians.
+
+?? The average of $\cos x$ on $[-6,-2]$?
+=> Width 4. $\sin(-2)-\sin(-6)=-\sin2+\sin6$. So $\frac{\sin6-\sin2}{4}$.
+
+## Step 4. The mean value theorem for integrals
 
 **A continuous function reaches its average value somewhere.** It can't be always below its average, and not always above, so it must cross this height. In a formula: there is a $c$ in $[a,b]$ with
 
@@ -58,8 +121,28 @@ For $3x^2-2x$ on $[1,3]$: $3c^2-2c=9$, so $c=\frac{2+\sqrt{112}}{6}\approx2.10$.
 => $\frac93=3$, $c=\sqrt3\approx1.73$
 
 If the function jumps, the theorem can fail: a fee of 0 dollars in one half and 10 in the other half has the average 5, and it is never 5.
+**Where does the name come from?** In differential calculus there is a **mean value theorem** for slopes. If $F$ is continuous on $[a,b]$ and differentiable between, then somewhere the tangent has the average slope:
 
-## Step 3. Averages of parts
+$$ F'(c)=\frac{F(b)-F(a)}{b-a}
+
+Now call $f=F'$. The fundamental theorem says $F(b)-F(a)=\int_a^bf(x)\,dx$. Put it in:
+
+$$ f(c)=\frac{1}{b-a}\int_a^bf(x)\,dx
+
+This is the theorem for integrals. It is the same sentence twice. Once you say it about slopes of $F$: “at some moment the slope is the average slope.” Once about heights of $f$: “at some place the height is the average height.”
+
+**An example from the road.** You drive 150 km in 2 hours. Your average speed is 75 km per hour. Then at some moment the needle stood exactly at 75. If it had always been below, you would have come less far. If it had always been above, you would have come farther. To get from below to above it must pass 75.
+
+@fig sine | The sine arch from 0 to π with the horizontal line at the average height 2/π, which it meets at 0.69 and at 2.45.
+
+There can be more than one such $c$. The sine on $[0,\pi]$ has the average $\frac2\pi\approx0.637$. It reaches this height twice, at about $0.69$ and at $2.45$. The theorem only promises at least one.
+
+@anim ud4l1_two | **Watch it move: two theorems, one sentence.** | Left the curve F with its secant and a tangent of the same slope at c; right its derivative f with the average height, reached at the same c
+
+?? $f(x)=2x+1$ on $[0,4]$: the average and $c$?
+=> $\frac14\left[x^2+x\right]_0^4=5$. $2c+1=5$, $c=2$. For a straight line it is the middle.
+
+## Step 5. Averages of parts
 
 In the first 2 hours the average is 5, in the next 6 hours it is 9. The average over all 8 hours?
 
@@ -71,10 +154,11 @@ Not $7$. You may add **areas** (average times width), never averages alone.
 
 ?? The average of $f$ on $[0,10]$ is 6, on $[0,4]$ it is 3. The average on $[4,10]$?
 => Areas: $60-12=48$, width 6: $8$
-
 @fig parts | Left: two rectangles, 2 wide and 5 high, 6 wide and 9 high, with the common average 8. Right: a falling drug curve from 8 to 0.4 over 12 hours, its average 2.53, and the straight line between the ends, which lies above the curve.
 
-## Step 4. A drug level
+**Weighted averages.** $\frac{2\cdot5+6\cdot9}{8}$ can be written as $\frac28\cdot5+\frac68\cdot9$. Each part counts with its share of the time. In epidemiology you do this all the time: the rate of a whole population is the average of the rates in the age groups, weighted with the sizes of the groups. The simple average of the rates is right only if all groups have the same size.
+
+## Step 6. A drug level
 
 $C(t)=8e^{-t/4}$ (mg per liter, $t$ in hours). The average over the first 12 hours:
 
@@ -84,10 +168,110 @@ The level starts at 8 and ends at $0.40$. The middle of these two would be $4.2$
 
 ?? Why is the average of a falling exponential below the middle of start and end?
 => The curve is concave up, so it hangs below the straight line between the ends.
+**What doctors do with it.** The area under the curve, the AUC, tells how much of the drug the body has seen in total. The average level is AUC divided by the time. Two patients with the same highest level can have very different averages, if one of them breaks the drug down faster. In the blood of the slow one the area is larger.
 
-## Step 5. The practice set
+**With real data there is no formula.** You have a few blood samples, for example after 0, 2, 6 and 12 hours: $8$, $4.9$, $1.8$, $0.4$. Then you add trapezoids (unit 1): $\frac{8+4.9}{2}\cdot2+\frac{4.9+1.8}{2}\cdot4+\frac{1.8+0.4}{2}\cdot6=12.9+13.4+6.6=32.9$. Divided by 12: about $2.74$. That is a bit more than the true $2.53$. The curve is concave up, so the trapezoids lie above it.
 
-**Average value of a function** has two types: choose the right form with sine or cosine, and calculate a number for a polynomial. First write the width in front, then the brackets. If a point is asked, solve $f(c)=$ average and keep only the $c$ in the interval.
+?? The AUC of a drug over 24 hours is 60 (mg · h per liter). The average level?
+=> $\frac{60}{24}=2.5$ mg per liter
+
+## Step 7. Average of the function, or average change?
+
+These two are mixed up all the time. Both have $b-a$ below.
+
+| | What is averaged | Formula |
+| --- | --- | --- |
+| average **value** of $f$ | the heights | $\frac{1}{b-a}\int_a^bf(x)\,dx$ |
+| average **rate of change** of $f$ | the slopes | $\frac{f(b)-f(a)}{b-a}$ |
+
+Take $f(x)=x^2$ on $[0,3]$. Average value: $\frac13\cdot9=3$. Average rate of change: $\frac{9-0}{3}=3$. Here they happen to be the same number, and that is dangerous. On $[0,6]$ the average value is $\frac{72}{6}=12$, and the average rate of change is $\frac{36}{6}=6$.
+
+**The bridge between them:** the average rate of change of $f$ is the average value of $f'$. Because $\int_a^bf'=f(b)-f(a)$.
+
+!! read the noun. | “Average temperature”: average value of $T$, with an integral. “Average change of the temperature per hour”: two values and a division. Only the word after “average” decides.
+
+?? $T(t)$ is a temperature. Which formula gives the average temperature between $t=2$ and $t=10$?
+=> $\frac18\int_2^{10}T(t)\,dt$
+
+## Step 8. Six more, done in full
+
+**1. Which interval?** The average of $f(x)=x^2$ on $[0,b]$ is 12. Find $b$. $\frac1b\cdot\frac{b^3}{3}=\frac{b^2}{3}=12$, so $b=6$.
+
+**2. A root.** $f(x)=\sqrt x$ on $[1,4]$: $\frac13\left[\frac23x^{3/2}\right]_1^4=\frac13\cdot\frac23(8-1)=\frac{14}{9}\approx1.56$. Reached at $c=\left(\frac{14}{9}\right)^2\approx2.42$.
+
+**3. With $e$.** $f(x)=e^x$ on $[0,2]$: $\frac{e^2-1}{2}\approx3.19$. Reached where $e^c=3.19$, at $c=\ln3.19\approx1.16$. That is to the right of the middle, because the curve grows late.
+
+**4. Below the axis.** $f(x)=x^2-4$ on $[0,3]$: $\frac13\left[\frac{x^3}{3}-4x\right]_0^3=\frac13(9-12)=-1$. An average may be negative.
+
+**5. A substitution.** $f(x)=x\,e^{x^2}$ on $[0,2]$. The inside is $x^2$, its derivative $2x$. $\frac12\left[\frac12e^{x^2}\right]_0^2=\frac{e^4-1}{4}\approx13.4$.
+
+**6. A graph with straight pieces.** From 0 to 2 the graph rises from 0 to 6, from 2 to 5 it stays at 6, from 5 to 8 it falls to 0. Areas: triangle $\frac{2\cdot6}{2}=6$, rectangle $18$, triangle $\frac{3\cdot6}{2}=9$. Together 33. Average $\frac{33}{8}=4.125$.
+
+?? The average of $x^2-4$ on $[0,3]$ is $-1$. Where is it reached?
+=> $c^2-4=-1$, $c=\sqrt3\approx1.73$
+
+## Step 9. Two real examples, slowly
+
+**A day of temperatures.** On a spring day the temperature follows $T(t)=12+7\sin\left(\frac{\pi(t-9)}{12}\right)$ degrees, where $t$ is the hour from 0 to 24. The sine swings around 0, so the temperature swings around 12. It is lowest at 3 in the morning with 5 degrees and highest at 3 in the afternoon with 19 degrees.
+
+*The average over the whole day.* You could integrate. But look: 24 hours are exactly one full swing. Over a full swing the sine has as much area above as below, so its integral is 0. The average is 12 degrees. No calculation is needed.
+
+*The average from 9 in the morning to 9 in the evening.* That is half a swing, and all of it lies above 12. The average of one arch of the sine is $\frac2\pi\approx0.637$. So the average temperature is $12+7\cdot0.637\approx16.5$ degrees. In the other half of the day it is $12-4.5=7.5$ degrees. The average of $16.5$ and $7.5$ is 12 again. This is allowed here, because both halves are equally long.
+
+*What a newspaper does.* It often prints the middle of the highest and the lowest temperature, here $\frac{19+5}{2}=12$. For a smooth swing like this the two agree. On a day with a short hot hour at noon they don't: the short peak pulls the middle up, but it hardly changes the real average.
+
+**Waiting for a bus.** A bus comes every 20 minutes, exactly. You go to the stop without looking at the clock. How long do you wait on average? Let $x$ be the minutes since the last bus, between 0 and 20. Each value is equally likely. The wait is $20-x$. The average is $\frac{1}{20}\int_0^{20}(20-x)\,dx=\frac{1}{20}\left[20x-\frac{x^2}{2}\right]_0^{20}=\frac{400-200}{20}=10$ minutes. That is what you would have guessed.
+
+Now the buses come in an uneven way: gaps of 5 minutes and of 35 minutes, one after the other. The average gap is still 20. But you will more often arrive during a long gap, because it covers more time. In the short gap the average wait is $2.5$, in the long one $17.5$. Weighted with the lengths: $\frac{5\cdot2.5+35\cdot17.5}{40}=\frac{12.5+612.5}{40}=15.6$ minutes. More than half as long again, although the same number of buses comes per hour. The longer part counts more. That is Step 5 once more.
+
+!! average over what? | Every average has something it runs over: time, distance, people, data points. The same trip can have two average speeds, one over the time and one over the distance. Ask “per what?” before you calculate.
+
+@fig temp | The temperature curve over 24 hours swinging between 5 and 19 around the average 12, with the average 16.5 from hour 9 to hour 21.
+
+?? The temperature is 10 degrees for 6 hours, then 16 degrees for 2 hours. The average?
+=> $\frac{60+32}{8}=11.5$ degrees
+
+## Step 10. The two types, thought aloud
+
+**Type 1.** “What is the average value of $\cos x$ on $[-3,8]$?” The four choices are $\frac{\sin8+\sin3}{11}$, $\frac{\sin8-\sin3}{11}$, $\frac{\sin8+\sin3}{5}$ and $\frac{\sin8-\sin3}{5}$.
+
+First I look at the width: from $-3$ to 8 are 11. So the two with a 5 are out. Whoever chose 5 has calculated $8-3$ and lost the sign. Now the sign on top. The integral of the cosine is the sine: $\sin8-\sin(-3)$. The sine of $-3$ is minus the sine of 3. Minus minus is plus. The first choice is correct.
+
+**Type 2.** “What is the average value of $9x^2-6x+2$ on the interval $1\le x\le4$?” The interval is written as an inequality this time. That means the same. The width is 3. An antiderivative is $3x^3-3x^2+2x$. At 4: $192-48+8=152$. At 1: $3-3+2=2$. The difference is 150. Divided by 3: 50.
+
+I check whether 50 is possible. At $x=1$ the function has the value 5, at $x=4$ it has $144-24+2=122$. 50 lies between. And it should be below the middle of 5 and 122, which is $63.5$, because the curve is concave up. It is.
+
+?? The average of $\cos x$ on $[-1,5]$?
+=> $\frac{\sin5+\sin1}{6}$
+
+?? The average of $8x^3-2$ on $[0,2]$?
+=> $\frac12\left[2x^4-2x\right]_0^2=\frac{32-4}{2}=14$
+
+**An average for things that swing.** The voltage in a socket is a sine wave. Its average over a full wave is 0. Is there no electricity then? The heat of a lamp depends on the **square** of the voltage, and that never cancels. So one squares, takes the average, and then the root: the **root mean square**.
+
+For $f(x)=\sin x$ on $[0,2\pi]$: $\frac{1}{2\pi}\int_0^{2\pi}\sin^2x\,dx=\frac{\pi}{2\pi}=\frac12$. The root is $\frac{1}{\sqrt2}\approx0.707$. A top value of 170 volts gives $170\cdot0.707\approx120$ volts. That's the 120 on the label.
+
+| average on $[0,2\pi]$ of | value |
+| --- | --- |
+| $\sin x$ | $0$ |
+| $\lvert\sin x\rvert$ | $\frac2\pi\approx0.637$ |
+| $\sin^2x$, then the root | $\frac1{\sqrt2}\approx0.707$ |
+
+The standard deviation in statistics and the RMSE of a model are made in the same way.
+
+## Step 11. Questions that come up
+
+**“Do I need the absolute value if the curve goes below the axis?”** No. The average value uses the integral with its signs. Heights below 0 are negative numbers and pull the average down.
+
+**“Must the function be continuous?”** For the formula it is enough that the integral exists. For the promise “the average is reached” it must be continuous.
+
+**“The function is symmetric. Can I save work?”** Yes. For an even function on $[-a,a]$ the average is the same as on $[0,a]$. For an odd function on $[-a,a]$ the average is 0.
+
+**“Is the average of a square the square of the average?”** No. On $[0,1]$ the average of $x$ is $\frac12$, the average of $x^2$ is $\frac13$, not $\frac14$. The difference, $\frac{1}{12}$, is the variance of a number chosen by chance between 0 and 1.
+
+## Step 12. The practice set
+
+**Average value of a function** has two types. **Choose the right form** with sine or cosine (Step 3): width and signs. **Calculate a number** for a polynomial (Step 2). First write the width in front, then the brackets.
 
 ## Summary
 
@@ -97,6 +281,7 @@ The level starts at 8 and ends at $0.40$. The middle of these two would be $4.2$
 | where it is reached | solve $f(c)=f_{\text{avg}}$, $c$ in $[a,b]$ |
 | two parts | add areas, divide by the whole width |
 | average rate of change | something else: $\frac{f(b)-f(a)}{b-a}$ |
+| check | the average lies between the smallest and the largest value |
 
 ## Check yourself
 
@@ -106,34 +291,46 @@ The level starts at 8 and ends at $0.40$. The middle of these two would be $4.2$
 2. The average of $\cos x$ on $[-4,1]$?
 => $\frac{\sin1+\sin4}{5}$
 
-3. The average of $\sin x$ on $[0,\pi]$?
+3. The average of $\sin x$ on $[-8,-2]$?
+=> $\frac{\cos8-\cos2}{6}$
+
+4. The average of $\sin x$ on $[0,\pi]$?
 => $\frac2\pi\approx0.64$
 
-4. The average of $\sqrt x$ on $[0,9]$, and where is it reached?
+5. The average of $\sqrt x$ on $[0,9]$, and where is it reached?
 => $\frac{18}{9}=2$, at $c=4$
 
-5. The average of $\frac1x$ on $[1,e^2]$?
+6. The average of $\frac1x$ on $[1,e^2]$?
 => $\frac{2}{e^2-1}\approx0.313$
 
-6. For which $b$ is the average of $2x$ on $[0,b]$ equal to 7?
+7. For which $b$ is the average of $2x$ on $[0,b]$ equal to 7?
 => $\frac{b^2}{b}=b=7$
 
-7. Average 4 on $[0,3]$, average 10 on $[3,5]$. Average on $[0,5]$?
+8. Average 4 on $[0,3]$, average 10 on $[3,5]$. Average on $[0,5]$?
 => $\frac{12+20}{5}=6.4$
 
-8. The average of $f'$ on $[2,6]$ if $f(2)=1$ and $f(6)=13$?
+9. The average of $f'$ on $[2,6]$ if $f(2)=1$ and $f(6)=13$?
 => $\frac{12}{4}=3$. The average of the slope is the average rate of change of $f$.
 
-9. $C(t)=20e^{-t/5}$. The average over the first 10 hours?
+10. $C(t)=20e^{-t/5}$. The average over the first 10 hours?
 => $\frac{100(1-e^{-2})}{10}\approx8.65$
 
-10. What is true for a continuous $f$ on $[a,b]$? Choose all. (a) The average lies between the smallest and the largest value. (b) $f$ reaches its average. (c) It reaches it in the middle of the interval. (d) If the integral is 0, the average is 0.
+11. $f(x)=x^3$ on $[-2,2]$. The average, without calculating?
+=> 0. The function is odd.
+
+12. A car drives 90 km in 1.5 hours. Which speed did it have at some moment for certain?
+=> 60 km per hour
+
+13. What is true for a continuous $f$ on $[a,b]$? Choose all. (a) The average lies between the smallest and the largest value. (b) $f$ reaches its average. (c) It reaches it in the middle of the interval. (d) If the integral is 0, the average is 0.
 => (a), (b), (d)
 
-11. Find the mistake. “The average of $x^2$ on $[-1,3]$ is $\frac12\int_{-1}^3x^2\,dx$.”
+14. Find the mistake. “The average of $x^2$ on $[-1,3]$ is $\frac12\int_{-1}^3x^2\,dx$.”
 => The width is $3-(-1)=4$.
 
-12. **Mixed review (unit 3, lesson 8).** 100 mg, half-life 4 hours. How much after 12 hours?
+15. Find the mistake. “The average value of $x^2$ on $[1,5]$ is $\frac{25-1}{4}=6$.”
+=> That is the average rate of change. The average value is $\frac14\cdot\frac{124}{3}=\frac{31}{3}$.
+
+16. **Mixed review (unit 3, lesson 8).** 100 mg, half-life 4 hours. How much after 12 hours?
 => $100\cdot\frac18=12.5$ mg
 
 **Ready for the practice set?** The exercise is **Average value of a function**. If questions 1 to 3 went well, go ahead.

@@ -1,13 +1,13 @@
 Calculus 3, unit 3, lesson 1 from scratch: tangent planes and local linearization
-In Calculus 1 you replaced a curve near a point by its tangent line. Now the graph is a surface, and the line becomes a plane.
+In Calculus 1 you replaced a curve near a point by its tangent line. Now the graph is a surface, and the line becomes a plane. The plane is much simpler than the surface, and close to the point you can hardly tell them apart.
 
-The one idea behind the whole lesson: **near a point, replace the surface by the flat plane that touches it there: $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$. It is easy to compute with, and close to the point it is almost right.**
+The one idea behind the whole lesson: **near a point, replace the function by the simplest function with the same value and the same slopes there: $L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$. Its graph is the tangent plane.**
 
-**Where you will use this.** Gradient descent trusts this plane for one small step, then makes a new one. Every method that trains a neural network does this. And the plane being level is the test for a maximum or minimum in lesson 3.3.
+**Where you will use this.** Gradient descent trusts this plane for one small step, then makes a new one. Every method that trains a neural network does this, millions of times. Engineers say “just linearize it” when a formula is too complicated. And a level tangent plane is the sign of a possible maximum or minimum in lesson 3.3.
 
-**A good place to stop.** After Step 4. Steps 5 and 6 are a second kind of question and the use for estimates.
+**A good place to stop.** Steps 1 to 6 are the tangent plane of a graph. Steps 7 to 9 are level planes and surfaces like a sphere. Steps 10 to 12 are the same formula as a tool for estimates.
 
-@fig plane | A curved surface and a flat plane that touches it at one point. Two lines in the plane show the slope in the x-direction and the slope in the y-direction.
+@fig plane | A round hill and a flat plane that touches it at one point. Two lines in the plane show the slope in the x-direction and the slope in the y-direction.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
@@ -22,136 +22,328 @@ The one idea behind the whole lesson: **near a point, replace the surface by the
 => All four answers, with the place to look if one was hard:
 => (a) $y=9+6(x-3)$. See Calculus 1, 4.6.
 => (b) $2xy=4$ and $x^2=1$. See lesson 2.1.
-=> (c) The slope if you walk in the $x$-direction, with $y=b$ fixed. See lesson 2.1.
+=> (c) The slope if you walk in the $x$-direction and keep $y=b$. See lesson 2.1.
 => (d) $(2,4,4)$. See lesson 2.2.
 
-## Step 1. A plane has two slopes
+## Step 1. Background: the tangent line, once more
 
-Take the function $L(x,y)=3+2x-y$. Its graph is a flat plane.
+Look at the formula from warm-up (a) again: $y=9+6(x-3)$. It has three numbers. 3 is the place. 9 is the height there. 6 is the slope there.
 
-- Walk in the $x$-direction: the height changes by 2 per step, everywhere.
-- Walk in the $y$-direction: it changes by $-1$ per step, everywhere.
+$$ y=f(a)+f'(a)\,(x-a)
 
-So a plane is fixed by three numbers: one point on it and two slopes. The handy way to write it uses the point directly:
+Two things make this line special. It has **the same height** as the curve at $a$, and **the same slope**. That is all. Close to $a$ it is a very good stand-in for the curve: at $x=3.1$ the line gives 9.6, and the curve $3.1^2=9.61$.
+
+On a surface there is not one slope. You can walk in many directions, and each has its own. So a line isn't enough. You need something flat with two directions: a plane.
+
+What does “touch” mean here? Often you hear that the plane meets the surface in only one point. That is not a good definition. A tangent plane may cut the surface somewhere else, and in Step 7 you see one that cuts it right at the point. Use this instead: **same height and same slopes at the point.**
+
+?? The line $y=9+6(x-3)$ again. How far is it from the curve at $x=4$? Compare with $x=3.1$.
+=> The line gives 15, the curve 16. The error is 1. At 3.1 it was 0.01. Ten times closer, a hundred times better.
+
+## Step 2. Which functions have a flat graph?
+
+Take $L(x,y)=3+2x-y$ and write down some values:
+
+| | $x=0$ | $x=1$ | $x=2$ | $x=3$ |
+| --- | --- | --- | --- | --- |
+| $y=0$ | 3 | 5 | 7 | 9 |
+| $y=1$ | 2 | 4 | 6 | 8 |
+| $y=2$ | 1 | 3 | 5 | 7 |
+
+Each step to the right adds 2, in **every** row. Each step down in the table (y grows by 1) takes away 1, in **every** column. So the slopes are the same everywhere: $L_x=2$ and $L_y=-1$, both constants. That is what a flat graph means. If you cut it with a wall, you always get a straight line. Cut it with the walls $y=0$, $y=1$, $y=2$, and all these lines have the slope 2. They are parallel.
+
+@fig flat | The plane 3 + 2x − y. Three red lines for y = 0, 1, 2 run parallel, three green lines for x = 0, 1, 2 too.
+
+It also works the other way around. If $L_x$ is always 2, then $L$ must be $2x$ plus something without $x$. If $L_y$ is always $-1$, that something is $-y$ plus a number. So a function with constant slopes always looks like this:
+
+$$ L(x,y)=Ax+By+\text{a number}
+
+Such a function is called **linear**. Each variable is only multiplied by a number. No squares, no roots, no products like $xy$. (In lesson 2.13 “linear” was stricter: the origin had to stay where it is. With the extra number the exact word is **affine**. Most people say linear, and so does this lesson.)
+
+?? Which of these have a flat graph? (a) $4x-7y$. (b) $xy+1$. (c) $5$. (d) $x+\sqrt y$.
+=> (a) and (c). In (b) the slope by $x$ is $y$, which changes. In (d) there is a root. (c) is a level plane with both slopes 0.
+
+## Step 3. A plane through a point you choose
+
+Now you want a plane through the point $(2,\,-1,\,5)$ with the slopes $-3$ and 4. You could write $-3x+4y+c$ and solve for $c$: put in the point, $-6-4+c=5$, so $c=15$. That works, but there is a handier way:
+
+$$ L(x,y)=5-3\,(x-2)+4\,(y+1)
+
+Put in $x=2$ and $y=-1$. Both parentheses are 0, and only the 5 is left. So the height at this place is right, without any work. And the slopes are $-3$ and 4, because the numbers inside the parentheses are only constants. In general:
 
 $$ L(x,y)=c+A\,(x-a)+B\,(y-b)
 
-Put in $x=a$, $y=b$: both parentheses are 0, and $L=c$. So this plane goes through the point $(a,b,c)$, with slope $A$ in the $x$-direction and $B$ in the $y$-direction.
+goes through the point $(a,b,c)$ with the slopes $A$ and $B$. These are five numbers. Three say **where** the plane is held, two say **how it is tilted**.
 
-**Example.** Through $(1,-2,3)$ with slopes 2 and 1: $L=3+2(x-1)+(y+2)$.
+Think of $A$ and $B$ as two knobs. There are infinitely many planes through the point $(2,-1,5)$. Turn the knobs, and you get every one of them (except the vertical ones, which are not graphs).
 
-!! Leave the parentheses alone. | $3+2(x-1)+(y+2)$ shows the point and both slopes at a glance. If you expand it, you lose them.
+@anim um3l1_knobs | **Watch it move: two knobs tilt the plane.** | A plane is held at one point. First the slope A in the x-direction changes from 0 to 1 and to −1. Then the slope B in the y-direction changes. The point never moves
 
-?? $L=5-4(x-2)+7(y+1)$. Which point does the plane go through, and which slopes does it have?
-=> Through $(2,-1,5)$. Slopes $-4$ and $7$.
+!! Leave the parentheses alone. | $5-3(x-2)+4(y+1)$ shows the point and both slopes at a glance. If you expand it to $15-3x+4y$, it is still the same plane, but you no longer see the point.
 
-## Step 2. The tangent plane
+?? $L=5-4(x-2)+7(y+1)$. Which point does the plane go through, and which slopes does it have? Which height does it have above $(3,0)$?
+=> Through $(2,-1,5)$, with the slopes $-4$ and 7. Above $(3,0)$: $5-4+7=8$.
 
-It should touch the graph of $f$ at $(a,b)$. So it needs the same height and the same two slopes as the graph there:
+## Step 4. The tangent plane
 
-$$ L(x,y)=f(a,b)+f_x(a,b)\,(x-a)+f_y(a,b)\,(y-b)
+Now take a surface, the hill $f(x,y)=5-x^2-\frac12y^2$, and the place $(1,-1)$. You are looking for the plane that touches the hill there.
 
-It is the tangent line formula $f(a)+f'(a)(x-a)$ with one more term.
+You may choose only the place, two numbers. The third number, the height, is forced on you, because the point must lie on the graph: $f(1,-1)=5-1-\frac12=3.5$. And the two knobs are no longer free. They must have the **same slopes as the hill** at this place:
 
-@anim um3l1_fit | **Watch it move: height first, then two slopes.** | A level plane moves up to the height of the point. Then it tilts in the x-direction until the slope fits, then in the y-direction. Now it is the tangent plane
+$$ f_x=-2x=-2\qquad\qquad f_y=-y=1
 
-**Example.** $f=x^2y-y$ at $(2,3)$.
+Put the five numbers into the formula from Step 3:
 
-1. Height: $f(2,3)=12-3=9$.
-2. Slopes: $f_x=2xy=12$, $f_y=x^2-1=3$.
-3. Plane: $z=9+12(x-2)+3(y-3)$.
+$$ T(x,y)=3.5-2\,(x-1)+1\,(y+1)
 
-!! The slopes are **numbers**. | $z=9+2xy(x-2)+\dots$ is not a plane. Plug the point into the partial derivatives before you write the formula.
+@anim um3l1_fit | **Watch it move: height first, then two slopes.** | A level plane moves up to the height of the point on the hill. Then it tilts in the x-direction until the slope fits, then in the y-direction. Now it is the tangent plane
 
-?? $f=x^2+y^3$ at $(1,2)$. Find the tangent plane.
-=> $f=9$, $f_x=2$, $f_y=3y^2=12$. $z=9+2(x-1)+12(y-2)$.
+In general:
 
-## Step 3. One example with signs
+$$ T(x,y)=f(a,b)+f_x(a,b)\,(x-a)+f_y(a,b)\,(y-b)
 
-$f=\sin x\cos y$ at $\left(\frac\pi2,\,\pi\right)$.
+| Number | In the example | What it says |
+| --- | --- | --- |
+| $a$, $b$ | $1$, $-1$ | the place in the input plane |
+| $f(a,b)$ | $3.5$ | the height, so that the plane goes through the point |
+| $f_x(a,b)$ | $-2$ | the slope if you walk in the $x$-direction |
+| $f_y(a,b)$ | $1$ | the slope if you walk in the $y$-direction |
 
-$f=1\cdot(-1)=-1$. $f_x=\cos x\cos y=0$. $f_y=-\sin x\sin y=0$.
+It is the tangent line formula with one more term. You can see both tangent lines in it. Cut the hill with the wall $y=-1$. You get the curve $4.5-x^2$ and its tangent line with the slope $-2$. Cut it with the wall $x=1$. You get $4-\frac12y^2$ and its tangent line with the slope 1. The plane contains both lines.
 
-So $z=-1$: a level plane. Whenever both slopes are 0, the tangent plane is level. There may be a peak, a valley or a saddle (lesson 3.3).
+@fig slices | Two cuts through the hill. Left the curve 4.5 − x² with the tangent line of slope −2 at x = 1. Right the curve 4 − ½y² with the tangent line of slope 1 at y = −1. Both touch at the height 3.5.
 
-?? $f=e^{xy}$ at $(0,4)$. Find the tangent plane.
-=> $f=1$, $f_x=ye^{xy}=4$, $f_y=xe^{xy}=0$. $z=1+4x$.
+Are two directions enough? What about a walk to the northeast? For smooth functions the slope in every direction comes from these two numbers. That was the gradient in lesson 2.2. Test it: the direction northeast is $\vec u=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$. The slope of the hill is $\nabla f\cdot\vec u=(-2,1)\cdot\vec u=-\frac1{\sqrt2}\approx-0.71$. On the plane one step in $x$ and one step in $y$ change the height by $-2+1=-1$, over a distance of $\sqrt2$. That is again $-0.71$. So if the plane fits in two directions, it fits in all.
 
-## Step 4. Local linearization
+?? The same hill at $(0,2)$. Find the tangent plane.
+=> $f=5-0-2=3$. $f_x=0$, $f_y=-2$. So $T=3-2(y-2)$. In the $x$-direction the plane is level.
 
-The same formula, seen without the graph, is called the **local linearization**. It works for any number of inputs. With vectors it is short:
+## Step 5. The recipe, with four more examples
 
-$$ L(\vec x)=f(\vec a)+\nabla f(\vec a)\cdot(\vec x-\vec a)
+1. **Height:** put the place into $f$.
+2. **Slopes:** find both partial derivatives as formulas.
+3. **Numbers:** put the place into both of them.
+4. **Plane:** height plus slope times $(x-a)$ plus slope times $(y-b)$.
+5. **Check:** put the place into your plane. You must get the height.
 
-In words: old value, plus gradient dot step. The step $\vec x-\vec a$ says how far you went in each direction.
+**A polynomial.** $f=x^2y-y$ at $(2,3)$. Height: $12-3=9$. Slopes: $f_x=2xy$ and $f_y=x^2-1$. Numbers: 12 and 3. Plane: $z=9+12(x-2)+3(y-3)$.
 
-**Example with three inputs.** $f=x\,y\,z^2$ at $(2,3,1)$. $f=6$. $\nabla f=(yz^2,\,xz^2,\,2xyz)=(3,2,12)$. So
+**With an angle.** $f=x\sin y$ at $\left(2,\frac\pi6\right)$. Height: $2\cdot\frac12=1$. Slopes: $\sin y=\frac12$ and $x\cos y=2\cdot\frac{\sqrt3}2=\sqrt3$. Plane: $z=1+\frac12(x-2)+\sqrt3\left(y-\frac\pi6\right)$. Leave roots and $\pi$ as they are.
 
-$L=6+3(x-2)+2(y-3)+12(z-1)$.
+**A quotient.** $f=\dfrac xy$ at $(6,2)$. Height: 3. Slopes: $\frac1y=\frac12$ and $-\frac x{y^2}=-\frac32$. Plane: $z=3+\frac12(x-6)-\frac32(y-2)$.
 
-There is no picture for it anymore. The formula doesn't care.
+**With an exponential function.** $f=e^{x-2y}$ at $(2,1)$. Height: $e^0=1$. Slopes: $e^{x-2y}=1$ and $-2e^{x-2y}=-2$. Plane: $z=1+(x-2)-2(y-1)$.
 
-@fig zoom | The same surface and its tangent plane three times, each time closer. In the last picture you can't tell them apart.
+!! The slopes are **numbers**. | $z=9+2xy(x-2)+\dots$ is not a plane, because the slope still changes from place to place. Plug in the place before you write the formula.
 
-?? The loss of a network is 0.80 now. The gradient for two weights is $(2,-5)$. You change the weights by $(-0.01,\,0.02)$. What does the linearization predict?
-=> $0.80+2\cdot(-0.01)+(-5)\cdot0.02=0.80-0.02-0.10=0.68$.
+@anim um3l1_walk | **Watch it move: the plane travels over the hill.** | The point walks over the hill, and the tangent plane goes with it. Its height and its two slopes are shown as numbers. At the top both slopes are 0
 
-## Step 5. Surfaces given by an equation
+?? $f=x^2+y^3$ at $(1,2)$. Find the tangent plane and check it.
+=> $f=9$, $f_x=2x=2$, $f_y=3y^2=12$. $z=9+2(x-1)+12(y-2)$. At $(1,2)$ this gives 9.
 
-A sphere $x^2+y^2+z^2=9$ is not a graph $z=f(x,y)$. In the practice set such surfaces are called **implicit**. There is a neat way: call the left side $F(x,y,z)$. The surface is a **level surface** of $F$, and the gradient is perpendicular to it.
+## Step 6. The practice set, first half: $z=\dots$
 
-A plane through $(a,b,c)$ with the perpendicular arrow $(A,B,C)$ is $A(x-a)+B(y-b)+C(z-c)=0$. So the tangent plane is
+**Finding tangent planes** has two kinds of surfaces. When it says $z=\dots$, the surface is a graph. KA calls this **explicit**. You use the recipe. There are two kinds of questions.
 
-$$ F_x\,(x-a)+F_y\,(y-b)+F_z\,(z-c)=0
+**Fill in the blanks.** The plane is almost finished, some numbers are missing. **Example.** $z=x^3y-2x$ at $(1,4)$:
+
+$$ z=\_\_\_+10\,(x-1)+\_\_\_\,(y-\_\_\_)
+
+The first blank is the height: $4-2=2$. The second is $f_y=x^3=1$. The third is the $y$ of the place, 4. The 10 is a gift for checking: $f_x=3x^2y-2=12-2=10$. ✓
+
+**Multiple choice.** You don't need everything. Look first at the parentheses. At the place $(-2,3)$ they must be $(x+2)$ and $(y-3)$. Often this alone removes half of the answers. Then compute the height. Then one slope.
+
+**Example.** $z=y^2-xy$ at $(-2,3)$. Which one is it?
+
+- $z=15-3(x+2)+8(y-3)$
+- $z=15-3(x-2)+8(y+3)$
+- $z=3-3(x+2)+4(y-3)$
+
+The second one has the wrong signs in the parentheses. The height is $9+6=15$, so the third is wrong. It must be the first one. Check a slope: $f_y=2y-x=6+2=8$. ✓
+
+**One more, with $e$.** $z=x\,e^{y}+y$ at $(2,0)$. The height is $2\cdot1+0=2$. $f_x=e^y=1$. $f_y=x\,e^y+1=3$. So $z=2+(x-2)+3y$. The place has $y=0$, so $(y-0)$ is just $y$. Don't be surprised if a parenthesis seems to be missing.
+
+?? $z=\cos(xy)$ at $\left(1,\frac\pi2\right)$. Fill in: $z=\_\_\_-\frac\pi2(x-1)-\_\_\_\left(y-\frac\pi2\right)$.
+=> The height is $\cos\frac\pi2=0$. $f_y=-x\sin(xy)=-1$, so the second blank is 1.
+
+## Step 7. When the plane is level
+
+If both slopes are 0, the formula has only the height left: $z=f(a,b)$. The tangent plane is **level**, like a table.
+
+Take $f=x^2-y^2+1$ at $(0,0)$. $f=1$, $f_x=2x=0$, $f_y=-2y=0$. The plane is $z=1$. Now look at the surface. In the $x$-direction it goes up from here, so it lies above the plane. In the $y$-direction it goes down, so it lies below. The tangent plane cuts through the surface, right at the point. It is still the tangent plane, because height and slopes are the same.
+
+@fig level | Three surfaces with a level tangent plane. At a peak the surface lies under the plane, in a valley above it, at a saddle on both sides.
+
+So a level tangent plane can mean three things: a peak, a valley, or a saddle. Lesson 3.3 is about telling them apart.
+
+?? Where does the hill $5-x^2-\frac12y^2$ have a level tangent plane? What is its equation?
+=> $-2x=0$ and $-y=0$, so at $(0,0)$. The plane is $z=5$.
+
+## Step 8. Surfaces given by an equation
+
+A sphere with the radius 3 has the equation $x^2+y^2+z^2=9$. It is not a graph $z=f(x,y)$, because above many places there are two points. KA calls such surfaces **implicit**. You could solve for $z$, but there is a much nicer way.
+
+Call the left side $F(x,y,z)$. On the sphere $F$ has everywhere the same value, 9. So the sphere is a **level surface** of $F$, just like a contour line, one dimension higher. In lesson 2.2 you learned that the gradient is perpendicular to the contour lines. The same is true here: **the gradient $\nabla F$ is perpendicular to the surface.** The reason is also the same. If you walk along the surface, $F$ doesn't change, so the slope of $F$ in this direction is 0. The slope is $\nabla F\cdot\vec u$, and a dot product is 0 for perpendicular arrows.
 
 @fig sphere | A sphere with the tangent plane at one point. The gradient sticks out of the sphere, perpendicular to the plane.
 
-**Example.** The sphere $x^2+y^2+z^2=9$ at $(1,2,2)$. $\nabla F=(2,4,4)$. Plane: $2(x-1)+4(y-2)+4(z-2)=0$.
+Now you need the plane through a point with a given perpendicular arrow $(A,B,C)$. Take any point $(x,y,z)$ of the plane. The step from $(a,b,c)$ to it lies in the plane, so it is perpendicular to the arrow, and the dot product is 0:
 
-You may divide by 2: $(x-1)+2(y-2)+2(z-2)=0$ is the same plane. If the practice set gives one number, it fixes the scale: match the others to it.
+$$ A\,(x-a)+B\,(y-b)+C\,(z-c)=0
 
-| the surface is given as | formula |
-| --- | --- |
-| $z=f(x,y)$ (explicit) | $z=f+f_x(x-a)+f_y(y-b)$ |
-| $F(x,y,z)=c$ (implicit) | $F_x(x-a)+F_y(y-b)+F_z(z-c)=0$ |
+With the gradient as the arrow this is the tangent plane:
 
-!! Signs in the parentheses. | At the point $(-3,\,\pi,\,3)$ the plane contains $(x+3)$, $(y-\pi)$, $(z-3)$. In multiple choice, this alone removes half of the answers.
+$$ F_x\,(x-a)+F_y\,(y-b)+F_z\,(z-c)=0
+
+**Example.** The sphere at $(1,2,2)$. First check that the point is on it: $1+4+4=9$. ✓ $\nabla F=(2x,2y,2z)=(2,4,4)$. The plane is $2(x-1)+4(y-2)+4(z-2)=0$.
+
+**Do both ways agree?** Solve the sphere for the upper half: $z=\sqrt{9-x^2-y^2}$. Its slopes at $(1,2)$ are $-\frac xz=-\frac12$ and $-\frac yz=-1$. So the recipe gives $z=2-\frac12(x-1)-(y-2)$. Bring everything to one side and multiply by 4: $\;2(x-1)+4(y-2)+4(z-2)=0$. The same plane.
+
+**A surface that you can't solve for $z$.** $z^3+xz+y=4$ at $(2,1,1)$. Check: $1+2+1=4$. ✓ Nobody wants to solve this for $z$. With the gradient it takes one line: $\nabla F=(z,\;1,\;3z^2+x)=(1,1,5)$, so the plane is $(x-2)+(y-1)+5(z-1)=0$. You can even read off the slopes of the surface from it. Solve the **plane** for $z$: $\;z=1-\frac15(x-2)-\frac15(y-1)$. Both slopes are $-\frac15$.
+
+And a graph is a special case. Write $z=f(x,y)$ as $f(x,y)-z=0$. Then $F_z=-1$, and the formula says $f_x(x-a)+f_y(y-b)-(z-c)=0$. That is the formula from Step 4.
+
+**A third way, from lesson 2.7.** There a surface had two tangent arrows, and their cross product was the perpendicular arrow. On a graph the two arrows are easy: one step in $x$ raises the height by $f_x$, one step in $y$ by $f_y$. For the hill at $(1,-1)$ these are $(1,0,-2)$ and $(0,1,1)$. Their cross product:
+
+$$ (1,0,-2)\times(0,1,1)=\left(0\cdot1-(-2)\cdot1,\;(-2)\cdot0-1\cdot1,\;1\cdot1-0\cdot0\right)=(2,-1,1)
+
+So the plane is $2(x-1)-(y+1)+(z-3.5)=0$. Solve for $z$, and you have $3.5-2(x-1)+(y+1)$ again. Three ways, one plane.
 
 ?? Find the tangent plane of $x^2+3y^2-z=0$ at $(1,1,4)$.
 => $\nabla F=(2x,\,6y,\,-1)=(2,6,-1)$. $2(x-1)+6(y-1)-(z-4)=0$.
 
-## Step 6. Estimate without a calculator
+## Step 9. The practice set, second half: an equation
 
-**Problem.** Estimate $\sqrt{4.02+\sqrt{24.9}}$. Use $f(x,y)=\sqrt{x+\sqrt y}$ and the easy point $(4,25)$.
+| The surface is given as | Formula for the plane |
+| --- | --- |
+| $z=f(x,y)$, explicit | $z=f+f_x(x-a)+f_y(y-b)$ |
+| $F(x,y,z)=\text{number}$, implicit | $F_x(x-a)+F_y(y-b)+F_z(z-c)=0$ |
 
-1. $f(4,25)=\sqrt{4+5}=3$.
-2. $f_x=\dfrac1{2\sqrt{x+\sqrt y}}=\dfrac16$. $f_y=\dfrac1{2\sqrt{x+\sqrt y}}\cdot\dfrac1{2\sqrt y}=\dfrac16\cdot\dfrac1{10}=\dfrac1{60}$.
-3. Steps: $0.02$ and $-0.1$. $L=3+\dfrac{0.02}6-\dfrac{0.1}{60}\approx3.00167$.
+**The number on the right doesn't matter.** It is a constant, so its derivatives are 0. You need it only to check that the point lies on the surface.
 
-The calculator says $3.00167$ too.
+**Fill in the blanks.** You may multiply the whole equation by a number, and it is still the same plane. So the practice set gives you one coefficient, which fixes the scale. **Example.** $2x^2+y^2-z^2=8$ at $(2,1,1)$: $\;4(x-2)+\_\_\_(y-1)+\_\_\_(z-1)=0$.
 
-The estimate is good because the steps are small. With large steps the surface bends away from the plane. What you can do then is in lesson 3.2.
+$\nabla F=(4x,\,2y,\,-2z)=(8,2,-2)$. The given number is 4, half of 8. So halve the others as well: $1$ and $-1$.
 
-?? Use the tangent plane of Step 2, $9+12(x-2)+3(y-3)$, to estimate $f(2.1,\,2.9)$. The exact value is $9.889$.
-=> $9+1.2-0.3=9.9$. The error is about 0.01.
+**Multiple choice.** Signs in the parentheses first. At the point $(4,\,-1,\,2)$ the plane must contain $(x-4)$, $(y+1)$ and $(z-2)$. Then the coefficients. **Example.** $x\,z+\ln x-y^3=1$ at $(1,\,0,\,1)$. $\nabla F=\left(z+\frac1x,\;-3y^2,\;x\right)=(2,\,0,\,1)$. The plane is $2(x-1)+(z-1)=0$. The letter $y$ doesn't appear. That is allowed: the plane is parallel to the $y$-axis.
+
+?? The surface $x^2y+z^2=13$ at $(2,1,3)$. Find the plane with a 2 in front of $(x-2)$.
+=> $\nabla F=(2xy,\,x^2,\,2z)=(4,4,6)$. Halve it: $2(x-2)+2(y-1)+3(z-3)=0$.
+
+## Step 10. The same formula without a picture: local linearization
+
+A function with three inputs has no graph that you could draw. But the idea still works. Look for the simplest function with the same value and the same partial derivatives at the point. It is called the **local linearization**. “Local” means: made for one place. “Linearization” means: something complicated is replaced by something linear.
+
+With vectors the formula is short, and it is the same for 2, 3 or 100 inputs:
+
+$$ L(\vec x)=f(\vec a)+\nabla f(\vec a)\cdot(\vec x-\vec a)
+
+Read it in words: **old value, plus gradient dot step.** Only $\vec x$ is variable. $f(\vec a)$ is one number, $\nabla f(\vec a)$ is one fixed arrow, and $\vec a$ is the fixed place. Some books write bold letters $\mathbf x$ and $\mathbf x_0$ in place of $\vec x$ and $\vec a$.
+
+**Example with three inputs.** $f=x\,y\,z^2$ at $(2,3,1)$. $f=6$. $\nabla f=(yz^2,\,xz^2,\,2xyz)=(3,2,12)$. So
+
+$$ L=6+3(x-2)+2(y-3)+12(z-1)
+
+With columns you see the dot product:
+
+$$ L=6+\begin{pmatrix}3\\2\\12\end{pmatrix}\cdot\begin{pmatrix}x-2\\y-3\\z-1\end{pmatrix}
+
+Try it at $(2.1,\;2.9,\;1.05)$: $6+0.3-0.2+0.6=6.7$. The exact value is $6.714$.
+
+**Only the change.** Often you don't ask for the new value, but for the change. Then leave out the old value:
+
+$$ \Delta f\approx f_x\,\Delta x+f_y\,\Delta y
+
+Each input contributes its slope times its step, and the contributions are added.
+
+**An example from medicine.** The body mass index is weight divided by height squared, $f(w,h)=\dfrac w{h^2}$. Take 64 kg and 1.60 m: $f=25$. The slopes are $f_w=\frac1{h^2}\approx0.39$ and $f_h=-\frac{2w}{h^3}=-31.25$. So
+
+$$ L=25+0.39\,(w-64)-31.25\,(h-1.60)
+
+Now you can say what a measuring error does. One kilogram too much changes the result by 0.39. One centimeter too much ($h$ grows by 0.01) changes it by $-0.31$. So one centimeter counts almost as much as one kilogram.
+
+@fig maps | Contour maps near the place (1, −1). Left the hill with curved lines. Right its linearization with straight, parallel, evenly spaced lines. Near the point both maps look the same.
+
+You can also see the linearization without a graph, only in the input plane. A linear function has a very plain contour map: straight lines, parallel, all with the same distance.
+
+?? The loss of a network is 0.80 now. The gradient for two weights is $(2,-5)$. You change the weights by $(-0.01,\,0.02)$. What does the linearization predict?
+=> $0.80+2\cdot(-0.01)+(-5)\cdot0.02=0.80-0.02-0.10=0.68$.
+
+## Step 11. Estimate without a calculator
+
+**Problem.** Estimate $\sqrt{4.02+\sqrt{24.9}}$ by hand.
+
+Think of it as the function $f(x,y)=\sqrt{x+\sqrt y}$ at the place $(4.02,\;24.9)$. That is an ugly place. But close to it lies a beautiful one: $(4,25)$.
+
+1. **Value.** $f(4,25)=\sqrt{4+5}=3$.
+2. **Slope by $x$.** Outside is a root: $f_x=\dfrac1{2\sqrt{x+\sqrt y}}=\dfrac16$.
+3. **Slope by $y$.** Here the chain rule works twice, first the outer root, then the inner one: $f_y=\dfrac1{2\sqrt{x+\sqrt y}}\cdot\dfrac1{2\sqrt y}=\dfrac16\cdot\dfrac1{10}=\dfrac1{60}$.
+4. **Steps.** From 4 to 4.02 it is $+0.02$. From 25 to 24.9 it is $-0.1$.
+5. **Estimate.** $3+\dfrac{0.02}6-\dfrac{0.1}{60}\approx3.0016667$.
+
+A calculator says $3.0016645$. The error is only 0.000002.
+
+**How good is it in general?** Go back to the hill and its plane from Step 4, and walk to the northeast, $h$ steps in each direction. The plane says $3.5-h$. The hill says $3.5-h-1.5h^2$.
+
+| $h$ | Plane | Hill | Error |
+| --- | --- | --- | --- |
+| 1 | 2.5 | 1 | 1.5 |
+| 0.1 | 3.4 | 3.385 | 0.015 |
+| 0.01 | 3.49 | 3.48985 | 0.00015 |
+
+Ten times closer, a hundred times better. The error grows with the **square** of the distance. That is why the linearization is excellent for small steps and bad for large ones.
+
+@fig error | The hill and the tangent plane above a straight path to the northeast. Close to the point they are the same. Farther away the hill bends down, and a red bar shows the error.
+
+@anim um3l1_zoom | **Watch it move: zoom in until you can't see the difference.** | The hill and its tangent plane, seen from closer and closer. After zoom 16 the piece of the hill looks flat and lies on the plane
+
+?? Estimate $2.98^2\cdot\sqrt{16.2}$ with $f=x^2\sqrt y$ at $(3,16)$.
+=> $f=36$, $f_x=2x\sqrt y=24$, $f_y=\frac{x^2}{2\sqrt y}=\frac98$. $36-24\cdot0.02+\frac98\cdot0.2=36-0.48+0.225=35.745$. Exact: 35.743.
+
+## Step 12. Why people linearize
+
+You have a computer. So why estimate? Here are four reasons, each with an example, and a rule that saves work.
+
+**Speed.** Some formulas take long, and you need them thousands of times per second. A linear function costs two multiplications and two additions. A robot or a video game uses the exact formula once and the plane many times.
+
+**You have no formula, only measurements.** You measure the temperature at three neighboring places: 20.0 at $(2,5)$, 20.3 at $(2.1,\,5)$ and 19.9 at $(2,\,5.1)$. The slopes are about $\frac{0.3}{0.1}=3$ and $\frac{-0.1}{0.1}=-1$. So $L=20+3(x-2)-(y-5)$. At $(2.3,\,5.2)$ you expect $20+0.9-0.2=20.7$, without any formula for the temperature.
+
+**You want to go backwards.** This is the inverse question: not “what is the value there?”, but “where is the value 10?” For $f=x^2y-y$ from Step 5 this is hard to solve in general. For the plane $9+12(x-2)+3(y-3)$ it is easy. If you change only $x$, you need $12(x-2)=1$, so $x\approx2.083$. The exact value there is $f(2.083,\,3)\approx10.02$. Good enough, and if not, linearize again at the new place and repeat. This is **Newton's method**, and gradient descent has the same rhythm: linearize, take a small step, linearize again.
+
+**You want to improve something step by step.** This is training. Stand on the hill at $(1,-1)$, where the gradient is $(-2,1)$, and walk uphill along the gradient, times a small number $\eta$ (eta, the learning rate). The plane promises the height $3.5+5\eta$. The hill really gives $3.5+5\eta-4.5\eta^2$.
+
+| $\eta$ | Promised by the plane | Real height |
+| --- | --- | --- |
+| 0.1 | 4.0 | 3.955 |
+| 0.5 | 6.0 | 4.875 |
+| 1 | 8.5 | 4.0 |
+
+With 0.1 the promise is good. With 0.5 it is nonsense, because the top of the hill is only 5 high, but you still get higher. With 1 you jump over the top and land lower than with 0.5. That is why the learning rate is the first thing people adjust when training goes wrong.
+
+**A rule for percents.** Look at $V=\pi r^2h$, the volume of a can. Suppose both measurements are 1 percent too large. $\Delta V\approx2\pi rh\cdot0.01r+\pi r^2\cdot0.01h=0.02V+0.01V=0.03V$. So the volume is about 3 percent too large. The exponents tell you the factors: the radius counts double, because it stands there with the exponent 2.
+
+?? A sensor gives 7.0 at $(0,0)$, 7.4 at $(0.2,\,0)$ and 6.7 at $(0,\,0.1)$. Estimate the value at $(0.1,\,0.1)$.
+=> Slopes: $\frac{0.4}{0.2}=2$ and $\frac{-0.3}{0.1}=-3$. $7+0.2-0.3=6.9$.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| tangent plane | $z=f+f_x\,(x-a)+f_y\,(y-b)$ |
-| what must fit | height and both slopes |
-| any number of inputs | $f(\vec a)+\nabla f(\vec a)\cdot(\vec x-\vec a)$ |
-| implicit surface | $\nabla F\cdot(\vec x-\vec a)=0$ |
-| both slopes 0 | the plane is level |
+| Tangent plane of $z=f(x,y)$ | $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ |
+| What must fit? | the height and both slopes |
+| Flat graph | both slopes are constant, $Ax+By+$ a number |
+| Implicit surface $F=\text{number}$ | $F_x(x-a)+F_y(y-b)+F_z(z-c)=0$, because $\nabla F$ is perpendicular |
+| Level plane | both slopes are 0: peak, valley or saddle |
+| Any number of inputs | $L(\vec x)=f(\vec a)+\nabla f(\vec a)\cdot(\vec x-\vec a)$ |
+| How good? | the error grows with the square of the distance |
 
 ## Check yourself
 
 1. $f=3x^2-y^2$ at $(1,2)$. Find the tangent plane.
 => $f=-1$, slopes $6$ and $-4$. $z=-1+6(x-1)-4(y-2)$.
 
-2. $f=\cos(xy)$ at $\left(\frac\pi2,1\right)$. Find the tangent plane.
-=> $f=0$, $f_x=-y\sin(xy)=-1$, $f_y=-x\sin(xy)=-\frac\pi2$. $z=-\left(x-\frac\pi2\right)-\frac\pi2(y-1)$.
+2. $f=x\cos(xy)$ at $\left(1,\frac\pi2\right)$. Find the tangent plane.
+=> $f=0$. $f_x=\cos(xy)-xy\sin(xy)=-\frac\pi2$, $f_y=-x^2\sin(xy)=-1$. $z=-\frac\pi2(x-1)-\left(y-\frac\pi2\right)$.
 
 3. $f=x\,e^{y}$ at $(3,0)$. Find the tangent plane.
 => $z=3+(x-3)+3y$.
@@ -159,37 +351,52 @@ The estimate is good because the steps are small. With large steps the surface b
 4. $f=x^3+xy-2y$ at $(-1,2)$. Find the tangent plane.
 => $f=-1-2-4=-7$. $f_x=3x^2+y=5$, $f_y=x-2=-3$. $z=-7+5(x+1)-3(y-2)$.
 
-5. Fill in: the tangent plane of $x^2+y^2+4z^2=9$ at $(2,1,1)$ is $4(x-2)+\_\,(y-1)+\_\,(z-1)=0$.
+5. Write the plane through $(0,4,-2)$ with the slopes 6 and $-1$. Which height does it have above $(1,1)$?
+=> $z=-2+6x-(y-4)$. Above $(1,1)$: $-2+6+3=7$.
+
+6. Fill in: the tangent plane of $x^2+y^2+4z^2=9$ at $(2,1,1)$ is $4(x-2)+\_\_\_(y-1)+\_\_\_(z-1)=0$.
 => $\nabla F=(4,2,8)$. So 2 and 8.
 
-6. The tangent plane of $xy+\cos z=7$ at $(2,3,0)$.
+7. The tangent plane of $xy+\cos z=7$ at $(2,3,0)$.
 => $\nabla F=(y,\,x,\,-\sin z)=(3,2,0)$. $3(x-2)+2(y-3)=0$.
 
-7. $L=4+0.5(x-10)-2(y-1)$ approximates $f$. Estimate $f(10.4,\,1.1)$.
+8. The surface $xyz=12$ at $(1,3,4)$. Find the tangent plane. Then divide so that the last coefficient is 1.
+=> $\nabla F=(yz,\,xz,\,xy)=(12,4,3)$. $12(x-1)+4(y-3)+3(z-4)=0$, or $4(x-1)+\frac43(y-3)+(z-4)=0$.
+
+9. $L=4+0.5(x-10)-2(y-1)$ approximates $f$. Estimate $f(10.4,\,1.1)$.
 => $4+0.2-0.2=4$.
 
-8. Find the linearization of $f=\ln(x+2y)$ at $(1,0)$.
-=> $f=0$, $f_x=\frac1{x+2y}=1$, $f_y=2$. $L=(x-1)+2y$.
+10. Find the linearization of $f=\ln(x+2y)$ at $(1,0)$ and estimate $\ln1.12$ with $x=1.02$, $y=0.05$.
+=> $f=0$, $f_x=\frac1{x+2y}=1$, $f_y=2$. $L=(x-1)+2y$. The estimate is $0.02+0.1=0.12$. Exact: 0.113.
 
-9. Find the linearization of $f=x^2+yz$ at $(1,2,3)$.
+11. Find the linearization of $f=x^2+yz$ at $(1,2,3)$.
 => $f=7$, $\nabla f=(2,3,2)$. $L=7+2(x-1)+3(y-2)+2(z-3)$.
 
-10. At a point, the tangent plane is $z=5$. What do you know about $f_x$ and $f_y$ there?
-=> Both are 0.
+12. At a point, the tangent plane is $z=5$. What do you know about $f_x$ and $f_y$ there? Is it a peak?
+=> Both are 0. You can't tell: peak, valley or saddle.
 
-11. Choose all points on the plane $z=2+3(x-1)-(y-4)$. (a) $(1,4,2)$. (b) $(2,4,5)$. (c) $(1,5,3)$. (d) $(0,0,3)$.
+13. Choose all points on the plane $z=2+3(x-1)-(y-4)$. (a) $(1,4,2)$. (b) $(2,4,5)$. (c) $(1,5,3)$. (d) $(0,0,3)$.
 => (a): 2, yes. (b): 5, yes. (c): 1, no. (d): $2-3+4=3$, yes.
 
-12. Find the mistake. “$f=x^2y$ at $(1,2)$, so $z=2+2xy(x-1)+x^2(y-2)$.”
+14. The estimate from a tangent plane has an error of 0.08 at the distance 0.2. About how large is it at the distance 0.1?
+=> About a quarter: 0.02.
+
+15. The volume of a can is $V=\pi r^2h$. At $r=3$, $h=10$: what changes the volume more, 0.1 more radius or 0.1 more height?
+=> $V_r=2\pi rh=60\pi$, $V_h=\pi r^2=9\pi$. The radius: $6\pi\approx18.8$ against $0.9\pi\approx2.8$.
+
+16. Find the mistake. “$f=x^2y$ at $(1,2)$, so $z=2+2xy(x-1)+x^2(y-2)$.”
 => The slopes were not evaluated. $z=2+4(x-1)+(y-2)$.
 
-13. Find the mistake. “At $(-2,5)$: $z=f+f_x(x-2)+f_y(y-5)$.”
+17. Find the mistake. “At $(-2,5)$: $z=f+f_x(x-2)+f_y(y-5)$.”
 => $x-(-2)=x+2$.
 
-14. Is the plane $4(x-1)+6(y-2)+2(z-3)=0$ the same as $2(x-1)+3(y-2)+(z-3)=0$?
+18. Find the mistake. “The sphere $x^2+y^2+z^2=9$ at $(1,2,2)$: $z=9+2(x-1)+4(y-2)$.”
+=> The recipe for $z=f(x,y)$ was used for an equation with $x$, $y$ and $z$. Here all three derivatives are needed: $2(x-1)+4(y-2)+4(z-2)=0$.
+
+19. Is the plane $4(x-1)+6(y-2)+2(z-3)=0$ the same as $2(x-1)+3(y-2)+(z-3)=0$?
 => Yes. Every coefficient is halved.
 
-15. **Mixed review (unit 2, lesson 13).** What is the matrix that belongs to the linearization of a function with two outputs?
-=> The Jacobian. $L(\vec x)=f(\vec a)+J\,(\vec x-\vec a)$.
+20. **Mixed review (unit 2, lesson 13).** Which matrix belongs to the linearization of a function with two outputs?
+=> The Jacobian. $L(\vec x)=f(\vec a)+J\,(\vec x-\vec a)$. Each row is the gradient of one output.
 
 **Ready for the practice set?** One set: **Finding tangent planes**. Decide first whether the surface is given as $z=\dots$ or as an equation. Then read the two articles, **Tangent planes** and **Local linearization**.

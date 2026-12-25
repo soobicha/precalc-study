@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 5 from scratch: how fast is fast enough?
-The sum of $\frac1n$ grows forever, the sum of $\frac{1}{n^2}$ stops below 2. Both have terms that go to 0. The difference is only the speed, and the exponent $p$ measures it. The border lies exactly at 1.
+The sum of $\frac1n$ grows forever, the sum of $\frac{1}{n^2}$ stops below 2. Both have terms that go to 0. The difference is only the speed, and the exponent $p$ measures it. The border lies exactly at 1. You learn to read $p$ from every notation, to tell a p-series from a geometric one, and to prove the rule.
 
 The one idea behind the whole lesson: **$\sum\frac{1}{n^p}$ converges for $p>1$ and diverges for $p\le1$.**
 
@@ -24,12 +24,11 @@ $$ \sum_{n=1}^\infty\frac{1}{n^p}=1+\frac{1}{2^p}+\frac{1}{3^p}+\dots
 => (b) $n\cdot n^{1/2}=n^{3/2}$, so $\frac{1}{n^{3/2}}=n^{-3/2}$. Add exponents, don't multiply.
 => (c) $\frac{1}{n^3}$
 => (d) 1. Unit 2, lesson 7.
-
 ## Step 1. The harmonic series
-
 $$ 1+\frac12+\frac13+\frac14+\dots
 
 The name comes from music. A string of length 1 also swings in halves, thirds, quarters. These overtones, called harmonics, give an instrument its sound.
+**What exactly is a harmonic?** Take a string that sounds as the note A. Its main wave has some length; call it 1. A wave of half the length fits exactly twice and ends together with the long one. A third of the length fits three times, a quarter four times. Because they all end together, our ears hear them as belonging to the A. So an instrument plays not one wave but a whole row, with the lengths $1,\ \frac12,\ \frac13,\ \frac14,\dots$ That's the row whose sum we ask for.
 
 @fig string | A string swinging as a whole, in halves, in thirds and in quarters: wavelengths 1, 1/2, 1/3, 1/4.
 
@@ -50,9 +49,41 @@ Ten times as many terms always add about $2.3$, that is $\ln10$. It never stops.
 
 ?? About how much is the sum of the first 10 000 terms?
 => $7.49+2.30=9.79$
+**Where the 2.3 comes from.** From lesson 4: the sum of the first $n$ terms is about $\ln n+0.577$. The logarithm has no upper limit, but it is the laziest function we know. $\ln(10n)=\ln n+\ln10$. So ten times more work gives $2.30$ more, always. To get from 14 to 100 you need about $10^{43}$ terms. No computer will ever show you that this series diverges.
 
-## Step 2. The border at 1
+?? About how many terms does the harmonic series need to pass 12?
+=> $\ln n+0.577=12$, $n=e^{11.42}\approx91000$
 
+**A pile of books.** Lay a book on the edge of a table so that it sticks out as far as possible: half its length. Put it on top of a second book and push both: the second may stick out by another quarter. The third gives a sixth, the fourth an eighth:
+
+$$ \frac12+\frac14+\frac16+\frac18+\dots=\frac12\left(1+\frac12+\frac13+\frac14+\dots\right)
+
+Half of the harmonic series. With 4 books the top one is already $1.04$ lengths beyond the edge, so it hovers completely in the air. And as the harmonic series has no limit, you could reach **any** distance with enough books. Only slowly: 31 books for a little over 2 lengths.
+
+@fig books | Four books on a table edge: the lowest sticks out 1/8, then 1/6, 1/4 and 1/2; the top one is completely beyond the edge.
+
+## Step 2. One family for all exponents
+Raise every bottom to the same power $p$:
+
+$$ \sum_{n=1}^\infty\frac{1}{n^p}=\frac{1}{1^p}+\frac{1}{2^p}+\frac{1}{3^p}+\frac{1}{4^p}+\dots
+
+This is a **p-series**. $p$ is a fixed number, any positive one, not only a whole number.
+
+| $p$ | the first terms | name |
+| --- | --- | --- |
+| $2$ | $1+\frac14+\frac19+\frac1{16}+\dots$ | sum of the reciprocal squares |
+| $1$ | $1+\frac12+\frac13+\frac14+\dots$ | harmonic series |
+| $\frac12$ | $1+\frac{1}{\sqrt2}+\frac{1}{\sqrt3}+\frac12+\dots$ | |
+| $\frac43$ | $1+0.397+0.231+0.157+\dots$ | |
+
+The first term is always 1, because 1 to any power is 1. That's why the 1 stands alone at the front of the series and tells you nothing about $p$. Look at the second and third term.
+
+**Why a larger $p$ helps.** $\frac{1}{n^p}$ with a larger $p$ has a larger bottom, so the terms get small faster. At $n=100$: $\frac{1}{\sqrt{100}}=0.1$, $\frac{1}{100}=0.01$, $\frac{1}{100^2}=0.0001$. The question is only where “fast enough” begins.
+
+?? Which $p$ belongs to $1+\frac18+\frac1{27}+\frac1{64}+\dots$?
+=> $8=2^3$, $27=3^3$: $p=3$
+
+## Step 3. The border at 1
 The integral test decides. For $p\ne1$:
 
 $$ \int_1^b x^{-p}\,dx=\left[\frac{x^{1-p}}{1-p}\right]_1^b=\frac{b^{1-p}-1}{1-p}
@@ -67,11 +98,31 @@ Example $p=1.5$: the area is $\frac{1}{0.5}=2$. So the sum is between 2 and 3 (i
 
 !! the border itself belongs to “diverges”. | $p=1$ is the harmonic series. “Converges for $p\ge1$” is wrong.
 
+**You can't see the border in the numbers.** Three exponents close to 1:
+
+| terms | $p=0.9$ | $p=1$ | $p=1.1$ |
+| --- | --- | --- | --- |
+| 10 | $3.24$ | $2.93$ | $2.68$ |
+| 100 | $6.42$ | $5.19$ | $4.28$ |
+| 1000 | $10.53$ | $7.49$ | $5.57$ |
+| 1 000 000 | $30.38$ | $14.39$ | $8.07$ |
+
+All three grow and grow. Yet the last one has a finite sum, about $10.58$. After a million terms $2.5$ is still missing! No calculator could tell you which of the three stops. Only the integral test can. This is why you need proofs and not only computers.
+
+**Two ways to see that $p<1$ diverges.** The integral is one. The other needs only the harmonic series: for $p<1$ the bottom $n^p$ is **smaller** than $n$, so $\frac{1}{n^p}$ is larger than $\frac1n$. A sum that is larger than an infinite one is infinite. You'll use this kind of argument all the time in lesson 6.
+
 ?? $\sum\frac{1}{n^{1.01}}$?
 => $1.01>1$: converges. The area is $\frac{1}{0.01}=100$, a large but finite number.
+**The same rule once more, in words:** larger than 1 converges. Equal to 1 or smaller diverges. There's nothing in between and no exception. $p=1.0001$ converges, $p=0.9999$ diverges, although in a table of the first thousand partial sums you could not see any difference.
 
-## Step 3. Read the exponent
+@fig border | The area under 1/xᵖ from 1 to infinity as a function of p: 1/(p−1), it shoots up when p comes down to 1.
 
+!! 1 is not “fast enough”. | Going to 0 is necessary. The terms of $\frac1n$ go to 0, but not fast enough. It is the best known counterexample in this unit. If someone claims “the terms go to 0, so …”, answer “harmonic series”.
+
+?? $\sum\frac{1}{n^{0.75}}$ and $\sum\frac{1}{n^{5}}$?
+=> $0.75\le1$: diverges. $5>1$: converges.
+
+## Step 4. Read the exponent
 Bring the term to the form $\frac{1}{n^p}$.
 
 | Series | $p$ | Result |
@@ -88,9 +139,43 @@ Bring the term to the form $\frac{1}{n^p}$.
 
 ?? $1+\frac{1}{2\sqrt[3]2}+\frac{1}{3\sqrt[3]3}+\dots$?
 => $n\cdot n^{1/3}=n^{4/3}$, $p=\frac43>1$: converges.
+**Three thought aloud.**
 
-## Step 4. p-series or geometric series?
+$1+\frac{1}{\sqrt[7]2}+\frac{1}{\sqrt[7]3}+\frac{1}{\sqrt[7]4}+\dots$ *A seventh root is the power one seventh. $p=\frac17$, below 1.* Diverges. The 7 is large, but it is a root. Roots make numbers **smaller**, so the fractions shrink very slowly.
 
+$\sum\frac{n^3}{\sqrt{n^9}}$. *Bottom $n^{4.5}$, top $n^3$. Subtract: $4.5-3=1.5$ stays below.* $p=1.5$, converges.
+
+$\sum\left(\frac{3}{n}\right)^2$. *The square hits both: $\frac{9}{n^2}$.* $p=2$ with a 9 in front: converges.
+
+@fig read | A chart for reading p: whole power, root, root of a power, n times root, power over power, with the value of p and the verdict.
+
+| written | rule | $p$ |
+| --- | --- | --- |
+| $\frac{1}{n^k}$ | read it | $k$ |
+| $\frac{1}{\sqrt[k]n}$ | one over the index | $\frac1k$ |
+| $\frac{1}{\sqrt[k]{n^m}}$ | power over index | $\frac mk$ |
+| $\frac{1}{n\sqrt[k]n}$ | add | $1+\frac1k$ |
+| $\frac{n^m}{n^k}$ | bottom minus top | $k-m$ |
+| $n^{-k}$ | turn it over | $k$ |
+
+**A slow list.** Say the exponent of the bottom minus the exponent of the top:
+
+| term | bottom | top | $p$ | fate |
+| --- | --- | --- | --- | --- |
+| $\frac{n}{n^4}$ | 4 | 1 | 3 | converges |
+| $\frac{\sqrt n}{n^2}$ | 2 | $\frac12$ | $\frac32$ | converges |
+| $\frac{n^2}{\sqrt{n^5}}$ | $\frac52$ | 2 | $\frac12$ | diverges |
+| $\frac{1}{n\cdot n^{0.1}}$ | $1.1$ | 0 | $1.1$ | converges |
+| $\frac{\sqrt[3]{n^2}}{\sqrt n\cdot n}$ | $\frac32$ | $\frac23$ | $\frac56$ | diverges |
+
+The last one: $\frac32-\frac23=\frac96-\frac46=\frac56$. Bring fractions to one bottom before you subtract.
+
+**With an unknown exponent.** “For which $k$ does $\sum\frac{n^k}{n^5}$ converge?” The exponent is $p=5-k$. It has to be larger than 1: $5-k>1$, so $k<4$. “For which $k$ does $\sum\frac{1}{(n^k)^3}$ converge?” $p=3k>1$, so $k>\frac13$. “And $\sum\frac{1}{\sqrt{n^k}}$?” $p=\frac k2>1$, so $k>2$. Always write one single exponent first, then the condition “larger than 1”, then solve. In all three the border itself is out, because $p=1$ diverges.
+
+?? $\sum\frac{\sqrt[3]{n}}{n}$ and $\sum\frac{1}{n^2\sqrt n}$?
+=> $1-\frac13=\frac23$: diverges. $2+\frac12=\frac52$: converges.
+
+## Step 5. p-series or geometric series?
 They look alike, but the $n$ stands in different places:
 
 | | p-series | geometric |
@@ -108,10 +193,129 @@ They look alike, but the $n$ stands in different places:
 
 ?? $\sum\left(\frac{5}{4}\right)^{-n}$?
 => Geometric with $r=\frac45$: converges.
+**Three terms are enough to tell.** $\frac12+\frac14+\frac18+\dots$: from one to the next always the factor $\frac12$: geometric. $\frac11+\frac14+\frac19+\dots$: from 1 to $\frac14$ the factor is $\frac14$, from $\frac14$ to $\frac19$ it's $\frac49$. The factor changes: not geometric. The bottoms are squares: p-series.
 
-## Step 5. The practice set and the article
+**Who is faster?** Every geometric series with $r<1$ falls faster than every p-series in the long run. $\frac{1}{1.01^n}$ against $\frac{1}{n^{100}}$: at $n=10$ the second is unimaginably smaller. But for $n=10^6$ the first has 4321 zeros after the point, the second only 600. Exponentials win against powers, lesson 1.
 
-**p-series** shows the first terms, such as $1+\frac{1}{\sqrt[5]2}+\frac{1}{\sqrt[5]3}+\dots$. Write one general term, read $p$, decide. The **article** shows the proof of Step 2 as a video.
+?? $\frac13+\frac19+\frac1{27}+\dots$ and $\frac11+\frac1{32}+\frac{1}{243}+\dots$: which type?
+=> The first has the factor $\frac13$: geometric. The second is $\frac{1}{n^5}$: p-series.
+
+## Step 6. Changes that change nothing
+**A number in front.** $\sum\frac{5}{n^3}=5\sum\frac{1}{n^3}$. Finite stays finite.
+
+**Missing first terms.** $\sum_{n=10}^\infty\frac{1}{n}$ is the harmonic series without the first nine terms (together $2.83$). Infinite minus $2.83$ is still infinite.
+
+**A shift.** $\sum_{n=1}^\infty\frac{1}{(n+4)^2}=\frac1{25}+\frac1{36}+\dots$ That is $\sum\frac{1}{n^2}$ without the first four terms: converges.
+
+**Two series added.** $\sum\left(\frac{1}{n^2}+\frac{1}{n^3}\right)$: both finite, so the sum is finite. $\sum\left(\frac1{n^2}+\frac{1}{\sqrt n}\right)$: one part is infinite and nothing can take it back. Diverges.
+
+!! splitting has a limit. | $\sum\left(\frac1n-\frac{1}{n+1}\right)$ is **not** “infinite minus infinite, so diverges”. Two infinite parts may cancel. Here they do: the sum is 1. Lesson 17 is about this.
+
+?? $\sum_{n=1}^\infty\frac{n+3}{n^3}$?
+=> $\frac{1}{n^2}+\frac{3}{n^3}$: both converge, so it converges.
+
+**The harmonic series counts records.** How often does a weather station report “the warmest July since the measurements began”, if the climate doesn't change at all? In year 1 every value is a record. In year 2 the chance is $\frac12$, in year 3 it is $\frac13$, in year $n$ it is $\frac1n$: each of the $n$ years has the same chance to be the warmest. So the average number of records in $n$ years is $1+\frac12+\frac13+\dots+\frac1n$.
+
+| years | expected records |
+| --- | --- |
+| $10$ | $2.9$ |
+| $100$ | $5.2$ |
+| $1000$ | $7.5$ |
+
+The records become rare, but they never stop: the series diverges. If a station with 100 years of data shows 12 records and not about 5, then something is changing. A sum that you can estimate with $\ln n+0.577$ is a serious statistical test.
+
+## Step 7. The practice set and the article
+**p-series** shows the first terms and the general one, such as
+
+$$ 1+\frac{1}{2^9}+\frac{1}{3^9}+\frac{1}{4^9}+\dots+\frac{1}{n^9}+\dots
+
+Look at the last fraction with the $n$ in it. $p=9$: converges. The other type has roots: $1+\frac{1}{\sqrt[5]2}+\frac{1}{\sqrt[5]3}+\dots$ $p=\frac15$: diverges. Two choices, Convergent or Divergent. A guess is right half the time, so check that you can say the number $p$ each time.
+
+The **article** proves the rule. It needs two things you have: the integral test, and $\int x^{-p}dx$. Here is the proof in five lines, for $p>0$:
+
+1. $f(x)=\frac{1}{x^p}$ is positive, continuous and falling for $x\ge1$, so the integral test applies.
+2. For $p\ne1$ the area from 1 to $b$ is $\frac{b^{1-p}-1}{1-p}$.
+3. $p>1$: $1-p$ is negative, $b^{1-p}\to0$, the area goes to $\frac{1}{p-1}$. Converges.
+4. $0<p<1$: $1-p$ is positive, $b^{1-p}\to\infty$. Diverges.
+5. $p=1$: the area is $\ln b\to\infty$. Diverges.
+
+For $p\le0$ the terms $n^{\lvert p\rvert}$ don't go to 0, and the $n$th-term test finishes it.
+
+?? In line 3, why is it important that the exponent is negative?
+=> $b$ to a negative power is $\frac{1}{b^{\dots}}$. Only then it goes to 0, and the area stays finite.
+
+## Step 8. How large is the sum?
+The rule says *if*, not *how much*. But from lesson 4 you have bounds: the sum lies between $\frac{1}{p-1}$ and $1+\frac{1}{p-1}$.
+
+| $p$ | bounds | true sum |
+| --- | --- | --- |
+| $1.5$ | 2 to 3 | 2.612 |
+| $2$ | 1 to 2 | 1.645 |
+| $3$ | 0.5 to 1.5 | 1.202 |
+| $4$ | 0.33 to 1.33 | 1.082 |
+| $10$ | 0.11 to 1.11 | 1.001 |
+
+For large $p$ almost nothing is added after the 1. In 1734 Leonhard Euler found that the sum for $p=2$ is exactly $\frac{\pi^2}{6}$, and for $p=4$ it's $\frac{\pi^4}{90}$. What a circle has to do with $1+\frac14+\frac19+\dots$ is one of the great surprises of mathematics. For $p=3$ nobody knows a formula like this until today.
+
+@anim ud6l5_two | **Watch it move: where do the sums stop?** | Partial sums for p = 1.5, 2 and 3 climb towards 2.612, 1.645 and 1.202 while n grows to 200
+
+**What is still missing after 10 terms?** The rest is at most $\int_{10}^\infty x^{-p}dx=\frac{10^{1-p}}{p-1}$:
+
+| $p$ | rest at most | terms for a rest below $0.001$ |
+| --- | --- | --- |
+| $4$ | $0.00033$ | $7$ |
+| $3$ | $0.005$ | $23$ |
+| $2$ | $0.1$ | $1000$ |
+| $1.5$ | $0.63$ | $4\,000\,000$ |
+| $1.1$ | $7.9$ | about $10^{40}$ |
+
+All five converge. But near the border “converges” has no practical use any more: nobody can add $10^{40}$ terms. The rule tells you about the end of the road and says nothing about its length.
+
+?? Between which numbers does $\sum\frac{1}{n^{1.25}}$ lie?
+=> $\frac{1}{0.25}=4$: between 4 and 5.
+
+**How many terms for a good value?** The part you leave out after $N$ terms is about the area from $N$ to infinity, $\frac{1}{(p-1)N^{p-1}}$.
+
+| $p$ | left out after 100 terms |
+| --- | --- |
+| 1.5 | about $0.2$ |
+| 2 | about $0.01$ |
+| 3 | about $0.00005$ |
+
+So a larger $p$ doesn't only make the sum finite, it also makes it easy to calculate.
+
+## Step 9. Eight to try with the solution covered
+| Series | $p$ | result |
+| --- | --- | --- |
+| $\sum\frac{1}{n^{12}}$ | 12 | converges |
+| $1+\frac{1}{\sqrt[9]2}+\frac{1}{\sqrt[9]3}+\dots$ | $\frac19$ | diverges |
+| $\sum\frac{4}{\sqrt[5]{n^7}}$ | $\frac75$ | converges |
+| $\sum\frac{n}{\sqrt{n^5}}$ | $\frac32$ | converges |
+| $\sum\frac{(n+1)^2-n^2-1}{n^2}$ | $\frac{2n}{n^2}$, so 1 | diverges |
+| $\sum\frac{1}{(2n)^3}$ | 3, with $\frac18$ in front | converges |
+| $\sum\frac{1}{n^{\ln2}}$ | $0.69$ | diverges |
+| $\sum\frac{1}{(\ln2)^{-n}}$ | none, geometric with $r=0.69$ | converges |
+
+The last two show the whole lesson 5 in one glance: the same number $\ln2$, once as an exponent under $n$, once as a base with the exponent $n$.
+
+**Zipf's law, with numbers.** If word number $n$ has the share $\frac{c}{n}$ and a language has 50000 words, all shares must add up to 1: $c\cdot(\ln50000+0.577)=1$. The parentheses give $11.40$, so $c\approx0.088$. The most frequent word is almost 9% of a text. (In English, “the” has about 6 to 7%.) And with twice as many words in the list $c$ falls only to $0.083$, because the harmonic series grows so slowly.
+
+**Why this border matters when a network learns.** In many training rules the step size falls like $a_n=\frac{1}{n^p}$. Two wishes: the steps together must be able to reach any place, so $\sum a_n$ must be **infinite**. But the random noise in the steps must die out, and for that $\sum a_n^2$ must be **finite**. The first wish: $p\le1$. The second: $2p>1$, so $p>\frac12$. Together $\frac12<p\le1$. These are the Robbins-Monro conditions from 1951, and you just read them with nothing but the rule for p-series.
+
+## Step 10. Questions that come up
+**Why is the border exactly at 1 and not somewhere else?** Because $x^{1-p}$ changes its behavior when $1-p$ changes its sign. The antiderivative of $\frac1x$ is the logarithm, exactly the function that grows, but slower than every power.
+
+**Does $p$ have to be a whole number?** No. $\frac12$, $\pi$ and $1.001$ are fine.
+
+**Can $p$ be 0 or negative?** Then the terms are 1 or grow. Diverges at once.
+
+**Is $\sum\frac{(-1)^n}{n}$ a p-series?** No, a p-series has only positive terms. With alternating signs the harmonic series suddenly converges, lesson 7.
+
+**Why does the sum “care” about terms that are nearly 0?** Because there are so many. Between $n=1000$ and $n=2000$ each term of the harmonic series is below $0.001$, but there are 1000 of them, and together they give about $0.69$. The question is always: small how fast, compared with how many?
+
+**What is $\sum\frac{1}{n\ln n}$?** Not a p-series, though it looks close to $p=1$. The integral test gives $\ln(\ln x)\to\infty$: diverges, slower than anything you've seen. And $\sum\frac{1}{n(\ln n)^2}$ converges. Between “just too slow” and “just fast enough” there's always room for another one.
+
+**Do I have to learn the values such as 1.645?** No. The rule is enough.
 
 ## Summary
 
@@ -121,9 +325,10 @@ They look alike, but the $n$ stands in different places:
 | $p=1$, harmonic | diverges |
 | $0<p<1$ | diverges |
 | $p\le0$ | diverges, the terms don't go to 0 |
+| number in front, first terms, shift | change nothing |
+| size of the sum | between $\frac{1}{p-1}$ and $1+\frac{1}{p-1}$ |
 
 ## Check yourself
-
 1. $1+\frac{1}{2^6}+\frac{1}{3^6}+\dots$?
 => $p=6$, converges.
 
@@ -131,7 +336,7 @@ They look alike, but the $n$ stands in different places:
 => $p=\frac15$, diverges.
 
 3. $\sum\frac{1}{n^{0.9}}$?
-=> Diverges.
+=> Diverges, $0.9\le1$.
 
 4. $\sum\frac{1}{\sqrt{n^3}}$?
 => $p=\frac32$, converges.
@@ -153,11 +358,18 @@ They look alike, but the $n$ stands in different places:
 
 10. Which converge? Choose all. (a) $\sum\frac{1}{n^{1.2}}$ (b) $\sum\frac{1}{\sqrt n}$ (c) $\sum\frac{1}{1.2^n}$ (d) $\sum\frac{1}{n^{-2}}$
 => (a) with $p=1.2$ and (c) with $r=\frac{1}{1.2}\approx0.83$. In (d) the terms are $n^2$.
+11. Between which two numbers does $\sum\frac{1}{n^6}$ lie?
+=> Between $\frac15$ and $\frac65$. (About $1.017$.)
 
-11. Find the mistake. “$\frac{1}{\sqrt[3]{n^2}}$ has $p=\frac32$, so it converges.”
+12. $\sum_{n=1}^\infty\frac{1}{n+1}$: is this still the harmonic series?
+=> Yes, without its first term. Diverges.
+
+13. Find the mistake. “$\frac{1}{\sqrt[3]{n^2}}$ has $p=\frac32$, so it converges.”
 => $\sqrt[3]{n^2}=n^{2/3}$. $p=\frac23$, diverges.
+14. Find the mistake. “The terms of $\frac{1}{n^{0.5}}$ go to 0, and $0.5$ is positive, so the series converges.”
+=> $p$ must be larger than **1**, not larger than 0. Diverges.
 
-12. **Mixed review (unit 6, lesson 4).** $\int_1^\infty\frac{1}{x^5}\,dx$, and what does it say about $\sum\frac{1}{n^5}$?
+15. **Mixed review (unit 6, lesson 4).** $\int_1^\infty\frac{1}{x^5}\,dx$, and what does it say about $\sum\frac{1}{n^5}$?
 => $\frac14$. Finite, so the series converges. The sum itself is a little over 1.
 
 **Ready for the practice set?** The exercise is **p-series**. If questions 1 to 6 went well, go ahead.

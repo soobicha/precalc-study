@@ -24,41 +24,128 @@ $$ \sum_{n=1}^N\left(b_n-b_{n+1}\right)=b_1-b_{N+1}
 => (b) $\ln(n+1)-\ln n$
 => (c) Of its partial sums. Lesson 1.
 => (d) 0
-
 ## Step 1. The simplest one
+$\sum_{n=1}^\infty\frac{1}{n(n+1)}=\frac12+\frac16+\frac1{12}+\frac1{20}+\dots$ The terms get small quickly, about like $\frac{1}{n^2}$. So you expect a finite sum. But which one? The series isn't geometric: $\frac16:\frac12=\frac13$, but $\frac{1}{12}:\frac16=\frac12$.
 
-$\sum_{n=1}^\infty\frac{1}{n(n+1)}$. Split, then write out:
+**The trick:** each term is a difference, $\frac{1}{n(n+1)}=\frac1n-\frac1{n+1}$. Write out a **partial sum** with $N$ terms:
 
 $$ S_N=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\left(\frac13-\frac14\right)+\dots+\left(\frac1N-\frac{1}{N+1}\right)
 
 $-\frac12$ and $+\frac12$ cancel, $-\frac13$ and $+\frac13$ cancel, and so on:
 
 $$ S_N=1-\frac{1}{N+1}\to1
+**Say in words what happens.** The second part of each term cancels with the first part of the next term. That goes on until the last term. Its second part finds no partner any more. So two numbers stay: the very first and the very last.
 
 **Test:** $\frac12+\frac16+\frac{1}{12}=\frac34$ and $1-\frac14=\frac34$. Correct.
+| $N$ | adding | short way |
+| --- | --- | --- |
+| 1 | $0.5$ | $1-\frac12$ |
+| 2 | $0.6667$ | $1-\frac13$ |
+| 3 | $0.75$ | $1-\frac14$ |
+| 9 | $0.9$ | $1-\frac1{10}$ |
+| 999 | $0.999$ | $1-\frac1{1000}$ |
+
+A series like this is called a **telescoping series**, after the old telescopes made of tubes that slide into each other.
 
 @anim ud6l17_fold | **Watch it move: the middle disappears.** | The pairs 1 − 1/2, 1/2 − 1/3 … are written in a row; equal numbers cancel; the first and the last stay
 
+**Watch the partial sums as fractions:**
+
+| $N$ | added | $S_N$ | $1-\frac{1}{N+1}$ |
+| --- | --- | --- | --- |
+| 1 | $\frac12$ | $\frac12$ | $1-\frac12$ |
+| 2 | $\frac16$ | $\frac23$ | $1-\frac13$ |
+| 3 | $\frac1{12}$ | $\frac34$ | $1-\frac14$ |
+| 4 | $\frac1{20}$ | $\frac45$ | $1-\frac15$ |
+| 9 | $\frac1{90}$ | $\frac9{10}$ | $1-\frac1{10}$ |
+
+So you know what is missing after every step: exactly $\frac{1}{N+1}$. No other series, apart from the geometric one, tells you this so precisely. After 999 terms $0.001$ is missing.
+
+**A picture without formulas.** A person walks from the house number 1 to the house number 0 in steps: from 1 to $\frac12$, from $\frac12$ to $\frac13$, from $\frac13$ to $\frac14$, and so on. The steps get shorter and shorter, the person comes as close to 0 as you like, and the whole way is 1. Each term of the series is one step. To know the whole way you don't add steps. You look at the first and the last place.
+
 ?? $\sum_{n=1}^{99}\frac{1}{n(n+1)}$?
 => $1-\frac{1}{100}=0.99$
-
-## Step 2. Split first
-
-$\sum_{n=3}^\infty\frac{4}{(2n-1)(2n+1)}$. Partial fractions:
+## Step 2. Split first: partial fractions
+Mostly the difference is hidden. $\sum_{n=3}^\infty\frac{4}{(2n-1)(2n+1)}$ starts with $\frac{4}{35}+\frac{4}{63}+\frac{4}{99}+\dots$ No pattern jumps out. But the bottom is a **product**, and that is the sign for partial fractions (unit 2):
 
 $$ \frac{4}{(2n-1)(2n+1)}=\frac{A}{2n-1}+\frac{B}{2n+1}
 
-$4=A(2n+1)+B(2n-1)$. With $n=\frac12$: $4=2A$, $A=2$. With $n=-\frac12$: $4=-2B$, $B=-2$.
+**Why are $A$ and $B$ plain numbers?** Each small bottom has degree 1, and the top must have a lower degree. So degree 0.
+
+**Way 1, comparing.** Bring both to the common denominator. The tops must be equal:
+
+$$ 4=A(2n+1)+B(2n-1)=(2A+2B)\,n+(A-B)
+
+On the left there is no $n$. You can read it as $0\cdot n+4$. So you get two equations for two unknowns:
+
+- in front of $n$: $2A+2B=0$, so $B=-A$
+- without $n$: $A-B=4$, so $2A=4$
+
+$A=2$, $B=-2$.
+
+**Way 2, clever numbers.** With $n=\frac12$ the second part disappears: $4=2A$. With $n=-\frac12$ the first: $4=-2B$. The same result, faster.
+
+**Test with $n=3$:** $\frac25-\frac27=\frac{14-10}{35}=\frac4{35}$. Correct.
 
 $$ S_N=\left(\frac25-\frac27\right)+\left(\frac27-\frac29\right)+\dots-\frac{2}{2N+1}\to\frac25
 
 !! start where the sum starts. | Here $n=3$, so the first denominator is 5. The start index is a favorite trap.
 
+**When the bottom isn't factored yet.** $\sum_{n=1}^\infty\frac{6}{n^2+7n+10}$. Two numbers with the product 10 and the sum 7: 2 and 5. So $n^2+7n+10=(n+2)(n+5)$.
+
+$$ \frac{6}{(n+2)(n+5)}=\frac{A}{n+2}+\frac{B}{n+5}\quad\Rightarrow\quad6=A(n+5)+B(n+2)
+
+$n=-2$: $6=3A$, $A=2$. $n=-5$: $6=-3B$, $B=-2$. So each term is $\frac{2}{n+2}-\frac{2}{n+5}$. Test with $n=1$: $\frac23-\frac26=\frac13$, and $\frac{6}{18}=\frac13$. Good. The two bottoms are 3 apart. What that means for the canceling comes in Step 4, where this series is finished.
+
+**A shortcut for two linear factors.** If the bottoms differ by the number $d$, then
+
+$$ \frac{1}{m(m+d)}=\frac1d\left(\frac1m-\frac{1}{m+d}\right)
+
+Read: “difference of the two fractions, divided by the distance”. For $\frac{4}{(2n-1)(2n+1)}$ the distance is 2: $\frac42\left(\frac{1}{2n-1}-\frac{1}{2n+1}\right)$. The same as before, in one line.
+
 ?? $\sum_{n=2}^\infty\frac{3}{(n+1)(n+2)}$?
 => $\frac{3}{n+1}-\frac{3}{n+2}$. First term $\frac33$: the sum is 1.
+**Always test one term.** It takes ten seconds and finds almost every slip with $A$ and $B$.
 
-## Step 3. When the gap is larger
+@anim ud6l17_split | **Watch it move: from a product to a difference.** | 4/35, 4/63, 4/99 as bars; each one is the piece between 2/(2n − 1) and 2/(2n + 1); the pieces fit together from 0.4 down
 
+## Step 3. From $S_N$ to the sum, one line at a time
+Here is the whole recipe on one example: $\sum_{n=2}^\infty\frac{-5}{(n+2)(n+3)}$.
+
+1. **Split.** $-5=A(n+3)+B(n+2)$. $n=-2$: $A=-5$. $n=-3$: $B=5$. So $\frac{-5}{n+2}+\frac{5}{n+3}$.
+2. **Write a finite sum,** up to $N$ and not to infinity:
+
+| $n$ | first part | second part |
+| --- | --- | --- |
+| 2 | $-\frac54$ | $+\frac55$ |
+| 3 | $-\frac55$ | $+\frac56$ |
+| 4 | $-\frac56$ | $+\frac57$ |
+| … | … | … |
+| $N$ | $-\frac{5}{N+2}$ | $+\frac{5}{N+3}$ |
+
+3. **Cancel.** The $+\frac55$ of row 2 with the $-\frac55$ of row 3, the $+\frac56$ with the $-\frac56$, and so on. The diagonal neighbors go away.
+4. **What stays:** the first of the first row and the last of the last row: $S_N=-\frac54+\frac{5}{N+3}$.
+5. **The limit** $N\to\infty$: $-\frac54$ doesn't feel it. $\frac{5}{N+3}\to0$. The sum is $-\frac54$.
+
+@fig diag | A table with a first and a second part for n = 2, 3, 4 and N; diagonal arrows connect −5/5 with +5/5, −5/6 with +5/6; −5/4 and 5/(N+3) are framed.
+
+**Is it plausible?** The terms: $-0.25,\ -0.1667,\ -0.119,\ -0.0893,\dots$ All negative, and the sum $-1.25$ is negative. The first four give $-0.625$, half of the way. Slow, but possible.
+
+**Why the detour with $N$?** Because an endless sum is defined as the limit of its partial sums. Only with a last term do you see what is left at the end. That last piece isn't always 0. Step 5 shows two cases.
+
+**The same recipe with a formula for $S_N$ that you can test.** For the example above $S_N=-\frac54+\frac{5}{N+3}$. The sum starts at $n=2$, so $S_2$ is only the first term. Formula: $-\frac54+\frac55=-\frac14$. The term: $\frac{-5}{4\cdot5}=-\frac14$. It fits. Do this test every time: put the start index into your formula for $S_N$, and you must get the first term.
+
+**A second one with a larger start.** $\sum_{n=5}^\infty\frac{2}{(n-3)(n-2)}$.
+
+1. Split: distance 1, so $\frac{2}{n-3}-\frac{2}{n-2}$.
+2. First row, $n=5$: $\frac22-\frac23$. Second row: $\frac23-\frac24$.
+3. $S_N=1-\frac{2}{N-2}$. Test: $S_5=1-\frac23=\frac13$, and $\frac{2}{2\cdot3}=\frac13$.
+4. Sum: 1.
+
+?? $S_N$ for $\sum_{n=1}^N\left(\frac{3}{n+4}-\frac{3}{n+5}\right)$, and the sum?
+=> $\frac35-\frac{3}{N+5}$, sum $\frac35$
+
+## Step 4. When the gap is larger
 $\sum_{n=1}^\infty\frac{2}{n(n+2)}=\sum\left(\frac1n-\frac{1}{n+2}\right)$. Now the partner is **two** terms away:
 
 $$ \left(1-\frac13\right)+\left(\frac12-\frac14\right)+\left(\frac13-\frac15\right)+\left(\frac14-\frac16\right)+\dots
@@ -71,31 +158,173 @@ $$ S=1+\frac12=\frac32
 
 !! write out at least four pairs. | With only two you don't see what cancels. A gap of 2 leaves two numbers at the start, a gap of 3 leaves three.
 
+**Now finish the one from Step 2:** $\sum_{n=1}^\infty\left(\frac{2}{n+2}-\frac{2}{n+5}\right)$. Write it in two rows, plus parts and minus parts:
+
+| | | | | | |
+| --- | --- | --- | --- | --- | --- |
+| plus | $\frac23$ | $\frac24$ | $\frac25$ | $\frac26$ | $\frac27\ \dots$ |
+| minus | | | | $\frac26$ | $\frac27\ \dots$ |
+
+From $\frac26$ on every plus has its minus. Three are left: $\frac23+\frac24+\frac25=\frac{40+30+24}{60}=\frac{94}{60}=\frac{47}{30}\approx1.567$. A gap of 3 leaves three numbers at the front (and three at the end, which go to 0).
+
+**Three factors below.** $\sum_{n=1}^\infty\frac{1}{n(n+1)(n+2)}$. Here two neighbors of the pairs telescope:
+
+$$ \frac{1}{n(n+1)(n+2)}=\frac12\left(\frac{1}{n(n+1)}-\frac{1}{(n+1)(n+2)}\right)
+
+Test with $n=1$: $\frac16$ and $\frac12\left(\frac12-\frac16\right)=\frac16$. So $b_n=\frac{1}{2n(n+1)}$, the first one is $\frac14$, the last goes to 0. Sum $\frac14$. After 10 terms you have $0.2462$.
+
+**Six sums, only split and result:**
+
+| series | as a difference | sum |
+| --- | --- | --- |
+| $\sum_{n=1}^\infty\frac{1}{(n+2)(n+3)}$ | $\frac1{n+2}-\frac1{n+3}$ | $\frac13$ |
+| $\sum_{n=1}^\infty\frac{4}{(2n-1)(2n+1)}$ | $\frac{2}{2n-1}-\frac{2}{2n+1}$ | $2$ |
+| $\sum_{n=1}^\infty\frac{1}{n(n+3)}$ | $\frac13\left(\frac1n-\frac1{n+3}\right)$ | $\frac{11}{18}$ |
+| $\sum_{n=1}^\infty\left(\frac{1}{\sqrt n}-\frac{1}{\sqrt{n+1}}\right)$ | already is one | $1$ |
+| $\sum_{n=2}^\infty\ln\left(1-\frac{1}{n^2}\right)$ | $\ln\frac{n-1}{n}-\ln\frac{n}{n+1}$ | $-\ln2$ |
+| $\sum_{n=1}^\infty\left(e^{-n}-e^{-n-1}\right)$ | already is one | $\frac1e$ |
+
+In the fifth row it is the term with $n=2$ that remains, $\ln\frac12$, and the end goes to $\ln1=0$. In the sixth you can check with the geometric series: $e^{-n}-e^{-n-1}=e^{-n}\left(1-\frac1e\right)$, first term $\frac1e\left(1-\frac1e\right)$, factor $\frac1e$, sum $\frac1e$. Correct.
+
 ?? $\sum_{n=1}^\infty\left(\frac1n-\frac{1}{n+3}\right)$?
 => $1+\frac12+\frac13=\frac{11}{6}$
+**The end has two numbers as well.** Written exactly: $S_N=1+\frac12-\frac{1}{N+1}-\frac{1}{N+2}$. Both end pieces go to 0. If the task asks for $S_N$ and not only for the sum, you need them. Test with $N=2$: $\frac23+\frac14=\frac{11}{12}$, and $\frac32-\frac13-\frac14=\frac{11}{12}$.
 
-## Step 4. When it diverges
+**Logarithms telescope too,** because a logarithm turns a fraction into a difference. $\sum_{n=2}^\infty\ln\left(1-\frac{1}{n^2}\right)$:
 
+$$ \ln\frac{(n-1)(n+1)}{n^2}=\ln\frac{n-1}{n}-\ln\frac{n}{n+1}
+
+That is $b_n-b_{n+1}$ with $b_n=\ln\frac{n-1}{n}$. First: $b_2=\ln\frac12$. The end: $\ln\frac{N}{N+1}\to\ln1=0$. The sum: $-\ln2\approx-0.693$.
+
+## Step 5. When it diverges
 **The end grows.** $\sum_{n=1}^\infty\ln\frac{n+1}{n}$:
 
 $$ S_N=(\ln2-\ln1)+(\ln3-\ln2)+\dots=\ln(N+1)\to\infty
 
 The terms go to 0, and still: diverges. This is one more proof of what lesson 3 said.
+@fig three | The partial sums of three folding series: one goes to 1, the logarithm one grows without end, 1 − 1 + 1 − … jumps.
 
 **The end jumps.** $\sum(-1)^{n-1}=1-1+1-1+\dots$
+**Put it into the language of lesson 1.** The partial sum $S_N$ is the sum of the first $N$ terms:
 
 | $N$ | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
 | $S_N$ | 1 | 0 | 1 | 0 | 1 |
 
 It stays between 0 and 1, but approaches nothing. Diverges.
+In general: $S_N=1$ if $N$ is odd, and $S_N=0$ if $N$ is even. The series converges if and only if $\lim S_N$ exists and is finite. Here $S_N$ keeps oscillating. Go one term further and it is at the other value. So the limit **does not exist** and the series diverges.
+
+It is tempting to say that it converges, because the partial sums stay bounded. But bounded isn't enough. It must settle on **one** value.
+
+**The test from lesson 3 says it at once:** the terms are 1 and $-1$, they don't go to 0. Diverges.
 
 @anim ud6l17_jump | **Watch it move: bounded is not enough.** | The partial sums of 1 − 1 + 1 − 1 … jump between 1 and 0; those of 1/(n(n+1)) move quietly to 1
 
 !! don't cancel an endless sum in pairs. | $(1-1)+(1-1)+\dots=0$ and $1-(1-1)-(1-1)-\dots=1$. Two “results” show that there is none. Always work with $S_N$.
 
+**Four ends, four results:**
+
+| $b_n$ | first | limit | $\sum(b_n-b_{n+1})$ |
+| --- | --- | --- | --- |
+| $\frac{1}{n^2}$ | $1$ | $0$ | $1$ |
+| $\frac{3n}{n+1}$ | $\frac32$ | $3$ | $-\frac32$ |
+| $-\sqrt n$ | $-1$ | $-\infty$ | diverges |
+| $(-1)^n$ | $-1$ | none | diverges |
+
+Converges exactly if $b_n$ has a finite limit. In the third row the terms $\sqrt{n+1}-\sqrt n$ even go to 0. That doesn't help.
+
 ?? $\sum_{n=1}^\infty\left(\sqrt{n+1}-\sqrt n\right)$?
 => $S_N=\sqrt{N+1}-1\to\infty$. Diverges.
+## Step 6. The general rule
+For $\sum_{n=1}^\infty(b_n-b_{n+1})$ everything hangs on what $b_n$ does far out:
+
+| $b_n$ far out | $S_N=b_1-b_{N+1}$ | example |
+| --- | --- | --- |
+| $\to0$ | $\to b_1$ | $\frac1n$ |
+| $\to L$ | $\to b_1-L$ | $\frac{n}{n+1}$: sum $\frac12-1=-\frac12$ |
+| $\to\infty$ | diverges | $\ln n$, $\sqrt n$ |
+| jumps | diverges | $\frac{(-1)^n}{2}$ |
+
+**Is $1-1+1-1+\dots$ really of this kind?** Yes: $b_n=\frac{(-1)^{n-1}}{2}$ gives $b_n-b_{n+1}=(-1)^{n-1}$. And $b_n$ jumps between $\frac12$ and $-\frac12$.
+
+!! the last piece is not always 0. | For $\sum\left(\frac{n}{n+1}-\frac{n+1}{n+2}\right)$ many write $\frac12$. But $\frac{N+1}{N+2}\to1$, so the sum is $-\frac12$. Take the limit, don't drop it.
+
+**The fundamental theorem in small.** Cut the interval from $a$ to $b$ into steps. The changes $F(x_{k})-F(x_{k-1})$ telescope to $F(b)-F(a)$. Each change is about $F'(x)\,\Delta x$. Add them: that is the integral of $F'$. So $\int_a^bF'(x)dx=F(b)-F(a)$ is a telescoping sum with endlessly many thin steps.
+
+**In machine learning** the same trick is in nearly every proof that training works. If each step lowers the loss by at least $d_n$, then the sum of all $d_n$ is at most (first loss) minus (last loss), since the losses in the middle cancel. The loss can't go below 0, so the sum is finite, and the $d_n$ must go to 0.
+
+**Two you wouldn't expect.** $\frac{n}{(n+1)!}$: write the $n$ as $(n+1)-1$. Then
+
+$$ \frac{n}{(n+1)!}=\frac{n+1}{(n+1)!}-\frac{1}{(n+1)!}=\frac{1}{n!}-\frac{1}{(n+1)!}
+
+So $\sum_{n=1}^\infty\frac{n}{(n+1)!}=\frac{1}{1!}-0=1$. Test: $\frac12+\frac26+\frac3{24}+\frac{4}{120}=0.9917$.
+
+And $\sum_{n=1}^\infty\left(\arctan(n+1)-\arctan n\right)$: the first place is $\arctan1=\frac\pi4$, the far end $\frac\pi2$. Sum $\frac\pi2-\frac\pi4=\frac\pi4$. The endless walk ends at the horizontal asymptote that you know from precalculus.
+
+**A formula you once learned, proved by folding.** $(k+1)^2-k^2=2k+1$. Add this for $k=1$ to $N$. On the left everything folds up: $(N+1)^2-1$. On the right stands $2(1+2+\dots+N)+N$. So $1+2+\dots+N=\frac{(N+1)^2-1-N}{2}=\frac{N(N+1)}{2}$. For $N=100$: 5050.
+
+@fig walk | A staircase of values b₁, b₂, b₃, b₄ …: the single steps down add up to the whole height between the first value and the limit.
+
+?? $\sum_{n=1}^\infty\left(\frac{1}{2n}-\frac{1}{2n+2}\right)$?
+=> $b_n=\frac{1}{2n}\to0$, the sum is $b_1=\frac12$
+
+## Step 7. Six to try with the solution covered
+**1.** $\sum_{n=1}^\infty\frac{8}{(n+3)(n+4)}$.
+
+=> $\frac{8}{n+3}-\frac{8}{n+4}$: the sum is $\frac84=2$
+
+**2.** $\sum_{n=1}^\infty\frac{1}{(3n-2)(3n+1)}$.
+
+=> $\frac13\left(\frac{1}{3n-2}-\frac{1}{3n+1}\right)$. $3n+1=3(n+1)-2$, so it telescopes: $\frac13\cdot1=\frac13$
+
+**3.** $\sum_{n=1}^\infty\frac{2n+1}{n^2(n+1)^2}$.
+
+=> $(n+1)^2-n^2=2n+1$. So it is $\frac{1}{n^2}-\frac{1}{(n+1)^2}$, the sum is 1.
+
+**4.** $\sum_{n=0}^\infty\left(\frac{1}{3^n}-\frac{1}{3^{n+1}}\right)$, in two ways.
+
+=> Telescoping: $1-0=1$. Geometric: each term is $\frac{2}{3}\cdot\frac{1}{3^n}$, so $\frac{2/3}{2/3}=1$.
+
+**5.** $\sum_{n=1}^{20}\frac{1}{n(n+2)}$ exactly.
+
+=> $\frac12\left(1+\frac12-\frac{1}{21}-\frac{1}{22}\right)\approx0.7035$
+
+**6.** Does $\sum\left(\sin n-\sin(n+1)\right)$ converge?
+
+=> $S_N=\sin1-\sin(N+1)$. The sine never settles down. Diverges.
+
+**From a training log.** The loss at the start is $2.8$. After 1000 steps it is $1.3$. Nobody wrote down the single changes. Their sum is still known: $1.3-2.8=-1.5$. Now a proof in five lines, as in many papers. Suppose each step lowers the loss by at least $0.01g_k^2$, where $g_k$ is the size of the gradient at step $k$. Add all steps: $0.01\sum g_k^2\le2.8-1.3=1.5$. So $\sum g_k^2\le150$ over 1000 steps, the average of $g_k^2$ is at most $0.15$, and at least one gradient is not larger than $\sqrt{0.15}\approx0.39$. That is the standard proof that gradient descent finds a place that is nearly flat. The heart of it is one telescoping sum.
+
+**A telescope made of angles.** $\sum_{n=1}^\infty\arctan\frac{1}{n^2+n+1}$ looks hopeless. But the formula for the tangent of a difference says $\arctan(n+1)-\arctan n=\arctan\frac{(n+1)-n}{1+n(n+1)}$, and that's exactly our term. So
+
+$$ S_N=\arctan(N+1)-\arctan1\to\frac\pi2-\frac\pi4=\frac\pi4
+
+| $N$ | terms added | $\arctan(N+1)-\frac\pi4$ |
+| --- | --- | --- |
+| $1$ | $0.3217$ | $0.3217$ |
+| $2$ | $0.4636$ | $0.4636$ |
+| $3$ | $0.5404$ | $0.5404$ |
+
+In a picture: rays from the origin to the points $(1,1),\,(1,2),\,(1,3),\dots$ Each term is the angle between two neighboring rays. All of them together open from $45°$ up to the vertical line, $90°$. Here you can literally see the telescope.
+
+@anim ud6l17_rays | **Watch it move: the angles open like a telescope.** | A ray turns from 45 degrees step by step to the points (1, 2), (1, 3), (1, 4), (1, 5); the angles add up and approach 90 degrees
+
+@fig rays | Rays from the origin to the points (1, 1), (1, 2), (1, 3), (1, 4) and (1, 5); the angles between them are the terms and add up to 45 degrees.
+
+## Step 8. Questions that come up
+**How do I recognize a telescoping series?** Three signs: a product of two neighbors in the bottom, a logarithm of a fraction, or a difference that is already written.
+
+**How many pairs do I write out?** As many as the gap plus two. Gap 1: three pairs. Gap 3: five pairs.
+
+**Can I use the shortcut when the factors aren't linear?** Only if the term really is a difference. $\frac{1}{n^2+1}$ can't be factored with real numbers, so there is no split and no folding. It converges (lesson 4), but the sum isn't a simple fraction.
+
+**Is there a check at the end?** Yes, always the same: add the first three or four terms with the calculator. For positive terms the result must be a bit below your sum, never above.
+
+**What if the two parts have a plus between them?** Then nothing cancels. $\sum\left(\frac1n+\frac1{n+1}\right)$ diverges. With changing signs it works again: $\sum(-1)^{n+1}\left(\frac1n+\frac{1}{n+1}\right)=1$.
+
+**May I use a comparison test instead?** Yes, if you only want to know whether it converges: $\frac{1}{n(n+1)}<\frac{1}{n^2}$. But only telescoping tells you the **value**.
+
+**Is every series telescoping?** In a way: $a_n=S_n-S_{n-1}$ always. But that only helps if you have a formula for $S_n$, and that is just what you're looking for.
 
 ## Summary
 
@@ -105,6 +334,18 @@ It stays between 0 and 1, but approaches nothing. Diverges.
 | 2 | write out $S_N$, four pairs and the end |
 | 3 | cancel, look at what stays |
 | 4 | $N\to\infty$ |
+| sum | $b_1-\lim b_{N+1}$ |
+
+**All sums you can find exactly now:**
+
+| type | how to recognize it | sum |
+| --- | --- | --- |
+| geometric | equal factor | $\frac{\text{first}}{1-r}$ |
+| telescoping | difference of neighbors | first minus limit |
+| known function | factorials, a number as input | value of $e^x$, $\sin x$, $\cos x$ |
+| from a power series | $\frac{x^n}{n}$ or $nx^n$ | $-\ln(1-x)$ or $\frac{x}{(1-x)^2}$ |
+
+For everything else you get bounds and approximations (lessons 4 and 10).
 
 ## Check yourself
 
@@ -137,11 +378,21 @@ It stays between 0 and 1, but approaches nothing. Diverges.
 
 10. Which converge? Choose all. (a) $\sum\left(\frac{1}{n^2}-\frac{1}{(n+1)^2}\right)$ (b) $\sum\left(\ln n-\ln(n+1)\right)$ (c) $\sum\left(\arctan(n+1)-\arctan n\right)$ (d) $\sum(n-(n+1))$
 => (a) with the sum 1 and (c) with $\frac\pi2-\frac\pi4=\frac\pi4$.
+11. $\sum_{n=1}^\infty\frac{-3}{(n+2)(n+3)}$?
+=> $-\frac{3}{n+2}+\frac{3}{n+3}$: $-1$
 
-11. Find the mistake. “$\sum_{n=1}^\infty\left(\frac1n-\frac{1}{n+2}\right)=1$, only the first term stays.”
+12. $S_N$ of $\sum_{n=1}^N\frac{1}{n(n+1)}$ is $0.98$. $N$?
+=> $1-\frac{1}{N+1}=0.98$, so $N+1=50$ and $N=49$
+
+13. Find the mistake. “$\sum_{n=1}^\infty\left(\frac1n-\frac{1}{n+2}\right)=1$, only the first term stays.”
 => With a gap of 2 two numbers stay: $1+\frac12$.
+14. Find the mistake. “$1-1+1-1+\dots$ stays between 0 and 1, so it converges to $\frac12$.”
+=> The partial sums are only 0 and 1. They never come close to $\frac12$ and don't settle.
 
-12. **Mixed review (unit 6, lesson 16).** $f=2x-\frac{x^3}{3}+\dots$ $f'''(0)$?
+15. $\sum_{n=1}^\infty\left(\cos\frac1n-\cos\frac{1}{n+1}\right)$?
+=> The first number stays, the end goes to $\cos0=1$: $\cos1-1\approx-0.460$.
+
+16. **Mixed review (unit 6, lesson 16).** $f=2x-\frac{x^3}{3}+\dots$ $f'''(0)$?
 => $3!\cdot\left(-\frac13\right)=-2$
 
 **No practice set here.** If you can write out $S_N$ and cancel without looking, go on to lesson 18.

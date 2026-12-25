@@ -1,9 +1,9 @@
 Calculus 2, unit 2, lesson 3 from scratch: powers of sine, cosine and tangent
-There is no direct rule for $\sin^3x$ or $\cos^2x$. But one identity and one formula turn all of them into easy integrals. Lesson 4 depends on this: after a trig substitution you always end up here.
+There is no line in your table for $\sin^3x$ or for $\cos^2x$. You can stare at $\int\cos^3x\,dx$ and find no $u$, because the derivative of the cosine, a sine, is missing. But two tricks turn all these integrals into easy ones. Both only rewrite the integrand with an identity from precalculus. This lesson is also the tool for the next one: after a trig substitution you always end up here.
 
 The one idea behind the whole lesson: **is there an odd power? Then split one factor off and substitute. Only even powers? Then use the double angle to halve them.**
 
-**Where you will use this.** Sines and cosines of different frequencies describe seasonal data, sound, and the positions of words in a language model. That they don't disturb each other rests on integrals such as $\int_0^{2\pi}\sin x\cos2x\,dx=0$.
+**Where you will use this.** Sines and cosines of different frequencies describe seasonal data, sound, and the positions of words in a language model. That they don't disturb each other rests on integrals such as $\int_0^{2\pi}\sin x\cos2x\,dx=0$. And the mean of $\sin^2$ over a year, one half, is what you need for the variance of a seasonal curve.
 
 @fig half | The curve sin²x from 0 to 2π, swinging between 0 and 1 around the dashed line one half. The hills above the line fit into the valleys below it.
 
@@ -23,89 +23,305 @@ The one idea behind the whole lesson: **is there an odd power? Then split one fa
 => (c) $\frac12\sin(2x)+C$. Unit 2, lesson 1.
 => (d) $\tan^2x+1=\sec^2x$
 
-## Step 1. An odd power: split one off
+## Step 1. The four identities you need
+
+Everything in this lesson comes from four lines. Two of them you know by heart. The other two you can find again in ten seconds.
+
+**1. The circle.** A point on the unit circle has the coordinates $(\cos x,\sin x)$ and the distance 1 from the middle. So by Pythagoras
+
+$$ \sin^2x+\cos^2x=1
+
+You use it solved for one square: $\sin^2x=1-\cos^2x$ or $\cos^2x=1-\sin^2x$. It trades **two** sines for two cosines, and back. It can't trade a single sine. For this there would be a root. That is the reason why everything depends on whether a power is odd or even.
+
+**2. The circle divided by $\cos^2x$.** Every term is divided:
+
+$$ \tan^2x+1=\sec^2x
+
+**3 and 4. The double angle.** Start from $\cos2x=\cos^2x-\sin^2x$. Replace $\cos^2x$ by $1-\sin^2x$ and you get $\cos2x=1-2\sin^2x$. Solve for the square. Or replace $\sin^2x$ by $1-\cos^2x$ and get $\cos2x=2\cos^2x-1$. Solve again:
+
+$$ \sin^2x=\frac{1-\cos2x}{2},\qquad\cos^2x=\frac{1+\cos2x}{2}
+
+On the left there is a square, on the right there is none. The price is that the angle doubles. That is a good trade, because $\cos2x$ is easy to integrate.
+
+!! which one has the minus? | Test with $x=0$: $\sin^20=0$, so it must be $\frac{1-\cos0}{2}=0$. The **sine** has the minus.
+
+**The notation.** $\sin^3x$ means $(\sin x)^3$: first the sine, then the power. $\sin x^3$ would be something else: first the power, then the sine. And $\sin^{-1}x$ is an exception. It doesn't mean $\frac{1}{\sin x}$ but the arcsine.
+
+**Why the obvious way fails.** $\int\cos^3x\,dx$ is **not** $\frac{\cos^4x}{4}$. Differentiate it: $\cos^3x\cdot(-\sin x)$. The chain rule leaves a factor $-\sin x$, and this factor isn't in the exercise. If it were there, everything would be simple: $\int\cos^3x\sin x\,dx=-\frac{\cos^4x}{4}+C$. So what we want is one lonely sine or cosine that can become $du$. The next step makes one.
+
+?? Which of these is an ordinary substitution without any trick? (a) $\int\sin^5x\cos x\,dx$ (b) $\int\sin^5x\,dx$
+=> (a). $u=\sin x$, $du=\cos x\,dx$, so $\frac{\sin^6x}{6}+C$. In (b) the cosine is missing.
+
+## Step 2. An odd power: split one off
+
+The plan for $\int\sin^3x\,dx$. Three sines stand there. Put **one** aside. It will become $du$. Two are left, and two can be traded for cosines:
 
 $$ \int\sin^3x\,dx=\int\sin^2x\cdot\sin x\,dx=\int\left(1-\cos^2x\right)\sin x\,dx
 
-Now $u=\cos x$, $du=-\sin x\,dx$:
+It looks longer than before. But look again: everything in the bracket is made of cosines, and next to it stands $\sin x\,dx$, the derivative of the cosine up to the sign. That is a substitution. $u=\cos x$, $du=-\sin x\,dx$:
 
 $$ -\int(1-u^2)\,du=-u+\frac{u^3}{3}=-\cos x+\frac{\cos^3x}{3}+C
 
 **Who is split off?** One factor of the **odd** power. It becomes $du$. The rest turns into the other function.
 
+**You can also multiply out first.** $\int(\sin x-\cos^2x\sin x)\,dx$. The first part is in the table: $-\cos x$. The second is a function of the cosine next to its derivative, the reverse chain rule: $+\frac{\cos^3x}{3}$. Same result, one letter less. In the videos you see both ways. Take $u$ as long as you are not sure about the signs.
+
 @anim ud2l3_split | **Watch it move: one sine steps aside.** | sin³x splits into sin²x and sin x; sin²x becomes 1 − cos²x and sin x dx becomes −du
+
+**Check by differentiating.** $\frac{d}{dx}\left(-\cos x+\frac{\cos^3x}{3}\right)=\sin x+\cos^2x\cdot(-\sin x)=\sin x(1-\cos^2x)=\sin x\cdot\sin^2x$. Correct. You go through the same identity again, in the other direction.
+
+@fig cubes | The curves sin x, sin³x from 0 to π. The areas are 2 and four thirds.
+
+**Check with an area.** $\int_0^\pi\sin^3x\,dx=\left[-\cos x+\frac{\cos^3x}{3}\right]_0^\pi$. At $\pi$: $1-\frac13=\frac23$. At 0: $-1+\frac13=-\frac23$. The difference is $\frac43$. In {cubes} the curve of $\sin^3x$ lies below $\sin x$, because a number between 0 and 1 gets smaller when you cube it. So the area must be less than 2. It is.
+
+**A higher odd power.** $\int\cos^5x\,dx$. Put one cosine aside. Four are left, which is two squares:
+
+$$ \int\left(\cos^2x\right)^2\cos x\,dx=\int\left(1-\sin^2x\right)^2\cos x\,dx=\int(1-u^2)^2\,du
+
+Now square the bracket: $1-2u^2+u^4$. Integrate: $u-\frac23u^3+\frac15u^5$. So $\sin x-\frac23\sin^3x+\frac15\sin^5x+C$. The seventh power would give $(1-u^2)^3$. More arithmetic, no new idea.
+
+!! square the bracket completely. | $(1-u^2)^2=1-2u^2+u^4$. The middle term is often forgotten. $1+u^4$ or $1-u^4$ is wrong.
+
+**The powers with a table of areas.** From 0 to $\pi$, all odd powers of the sine:
+
+| power | with $u=\cos x$ | area |
+| --- | --- | --- |
+| $\sin x$ | $\int_{-1}^1du$ | $2$ |
+| $\sin^3x$ | $\int_{-1}^1(1-u^2)\,du$ | $\frac43$ |
+| $\sin^5x$ | $\int_{-1}^1(1-u^2)^2\,du$ | $\frac{16}{15}$ |
+
+Each is a bit smaller than the last. That fits: $\sin x$ is at most 1, so a higher power is lower at every place except at the top. The area can never become 0, but it gets as small as you like. (The minus of $du$ has turned the bounds around: from 1 to $-1$ became from $-1$ to 1.)
 
 ?? $\int\cos^3x\,dx$?
 => $\int(1-\sin^2x)\cos x\,dx=\sin x-\frac{\sin^3x}{3}+C$
 
-## Step 2. Two functions
+## Step 3. Two functions multiplied
 
-$\int\sin^3x\cos^2x\,dx$. The sine is odd. Split one sine off, $u=\cos x$:
+$\int\sin^3x\cos^2x\,dx$. Which one is odd? The sine. Split one sine off, trade the other two, $u=\cos x$:
 
-$$ -\int(1-u^2)\,u^2\,du=-\frac{u^3}{3}+\frac{u^5}{5}=\frac{\cos^5x}{5}-\frac{\cos^3x}{3}+C
+$$ -\int(1-u^2)\,u^2\,du=-\int(u^2-u^4)\,du=-\frac{u^3}{3}+\frac{u^5}{5}=\frac{\cos^5x}{5}-\frac{\cos^3x}{3}+C
 
-| Powers | split off | $u$ |
-| --- | --- | --- |
-| sine odd | one sine | $\cos x$ |
-| cosine odd | one cosine | $\sin x$ |
-| both odd | either one | the smaller power is less work |
-| both even | nothing | Step 3 |
+**The same with an odd cosine.** $\int\sin^4x\cos^3x\,dx$. Now one cosine goes aside, and $\cos^2x=1-\sin^2x$:
 
-!! the minus of $u=\cos x$. | $du=-\sin x\,dx$. With $u=\sin x$ there is no minus. Check with the derivative.
+$$ \int\sin^4x\left(1-\sin^2x\right)\cos x\,dx=\int(u^4-u^6)\,du=\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C
 
-?? $\int\sin^4x\cos^3x\,dx$?
-=> $u=\sin x$: $\int u^4(1-u^2)du=\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C$
+The even power is never touched. It simply becomes a power of $u$. That it is even doesn't matter here.
 
-## Step 3. Only even powers: halve them
+| Powers | split off | $u$ | sign |
+| --- | --- | --- | --- |
+| sine odd | one sine | $\cos x$ | minus in front |
+| cosine odd | one cosine | $\sin x$ | no minus |
+| both odd | from the smaller power | the other function | see above |
+| both even | nothing | Step 4 | |
 
-$$ \sin^2x=\frac{1-\cos2x}{2},\qquad\cos^2x=\frac{1+\cos2x}{2}
+**Both odd.** $\int\sin^5x\cos^3x\,dx$. If you split a cosine off, two cosines have to be traded: one bracket. If you split a sine off, four sines have to be traded: a bracket squared. So take the smaller power: $\int u^5(1-u^2)\,du=\frac{\sin^6x}{6}-\frac{\sin^8x}{8}+C$.
 
-So $\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C$.
+**The other power needn't be a whole number.** $\int\sqrt{\sin x}\,\cos^3x\,dx=\int u^{1/2}(1-u^2)\,du=\frac23(\sin x)^{3/2}-\frac27(\sin x)^{7/2}+C$. Only the odd power has to be a whole number.
 
-{half} shows it: $\sin^2x$ swings around $\frac12$. **Over full waves its mean is $\frac12$.** So $\int_0^{2\pi}\sin^2x\,dx=\frac12\cdot2\pi=\pi$ without any calculation. The same for $\int_0^\pi$ or $\int_0^{\pi/2}$ (a quarter wave of sine is half a wave of $\sin^2$): $\frac\pi2$ and $\frac\pi4$.
+@fig map | A decision chart for sine and cosine powers. Is one of the powers odd? Yes: split one factor off, trade the rest with sin² + cos² = 1, substitute. No: halve with the double angle and multiply out.
+
+!! the minus of $u=\cos x$. | $du=-\sin x\,dx$. With $u=\sin x$ there is no minus. If two offered answers differ only in the signs, this is the reason.
+
+!! don't integrate too early. | $\int\sin^3x\cos^2x\,dx$ is not $\frac{\sin^4x}{4}\cdot\frac{\cos^3x}{3}$. An integral of a product is not the product of the integrals.
+
+?? $\int\sin^3x\cos^4x\,dx$?
+=> $u=\cos x$: $-\int(1-u^2)u^4\,du=\frac{\cos^7x}{7}-\frac{\cos^5x}{5}+C$
+
+## Step 4. Only even powers: halve them
+
+What happens to $\int\sin^2x\,dx$ with the first trick? You split one sine off, and one sine is left. One sine can't be traded without a root. The trick fails. So take the double angle:
+
+$$ \int\sin^2x\,dx=\int\left(\frac12-\frac12\cos2x\right)dx=\frac x2-\frac{\sin2x}{4}+C
+
+Where does the 4 come from? One factor 2 was already there. The other comes from the inside $2x$: $\int\cos2x\,dx=\frac{\sin2x}{2}$. In the same way $\int\cos^2x\,dx=\frac x2+\frac{\sin2x}{4}+C$. Add both: $x$. It has to be like this, because $\sin^2x+\cos^2x=1$ and $\int1\,dx=x$.
+
+{half} shows the formula: $\sin^2x$ swings around the height $\frac12$, twice as fast as the sine. **Over full waves its mean is $\frac12$.** So $\int_0^{2\pi}\sin^2x\,dx=\frac12\cdot2\pi=\pi$ without any calculation. The same works from 0 to $\pi$ and even from 0 to $\frac\pi2$. In general it works if the $\sin2x$ at the end is zero at both bounds:
+
+| Bounds | length | $\int\sin^2x\,dx$ | $\int\cos^2x\,dx$ |
+| --- | --- | --- | --- |
+| 0 to $2\pi$ | $2\pi$ | $\pi$ | $\pi$ |
+| 0 to $\pi$ | $\pi$ | $\frac\pi2$ | $\frac\pi2$ |
+| 0 to $\frac\pi2$ | $\frac\pi2$ | $\frac\pi4$ | $\frac\pi4$ |
+| 0 to $\frac\pi4$ | $\frac\pi4$ | $\frac\pi8-\frac14$ | $\frac\pi8+\frac14$ |
+
+In the last line the rule breaks: from 0 to $\frac\pi4$ the sine is still small and the cosine still big, so they don't share fairly. $\sin\frac{2\pi}{4}=1$, not 0.
 
 @anim ud2l3_half | **Watch it move: $\sin^2x$ and $\cos^2x$ share the area.** | sin²x and cos²x are stacked: together they always give 1, and each gets half of the area π from 0 to π
 
-**Fourth power:** square the formula and halve again.
+**Another angle.** $\int\cos^2(3x)\,dx$. The formula says “the angle doubles”: $\cos^2(3x)=\frac{1+\cos6x}{2}$. So $\frac x2+\frac{\sin6x}{12}+C$.
 
-$$ \sin^4x=\frac{1-2\cos2x+\cos^22x}{4}=\frac38-\frac12\cos2x+\frac18\cos4x
-
-!! which one has the minus? | Test with $x=0$: $\sin^20=0$, so it must be $1-\cos0=0$. The sine has the minus.
+!! the angle doubles, whatever it is. | From $\sin^2(5x)$ you get $\cos(10x)$, not $\cos(2x)$ and not $\cos(5x)$.
 
 ?? $\int_0^{\pi}\cos^2(3x)\,dx$?
-=> $\frac\pi2$. The mean is $\frac12$ over full waves.
+=> $\frac\pi2$. $\sin6x$ is zero at both bounds, so only $\frac x2$ counts.
 
-## Step 4. Tangent
+## Step 5. The fourth power, line by line
 
-Use $\tan^2x=\sec^2x-1$. The derivative of $\tan x$ is $\sec^2x$.
+$\int\sin^4x\,dx$ is the longest integral in this lesson. Every line is easy. You must only stay calm.
 
-$$ \int\tan^3x\,dx=\int\tan x\sec^2x\,dx-\int\tan x\,dx=\frac{\tan^2x}{2}-\ln|\sec x|+C
+*Line 1. Write it as a square of a square.* $\sin^4x=\left(\sin^2x\right)^2=\left(\frac{1-\cos2x}{2}\right)^2$.
 
-And if tangent and cosine are mixed, write everything with sine and cosine:
+*Line 2. Square.* The number below becomes 4. On top there are three terms: $\frac{1-2\cos2x+\cos^22x}{4}$.
 
-$$ \cos^2x\tan^3x=\frac{\sin^3x}{\cos x}=\frac{(1-\cos^2x)\sin x}{\cos x}
+*Line 3. There is still a square.* $\cos^22x$ is an even power again. So halve once more, with the angle doubled from $2x$ to $4x$: $\cos^22x=\frac12+\frac12\cos4x$.
 
-With $u=\cos x$: $-\int\left(\frac1u-u\right)du=\frac{\cos^2x}{2}-\ln|\cos x|+C$.
+*Line 4. Collect.* $1+\frac12=\frac32$. So
 
-?? $\int\tan^2x\,dx$?
-=> $\tan x-x+C$
+$$ \sin^4x=\frac14\left(\frac32-2\cos2x+\frac12\cos4x\right)=\frac38-\frac12\cos2x+\frac18\cos4x
 
-## Step 5. The practice set
+*Line 5. Integrate every term.* Each inside number goes below:
 
-**Integration using trigonometric identities** has three types: odd powers, squares with bounds, and tangent. Everything is multiple choice. If two answers differ only in signs, differentiate one of them, or put in a value: for example $x=0$ and $x=\frac\pi2$.
+$$ \int\sin^4x\,dx=\frac38x-\frac14\sin2x+\frac{1}{32}\sin4x+C
 
-@fig cubes | The curves sin x, sin³x from 0 to π. The areas are 2 and four thirds.
+@fig four | The curve sin⁴x from 0 to 2π with the dashed line at three eighths, compared with sin²x and its line at one half.
 
-A quick test for Step 1: $\int_0^\pi\sin^3x\,dx=\left[-\cos x+\frac{\cos^3x}{3}\right]_0^\pi=\frac23-\left(-\frac23\right)=\frac43$. In {cubes} the curve of $\sin^3x$ lies below $\sin x$, so the area must be less than 2. Correct.
+**Check with a mean.** Over a full wave the two cosines vanish. The mean of $\sin^4x$ is $\frac38$. In {four} it lies lower than the mean $\frac12$ of $\sin^2x$, because squaring a number between 0 and 1 makes it smaller. And it is more than $\frac14=\left(\frac12\right)^2$. The mean of the squares is bigger than the square of the mean. That is a fact from statistics: the difference is the variance, here $\frac38-\frac14=\frac18$.
+
+@anim ud2l3_four | **Watch it move: build $\sin^4x$ from three waves.** | The constant three eighths, then minus one half cos 2x is added, then one eighth cos 4x; the sum is exactly sin⁴x
+
+**Both even, two functions.** $\int\sin^2x\cos^2x\,dx$. Use both formulas: $\frac{1-\cos2x}{2}\cdot\frac{1+\cos2x}{2}=\frac{1-\cos^22x}{4}=\frac{\sin^22x}{4}$. Halve again: $\frac{1-\cos4x}{8}$. So $\frac x8-\frac{\sin4x}{32}+C$.
+
+A shortcut for this one: $\sin x\cos x=\frac12\sin2x$. Square it, and you are at $\frac{\sin^22x}{4}$ at once.
+
+!! don't forget to double again. | In line 3 the angle was already $2x$. Doubled it is $4x$. If you write $\cos^22x=\frac{1+\cos2x}{2}$, the check with $x=\frac\pi4$ shows it: left 0, right $\frac12$.
+
+**The means of the even powers** are worth a look, since they come back in statistics and physics:
+
+| power | mean over a full wave |
+| --- | --- |
+| $\sin^2x$ | $\frac12$ |
+| $\sin^4x$ | $\frac12\cdot\frac34=\frac38$ |
+| $\sin^6x$ | $\frac12\cdot\frac34\cdot\frac56=\frac{5}{16}$ |
+
+Do you see the pattern? Each step multiplies by the next fraction (odd over even). So $\int_0^{2\pi}\sin^6x\,dx=2\pi\cdot\frac5{16}=\frac{5\pi}{8}$, without any double angle. For cosine the same numbers hold, because its curve is only shifted.
+
+?? $\int\cos^4x\,dx$? Use the result for the sine: which sign changes?
+=> Only the sign in front of $\cos2x$. So $\frac38x+\frac14\sin2x+\frac{1}{32}\sin4x+C$.
+
+## Step 6. Tangent
+
+The derivative of $\tan x$ is $\sec^2x$. And $\tan^2x=\sec^2x-1$. These two fit together perfectly.
+
+**The square.** $\int\tan^2x\,dx=\int(\sec^2x-1)\,dx=\tan x-x+C$. That is all.
+
+**The first power.** $\int\tan x\,dx=\int\frac{\sin x}{\cos x}\,dx=-\ln|\cos x|+C$. The same can be written as $\ln|\sec x|+C$, because $\sec x=\frac{1}{\cos x}$ and a minus in front of a logarithm turns the fraction over. In exercises you meet both forms. They are equal.
+
+**The cube.** Split off a **square** here, not one factor, because the derivative $\sec^2x$ is a square:
+
+$$ \int\tan^3x\,dx=\int\tan x\left(\sec^2x-1\right)dx=\int\tan x\sec^2x\,dx-\int\tan x\,dx=\frac{\tan^2x}{2}-\ln|\sec x|+C
+
+In the first integral $u=\tan x$ and $du=\sec^2x\,dx$. The second was just above.
+
+**The fourth power.** $\tan^4x=\tan^2x(\sec^2x-1)=\tan^2x\sec^2x-\tan^2x$. So $\frac{\tan^3x}{3}-(\tan x-x)+C=\frac{\tan^3x}{3}-\tan x+x+C$. Every step down takes two powers away.
+
+**Tangent mixed with cosine.** Write everything with sine and cosine. Then you are back in Step 3:
+
+$$ \cos^2x\tan^3x=\cos^2x\cdot\frac{\sin^3x}{\cos^3x}=\frac{\sin^3x}{\cos x}=\frac{(1-\cos^2x)\sin x}{\cos x}
+
+With $u=\cos x$: $-\int\frac{1-u^2}{u}\,du=-\int\left(\frac1u-u\right)du=-\ln|u|+\frac{u^2}{2}$. So $\frac{\cos^2x}{2}-\ln|\cos x|+C$. The sine was odd, so one sine became $du$. That the cosine stands below doesn't matter.
+
+@fig tan | The curves tan x and tan³x from 0 to 1.2. The tan³x curve lies below tan x until π/4, where both are 1, and above it afterwards.
+
+**With bounds.** $\int_0^{\pi/4}\tan^3x\,dx=\left[\frac{\tan^2x}{2}+\ln|\cos x|\right]_0^{\pi/4}=\frac12+\ln\frac{1}{\sqrt2}=\frac12-\frac12\ln2\approx0.153$. In {tan} you see that the area is small. Up to $\frac\pi4$ the tangent is below 1, and its cube is even lower.
+
+?? $\int_0^{\pi/4}\tan^2x\,dx$?
+=> $\left[\tan x-x\right]_0^{\pi/4}=1-\frac\pi4\approx0.215$
+
+## Step 7. Two extensions: secant, and different frequencies
+
+**Even powers of the secant.** $\int\sec^4x\,dx$. The derivative of the tangent is $\sec^2x$, so put one $\sec^2x$ aside. The other becomes $1+\tan^2x$. With $u=\tan x$:
+
+$$ \int\left(1+\tan^2x\right)\sec^2x\,dx=\int(1+u^2)\,du=\tan x+\frac{\tan^3x}{3}+C
+
+It is the same idea as in Step 2: put aside what you need for $du$, and trade the rest. Odd powers of the secant are harder. $\int\sec x\,dx=\ln|\sec x+\tan x|+C$ is a result to look up. You can check it: the derivative of $\sec x+\tan x$ is $\sec x\tan x+\sec^2x=\sec x\,(\tan x+\sec x)$. Divided by $\sec x+\tan x$, $\sec x$ is left.
+
+**Two different frequencies.** $\int\sin x\cos2x\,dx$. The angles are different, so first make them equal. $\cos2x=2\cos^2x-1$ is best, because then there are only cosines next to one sine:
+
+$$ \int\sin x\left(2\cos^2x-1\right)dx=-\int(2u^2-1)\,du=-\frac23\cos^3x+\cos x+C
+
+From 0 to $2\pi$ this gives 0, because the cosine has the same value at both ends. It is no accident. Over a full wave, sine and cosine waves with different whole frequencies always give 0 when you multiply and integrate them. People say they are *orthogonal*, as if they stood at a right angle. That is why you can take a signal apart into waves, one frequency at a time, without the others getting in the way. You will meet this again when you read about Fourier series and about position codes in language models.
+
+**Products of different waves, the three formulas.** From precalculus:
+
+$$ \sin a\cos b=\frac{\sin(a+b)+\sin(a-b)}{2}
+
+$$ \sin a\sin b=\frac{\cos(a-b)-\cos(a+b)}{2},\qquad\cos a\cos b=\frac{\cos(a-b)+\cos(a+b)}{2}
+
+Example: $\int\sin3x\cos2x\,dx=\frac12\int(\sin5x+\sin x)\,dx=-\frac{\cos5x}{10}-\frac{\cos x}{2}+C$. From 0 to $\pi$: $\frac{2}{10}+\frac22=\frac65$.
+
+**Why this matters: Fourier.** From 0 to $2\pi$ the product of two waves with **different** whole frequencies always gives 0, and a wave times itself gives $\pi$. So you can find out how much of the yearly wave is in the weekly numbers of a disease: multiply the data by $\sin$ of that frequency and add up. All other waves contribute nothing. This one property is the basis of sound compression, of image formats, and of the position codes in language models.
+
+@fig waves | Left sin 2x times sin 3x over a full circle: areas above and below cancel. Right sin 2x times itself: always at or above 0, area π.
+
+?? $\int_0^{\pi/4}\sec^4x\,dx$?
+=> $\left[\tan x+\frac{\tan^3x}{3}\right]_0^{\pi/4}=1+\frac13=\frac43$
+
+## Step 8. Eight integrals, sorted
+
+Before you calculate, decide. Read the integral, say the tool, then compare. The deciding is what you train here, not the arithmetic.
+
+| Integral | What you see | First line |
+| --- | --- | --- |
+| $\int\sin^7x\cos x\,dx$ | a cosine is already waiting | $u=\sin x$, no identity |
+| $\int\sin^7x\,dx$ | odd, alone | one sine aside, $(1-\cos^2x)^3$ |
+| $\int\cos^6x\,dx$ | even, alone | $\left(\frac{1+\cos2x}{2}\right)^3$ |
+| $\int\sin^2x\cos^5x\,dx$ | the cosine is odd | one cosine aside, $u=\sin x$ |
+| $\int\cos^2(4x)\,dx$ | square, angle $4x$ | $\frac{1+\cos8x}{2}$ |
+| $\int\tan^5x\sec^2x\,dx$ | the derivative of $\tan x$ is waiting | $u=\tan x$, no identity |
+| $\int\tan^2(3x)\,dx$ | square of a tangent | $\sec^2(3x)-1$ |
+| $\int\frac{\sin^3x}{\cos^2x}\,dx$ | the sine is odd | one sine aside, $u=\cos x$ |
+
+Let us finish the last three.
+
+*Tangent with a secant squared:* $\int u^5\,du=\frac{\tan^6x}{6}+C$. One line. If you had started to rewrite $\tan^5x$, you would still be busy. So look for a waiting derivative first.
+
+*Tangent of $3x$:* $\int\sec^2(3x)\,dx=\frac13\tan3x$. So $\frac13\tan3x-x+C$. The inside number 3 divides only the first term. The 1 has no inside.
+
+*A fraction:* $\int\frac{(1-\cos^2x)\sin x}{\cos^2x}\,dx=-\int\frac{1-u^2}{u^2}\,du=-\int(u^{-2}-1)\,du=\frac1u+u=\sec x+\cos x+C$. Split the fraction before you integrate. And $\frac{1}{\cos x}$ is $\sec x$.
+
+**A substitution in front.** $\int x\sin^2(x^2)\,dx$. Two things are mixed here: an ordinary inside $x^2$ with its $x$, and a square of a sine. First $w=x^2$, $x\,dx=\frac12\,dw$. Then $\frac12\int\sin^2w\,dw=\frac12\left(\frac w2-\frac{\sin2w}{4}\right)=\frac{x^2}{4}-\frac{\sin(2x^2)}{8}+C$. In the exam and in the exercises such mixtures look frightening. Take one layer at a time.
+
+?? What is the first line for $\int\sin^3(2x)\,dx$, and what is $du$?
+=> $\int(1-\cos^22x)\sin2x\,dx$ with $u=\cos2x$, $du=-2\sin2x\,dx$. The result is $-\frac12\cos2x+\frac16\cos^32x+C$.
+
+## Step 9. Four slips and how to catch them
+
+| Slip | Example | Catch it |
+| --- | --- | --- |
+| power rule without $du$ | $\int\sin^2x\,dx=\frac{\sin^3x}{3}$ | differentiate: a $\cos x$ too many |
+| angle not doubled | $\sin^2(3x)=\frac{1-\cos3x}{2}$ | put in $x=\frac\pi6$: left 1, right $\frac12$ |
+| wrong sign in the double angle | $\cos^2x=\frac{1-\cos2x}{2}$ | put in $x=0$: left 1, right 0 |
+| minus of $du$ lost | $\int\sin^3x\,dx=\cos x-\frac{\cos^3x}{3}$ | area from 0 to $\pi$ would be negative |
+
+**Two right answers can look different.** For $\int\sin x\cos x\,dx$ one person gets $\frac{\sin^2x}{2}$, another $-\frac{\cos^2x}{2}$, a third $-\frac{\cos2x}{4}$. Put in $x=0$: 0, $-\frac12$, $-\frac14$. Put in $x=\frac\pi2$: $\frac12$, 0, $\frac14$. Every one grows by $\frac12$ from the first place to the second. So they differ only by a constant, and all are right. That is a good quick test: compare the **difference** between two places, not the values.
+
+?? Is $-\frac{\cos2x}{4}$ or $\frac{\cos2x}{4}$ an antiderivative of $\sin x\cos x$?
+=> The first. $\sin x\cos x=\frac12\sin2x$, and $\int\frac12\sin2x\,dx=-\frac14\cos2x$.
+
+## Step 10. The practice set
+
+**Integration using trigonometric identities** has three types, all multiple choice.
+
+1. **An odd power**, alone or with an even partner. Four answers differ in signs and in sine versus cosine. *Example:* $\int\cos^3x\sin^4x\,dx$. The cosine is odd, so the answer is made of sines: $\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C$. You can cross out every answer with cosines before you calculate. And the powers go up by 2, never by 1: an answer with $\sin^5x$ and $\sin^6x$ is out too.
+
+2. **A square with bounds.** *Example:* $\int_0^{\pi/2}\sin^2(2x)\,dx$. Mean $\frac12$, length $\frac\pi2$, $\sin4x$ is zero at both ends: $\frac\pi4$. Almost no writing.
+
+3. **Tangent**, alone or with a cosine. *Example:* $\int\cos^4x\tan^3x\,dx=\int\sin^3x\cos x\,dx=\frac{\sin^4x}{4}+C$. After cancelling, nothing hard was left. So cancel first, always.
+
+If two answers are left, differentiate one of them. Or put in two values, for example 0 and $\frac\pi2$, and compare with the area.
 
 ## Summary
 
-| Integral | Tool |
-| --- | --- |
-| $\sin^3$, $\cos^3$, one odd | split off, $\sin^2+\cos^2=1$ |
-| $\sin^2$, $\cos^2$, all even | double angle |
-| $\tan^2$, $\tan^3$ | $\tan^2x=\sec^2x-1$ |
-| mean of $\sin^2$ over full waves | $\frac12$ |
+| Integral | Tool | Result |
+| --- | --- | --- |
+| $\sin^3x$ | split off a sine | $-\cos x+\frac{\cos^3x}{3}$ |
+| $\cos^3x$ | split off a cosine | $\sin x-\frac{\sin^3x}{3}$ |
+| $\sin^2x$ | double angle | $\frac x2-\frac{\sin2x}{4}$ |
+| $\cos^2x$ | double angle | $\frac x2+\frac{\sin2x}{4}$ |
+| $\tan^2x$ | $\sec^2x-1$ | $\tan x-x$ |
+| $\tan^3x$ | $\tan x(\sec^2x-1)$ | $\frac{\tan^2x}{2}-\ln\lvert\sec x\rvert$ |
+
+You don't have to learn the right column. Learn the middle one.
 
 ## Check yourself
 
@@ -133,7 +349,7 @@ A quick test for Step 1: $\int_0^\pi\sin^3x\,dx=\left[-\cos x+\frac{\cos^3x}{3}\
 8. $\int\tan x\sec^2x\,dx$?
 => $\frac{\tan^2x}{2}+C$
 
-9. $\int_0^{2\pi}\sin^4x\,dx$? Use the formula of Step 3.
+9. $\int_0^{2\pi}\sin^4x\,dx$? Use the formula of Step 5.
 => Only $\frac38$ remains: $\frac38\cdot2\pi=\frac{3\pi}{4}$
 
 10. For which do you need the double angle? Choose all. (a) $\sin^2x$ (b) $\sin^2x\cos^2x$ (c) $\sin^2x\cos^3x$ (d) $\cos^4x$
@@ -142,7 +358,22 @@ A quick test for Step 1: $\int_0^\pi\sin^3x\,dx=\left[-\cos x+\frac{\cos^3x}{3}\
 11. Find the mistake. “$\int\sin^3x\,dx=\frac{\sin^4x}{4}+C$.”
 => The factor $\cos x$ for $du$ is missing. Differentiating gives $\sin^3x\cos x$.
 
-12. **Mixed review (unit 2, lesson 2).** $\int\frac{x+5}{x+2}\,dx$?
+12. Find the mistake. “$\int\cos^3x\,dx=\int(1-\sin^2x)\,du=x-\frac{\sin^3x}{3}+C$ with $u=\sin x$.”
+=> $1$ integrated over $u$ is $u=\sin x$, not $x$. Replace every $x$ before you integrate: $\int(1-u^2)\,du$.
+
+13. $\int\sin^5x\cos^2x\,dx$: which $u$, and what is the integral in $u$?
+=> $u=\cos x$: $-\int(1-u^2)^2u^2\,du$
+
+14. $\int\frac{\cos^3x}{\sin x}\,dx$?
+=> $u=\sin x$: $\int\frac{1-u^2}{u}\,du=\ln|\sin x|-\frac{\sin^2x}{2}+C$
+
+15. Without calculating: which is bigger, $\int_0^{\pi/4}\sin^2x\,dx$ or $\int_0^{\pi/4}\cos^2x\,dx$? What is their sum?
+=> The cosine one. The sum is $\frac\pi4$, because $\sin^2x+\cos^2x=1$.
+
+16. **Mixed review (unit 2, lesson 1).** $\int\sin x\,e^{\cos x}\,dx$?
+=> $u=\cos x$: $-e^{\cos x}+C$
+
+17. **Mixed review (unit 2, lesson 2).** $\int\frac{x+5}{x+2}\,dx$?
 => $x+3\ln|x+2|+C$
 
 **Ready for the practice set?** The exercise is **Integration using trigonometric identities**. If questions 2, 5 and 8 went well, go ahead.

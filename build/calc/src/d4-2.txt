@@ -4,6 +4,7 @@ Displacement, distance, position: you know the three questions. In this second p
 The one idea behind the whole lesson: **the integral of the velocity is a change of position. Everything else depends on the signs of $v$ and $a$.**
 
 **Where you will use this.** Net change and total change are different in every field: births minus deaths, or births plus deaths? Money left, or money moved?
+You ride on a straight street and stop for a moment. How far have you come? There are two honest answers. “I am 200 meters from home.” Or: “I have ridden 1.4 kilometers”, because you went back and forth. The first is about where you are. The second is about the way. This lesson keeps the two apart.
 
 @fig one | Left: the velocity t² − 4t + 3 from 0 to 4 with three areas of 4/3 each, above, below and above the axis. Right: a number line with the way: 4/3 forward, 4/3 back, 4/3 forward.
 
@@ -22,8 +23,62 @@ The one idea behind the whole lesson: **the integral of the velocity is a change
 => (b) $\frac{t^3}{3}-2t^2+3t+C$
 => (c) $2t-4$
 => (d) $\frac43$
+## Step 1. Velocity with a sign
 
-## Step 1. The integral, piece by piece
+A particle moves on a straight line, for example on a number line. Three functions of the time belong to it:
+
+- $s(t)$, the **position**: at which number is it?
+- $v(t)=s'(t)$, the **velocity**: how fast does the position change? **Positive means to the right, negative means to the left.** So the velocity has a direction.
+- $a(t)=v'(t)$, the **acceleration**: how fast does the velocity change?
+
+The **speed** is the velocity without its sign, $\lvert v(t)\rvert$. The speedometer of a car shows the speed. If you drive backward with 10 km per hour, the velocity is $-10$ and the speed is 10.
+
+Downward you differentiate: $s\to v\to a$. Upward you integrate: $a\to v\to s$. In this lesson you mostly go up.
+
+**The basic example.** $v(t)=6-2t$ meters per second, $t$ in seconds. At $t=0$ the particle moves to the right with 6 m/s. It gets slower. At $t=3$ it stands still for a moment. Then the velocity is negative: it moves to the left, faster and faster.
+
+| $t$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $v$ | 6 | 4 | 2 | 0 | $-2$ | $-4$ | $-6$ |
+| speed | 6 | 4 | 2 | 0 | 2 | 4 | 6 |
+
+?? $v(4)=-7$ m/s. In which direction, and how fast?
+=> To the left, with the speed 7 m/s.
+
+## Step 2. Displacement and distance
+
+**Displacement** is the change of position: where am I at the end, compared with the start? **Distance** (also called total distance traveled) is the length of the whole way, with every back and forth.
+
+$$ \text{displacement}=\int_a^bv(t)\,dt,\qquad\text{distance}=\int_a^b\lvert v(t)\rvert\,dt
+
+**Why the integral?** Velocity times time is a way: meters per second times seconds gives meters. If the velocity changes, you cut the time into tiny pieces, multiply each, and add. That is an integral, and in the picture it is an area. Area below the axis counts negative, because there the way goes back.
+
+**For the basic example, from 0 to 3.** The area is a triangle with the base 3 and the height 6: 9. All above the axis. Displacement 9 m, distance 9 m. As long as the direction doesn't change, both are the same.
+
+**From 0 to 6.** A second triangle comes, below the axis, also with the area 9. Displacement: $9-9=0$. The particle is back at its start. Distance: $9+9=18$ m. It has moved all the time!
+
+@fig fold | Left: the velocity 6 − 2t with a triangle of 9 above and a triangle of 9 below the axis, sum 0. Right: the speed |6 − 2t|, the lower triangle folded up, sum 18.
+
+**What does the absolute value do in the picture?** It folds the part below the axis up. Then every piece counts plus.
+
+!! distance is never negative and never smaller than the displacement. | If you get a distance of $-4$ or a distance smaller than $\lvert\text{displacement}\rvert$, something went wrong.
+
+**A path with two turns.** $v(t)=t^2-6t+8=(t-2)(t-4)$ from 0 to 5. Zeros at 2 and 4. Signs: plus, minus, plus.
+
+| time | area | meaning |
+| --- | --- | --- |
+| 0 to 2 | $+\frac{20}{3}$ | $6.67$ m to the right |
+| 2 to 4 | $-\frac43$ | $1.33$ m back |
+| 4 to 5 | $+\frac43$ | $1.33$ m to the right again |
+
+Displacement: $\frac{20}{3}-\frac43+\frac43=\frac{20}{3}$. Distance: $\frac{20}{3}+\frac43+\frac43=\frac{28}{3}\approx9.33$. The last two pieces cancel in the displacement and add up in the distance. If you take one integral from 0 to 5, you get $\frac{20}{3}$ and never notice that the particle turned twice.
+
+@fig turns | Left the velocity (t − 2)(t − 4) with the areas +20/3, −4/3, +4/3. Right the position starting at 3 with turning points at t = 2 and t = 4.
+
+?? $v(t)=6-2t$ from $t=0$ to $t=4$. Displacement and distance?
+=> $9-1=8$ m and $9+1=10$ m.
+
+## Step 3. The integral, piece by piece
 
 A particle has the velocity $v(t)=t^2-4t+3$ meters per second and starts at the position 2. First find the zeros of $v$: 1 and 3. There it turns. Then the integral on each piece, with $F(t)=\frac{t^3}{3}-2t^2+3t$:
 
@@ -50,49 +105,45 @@ This one table answers everything:
 
 ?? The distance from $t=0$ to $t=3$?
 => $\frac43+\frac43=\frac83$ m. The displacement is 0.
+**The recipe for the distance without a picture:**
 
-## Step 2. Faster or slower?
+1. Set $v(t)=0$. Keep only the solutions between $a$ and $b$.
+2. Cut the interval at these times.
+3. Integrate $v$ on each piece.
+4. Make every result positive and add.
 
-$a(t)=2t-4$. The particle gets **faster** (its speed grows) when $v$ and $a$ have the **same** sign, slower when they have different signs.
+If $v$ has no zero in the interval, one piece is enough, and the distance is the absolute value of the displacement. For $v(t)=e^t$ from 0 to 3 there is no zero, because $e^t$ is always positive. So the distance is $\int_0^3e^t\,dt=e^3-1$.
 
-| $t$ | 0 to 1 | 1 to 2 | 2 to 3 | 3 to 4 |
-| --- | --- | --- | --- | --- |
-| $v$ | $+$ | $-$ | $-$ | $+$ |
-| $a$ | $-$ | $-$ | $+$ | $+$ |
-| speed | slower | faster | slower | faster |
+!! $\lvert\int v\rvert$ is not $\int\lvert v\rvert$. | First cut, then make positive, then add. If you integrate over the zeros and make the result positive, plus and minus have already eaten each other.
 
-@fig speed | The velocity t² − 4t + 3 and the acceleration 2t − 4 in one picture with four zones: slower, faster, slower, faster.
+## Step 4. The position
 
-@anim ud4l2_speed | **Watch it move: two arrows.** | A car with an arrow for v and an arrow for a; when both point the same way the car gets faster, when they are opposite it gets slower
+An integral gives a change, never a place. For the position you need a known place, the **initial condition**:
 
-!! negative acceleration doesn't mean braking. | If you drive backward and $a<0$, you drive backward faster and faster. Both minus: faster.
+$$ s(b)=s(a)+\int_a^bv(t)\,dt
 
-?? $v(5)=-3$ and $a(5)=2$. Faster or slower?
-=> Different signs: slower.
+“At $t=2$ the particle is 5 meters to the right of the origin. $v(t)=\sqrt{4t+1}$. Where is it at $t=6$?” $5+\int_2^6\sqrt{4t+1}\,dt$. The integral starts at 2, because there you know the place. With $u=4t+1$: $\left[\frac16(4t+1)^{3/2}\right]_2^6=\frac16(125-27)=\frac{98}{6}\approx16.3$. So $s(6)\approx21.3$ m.
 
-## Step 3. From the acceleration
+@fig place | The position s(t) for the basic example 6t − t²: it rises to 9 at t = 3 and falls back to 0 at t = 6; the height 5 is reached at t = 1 and at t = 5.
 
-$a(t)=6t$, $v(1)=1$, $s(0)=4$. What is $s(2)$?
+**The position as a curve.** For the basic example with $s(0)=0$ you get $s(t)=6t-t^2$. The curve rises while $v>0$, has its top at $t=3$, where the particle turns, and falls while $v<0$. Don't read this picture as a hill. The particle moves on a line. The height of the curve is only its place on this line.
 
-1. $v(t)=3t^2+C$, $1=3+C$, so $v(t)=3t^2-2$
-2. $s(t)=t^3-2t+D$, $4=D$
-3. $s(2)=8-4+4=8$
+**A formula for all times.** $v(t)=4t-3$ and $s(0)=7$. Integrate with a constant: $s(t)=2t^2-3t+C$. Put in $t=0$: $C=7$. So $s(t)=2t^2-3t+7$.
 
-!! two constants, two points, two times. | $v$ is given at $t=1$, $s$ at $t=0$. Put each value in at its own time and in its own line.
+If the known time isn't 0, $C$ is not the known position. $v(t)=\cos t$ and $s\left(\frac\pi2\right)=3$: $s(t)=\sin t+C$, $3=1+C$, $C=2$. So $s(t)=\sin t+2$.
 
-?? $a(t)=4$, $v(2)=3$, $s(1)=0$. $s(3)$?
-=> $v=4t-5$, $s=2t^2-5t+3$, $s(3)=6$
+!! $C$ is not always the start value. | Only if the known time is 0 and all other terms are 0 there. With $e^t$ or $\cos t$ they are not: $v(t)=e^t$, $s(0)=4$ gives $s(t)=e^t+3$.
 
-## Step 4. Averages
+**The same path, seen as positions.** With $s(0)=3$: $s(t)=\frac{t^3}{3}-3t^2+8t+3$.
 
-- **Average velocity** $=\frac{\text{displacement}}{\text{time}}=\frac{4/3}{4}=\frac13$ m/s
-- **Average speed** $=\frac{\text{distance}}{\text{time}}=\frac44=1$ m/s
-- **Average acceleration** $=\frac{v(b)-v(a)}{b-a}$. From 0 to 4: $\frac{3-3}{4}=0$
+| $t$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $s(t)$ | $3$ | $8.33$ | $9.67$ | $9$ | $8.33$ | $9.67$ |
 
-The last one needs no integral if $v$ is known. It is the average value of $a$ (lesson 1).
+The farthest place to the right is $9.67$, and it is reached twice: at $t=2$ and at the end. In the interval the turning points of $s$ are just the zeros of $v$. You know that from the first derivative test.
 
-?? A runner does one lap of 400 m in 80 s. Average velocity and average speed?
-=> 0 and 5 m/s
+?? $v(t)=6t^2$, $s(1)=5$. $s(t)$?
+=> $2t^3+C$, $5=2+C$: $s(t)=2t^3+3$
 
 ## Step 5. Which expression fits?
 
@@ -108,10 +159,191 @@ The practice set tells you what somebody has calculated and asks whether it fits
 
 ?? The three numbers for this example?
 => Zero at 3. $\int_2^3=-1.5$, $\int_3^6=13.5$. Displacement 12, distance 15, position 17.
+**Four sentences and what they want:**
 
-## Step 6. The practice sets
+| The question says | It wants |
+| --- | --- |
+| “What is the particle's **displacement** between …” or “the **change in its position**” | $\int_a^bv\,dt$ |
+| “What is the **total distance** …” or “how far does it move in all” | $\int_a^b\lvert v\rvert\,dt$ |
+| “What is its **position** at …” | known place $+\int_a^bv\,dt$ |
+| “How much does its **velocity** change” | $v(b)-v(a)$ |
 
-**Analyzing motion problems** asks for the right expression. **Motion problems (with integrals)** asks for numbers: distance, a formula for $s(t)$, and the ladder from the acceleration.
+**Information you don't need.** Many texts tell you: “At $t=2$ the distance from the starting point was 5 meters.” If the question is about displacement or total distance between two times, this 5 is not used. It is there to tempt you. You need it only for a position.
+
+**Wrong choices and what they mean.** $v(6)$ is the velocity at one moment. $v'(6)$ is the acceleration at this moment. $\lvert v(6)-v(2)\rvert$ says how much the velocity has changed. $5+\int_0^6v\,dt$ has the known place of $t=2$ but starts at 0. And $5+\int_2^6\lvert v\rvert\,dt$ mixes a place with a length. It has no meaning at all.
+
+@anim ud4l2_which | **Watch it move: three questions, one curve.** | Under v(t) = 3t − 9 the signed areas −1.5 and 13.5 appear; for the displacement they are added with signs, for the distance the first is folded up, for the position 5 is added
+
+## Step 6. Faster or slower?
+
+$a(t)=2t-4$. The particle gets **faster** (its speed grows) when $v$ and $a$ have the **same** sign, slower when they have different signs.
+
+| $t$ | 0 to 1 | 1 to 2 | 2 to 3 | 3 to 4 |
+| --- | --- | --- | --- | --- |
+| $v$ | $+$ | $-$ | $-$ | $+$ |
+| $a$ | $-$ | $-$ | $+$ | $+$ |
+| speed | slower | faster | slower | faster |
+
+@fig speed | The velocity t² − 4t + 3 and the acceleration 2t − 4 in one picture with four zones: slower, faster, slower, faster.
+
+@anim ud4l2_speed | **Watch it move: two arrows.** | A car with an arrow for v and an arrow for a; when both point the same way the car gets faster, when they are opposite it gets slower
+
+!! negative acceleration doesn't mean braking. | If you drive backward and $a<0$, you drive backward faster and faster. Both minus: faster.
+
+**A sign table for the same example.** $v=(t-2)(t-4)$, $a=v'=2t-6$:
+
+| time | $v$ | $a$ | the particle |
+| --- | --- | --- | --- |
+| 0 to 2 | $+$ | $-$ | goes right, slower |
+| 2 to 3 | $-$ | $-$ | goes left, faster |
+| 3 to 4 | $-$ | $+$ | goes left, slower |
+| 4 to 5 | $+$ | $+$ | goes right, faster |
+
+Same signs: faster. Different signs: slower. Between two stops there must be a moment of the greatest speed. Here it is $t=3$, where $a=0$.
+
+?? $v(5)=-3$ and $a(5)=2$. Faster or slower?
+=> Different signs: slower.
+## Step 7. From the acceleration up to the position
+
+$a(t)=6t$, $v(1)=1$, $s(0)=4$. What is $s(2)$?
+
+1. $v(t)=3t^2+C$, $1=3+C$, so $v(t)=3t^2-2$
+2. $s(t)=t^3-2t+D$, $4=D$
+3. $s(2)=8-4+4=8$
+
+!! two constants, two points, two times. | $v$ is given at $t=1$, $s$ at $t=0$. Put each value in at its own time and in its own line.
+
+?? $a(t)=4$, $v(2)=3$, $s(1)=0$. $s(3)$?
+=> $v=4t-5$, $s=2t^2-5t+3$, $s(3)=6$
+**Why two constants?** Each integration forgets a number. The first forgets how fast the particle was, the second forgets where it was. So you must be told both. With only one of them the question can't be answered.
+
+**Gravity.** A ball is thrown up from a height of 2 m with 15 m/s. $a(t)=-9.8$ $\text{m/s}^2$. Then $v(t)=-9.8t+15$ and $s(t)=-4.9t^2+15t+2$. Highest point: $v=0$ at $t=\frac{15}{9.8}\approx1.53$ s, and $s(1.53)\approx13.5$ m. You see that every formula for falling objects that you learned at school is two integrations of a constant.
+
+## Step 8. Averages
+
+- **Average velocity** $=\frac{\text{displacement}}{\text{time}}=\frac{4/3}{4}=\frac13$ m/s
+- **Average speed** $=\frac{\text{distance}}{\text{time}}=\frac44=1$ m/s
+- **Average acceleration** $=\frac{v(b)-v(a)}{b-a}$. From 0 to 4: $\frac{3-3}{4}=0$
+
+The last one needs no integral if $v$ is known. It is the average value of $a$ (lesson 1).
+
+**Four averages that sound alike,** for the path above from 0 to 5:
+
+| question | calculation | value |
+| --- | --- | --- |
+| average velocity | $\frac{\text{displacement}}{\text{time}}=\frac{20/3}{5}$ | $\frac43$ m/s |
+| average speed | $\frac{\text{distance}}{\text{time}}=\frac{28/3}{5}$ | $\frac{28}{15}$ m/s |
+| average acceleration | $\frac{v(5)-v(0)}{5}=\frac{3-8}{5}$ | $-1$ m/s² |
+| average position | $\frac15\int_0^5s(t)\,dt$ | needs $s$ |
+
+The third is the slope of a line, the others are integrals divided by the time. The average velocity is never larger than the average speed.
+
+?? A runner does one lap of 400 m in 80 s. Average velocity and average speed?
+=> 0 and 5 m/s
+**If only the position is known.** $s(t)=t^2+\frac6t$. The average acceleration from $t=1$ to $t=3$? You need $v$ at both ends, nothing more. $v(t)=2t-\frac{6}{t^2}$. $v(3)=6-\frac23=\frac{16}{3}$, $v(1)=2-6=-4$. Average: $\frac{\frac{16}{3}+4}{2}=\frac{14}{3}\approx4.67$ $\text{m/s}^2$.
+
+The other way uses the average value of lesson 1: $a(t)=2+\frac{12}{t^3}$, and $\frac12\int_1^3a(t)\,dt=\frac12\left[2t-\frac{6}{t^2}\right]_1^3$. You see that the bracket is $v$ again. So you differentiate, only to integrate right back. Going directly is shorter.
+
+?? $s(t)=t^3$. The average acceleration from 0 to 2?
+=> $v=3t^2$, $\frac{12-0}{2}=6$
+
+## Step 9. Four exercises, thought aloud
+
+**1.** “$v(t)=t^2+5$. How far does the particle move from $t=1$ to $t=4$?” Is there a zero? $t^2+5$ is never 0. So one piece: $\left[\frac{t^3}{3}+5t\right]_1^4=\frac{64}{3}+20-\frac13-5=36$ units.
+
+**2.** “$a(t)=2$, $v(4)=-1$ and $s(3)=5$. Find $s(6)$.” $v=2t+C$, $-1=8+C$, $v=2t-9$. $s=t^2-9t+D$, $5=9-27+D$, $D=23$. $s(6)=36-54+23=5$. The same place as at $t=3$! In between it has turned at $t=4.5$.
+
+**3.** “The graph of $v$ has three areas: 4 above, 7 below, 2 above. At the start $s=10$. Displacement, distance, position at the end?” $4-7+2=-1$. $4+7+2=13$. $10-1=9$. You don't need a formula for $v$.
+
+**4.** “When is the particle of the basic example, $v=6-2t$ with $s(0)=0$, at the position 5?” $s(t)=6t-t^2=5$, $t^2-6t+5=0$, $t=1$ and $t=5$. Once on the way out, once on the way back.
+
+**5.** “Two particles start at the same place. $v_A=3t^2$ and $v_B=4t$. When do they meet again?” Positions $t^3$ and $2t^2$. Equal when $t^3=2t^2$, so $t=2$ (and $t=0$). In between B is in front, although A gets faster and faster. The largest distance between them: where the velocities are equal, $3t^2=4t$, $t=\frac43$. There B leads by $2\cdot\frac{16}{9}-\frac{64}{27}=\frac{32}{27}\approx1.19$ m. The gap grows as long as B is faster, just as the amount in a tank grows as long as more flows in than out.
+
+?? In exercise 3: the farthest place to the right?
+=> $10+4=14$. The places at the turns are 14, 7 and then 9.
+
+## Step 10. A whole trip with a bicycle
+
+This example uses everything at once, and it has no formula for the velocity, only a table. You ride on a straight street that runs from west to east. East is positive. Your home is at 0, and you start at the bakery, 400 meters east of home.
+
+| Time in minutes | What you do | Velocity in m per minute |
+| --- | --- | --- |
+| 0 to 4 | ride east | $+200$ |
+| 4 to 6 | stand and talk | 0 |
+| 6 to 11 | ride west | $-240$ |
+| 11 to 13 | ride east | $+150$ |
+
+**The areas.** Each piece is a rectangle: velocity times time. $200\cdot4=800$. $0\cdot2=0$. $-240\cdot5=-1200$. $150\cdot2=300$.
+
+**Displacement:** $800+0-1200+300=-100$ m. At the end you are 100 meters further west than at the start.
+
+**Position at the end:** $400-100=300$ m. You are still east of home.
+
+**Total distance:** $800+0+1200+300=2300$ m. That is what the counter on the bicycle shows. It doesn't know directions.
+
+**Average velocity:** $\frac{-100}{13}\approx-7.7$ meters per minute. **Average speed:** $\frac{2300}{13}\approx177$ meters per minute. Two numbers for the same trip, and both are correct. The first says how fast you got away from the start. The second says how much you worked.
+
+**Farthest places.** Look at every turn. After 4 minutes you are at $400+800=1200$, the farthest place in the east. After 11 minutes you are at $1200-1200=0$. That is your home, the farthest place in the west. You rode past your own door.
+
+@fig trip | Left: the velocity as four steps, 200, 0, −240, 150 over 13 minutes. Right: the position as a line that rises from 400 to 1200, stays, falls to 0 and rises to 300.
+
+**The two pictures.** Left the velocity: areas. Right the position: heights. Where the velocity is positive, the position rises. Where the velocity is 0, the position is flat. Where the velocity jumps, the position has a corner. If you can translate one picture into the other in your head, every exercise with a graph becomes easy.
+
+!! don't read the velocity graph as a place. | At minute 5 the velocity is 0. That doesn't mean you are at home. It means you stand still, at the place 1200.
+
+?? In this trip: how far from home are you after 8 minutes?
+=> $1200-240\cdot2=720$ m
+
+?? A second rider has the velocity $+100$ for 6 minutes and $-100$ for 6 minutes. Displacement and total distance?
+=> 0 and 1200 m
+
+**The same with tiny pieces.** A real velocity isn't a staircase. But you can always replace it by a staircase with very short steps. Each step is a small rectangle, velocity times a short time, and that is a small way. The sum of all these ways is the Riemann sum, and the integral is its limit. So $\int v\,dt$ is nothing more than the calculation of this bicycle trip, with infinitely many short legs.
+
+**An elevator, without any formula.** Its velocity rises evenly from 0 to 3 m/s in 2 seconds, stays at 3 until $t=6$ and falls evenly to 0 at $t=8$.
+
+- *Way:* triangle $3$, rectangle $12$, triangle $3$. Together 18 meters.
+- *Average velocity:* $\frac{18}8=2.25$ m/s.
+- *Acceleration:* $1.5$, then $0$, then $-1.5$ m/s².
+- *Position after 4 seconds:* $3+6=9$ meters, exactly half of the way. That must be so, because the graph is symmetric.
+
+**Braking: why double speed is so dangerous.** A car brakes with $a=-5$ m/s². $v(t)=v_0-5t$, it stands still at $t=\frac{v_0}5$, and the braking distance is the triangle below the line:
+
+| start speed | time to stop | distance |
+| --- | --- | --- |
+| $10$ m/s | $2$ s | $10$ m |
+| $20$ m/s | $4$ s | $40$ m |
+| $30$ m/s | $6$ s | $90$ m |
+| $40$ m/s | $8$ s | $160$ m |
+
+Twice the speed, four times the distance: the triangle becomes twice as wide **and** twice as high. In a formula: $\int_0^{v_0/5}(v_0-5t)\,dt=\frac{v_0^2}{10}$. The time you need to react comes on top. At 20 m/s one second of thinking costs another 20 meters.
+
+How fast is the car after half of its braking distance? For $v_0=20$: 20 meters are left. A car that stops in 20 m had the speed $v$ with $\frac{v^2}{10}=20$, so $v\approx14.1$ m/s. After half the way it has lost less than a third of its speed. Most of the braking happens at the very end.
+
+## Step 11. Questions that come up
+
+**“Is ‘how far does it move’ the distance or the displacement?”** The distance. If $v\ge0$, both are the same, and in this practice set that is often so. Check it.
+
+**“Do I integrate $v$ with or without the start position?”** For the difference of two places you don't need it. For one place you do.
+
+**“Can the displacement be larger than the distance?”** No. The straight way is the shortest.
+
+**“Why do I split at the zeros of $v$ and not at the zeros of $s$?”** The particle turns where the **velocity** changes its sign. $s=0$ only means that it passes the origin, and it can do that at full speed.
+
+**“What does it mean if $v=0$ but the sign doesn't change?”** The particle stops for a moment and goes on in the same direction, as with $v=(t-2)^2$. It doesn't turn. For the distance no cut is needed there.
+
+**“The question gives the velocity in km per hour and the time in minutes.”** Change one of them first. 12 km per hour are $0.2$ km per minute. An integral multiplies the two units, and km per hour times minutes is nothing useful.
+
+**“Is a positive acceleration the same as getting faster?”** Only when the particle moves to the right. If it moves to the left, a positive acceleration pushes against the movement, and the particle gets slower. Compare the signs of $v$ and $a$, never look at $a$ alone.
+
+**“How do I find the largest position?”** Compare the positions at the start, at the end and at every turn. The turns are the zeros of $v$. This is the closed interval test from Calculus 1, with $s$ as the function.
+
+## Step 12. The practice sets
+
+**Analyzing motion problems** asks for the right expression: displacement, total distance or actual position (Step 5). Sometimes $v$ is only given as a graph. The expression is the same.
+
+Someone has written an expression, and you decide which of four fits the text. Underline three things in the text: the word for the quantity, the two times, and the known place. Then two choices fall away at once, because they start at the wrong time or contain a derivative. The formula of $v$ itself is not needed. You don't calculate anything.
+
+**Motion problems (with integrals)** asks for numbers and formulas: the distance for a given velocity (Step 3), the position $s(t)$ for a given velocity (Step 4), and the ladder from the acceleration (Step 7).
 
 ## Summary
 
@@ -122,6 +354,7 @@ The practice set tells you what somebody has calculated and asks whether it fits
 | distance | $\int\lvert v\rvert$: cut at the zeros |
 | position | start $+\int v$ |
 | faster | $v$ and $a$ have the same sign |
+| from $a$ to $s$ | integrate twice, two known values |
 
 ## Check yourself
 
@@ -154,13 +387,25 @@ $v(t)=3t^2-12t+9$, $s(0)=1$, for questions 1 to 6.
 9. $a(t)=12t^2$, $v(0)=-1$, $s(1)=2$. $s(2)$?
 => $v=4t^3-1$, $s=t^4-t+2$, $s(2)=16$
 
-10. $v(t)=2t-6$ on $[0,5]$. Choose all that are true. (a) displacement $-5$ (b) distance 13 (c) it turns at 3 (d) distance 5
+10. At $t=1$ the particle is 3 m to the right of the origin. An expression for its position at $t=5$? For the total distance from 1 to 5?
+=> $3+\int_1^5v\,dt$ and $\int_1^5\lvert v\rvert\,dt$
+
+11. The areas under a velocity curve are 6 above, then 10 below the axis. Displacement and distance?
+=> $-4$ and 16
+
+12. $v(t)=2t-6$ on $[0,5]$. Choose all that are true. (a) displacement $-5$ (b) distance 13 (c) it turns at 3 (d) distance 5
 => (a), (b), (c). $-9$ and $+4$.
 
-11. Find the mistake. “The position at $t=4$ is $\int_0^4v\,dt$, with $s(0)=6$.”
+13. Find the mistake. “The position at $t=4$ is $\int_0^4v\,dt$, with $s(0)=6$.”
 => The start is missing: $6+\int_0^4v\,dt$.
 
-12. **Mixed review (unit 4, lesson 1).** The average value of $v(t)=2t-6$ on $[0,5]$?
+14. Find the mistake. “$v(t)=e^t$, $s(0)=2$, so $s(t)=e^t+2$.”
+=> At $t=0$ that is 3. Correct: $e^t+1$.
+
+15. A train brakes from $24$ m/s with $a=-2$ m/s². How long does it take, and how far does it roll?
+=> 12 seconds. The triangle $\frac{12\cdot24}2=144$ meters.
+
+16. **Mixed review (unit 4, lesson 1).** The average value of $v(t)=2t-6$ on $[0,5]$?
 => $-1$. That is the average velocity.
 
-**Ready for the practice sets?** The exercises are **Analyzing motion problems (integral calculus)** and **Motion problems (with integrals)**. If questions 1 to 4 and 9 went well, go ahead.
+**Ready for the practice sets?** The exercises are **Analyzing motion problems (integral calculus)** and **Motion problems (with integrals)**. If questions 1 to 4, 8, 9 and 10 went well, go ahead.

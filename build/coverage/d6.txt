@@ -1,0 +1,141 @@
+@d6-1
+read: every word, 2026-12-25
+V1 Convergent and divergent sequences = S1 list sign layers rule; S2 jumps band small limit; Q4 jumps
+V2 Worked example: sequence convergence/divergence = S3 degree leading table; S3 exponential power grows; S2 bounded limit
+P1 Sequence convergence/divergence = S3 factorial ladder; S3 jumping shrinks; Q1 3
+V3 Partial sums intro = S4 partial first three terms; S4 formula put everywhere six
+V4 Partial sums: formula for nth term from partial sum = S5 replace subtract cancel rule; S5 first special separately
+V5 Partial sums: term value from partial sum = S5 single common denominator; S5 balance towers terms
+P2 Partial sums intro = S5 rule term; Q5 first; Q6 same; Q8 rule
+V6 Infinite series as limit of partial sums = S6 limit algebra divide grows; S6 zero converges
+P3 Partial sums & series = S6 simplify choices diverges; Q7 endless; Q9 converge
+
+@d6-2
+read: every word, 2026-12-25
+V1 Worked example: convergent geometric series = S1 powers sigma test first; S4 routine first term over; W dividing
+V2 Worked example: divergent geometric series = S3 negative factor swing larger; S3 size below table
+P1 Infinite geometric series = S7 sigma first terms signs; S4 list diverges; Q1 9; Q2 1; Q3 3
+V3 Infinite geometric series word problem: bouncing ball = S6 ball doubled pretend; S6 first way down; Q7 ball
+V4 Infinite geometric series word problem: repeating decimal = S6 block four digits factor; S6 nines reduce; S6 repeating later; Q8 fraction
+P2 Proof of infinite geometric series formula = S2 picture string; S2 subtract careful proof; S7 article formally
+V5 Convergent & divergent geometric series (with manipulation) = S5 exponent number stays factor; S5 start matter; S5 second third converges; Q9 factor
+
+@d6-3
+read: every word, 2026-12-25
+V1 nth term divergence test = S1 three ways approach grow jump; S2 divide limit careful; S3 similar slowly tools; S9 divergence names inconclusive
+P1 nth term test = S5 true false conclusion follows; S6 choices inconclusive diverges; S6 step limit choose; Q10 true false; Q3 diverges; Q2 inconclusive; Q1 3
+
+@d6-4
+read: every word, 2026-12-25
+V1 Integral test = S1 positive bound settle; S2 bars first lid; S2 left right Riemann; S3 finite converges
+V2 Worked example: Integral test = S3 positive continuous falling directions; S3 harmonic infinite diverges; S4 full answer decreasing
+P1 Integral test = S7 limit ends start choice; S7 positive continuous falling order; S6 divisor logarithm; Q1 limit; Q4 limit; Q6 positive; Q7 rises
+
+@d6-5
+read: every word, 2026-12-25
+V1 Harmonic series and 𝑝-series = S1 string harmonic wave; S2 family power fixed; S3 larger converges equal diverges
+V2 Worked example: p-series = S4 root shrink slowly; S3 converges diverges; Q3 diverges
+P1 p-series = S7 convergent divergent roots; Q1 6; Q2 diverges
+P2 Proof of p-series convergence criteria = S7 proof integral test area
+
+@d6-6
+read: every word, 2026-12-25
+V1 Direct comparison test = S1 smaller finite roof lid; S1 larger pass positive negative
+V2 Worked example: direct comparison test = S2 write terms below geometric; S2 full answer inequality
+P1 Direct comparison test = S3 below finite converges; S3 above infinite diverges; S3 inconclusive judge; Q1 smaller; Q2 larger; Q3 inconclusive
+V3 Limit comparison test = S4 direction larger divide; S4 checked first bottom; S4 why roof floor
+V4 Worked example: limit comparison test = S5 choices partner ratio; S4 constant unimportant geometric
+P2 Limit comparison test = S5 choices partner; Q5 partner; Q6 partner; Q7 converges
+V5 Proof: harmonic series diverges = S6 replacement largest power half; S6 group half; S6 direct comparison harmonic diverges
+
+@d6-7
+read: every word, 2026-12-25
+V1 Alternating series test = S1 sign size terms alternates; S3 decreasing limit test; S3 minus signs trick; S3 jobs convergence divergence; Q1 converges
+V2 Worked example: alternating series = S5 positive aloud border; S4 monotonically decreasing; Q3 9
+P1 Alternating series test = S5 first type positive values; S5 second type values; S6 pick both; Q4 7; Q5 first
+
+@d6-8
+read: every word, 2026-12-25
+V1 Ratio test = S1 geometric factor neighbors; S2 factorial cancels degree; S3 bars signs absolute; S6 blind powers
+P1 Ratio test = S7 power signs exponential; S7 exponential diverges; S7 inconclusive; Q1 6; Q2 4; Q3 inconclusive
+
+@d6-9
+read: every word, 2026-12-25
+V1 Conditional & absolute convergence = S1 signs needs positive bars size; S1 geometric still; S2 boxes finite
+P1 Determine absolute or conditional convergence = S7 choices conditionally absolutely diverges; S7 two questions; S4 sine neither; Q2 conditional; Q5 both; Q3 divergent
+
+@d6-10
+read: every word, 2026-12-25
+V1 Alternating series remainder = S1 remainder pairs plus; S1 fractions hand between; S2 size compared first missing
+V2 Worked example: alternating series remainder = S5 condition multiply bottoms; S6 group first remainder; S5 least number; S6 never below
+P1 Alternating series remainder = S8 least number terms; S8 positive negative over under; Q1 99; Q4 overestimate; Q5 sign
+
+@d6-11
+read: every word, 2026-12-25
+V1 Taylor & Maclaurin polynomials intro (part 1) = S1 value horizontal line; S1 slope tangent; S1 second derivative wish; S1 pattern divide; S1 Maclaurin series never stop
+V2 Taylor & Maclaurin polynomials intro (part 2) = S2 center vanish blocks; S2 slope constant; S2 Taylor special
+V3 Worked example: Maclaurin polynomial = S10 power inner derivative divide; S3 root pencil
+V4 Worked example: coefficient in Maclaurin polynomial = S5 formula derivative coefficient; Q5 coefficient
+V5 Worked example: coefficient in Taylor polynomial = S5 negative center fourth derivative; S5 algebra check multiply
+P1 Taylor & Maclaurin polynomials = S8 function elimination sign; S8 values factorials; S8 coefficient half; S8 formula derivative; Q1 degree 2; Q3 7; Q4 coefficient
+V6 Visualizing Taylor polynomial approximations = S6 derivatives same value; S6 bends stays longer; S6 polynomial leaves
+
+@d6-12
+read: every word, 2026-12-25
+V1 Taylor polynomial remainder (part 1) = S1 remainder error distance vertical; S1 center zero size; S3 agrees value slope; S3 derivative polynomial gone; S1 bound calculate
+V2 Taylor polynomial remainder (part 2) = S3 rate starts integrate; S3 constant smallest; S3 partly cancel guarantee; S3 factorial exponent power; S3 closed interval continuous largest; S3 integrating
+V3 Worked example: estimating sin(0.4) using Lagrange error bound = S4 derivatives sine stay; S4 try smallest factorial; S7 degree before
+V4 Worked example: estimating eˣ using Lagrange error bound = S5 center right largest; S5 constant side; S5 bars negative
+P1 Lagrange error bound = S7 routine three function; S7 least degree; S6 derivatives replacement logarithm; Q1 degree; Q3 degree; Q4 degree
+
+@d6-13
+read: every word, 2026-12-25
+V1 Power series intro = S1 coefficients variable center; S2 geometric fraction inside; S2 radius half length
+V2 Worked example: interval of convergence = S3 ratio powers limit condition; S4 independent original series; S4 alternating sizes fall ends
+P1 Interval of convergence = S6 choices center wrong; S6 ends both; Q1 4; Q2 6
+
+@d6-14
+read: every word, 2026-12-25
+V1 Function as a geometric series = S1 derivatives first term factor; S2 substitution another way
+V2 Geometric series as a function = S4 factor twice quotients; S4 converges radius
+V3 Power series of arctan(2x) = S5 plan derivative fraction; S5 integrate constant center; S1 only power series whichever; S5 four nonzero terms
+V4 Power series of ln(1+x³) = S6 common piece geometric converges; S6 derivative bottom antiderivative; S6 integrate series constant; S6 sigma sign; S6 bars positive
+P1 Function as a geometric series = S7 choices sign power; S7 general term; Q1 7; Q2 2
+V5 Geometric series interval of convergence = S3 divide constant first; S3 interval condition bars; Q5 function
+
+@d6-15
+read: every word, 2026-12-25
+V1 Maclaurin series of cos(x) = S1 derivatives circle four; S1 only even powers signs switch; S1 Taylor center 0
+V2 Maclaurin series of sin(x) = S2 odd powers sine gaps; S2 even function sign; S2 derivative cosine series
+V3 Maclaurin series of eˣ = S3 own derivative coefficient; S3 number $e$ sum factorials; S3 relationship cosine sine minus signs
+V4 Worked example: power series from cos(x) = S6 painful derivatives known series; S6 replace every multiply; S6 whenever form inside front
+V5 Worked example: cosine function from power series = S7 factorials cosine place square; S7 strange place value root; S8 recognize number
+V6 Worked example: recognizing function from Taylor series = S7 first values choices; S7 $f(0)$ throw higher derivatives
+P1 Maclaurin series of sin(x), cos(x), and eˣ = S10 first terms replace power; S10 series numbers; S10 sigma strange place; S10 name function front; Q1 three terms; Q4 $\frac\pi2$; Q6 function; Q7 $f(x)$
+V7 Visualizing Taylor series approximations = S4 more terms longer hug; S4 center later denominator numerator; S4 degree number terms
+V8 Euler's formula & Euler's identity = S9 powers $i$ table; S9 real imaginary sort; S9 Euler formula cosine sine; S9 Euler identity numbers
+
+@d6-16
+read: every word, 2026-12-25
+V1 Integrating power series = S1 integral sum through sigma; S1 cancel geometric first term
+V2 Differentiating power series = S2 expand differentiate three times; S2 terms disappear 0; S3 sigma notation general; S3 $x^0$ survives exponent
+P1 Integrate & differentiate power series = S8 integral geometric; S8 third derivative factorial; S8 second derivative power; Q1 $f$; Q3 $f$; Q4 derivative
+V3 Finding function from power series by integrating = S4 relates derivative geometric; S4 constant both sides bars; S4 integrate du
+P2 Integrals & derivatives of functions with known power series = S8 function integrating; S8 differentiating series; Q5 function; Q6 given; Q7 given
+V4 Interval of convergence for derivative and integral = S5 inside interval differentiate integrate; S5 ratio test ends harmonic alternating; S5 same radius ends differ
+V5 Converting explicit series terms to summation notation = S7 oscillating sign power; S7 index top bottom steps
+V6 Converting explicit series terms to summation notation (n ≥ 2) = S7 starts 2 numerator power; S7 denominator steps missing; S7 exponent one more index
+
+@d6-17
+read: every word, 2026-12-25
+V1 Telescoping series = S1 terms small finite sum which; S2 partial fractions product bottom; S2 two equations unknowns; S3 finite sum cancel row; S3 limit last piece; S1 telescoping second part next
+V2 Divergent telescoping series = S5 partial sums oscillating odd even; S5 limit does not exist diverges; S5 bounded tempting settle
+
+@d6-18
+read: every word, 2026-12-25
+V1 Formal definition for limit of a sequence = S1 every $\varepsilon$ place distance; S1 band dots right; S1 sequence function index
+V2 Proving a sequence converges using the formal definition = S2 bars remove sign; S2 turn over flips; S2 function of recipe
+V3 Finite geometric series formula = S3 number of terms exponent one less; S3 times $-r$ column cancels; S3 count terms power
+V4 Infinite geometric series formula intuition = S4 quick trick partner; S4 example number; S4 works only exists; S4 $r=1$ jumps
+V5 Proof of infinite geometric series as a limit = S4 limit finite formula; S4 size grows divides 0
+V6 Proof of p-series convergence criteria = S5 bars above larger area; S5 below smaller plus 1; S5 one converges only other; S5 power rule fails $\ln$; S5 exponent positive negative

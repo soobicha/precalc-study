@@ -232,14 +232,14 @@ Which integral gives the length of $y=xe^x$ from $x=0$ to $x=1$?
 = $f'=e^x+xe^x=e^x(1+x)$. Squared: $e^{2x}(1+x)^2$.
 ! eq(expand(diff(x*exp(x),x)**2),expand(exp(2*x)*(1+x)**2))
 ? One that works out
-What is the length of $y=\frac23x^{3/2}$ from $x=0$ to $x=8$?
-+ $\frac{52}{3}$
-- $18$
-- $\frac{32\sqrt2}{3}$
-- $\frac{26}{3}$
+What is the length of $y=\frac23x^{3/2}$ from $x=0$ to $x=15$?
++ $42$
+- $\frac{128}{3}$
+- $10\sqrt{15}$
+- $21$
 * $f'=\sqrt x$
-= $\int_0^8\sqrt{1+x}\,dx=\frac23(27-1)=\frac{52}{3}\approx17.3$. Straight: $\approx17.1$, so it fits.
-! near(2/3*(27-1),52/3); near(sqrt(64+(2/3*8**1.5)**2),17.1,3e-3)
+= $\int_0^{15}\sqrt{1+x}\,dx=\frac23(64-1)=42$. Straight: $\approx41.5$, so it fits.
+! near(2/3*(64-1),42); near(sqrt(225+(2/3*15**1.5)**2),41.5,3e-3)
 ? Which curve?
 $\displaystyle\int_1^3\sqrt{1+\frac{1}{x^2}}\,dx$ is the length of which curves from $1$ to $3$? Choose all.
 + $y=\ln x$
