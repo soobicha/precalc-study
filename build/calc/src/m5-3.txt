@@ -1,159 +1,459 @@
 Calculus 3, unit 5, lesson 3 from scratch: Green's theorem, second pass
-Why cutting works, how to choose which side to compute, and a surprise: you can measure an area by walking around it.
+In the last lesson you used Green's theorem. Now take your time with the reason why it is true. You will cut a lake into pieces, once, twice, a thousand times, and watch the inner lines disappear. Then comes a practical part: when is the theorem worth it? And at the end a surprise: you can measure an area by walking around it.
 
-The one idea behind the whole lesson: **a total over the inside equals a total over the edge. Every theorem in this unit has this form, and even the fundamental theorem of calculus is one of them.**
+The one idea behind the whole lesson: **a total over the inside equals a total over the border, because every inner line is walked twice, once in each direction.**
 
-**Where you will use this.** Land surveyors and mapping programs compute areas from the corner points alone. The program that outlines a tumor in an image and reports its area does the same.
+**Where you will use this.** Land surveyors and mapping programs compute areas from border points alone. A program that outlines a tumor in an image and reports its area does the same. And the idea of this lesson comes back three times in this unit. If you feel it here, you are most of the way through the rest.
 
-@fig cuts | A bean-shaped region cut by a vertical line. Along the cut the two loops run in opposite directions.
+**A good place to stop.** After Step 5, when the reasoning is finished.
+
+@fig family | Four small pictures. A flat region with a walk around it, a flat region with arrows out of it, a curved surface with a walk around its edge, and a closed surface with arrows out of it.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) State Green's theorem.
 
-(b) $\oint_C5y\,dx+9x\,dy$ around a region with the area 3, counterclockwise.
+(b) $P=-3xy$ and $Q=2x^2$. Find the curl.
 
-(c) Where do $y=x^2$ and $y=8-x^2$ meet?
+(c) Where do $y=x^2-3x$ and $y=x$ meet?
 
-(d) Parametrize the ellipse $\frac{x^2}{16}+\frac{y^2}9=1$.
+(d) Write the ellipse $\frac{x^2}{16}+\frac{y^2}9=1$ as a curve with a clock $t$.
 
 => All four answers, with the place to look if one was hard:
 => (a) $\oint_CP\,dx+Q\,dy=\iint_R(Q_x-P_y)\,dA$, counterclockwise. See lesson 5.2.
-=> (b) $(9-5)\cdot3=12$.
-=> (c) $2x^2=8$: $x=\pm2$.
-=> (d) $(4\cos t,\,3\sin t)$. See lesson 1.6.
+=> (b) $4x-(-3x)=7x$. See lesson 2.10.
+=> (c) $x^2-4x=0$, so $x=0$ and $x=4$. See Calculus 1, lesson 8.4.
+=> (d) $(4\cos t,\;3\sin t)$. See lesson 1.6.
 
-## Step 1. Cut the region
+## Step 1. A boat trip along the border
 
-Cut $R$ into $R_1$ and $R_2$. Walk around each part counterclockwise. The outer edges together give $C$. The cut is walked twice, once up and once down. The two parts cancel:
+Imagine that the field is water, and you row once around a region $R$, along its border $C$, counterclockwise. At each moment look at the tiny piece $d\vec r$ that you row, and at the water $\vec F$ there.
 
-$$ \oint_{C_1}F\cdot d\vec r+\oint_{C_2}F\cdot d\vec r=\oint_CF\cdot d\vec r
+- $\vec F\cdot d\vec r>0$: the water goes with you. It **helps**.
+- $\vec F\cdot d\vec r<0$: the water comes against you. It **slows you down**.
 
-Cut again and again. In the end there are thousands of tiny pieces. For each one, by lesson 5.1, circulation $\approx$ curl times area. Add up: the double integral of the curl.
+The integral $\oint_C\vec F\cdot d\vec r$ adds up all these bits. At the end it says whether the water was **on the whole** a help or a burden. So a positive number means that the water tends to turn counterclockwise around the region. A negative number means clockwise.
 
-?? A region is cut into 4 parts with the circulations 3, $-1$, 4 and 2. What is the circulation around the whole?
-=> 8.
+@fig boat | A region in the form of a kidney with a boat on its border. In one place the water goes with the boat, in another place against it.
 
-## Step 2. When is the double integral easier?
+**With numbers.** A lake in the form of a rectangle, $0\le x\le3$ and $0\le y\le2$. The water flows to the right. Compare two flows: one is the same everywhere, the other one is slower at the top.
 
-Look at $Q_x$ and $P_y$. If they are simple, use Green.
+| Side | You row | Even flow $(2,\,0)$ | Slower at the top $(3-y,\,0)$ |
+| --- | --- | --- | --- |
+| bottom, $y=0$ | to the right | $+6$ | $+9$ |
+| right | up | 0 | 0 |
+| top, $y=2$ | to the left | $-6$ | $-3$ |
+| left | down | 0 | 0 |
+| **whole trip** | | **0** | **6** |
 
-**Example 1, constant curl.** $\oint_C2y\,dx+7x\,dy$ around the circle with center $(5,-1)$ and radius 3, counterclockwise. Curl $7-2=5$, area $9\pi$: $45\pi$. The center doesn't matter.
+What the even flow gives you at the bottom, it takes back at the top. The other flow helps you more than it hinders you. It would also turn a small paddle wheel counterclockwise.
 
-**Example 2, terms that disappear.** $\oint_C\left(y+\sqrt{x^3+1}\right)dx+\left(4x+e^{y^2}\right)dy$. The root and the $e$ would be terrible in a line integral. But $\sqrt{x^3+1}$ has no $y$, and $e^{y^2}$ has no $x$. Curl $4-1=3$.
+!! The boat trip doesn't ask what flows in or out. | A positive circulation says nothing about water that leaves the region. For that you need the flux, and the flux has its own theorem in lesson 5.4.
 
-?? $\oint_C(\ln x-y)\,dx+(\cos y+y^5)\,dy$ around a triangle with the area 4, counterclockwise ($x>0$).
-=> $0-(-1)=1$. 4.
+?? The same lake with the flow $(y,\,0)$. How large is the whole trip?
+=> Bottom: $y=0$, so 0. Top: $y=2$ and against you, so $-6$. Together $-6$. This water turns clockwise.
 
-## Step 3. Between two graphs
+## Step 2. Cut the region once
 
-$\oint_Cxy^2\,dx-y^2\,dy$ counterclockwise around the region between $y=x^2$ and $y=8-x^2$.
+Cut $R$ with one straight line into two parts $R_1$ and $R_2$. Call their borders $C_1$ and $C_2$. Now two boats row. Each one goes around its own part, and both go counterclockwise. What do you get if you add their trips?
 
-@fig between | The region between the parabola y equals x squared below and y equals 8 minus x squared above, with a vertical arrow.
+@fig cuts | The region is cut by a vertical line. Along the cut the first boat rows up and the second boat rows down.
 
-1. Curl: $Q_x-P_y=0-2xy=-2xy$.
-2. Bounds: $x$ from $-2$ to 2, $y$ from $x^2$ to $8-x^2$.
-3. Inner: $\left[-xy^2\right]=-x\left((8-x^2)^2-x^4\right)=-x(64-16x^2)$.
-4. Outer: an odd function from $-2$ to 2. The result is 0.
+Look at the cut. The first boat rows **up** along it, the second one **down**. From lesson 4.3 you know what happens if you go the same way back: the line integral only changes its sign. So the two results along the cut are opposite numbers, and their sum is 0.
 
-You could see it earlier: the region is symmetric to the $y$-axis, and $-2xy$ changes its sign with $x$.
+What is left? The outer part of $C_1$ and the outer part of $C_2$. Together they are the old border $C$:
 
-!! Look for symmetry before you integrate. | An odd function in $x$ over a region that is symmetric to the $y$-axis gives 0.
+$$ \oint_{C_1}\vec F\cdot d\vec r+\oint_{C_2}\vec F\cdot d\vec r=\oint_C\vec F\cdot d\vec r
 
-?? The same region, $\oint_Cy\,dx+3x\,dy$?
-=> Curl 2 times area. Area: $\int_{-2}^2(8-2x^2)\,dx=32-\frac{32}3=\frac{64}3$. Result $\frac{128}3$.
+**Check it with numbers.** In lesson 5.2 the field $\vec F=(-xy,\;x^2)$ had the circulation 27 around the rectangle $0\le x\le3$, $0\le y\le2$. Cut this rectangle at $x=1$.
 
-## Step 4. Areas from the edge
+| Side | Left part | Right part |
+| --- | --- | --- |
+| bottom | 0 | 0 |
+| right | $+2$ (the cut, up) | $+18$ |
+| top | $+1$ | $+8$ |
+| left | 0 | $-2$ (the cut, down) |
+| **sum** | **3** | **24** |
 
-Choose $P$ and $Q$ so that the curl is 1. Then the double integral is the area.
+On the cut $x=1$, so the second component of the field is 1. Two units up give $+2$, two units down give $-2$. And $3+24=27$ ✓.
 
-$$ \text{area}=\oint_Cx\,dy=-\oint_Cy\,dx=\frac12\oint_Cx\,dy-y\,dx
+@fig numbers | The rectangle, cut at x = 1. Each side has its number. At the cut there are plus 2 and minus 2.
 
-**The ellipse** $(4\cos t,\,3\sin t)$: $\frac12\int_0^{2\pi}(12\cos^2t+12\sin^2t)\,dt=12\pi$.
+?? A region is cut into two parts. Their circulations are 7 and $-3$. Along the cut the first boat gets $+5$. What does the second boat get there, and what is the circulation around the whole region?
+=> The second boat gets $-5$ there. The whole region has $7+(-3)=4$.
+
+## Step 3. Cut again, and keep the direction
+
+Now make a second cut, this time from left to right. There are four parts and four boats. Each inner line has two neighbors, and they row along it in opposite directions. So the four trips together are again the trip around $C$.
+
+**One condition is important: all boats must turn the same way.** What happens if one of them turns the other way? Then it rows along its inner lines in the **same** direction as its neighbors. Nothing cancels there. So everybody agrees on one direction, and by custom it is counterclockwise.
+
+**Now cut many, many times.** The region falls into tiny pieces $R_1,\dots,R_n$ with the borders $C_1,\dots,C_n$. A sum sign says the same as before in a short form:
+
+$$ \sum_{k=1}^n\oint_{C_k}\vec F\cdot d\vec r=\oint_C\vec F\cdot d\vec r
+
+Along each cut, one boat goes one way and another boat goes the other way. The only parts without a neighbor are the bits of the old border $C$.
+
+@fig four | The region with two cuts and four boats, and the region with very many cuts and a small turning arrow in each cell.
+
+?? Four parts have the circulations 3, $-1$, 4 and 2. What is the circulation around the whole? And what would you read if the third boat rowed clockwise by mistake?
+=> The whole is 8. With the mistake you would read $3-1-4+2=0$, and that is wrong.
+
+## Step 4. Zoom in on one piece
+
+So far the curl hasn't appeared at all. You have only moved walks around. Now comes the second idea. Pick one of the tiny pieces, $R_k$, and look at it closely.
+
+- $\lvert R_k\rvert$ is its **area**, a very small number. The two bars mean “the size of” here.
+- $(x_k,\,y_k)$ is a **point** in this piece. Any point is fine.
+
+Something as small as this has another number for its rotation: the curl. Around a tiny piece the circulation is nearly the curl times the area.
+
+$$ \oint_{C_k}\vec F\cdot d\vec r\approx\operatorname{curl}\vec F(x_k,\,y_k)\cdot\lvert R_k\rvert
+
+This is the definition from lesson 5.1, read backwards. There the curl was “circulation per area” for loops that shrink. Multiply by the area, and you have this line.
+
+@fig zoom | The region with its grid. One cell is shown enlarged, with a boat trip around it, a point inside and its area.
+
+**With numbers.** The field $(-xy,\,x^2)$ has the curl $3x$. Take a small square with the side 0.1 and the lower left corner $(2,1)$.
+
+- Read the curl at this corner: 6. So the guess is $6\cdot0.01=0.06$.
+- Read it at the right side: 6.3. Now the guess is 0.063.
+- The exact circulation is 0.0615.
+
+It hardly matters which point you take, because the curl hardly changes inside such a small square. **The smaller the piece, the better the guess.**
+
+?? At one point the curl is $-4$. A tiny piece around this point has the area 0.002. How large is the circulation around the piece, about?
+=> $-4\cdot0.002=-0.008$. The water turns clockwise there.
+
+## Step 5. Add everything: why ≈ becomes =
+
+Now put both ideas together. All boat trips together are the trip around the shore. And each of them is nearly curl times area:
+
+$$ \oint_C\vec F\cdot d\vec r=\sum_{k=1}^n\oint_{C_k}\vec F\cdot d\vec r\approx\sum_{k=1}^n\operatorname{curl}\vec F(x_k,\,y_k)\cdot\lvert R_k\rvert
+
+You know the sum on the right. It is the recipe of a double integral from lesson 4.5: cut the region, take a value in each piece, multiply it by the small area, add, and let the pieces shrink. So the sum goes to $\iint_R\operatorname{curl}\vec F\,dA$, and that is Green's theorem.
+
+**But is this fair?** Each guess is a little wrong, and there are more and more pieces. Couldn't many small errors add up to a large one? Try it with the rectangle, whose circulation is 27. In each square, read the curl at the lower left corner.
+
+| Side of a square | Pieces | Sum of curl times area | Error of one piece | All errors |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | 18 | 1.5 | 9 |
+| 0.5 | 24 | 22.5 | 0.1875 | 4.5 |
+| 0.1 | 600 | 26.1 | 0.0015 | 0.9 |
+| 0.01 | 60,000 | 26.91 | 0.0000015 | 0.09 |
+
+From the third to the fourth row there are 100 times as many pieces. But each error is 1000 times smaller. So the errors lose the race.
+
+**Why is it always like this?** For a square with the side $s$ the error is $1.5s^3$ here, and the area is $s^2$. Even compared with its own tiny area, the error is small: $\frac{1.5s^3}{s^2}=1.5s$. And all the areas together are always 6, no matter how you cut. So all errors together are $1.5s\cdot6=9s$, and this goes to 0. In the limit there is no error left, and “≈” becomes “=”.
+
+@anim um5l3_sum | **Watch it move: smaller pieces, smaller error.** | The rectangle is cut into squares with the sides 1, 0.5, 0.25 and 0.1. The sum of curl times area grows from 18 to 26.1 and comes closer to 27
+
+?? Suppose the error of each piece were half of its area. How large would all errors together be in a region with the area 6?
+=> Always 3, for large and for small pieces. The sum would never get better. So it matters that the error is much smaller than the area.
+
+## Step 6. How to remember the formula
+
+Exercises mostly use the form with $P$ and $Q$. But it is easy to forget. “Was it $Q_x$ or $Q_y$? Which part is subtracted?” So start with the form that has a **meaning**, and build the other one from it:
+
+$$ \underbrace{\oint_C\vec F\cdot d\vec r}_{\text{rotation at the border}}=\underbrace{\iint_R\operatorname{curl}\vec F\,dA}_{\text{all small rotations inside}}
+
+1. **The components.** $\vec F=(P,\,Q)$. In the alphabet $P$ comes before $Q$, as $x$ comes before $y$. So $P$ is the $x$ part.
+2. **The left side.** $d\vec r=(dx,\,dy)$, so $\vec F\cdot d\vec r=P\,dx+Q\,dy$.
+3. **The right side.** The curl is a determinant (lesson 2.10). The derivatives stand on top, $P$ and $Q$ below them:
+
+$$ \begin{vmatrix}\frac{\partial}{\partial x}&\frac{\partial}{\partial y}\\[2pt]P&Q\end{vmatrix}=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}
+
+After two or three times you do this in your head.
+
+**A test for the sign.** The field $(-y,\,x)$ turns counterclockwise. So its curl must be positive. $Q_x-P_y=1-(-1)=2$ ✓. With the wrong order you would get $-2$.
+
+!! The theorem speaks about a counterclockwise walk. | If the text says clockwise, change the sign of your result. Do it once, and write it down at the start, so that you don't forget it.
+
+?? Somebody remembers $\iint_R(Q_y-P_x)\,dA$. Test it with the field $(-y,\,x)$.
+=> $Q_y=0$ and $P_x=0$. This gives 0 for a field that clearly turns. So it must be wrong.
+
+## Step 7. When is the theorem worth it?
+
+Ask three questions before you start.
+
+$$ \oint_C\underbrace{P(x,y)}_{\text{is }P_y\text{ simple?}}dx+\underbrace{Q(x,y)}_{\text{is }Q_x\text{ simple?}}dy
+
+And the third question: is the **region** easy to describe, or do you even know its area?
+
+**Example.** $\oint_C2y\,dx+7x\,dy$, counterclockwise around the circle with the center $(5,-1)$ and the radius 3.
+
+Three times yes. $P_y=2$ and $Q_x=7$, so the curl is **constant**: 5 everywhere. The area of a circle is known, here $9\pi$. The answer is $5\cdot9\pi=45\pi$.
+
+For comparison, the direct way with $x=5+3\cos t$ and $y=-1+3\sin t$:
+
+$$ \int_0^{2\pi}\Bigl(2\,(-1+3\sin t)(-3\sin t)+7\,(5+3\cos t)(3\cos t)\Bigr)dt=-18\pi+63\pi=45\pi
+
+This is half a page of work. And only at the end do you see that the center of the circle didn't matter. Green's theorem tells you at once.
+
+The three questions, asked for five integrals:
+
+| Integral | What you see | Green? |
+| --- | --- | --- |
+| $\oint\left(y+\sqrt{x^3+1}\right)dx+\left(4x+e^{y^2}\right)dy$, square | root and $e$ disappear, curl $4-1=3$ | yes |
+| $\oint x^4\,dx+\cos y\,dy$, any region | the curl is 0 | yes, the answer is 0 |
+| $\int x\,dy$, a half circle | the curve isn't closed | no |
+| $\oint\frac{-y\,dx+x\,dy}{x^2+y^2}$, around the origin | the field is missing at a point inside | no |
+| $\oint\sin(xy)\,dx$, $0\le x\le\pi$, $0\le y\le1$ | three of the four sides give 0 | not needed: the top gives $-2$ |
+
+?? $\oint_C(\ln x-y)\,dx+(\cos y+y^5)\,dy$, counterclockwise around a triangle with the area 4 (all $x$ are positive).
+=> $Q_x=0$ and $P_y=-1$. The curl is 1, so the answer is 4.
+
+## Step 8. A region between two graphs
+
+Compute $\oint_Cxy\,dx+(2x^2+y^3)\,dy$, **clockwise** around the region between $y=x^2-3x$ and $y=x$.
+
+@fig between | The region between the parabola y equals x squared minus 3x below and the line y equals x above. Its border is walked clockwise.
+
+1. **The direction.** Clockwise. So there will be a minus sign at the end. Write it down now.
+2. **Name $P$ and $Q$.** $P=xy$ and $Q=2x^2+y^3$.
+3. **The derivatives.** $Q_x=4x$ and $P_y=x$. The curl is $3x$. The $y^3$ is gone.
+4. **The bounds.** $y$ goes from the parabola up to the line. For $x$ you need the points where they meet. That is warm-up (c): 0 and 4.
+5. **Integrate.**
+
+$$ \int_0^4\int_{x^2-3x}^x3x\,dy\,dx=\int_0^43x\,(4x-x^2)\,dx=\left[4x^3-\tfrac34x^4\right]_0^4=64
+
+6. **The sign.** The answer is $-64$.
+
+**Was it worth it?** Look back for a moment:
+
+- Each term became simpler. That was the main point.
+- You didn't have to write the two curves with a clock $t$.
+- The border has two parts. The direct way needs two line integrals. Counterclockwise they are $192$ and $-128$, together 64 ✓. The double integral takes the whole region in one go.
+- It was still a page of work, and that is fine. “Simpler” doesn't mean “without work”.
+
+?? The same region, counterclockwise: $\oint_Cx^2\,dx+5x\,dy$.
+=> The curl is 5. The area is $\int_0^4(4x-x^2)\,dx=32-\frac{64}3=\frac{32}3$. So $\frac{160}3$.
+
+## Step 9. The other way: an area from a walk
+
+Until now you replaced a walk by an inside. Turn the theorem around. The area of a region is the double integral of the number 1. So look for a field whose curl is 1 **everywhere**. Then
+
+$$ \oint_CP\,dx+Q\,dy=\iint_R1\,dA=\text{area of }R
+
+There are many such fields. These three are the most useful:
+
+| Field | $Q_x-P_y$ | The area |
+| --- | --- | --- |
+| $(0,\;x)$ | $1-0=1$ | $\oint_Cx\,dy$ |
+| $(-y,\;0)$ | $0-(-1)=1$ | $-\oint_Cy\,dx$ |
+| $\left(-\frac y2,\;\frac x2\right)$ | $\frac12+\frac12=1$ | $\frac12\oint_Cx\,dy-y\,dx$ |
+
+All three give the same number, if you walk counterclockwise. Take the one with the easiest integral.
+
+Isn't it strange? Somebody walks along a fence, never looks at the meadow behind it, and knows its area at the end.
+
+**The ellipse** $(4\cos t,\;3\sin t)$ with the third formula:
+
+$$ x\,dy-y\,dx=4\cos t\cdot3\cos t\,dt+3\sin t\cdot4\sin t\,dt=12\,dt
+
+So the area is $\frac12\cdot12\cdot2\pi=12\pi$. With $a$ and $b$ instead of 4 and 3 you get $\pi ab$.
 
 @anim um5l3_sweep | **Watch it move: an area from a walk.** | A point walks around an ellipse. The line from the center to the point sweeps over the inside, and the sum counts up to 12 pi
 
-**What it means.** $\frac12(x\,dy-y\,dx)$ is the tiny triangle between the center, the point and the next point.
+**What is added here?** $\frac12(x\,dy-y\,dx)$ is half of a determinant. It is the area of the thin triangle between the origin, the point where you are, and the next point (lesson 1.2). While you walk, a ray from the origin sweeps over the region, one thin triangle after the other.
 
-**A polygon.** On the straight edge from $(x_1,y_1)$ to $(x_2,y_2)$ this gives $\frac12(x_1y_2-x_2y_1)$. Add over all edges. For the triangle $(0,0)$, $(4,1)$, $(2,5)$: $\frac12\bigl(0+(20-2)+0\bigr)=9$.
+?? Can the field $(y,\;2x)$ measure areas, too?
+=> Yes. $Q_x-P_y=2-1=1$. So the area is also $\oint_Cy\,dx+2x\,dy$.
 
-?? Area of the polygon $(1,0)$, $(3,0)$, $(3,2)$, counterclockwise back to $(1,0)$, with this formula.
-=> $\frac12\bigl((0-0)+(6-0)+(0-2)\bigr)=2$. Half of a square with side 2, correct.
+## Step 10. Borders that no simple function describes
 
-## Step 5. A hole
+A wheel with the radius 1 rolls along the ground. A point on its rim draws arches (lesson 2.6):
 
-A ring has two edges. Walk so that the region is always on your **left**: outside counterclockwise, inside clockwise. With both edges the theorem holds again.
+$$ x=t-\sin t,\qquad y=1-\cos t,\qquad0\le t\le2\pi
 
-**Why it matters.** $F=\frac{(-y,x)}{x^2+y^2}$ has curl 0 everywhere except at the origin. In the ring between two circles the sum of the curl is 0. So the outer circulation minus the inner one is 0: **both are equal.** Every loop around the origin gives $2\pi$, no matter how large or what shape. A loop that doesn't go around the origin gives 0.
+How large is the region between one arch and the ground? You can't write $y$ as a simple function of $x$ here. For a walk you don't need to.
 
-?? What does a loop give that goes around the origin twice?
-=> $4\pi$. It counts the rounds.
+@fig arch | On the left one arch that a rolling wheel draws, with the region below it. On the right a pond with three bays.
 
-## Step 6. The pattern
+1. **The border has two parts:** the ground from $(0,0)$ to $(2\pi,0)$, and then the arch **back**. So on the arch $t$ runs from $2\pi$ down to 0.
+2. **The ground gives nothing.** It lies on the $x$-axis. There $y=0$, and because $y$ never changes, $dy=0$, too. So you can forget this part.
+3. **Choose the formula.** $-\oint y\,dx$ is good here, because $dx=(1-\cos t)\,dt$ looks just like $y$.
 
-| | inside | edge |
+$$ -\int_{2\pi}^0(1-\cos t)^2\,dt=\int_0^{2\pi}\left(1-2\cos t+\cos^2t\right)dt=2\pi+\pi=3\pi
+
+The region under one arch is exactly three times as large as the wheel.
+
+@anim um5l3_arch | **Watch it move: the wheel and its arch.** | A wheel rolls along the ground. A point on the rim draws an arch, and the area under it grows to 3 pi
+
+**A border with distance and angle.** If a border is given as $r(\theta)$, the third formula is the best one. Put in $x=r\cos\theta$ and $y=r\sin\theta$ and multiply everything out. Almost all terms cancel:
+
+$$ x\,dy-y\,dx=r^2\,d\theta
+
+So the area is $\frac12\int r^2\,d\theta$. This is the pizza formula from Calculus 2, lesson 5.7. A pond with three bays has the border $r=2+\cos3\theta$:
+
+$$ \frac12\int_0^{2\pi}\left(4+4\cos3\theta+\cos^23\theta\right)d\theta=\frac12\,(8\pi+\pi)=\frac92\pi\approx14.14
+
+?? A part of a border lies on the $y$-axis. What does this part add to $\frac12\oint x\,dy-y\,dx$?
+=> Nothing. There $x=0$, and so $dx=0$, too.
+
+## Step 11. The area of a polygon from its corners
+
+A meadow has straight fences. You know only the corners, for example from a GPS device. What does the third formula give along one straight fence from $(x_1,y_1)$ to $(x_2,y_2)$? It gives the triangle between the origin and this fence, and that is half of a determinant:
+
+$$ \frac12\,(x_1y_2-x_2y_1)
+
+Add this up over all fences. List the corners counterclockwise, and after the last corner take the first one again. For the corners $(0,0)$, $(5,1)$, $(6,4)$ and $(2,5)$:
+
+| Fence | $x_1y_2-x_2y_1$ |
+| --- | --- |
+| $(0,0)$ to $(5,1)$ | $0\cdot1-5\cdot0=0$ |
+| $(5,1)$ to $(6,4)$ | $5\cdot4-6\cdot1=14$ |
+| $(6,4)$ to $(2,5)$ | $6\cdot5-2\cdot4=22$ |
+| $(2,5)$ to $(0,0)$ | $2\cdot0-0\cdot5=0$ |
+
+The sum is 36, so the area is 18. People call this the **shoelace formula**, because you multiply crosswise, like the laces of a shoe.
+
+**Must the origin be a corner?** No. It may even lie outside. Then some fences run clockwise as seen from the origin. Their triangles count with minus and take away what was too much. For the rectangle $(1,1)$, $(4,1)$, $(4,3)$, $(1,3)$ you get $-3+8+9-2=12$. Half of it is 6, and $3\cdot2=6$ ✓.
+
+@fig shoelace | A rectangle away from the origin. The triangles to the bottom and left side count minus, the triangles to the right and top side count plus.
+
+@anim um5l3_poly | **Watch it move: plus and minus triangles.** | Four triangles from the origin to the sides of a rectangle appear one after the other. The minus parts disappear at the end and leave the rectangle with the area 6
+
+?? The triangle $(1,1)$, $(5,2)$, $(2,6)$.
+=> $(2-5)+(30-4)+(2-6)=19$. The area is 9.5.
+
+## Step 12. Tumors, maps and a useful sign
+
+**A tumor in an image.** A doctor or a program marks the outline of a spot with five points: $(2,1)$, $(8,2)$, $(9,7)$, $(5,9)$, $(1,6)$, measured in pixels. The crosswise products are $-4$, 38, 46, 21 and $-11$. Together 90, so the area is 45 square pixels. If a pixel is 0.5 mm wide, it covers 0.25 square millimeters. The spot has $45\cdot0.25=11.25$ square millimeters. Nobody had to count the pixels inside.
+
+@fig tumor | A picture made of pixels with a dark spot. Five points and the lines between them mark its outline.
+
+**A map.** The border of a county is stored as a long list of points. Its area comes from the same sum. You need it as soon as you want to know “cases per square kilometer”.
+
+**Before there were computers** people used a planimeter. You follow a border on paper with a pin, and a small wheel turns with it. At the end it shows the area. That is Green's theorem, built of metal.
+
+**The sign helps, too.** If the points are listed clockwise, the result is negative. Mapping programs use this. They store the outer border of a forest in one direction, and the border of a lake inside it in the other direction. Then the lake is subtracted all by itself.
+
+?? The same five points in an image whose pixels are 0.8 mm wide. How large is the spot?
+=> $45\cdot0.64=28.8$ square millimeters.
+
+## Step 13. A region with a hole
+
+A ring has two borders. The theorem speaks about regions without holes. But you can cut. Two short cuts divide the ring into two half rings, and neither of them has a hole. Walk around both, counterclockwise. The cuts cancel. What is left is the outer border, counterclockwise, and the inner border, **clockwise**.
+
+@fig ring | A ring, cut into two halves. The outer border is walked counterclockwise, the inner border clockwise. The region is always on the left.
+
+The rule “the region is on your left” still holds at both borders. If you measure both borders counterclockwise, the inner one gets a minus:
+
+$$ \iint_{\text{ring}}\operatorname{curl}\vec F\,dA=\oint_{\text{outer}}\vec F\cdot d\vec r-\oint_{\text{inner}}\vec F\cdot d\vec r
+
+**With numbers.** For $(-y^3,\,x^3)$ you found $24\pi$ around the radius 2 and $\frac32\pi$ around the radius 1 (lesson 5.2). The difference is $\frac{45}2\pi$. Directly: the curl is $3r^2$, and $2\pi\int_1^23r^3\,dr=2\pi\cdot\frac34\cdot15=\frac{45}2\pi$ ✓.
+
+**The field with the missing point.** $\frac{(-y,\,x)}{x^2+y^2}$ has the curl 0 in every ring around the origin. So “outer minus inner” is 0, and both are **equal**. That is why every simple loop around the origin gives $2\pi$, no matter how large it is or what form it has.
+
+?? The circulation around the outer border is 30. All the curl in the ring together is 12. How large is the circulation around the hole, counterclockwise?
+=> $30-12=18$.
+
+## Step 14. One lesson, four theorems
+
+Look at the pattern behind it all:
+
+| Theorem | Inside | Border |
 | --- | --- | --- |
-| fundamental theorem | $\int_a^bf'(x)\,dx$ | $f(b)-f(a)$ |
+| fundamental theorem (Calculus 1) | $\int_a^bf^{\prime}(x)\,dx$ | $f(b)-f(a)$ |
 | gradient fields (lesson 4.3) | $\int_C\nabla f\cdot d\vec r$ | $f(B)-f(A)$ |
-| Green | $\iint_R\operatorname{curl}F\,dA$ | $\oint_CF\cdot d\vec r$ |
+| **Green's theorem** | $\iint_R\operatorname{curl}\vec F\,dA$ | $\oint_C\vec F\cdot d\vec r$ |
+| **divergence theorem in the plane** (lesson 5.4) | divergence in $R$ | flux through $C$ |
+| **Stokes' theorem** (lesson 5.5) | curl on a curved surface | circulation around its edge |
+| **divergence theorem in space** (lesson 5.7) | divergence in a body | flux through its surface |
 
-On the left always a kind of derivative, summed over the inside. On the right the original function at the edge. In the first two rows the edge is two points, in Green's theorem a loop.
+On the left there is always a kind of derivative, added up over the inside. On the right there is the original function at the border. In the first two rows the border is only two points.
 
-?? In $f(b)-f(a)$, one end counts plus, the other minus. What is the counterpart in Green's theorem?
-=> The orientation: counterclockwise plus, clockwise minus.
+The four theorems in bold are the big theorems of this course. They are the four pictures in Figure 1. And all of them have the same two reasons: **the inner parts cancel, and for a tiny piece the total is derivative times size.**
+
+?? In $f(b)-f(a)$ one end counts with plus, the other one with minus. What is the counterpart in Green's theorem?
+=> The direction of the walk. Counterclockwise counts plus, clockwise minus.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| why it works | inner cuts cancel |
-| when to use it | if $Q_x$ and $P_y$ are simple |
-| area | $\frac12\oint_Cx\,dy-y\,dx$ |
-| polygon | $\frac12\sum(x_1y_2-x_2y_1)$ |
-| hole | outer edge counterclockwise, inner edge clockwise |
+| What $\oint_C\vec F\cdot d\vec r$ measures | was the water on the whole a help or a burden? |
+| Why the inside appears | inner lines are walked twice and cancel |
+| For a tiny piece | circulation ≈ curl times area |
+| Why ≈ becomes = | the errors shrink faster than the number of pieces grows |
+| When to use Green | $P_y$ and $Q_x$ simple, region easy |
+| Area | $\oint_Cx\,dy=-\oint_Cy\,dx=\frac12\oint_Cx\,dy-y\,dx$ |
+| Polygon | $\frac12\sum(x_1y_2-x_2y_1)$ |
+| Hole | outer border counterclockwise, inner border clockwise |
 
 ## Check yourself
 
-1. $\oint_C6y\,dx+10x\,dy$ around the circle $(x-7)^2+(y+3)^2=4$, counterclockwise.
+1. $C$ is walked counterclockwise, and $\oint_C\vec F\cdot d\vec r=-12$. What does this say about the water?
+=> On the whole it turns clockwise. It hindered the boat more than it helped.
+
+2. A region is cut into four parts with the circulations 5, $-2$, 6 and 1. The circulation around the whole?
+=> 10.
+
+3. In question 2 you find out that the second part was walked **clockwise** when somebody wrote down $-2$. What is the correct total?
+=> Counterclockwise the second part has $+2$. So 14.
+
+4. A region consists of $5\cdot5$ equal squares. How many sides are left at the border, and how many inner lines cancel?
+=> 20 sides are left. All squares together have 100 sides, so 80 inner sides cancel. These are 40 lines, each walked twice.
+
+5. Near $(1,3)$ the curl is 8. How large is the circulation around a tiny triangle with the area 0.005 there?
+=> About $8\cdot0.005=0.04$.
+
+6. For another field the error of a square with the side $s$ is $2s^3$. The region has the area 10. How large are all errors together?
+=> There are $\frac{10}{s^2}$ squares. Together $20s$. This goes to 0.
+
+7. $\oint_C6y\,dx+10x\,dy$, counterclockwise around the circle $(x-7)^2+(y+3)^2=4$.
 => $4\cdot4\pi=16\pi$.
 
-2. $\oint_C(x^9-2y)\,dx+(3x+\tan^{-1}y)\,dy$ around a square with side 3, counterclockwise.
-=> Curl $3+2=5$. 45.
+8. $\oint_C(x^9-2y)\,dx+\left(3x+\tan^{-1}y\right)dy$, **clockwise** around a square with the side 3.
+=> The curl is $3+2=5$. Clockwise: $-45$.
 
-3. $\oint_Cx^2y\,dx-y^2\,dy$ around the region between $y=0$ and $y=1-x^2$, counterclockwise.
-=> Curl $-x^2$. $-\int_{-1}^1x^2(1-x^2)\,dx=-\frac4{15}$.
+9. $\oint_Cxy^2\,dx+2x^2y\,dy$, counterclockwise around the triangle $(0,0)$, $(2,0)$, $(0,2)$.
+=> The curl is $4xy-2xy=2xy$. $\int_0^2\int_0^{2-x}2xy\,dy\,dx=\int_0^2x(2-x)^2\,dx=\frac43$.
 
-4. $\oint_Cxy\,dx$ around the unit circle.
-=> Curl $-x$, symmetric: 0.
+10. $\oint_Cxy\,dx$ around the unit circle.
+=> The curl is $-x$. Left and right half cancel: 0.
 
-5. The area inside $(5\cos t,\,2\sin t)$.
+11. **Choose all** integrals for which Green's theorem is a good idea. (a) $\oint(x^5+2y)\,dx+(3x-y^7)\,dy$ around a circle. (b) $\int y\,dx$ along a quarter circle. (c) $\oint\cos(x^2)\,dx+x\,dy$ around a triangle.
+=> (a) and (c). In both the curl is 1, so the answer is the area. In (b) the curve isn't closed.
+
+12. The area inside $(5\cos t,\;2\sin t)$.
 => $10\pi$.
 
-6. The area of the triangle $(0,0)$, $(6,2)$, $(1,4)$.
+13. Compute the area of the ellipse $(4\cos t,\;3\sin t)$ once more, this time with $\oint x\,dy$.
+=> $\int_0^{2\pi}4\cos t\cdot3\cos t\,dt=12\pi$ ✓.
+
+14. The area inside $r=3+\sin2\theta$.
+=> $\frac12\int_0^{2\pi}(9+6\sin2\theta+\sin^22\theta)\,d\theta=\frac12(18\pi+\pi)=\frac{19}2\pi$.
+
+15. The area of the triangle $(0,0)$, $(6,2)$, $(1,4)$.
 => $\frac12(24-2)=11$.
 
-7. The area of the quadrilateral $(0,0)$, $(4,0)$, $(5,3)$, $(1,2)$.
+16. The area of the quadrilateral $(0,0)$, $(4,0)$, $(5,3)$, $(1,2)$.
 => $\frac12\bigl(0+12+(10-3)+0\bigr)=9.5$.
 
-8. Your polygon formula gives $-9$. What happened?
+17. Your polygon formula gives $-9$. What happened?
 => The corners were listed clockwise. The area is 9.
 
-9. $\oint_CF\cdot d\vec r=30$ around the outer edge, and the sum of the curl in the ring is 12. The circulation around the hole, counterclockwise?
-=> $30-12=18$.
+18. **Choose all** integrals that give the area. (a) $\oint x\,dy$. (b) $\oint y\,dx$. (c) $-\oint y\,dx$. (d) $\oint y\,dx+2x\,dy$.
+=> (a), (c) and (d). In (b) the curl is $-1$.
 
-10. The circulation of $\frac{(-y,x)}{x^2+y^2}$ around a square with center $(5,5)$ and side 2?
+19. The circulation of $\frac{(-y,\,x)}{x^2+y^2}$ around a square with the center $(5,5)$ and the side 2?
 => 0. The origin isn't inside.
 
-11. Choose all integrals that give the area. (a) $\oint x\,dy$. (b) $\oint y\,dx$. (c) $\oint-y\,dx$. (d) $\oint2x\,dy+y\,dx$.
-=> (a), (c), (d). In (d): $2-1=1$.
+20. And around a loop that goes **twice** counterclockwise around the origin?
+=> $4\pi$. The number counts the rounds.
 
-12. Find the mistake. “Cutting a region in two, I must subtract the integral along the cut.”
+21. A program and a doctor outline the same tumor. The two outlines have 36 square pixels in common, and together they cover 54. The quotient tells how well they agree. How large is it?
+=> $\frac{36}{54}\approx0.67$. Image programs are tested with this number. 1 would be perfect.
+
+22. Find the mistake. “I cut the region in two. So I must subtract the integral along the cut.”
 => It cancels by itself, because it is walked in both directions.
 
-13. Find the mistake. “The curl depends on $e^{y^2}$ in $Q$.”
-=> $Q$ is derived by $x$. A term with only $y$ drops out.
+23. Find the mistake. “There are thousands of pieces, and each has a small error. So Green's theorem is only nearly true.”
+=> The errors shrink faster than the number of pieces grows. In the limit nothing is left. The theorem is exact.
 
-14. **Mixed review (unit 1, lesson 2).** What does $\frac12|x_1y_2-x_2y_1|$ have to do with a determinant?
-=> $x_1y_2-x_2y_1$ is the determinant, the area of the parallelogram. Half of it is the triangle.
+24. **Mixed review (lesson 1.2).** What does $\frac12\lvert x_1y_2-x_2y_1\rvert$ have to do with two vectors?
+=> $x_1y_2-x_2y_1$ is the determinant of $(x_1,y_1)$ and $(x_2,y_2)$, the area of their parallelogram. Half of it is the triangle.
 
-**Ready for the articles?** Two articles: **Green's theorem** and **Green's theorem examples**.
+**Ready for the articles?** Two articles: **Green's theorem** goes through the cutting (Steps 1 to 5). **Green's theorem examples** has three examples to do yourself, step by step (Steps 6 to 10): a circle, a region between two graphs, and a spiral whose area you find with a walk.
