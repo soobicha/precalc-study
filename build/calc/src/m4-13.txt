@@ -1,162 +1,398 @@
-Calculus 3, unit 4, lesson 13 from scratch: flux in space
-How much water flows through a net every second? It depends on the speed, on the size of the net, and on how you hold it.
+Calculus 3, unit 4, lesson 13 from scratch: flux in 3D
+How much air leaves a room through an open door, and how many viruses does it carry? How much water passes a net? Such questions ask for a **flux**. You know it from the plane, where something flows across a curve (lesson 4.4). Now the curve becomes a surface. The lesson has three videos. The first one gives the meaning, the second one builds the arrow that stands perpendicular on a surface, and the third one puts both together.
 
-The one idea behind the whole lesson: **only the part of the flow that goes straight through counts. That is $\vec F\cdot\hat n$. Multiply it by the tiny area $dS$ and add up over the surface.**
+The one idea behind the whole lesson: **only the part of the flow that goes straight through the surface counts. This part is $\vec F\cdot\hat n$. Multiply it by the tiny area $dS$ and add up. In the calculation, all square roots cancel.**
 
-**Where you will use this.** Blood through a vessel wall, heat through a window, light on a panel. Flux is also one half of the divergence theorem in unit 5.
+**Where you will use this.** Air through a door, blood through a vessel, heat through a wall, light on a solar panel. In unit 5, flux is one half of the divergence theorem. And modern programs that create images move probability like a fluid. They work with “density times velocity”, just like Step 2.
 
-@fig net | Parallel streamlines pass through a flat net. The normal arrow of the net and the flow arrow are not the same. The flow through the net is a slanted box.
+**A good place to stop.** After Step 6 (first video) and after Step 9 (second video).
+
+@fig net | Parallel lines of flow pass through a flat slanted net. The normal arrow of the net is red, the flow arrow is blue. The water of one second fills a slanted box behind the net.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) $(2,1,2)\cdot(0,3,-1)$
+(a) Compute $(2,-1,3)\cdot(0,\,0.6,\,0.8)$.
 
-(b) Make $(2,1,2)$ a unit vector.
+(b) Make $(-4,-4,2)$ a unit vector.
 
-(c) What does flux mean in two dimensions?
+(c) What does flux mean in the plane, and how do you write it?
 
-(d) $\vec r=(u,\,v,\,uv)$. Find $\vec r_u\times\vec r_v$.
+(d) What is $dS$ for a surface $\vec r(u,v)$?
 
 => All four answers, with the place to look if one was hard:
-=> (a) $0+3-2=1$. See lesson 1.2.
-=> (b) Length 3: $\left(\frac23,\frac13,\frac23\right)$.
-=> (c) What flows across a curve: $\int_C\vec F\cdot\hat n\,ds$. See lesson 4.4.
-=> (d) $(-v,\,-u,\,1)$. See lesson 4.10.
+=> (a) $0-0.6+2.4=1.8$. See lesson 1.2.
+=> (b) The length is $\sqrt{16+16+4}=6$. So $\left(-\frac23,\,-\frac23,\,\frac13\right)$. See Precalculus 6.4.
+=> (c) How much flows across a curve per second: $\int_C\vec F\cdot\hat n\,ds$. See lesson 4.4.
+=> (d) The area of a tiny piece: $\left|\vec r_u\times\vec r_v\right|du\,dv$. See lesson 4.11.
 
-## Step 1. Through a net
+## Step 1. Background: from a curve to a surface
 
-Water has the density $\rho$ (kg per cubic meter) and the velocity $\vec v$ (meters per second). Put both together: $\vec F=\rho\,\vec v$. Its unit is kg per second and square meter.
+The first video says that you have seen almost everything before. Only the number of dimensions is new:
 
-A flat net with the area $A$ and the unit normal $\hat n$:
+| | In the plane (lesson 4.4) | In space |
+| --- | --- | --- |
+| Something flows through | a curve | a surface |
+| Tiny piece | $ds$, a length | $dS$, an area |
+| Perpendicular arrow | $\hat n$, perpendicular to the curve | $\hat n$, perpendicular to the surface |
+| What passes in one second | fills a slanted parallelogram | fills a slanted box |
+| Flux | $\int_C\vec F\cdot\hat n\,ds$ | $\iint_S\vec F\cdot\hat n\,dS$ |
+
+The surface is only a place where you count. It isn't a wall. Think of an open window or of a thin net that doesn't stop anything.
+
+?? In the plane, the unit normal has a partner that points the other way. How many unit normals does a surface have at each point?
+=> Also two. One points to the one side, the other one to the other side.
+
+## Step 2. Density times velocity
+
+A patient with an infection lies in a room, and virus particles float in the air. Two functions describe this air:
+
+- **The density** $\rho(x,y,z)$. It is a number at each point: how many particles are in one cubic meter there.
+- **The velocity** $\vec v(x,y,z)$. It is an arrow at each point: how fast the air moves there, in meters per second, and in which direction.
+
+Now multiply the arrow by the number:
+
+$$ \vec F(x,y,z)=\rho(x,y,z)\,\vec v(x,y,z)
+
+$\vec F$ has the direction of the air. Its length tells you **how much is moving**. A thick cloud that moves slowly and a thin cloud that moves fast can have the same $\vec F$.
+
+**The units show the meaning.** Take 200 particles per cubic meter and a speed of 0.1 meters per second:
+
+$$ 200\,\frac{\text{particles}}{\text{m}^3}\cdot0.1\,\frac{\text{m}}{\text{s}}=20\,\frac{\text{particles}}{\text{m}^2\cdot\text{s}}
+
+So 20 particles pass through each square meter in each second, if you hold the square straight across the flow. With a mass density in kilograms you get kilograms per square meter and second. The speaker calls this product the **density of momentum**. If this name doesn't help you, forget it. The units are enough.
+
+@fig air | Two rooms with an open door on the right. Left: many particles, short speed arrows. Right: half as many particles, speed arrows twice as long. The same number passes each door per second.
+
+?? In a second room the density is twice as high and the air is half as fast. What happens to the length of $\vec F$?
+=> It stays the same: $2\cdot\frac12=1$. The same number of particles moves through each square meter.
+
+## Step 3. A flat window
+
+The door of the room is open. It has 2 square meters, and the air flows straight through it. Then $20\cdot2=40$ particles leave the room every second.
+
+Now let the air come at an angle. What passes in one second fills a **slanted box** ({net}). Its base is the window with the area $A$. Its slanted edge is the way of the air in one second. But the volume of a slanted box is base times **height**. And the height is only the part of the way that goes straight through the window.
+
+You get this part with the unit normal $\hat n$. It is perpendicular to the window and has the length 1. The dot product tells you how much the flow and $\hat n$ go together:
 
 $$ \text{flux}=\left(\vec F\cdot\hat n\right)A
 
-It is a mass per second. Why the dot product? In one second the water that passes the net fills a slanted box. Its base is $A$, its height is only the part of $\vec F$ along $\hat n$. (In lesson 4.4 the box was flat, with the base $ds$.)
+$\hat n$ has no unit. It only shows a direction. So $\vec F\cdot\hat n$ has the unit of $\vec F$, and with the area you get particles per second, or kilograms per second.
 
-- Net straight across the flow: $\vec F\cdot\hat n=|\vec F|$, everything counts.
-- Net along the flow: $\vec F\cdot\hat n=0$, nothing passes.
+| Angle between $\vec F$ and $\hat n$ | $\vec F\cdot\hat n$ | Flux through 2 square meters |
+| --- | --- | --- |
+| 0°, straight through | 20 | 40 per second |
+| 60° | $20\cdot\frac12=10$ | 20 per second |
+| 90°, along the window | 0 | 0 |
+| 180°, from the other side | $-20$ | $-40$ per second |
 
 @anim um4l13_window | **Watch it move: turn the window.** | A window turns in a steady wind. The flux is largest when it faces the wind, zero when it is edge-on, and negative when the wind comes from behind
 
-?? $\vec F=(0,5,0)$, a net with the area 3 and the normal $\hat n=(0.6,\,0.8,\,0)$. Flux?
+**With components.** $\vec F=(6,0,8)$, and the window has 3 square meters and the normal $\hat n=(0,\,0.6,\,0.8)$. Then $\vec F\cdot\hat n=6.4$, and the flux is $19.2$.
+
+**Light works in the same way.** Sunlight brings about 1,000 watts to each square meter that faces the sun. A solar panel has 1.6 square meters, and its normal is 40° away from the direction to the sun. It gets $1000\cdot\cos40°\cdot1.6\approx1{,}226$ watts.
+
+!! A strong flow can have the flux 0. | If the air blows along the window, nothing goes through it, however strong the wind is. The size of $\vec F$ alone says nothing about the flux.
+
+?? $\vec F=(0,5,0)$, and a net with the area 3 has the normal $\hat n=(0.6,\,0.8,\,0)$. Find the flux.
 => $5\cdot0.8\cdot3=12$.
 
-## Step 2. Curved surface, changing flow
+## Step 4. Which side counts as plus?
 
-Cut the surface into tiny pieces. Each one is nearly flat, and $\vec F$ is nearly constant on it.
+Each window has two unit normals, $\hat n$ and $-\hat n$. **You** choose one, and with it you say which direction counts as plus. If you choose the other one, the flux changes its sign and nothing else.
+
+**An example from hospitals.** Patients with tuberculosis lie in special rooms. Fans pull air out through a filter, so that at the door the air always flows **into** the room. No particle can leave to the corridor. If $\hat n$ points out of the room, the flux through the door must be negative all the time. A sensor at the door measures just this sign.
+
+So a flux without a chosen side is only half an answer. Always say it in words: “12 kilograms per second, upward”.
+
+?? The normal of a door points out of the room. The flux of air is $-0.3$ cubic meters per second. What happens?
+=> 0.3 cubic meters of air flow into the room every second.
+
+## Step 5. A curved surface and a changing flow
+
+A real surface is curved, and the flow is different from place to place. You know what to do. Cut the surface into tiny pieces. Each piece is almost flat, and on it $\vec F$ is almost constant. So $\vec F\cdot\hat n\,dS$ passes through it every second. Add up all pieces:
 
 $$ \text{flux}=\iint_S\vec F\cdot\hat n\;dS
 
-$\vec F\cdot\hat n$ is a number at each point. So this is a surface integral of a scalar function, as in lesson 4.11.
+At each point $\vec F\cdot\hat n$ is a plain number. So this is a surface integral of a function, as in lesson 4.11.
 
-**Example.** $\vec F=(x,y,0)$ through the side of a can, radius 2, height 3, outward. $\hat n=\frac12(x,y,0)$. $\vec F\cdot\hat n=\frac12(x^2+y^2)=2$ everywhere. The area is $12\pi$. Flux $24\pi$.
+**Look first: is this number constant?** Then you need no integral.
 
-If $\vec F\cdot\hat n$ is constant, no integral is needed. Look for this first.
+**A sphere.** $\vec F=(x,y,z)$ flows out of the sphere with the radius 2. The unit normal at a point is the point divided by 2. So $\vec F\cdot\hat n=\frac{x^2+y^2+z^2}2=\frac42=2$ everywhere. The area is $16\pi$. The flux is $32\pi$.
 
-?? The flux of the same field through the lid of the can.
-=> $\hat n=(0,0,1)$, $\vec F\cdot\hat n=0$. Nothing: the flow is level.
+**The side of a can.** $\vec F=(x,y,0)$, radius 2, height 3. Here $\hat n=\frac12(x,y,0)$, and again $\vec F\cdot\hat n=2$. The area is $12\pi$. The flux is $24\pi$.
 
-## Step 3. Build the unit normal
+**Blood in a vessel.** Here the number isn't constant. Blood is fastest in the middle and stands still at the wall. A vessel has the radius 0.2 cm, and the speed is $40\,(1-25r^2)$ cm per second at the distance $r$ from the middle. How much blood passes per second? Cut the vessel straight across. The normal of this disk points along the vessel, just like the flow. So $\vec F\cdot\hat n$ is the speed. A thin ring of the disk has the area $2\pi r\,dr$:
 
-If you have the map $\vec r(u,v)$: $\vec r_u$ and $\vec r_v$ lie on the surface, and the cross product is perpendicular to both. Divide by its length.
+$$ \int_0^{0.2}40\left(1-25r^2\right)\cdot2\pi r\,dr=80\pi\left[\tfrac12r^2-\tfrac{25}4r^4\right]_0^{0.2}=80\pi\,(0.02-0.01)\approx2.5
+
+That is 2.5 cubic cm per second. The disk has the area $0.04\pi\approx0.126$ square cm. So the average speed is 20 cm per second, exactly **half** of the top speed. An ultrasound machine often measures only the top speed. Whoever wants the flow must know this factor.
+
+@fig vessel | Left: a vessel cut lengthwise with speed arrows, long in the middle and zero at the wall. Their tips lie on a parabola. Right: the disk with rings, dark in the middle where the blood is fast.
+
+@anim um4l13_vessel | **Watch it move: add up the rings.** | The disk is filled with rings from the middle to the wall. A counter shows the blood per second. It grows slowly at first, because the inner rings are small, and slowly at the end, because the outer rings are slow
+
+?? What is the flux of $\vec F=(x,y,0)$ through the lid of the can?
+=> On the lid $\hat n=(0,0,1)$. So $\vec F\cdot\hat n=0$. Nothing: the flow is level.
+
+## Step 6. The net can have any shape
+
+The video holds a net into a river, and the speaker says that it can have a weird shape. Let's use this. A ring with the radius 1 m stands straight across a steady river that flows with 3 meters per second.
+
+- **A flat net** in the ring. The flux is $3\cdot\pi\approx9.4$ cubic meters per second.
+- **A long bag** on the same ring, like the net of a fisherman. How much water passes through the bag?
+
+The same amount. All the water that comes through the ring must leave through the bag. In between, nothing is added and nothing is lost. The bag has much more area than the ring. But most of it stands almost along the flow, so that little water goes through each square meter.
+
+@fig bag | Left: a flat net in a ring, with the area 3.14. Right: a long bag on the same ring, with the area 9.83. Arrows of water go through both, and the flux is 9.42 each time.
+
+@anim um4l13_net | **Watch it move: pull the net into a bag.** | A flat net in a ring is pulled into a long bag. Its area grows, but the flux stays 9.42 all the time
+
+You will calculate this in Step 12. Keep the thought. **Two surfaces with the same edge have the same flux, if nothing is added or lost between them.** The whole unit 5 grows out of it.
+
+?? The bag has 10 times the area of the flat net. What is the average of $\vec F\cdot\hat n$ on it?
+=> One tenth of 3, so 0.3. The flux is the same, and it is spread over 10 times the area.
+
+## Step 7. Two arrows that touch the surface
+
+Now to the second video. For a sphere you can see the normal at once. For a general surface $\vec r(u,v)$ you have to build it.
+
+Stand at a point of the surface. Let $u$ grow a little. You move to another point of the **surface**. So the arrow $\vec r_u$ points along the surface: it is **tangent**. Its length tells how fast you move. Here only its direction is important. Do the same with $v$, and you get a second tangent arrow $\vec r_v$.
+
+**Example.** Take $\vec r(u,v)=(u,\;2v,\;u^2+v^2)$, a kind of bowl, at $u=1$, $v=2$. The point is $(1,4,5)$.
+
+$$ \vec r_u=(1,\;0,\;2u)=(1,0,2)\qquad\qquad\vec r_v=(0,\;2,\;2v)=(0,2,4)
+
+- **Must they form a right angle?** No. Here $\vec r_u\cdot\vec r_v=8$, so they don't.
+- **What do they have in common?** Both lie in the tangent plane at this point (lesson 3.1). And if one isn't a multiple of the other, they already fix the plane: you reach all its points with multiples of the two arrows.
+
+@fig tangent | A bowl with its tangent plane at one point. In the plane lie the arrow r_u in blue and the arrow r_v in red. A green arrow stands perpendicular on the plane.
+
+?? For which kind of surface is the tangent plane the same at every point?
+=> For a flat one. Then $\vec r_u$ and $\vec r_v$ are constant.
+
+## Step 8. The cross product and your right hand
+
+You are looking for an arrow that is perpendicular to the surface. So it must be perpendicular to both arrows, to $\vec r_u$ **and** to $\vec r_v$. The cross product does exactly this:
+
+$$ \vec r_u\times\vec r_v=(1,0,2)\times(0,2,4)=(0\cdot4-2\cdot2,\;\;2\cdot0-1\cdot4,\;\;1\cdot2-0\cdot0)=(-4,\,-4,\,2)
+
+Test it with two dot products: $-4+0+4=0$ ✓ and $0-8+8=0$ ✓.
+
+**Where does it point?** Use your **right** hand:
+
+1. Point the thumb along the first arrow, $\vec r_u$.
+2. Point the index finger along the second arrow, $\vec r_v$.
+3. Bend the middle finger inward. It shows the direction of the cross product. The other two fingers don't matter.
+
+In numbers you see it faster. The last component is $+2$, so this arrow goes up. If you change the order, you get $\vec r_v\times\vec r_u=(4,4,-2)$, and this one goes down.
+
+@anim um4l13_swap | **Watch it move: change the order.** | Two tangent arrows on a surface and their cross product. When the two arrows change their places, the cross product flips to the other side of the surface
+
+!! It is **a** normal vector, and not **the** normal vector. | $(-4,-4,2)$ is perpendicular to the surface, and so are $(-2,-2,1)$ and $(400,400,-200)$. The speaker says this three times. For the flux you need the one with the length 1.
+
+?? $\vec r_u$ points to the east and $\vec r_v$ to the north. Where does $\vec r_u\times\vec r_v$ point?
+=> Up. For example $(1,0,0)\times(0,1,0)=(0,0,1)$.
+
+## Step 9. Make its length 1
+
+Divide the arrow by its own length:
 
 $$ \hat n=\frac{\vec r_u\times\vec r_v}{\left|\vec r_u\times\vec r_v\right|}
 
-There are two unit normals at each point, opposite to each other. The order in the cross product decides which one you get. The right hand rule: index finger along the first factor, middle finger along the second, the thumb shows the product.
+In the example $\left|(-4,-4,2)\right|=6$. So $\hat n=\left(-\frac23,\,-\frac23,\,\frac13\right)$, as in warm-up (b).
 
-**Example.** $z=xy$ at the point $(2,2,4)$: $(-v,-u,1)=(-2,-2,1)$, length 3. $\hat n=\left(-\frac23,-\frac23,\frac13\right)$, upward.
+This was one point. With the letters $u$ and $v$ you get the unit normal for all points at once:
 
-?? The other unit normal at this point?
-=> $\left(\frac23,\frac23,-\frac13\right)$, downward.
+$$ \hat n(u,v)=\frac{(-4u,\,-2v,\,2)}{\sqrt{16u^2+4v^2+4}}=\frac{(-2u,\,-v,\,1)}{\sqrt{4u^2+v^2+1}}
 
-## Step 4. The lengths cancel
+So $\hat n$ is a function: you give it $u$ and $v$, and it gives you an arrow of length 1.
 
-Now put both formulas together, $\hat n$ and $dS$:
+@fig units | The bowl with nine unit normals. All have the same length, and each one is perpendicular to the bowl at its own point.
 
-$$ \iint_S\vec F\cdot\frac{\vec r_u\times\vec r_v}{\left|\vec r_u\times\vec r_v\right|}\left|\vec r_u\times\vec r_v\right|du\,dv=\iint_R\vec F\cdot\left(\vec r_u\times\vec r_v\right)du\,dv
+**For many surfaces you know $\hat n$ without any calculation:**
 
-The length stands above and below, and disappears. **No square root.** So flux integrals are often easier than surface areas.
+| Surface | Unit normal |
+| --- | --- |
+| level floor or lid | $(0,0,1)$ or $(0,0,-1)$ |
+| sphere with the radius $R$, outward | $\frac1R\,(x,y,z)$ |
+| side of a cylinder with the radius $R$, outward | $\frac1R\,(x,y,0)$ |
+| plane $ax+by+cz=d$ | $(a,b,c)$ divided by its length |
+| graph $z=g(x,y)$, upward | $(-g_x,\,-g_y,\,1)$ divided by its length |
 
-People write $d\vec S=\hat n\,dS=\left(\vec r_u\times\vec r_v\right)du\,dv$ and then
+?? Find the outward unit normal of the cylinder $x^2+y^2=25$ at the point $(3,4,7)$.
+=> $\left(\frac35,\,\frac45,\,0\right)$. The height 7 doesn't matter.
 
-$$ \iint_S\vec F\cdot d\vec S
+## Step 10. The square roots cancel
 
-$d\vec S$ is an arrow: its direction is the normal, its length the tiny area.
+The third video puts the formula for $\hat n$ into the flux, together with $dS=\left|\vec r_u\times\vec r_v\right|du\,dv$:
 
-**Example.** $\vec F=(y,\,x,\,z)$ through $z=xy$, $0\le x\le1$, $0\le y\le2$, upward. $\vec r_u\times\vec r_v=(-v,-u,1)$. $\vec F=(v,\,u,\,uv)$. Dot product: $-v^2-u^2+uv$. $\int_0^2\int_0^1(-v^2-u^2+uv)\,du\,dv=-\frac83-\frac23+1=-\frac73$.
+$$ \iint_S\vec F\cdot\hat n\,dS=\iint_R\vec F\cdot\frac{\vec r_u\times\vec r_v}{\left|\vec r_u\times\vec r_v\right|}\;\left|\vec r_u\times\vec r_v\right|du\,dv
 
-The minus sign says: on the whole, more flows downward through the surface.
+You divide by a number, and then you multiply by the same number. So both disappear:
 
-!! Don't compute the length for flux. | You would divide by it and multiply by it again. You need it only for area and for scalar functions.
+$$ \iint_S\vec F\cdot\hat n\,dS=\iint_R\vec F\bigl(\vec r(u,v)\bigr)\cdot\left(\vec r_u\times\vec r_v\right)du\,dv
 
-?? $\vec F=(0,0,z)$ through $z=x^2+y$, $0\le x,y\le1$, upward.
-=> Normal $(-2u,-1,1)$, $\vec F=(0,0,u^2+v)$. $\int_0^1\int_0^1(u^2+v)\,du\,dv=\frac13+\frac12=\frac56$.
+$R$ is the flat region of the letters $u$ and $v$. So the right side is an ordinary double integral. This is the line for all calculations.
 
-## Step 5. Three kinds of integrals over a surface
+**Example.** The bowl $\vec r(u,v)=(u,\,2v,\,u^2+v^2)$ with $0\le u\le1$ and $0\le v\le1$, upward, and the field $\vec F=(0,\,y,\,3)$.
 
-| Integral | Under the integral sign | Needs a direction? |
-| --- | --- | --- |
-| area | $\left|\vec r_u\times\vec r_v\right|$ | no |
-| scalar function | $f\cdot\left|\vec r_u\times\vec r_v\right|$ | no |
-| flux | $\vec F\cdot\left(\vec r_u\times\vec r_v\right)$ | yes, choose a side |
+1. **Normal vector:** $\vec r_u\times\vec r_v=(-4u,\,-2v,\,2)$. The last component is positive, so it points up. That is the side you want.
+2. **Field on the surface:** $y=2v$, so $\vec F=(0,\,2v,\,3)$.
+3. **Dot product:** $0-4v^2+6$.
+4. **Integral:** $\int_0^1\int_0^1(6-4v^2)\,du\,dv=6-\frac43=\frac{14}3\approx4.67$.
 
-It is the same as with curves: $\left|\vec r^{\,\prime}\right|$ for length, $\vec F\cdot\vec r^{\,\prime}$ for work.
+Not a single root. For the **area** of the same bowl you would need $\iint\sqrt{16u^2+4v^2+4}\,du\,dv$, and that is work for a computer. So a flux is often easier than an area.
 
-?? You turn the surface around, inside out. Which of the three changes?
-=> Only the flux. It changes its sign.
+!! Don't calculate the length for a flux. | You would divide by it and multiply by it again. You need it only if the question is about an area or about a function $f$ on the surface.
+
+?? The same bowl, upward, and $\vec F=(0,0,5)$. Find the flux.
+=> $\vec F\cdot(-4u,-2v,2)=10$, and the sheet has the area 1. So 10.
+
+## Step 11. An arrow for a tiny area
+
+The speaker rewrites the formula once more. $du$ and $dv$ are plain numbers, so you can push them into the cross product:
+
+$$ \left(\vec r_u\times\vec r_v\right)du\,dv=\left(\vec r_u\,du\right)\times\left(\vec r_v\,dv\right)
+
+Now look at the right side. $\vec r_u\,du$ is a real tiny step on the surface, and $\vec r_v\,dv$ is another one. Their cross product is an arrow. It is perpendicular to the surface, and its length is the area of the tiny parallelogram. So one arrow tells you both, the direction and the size of the piece ({arrow}). It gets its own name:
+
+$$ d\vec S=\hat n\,dS=\left(\vec r_u\times\vec r_v\right)du\,dv
+
+@fig arrow | A tiny parallelogram with the edges r_u du and r_v dv. A thick green arrow, dS with an arrow, stands perpendicular on it.
+
+So there are **three ways to write the same flux**, and books use all of them:
+
+| You read | It is good for |
+| --- | --- |
+| $\iint_S\vec F\cdot\hat n\,dS$ | the meaning: the part straight through, times the area |
+| $\iint_S\vec F\cdot d\vec S$ | a short formula, for example in a theorem |
+| $\iint_R\vec F\cdot(\vec r_u\times\vec r_v)\,du\,dv$ | the calculation |
+
+!! Look for the little arrow. | $dS$ is a number, an area. $d\vec S$ is an arrow. In $\iint_Sf\,dS$ you multiply two numbers. In $\iint_S\vec F\cdot d\vec S$ you take a dot product of two arrows.
+
+?? Which of these are arrows, and which are numbers? $\hat n$, $dS$, $d\vec S$, $\vec F\cdot\hat n$.
+=> $\hat n$ and $d\vec S$ are arrows. $dS$ and $\vec F\cdot\hat n$ are numbers.
+
+## Step 12. Graphs, rain and the bag
+
+For a graph $z=g(x,y)$ the normal vector is always $(-g_x,-g_y,1)$, upward. With $\vec F=(P,Q,W)$ you get a formula that you can use at once:
+
+$$ \text{flux upward}=\iint_R\left(-P\,g_x-Q\,g_y+W\right)dx\,dy
+
+**Example.** $z=1-x$ over $0\le x\le1$, $0\le y\le1$, and $\vec F=(z,0,0)$. Here $g_x=-1$ and $P=1-x$. The flux is $\int_0^1\int_0^1(1-x)\,dx\,dy=\frac12$.
+
+**A steady flow straight up.** $\vec F=(0,0,c)$. Then the dot product is just $c$, whatever $g$ is. So the flux is $c$ times the area of $R$, and $R$ is the **shadow** of the surface.
+
+This explains the bag of Step 6. Turn the picture so that the river flows upward with $c=3$. The bag is the graph $z=h\,(1-x^2-y^2)$ over the unit disk. For every height $h$ the shadow is the same disk. So the flux is $3\pi$ for the flat net ($h=0$) and also for a very long bag.
+
+**Rain.** Rain falls straight down, 10 liters per hour on each square meter of level ground. A house has 80 square meters of ground. Its roof gets 800 liters per hour, and it doesn't matter whether it is flat or steep. A steep roof has more tiles, but each tile gets less.
+
+@fig rain | Vertical rain falls on three roofs over the same ground: a flat one, a steep one with two sides and a curved one. The same drops hit all three.
+
+?? The saddle roof of lesson 4.12 has the area 9.21, and its shadow has the area 8. How much rain hits it, with 10 liters per hour and square meter of ground?
+=> 80 liters per hour. Only the shadow counts.
+
+## Step 13. Three integrals over a surface
+
+You have now seen three kinds of integrals over a surface. They look similar, and people mix them up:
+
+| Question | Under the integral, with $du\,dv$ | Is there a square root? | Must you choose a side? |
+| --- | --- | --- | --- |
+| How large is $S$? | $\lvert\vec r_u\times\vec r_v\rvert$ | yes | no |
+| How much of $f$ sits on $S$? | $f\cdot\lvert\vec r_u\times\vec r_v\rvert$ | yes | no |
+| How much flows through $S$? | $\vec F\cdot(\vec r_u\times\vec r_v)$ | no | yes |
+
+It is the same pattern as for curves. A length and a line integral of a function need the speed, with its root. The work of a field needs only $\vec F\cdot\vec r^{\,\prime}$, but it needs a direction.
+
+**In machine learning.** Newer image generators begin with random noise and let it flow into pictures. Each possible picture has a probability density $\rho$, and a neural network learns the velocity $\vec v$. The product $\rho\,\vec v$ says how much probability moves, and where to. Nothing may be lost on the way, because the total probability must stay 1. So these models are built on the flux of this lesson, only in thousands of dimensions.
+
+?? You turn a surface around, so that its other side counts as plus. Which of the three integrals change?
+=> Only the flux. It changes its sign. Area and mass don't care about sides.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| meaning | amount per second through the surface |
-| flat, constant | $(\vec F\cdot\hat n)\,A$ |
-| in general | $\iint_S\vec F\cdot\hat n\,dS$ |
-| to compute | $\iint_R\vec F\cdot(\vec r_u\times\vec r_v)\,du\,dv$ |
-| sign | plus: along $\hat n$, minus: against it |
+| What flows | $\vec F=\rho\,\vec v$, density times velocity |
+| Flat window, steady flow | $(\vec F\cdot\hat n)\,A$ |
+| Any surface | $\iint_S\vec F\cdot\hat n\,dS$ |
+| Unit normal | $\vec r_u\times\vec r_v$ divided by its length |
+| To calculate | $\iint_R\vec F\cdot(\vec r_u\times\vec r_v)\,du\,dv$ |
+| Short form | $\iint_S\vec F\cdot d\vec S$ |
+| Sign | plus along $\hat n$, minus against it |
+| Steady flow straight up | strength times the area of the shadow |
+
+**The plan for every flux:** say which side counts as plus. Look whether $\vec F\cdot\hat n$ is constant or 0. If not: normal vector from the cross product (and check its direction), field in the letters $u$ and $v$, dot product, double integral.
 
 ## Check yourself
 
-1. $\vec F=(2,0,3)$, a window with the area 4 in the $xy$-plane, normal upward.
+1. $\rho$ is given in grams per cubic meter, $\vec v$ in meters per second. What is the unit of the flux through a window?
+=> Grams per second: $\frac{\text{g}}{\text{m}^3}\cdot\frac{\text{m}}{\text{s}}\cdot\text{m}^2$.
+
+2. The air has 50 particles per cubic meter and moves with 0.2 meters per second. The angle to the normal of a window is 60°, and the window has 3 square meters. How many particles pass per second?
+=> $50\cdot0.2\cdot\frac12\cdot3=15$.
+
+3. $\vec F=(2,0,3)$. A level window has the area 4 and the normal upward. Find the flux.
 => $3\cdot4=12$.
 
-2. The same field, a window with the area 4 in the $yz$-plane, normal in the direction of $+x$.
-=> 8.
+4. The same field. A window with the area 4 stands in the $yz$-plane, and its normal points in the direction of $+x$.
+=> $2\cdot4=8$.
 
-3. Rain falls straight down with 6 units. A roof of 50 square meters is tilted by 60°. How much hits it?
-=> $6\cdot\cos60°\cdot50=150$.
+5. Rain falls straight down with 6 units per square meter of ground. One side of a roof has 50 square meters and is tilted by 60°. How much rain hits it?
+=> $6\cdot\cos60°\cdot50=150$ units.
 
-4. $\vec F=(x,y,z)$ through the sphere with radius 3, outward.
-=> $\hat n=\frac13(x,y,z)$, $\vec F\cdot\hat n=\frac93=3$. Area $36\pi$. Flux $108\pi$.
+6. Find the flux of $(x,y,z)$ out of the sphere with the radius 3.
+=> $\vec F\cdot\hat n=3$, and the area is $36\pi$. So $108\pi$.
 
-5. $\vec F=(0,0,1)$ through $z=x^2y$ over $0\le x\le2$, $0\le y\le5$, upward.
-=> The dot product with $(-f_x,-f_y,1)$ is 1. Flux 10, the area of the shadow.
+7. Find the flux of $(y,-x,0)$ out of the same sphere.
+=> $\vec F\cdot\hat n=\frac{xy-xy}3=0$. So 0. The flow runs around the axis, along the surface.
 
-6. $\vec F=(z,0,0)$ through $z=1-x$, $0\le x,y\le1$, upward.
-=> Normal $(1,0,1)$. $\vec F\cdot\vec N=1-u$. $\frac12$.
+8. Find the flux of $(1,2,0)$ through the whole side of a can.
+=> 0. What comes in on one side goes out on the other side.
 
-7. $\vec F=(1,2,0)$ through the side of a can, all around.
-=> 0. What flows in on one side leaves on the other.
+9. Find the outward unit normal of the sphere with the radius 5 at $(3,0,4)$.
+=> $\left(\frac35,\,0,\,\frac45\right)$.
 
-8. The unit normal of the sphere with radius 5 at $(3,0,4)$, outward.
-=> $\left(\frac35,0,\frac45\right)$.
+10. $\vec r_u\times\vec r_v=(4,0,-3)$. Find the unit normal that points up.
+=> Change the sign and divide by 5: $\left(-\frac45,\,0,\,\frac35\right)$.
 
-9. $\vec r_u\times\vec r_v=(4,0,-3)$. The unit normal that points up?
-=> $\left(-\frac45,0,\frac35\right)$.
+11. $\vec r(u,v)=(u,\;v,\;2u-2v)$. Find both unit normals.
+=> $(1,0,2)\times(0,1,-2)=(-2,2,1)$ with the length 3. So $\pm\left(-\frac23,\,\frac23,\,\frac13\right)$.
 
-10. $\iint_S\vec F\cdot\hat n\,dS=-8$. What does it mean?
-=> 8 units per second flow against the chosen normal.
+12. $\vec r(u,v)=(u,\;uv,\;v)$. Find $\hat n$ at $u=2$, $v=2$.
+=> $(1,v,0)\times(0,u,1)=(v,-1,u)=(2,-1,2)$. So $\left(\frac23,\,-\frac13,\,\frac23\right)$, or the opposite arrow.
 
-11. Choose all that are arrows, not numbers. (a) $\hat n$. (b) $dS$. (c) $d\vec S$. (d) $\vec F\cdot\hat n$.
-=> (a) and (c).
+13. $\vec F=(0,0,x)$ flows through $z=y^2$ over $0\le x\le2$, $0\le y\le3$, upward. Find the flux.
+=> The dot product is $x$. $\int_0^3\int_0^2x\,dx\,dy=6$.
 
-12. Find the mistake. “Flux $=\iint\vec F\cdot(\vec r_u\times\vec r_v)\,\left|\vec r_u\times\vec r_v\right|du\,dv$.”
+14. The bowl $\vec r=(u,\,2v,\,u^2+v^2)$ with $0\le u,v\le1$, upward, and $\vec F=(y,0,z)$. Find the flux. What does its sign mean?
+=> $(2v,\,0,\,u^2+v^2)\cdot(-4u,-2v,2)=-8uv+2u^2+2v^2$. The integral is $-2+\frac23+\frac23=-\frac23$. On the whole, more flows down through the bowl than up.
+
+15. The same bowl and $\vec F=(x,\,y,\,2z)$. Calculate the dot product. What does it tell you?
+=> $-4u^2-4v^2+4u^2+4v^2=0$. The flow runs along the bowl everywhere. The flux is 0.
+
+16. A vessel has the radius 0.3 cm, and the top speed is 30 cm per second. The speed falls like a parabola to 0 at the wall. Find the flow.
+=> The average speed is half of the top speed: $15\cdot\pi\cdot0.09\approx4.2$ cubic cm per second.
+
+17. A wind $\vec F=(0,0,2)$ blows through a tent that covers a circle with the radius 3. How much air passes through the cloth, upward?
+=> Only the shadow counts: $2\cdot9\pi=18\pi\approx56.5$.
+
+18. **Choose all** that change their sign when you take the other side of the surface. (a) Its area. (b) The mass of a thin shell. (c) The flux of the wind. (d) $d\vec S$.
+=> (c) and (d).
+
+19. Why is the flux through a closed cage in a steady wind 0?
+=> Everything that flows in on one side flows out on the other side. Nothing is added inside.
+
+20. Find the mistake. “Flux $=\iint\vec F\cdot(\vec r_u\times\vec r_v)\,\left|\vec r_u\times\vec r_v\right|du\,dv$.”
 => The length is counted twice. Leave it out.
 
-13. Find the mistake. “The field is strong, so the flux is large.”
-=> If it flows along the surface, the flux is 0.
+21. Find the mistake. “$\vec r_u\times\vec r_v=(2,1,2)$, so $\hat n=(2,1,2)$.”
+=> This arrow has the length 3. $\hat n=\left(\frac23,\frac13,\frac23\right)$.
 
-14. **Mixed review (unit 2, lesson 9).** Water flows out of a closed bag on all sides. What is the sign of the divergence inside, on average?
-=> Positive.
+22. Find the mistake. “The bag has 10 times the area of the ring, so 10 times as much water flows through it.”
+=> Most of the bag stands along the flow. The same water passes through both.
 
-**Ready for the videos?** Three videos: **Conceptual understanding of flux**, **Constructing a unit normal vector** and **Vector representation of a surface integral**. There is no practice set.
+23. **Mixed review (lesson 2.9).** Water flows out of a closed net on all sides. What is the sign of the divergence inside, on average?
+=> Positive. There must be a source inside.
+
+**Ready for the videos?** Three videos: **Conceptual understanding of flux** (Steps 1 to 6), **Constructing a unit normal vector to a surface** (Steps 7 to 9) and **Vector representation of a surface integral** (Steps 10 and 11). There is no practice set. The next lesson has three articles about the same topic, with a complete calculation.

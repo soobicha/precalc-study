@@ -1591,7 +1591,10 @@
 "um4l12_tilt"
 ],
 "m4-13": [
-"um4l13_window"
+"um4l13_window",
+"um4l13_vessel",
+"um4l13_net",
+"um4l13_swap"
 ],
 "m4-14": [
 "um4l14_sphere"

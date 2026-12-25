@@ -74,11 +74,11 @@ go: O S1 S2 S3 S4 S5 S6 P1 S7 P2 S8* / S9 S10 P3 S11 S12 S13 P4 S14 S15* S16* C
 slip: “Length times length” needs a right angle between the two arrows. Compute their dot product first.
 done: you set up the area of the ring with b = 5 and a = 2 without looking.
 @m4-13
-can: explain flux through a surface | build the normal | say why the two lengths cancel
-need: m4-11: area element | m4-4: flux in the plane
-go: O S1 V1 S2 S3 V2 S4 V3 S5 C
-slip: A field along the surface has flux 0, however strong it is.
-done: you say the flux of (0, 0, 3) through a level square with side 2.
+can: say what a flux through a surface means, with its units and its sign | build the unit normal of a surface | calculate a flux without a square root
+need: m4-11: tiny area and surface integral | m4-4: flux in the plane | m4-10: cross product of the two tangent arrows
+go: O S1~ S2 S3 S4 S5 S6 V1 / S7 S8 S9 V2* S10 S11 V3 S12 S13 C
+slip: A strong flow along the surface has the flux 0. Only the part along the normal counts.
+done: you say the flux of (0, 0, 3) through a level square with side 2, and through a tent over the same square.
 @m4-14
 can: choose the side of a surface | calculate a flux in steps | say what a flux through a closed surface means
 need: m4-13: flux in space

@@ -109,3 +109,9 @@ P1 Surface area integrals = S1 chop measure add areas; S1 parameter space domain
 P2 Surface area example = S7 ring tube middle axis; S7 right angle rectangle length times length; S7 bounds both letters angles around once; S7 bracket constant multiply; S7 cut open flat squeezed stretched cancel; S13 third component pull out
 P3 Surface integrals = S9 mass metal sheet density; S9 average temperature region divide area; S9 wing airplane curved earth; S9 letter warning curved surface; S9 lands on the surface read value; S9 length curve line integral function; S10 average temperature earth
 P4 Surface integral example = S11 multiply sphere every point replace; S11 allowed origin both equal; S12 recipe address hard freeze; S12 level circle axis half circle pole; S12 circles sweep top to bottom; S13 derivatives cross product component; S13 bars sine never negative; S13 split three inner full turn
+
+@m4-13
+read: every word, 2026-12-25
+V1 Conceptual understanding of flux = S2 density number each point velocity arrow; S2 multiply direction momentum units kilograms second; S3 dot product together part straight through normal length; S3 slanted box one second; S1 curve surface dimensions; S5 pieces tiny add; S1 open window wall net stop; S6 river net weird shape
+V2 Constructing a unit normal vector = S7 grow another point surface tangent length fast; S7 right angle multiples plane; S8 cross product perpendicular both; S8 right hand thumb index middle finger bend; S8 a normal not the normal; S8 up down order; S9 divide own length function
+V3 Vector representation of a surface integral = S10 divide multiply same number cancel; S10 flat region double integral; S11 numbers push into cross product; S11 tiny step surface; S11 perpendicular length area parallelogram arrow; S11 three ways write; S11 number arrow
