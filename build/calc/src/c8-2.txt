@@ -302,7 +302,7 @@ Displacement 5, distance 13 ✓ Now you see what the absolute value does **insid
 ?? Errors $+4$, $-4$, $+2$, $-2$. Both averages?
 => $0$ and $3$.
 
-## Step 17. Five problems from start to finish
+## Step 17. Seven problems from start to finish
 
 **17a.** $v(t)=3t^2-12$ from 0 to 3. Displacement and distance?
 
@@ -323,6 +323,18 @@ $v=3t^2-4t+C$: $3-4+C=2$, $C=3$. $s=t^3-2t^2+3t+D$: $2+D=0$. $s(3)=27-18+9-2=16$
 **17e.** A car brakes with $-6$ meters per second squared from 24 meters per second. How long is the way until it stops?
 
 $v=24-6t=0$ at $t=4$. $\left[24t-3t^2\right]_0^4=96-48=48$ meters.
+
+**17f. Two on the same track.** Runner A has $v_A(t)=6$, runner B starts at the same place at the same time with $v_B(t)=2t$ (meters per second). When does B catch up, and how far apart are they at most before that?
+
+The distance between them is the integral of the difference: $\int_0^t(6-2u)\,du=6t-t^2$. It is 0 again at $t=6$: B catches up after 6 seconds, 36 meters from the start. The distance between them is largest where the velocities are equal, $6=2t$, $t=3$: $18-9=9$ meters. As long as A is faster, the gap grows.
+
+**17g. Only a table.** A patient walks in a corridor. The velocity (in meters per second) is measured every 10 seconds, minus means back to the start:
+
+| Time (s) | 0 to 10 | 10 to 20 | 20 to 30 | 30 to 40 |
+| --- | --- | --- | --- | --- |
+| average velocity | $0.9$ | $0.7$ | $-0.6$ | $-0.5$ |
+
+Displacement: $10\cdot(0.9+0.7-0.6-0.5)=5$ meters. Distance: $10\cdot(0.9+0.7+0.6+0.5)=27$ meters. In a walking test only the second number counts. The first one only says where the patient stands at the end.
 
 ?? 17e with twice the starting speed, 48. How long is the way?
 => $t=8$, $48\cdot8-3\cdot64=192$ meters. Four times as long, not twice.

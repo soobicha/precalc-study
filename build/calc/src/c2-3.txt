@@ -247,7 +247,7 @@ The sign on the 0 tells you which side to look at. $h\to0^-$ means that the seco
 
 **How to read such a graph calmly.** First find the fixed point, for example $(7,f(7))$, or whichever the limit names. Put a finger on it. Then look at the arrow: which side does the moving point come from? Then ask: how steep is the line from the finger to the moving point, when it is very close? On a straight piece the answer is the slope of this piece, all the way.
 
-## Step 10. Six problems from start to finish
+## Step 10. Nine problems from start to finish
 
 **Problem 1.** $f(x)=2x^2+3x$ at $x=-1$, with $h$. Start value: $2-3=-1$. End value: $2(-1+h)^2+3(-1+h)=2-4h+2h^2-3+3h=-1-h+2h^2$. Difference: $-h+2h^2$. Slope: $-1+2h$. Limit: $f'(-1)=-1$.
 
@@ -262,6 +262,12 @@ The same with $x\to-1$: $\frac{2x^2+3x+1}{x+1}=\frac{(x+1)(2x+1)}{x+1}=2x+1\to-1
 **Problem 5.** A pharmacy pays $C(n)=200+3n+0.01n^2$ dollars for $n$ boxes. How fast do the costs rise at $n=100$? $C(100+h)-C(100)=3h+0.01(200h+h^2)=5h+0.01h^2$. Divided by $h$: $5+0.01h$, which goes to 5. So at 100 boxes the costs rise by about 5 dollars for each further box. For one more box ($h=1$) the exact increase is \$5.01.
 
 **Problem 6.** Find the value of $\lim_{h\to0}\frac{(5+h)^2-25}{h}$ without any algebra. Lay it over the definition: $f(x)=x^2$, $a=5$. So the limit is $f'(5)$. From Step 5, $f'(x)=2x$, so the value is 10. This is the point of recognizing a derivative inside of a limit: every rule for derivatives becomes a rule for such limits.
+
+**Problem 7.** $f(x)=\frac{1}{x+2}$, for every $x\neq-2$. The difference is $\frac{1}{x+h+2}-\frac{1}{x+2}$. Bring it to one fraction: $\frac{(x+2)-(x+h+2)}{(x+h+2)(x+2)}=\frac{-h}{(x+h+2)(x+2)}$. The parentheses around $x+h+2$ make sure that the minus reaches the $h$. Divide by $h$: $\frac{-1}{(x+h+2)(x+2)}$. Limit: $f'(x)=-\frac{1}{(x+2)^2}$. It is negative everywhere: the graph falls on both of its branches.
+
+**Problem 8.** $f(x)=\sqrt{2x+1}$ at 4, with $h$. $f(4)=3$ and $f(4+h)=\sqrt{2(4+h)+1}=\sqrt{9+2h}$. The slope is $\frac{\sqrt{9+2h}-3}{h}$. With the conjugate: $\frac{(9+2h)-9}{h(\sqrt{9+2h}+3)}=\frac{2}{\sqrt{9+2h}+3}\to\frac26=\frac13$. The 2 comes from the $2x$ inside of the root. Tangent line: $y-3=\frac13(x-4)$. Test: at $x=4.3$ the line gives 3.1, and $\sqrt{9.6}\approx3.098$.
+
+**Problem 9: recognize and look.** $\lim_{h\to0}\frac{\cos(\pi+h)+1}{h}$, with $\pi$ in radians. The form is $\frac{f(a+h)-f(a)}{h}$ with $f(x)=\cos x$ and $a=\pi$, because $-f(a)=-\cos\pi=+1$. So the plus in front of the 1 is right. The value is the slope of the cosine at $\pi$. There the graph has its lowest point, so the slope is 0. No calculation at all.
 
 ?? Find $\lim_{x\to-3}\frac{x^2-9}{x+3}$ in two ways: as a derivative and with factoring.
 => It is $f'(-3)$ for $f(x)=x^2$, so $2\cdot(-3)=-6$. Factoring: $\frac{(x-3)(x+3)}{x+3}=x-3\to-6$.

@@ -44,37 +44,37 @@ go: O S1 S2 S3 V1 S4 S5 S6 S7 P1 S8 V2 S9 S10 S11 V3 S12 S13 S14 S15 S16 S17 P2 
 slip: Subtract first, then square. The square stays inside the integral.
 done: you set up the volume for squares on the region between 4x − x² and x.
 @c8-8
-can: name the number for half circles and triangles | use a circle as a base | take the number out of the integral
+can: name the number for half circles and triangles | use a circle, an ellipse or a triangle as a base | take the number out of the integral | write the integral when only letters are given
 need: c8-7: squares and rectangles | precalculus: special triangles
 go: O S1 S2 S3 V1 S4 S5 V2 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 P1 C
 slip: The strip is the diameter, not the radius.
 done: you get 18π for half circles on a circle with the radius 3 and see half of a ball in it.
 @c8-9
-can: calculate the volume of a solid of revolution | turn around the x-axis and the y-axis | check the result with a cone or a cylinder
+can: calculate the volume of a solid of revolution | turn around the x-axis and the y-axis | prove the formulas for a cone and a ball | check the result with a cone or a cylinder
 need: c8-7: volume from slices | c6-15: the square of a cosine
 go: O S1 S2 V1 S3 S4 V2 S5 S6 S7 S8 S9 S10 V3 S11 S12 S13 S14 S15 S16 S17 P1 C
 slip: (3x)² is 9x². And π stands in front.
 done: you get the volume of a cone out of an integral.
 @c8-10
-can: write the radius for any axis | tell if the axis is above or below, left or right | see if the solid is full
+can: write the radius for any axis | tell if the axis is above or below, left or right | find the bounds from the crossings | see if the solid is full
 need: c8-9: discs
 go: O S1 S2 S3 S4 S5 V1 S6 S7 S8 V2 S9 V3 S10 S11 S12 S13 S14 S15 S16 S17 P1 C
 slip: For the axis y = −2 the radius is f(x) + 2.
 done: you draw the arrow from the axis to the curve and write its length.
 @c8-11
-can: calculate the area of a ring | find the far and the near curve | turn a region with a gap around both axes
+can: calculate the area of a ring | find the far and the near curve | see the solid as a big one minus a small one | turn a region with a gap around both axes
 need: c8-9: discs | c8-5: solving for x
 go: O S1 S2 S3 S4 V1 S5 V2 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17 P1 C
 slip: R² − r², not (R − r)².
 done: you explain with 5 and 3 why the ring has 16π and not 4π.
 @c8-12
-can: write both radii for any axis | test with one point which curve is far | check a given integral with a number
+can: write both radii for any axis | test with one point which curve is far | square three terms without a gap | check a given integral with a number
 need: c8-10: other axes | c8-11: rings
 go: O S1 S2 S3 V1 S4 V2 S5 S6 S7 S8 V3 S9 V4 S10 S11 S12 S13 S14 S15 S16 S17 P1 C
 slip: If the axis is above, the lower curve is the far one.
 done: you write R and r for the axes y = 4 and y = −1 without looking.
 @c8-13
-can: choose integral, derivative or function value from the words | type it correctly | judge if the number can be right
+can: choose integral, derivative or function value from the words | start at the place where a value is known | type it correctly | judge if the number can be right
 need: c8-1: average value | c8-2: motion | c8-11: rings
 go: O S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17 S18 P1 C
 slip: Radians. In degree mode the calculator gives a wrong number without a warning.

@@ -153,7 +153,7 @@ $$ \lim_{x\to3}\frac{\frac1x-\frac13}{x-3}=\lim_{x\to3}\frac{\frac{3-x}{3x}}{x-3
 
 @anim uc1l8_sort | **Watch it move: sort by form.** Six expressions find their tool. | Six cards with 0/0 limits move one by one into the boxes factor, conjugate, identity and table
 
-## Step 8. Six limits from start to finish
+## Step 8. Nine limits from start to finish
 
 Here is the whole routine, written out. For each limit first cover the solution, name the box and the tool, and then compare.
 
@@ -177,6 +177,18 @@ Back to A: $3+3=6$. Path A, D, F, C.
 
 **Sixth.** $\lim_{x\to0}\frac{x}{e^x-1}$. Top: 0. Bottom: $e^0-1=1-1=0$. Box D. No polynomial on both sides, no root, no sine. Box H: at 0.01 the output is 0.9950, at −0.01 it is 1.0050. The estimate is 1. Path A, D, H.
 
+**Seventh, with the letter $h$.** $\lim_{h\to0}\frac{(5+h)^2-25}{h}$. The letter is new, the routine is the same. Top: $25-25=0$. Bottom: 0. Box D. It is a polynomial over a polynomial, but it doesn't look factored yet. Multiply out first: $25+10h+h^2-25=10h+h^2=h(10+h)$. Cancel $h$, and $10+h$ is left. Back to A: 10. Path A, D, E, C. Limits of this form are the heart of unit 2.
+
+**Eighth, two tools in a row.** $\lim_{x\to4}\frac{\sqrt x-2}{x^2-16}$. Box D. The root comes first, so the conjugate:
+
+$$ \frac{(\sqrt x-2)(\sqrt x+2)}{(x^2-16)(\sqrt x+2)}=\frac{x-4}{(x-4)(x+4)(\sqrt x+2)}=\frac{1}{(x+4)(\sqrt x+2)}\quad\text{for }x\neq4
+
+In the middle you had to factor $x^2-16$ as well. Don't multiply out the bottom, or you will no longer see the $x-4$. Back to A: $\frac{1}{8\cdot4}=\frac1{32}$. Path A, D, F, E, C.
+
+**Ninth, the table says no.** $\lim_{x\to0}\frac{x^2+|x|}{x}$. Box D. The bars are no polynomial, so split into two cases. For $x>0$ it is $\frac{x^2+x}{x}=x+1\to1$. For $x<0$ it is $\frac{x^2-x}{x}=x-1\to-1$. The sides disagree, so the limit does not exist. A table shows the same: 1.01 at 0.01, and −1.01 at −0.01. So $\frac00$ can also end in “does not exist” without any asymptote. It is a jump.
+
+!! never cancel single terms. | In $\frac{x^2+x-6}{x^2-3x+2}$ at $x\to2$ someone crosses out both $x^2$ and gets $\frac{x-6}{-3x+2}\to1$. Only **factors** may be cancelled: $\frac{(x-2)(x+3)}{(x-2)(x-1)}\to\frac51=5$.
+
 | Limit | First result | Tool | Second result | Path |
 | --- | --- | --- | --- | --- |
 | first | $\frac{14}5$ | none | none | A, C |
@@ -185,6 +197,9 @@ Back to A: $3+3=6$. Path A, D, F, C.
 | fourth | $\frac00$ | conjugate | 6 | A, D, F, C |
 | fifth | $\frac00$ | identity | $\frac12$ | A, D, G, C |
 | sixth | $\frac00$ | table | about 1 | A, D, H |
+| seventh | $\frac00$ | multiply out, factor | 10 | A, D, E, C |
+| eighth | $\frac00$ | conjugate, factor | $\frac1{32}$ | A, D, F, E, C |
+| ninth | $\frac00$ | two cases | does not exist | A, D, H |
 
 **Why does $\frac00$ need a tool at all?** Because very different limits hide behind it. The third, fourth, fifth and sixth limit all gave $\frac00$ first, and they ended as $\frac54$, 6, $\frac12$ and 1. The form $\frac00$ says only that two small numbers are divided. It does not say which numbers. That is what the word **indeterminate** means: not determined yet.
 
