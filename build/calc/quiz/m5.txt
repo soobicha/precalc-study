@@ -23,11 +23,11 @@ Which curves are simple and closed? Choose all.
 * Closed: ends where it starts. Simple: doesn't meet itself.
 = The figure eight crosses itself. The half circle isn't closed.
 ? Compute
-$C$ is the edge of the rectangle $0\le x\le2$, $0\le y\le3$, counterclockwise. What is $\displaystyle\oint_Cy^2\,dx+5xy\,dy$?
-A 27
-* $Q_x-P_y=5y-2y$.
-= $\int_0^2\int_0^33y\,dy\,dx=2\cdot\frac{27}2=27$.
-! eq(it(5*y-2*y,(y,0,3),(x,0,2)),27)
+$C$ is the edge of the rectangle $0\le x\le3$, $0\le y\le1$, counterclockwise. What is $\displaystyle\oint_Cx^2y\,dx+(x^3+2x)\,dy$?
+A 24
+* $Q_x-P_y=3x^2+2-x^2$.
+= $\int_0^3\int_0^1(2x^2+2)\,dy\,dx=18+6=24$.
+! eq(it(diff(x**3+2*x,x)-diff(x**2*y,y),(y,0,1),(x,0,3)),24)
 ? Clockwise
 $\displaystyle\oint_C(x^2-4y)\,dx+(2x+y^3)\,dy$ around a region with the area 5, **clockwise**.
 A −30
@@ -88,14 +88,14 @@ A bucket without a lid stands on the floor. Its normal points outward. Which way
 * Head outward, the bucket on your left.
 = For a dome over the same ring it would be the other way.
 ? With Stokes
-$\vec F=(2z,\;3x,\;y)$ around the circle $x^2+y^2=4$ at $z=5$, counterclockwise from above. What is the circulation?
-+ $12\pi$
-- $6\pi$
-- $4\pi$
-- $24\pi$
+$\vec F=(y+z,\;4x,\;xy)$ around the circle $x^2+y^2=9$ at $z=2$, counterclockwise from above. What is the circulation?
++ $27\pi$
+- $36\pi$
+- $9\pi$
+- $45\pi$
 * Take the flat disk. You need only the third component of the curl.
-= $Q_x-P_y=3$, times $4\pi$.
-! eq(W3((2*z,3*x,y),(2*cos(t),2*sin(t),Integer(5))),12*pi)
+= $Q_x-P_y=4-1=3$, times $9\pi$.
+! eq(W3((y+z,4*x,x*y),(3*cos(t),3*sin(t),Integer(2))),27*pi)
 ? Reverse
 $\displaystyle\iint_S(0,\;0,\;2x-1)\cdot d\vec S=\oint_C(y,\;Q,\;0)\cdot d\vec r$. Which $Q$ fits?
 + $x^2$
@@ -119,12 +119,12 @@ Which fields can be the curl of a field in all of space? Choose all.
 * The divergence must be 0.
 = $0$; $2-1-1=0$. The others: 3 and $2z$.
 ! eq(dv((2*x,-y,-z)),0); eq(dv((y**2,z,x)),0); eq(dv((0,0,z**2)),2*z)
-? Out of a cube
-What is the flux of $\vec F=(3x+\sin z,\;e^{x},\;2z)$ out of a cube with the side 2?
-A 40
+? Out of a box
+What is the flux of $\vec F=(4x+y^2,\;\cos x,\;z-y)$ out of a box with the sides 1, 2 and 3?
+A 30
 * The divergence is a number.
-= $3+0+2=5$, volume 8.
-! eq(dv((3*x+sin(z),exp(x),2*z))*8,40)
+= $4+0+1=5$, volume $1\cdot2\cdot3=6$.
+! eq(dv((4*x+y**2,cos(x),z-y))*6,30)
 ? Not constant
 What is the flux of $\vec F=(0,\;y^2,\;0)$ out of the box $0\le x\le2$, $0\le y\le3$, $0\le z\le1$?
 A 18
@@ -168,14 +168,14 @@ What is $\displaystyle\oint_C(y+e^x)\,dx+(4x+\cos y)\,dy$ around the circle with
 = $3\cdot4\pi=12\pi$.
 ! eq(diff(4*x+cos(y),x)-diff(y+exp(x),y),3)
 ? Green, not constant
-What is $\displaystyle\oint_C-x^2y\,dx+xy^2\,dy$ around the unit circle, counterclockwise?
-+ $\dfrac\pi2$
-- $\pi$
-- $\dfrac{2\pi}3$
+$C$ goes once around the upper half of the disk $x^2+y^2\le4$: along the diameter and back over the arc, counterclockwise. What is $\displaystyle\oint_C-y^2\,dx+xy\,dy$?
++ $16$
+- $12$
+- $\dfrac{16}3$
 - $0$
-* Curl $y^2+x^2=r^2$.
-= $2\pi\int_0^1r^3\,dr=\frac\pi2$.
-! eq(VI((-x**2*y,x*y**2),(cos(t),sin(t)),0,2*pi),pi/2)
+* The curl is $y+2y=3y$. In polar coordinates $y=r\sin\theta$ and $dA=r\,dr\,d\theta$.
+= $\int_0^\pi\int_0^23r^2\sin\theta\,dr\,d\theta=8\cdot2=16$. Whoever forgets the $r$ of $dA$ gets 12.
+! eq(diff(x*y,x)-diff(-y**2,y),3*y); eq(it(3*r**2*sin(th),(r,0,2),(th,0,pi)),16); eq(VI((-y**2,x*y),(2*cos(t),2*sin(t)),0,pi)+VI((-y**2,x*y),(t,Integer(0)),-2,2),16); eq(it(3*r*sin(th),(r,0,2),(th,0,pi)),12)
 ? Applicable?
 For which descriptions of $C$ does Green's theorem necessarily apply (with a smooth field)? Choose all.
 + simple, closed, piecewise smooth, counterclockwise
@@ -215,14 +215,14 @@ The upper half of a sphere has the outward normal. Which way does its edge go, s
 * The normal at the top points up.
 = Walk with your head outward, the dome on your left.
 ? Stokes
-$\vec F=(-y,\;x,\;xyz)$ and $S$ is the dome $z=4-x^2-y^2$, $z\ge0$, upward. What is $\displaystyle\iint_S\operatorname{curl}\vec F\cdot d\vec S$?
-+ $8\pi$
-- $4\pi$
-- $16\pi$
-- $0$
-* Take the flat disk with the same edge, radius 2.
-= On $z=0$ the third component is $1+1=2$. $2\cdot4\pi=8\pi$.
-! eq(W3((-y,x,x*y*z),(2*cos(t),2*sin(t),Integer(0))),8*pi)
+$\vec F=(xz-y,\;3x,\;e^{xy})$ and $S$ is the bowl $x^2+y^2+z^2=9$, $z\le0$. Its normal points up, into the bowl. What is $\displaystyle\iint_S\operatorname{curl}\vec F\cdot d\vec S$?
++ $36\pi$
+- $-36\pi$
+- $18\pi$
+- $72\pi$
+* Take the flat disk with the same edge, radius 3, at $z=0$. Which way does its normal point?
+= On $z=0$ the third component of the curl is $3-(-1)=4$. The normal of the disk points up, too. $4\cdot9\pi=36\pi$.
+! eq(W3((x*z-y,3*x,exp(x*y)),(3*cos(t),3*sin(t),Integer(0))),36*pi); eq(crl((x*z-y,3*x,exp(x*y)))[2],4)
 ? A triangle in space
 $\vec F=(0,\,x,\,0)$ around the triangle $(2,0,0)$, $(0,2,0)$, $(0,0,2)$, counterclockwise from outside. What is the circulation?
 A 2
@@ -235,14 +235,14 @@ A 0
 * Which edge does it have? Or: take the divergence of a curl.
 = Both ways give 0.
 ? Divergence theorem
-What is the flux of $\vec F=(x^3,\;y^3,\;z^3)$ out of the ball with radius 2?
-+ $\dfrac{384\pi}5$
-- $32\pi$
-- $\dfrac{128\pi}5$
-- $128\pi$
-* Divergence $3\rho^2$.
-= $3\cdot4\pi\int_0^2\rho^4\,d\rho=12\pi\cdot\frac{32}5=\frac{384\pi}5$.
-! eq(BL(3*(x**2+y**2+z**2),2),384*pi/5)
+What is the flux of $\vec F=(xz,\;yz,\;z^2)$ out of the upper half of the ball with radius 2 around the origin (with its flat bottom)?
++ $16\pi$
+- $4\pi$
+- $\dfrac{64\pi}3$
+- $0$
+* The divergence is $z+z+2z$. In spherical coordinates $z=\rho\cos\varphi$.
+= $\int_0^{2\pi}\int_0^{\pi/2}\int_0^24\rho\cos\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot\frac12\cdot16=16\pi$. For the whole ball the lower half would cancel this, and 0 would be right.
+! eq(dv((x*z,y*z,z**2)),4*z); eq(it(4*rho*cos(ph)*rho**2*sin(ph),(rho,0,2),(ph,0,pi/2),(th,0,2*pi)),16*pi)
 ? Volume
 The flux of $(x,\,y,\,z)$ out of a body is 36. What is its volume?
 A 12
@@ -263,25 +263,27 @@ $\rho$ is the density of particles that move with the velocity $\vec v$. At a po
 = $\frac{\partial\rho}{\partial t}=-\operatorname{div}(\rho\vec v)=2$.
 ? Regions
 Which bodies are type I (each vertical stick has one piece)? Choose all.
-+ a ball
-+ a doughnut that lies flat on the floor
-- an upright hourglass
-- a doughnut that stands upright on its edge
-* Put a vertical stick through each one.
-= The upright doughnut: a stick through its middle passes the lower part, then air, then the upper part.
++ a slice of pizza that lies on the table
++ a pyramid that stands on the floor
+- the letter C, cut out of thick wood, standing upright
+- a table with a shelf under its top
+* Put a vertical stick through each one. Look for the worst place.
+= Through the opening of the C a stick meets wood, air, wood. Under the top of the table comes air, then the shelf.
 ? In the proof of Stokes' theorem
-Why does the term $\frac{\partial}{\partial x}Q(x,y,z(x,y))$ have two parts, $Q_x+Q_z\,z_x$?
-+ $x$ changes $Q$ directly, and also through the height $z$.
-- Because of the product rule.
-- Because $Q$ has two components.
-- Because the surface has two sides.
-* Draw the tree.
-= It is the multivariable chain rule.
+On the surface $z=z(x,y)$ you need the derivative of $P(x,y,z(x,y))$ by $y$. What is it?
++ $P_y+P_z\,z_y$
+- $P_y$
+- $P_y+z_y$
+- $P_x+P_z\,z_x$
+* Draw the tree. On how many ways does $y$ reach $P$?
+= $y$ changes $P$ directly, and also through the height $z$. That is the multivariable chain rule.
+! Pc=lambda a,b,c:a**2*b+b*c**3; zc=x*y**2+x; eq(diff(Pc(x,y,zc),y),(diff(Pc(x,y,z),y)+diff(Pc(x,y,z),z)*diff(zc,y)).subs(z,zc))
 ? In the proof of the divergence theorem
-A stick along $z$ goes through the body, from $z=1$ to $z=4$. What does $\displaystyle\int_1^4\frac{\partial R}{\partial z}\,dz$ give?
-+ $R$ at the top minus $R$ at the bottom
-- the length of the stick
-- the flux through the side
-- $0$
-* Fundamental theorem.
-= The top counts as outflow, the bottom as inflow.
+A vertical stick enters the body at $z=x^2$ and leaves it at $z=4$. What does $\displaystyle\int_{x^2}^4\frac{\partial R}{\partial z}\,dz$ give?
++ $R(x,y,4)-R(x,y,x^2)$
+- $R(x,y,x^2)-R(x,y,4)$
+- $4-x^2$
+- $R(4)-R(0)$
+* Fundamental theorem: the value at the top minus the value at the bottom.
+= The top counts as outflow, the bottom as inflow. $4-x^2$ is only the length of the stick.
+! Rc=lambda a,b,c:a*c**2+b*c; eq(it(diff(Rc(x,y,z),z),(z,x**2,4)),Rc(x,y,4)-Rc(x,y,x**2))

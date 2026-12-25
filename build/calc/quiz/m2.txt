@@ -267,14 +267,14 @@ In which picture is the divergence at the center positive?
 = In A everything flows out. B is negative, in C and D as much flows in as out.
 ? Which has none?
 Which fields have divergence 0 everywhere? Choose all.
-+ $(-y,\,x)$
-+ $(x,\,-y)$
-+ $(y^2,\,x^2)$
++ $(-3y,\,x)$
++ $(2x,\,-2y)$
++ $(\cos y,\,x^3)$
 - $(x,\,y)$
 - $(x^2,\,0)$
 * $P_x+Q_y$ for each one.
-= $0+0$; $1-1$; $0+0$. The others: $2$ and $2x$.
-! eq(diff(-y,x)+diff(x,y),0); eq(diff(x,x)+diff(-y,y),0); eq(diff(x**2,x),2*x)
+= $0+0$; $2-2$; $0+0$. The others: $2$ and $2x$.
+! eq(diff(-3*y,x)+diff(x,y),0); eq(diff(2*x,x)+diff(-2*y,y),0); eq(diff(cos(y),x)+diff(x**3,y),0); eq(diff(x**2,x),2*x)
 === quiz5 | Practice quiz 5 (lessons 10 and 11) | Curl, and curl together with divergence | m2-11 | m2-10 m2-11
 > Eight questions on lessons 10 and 11.
 ? In the plane
@@ -434,14 +434,14 @@ A −12
 = $f_{xy}=-3x^2\sin y=-12$.
 ! eq(diff(x**3*cos(y),x,y).subs({x:2,y:pi/2}),-12)
 ? Gradient
-$f(x,y)=\sqrt{x^2+y^2}$. What is $\nabla f(3,4)$?
-+ $\left(\dfrac35,\;\dfrac45\right)$
-- $(3,\;4)$
-- $5$
-- $\left(\dfrac16,\;\dfrac18\right)$
-* This function is the distance from the origin. How steep is it?
-= $\left(\frac x{\sqrt{x^2+y^2}},\frac y{\sqrt{x^2+y^2}}\right)$. Length 1: per step outward the distance grows by one step.
-! veq(gr(sqrt(x**2+y**2),x,y).subs({x:3,y:4}),(Q(3,5),Q(4,5)))
+$f(x,y)=\sqrt{x^2+y^2}$. What is $\nabla f(-5,\,12)$?
++ $\left(-\dfrac5{13},\;\dfrac{12}{13}\right)$
+- $(-5,\;12)$
+- $13$
+- $\left(\dfrac5{13},\;\dfrac{12}{13}\right)$
+* This function is the distance from the origin. In which direction does it grow, and how fast?
+= $\left(\frac x{\sqrt{x^2+y^2}},\frac y{\sqrt{x^2+y^2}}\right)$ with $\sqrt{25+144}=13$. The arrow points away from the origin, so its first component is negative. Its length is 1: per step outward the distance grows by one step.
+! veq(gr(sqrt(x**2+y**2),x,y).subs({x:-5,y:12}),(-Q(5,13),Q(12,13)))
 ? Directional derivative
 $f(x,y)=xy^2$. What is the slope at $(1,2)$ in the direction from $(1,2)$ to $(4,-2)$?
 + $-\dfrac45$

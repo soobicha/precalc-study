@@ -112,22 +112,23 @@ $f(x,y)=x^2+xy+y^2-3x$ has exactly one critical point. What is it, and of which 
 = $x=-2y$, so $-3y=3$: $y=-1$, $x=2$. $D=2\cdot2-1=3>0$, $f_{xx}=2>0$.
 ! crq=solve([2*x+y-3,x+2*y],[x,y]); eq(crq[x],2); eq(crq[y],-1)
 ? One step
-$f(x,y)=x^2+3y^2$. You start at $(4,1)$ with the learning rate $\alpha=0.1$. Where are you after one step of gradient descent?
-+ $(3.2,\;0.4)$
-- $(4.8,\;1.6)$
-- $(3.6,\;0.7)$
-- $(3.9,\;0.9)$
-* $\nabla f(4,1)=(8,6)$.
-= $(4,1)-0.1\cdot(8,6)=(3.2,0.4)$.
-! near(4-.8,3.2,1e-9); near(1-.6,.4,1e-9)
+$f(x,y)=2x^2+y^2$. You start at $(1,3)$ with the learning rate $\alpha=0.1$. Where are you after one step of gradient descent?
++ $(0.6,\;2.4)$
+- $(1.4,\;3.6)$
+- $(0.8,\;2.7)$
+- $(0.9,\;2.9)$
+* $\nabla f(1,3)=(4,6)$.
+= $(1,3)-0.1\cdot(4,6)=(0.6,2.4)$.
+! near(1-.4,.6,1e-9); near(3-.6,2.4,1e-9)
 ? Too large
-For $f(x)=x^2$, one step of gradient descent is $x_{\text{new}}=x-2\alpha x$. What happens with $\alpha=1.1$?
+For $f(x)=2x^2$, one step of gradient descent is $x_{\text{new}}=x-4\alpha x$. What happens with $\alpha=0.6$?
 + The point jumps to the other side and gets farther away with each step.
 - It converges fast.
 - It converges, but slowly.
 - It arrives at 0 in one step.
 * Which factor is multiplied in every step?
-= $1-2.2=-1.2$: the sign changes and the distance grows by 20 percent each time. One step would be enough for $\alpha=0.5$.
+= $1-2.4=-1.4$: the sign changes and the distance grows by 40 percent each time. For $f=x^2$ the rate 0.6 would be fine (factor $-0.2$). This valley is steeper, so it needs smaller steps. One step would be enough for $\alpha=0.25$.
+! near(1-4*.6,-1.4,1e-9); near(1-2*.6,-.2,1e-9); eq(1-4*Q(1,4),0)
 ? What can stop it?
 Where can gradient descent stop, or almost stop, without having found the lowest point of all? Choose all.
 + in a local minimum
@@ -139,14 +140,14 @@ Where can gradient descent stop, or almost stop, without having found the lowest
 === test | Unit 3 practice test (all 6 lessons) | Approximation, extrema, gradient descent, Lagrange multipliers | m3-6 | m3-1 m3-2 m3-3 m3-4 m3-5 m3-6
 > Sixteen questions. Take about 35 minutes.
 ? Tangent plane
-$f(x,y)=\dfrac xy$. Which is the tangent plane at $(6,2)$?
-+ $z=3+\frac12(x-6)-\frac32(y-2)$
-- $z=3+\frac12(x-6)+\frac32(y-2)$
-- $z=3+\frac12(x-6)-3(y-2)$
-- $z=\frac12(x-6)-\frac32(y-2)$
-* $f_y=-\frac x{y^2}$.
-= $f=3$, $f_x=\frac1y=\frac12$, $f_y=-\frac64=-\frac32$.
-! veq(gr(x/y,x,y).subs({x:6,y:2}),(Q(1,2),-Q(3,2)))
+$f(x,y)=\dfrac{x^2}y$. Which is the tangent plane at $(6,4)$?
++ $z=9+3(x-6)-\frac94(y-4)$
+- $z=9+3(x-6)+\frac94(y-4)$
+- $z=9+3(x-6)-9(y-4)$
+- $z=3(x-6)-\frac94(y-4)$
+* $f_y=-\frac{x^2}{y^2}$.
+= $f=\frac{36}4=9$, $f_x=\frac{2x}y=3$, $f_y=-\frac{36}{16}=-\frac94$. The third option forgets the square below the line, the last one the height.
+! veq(gr(x**2/y,x,y).subs({x:6,y:4}),(3,-Q(9,4))); eq(Q(36,4),9)
 ? Estimate
 Use the linear approximation of $\sqrt{x^2+y^2}$ at $(3,4)$ to estimate $\sqrt{3.1^2+3.9^2}$.
 A 4.98
@@ -163,14 +164,14 @@ $f(x,y)=\sin(x)\,e^y$. What is the Hessian at $(0,0)$?
 = At 0 the sine is 0 and the cosine is 1.
 ! eq((hessian(sin(x)*exp(y),(x,y)).subs({x:0,y:0})-Matrix([[0,1],[1,0]])).norm(),0)
 ? Quadratic
-What is the quadratic approximation of $e^{x}\cos y$ at $(0,0)$?
-+ $1+x+\frac12x^2-\frac12y^2$
-- $1+x+x^2-y^2$
-- $1+x+\frac12x^2+\frac12y^2$
-- $1+x+y+\frac12x^2-\frac12y^2$
-* $f_{xx}=1$, $f_{yy}=-1$, $f_{xy}=0$ at the origin.
-= The slope in the $y$-direction is $-\sin0=0$.
-! fq=exp(x)*cos(y); eq(diff(fq,x,2).subs({x:0,y:0}),1); eq(diff(fq,y,2).subs({x:0,y:0}),-1); eq(diff(fq,x,y).subs({x:0,y:0}),0)
+What is the quadratic approximation of $\dfrac{e^{x}}{1+y}$ at $(0,0)$?
++ $1+x-y+\frac12x^2-xy+y^2$
+- $1+x-y+x^2-xy+2y^2$
+- $1+x-y+\frac12x^2-\frac12xy+y^2$
+- $1+x-y+\frac12x^2+y^2$
+* $f_{xx}=1$, $f_{xy}=-1$, $f_{yy}=2$ at the origin. Which of them get a half?
+= $f=1$, $f_x=1$, $f_y=-1$. Then $\frac12\cdot1\cdot x^2+(-1)\,xy+\frac12\cdot2\cdot y^2$.
+! fq=exp(x)/(1+y); eq(diff(fq,x,2).subs({x:0,y:0}),1); eq(diff(fq,y,2).subs({x:0,y:0}),2); eq(diff(fq,x,y).subs({x:0,y:0}),-1); veq(gr(fq,x,y).subs({x:0,y:0}),(1,-1))
 ? Find it
 $f(x,y)=x^2+y^2-6x+2y$. At which point is it lowest?
 + $(3,-1)$
@@ -206,11 +207,11 @@ $D=0$ at a critical point. What do you conclude?
 * Compare $x^4+y^4$ and $x^4-y^4$ at the origin.
 = Both have $D=0$. One has a minimum, the other a saddle.
 ? Gradient descent
-$f(x,y)=x^2+y^2$. After each step with $\alpha=0.25$, the point is multiplied by a factor. Which one?
-A 0.5
+$f(x,y)=x^2+y^2$. After each step with $\alpha=0.3$, the point is multiplied by a factor. Which one?
+A 0.4
 * $x-\alpha\cdot2x$.
-= $1-0.5=0.5$: every step halves the distance to the minimum.
-! eq(1-2*Q(1,4),Q(1,2))
+= $1-0.6=0.4$: after every step only 40 percent of the distance to the minimum is left.
+! near(1-2*.3,.4,1e-9)
 ? A narrow valley
 Gradient descent zigzags in a long narrow valley. What does the Hessian look like there?
 + One curvature is much larger than the other.
@@ -234,14 +235,14 @@ A 18
 = So $y=2x$, $4x=12$, $x=3$, $y=6$: 18.
 ! eq(3*6,18); eq(2*3+6,12); eq(diff(x*(12-2*x),x).subs(x,3),0)
 ? On a circle
-What are the largest and the smallest value of $f(x,y)=3x+4y$ on $x^2+y^2=1$?
-+ $5$ and $-5$
-- $7$ and $-7$
-- $4$ and $3$
-- $5$ and $0$
+What are the largest and the smallest value of $f(x,y)=8x-6y$ on $x^2+y^2=1$?
++ $10$ and $-10$
+- $14$ and $-14$
+- $8$ and $-6$
+- $10$ and $0$
 * The best direction is that of $\nabla f$.
-= $\nabla f=(3,4)$ has the length 5. At $\left(\frac35,\frac45\right)$ the value is $\frac{9+16}5=5$, on the other side $-5$.
-! eq(Q(9+16,5),5)
+= $\nabla f=(8,-6)$ has the length 10. At $\left(\frac45,-\frac35\right)$ the value is $\frac{32+18}5=10$, on the other side $-10$.
+! eq(Q(32+18,5),10); eq(sqrt(64+36),10)
 ? The price
 The best result under the budget 200 is 5000, with $\lambda=12$. Estimate the best result under the budget 203.
 A 5036

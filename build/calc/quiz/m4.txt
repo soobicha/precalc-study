@@ -414,11 +414,11 @@ A 24
 * The factor times the area of the sheet.
 = $4\cdot2\cdot3=24$.
 ? Surface integral
-What is $\displaystyle\iint_Sy\,dS$ over the part of the plane $z=2x+2y$ above $0\le x\le1$, $0\le y\le2$?
-A 6
-* The factor is $\sqrt{1+4+4}$.
-= $3\int_0^1\int_0^2y\,dy\,dx=3\cdot2=6$.
-! eq(3*it(y,(y,0,2),(x,0,1)),6)
+What is $\displaystyle\iint_Sx\,dS$ over the part of the plane $z=8x-4y$ above $0\le x\le2$, $0\le y\le1$?
+A 18
+* The factor is $\sqrt{1+64+16}$.
+= $9\int_0^2\int_0^1x\,dy\,dx=9\cdot2=18$.
+! eq(sqrt(1+64+16)*it(x,(y,0,1),(x,0,2)),18)
 ? Flux through a net
 A steady flow $(0,0,-2)$ goes through a level disk with radius 3. What is the flux upward?
 + $-18\pi$
