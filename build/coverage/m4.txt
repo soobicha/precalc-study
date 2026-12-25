@@ -102,3 +102,10 @@ V10 Surface integral ex3 part 1 = S13 three floor side lid; S13 floor zeros; S13
 V11 Surface integral ex3 part 2 = S13 inner variable; S13 order first the variable whose bound; S13 three parts $2\cos^2\theta$
 V12 Surface integral ex3 part 3 = S14 disk polar radius points inside; S14 letter position vector $\vec p$; S14 cross product length bars never negative; S14 second component; S14 height from the plane
 V13 Surface integral ex3 part 4 = S14 integral $4-2r\cos\theta$; S14 together
+
+@m4-12
+read: every word, 2026-12-25
+P1 Surface area integrals = S1 chop measure add areas; S1 parameter space domain region rule; S1 finer pieces exact estimate; S3 derivative velocity ant speed; S3 tiny time dt edge; S4 parallelogram length cross product; S4 curved smaller field mistake; S5 calculator gives the number; S6 six partial derivatives; S6 ten exercises work; S15 equation nobody gives address; S16 computer graphics polygons
+P2 Surface area example = S7 ring tube middle axis; S7 right angle rectangle length times length; S7 bounds both letters angles around once; S7 bracket constant multiply; S7 cut open flat squeezed stretched cancel; S13 third component pull out
+P3 Surface integrals = S9 mass metal sheet density; S9 average temperature region divide area; S9 wing airplane curved earth; S9 letter warning curved surface; S9 lands on the surface read value; S9 length curve line integral function; S10 average temperature earth
+P4 Surface integral example = S11 multiply sphere every point replace; S11 allowed origin both equal; S12 recipe address hard freeze; S12 level circle axis half circle pole; S12 circles sweep top to bottom; S13 derivatives cross product component; S13 bars sine never negative; S13 split three inner full turn

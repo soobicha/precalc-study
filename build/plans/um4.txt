@@ -68,11 +68,11 @@ go: O S1 S2 S3 V1 S4 S5 P1 S6 V2 V3 V4 S7 S8 P2 / S9 S10 S11 V5 V6 V7 S12 V8 V9 
 slip: First the cross product, then its length. Square each component before you add, and take the area of the sheet, not of the shadow.
 done: you find the area of the cone z = r up to the height 1 with an address and two arrows, and you get the root of 2 times pi.
 @m4-12
-can: go the five steps of a surface integral | use the shortcut for graphs | check the size of the result
-need: m4-11: area element
-go: O S1 P1 S2 P2 / S3 S4 P3 S5 S6 P4 C
-slip: Estimate first. A surface can't be smaller than its shadow.
-done: you name the five steps without looking.
+can: chop, measure and add for any address | find the tiny area without a cross product when the two arrows form a right angle | add up a function over a sphere, step by step
+need: m4-11: tiny area and surface integral | m4-9: angles on a sphere | m1-2: cross product
+go: O S1 S2 S3 S4 S5 S6 P1 S7 P2 S8* / S9 S10 P3 S11 S12 S13 P4 S14 S15* S16* C
+slip: “Length times length” needs a right angle between the two arrows. Compute their dot product first.
+done: you set up the area of the ring with b = 5 and a = 2 without looking.
 @m4-13
 can: explain flux through a surface | build the normal | say why the two lengths cancel
 need: m4-11: area element | m4-4: flux in the plane
