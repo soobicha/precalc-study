@@ -18,3 +18,13 @@ for i in range(8):
     x=.5*i+.5; v=h_(x); z.rect(x-.5,min(0,v),.5,abs(v),'#dcefdc' if v>0 else '#f9dcd8',G if v>0 else R,1.5)
 z.f(h_,B,0,4.3,lw=3).txt(1.0,1.0,'plus',c=G,fs=17).txt(2.45,-1.3,'minus',c=R,fs=17)
 fig(4,'below','Below the axis $f(x_i)$ is negative, and so is the product $f(x_i)\\cdot\\Delta x$.',[z],w=5.8,h=3.5)
+fn=lambda x:1.3+.25*x+.5*sin(1.1*x)
+s=P((0,5.6),(-1.35,3.7),None,xt=[],yt=[]).bars(fn,.6,5,4,'left').f(fn,B,.35,5.3,lw=3)
+for i in range(5): s.seg((.6+1.1*i,-.1),(.6+1.1*i,.1),K,2).txt(.6+1.1*i,-.42,'$x_%d$'%i,c=R,fs=17)
+for i in range(4): s.txt(1.15+1.1*i,.65,str(i+1),c=B,fs=18)
+s.txt(.6,-.95,'$=a$',c=R,fs=15).txt(5,-.95,'$=b$',c=R,fs=15).txt(2.8,-1.15,'red: ends, from 0. blue: rectangles, from 1.',fs=13)
+fig(0,'names','Rectangle number 3 lies between $x_2$ and $x_3$.',[s],w=7,h=3.9)
+q=lambda x:x*x/9
+s=P((0,13),(0,17),None,step=3,ystep=4).bars(q,0,12,4,'mid').f(q,B,0,12.2,lw=3)
+for i,x0 in enumerate((1.5,4.5,7.5,10.5)): s.pt(x0,q(x0),None,c=R,ms=8).dash((x0,0),(x0,q(x0)),R).txt(x0+.12,-1.0 if 0 else q(x0)+1.1,'$f(%g)$'%x0,c=R,fs=13.5,ha='right' if i>1 else 'center')
+fig(0,'mid4','Four rectangles of width 3. The heights belong to 1.5, 4.5, 7.5 and 10.5.',[s],w=6.6,h=4)

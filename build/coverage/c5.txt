@@ -83,7 +83,7 @@ P1 Second derivative test = S15 minimum point, maximum point; S15 not enough inf
 @c5-9
 read: every word, 2026-12-25
 V1 Sketching a curve with calculus: polynomial = S2 polynomial, neither a maximum nor a minimum; S3 maximum, minimum or neither, second derivative test; S3 bend, one table, inflection point; S3 level inflection point; S4 points, slope, draw the pieces; S5 second polynomial, mirror image; S2 both ends, absolute minimum
-V2 Sketching a curve with calculus: logarithm = S6 logarithm, chain rule, quotient rule; S7 minimum, cup in the middle, caps outside; S7 zero that doesn't count, no change of sign; S6 only the top decides, positive bottom; S13 computer, window; S5 even powers, left and right the same; S7 heights; S8 both sides of a candidate; S6 only critical point, nowhere undefined
+V2 Sketching a curve with calculus: logarithm = S6 logarithm, chain rule, quotient rule; S7 minimum, cup in the middle, caps outside; S7 zero that doesn't count, no change of sign; S6 only the top decides, positive bottom; S13 computer, window; S5 even powers, left and right the same; S7 heights; S7 both sides of a candidate; S6 only critical point, nowhere undefined
 V3 Analyzing a function with its derivative = S10 parabola, zeros, above and below the axis; S10 maximum and minimum from the crossing; S10 heights, sketch; S14 heights fit the directions
 # # added: plan with six questions, symmetry, quotient with asymptote, gap with vertical asymptote, curve from a list of facts, concentration of a drug, misleading window, checking a sketch, five problems from start to finish, five short tasks
 

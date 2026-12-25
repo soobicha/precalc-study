@@ -1,0 +1,183 @@
+# Calculus 1, unit 6: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c6-1
+read: every word, 2026-12-25
+V1 Introducing integral calculus = S4 cut into strips, sum of the rectangles; S4 limit, thinner strips, region with a curved edge; S8 sum sign and integral sign, delta t dt; S11 derivative and integral, antiderivative, fundamental theorem
+V2 Introducing definite integrals = S8 area under the curve above the axis between a and b; S8 Leibniz, long S for sum
+V3 Working an example: accumulation of change = S7 leaks slowly, opens the drain, jump; S7 how much ran out is how much was in it; S5 average height times width; S7 rectangle below and triangle on top; S1 constant rate, unit of the area
+P1 Exploring accumulation of change = S1 rate times unit, liters; S4 thin strips, limit; S10 net change, amount at the start; S9 interval, during the third hour; S11 integral of a derivative
+P2 Accumulation of change = S7 leak, two pieces; S15 leak starts, closed; S15 cooler empties
+# # added: reading the scale and the units of time, a table of strip sums, two rectangles as a check, area under a drug's concentration curve, five problems from start to finish, five practice problems
+
+@c6-2
+read: every word, 2026-12-25
+V1 Introducing Riemann approximations = S1 width of one piece, equal width, delta x; S1 height at the left end; S1 factor it out, add only the heights; S1 too small, exact area
+V2 Over- and under-estimating of Riemann sums = S7 falls, left end is the largest value, rectangle covers the region; S7 right sum too small; S7 rising curve, one single rectangle; S8 rises and falls, can't say
+V3 Working an example: finding a Riemann sum using a table = S4 measured values, only four points; S4 equal pieces, right sum from the table; S4 smoothly or wildly, how close; S5 unequal widths, each piece its own width
+V4 Working an example: over- and under-estimation of Riemann sums = S7 order, right sum, exact area, left sum; S7 level in places but never rises; S7 number of pieces, equal widths don't
+V5 Approximating area using midpoint sums = S9 middle of each piece, midpoints; S9 sticks out on one side, gap on the other; S2 left ends and right ends of the same interval; S14 more pieces, better result
+V6 Approximating area using trapezoidal sums = S10 trapezoid, two parallel sides, width times average height; S10 shortcut, inner height twice, first and last once; S11 first is a triangle; S11 roofs below the curve, exact area
+V7 Motion problem with Riemann sum approximation = S15 table of speeds, right sum, distance; S15 meters per second times seconds; S15 fastest speed, too much, slowest; S15 R(4), rectangles with equal subdivisions
+P1 Left and right Riemann sums = S6 corners on the curve, left or right; S6 uniform and nonuniform; S6 read the heights off the grid; S4 table, equal pieces; S3 formula, negative; S3 end where the function doesn't exist; S7 increasing, decreasing, overestimate and underestimate; S14 more pieces
+P2 Left and right Riemann sums = S5 table with unequal widths; S3 heights of a formula; S6 graph with grid points; S19 left sum with unequal pieces
+P3 Over- and under-estimation of Riemann sums = S7 order from least to greatest; S19 continuous and increasing; S19 table, values fall
+P4 Understanding the trapezoidal rule = S10 lies on its side, heights are the parallel sides; S11 logarithm, expression, in front; S11 which terms have a 2; S12 bend decides, too large or too small
+P5 Midpoint & trapezoidal sums = S19 graph, trapezoidal sum; S19 midpoint sum; S11 trapezoids for a formula; S5 from the table
+P6 Riemann sums review = S9 midpoint rectangle; S10 average height; S12 direction and bend; S18 midpoint sum, trapezoidal sum
+# # added: how large the error can be (one column), midpoint and concavity, checks with one rectangle and with a line, drug concentration curve, five problems from start to finish, five practice problems
+
+@c6-3
+read: every word, 2026-12-25
+V1 Understanding summation notation = S1 three dots, sum, sigma sign; S2 counter, start, last number is included; S4 start at 0, a squares, first three terms and the last; S2 goes up by 1, stop
+V2 Working examples: Summation notation = S5 plus the same each time, start at 1 or at 0; S8 unroll the choices, first term, test every choice; S9 other letter stays, only the counter is replaced; S8 one or more are right
+P1 Summation notation = S2 below, above, beside; S3 start at 3, number of terms; S2 formula calculated once for each n; S3 letters for the counter; S9 with a letter; S8 expressions equal
+P2 Summation notation = S16 choose all; S16 letter stays, counter on top; S7 differences are not equal, square with a minus
+# # added: sum of the first n numbers, moving the counter, rules that don't exist, Riemann sums in sigma notation, variance and age-adjusted rate, five problems from start to finish, five practice problems
+
+@c6-4
+read: every word, 2026-12-25
+V1 Using Riemann sums in summation notation = S3 start is called x zero, the next end; S3 rectangle number, left end, one smaller; S1 total length divided by the number of pieces, equally wide; S6 the left sum, the counter starts at 0
+V2 Working an example: Riemann sums in summation notation = S8 only rectangles, find the pattern, places; S8 first idea f(n), wrong places; S8 calculate it, exact area
+V3 Midpoint and trapezoidal sums in summation notation = S3 right end has the same number; S9 average of the two heights times the width, trapezoid; S7 middle of the piece, midpoint; S9 all four next to each other
+V4 Riemann sums in summation notation: challenge problem = S14 right rectangles, which statements are true; S14 width, number of terms, first place; S14 negative heights, minus that area; S14 first area minus the second
+P1 Riemann sums in summation notation = S5 width, place, area of number i, sum; S5 root, right ends, i from 1; S6 left sum, the number of terms stays the same; S10 simplified fractions; S2 start, steps, places
+P2 Riemann sums in summation notation = S11 negative; S12 elimination, picture and four sums; S18 left sum, right sum, midpoint
+# # added: names of the ends, reading a sum backward (two readings), what a program does, checks with a constant and with one piece, five problems from start to finish, five practice problems
+
+@c6-5
+read: every word, 2026-12-25
+V1 Representing a definite integral as the limit of a Riemann sum = S1 the sum, the numbers run toward 21; S3 every kind of Riemann sum, the pieces need not be equally wide; S4 delta x becomes dx, thinner pieces; S4 Newton and Leibniz, Riemann, definition
+V2 Working an example: Rewriting definite integral as limit of Riemann sum = S5 width, place, height, together; S6 pi in the bounds, angles in radians; S5 the start is missing, test
+V3 Working an example: Rewriting limit of Riemann sum as definite integral = S8 find the width, the place, the start; S8 the upper bound is start plus length; S9 factor with no i, height
+P1 Definite integral as the limit of a Riemann sum = S1 the limit gives the exact area; S3 left sums, right sums, same limit; S7 the width contains i, start; S9 which factor is the width; S8 the length is not the upper bound; S16 four slips, begin with the width
+P2 Definite integral as the limit of a Riemann sum = S7 choose by elimination, the width contains i; S10 left sum, the limit is the same; S16 the start is missing; S16 start, length, end
+# # added: why the gap closes (one column), the hidden factor, going back as a check, by hand with a line, building an integral from small parts (infusion, cases, averages), five problems from start to finish, five practice problems
+
+@c6-6
+read: every word, 2026-12-25
+V1 Introducing the fundamental theorem of calculus and accumulation functions = S1 the input is the right end, the output is an area; S3 fundamental theorem of calculus, continuous; S12 antiderivative, continuous function; S5 the lower bound plays no role, replace t by x
+V2 Understanding functions defined by definite integrals (accumulation functions) = S1 a function is a rule, measure an area; S2 where you start counting, rectangle, trapezoid
+V3 Finding derivative with fundamental theorem of calculus = S5 is the inside continuous, replace t; S6 the five kinds, put in the number; S12 second fundamental theorem
+V4 Finding derivative with fundamental theorem of calculus: chain rule = S8 the edge moves with its own speed; S9 outside, inside, chain rule; S9 trig, bound
+P1 Functions defined by definite integrals (accumulation functions) = S2 start on the left side, find the height first; S15 triangle, rectangle
+P2 Finding derivative with fundamental theorem of calculus = S6 root; S6 trig, pi; S6 fraction; S6 square, line; S15 put in the number
+P3 Finding derivative with fundamental theorem of calculus: chain rule = S9 line, square, higher power; S9 trig, root; S9 power of a power; S9 line, upper bound; S15 the derivative of the bound
+# # added: the squeeze argument with a table, what the start changes, checks with rectangles and trapezoids, running totals and densities, tangent line and second derivative of an integral, five problems from start to finish, five practice problems
+
+@c6-7
+read: every word, 2026-12-25
+V1 Interpreting the behavior of accumulation functions = S6 calculus-based justification, the reason; S7 cup shape, about f, not about the picture of g; S7 negative before, positive after; S8 exactly 0, stays, positive before
+P1 Interpreting the behavior of accumulation functions = S1 positive, increasing, concave up; S3 inflection point, the bend; S15 the article, table; S6 one level down
+P2 Interpreting the behavior of accumulation functions = S2 above the axis, rises; S15 negative, decreasing; S15 crosses the axis from above to below; S15 peak, inflection point
+# # added: heights become slopes with a table, sketching g in four moves, start that is not 0, f given by a formula, complete example with lines, two peaks of an outbreak, loss curve, five problems from start to finish, five practice problems
+
+@c6-8
+read: every word, 2026-12-25
+V1 Understanding definite integrals with a negative value = S1 the minus means that it drives to the left; S1 seconds times meters per second is meters, position changes
+V2 Finding definite integrals using area formulas = S2 half circle, radius; S3 trapezoid, triangle, rectangle; S3 the region is below the axis
+V3 Evaluating a definite integral over a single point = S6 a single upright line, width is 0; S6 a term drops out
+V4 Integrating scaled version of function = S8 every strip becomes k times as high; S8 the same factor stands in every term, to the front
+V5 Switching bounds of definite integral = S7 bounds switched, minus; S7 the width in the Riemann sum is negative from right to left
+V6 Integrating sums of functions = S9 strips are put on top of each other; S9 it was only pushed up, height and width; S9 number in front, difference
+V7 Working examples: Finding definite integrals using algebraic properties = S6 look at the bounds before you look at the function; S10 turn around, change the sign; S7 two reasons for a minus
+V8 Evaluating definite integrals on adjacent intervals = S4 the whole, left ones, right ones; S4 functions jump, two rectangles
+V9 Working an example: Breaking up the integral's interval = S12 every region is a triangle, cut the path; S12 two values are equal, taken away as was added; S3 the whole path, below
+V10 Working an example: Merging definite integrals over adjacent intervals = S5 areas written in the graph; S5 the first ends where the second begins, glue
+V11 Evaluating functions defined by integrals: switched interval = S14 upper bound is smaller than the lower one, turn around first; S14 trapezoid, minus
+V12 Finding derivative with fundamental theorem of calculus: x is on lower bound = S15 x at the top, turn around first; S15 the minus, area is lost
+V13 Finding derivative with fundamental theorem of calculus: x is on both bounds = S16 cut at any fixed number; S16 top minus bottom, chain rule; S16 simplify, one x cancels
+V14 Functions defined by integrals: challenge problem = S17 where is the area function 0, the start; S17 walk to the right, the balance; S17 plus and minus are equally large
+P1 Finding definite integrals using area formulas = S20 a line, triangle; S3 below the axis, trapezoid; S2 half circle, radius not diameter; S20 half circle below the axis
+P2 Finding definite integrals using algebraic properties = S20 zero width, bounds switched; S20 the number goes to the front; S7 bounds switched; S20 sum, glue
+P3 Definite integrals over adjacent intervals = S5 glue two integrals; S5 cut a long interval; S4 no single formula, each piece is a rectangle; S13 areas that cancel
+P4 Definite integrals properties review = S10 all rules in one table; S10 number to the front, turn around; S10 with two functions, one by one
+# # added: robot with positive and negative velocity, function with a jump, constant inside the integral, rules checked with small numbers and a counterexample for products, odd and even functions, sign table for walking left, cases with a correction factor, five problems from start to finish, six practice problems
+
+@c6-9
+read: every word, 2026-12-25
+V1 Exploring the fundamental theorem of calculus and definite integrals = S3 all the area from c to b, take away, what is left; S2 continuous, antiderivative, derivative; S4 put in the top, put in the bottom
+V2 Exploring antiderivatives and indefinite integrals = S7 the constant disappears, same derivative; S8 indefinite integral, sign without bounds; S8 the variable, family
+P1 The fundamental theorem of calculus and definite integrals = S5 F is given, difference of two values; S6 the last two columns
+P2 Antiderivatives and indefinite integrals = S10 differentiate the offered answers, match; S10 chain rule, logarithm; S16 match, the inner factor; S16 the bottom goes into the logarithm
+P3 Proof of fundamental theorem of calculus = S12 both parts of the theorem, proof; S12 two antiderivatives differ by a constant; S7 slope 0 everywhere is constant
+# # added: guess, differentiate, repair; one value picks one member; the theorem does the signs, total area; cdf as a difference; values from a table; checking a formula by differentiating; five problems from start to finish, five practice problems
+
+@c6-10
+read: every word, 2026-12-25
+V1 Determining the reverse power rule = S2 the power comes to the front, cancel; S1 the same thought works for every power; S5 with a number in front, negative; S2 one number is forbidden
+V2 Exploring indefinite integrals: sums and multiples = S8 differentiate the right sides, sum of the derivatives; S8 a number in front stays
+V3 Rewriting before integrating = S9 one factor in front, sum; S10 divide every term on top; S11 the number at the root goes to the bottom
+V4 Rewriting before integrating: challenge problem = S12 each one alone, four different terms; S12 four different terms, treat each one alone; S11 rules for powers; S12 one C at the end
+P1 Reverse power rule = S1 new power, not the old one
+P2 Reverse power rule: negative and fractional powers = S5 negative, minus is needed; S7 fractions, turn over
+P3 Reverse power rule: sums and multiples = S8 sums, numbers in front
+P4 Reverse power rule: rewriting before integrating = S9 two parentheses; S10 single power, cancels; S11 roots
+P5 Reverse power rule review = S17 article repeats the rule; S7 bottom stays, top plus bottom; S4 exact areas
+# # added: definite integrals with the rule, the gap at -1 with a table, rules for powers and typical slips, what the rule can't do, growth of a child, the bell curve as a polynomial, five problems from start to finish, seven practice problems
+
+@c6-11
+read: every word, 2026-12-25
+V1 Determining the indefinite integral of 1/x = S1 absolute value, chain rule; S1 negative, absolute value; S2 mirror image, slope; S2 an antiderivative should live wherever the function lives
+V2 Determining the indefinite integrals of sin(x), cos(x), and eˣ = S6 minus changes its place, sine; S5 the variable need not be x; S5 letters are constants
+P1 Indefinite integrals: eˣ and 1/x = S16 the exponent, the variable is gone
+P2 Indefinite integrals: sine and cosine = S6 the sine gets the minus; S16 minus was there before
+P3 Integrating trig functions = S8 every function that begins with c brings a minus; S8 not a power; S16 two functions with c; S16 cover the answers
+P4 Common integrals review = S9 general form, in front; S4 other bases, divide; S12 which line of the table
+# # added: areas under 1/x and why only the ratio of the bounds counts, area of an arch, other letters as constants, trig that needs one line of rewriting, a list of questions for choosing the rule, percent growth, seasons, log loss, five problems from start to finish, seven practice problems
+
+@c6-12
+read: every word, 2026-12-25
+V1 Evaluating definite integrals: reverse power rule = S2 power rule, a constant, rectangle; S1 it would appear twice and cancel; S3 powers, negative numbers in parentheses
+V2 Evaluating definite integral of a rational function = S4 fraction, divide, negative bounds; S3 bounds in the wrong order, top; S1 square brackets
+V3 Evaluating definite integral of a radical function = S6 cube root, negative numbers; S6 first the root, then the power
+V4 Evaluating definite integral of a trig function = S7 three minus signs; S8 full turns, unit circle; S8 cosine, table for quarter turns
+V5 Evaluating definite integral involving a natural log function = S10 the power rule can't do; S10 distribute the minus over the whole; S9 difference can be combined; S1 appear twice and cancel
+V6 Evaluating definite integral of a piecewise function = S11 cut, formula changes; S12 wave with a factor inside, guess, differentiate, repair; S12 put the bounds into the right formula
+V7 Evaluating definite integral of an absolute value function = S13 function in pieces, the inside is; S14 test, sign, every term; S13 triangles
+P1 Definite integrals: reverse power rule = S18 nine problems; S2 constant; S3 several powers; S4 fractions
+P2 Definite integrals: common functions = S4 fraction, divide; S6 roots; S7 radians; S9 exact form; S10 logarithm; S18 none of these
+P3 Definite integrals of piecewise functions = S11 pieces; S12 wave; S13 absolute value; S14 curve; S12 the formula is only used from
+# # added: shapes as a check, bounds in reverse order, a gap check before integrating, angles beyond a full turn, which side of an absolute value gets the minus, curves inside an absolute value, jumps and three pieces, exposure to a drug, a density in pieces, ReLU, five problems from start to finish, nine practice problems
+
+@c6-13
+read: every word, 2026-12-25
+V1 Introducing 𝘶-substitution = S3 a sum in both places, exponential; S1 trace, chain rule; S4 multiply by, as if it were
+V2 Using 𝘶-substitution: multiplying by a constant = S6 a number is missing, create what you need; S7 a line inside
+V3 Using 𝘶-substitution: defining 𝘶 = S1 the inside and its derivative as a factor; S9 what should u be
+V4 Using 𝘶-substitution: defining 𝘶 (more examples) = S9 hidden, rewriting, factor; S12 cosine, minus
+V5 Using 𝘶-substitution: rational function = S10 numerator is the derivative of the denominator; S10 power below
+V6 Using 𝘶-substitution: logarithmic function = S11 write it apart; S11 bars, negative
+V7 Using 𝘶-substitution: definite integrals = S17 bounds, values of; S18 second way, back; S17 stay in, don't mix
+V8 Using 𝘶-substitution: definite integral of exponential function = S14 change to base; S19 another base, bounds; S14 is just a number
+V9 𝘶-substitution: special application = S15 left over; S15 high power; S15 only moves
+V10 𝘶-substitution: double substitution = S16 two small steps, back in two steps; S16 all at once; S16 a minus inside
+V11 𝘶-substitution: challenging application = S14 a logarithm in the exponent; S14 a second look, only a power; S14 change to base; S14 two ways meet
+P1 𝘶-substitution = S1 in general; S2 the right way around; S4 never write; S7 factor; S8 only the outside is integrated; S9 wrong choice
+P2 𝘶-substitution: defining 𝘶 = S9 not the whole; S23 choose
+P3 𝘶-substitution warmup = S3 recipe; S7 line; S10 power below; S6 solve for the piece you have
+P4 𝘶-substitution: indefinite integrals = S13 arctangent; S13 arcsine; S7 line; S10 fractions; S23 nine problems
+P5 𝘶-substitution with definite integrals = S18 two curves, same area; S18 old bounds; S17 translate
+P6 𝘶-substitution: definite integrals = S17 bounds; S19 upper bound can become the smaller one; S23 nine problems
+# # added: which factor is the derivative of which, the meaning of du with a small step, the two most common wrong turns, one integral with two correct answers, arcsine, two pictures with the same area, bounds that turn around or fall together, z-score, softplus, drug elimination, a chart for choosing u, five problems from start to finish, nine practice problems
+
+@c6-14
+read: every word, 2026-12-25
+V1 Integrating using long division = S1 degree, divide, why substitution doesn't work at once; S3 minus, how often the bottom fits, tidying up; S3 constant goes into
+V2 Integrating using completing the square and the derivative of arctan(x) = S9 completing the square, half; S12 take it out, three terms; S10 arctangent; S8 where does the factor come from
+P1 Integration using long division = S2 line over a line; S4 long division; S5 missing powers, remainder 0; S19 answers
+P2 Integration using completing the square = S10 arctangent; S12 number in front; S14 arcsine, root; S19 in front
+# # added: a number or minus in front of x below, remainder test, quadratic below, definite integrals, when it becomes an arctangent and when not, a line on top that has to be split, a list of questions for choosing the method, test with x = 0, enzyme saturation, Cauchy density, t-SNE, five problems from start to finish, eight practice problems
+
+@c6-15
+read: every word, 2026-12-25
+V1 Integral of cos^3(x) = S4 split off one factor, substitute; S5 multiply out first, two integrals; S3 the chain rule brings along
+V2 Integral of sin^2(x) cos^3(x) = S6 odd power belongs to the cosine; S7 free choice; S6 split off
+V3 Integral of sin^4(x) = S11 there is a square again, use tool 2 once more; S9 no odd power; S2 add, subtract, halve
+P1 Integration using trigonometric identities = S5 number inside; S10 half the width; S13 tangent, replace two; S14 mixture, cancel; S19 answers
+# # added: where the double angle formula comes from, why the power rule fails, both powers odd with two correct answers, powers in the denominator, when half the width is enough, two even powers, order of the areas as a check, root mean square of a voltage, position codes, five problems from start to finish, eight practice problems
+
+@c6-16
+read: every word, 2026-12-25
+V1 Proving the fundamental theorem of calculus = S1 definition, area, slope; S2 strip, numerator; S8 mean value theorem for integrals, height; S9 squeeze theorem, continuous; S11 any continuous, exists
+V2 Proving the second part of fundamental theorem of calculus = S13 position, speed, end minus start; S13 cut the time into short pieces, thin rectangle; S13 in the limit; S12 the same derivative
+# # added: which letter moves, the squeeze theorem line by line, a falling function, h from the left, where c is, what goes wrong at a jump, functions without a simple antiderivative, the second proof of part 2 made exact, the proof told in five sentences, incidence, error of a rectangle, lower bounds, five problems from start to finish, preparation for the unit test

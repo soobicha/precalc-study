@@ -19,3 +19,12 @@ fig(4,'half','Every 5 hours half of it is left.',[p],w=6.4,h=3.8)
 g=lambda t:2*2.2**t
 p=P((0,1.25),(0,5.2),None,xt=[(1,'1 year')],yt=[],xl='t',yl='balance').f(g,B,0,1.12,lw=3.2).seg((0,2),(1.12,2+2.4*1.12),R,2.6,'--').pt(0,2,None).pt(1,4.4,None).txt(.42,3.75,'straight line',c=R,fs=14).txt(.72,2.25,'proportional to the balance',c=B,fs=14)
 fig(5,'line','The same two points. In between, the curve lies below the line. (The bend is drawn too strong.)',[p],w=6.2,h=3.5)
+_T=[0,3,6,9,12]; _N=[20,31,48,74,115]
+_a=P((0,13.6),(0,135),'ordinary axis: plus 40',xt=[(3,'3'),(6,'6'),(9,'9'),(12,'12')],yt=[(40,'40'),(80,'80'),(120,'120')],xl='day',yl='I').f(lambda t:20*1.55**(t/3),B,0,12.6,lw=2.2)
+_b=P((0,13.6),(-.6,3.2),'doubling axis: times 2',xt=[(3,'3'),(6,'6'),(9,'9'),(12,'12')],yt=[(0,'20'),(1,'40'),(2,'80'),(3,'160')],xl='day',yl='I').f(lambda t:t/3*log(1.55)/log(2),G,0,12.8,lw=2.2)
+for _t,_n in zip(_T,_N): _a.pt(_t,_n,None,c=R,ms=8); _b.pt(_t,log(_n/20)/log(2),None,c=R,ms=8)
+fig(0,'semilog','The same five numbers. On the right every step upward doubles.',[_a,_b],w=8.8,h=3.6)
+_c=P((0,44),(0,88),None,xt=[(10,'10'),(20,'20'),(30,'30'),(40,'40')],yt=[(20,'20'),(40,'40'),(60,'60'),(80,'80')],xl='minutes',yl='T').seg((0,20),(42,20),G,2,'--').f(lambda t:20+60*(2/3)**(t/10),B,0,42,lw=3.2)
+for _t,_d in ((0,'60'),(10,'40'),(20,'26.7'),(30,'17.8')): _y=20+60*(2/3)**(_t/10); _c.seg((_t+.25,20),(_t+.25,_y),O,3).pt(_t,_y,None,c=R,ms=7).txt(_t+.9,20+(_y-20)*.42,_d,c=O,fs=15,ha='left')
+_c.txt(37,13,'room: 20',c=G,fs=14)
+fig(0,'cool','The difference to the room shrinks by the factor 2/3 every 10 minutes.',[_c],w=6.8,h=3.9)

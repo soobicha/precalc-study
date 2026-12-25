@@ -196,7 +196,7 @@ If you had made the sign mistake $6x^2-\frac{4}{x^2}$, your result at 1 would be
 ?? Your friend says that the derivative of $x^3-2x$ is $3x^2-x$. Test at $x=1$ with $f(1)=-1$ and $f(1.01)=-0.989699$.
 => The slope is about $\frac{0.0103}{0.01}=1.03$. The friend's formula gives 2. Wrong. The correct derivative $3x^2-2$ gives 1.
 
-## Step 9. Five problems from start to finish
+## Step 9. Eight problems from start to finish
 
 **Problem 1.** $f(x)=(x^2-3)^2$. Find $f'(-1)$. Multiply out: $x^4-6x^2+9$. Derivative: $4x^3-12x$. At −1: $-4+12=8$.
 
@@ -207,6 +207,14 @@ If you had made the sign mistake $6x^2-\frac{4}{x^2}$, your result at 1 would be
 **Problem 4.** Where is the tangent line to $y=\frac13x^3-x^2-3x$ parallel to the line $y=5x+1$? Parallel means slope 5: $x^2-2x-3=5$, so $x^2-2x-8=0$, $(x-4)(x+2)=0$. At $x=4$ and $x=-2$.
 
 **Problem 5: a drug in the blood.** In the first hours after a tablet the concentration is about $C(t)=6t-t^2$ milligrams per liter after $t$ hours, for $0\le t\le5$. Derivative: $C'(t)=6-2t$. At $t=1$: rising by 4 mg/L per hour. At $t=3$: 0, the highest value, $C(3)=9$ mg/L. At $t=4$: falling by 2 mg/L per hour. So the derivative finds the time of the peak without a graph.
+
+**Problem 6: divide first.** $f(x)=\frac{x^3-4x+2}{x^2}$. There is only one term below, so split the fraction: $x-4x^{-1}+2x^{-2}$. Derivative: $1+4x^{-2}-4x^{-3}=1+\frac{4}{x^2}-\frac{4}{x^3}$. At 2: $1+1-\frac12=\frac32$. You may not differentiate top and bottom separately: $\frac{3x^2-4}{2x}$ would give 2 at that place.
+
+**Problem 7: find the numbers.** The curve $y=ax^3+bx$ goes through $(1,2)$ and has the slope 5 there. Point: $a+b=2$. Slope: $y'=3ax^2+b$, at 1: $3a+b=5$. Subtract the first equation from the second: $2a=3$, $a=\frac32$, and $b=\frac12$. Check: $\frac32+\frac12=2$ ✓ and $\frac92+\frac12=5$ ✓
+
+**Problem 8: a tangent from outside.** Which tangent lines of $y=x^2$ go through $(1,-3)$? That point is not on the parabola. Call the touching place $a$. The tangent line there is $y=a^2+2a(x-a)$. It should go through $(1,-3)$: $-3=a^2+2a(1-a)=2a-a^2$. So $a^2-2a-3=0$, $(a-3)(a+1)=0$. There are two: $a=3$ gives $y=6x-9$, and $a=-1$ gives $y=-2x-1$. Both give −3 at $x=1$ ✓
+
+!! the slope belongs to the touching place. | In Problem 8 the slope is not $2\cdot1$. The point $(1,-3)$ is not on the curve, so $f'(1)$ has nothing to do with it.
 
 ## Step 10. The practice sets
 

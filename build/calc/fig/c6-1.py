@@ -17,3 +17,14 @@ a=P((0,10),(0,14.5),None,step=1,ystep=4,yl='patients per hour',xl='hours').poly(
 fig(4,'patients','Cut at the corners. Together 72 patients.',[a],w=6.6,h=3.7)
 n=P((0,16),(0,7),axes=False).txt(6,3.4,'$\\int_a^b r(t)\\,dt$',fs=44).txt(1.2,5.8,'right end',c=R,fs=14).arr((2.6,5.75),(4.0,5.5),R,1.8).txt(1.2,1.1,'left end',c=R,fs=14).arr((2.5,1.1),(3.35,1.3),R,1.8).txt(8.2,6.4,'height of a strip',c=B,fs=14).arr((7.4,6.0),(6.9,4.7),B,1.8).txt(12.9,1.0,'width of a very thin strip',c=G,fs=14).arr((11.2,1.5),(9.2,2.6),G,1.8)
 fig(5,'notation','A sum of many thin strips, each with the area $r(t)\\,dt$.',[n],w=8,h=3.2)
+h6=lambda x:.6*x
+def st(n,ti,w):
+    s=P((0,11),(0,7.2),ti,step=2,ystep=2,xl='t',yl='r')
+    d=10/n
+    for i in range(n): s.rect(i*d,0,d,.6*(i+1)*d,'#cfe2f5',B,w)
+    return s.f(h6,R,0,10,lw=3)
+fig(0,'strips','With thinner strips the sum of the rectangles comes closer to the area 30.',[st(5,'5 strips: 36',1.6),st(20,'20 strips: 31.5',.8)],w=9.6,h=3.5)
+a=P((0,77),(0,21),None,step=10,ystep=6,yl='gallons per minute',xl='minutes').poly([(0,0),(30,0),(30,3)],'#cfe2f5',B,0).poly([(30,0),(70,0),(70,6),(30,18)],'#fbe3cd',O,0).seg((0,0),(30,3),K,3).seg((30,18),(70,6),K,3).dash((30,0),(30,18)).dash((70,0),(70,6)).txt(21,4.6,'45',c=B,fs=18).arr((21,3.9),(23,1.4),B,1.4).txt(49,5.6,'480',c=O,fs=18).txt(31,19,'the drain is opened',c=K,fs=13.5,ha='left')
+fig(0,'leak','A drip, then a jump. The two areas together are 525 gallons.',[a],w=7,h=3.7)
+w=P((0,16),(0,6),axes=False).rect(.4,1.5,5,3,'#dcefdc',G,2.4).rect(10.6,1.5,5,3,'#cfe2f5',B,2.4).txt(2.9,3.75,'amount',c=G,fs=16).txt(2.9,2.4,'$V(t)=0.3\\,t^2$',c=K,fs=17).txt(13.1,3.75,'rate',c=B,fs=16).txt(13.1,2.4,'$r(t)=0.6\\,t$',c=K,fs=17).arr((5.7,3.8),(10.3,3.8),R,2.6).arr((10.3,2.2),(5.7,2.2),O,2.6).txt(8,4.55,'derivative',c=R,fs=15).txt(8,1.35,'integral (area)',c=O,fs=15)
+fig(0,'twoway','The derivative leads from the amount to the rate, the integral leads back.',[w],w=8,h=3)

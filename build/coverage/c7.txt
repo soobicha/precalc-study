@@ -1,0 +1,62 @@
+# Calculus 1, unit 7: where each Khan Academy item is covered. V: videos, P: articles and practice sets in course order; S: step, Q: question, W: before step 1, M: summary.
+
+@c7-1
+read: every word, 2026-12-25
+V1 Introducing differential equations = S1 three ways to write the same, slope is half the height; S3 a number, a function, family; S5 put them in, left side, right side; S2 second derivative, order
+V2 Writing a differential equation = S7 proportional, inversely proportional, square; S7 the speed, distance traveled; S9 height, rate, time
+P1 Write differential equations = S18 percent, inside or outside of the parentheses; S9 amount or the time; S11 four kinds; S18 inversely proportional
+# # added: function, variable and constants, order, integrating as the simplest case, initial condition, finding k from one rate, four kinds of rules, proportional to a difference, second derivatives in physics, checks with units and extreme cases, the epidemic model with three rules, gradient descent, five problems from start to finish, six practice problems
+
+@c7-2
+read: every word, 2026-12-25
+V1 Verifying solutions to differential equations = S1 differentiate, put in, same for every; S3 not looking for an, temptation "solved", canceled; S3 one rule can have several solutions; S6 powers, factor
+P1 Verify solutions to differential equations = S5 fractions, parts must cancel; S6 factor, exponent; S7 exponent, like the right one; S10 one number for a fast no; S16 left, right, yes, no
+# # added: circles and the tangent, choice of the test number, families with a start value, second derivatives with two exponentials, finding open numbers (one and two), residual and small numbers, five problems from start to finish, six practice problems, flow chart
+
+@c7-3
+read: every word, 2026-12-25
+V1 Introducing slope fields = S2 any point, most differential equations can't be solved with a formula; S3 table with nine points, draw; S1 division by 0, vertical; S14 function, two heights, upper half; S13 go where the short lines send you
+V2 Working an example: equation from slope field = S9 exclude, one point is a hint, second point; S10 steepest rises are at the top right; S13 straight solution, line is itself a solution; S9 first match, far away from the first
+V3 Working an example: slope field from equation = S12 horizontal, two pictures; S12 bottom right; S11 four points
+V4 Working an example: forming a slope field = S4 three points, three slopes, signs; S4 steeply, falls; S2 half to the left
+P1 Slope fields and equations = S18 horizontal along; S9 which equation; S12 which one, four; S6 vertical where; S8 same signs; S4 first number is x; S5 rows, columns
+# # added: what a short line promises, lines of equal slope, change along a row and a column, four corners table, one choice puzzle with four fields, walking through the field with numbers (Euler), straight solution, ovals and functions, squares and products, drip and training, five problems from start to finish, six practice problems
+
+@c7-4
+read: every word, 2026-12-25
+V1 Approximating solution curves in slope fields = S1 never used, parallel, does the field fit; S2 pencil, nearest short line; S7 steepest, bends; S3 straight line, solution; S4 attracts, pushes away; S6 follow the short lines backward; S5 never cross
+V2 Working an example: range of solution curve from slope field = S8 reached at the start, never reached; S8 bracket, parenthesis; S6 for all x; S8 heights
+P1 Reasoning using slope fields = S10 general solution, families; S12 differentiate each choice, get rid of; S13 slanted straight line; S18 range for; S11 disappears; S8 falls without end
+# # added: attracting and repelling horizontal solutions, ranges to the left and for all x, steepest point and S shape, turning points when x is in the rule, a complete family puzzle, family with a straight line, C from a point with the sign of a root, step-by-step numbers, threshold (animal group, outbreak, two valleys), five problems from start to finish, six practice problems
+
+@c7-5
+read: every word, 2026-12-25
+V1 Introducing separable equations = S1 multiply both sides, only; S2 sort, integrate both sides; S4 any number, only one constant; S8 through, put in the point now, choose the sign; S8 before you solve for; S12 separable
+V2 Addressing treating differentials algebraically = S3 multiplying by, strict sense; S3 small step to the right; S3 small real steps
+P1 Separable differential equations = S4 multiplied by, integral on both sides, fifth root; S4 any numbers, any number too; S4 check, write the root as a power
+P2 Separable differential equations: find the error = S15 sorting, missing in the line; S15 reciprocal; S15 everything is correct; S15 factoring is allowed
+V3 Working examples: separable differential equations = S2 $\pm$; S10 sorted, integrated, solved; S10 sin; S5 take $C$ along
+P3 Separable differential equations = S10 seven types; S10 square root needs; S6 becomes a factor; S11 moved sideways; S10 fourth root, yes; S9 arctangent, on the left; S6 divided by; S19 only added; S19 reciprocal of the whole sum
+V4 Working an example: identifying separable equations = S13 solve for it first; S13 factor it out, twice; S13 nothing can be factored out; S12 times
+P4 Identifying separable equations = S12 product, factoring; S1 sorted; S12 $3^{y-2x}$
+P5 Identify separable equations = S12 not possible; S14 four numbers; S19 separable
+# # added: a second line-by-line example, two reasons for splitting dy/dx (chain rule and small steps with numbers), equal areas, factoring first, one point with the sign of the root, substitution on the right side, what C does to the picture, test with four numbers, where a solution ends, drug, coffee and weight decay, five problems from start to finish, eight practice problems
+
+@c7-6
+read: every word, 2026-12-25
+V1 Finding particular solutions to differential equations: rational function = S1 put in the point, integrate; S2 fractions, two minus signs; S2 square, other side; S1 write down the function
+V2 Finding particular solutions to differential equations: exponential function = S3 only a number, no letter; S3 on both sides, disappears; S4 rest at $x=0$ is not 0
+P1 Particular solutions to differential equations = S1 known, asked; S3 exponential, leave; S2 exponent, check by differentiating
+V3 Working an example: finding a specific solution to a separable equation = S7 solves for $y$ first, late; S6 sort, integrate; S7 rename the constant; S6 answer
+V4 Working an example: separable equation with an implicit solution = S12 can't solve for, don't have to; S12 two $x$-values
+P2 Particular solutions to separable differential equations = S10 $m$ and $n$, distance; S11 when, ln; S13 input or output; S12 put in; S8 plus or minus, point has the height; S18 through; S12 angle, 0 for
+# # added: table with four more functions, start value plus change (area), early and late constant side by side, where a solution is valid, short formula for f' = kf, second derivative with two values, checks with small numbers, dose from the past, outbreak, learning rate, five problems from start to finish, eight practice problems. Correction: the old guide said both x-values always lie on the same side of 0; the video and the practice set also use the other side, now explained
+
+@c7-7
+read: every word, 2026-12-25
+V1 Exploring exponential models and differential equations (Part 1) = S1 reasonable, rate is proportional to the number, more parents; S1 differential equation; S2 sorted, integrated, positive, absolute value; S3 start, factor; S1 beginning, enough of everything
+V2 Exploring exponential models and differential equations (Part 2) = S6 second value, start, logarithm, divide; S2 $C$ is the amount at the start; S7 doubles
+V3 Working an example: exponential solution to differential equation = S5 when, exponent, way 1; S5 way 2, count from; S2 divided by; S2 is called $C$
+P1 Differential equations: exponential model equations = S3 factor, not summand; S5 exponent must be 0; S19 when
+P2 Differential equations: exponential model word problems = S10 growth, factor given; S10 growth, second amount given; S10 decay, factor given; S10 decay, second amount given; S11 straight line; S7 halved
+# # added: k and the percentage per unit of time, doubling time and half-life, rule of 70, questions for a time, one full example for each of the four word problem types, data with constant ratios and the doubling axis, two values away from the start, cooling, where the model stops (logistic), carbon-14, outbreak, learning rate, five problems from start to finish, eight practice problems

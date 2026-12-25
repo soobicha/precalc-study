@@ -4,96 +4,96 @@ care: Two kinds of minus: area below the axis, and bounds from right to left. An
 @c6-1
 can: read a total from the area under a rate | find areas made of rectangles, triangles and half circles | write such an area as an integral
 need: c4-1: what a rate means | the area of a triangle and a trapezoid
-go: O S1 V1 S2 S3 S4 S5 V2 V3* P1 S6 S7 P2 C
+go: O S1 S2 S3 S4 V1 S5 S6 S7 V3 S8 V2 S9 S10 S11 P1 S12 S13 S14 S15 P2 C
 slip: The integral of a rate is a change. For the amount at the end, add the amount at the start.
 done: you find how much water flowed into a tank from the graph of the rate.
 @c6-2
 can: estimate an area with rectangles and trapezoids | do it from a table with unequal widths | say if the estimate is too large or too small
 need: c6-1: area under a rate | c5-3: rising and falling | c5-6: concavity
-go: O S1 V1 S2 S3 V3 P1 P2 S4 V2 V4* P3 / S5 V5 S6 V6 P4 S7 V7* S8 P5 P6 C
+go: O S1 V1 S2 S3 S4 V3 S5 S6 P1 P2 S7 V2 S8 V4* P3 / S9 V5 S10 V6 S11 P4 S12 S13 S14 S15 V7* S16 S17 S18 S19 P5 P6 C
 slip: Four rectangles need four heights, not five. Decide first whether you use the left or the right ends.
 done: you calculate a trapezoidal sum from a table with unequal steps.
 @c6-3
 can: read a sum with sigma | write a sum with sigma | calculate a short one by hand
 need: putting a number into a formula | powers
-go: O S1 V1 S2 S3 V2 P1 S4 S5 S6 S7 P2 C
+go: O S1 S2 S3 V1 S4 S5 S6 S7 S8 V2 S9 P1 S10 S11 S12 S13 S14 S15 S16 P2 C
 slip: The counter goes up by 1. The first value may be 0 or 3, not always 1.
 done: you write 5 + 8 + 11 + 14 with sigma in two ways.
 @c6-4
 can: find the width of the strips | write a left, right and midpoint sum with sigma | recognize the right sum among four
 need: c6-2: left and right sums | c6-3: sigma
-go: O S1 S2 V1 S3 V2 S4 S5 V3* / S6 P1 S7 V4* S8 P2 C
+go: O S1 S2 S3 V1 S4 S5 P1 S6 S7 S8 V2 S9 V3* / S10 S11 S12 S13 S14 V4* S15 S16 S17 S18 P2 C
 slip: The left sum starts at i = 0 or uses i − 1. The width stays the same.
 done: you write the right sum for √x on [1, 4] with six strips.
 @c6-5
 can: say what a definite integral is | turn an integral into a limit of sums | turn a limit of sums into an integral
 need: c6-4: sums with sigma | c1-15: limits at infinity
-go: O S1 V1 S2 S3 V2 S4 V3 S5 P1 S6* S7 P2 C
+go: O S1 S2 S3 V1 S4 S5 S6 S7 V2 S8 / S9 S10 V3 S11 P1 S12* S13 S14 S15 S16 P2 C
 slip: Look for the width first. It tells you how long the interval is.
 done: you read start, end and function from a limit of sums.
 @c6-6
 can: explain why the area grows at the rate f(x) | find values of an area function from a graph | differentiate an integral, also with the chain rule
 need: c6-1: area with a sign | c3-1: the chain rule
-go: O S1 V2 P1 S2 V1 S3 V3 P2 / S4 V4 S5 S6 S7 P3 C
+go: O S1 V2 S2 P1 S3 S4 V1 S5 S6 V3 P2 / S7 S8 S9 V4 S10 S11 S12 S13 S14 S15 P3 C
 slip: Put the upper bound into f, don't differentiate f. If the bound is not just x, multiply by its derivative.
 done: you differentiate the integral from 1 to x² in one line.
 @c6-7
 can: tell from f where g rises and falls | find extrema and inflection points of g | choose the right reason
 need: c6-6: g′ = f | c5-10: reading f from f′
-go: O S1 S2 S3 V1 S4 S5 P1 S6 S7 P2 C
+go: O S1 S2 S3 S4 S5 S6 V1 S7 S8 / S9 S10 P1 S11 S12 S13 S14 S15 P2 C
 slip: The reason is one level down. g is concave up because f is increasing.
 done: you say in one sentence why g has a minimum at c.
 @c6-8
 can: cut, glue and turn integrals around | use known integrals to find new ones | differentiate with x in the lower or in both bounds
 need: c6-6: the derivative of an area function | the area of a half circle
-go: O S1 V1 V2 P1 S2 V8 S3 V3 V5 S4 V4 V6 / S5 V7 P2 V9* V10* P3 S6 V11 V12 S7 V13 S8 V14* S9 P4 C
+go: O S1 V1 S2 S3 V2 P1 S4 V8 S5 V10 S6 V3 S7 V5 / S8 V4 S9 V6 S10 S11 V7 P2 S12 V9* S13 P3 / S14 V11 S15 V12 S16 V13 S17 V14* S18 S19 S20 P4 C
 slip: Bounds turned around: minus. Area below the axis: minus. Both together: plus.
 done: you find the integral from 9 to 2 when you know it from 2 to 5 and from 5 to 9.
 @c6-9
 can: find an integral as F(b) − F(a) | say why there is a + C and when it is missing | check an antiderivative by differentiating
 need: c6-6: part 1 of the theorem | c3-1: the chain rule
-go: O S1 V1 S2 S3 S4 P1 S5 S6 V2 S7 S8* P3* S9 P2 C
+go: O S1 S2 S3 V1 S4 S5 S6 P1 / S7 S8 V2 S9 S10 S11 S12* P3* S13 S14 S15 S16 P2 C
 slip: Put the second value into parentheses. The bounds go into the capital F.
 done: you find the integral of F′ from 1 to 3 without looking for F′.
 @c6-10
 can: integrate every power except −1 | integrate sums | rewrite products, fractions and roots first
 need: c2-6: the power rule | powers with minus signs and fractions
-go: O S1 V1 S2 P1 S3 S4 P2 S5 V2 P3 / S6 V3 S7 V4* S8 P4 P5 C
+go: O S1 S2 V1 S3 S4 P1 S5 S6 S7 P2 / S8 V2 P3 S9 S10 V3 S11 S12 V4* S13 S14 S15 S16 S17 P4 P5 C
 slip: Up by 1, then divide by the new power. From −4 up is −3.
 done: you integrate (x³ − 2x)/x⁵ without help.
 @c6-11
 can: read the table of derivatives backwards | integrate 1/x, eˣ, sine and cosine | integrate the four other trig pairs
 need: c2-9: derivatives of sine, cosine, exponential and logarithm | c2-12: tangent and secant
-go: O S1 V1 S2 P1 S3 V2 P2 S4 P3 S5 S6 P4 S7 C
+go: O S1 S2 V1 S3 S4 S5 P1 S6 V2 S7 P2 / S8 P3 S9 S10 S11 S12 P4 S13 S14 S15 S16 C
 slip: When you integrate, the sine gets the minus. Differentiate your answer to be sure.
 done: you write the table of twelve integrals from memory.
 @c6-12
 can: find areas under all common functions | cut an integral where the formula changes | handle an absolute value
 need: c6-10: the reverse power rule | c6-11: the table of integrals | exact values of sine and cosine
-go: O S1 V1 P1 S2 V2 S3 V3 S4 V4 S5 V5 P2 / S6 V6 S7 V7 S8 P3 C
+go: O S1 S2 V1 S3 P1 S4 V2 S5 S6 V3 S7 S8 V4 S9 S10 V5 P2 / S11 V6 S12 S13 V7 S14 S15 S16 S17 P3 S18 C
 slip: The lower bound counts, also when it is 0: e⁰ = 1 and cos 0 = 1.
 done: you find the area under one arch of 3 sin x.
 @c6-13
 can: choose u | carry out the substitution, also when a number is missing | translate the bounds
 need: c3-1: the chain rule | c6-11: the table of integrals
-go: O S1 V1 S2 V3 P1 S3 S4 V2 S5 V4* P2 P3 / S6 V5 V6* P4 S7 V10* V11* V9* / S8 V7 V8* P5 S9 P6 C
+go: O S1 S2 V3 S3 V1 S4 S5 / S6 V2 S7 S8 P1 P3 S9 V4* P2 / S10 V5 S11 V6* S12 S13 P4 / S14 V11* S15 V9* S16 V10* / S17 V7 S18 P5 S19 V8* P6 / S20 S21 S22 S23 C
 slip: After the translation no x may be left. With bounds, translate the bounds as well.
 done: you find an integral with x and a root in five lines and check it.
 @c6-14
 can: divide first when the top is large enough | complete the square | recognize arctan and arcsin
 need: c6-13: substitution | c3-6: inverse trig derivatives | completing the square
-go: O S1 V1 S2 S3 P1 / S4 S5 V2 S6 S7 S8 S9 P2 C
+go: O S1 S2 S3 V1 S4 S5 P1 S6 / S7 S8 S9 S10 V2 S11 S12 S13 / S14 S15 P2 S16 S17 S18 S19 C
 slip: The arctangent has 1/a in front, the arcsine does not.
 done: you decide for four fractions which method fits, in one minute.
 @c6-15
 can: integrate odd powers of sine and cosine | halve even powers with the double angle | handle tan²
 need: c6-13: substitution | the Pythagorean identity
-go: O S1 S2 V1 S3 V2 S4 S5 V3 S6 S7 P1 C
+go: O S1 S2 S3 S4 S5 V1 S6 V2 S7 S8 / S9 S10 S11 V3 S12 S13 S14 S15 / S16 S17 S18 S19 P1 C
 slip: Odd power: split one off. Only even powers: double angle.
 done: you find the area under sin² over a full wave without a calculator.
 @c6-16
 can: explain why part 1 of the theorem is true | explain how part 2 follows | say where continuity is needed
 need: c6-6: the statement | c1-9: the squeeze theorem | c5-1: the mean value theorem
-go: O S1 S2 S3 V1 S4 / S5 V2 S6 C
+go: O S1 S2 S3 S4 S5 S6 S7 S8 / S9 V1 S10 S11 S12 S13 / S14 V2 S15 S16 S17 S18 S19 S20 C
 slip: “Nearly” is not a proof. The squeeze theorem makes it exact.
 done: you tell the proof in five sentences.

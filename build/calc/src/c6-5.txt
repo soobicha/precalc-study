@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **$\int_a^bf(x)\,dx$ is the number that th
 
 @fig idea | The same region with 4, 12 and 60 rectangles. The sums are 26.9, 22.9 and 21.4. An arrow leads to the exact value 21.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+{idea} shows the area under $y=x^2$ from 1 to 4 three times. Look at the white steps that stick out above the curve. With 4 rectangles they are large, and the sum is 26.91. With 12 they are smaller, and the sum is 22.91. With 60 you almost can't see them, and the sum is 21.38. None of the three numbers is the area. But they are on their way to one number, 21, and that number **is** the area.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $[1,4]$ is cut into $n$ equal pieces. How wide is each?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **$\int_a^bf(x)\,dx$ is the number that th
 
 (d) In $\int_2^7f(x)\,dx$, what do 2, 7 and $f(x)$ stand for?
 
-=> All four answers, with the place to look if one was hard:
-=> (a) $\frac3n$. See lesson 6.4.
-=> (b) $1+i\cdot\frac3n=1+\frac{3i}{n}$.
-=> (c) 0. See lesson 1.15.
+(e) In $\sum_{i=1}^{n}\frac{6i}{n}$, which letter turns into numbers, and which one stays the same in every term?
+
+=> All five answers, with the place to look if one was hard:
+=> (a) $\frac3n$. See lesson 6.4, Step 1.
+=> (b) $1+i\cdot\frac3n=1+\frac{3i}{n}$. See lesson 6.4, Step 2.
+=> (c) 0. A fixed number divided by a larger and larger one. See lesson 1.15.
 => (d) Left end, right end, height. See lesson 6.1.
+=> (e) $i$ becomes $1,2,3,\dots$. The $n$ stays: it says how many terms there are. See lesson 6.3.
 
 ## Step 1. Let $n$ grow
 
@@ -43,25 +48,94 @@ $$ \int_1^4x^2\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{3i}{n}\right)^2\
 
 !! infinity is not a number. | You can't put $n=\infty$ into the formula. $\frac3n$ would be 0, and all areas would be 0. The limit asks where the **whole sum** goes. Each piece gets smaller, but there are more of them.
 
+You know this kind of limit from lesson 1.15. There $x$ went to infinity and you asked where $f(x)$ goes. Here $n$ goes to infinity and you ask where the sum $R_n$ goes. The only new thing: for each $n$ the sum has a different number of terms.
+
 ?? In the table all values are larger than 21. Why?
 => $x^2$ rises on $[1,4]$. Right sums are too large then.
 
-## Step 2. Left, right, middle: all the same
+## Step 2. Why the gap closes
+
+The table shows that the sums settle down. Here is the reason, and you can see it in one picture.
+
+$x^2$ rises on $[1,4]$. So every **left** rectangle is too low and every **right** rectangle is too high. The true area is caught between the two sums:
+
+$$ L_n\;\le\;\int_1^4x^2\,dx\;\le\;R_n
+
+How far apart are the two sums? Write both out with the names $x_0,x_1,\dots,x_n$ for the ends of the pieces ($x_0=1$ and $x_n=4$):
+
+$$ R_n=\bigl(f(x_1)+f(x_2)+\dots+f(x_n)\bigr)\,\Delta x
+
+$$ L_n=\bigl(f(x_0)+f(x_1)+\dots+f(x_{n-1})\bigr)\,\Delta x
+
+Nearly all heights are in both sums. When you subtract, they cancel. Only the last height of $R_n$ and the first height of $L_n$ are left:
+
+$$ R_n-L_n=\bigl(f(4)-f(1)\bigr)\,\Delta x=(16-1)\cdot\frac3n=\frac{45}{n}
+
+@fig gap | Left: x² on [1, 4] with six pieces. Between each left and right rectangle there is an orange box. Right: the six orange boxes stacked in one column of width 0.5 and height 15.
+
+In {gap} the orange boxes are the difference between the two sums. They are all equally wide. So you can slide them sideways into one column. The column is as high as the curve climbs, $16-1=15$, and as wide as one piece.
+
+@anim uc6l5_gap | **Watch it move: the gap becomes a thin column.** | The orange boxes between the left and the right sum slide into one column of height 15. With 6, 12 and 30 pieces the column gets thinner: 7.5, 3.75, 1.5
+
+| $n$ | $L_n$ | $R_n$ | gap $\frac{45}{n}$ |
+| --- | --- | --- | --- |
+| 4 | 15.66 | 26.91 | 11.25 |
+| 10 | 18.80 | 23.30 | 4.5 |
+| 100 | 20.78 | 21.23 | 0.45 |
+| 1000 | 20.98 | 21.02 | 0.045 |
+
+$\frac{45}{n}$ goes to 0. The true area sits between two numbers whose distance goes to 0. There is room for only one number there. (You met this idea in lesson 1.8 as the squeeze theorem.)
+
+This also tells you how good a computer's answer is. Do you want to be sure that the error is below 0.01? Then make $\frac{45}{n}$ smaller than 0.01. That needs more than 4500 rectangles.
+
+?? $f(x)=2x+1$ on $[0,5]$. How large is $R_n-L_n$?
+=> $f(5)-f(0)=11-1=10$, and $\Delta x=\frac5n$. The gap is $\frac{50}{n}$.
+
+## Step 3. Left, right, middle: all the same limit
 
 With left sums you get 15.66, 18.80, 20.78, 20.98. These numbers come from below, but toward the same 21. The same is true for midpoints and trapezoids.
 
-**For a continuous function every kind of Riemann sum has the same limit.** So the definite integral is well defined. We usually write the right sum, because its formula is the shortest.
+| $n$ | left | middle | trapezoids | right |
+| --- | --- | --- | --- | --- |
+| 4 | 15.66 | 20.86 | 21.28 | 26.91 |
+| 10 | 18.80 | 20.98 | 21.05 | 23.30 |
+| 100 | 20.78 | 21.00 | 21.00 | 21.23 |
+
+The middle and trapezoid columns arrive much sooner. But the target is the same.
+
+**For a continuous function every kind of Riemann sum has the same limit.** The pieces need not even be equally wide, as long as the widest one goes to 0. So “the area” doesn't depend on how you cut. That is why we may give it one name, the **definite integral**. We usually write the right sum with equal pieces, because its formula is the shortest.
 
 $$ \int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(a+i\,\Delta x)\,\Delta x\qquad\Delta x=\frac{b-a}{n}
 
+In lesson 6.1 the integral was introduced as an area. From now on this limit is the exact meaning. It also works when no picture is at hand, and it counts areas below the axis as negative all by itself, because a negative height times a width is negative.
+
+!! “Limit” does not mean “very good approximation”. | $R_{1000}=21.02$ is an approximation. The limit is 21, exactly. The equals sign in the box above is a real equals sign.
+
+?? You use left sums for $\int_1^4x^2\,dx$ and a friend uses right sums. Both let $n\to\infty$. Who gets the larger answer?
+=> Nobody. Both get 21. Only for a fixed $n$ are the two sums different.
+
+## Step 4. Each part of the sum has a partner
+
 @fig dictionary | The sum on the left and the integral on the right, joined by arrows. The limit with sigma becomes the integral sign, f of x i becomes f of x, delta x becomes dx.
 
-Now you can see where the notation comes from. The $\sum$ becomes a stretched S. The width $\Delta x$ becomes $dx$. The integral is a sum of infinitely many infinitely thin rectangles. (That is a picture, not a proof. But it is a good picture.)
+{dictionary} compares the two ways of writing. Go through it from left to right.
+
+- **$\lim\sum$ becomes $\int$.** The sign is a stretched S, for “sum”. The bounds $a$ and $b$ tell where the pieces start and stop.
+- **$f(x_i)$ becomes $f(x)$.** The height. There are no numbered places any more, so the little $i$ is gone.
+- **$\Delta x$ becomes $dx$.** The width. $\Delta x$ is a real number like 0.03. $dx$ reminds you of “a width that shrinks toward 0”.
+
+So $\int_a^bf(x)\,dx$ reads like this: “add up height times width, from $a$ to $b$, for thinner and thinner pieces”. That is a picture, not a proof. But it is a good picture, and it helps you to build formulas in Step 14.
+
+A little history, because the names come up again. Newton and Leibniz found calculus around 1670 to 1690, and $\int$ and $dx$ are Leibniz's signs. They thought in “infinitely thin” strips. What that means exactly was settled much later. Bernhard Riemann gave the clear definition with sums and a limit in the 1850s. That's why the sums carry his name.
+
+!! $dx$ never stands in the sum, and $i$ never stands in the integral. | $\sum f(x_i)\,dx$ is a mixture. While you add with $\sum$, write $\Delta x$ (or $\frac3n$). When the limit is taken and $\int$ appears, write $dx$.
 
 ?? Which part of $\int_a^bf(x)\,dx$ comes from the height of the rectangles?
 => $f(x)$.
 
-## Step 3. From the integral to the sum
+## Step 5. From the integral to the sum
+
+You use the four lines from lesson 6.4 again: width, place, height, together. The only new thing is that $n$ stays a letter and that $\lim$ goes in front.
 
 Write $\int_2^5e^x\,dx$ as a limit.
 
@@ -79,12 +153,58 @@ $$ \int_2^5e^x\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}e^{2+\frac{3i}{n}}\cdot\frac3n
 
 Test: for $i=n$ the place must be $b$. $2+3=5$. Right.
 
+@anim uc6l5_build | **Watch it move: from the integral to the sum.** | Under the curve √x from 2 to 5: first the width 3/n, then the place 2 + 3i/n, then the height, then the sum with the limit in front
+
 !! $\sin\left(\frac in\right)$ is a typical trap. | For $\int_0^\pi$ the places are $\frac{\pi i}{n}$. With $\frac in$ you would only reach 1, not $\pi$.
 
 ?? Write $\int_0^{8}\sqrt x\,dx$ as a limit of right sums.
 => $\lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{\frac{8i}{n}}\cdot\frac8n$.
 
-## Step 4. From the sum to the integral
+## Step 6. More functions, more places
+
+**$x$ appears twice.** Write $\int_{-1}^{3}(x^2+2x)\,dx$ as a limit.
+
+1. Width: $\frac{3-(-1)}{n}=\frac4n$. Watch the minus: $3-(-1)=4$, not 2.
+2. Place: $x_i=-1+\frac{4i}{n}$.
+3. Height: put the place in for **every** $x$, with parentheses: $\left(-1+\frac{4i}{n}\right)^2+2\left(-1+\frac{4i}{n}\right)$.
+4. Together. The width multiplies the **whole** height, so the height needs brackets around it:
+
+$$ \lim_{n\to\infty}\sum_{i=1}^{n}\left[\left(-1+\frac{4i}{n}\right)^2+2\left(-1+\frac{4i}{n}\right)\right]\cdot\frac4n
+
+**$\pi$ in the bounds.** Write $\int_{\pi/2}^{2\pi}\sin x\,dx$ as a limit. The length is $2\pi-\frac\pi2=\frac{3\pi}{2}$. So the width is $\frac{3\pi}{2n}$ and the place is $\frac\pi2+\frac{3\pi i}{2n}$:
+
+$$ \lim_{n\to\infty}\sum_{i=1}^{n}\sin\left(\frac\pi2+\frac{3\pi i}{2n}\right)\cdot\frac{3\pi}{2n}
+
+The places are angles in radians. Test: $i=n$ gives $\frac\pi2+\frac{3\pi}{2}=2\pi$. Right.
+
+**A factor inside the function.** Write $\int_0^{4}e^{-x/2}\,dx$ as a limit. Width $\frac4n$, place $\frac{4i}{n}$. The height is $e^{-x_i/2}=e^{-\frac{2i}{n}}$. The $\frac12$ belongs to the **height**. It does not change the width:
+
+$$ \lim_{n\to\infty}\sum_{i=1}^{n}e^{-\frac{2i}{n}}\cdot\frac4n
+
+!! Don't make the two fractions equal by force. | Here $\frac{2i}{n}$ and $\frac4n$ don't match, and that is correct. Only the **place** must fit the width. After the place has gone through the function, numbers may have changed.
+
+?? Write $\int_1^{4}\frac{x}{x+1}\,dx$ as a limit of right sums.
+=> Width $\frac3n$, place $1+\frac{3i}{n}$. Every $x$ is replaced: $\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1+\frac{3i}{n}}{2+\frac{3i}{n}}\cdot\frac3n$.
+
+## Step 7. Choose by elimination
+
+In the practice set you see four sums and pick one. You don't have to work it out. Three quick looks are enough. The integral is $\int_3^8\sqrt x\,dx$:
+
+| Choice | Look | Verdict |
+| --- | --- | --- |
+| $\sum\sqrt{3+\frac{5i}{n}}\cdot\frac in$ | the width contains $i$ | out |
+| $\sum\sqrt{\frac{5i}{n}}\cdot\frac5n$ | $i=0$ gives 0, not 3 | out |
+| $\sum\sqrt{3+\frac{8i}{n}}\cdot\frac8n$ | $i=n$ gives 11, not 8 | out |
+| $\sum\sqrt{3+\frac{5i}{n}}\cdot\frac5n$ | width $\frac5n$, from 3 to 8 | right |
+
+1. **Width:** must be (upper bound minus lower bound) over $n$. No $i$ in it.
+2. **Start:** put in $i=0$. You must get the lower bound.
+3. **End:** put in $i=n$. You must get the upper bound.
+
+?? $\int_{-2}^{4}x^2\,dx$. Is $\sum_{i=1}^{n}\left(-2+\frac{4i}{n}\right)^2\cdot\frac4n$ right?
+=> No. $i=n$ gives $-2+4=2$, not 4. The length is 6, so both 4s should be 6.
+
+## Step 8. From the sum to the integral
 
 Now backward. Which integral is this?
 
@@ -100,10 +220,41 @@ $$ \int_4^{10}x^3\,dx
 
 !! 6 is not the upper bound. | $\frac6n$ tells you the **length**. The upper bound is start plus length, 10. The choice $\int_4^6x^3\,dx$ is waiting for you.
 
+@fig length | A number line. A green dot at the start 4, a blue arrow of length 6 to the right, and a green dot at the end 10. Over the arrow stands: length 6 from the width 6/n.
+
+{length} shows what the two numbers in the sum do. The 4 is a **place**: here you start. The 6 is a **length**: so far you walk. The end is not written anywhere. You have to calculate it.
+
 ?? Which integral is $\lim_{n\to\infty}\sum_{i=1}^{n}\cos\left(1+\frac{2i}{n}\right)\cdot\frac2n$?
 => $\Delta x=\frac2n$, $a=1$, $b=3$: $\int_1^3\cos x\,dx$.
 
-## Step 5. Two variants
+## Step 9. Which factor is the width?
+
+In longer sums it isn't obvious where to look. The rule: **the width is a factor of the form $\frac kn$ with no $i$ in it.** Everything that contains $i$ belongs to the height.
+
+$$ \lim_{n\to\infty}\sum_{i=1}^{n}\frac{5}{n}\cdot\frac{1}{\left(2+\frac{5i}{n}\right)^2+1}
+
+- $\frac5n$ stands in front this time. The order of factors doesn't matter. No $i$: this is the width. Length 5.
+- $2+\frac{5i}{n}$ is the place: start 2, end $2+5=7$.
+- Replace the place by $x$: the height is $\frac{1}{x^2+1}$.
+
+$$ \int_2^7\frac{1}{x^2+1}\,dx
+
+Three disguises that you will meet:
+
+| In the sum | What it really is |
+| --- | --- |
+| $\frac{4}{n\left(1+\frac{4i}{n}\right)}$ | $\frac{1}{1+\frac{4i}{n}}\cdot\frac4n$: the width hides in the big fraction |
+| $\left(3-\frac{2i}{n}\right)^2\cdot\frac2n$ | place $\frac{2i}{n}$ from 0 to 2, height $(3-x)^2$ |
+| $\sin\left(\frac{n+2i}{n}\right)\cdot\frac2n$ | $\frac{n+2i}{n}=1+\frac{2i}{n}$: start 1, end 3 |
+
+In the second line the place can't be $3-\frac{2i}{n}$ with width $\frac2n$, because that place walks to the **left**. So the 3 and the minus stay in the function.
+
+!! $\frac{5i}{n}$ is not a width. | It contains the counter, so it is different for every rectangle. The rectangles would get wider and wider.
+
+?? Which factor is the width in $\sum\left(1+\frac{3i}{n}\right)\cdot\frac3n\cdot e^{1+\frac{3i}{n}}$, and what is the function?
+=> $\frac3n$. The place $1+\frac{3i}{n}$ appears twice, so the function is $x\,e^x$. The integral is $\int_1^4x\,e^x\,dx$.
+
+## Step 10. Variants: another start, a hidden factor
 
 **$i-1$ instead of $i$.** $\sum_{i=1}^{n}\sqrt{\frac{5(i-1)}{n}}\cdot\frac5n$ is a **left** sum: for $i=1$ the place is 0, the left end. The limit is the same. $a=0$, length 5:
 
@@ -111,16 +262,47 @@ $$ \int_0^5\sqrt x\,dx
 
 **The start inside the function.** You could also read $\left(4+\frac{6i}{n}\right)^3$ like this: the place is only $\frac{6i}{n}$, it starts at 0, and the function is $(4+x)^3$. Then the integral is $\int_0^6(4+x)^3\,dx$. Is that wrong? No! It is the same region, moved 4 to the left. In the practice set only one of the two is among the choices.
 
+@anim uc6l5_two | **Watch it move: the region slides.** | The region under x³ from 4 to 10 slides 4 to the left. It becomes the region under (4 + x)³ from 0 to 6. The area does not change
+
 @fig shift | Two pictures with the same shaded region. Left: x³ from 4 to 10. Right: (4 + x)³ from 0 to 6. The region is only moved.
 
 **A factor may hide.** In $\sum\frac{12}{n}\left(1+\frac{4i}{n}\right)^2$ the places say $\Delta x=\frac4n$. So $\frac{12}{n}=3\cdot\frac4n$, and the 3 belongs to the function: $\int_1^53x^2\,dx$.
 
+In pieces: the hidden factor is always (what stands there) divided by (what the places need). Here $\frac{12}{n}:\frac4n=3$.
+
+@fig hidden | Two pictures. Left: the curve 3x² from 1 to 5 with rectangles of width Δx. Right: the curve x² from 1 to 5 with the same widths. The left heights are three times the right ones.
+
+In {hidden} both pictures have the same widths. The factor 3 makes each rectangle three times as **high**. It doesn't make it wider.
+
 ?? $\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{3+\frac{2(i-1)}{n}}\cdot\frac2n$. Which integral?
 => $a=3$, length 2: $\int_3^5\frac1x\,dx$.
 
-## Step 6. Once by hand (you may skip this)
+## Step 11. Check your integral without a computer
 
-Can you find such a limit without a computer? For $\int_0^3x^2\,dx$ you can. $\Delta x=\frac3n$, $x_i=\frac{3i}{n}$:
+You have turned a sum into an integral. Is it right? Go back: start with your integral and write the right sum. You must get the same sum.
+
+**Example.** Someone says: $\lim\sum\left(2+\frac{3i}{n}\right)^2\cdot\frac3n=\int_0^3x^2\,dx$. Go back. $\int_0^3x^2\,dx$ has the width $\frac3n$ and the place $\frac{3i}{n}$. The sum would be $\sum\left(\frac{3i}{n}\right)^2\cdot\frac3n$. The 2 is missing, so the answer is wrong. Right are $\int_2^5x^2\,dx$ and $\int_0^3(2+x)^2\,dx$.
+
+**A second check: rough size.** $x^2$ between 2 and 5 lies between 4 and 25. The interval has the length 3. So the integral lies between 12 and 75. $\int_0^3x^2\,dx$ is at most $9\cdot3=27$. For the sum, $n=1$ gives $25\cdot3=75$ and larger $n$ gives less, toward 39.
+
+?? $\lim\sum\sqrt{1+\frac{8i}{n}}\cdot\frac8n$. Someone says $\int_1^8\sqrt x\,dx$. Go back and check.
+=> $\int_1^8$ has the length 7, so the width would be $\frac7n$. It is $\frac8n$. Right is $\int_1^9\sqrt x\,dx$.
+
+## Step 12. By hand, once with a line and once with a square
+
+You may skip this step. It shows that the limit can be found with pencil and paper.
+
+**A line.** $\int_2^5x\,dx$. Width $\frac3n$, place $2+\frac{3i}{n}$:
+
+$$ R_n=\sum_{i=1}^{n}\left(2+\frac{3i}{n}\right)\cdot\frac3n=\sum_{i=1}^{n}\frac6n+\frac{9}{n^2}\sum_{i=1}^{n}i
+
+The first sum adds the same number $n$ times: $n\cdot\frac6n=6$. For the second you know $1+2+\dots+n=\frac{n(n+1)}{2}$ from lesson 6.3:
+
+$$ R_n=6+\frac{9}{n^2}\cdot\frac{n(n+1)}{2}=6+\frac92\left(1+\frac1n\right)\;\to\;6+4.5=10.5
+
+Check with the picture: the region under $y=x$ from 2 to 5 is a trapezoid with the heights 2 and 5 and the width 3. Its area is $\frac{2+5}{2}\cdot3=10.5$. The limit and the old formula agree.
+
+**A square.** For $\int_0^3x^2\,dx$ there is no old formula. $\Delta x=\frac3n$, $x_i=\frac{3i}{n}$:
 
 $$ R_n=\sum_{i=1}^{n}\frac{9i^2}{n^2}\cdot\frac3n=\frac{27}{n^3}\sum_{i=1}^{n}i^2
 
@@ -133,12 +315,107 @@ The area is exactly 9. That was hard work for a simple function. In lesson 6.9 y
 ?? Why does $\frac{(n+1)(2n+1)}{n^2}$ go to 2?
 => Multiplied out: $\frac{2n^2+3n+1}{n^2}=2+\frac3n+\frac1{n^2}$. The last two terms go to 0.
 
-## Step 7. The practice set
+## Step 13. Check with small numbers
+
+Test the definition where you know the answer.
+
+**A constant function.** $\int_2^9 5\,dx$ is a rectangle: width 7, height 5, area 35. The sum: $\sum_{i=1}^{n}5\cdot\frac7n=n\cdot\frac{35}{n}=35$. It is 35 for every $n$, so the limit is 35.
+
+**One piece.** For $n=1$ the right sum of $\int_1^4x^2\,dx$ is $f(4)\cdot3=48$. For $n=2$ the places are 2.5 and 4: $(6.25+16)\cdot1.5=33.375$. For $n=4$ it was 26.91. The numbers fall, as they should for a rising function.
+
+**A function below the axis.** $\int_0^2(x-2)\,dx$. The region is a triangle below the axis with area $\frac12\cdot2\cdot2=2$, so the integral should be $-2$. The sum with $n=2$: places 1 and 2, heights $-1$ and 0, sum $-1$. With $n=4$: heights $-1.5,-1,-0.5,0$ times 0.5 gives $-1.5$. With $n=100$ it is $-1.98$. It runs toward $-2$.
+
+?? Without calculating: what is $\lim_{n\to\infty}\sum_{i=1}^{n}7\cdot\frac{10}{n}$?
+=> 70. The height is always 7 and the total width is 10.
+
+## Step 14. Build an integral from small parts
+
+This is what integrals are for in practice. Cut the time, the distance or the range of values into tiny pieces. Pretend that everything is constant on each piece. Add. Let the pieces shrink.
+
+**A drug by infusion.** A pump gives a drug at a rate that grows: $r(t)=2+t$ mg per hour, for 6 hours. How much is given in total?
+
+On a short piece of length $\Delta t$ the rate hardly changes. So about $r(t_i)\,\Delta t$ mg go in. The unit is right: mg per hour times hours is mg. All together it is about $\sum r(t_i)\,\Delta t$, and exactly:
+
+$$ \int_0^6(2+t)\,dt
+
+@fig dose | The rate 2 + t from 0 to 6 hours with twelve thin bars under the line. One bar is orange: height r of t i in mg per hour, width delta t in hours, area in mg.
+
+| Pieces | $\Delta t$ | right sum |
+| --- | --- | --- |
+| 6 | 1 h | 33 mg |
+| 60 | 0.1 h | 30.3 mg |
+| 600 | 0.01 h | 30.03 mg |
+
+The exact amount is 30 mg. (The region is a trapezoid: $\frac{2+8}{2}\cdot6=30$.) In {dose} you see one of the thin bars. Its area is the drug given in that short time.
+
+**New cases in an outbreak.** If $c(t)$ is the number of new cases per week at time $t$, then $c(t_i)\,\Delta t$ is about the number of cases in a short piece of time, and $\int_0^{10}c(t)\,dt$ is the number in ten weeks.
+
+**An average in machine learning.** The average of a function at $n$ evenly spaced places is $\frac1n\sum f(x_i)$. Compare it with the Riemann sum $\sum f(x_i)\cdot\frac{b-a}{n}$. The only difference is the factor $b-a$. So for large $n$:
+
+$$ \frac1n\sum_{i=1}^{n}f(x_i)\;\to\;\frac{1}{b-a}\int_a^bf(x)\,dx
+
+For $x^2$ on $[1,4]$ the average height is $\frac{21}{3}=7$. Papers use this both ways. They write an average over endlessly many cases as an integral, and a program replaces the integral by an average over a finite number of sampled places. That is called a **Monte Carlo** estimate when the places are drawn at random.
+
+!! Ask what one small part means. | If the rate is in mg per hour, multiply it by hours. If a density is “per cm”, multiply it by cm. The $dt$ or $dx$ carries this unit. When the units don't fit, the integral is wrong.
+
+?? A car has the speed $v(t)$ in km per hour. What does $v(t_i)\,\Delta t$ mean, and what is $\int_0^3v(t)\,dt$?
+=> The short distance in one small piece of time, in km. The integral is the whole distance in 3 hours.
+
+## Step 15. Five problems from start to finish
+
+**15a. Integral to sum, with a fraction.** $\int_0^{\pi/3}\tan x\,dx$.
+
+Width: $\frac{\pi/3}{n}=\frac{\pi}{3n}$. Place: $0+i\cdot\frac{\pi}{3n}=\frac{\pi i}{3n}$. Together: $\lim_{n\to\infty}\sum_{i=1}^{n}\tan\left(\frac{\pi i}{3n}\right)\cdot\frac{\pi}{3n}$. Test: $i=n$ gives $\frac\pi3$. Right.
+
+**15b. Sum to integral, width in front.** $\lim_{n\to\infty}\sum_{i=1}^{n}\frac6n\sqrt{1+\left(-2+\frac{6i}{n}\right)^2}$.
+
+Width $\frac6n$, length 6. Place $-2+\frac{6i}{n}$: from $-2$ to $4$. Under the root the place is squared and 1 is added. Answer: $\int_{-2}^{4}\sqrt{1+x^2}\,dx$. The 1 is not part of the place, because it stands outside the square.
+
+**15c. A left sum.** $\lim_{n\to\infty}\sum_{i=0}^{n-1}e^{-\left(1+\frac{3i}{n}\right)}\cdot\frac3n$.
+
+The counter runs from 0 to $n-1$, so these are left ends. The limit doesn't care. Width $\frac3n$, start 1, end 4. Answer: $\int_1^4e^{-x}\,dx$.
+
+**15d. A hidden factor.** $\lim_{n\to\infty}\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^3\cdot\frac{10}{n}$.
+
+The places $\frac{2i}{n}$ run from 0 to 2, so the width must be $\frac2n$. There stands $\frac{10}{n}=5\cdot\frac2n$. The 5 goes to the function: $\int_0^2 5x^3\,dx$. (A computer gives 20.4 for $n=100$. The exact value is 20.)
+
+**15e. From a story to an integral.** Water leaks from a tank at $w(t)=\frac{12}{1+t}$ liters per hour. Write the loss between hour 1 and hour 5, first as a limit, then as an integral.
+
+Length 4, width $\frac4n$, place $1+\frac{4i}{n}$. Height $\frac{12}{1+1+\frac{4i}{n}}=\frac{12}{2+\frac{4i}{n}}$. So the loss is $\lim_{n\to\infty}\sum_{i=1}^{n}\frac{12}{2+\frac{4i}{n}}\cdot\frac4n=\int_1^5\frac{12}{1+t}\,dt$ liters.
+
+?? In 15e, a friend writes $\int_0^4\frac{12}{2+t}\,dt$. Is that wrong?
+=> No. It is the same region, moved 1 to the left (Step 10). At $t=0$ the height is $\frac{12}{2}$, the same as $\frac{12}{1+1}$.
+
+## Step 16. The article and the practice set
+
+The article goes through one integral with right sums, then practices both directions. It warns of four slips: a wrong width, a forgotten start, a length taken for the upper bound, and not knowing where to begin. Your answer to the last one: begin with the width.
 
 **Definite integral as the limit of a Riemann sum:** six questions in each direction, four choices.
 
 - Integral to limit: first cross out all choices with the wrong width. Then put in $i=n$: you must get $b$.
 - Limit to integral: read the length from the width, the start from the place. Upper bound $=$ start plus length.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**16a.** Which sum belongs to $\int_2^9\frac1x\,dx$? A $\sum\frac{1}{\frac{7i}{n}}\cdot\frac7n$, B $\sum\frac{1}{2+\frac{7i}{n}}\cdot\frac7n$, C $\sum\frac{1}{2+\frac{9i}{n}}\cdot\frac9n$, D $\sum\frac{1}{2+\frac{7i}{n}}\cdot\frac in$.
+
+***Answer:*** B. In A the start is missing. In C the length is wrong ($i=n$ gives 11). In D the width has an $i$.
+
+**16b.** Which sum belongs to $\int_0^{\pi/4}\cos(2x)\,dx$? A $\sum\cos\left(\frac{\pi i}{2n}\right)\cdot\frac{\pi}{4n}$, B $\sum\cos\left(\frac{\pi i}{2n}\right)\cdot\frac{\pi}{2n}$, C $\sum\cos\left(\frac{\pi i}{4n}\right)\cdot\frac{\pi}{4n}$, D $\sum\cos\left(\frac{2i}{n}\right)\cdot\frac{\pi}{4n}$.
+
+***Answer:*** A. The place is $\frac{\pi i}{4n}$. The function doubles it: $\frac{\pi i}{2n}$. The width stays $\frac{\pi}{4n}$.
+
+**16c.** Which integral is $\lim\sum\sqrt{7+\frac{2i}{n}}\cdot\frac2n$? A $\int_0^2\sqrt x\,dx$, B $\int_2^7\sqrt x\,dx$, C $\int_7^9\sqrt x\,dx$, D $\int_7^9\sqrt{7+x}\,dx$.
+
+***Answer:*** C. Start 7, length 2, end 9. In D the 7 is used twice.
+
+**16d.** Which integral is $\lim\sum\left(-3+\frac{8(i-1)}{n}\right)^2\cdot\frac8n$? A $\int_{-3}^8x^2\,dx$, B $\int_{-3}^5x^2\,dx$, C $\int_0^8x^2\,dx$, D $\int_{-4}^5x^2\,dx$.
+
+***Answer:*** B. The $i-1$ only says “left ends”. Start $-3$, length 8, end 5.
+
+**16e.** Which integral is $\lim\sum\ln\left(5+\frac{3i}{n}\right)\cdot\frac3n$? A $\int_0^3\ln x\,dx$, B $\int_5^8\ln(5+x)\,dx$, C $\int_3^5\ln x\,dx$, D $\int_0^3\ln(5+x)\,dx$.
+
+***Answer:*** D. Your first idea is probably $\int_5^8\ln x\,dx$. That is right too, but it isn't among the choices. Moved 5 to the left it is D.
 
 ## Summary
 
@@ -149,6 +426,14 @@ The area is exactly 9. That was hard work for a simple function. In lesson 6.9 y
 | place $a+i\,\Delta x$ | $x$ |
 | place for $i=0$ | lower bound $a$ |
 | place for $i=n$ | upper bound $b$ |
+
+- The definite integral **is** the limit of Riemann sums. Left, right and middle give the same limit for a continuous function.
+- For a rising function the gap $R_n-L_n$ is $\bigl(f(b)-f(a)\bigr)\cdot\frac{b-a}{n}$. It goes to 0.
+- Integral to sum: width, place, height, together. Test with $i=0$ and $i=n$.
+- Sum to integral: find the factor $\frac kn$ without $i$ first. It is the length, not the upper bound. Then the start. End $=$ start plus length.
+- A number too many next to the width belongs to the function.
+- The same limit can be written as several integrals, if start and function are moved together.
+- In practice: one small part is (rate) times (short time). The integral adds the parts.
 
 ## Check yourself
 
@@ -188,19 +473,30 @@ The area is exactly 9. That was hard work for a simple function. In lesson 6.9 y
 12. $\int_0^3x^2\,dx=9$. Is $R_{10}$ larger or smaller than 9?
 => Larger, because $x^2$ rises. ($R_{10}=10.395$.)
 
-13. A pump gives a drug at the rate $r(t)$ mg per hour, for 6 hours. Each short time $\Delta t$ brings about $r(t_i)\,\Delta t$ mg. Write the total as an integral.
+13. $f(x)=x^3$ on $[0,2]$. How large is $R_n-L_n$? How many pieces make it smaller than 0.1?
+=> $(8-0)\cdot\frac2n=\frac{16}{n}$. It is below 0.1 when $n>160$.
+
+14. Which integral is $\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{6i}{n}\right)\cdot\frac{18}{n}$?
+=> The places need the width $\frac6n$, and $\frac{18}{n}=3\cdot\frac6n$. So $\int_1^73x\,dx$.
+
+15. Write $\int_0^{\pi/6}\sin(3x)\,dx$ as a limit.
+=> Width $\frac{\pi}{6n}$, place $\frac{\pi i}{6n}$, height $\sin\left(\frac{3\pi i}{6n}\right)=\sin\left(\frac{\pi i}{2n}\right)$. So $\lim_{n\to\infty}\sum_{i=1}^{n}\sin\left(\frac{\pi i}{2n}\right)\cdot\frac{\pi}{6n}$.
+
+16. A pump gives a drug at the rate $r(t)$ mg per hour, for 6 hours. Each short time $\Delta t$ brings about $r(t_i)\,\Delta t$ mg. Write the total as an integral.
 => $\int_0^6r(t)\,dt$.
 
-14. A probability is computed as $\sum p(x_i)\,\Delta x$ with places from $-1$ to 1 and very small $\Delta x$. What is it close to?
+17. A probability is computed as $\sum p(x_i)\,\Delta x$ with places from $-1$ to 1 and very small $\Delta x$. What is it close to?
 => $\int_{-1}^1p(x)\,dx$. This is how probabilities of continuous quantities are defined.
 
-15. Choose every expression that equals $\int_2^8x^2\,dx$. (a) $\lim\sum_{i=1}^{n}\left(2+\frac{6i}{n}\right)^2\cdot\frac6n$ (b) $\lim\sum_{i=1}^{n}\left(\frac{8i}{n}\right)^2\cdot\frac8n$ (c) $\lim\sum_{i=0}^{n-1}\left(2+\frac{6i}{n}\right)^2\cdot\frac6n$ (d) $\int_0^6(2+x)^2\,dx$ (e) $\lim\sum_{i=1}^{n}\left(2+\frac{6i}{n}\right)^2\cdot\frac in$
+18. Choose every expression that equals $\int_2^8x^2\,dx$. (a) $\lim\sum_{i=1}^{n}\left(2+\frac{6i}{n}\right)^2\cdot\frac6n$ (b) $\lim\sum_{i=1}^{n}\left(\frac{8i}{n}\right)^2\cdot\frac8n$ (c) $\lim\sum_{i=0}^{n-1}\left(2+\frac{6i}{n}\right)^2\cdot\frac6n$ (d) $\int_0^6(2+x)^2\,dx$ (e) $\lim\sum_{i=1}^{n}\left(2+\frac{6i}{n}\right)^2\cdot\frac in$
 => (a), (c) and (d).
 
-16. Find the mistake. “$\lim\sum\ln\left(3+\frac{4i}{n}\right)\cdot\frac4n=\int_3^4\ln x\,dx$.”
-=> 4 is the length, not the end. $\int_3^7\ln x\,dx$.
+19. Find the mistake. “$\lim\sum\ln\left(6+\frac{2i}{n}\right)\cdot\frac2n=\int_2^6\ln x\,dx$.”
+=> 2 is the length, not a bound. Start 6, end $6+2=8$: $\int_6^8\ln x\,dx$.
 
-17. **Mixed review (unit 6, lesson 4).** Write the left sum of $f(x)=x^2$ on $[2,8]$ with 12 pieces.
+20. **Mixed review (unit 6, lesson 4).** Write the left sum of $f(x)=x^2$ on $[2,8]$ with 12 pieces.
 => $\sum_{i=0}^{11}(2+0.5i)^2\cdot0.5$.
 
 **Ready for the practice sets?** The exercise is **Definite integral as the limit of a Riemann sum**. If questions 5, 7 and 15 went well, go ahead. After it comes practice quiz 1.
+
+**Next: lesson 6.6.** There the upper bound starts to move. Then the integral is a new function, and you will see what its derivative is.

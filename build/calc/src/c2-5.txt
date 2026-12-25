@@ -187,7 +187,7 @@ A vertical **asymptote** is a break too, so the function is not differentiable t
 ?? A graph has a vertical asymptote $x=-2$, a horizontal asymptote $y=3$ and a sharp turn at $x=5$. Where is the function not differentiable?
 => At $x=-2$ and $x=5$. The 3 is a height.
 
-## Step 8. Four problems from start to finish
+## Step 8. Seven problems from start to finish
 
 **Problem 1.** $f(x)=\begin{cases}x^2-2x,&x\le3\\4x-9,&x>3\end{cases}$. Heights at 3: $9-6=3$ and $12-9=3$. They meet. Slopes: left $\frac{x^2-2x-3}{x-3}=\frac{(x-3)(x+1)}{x-3}=x+1\to4$. Right: $\frac{4x-9-3}{x-3}=\frac{4(x-3)}{x-3}=4$. Both: continuous and differentiable, $f'(3)=4$.
 
@@ -196,6 +196,18 @@ A vertical **asymptote** is a break too, so the function is not differentiable t
 **Problem 3.** $f(x)=\begin{cases}-2x^2,&x\le-1\\4x+1,&x>-1\end{cases}$. Heights at −1: −2 and −3. They do not meet. Neither. Stop here. (The slopes would be 4 and 4. That is the trap.)
 
 **Problem 4: choose the numbers.** For which $m$ and $b$ is $f(x)=x^2$ for $x\le2$ and $f(x)=mx+b$ for $x>2$ differentiable at 2? The line must have the slope of the parabola: $m=2\cdot2=4$. And it must start at the same height: $4=4\cdot2+b$, so $b=-4$. The line $4x-4$ is the tangent line of the parabola at 2. A road or a train track is built like this: a curve goes over into a straight part without a corner.
+
+**Problem 5: bars.** $f(x)=|x^2-4|$ at 2. Without bars the function is negative between −2 and 2. There the bars turn the sign around: $f(x)=4-x^2$ left of 2 and $x^2-4$ right of 2. Heights: 0 and 0. Slopes: left $\frac{4-x^2-0}{x-2}=\frac{-(x-2)(x+2)}{x-2}=-(x+2)\to-4$. Right: $x+2\to4$. A corner. Bars make a corner wherever the inside **crosses** 0. If it only touches 0, as in $|x^2|=x^2$, nothing happens.
+
+**Problem 6: two unknown numbers.** $f(x)=ax^2+b$ for $x\le1$ and $f(x)=6x-1$ for $x>1$. For which $a$ and $b$ is $f$ differentiable at 1? Slopes: the left rule has the slope $2a\cdot1$, the right one 6. So $a=3$. Heights: $3+b=5$, so $b=2$. Two unknown numbers need two conditions, and differentiability gives exactly two: same height, same slope.
+
+**Problem 7: a tax rule.** In lesson 1.11 the tax was 10 % up to 20 000 dollars and 20 % of the part above. The tax function is continuous there. Is it differentiable? The slope on the left is 0.1, on the right 0.2. No, there is a corner. In words: the tax does not jump, but the tax on the **next** dollar does. People often mix up these two statements. The slope is what economists call the marginal tax rate.
+
+| Function | Heights | Slopes | Result |
+| --- | --- | --- | --- |
+| $\lvert x^2-4\rvert$ at 2 | 0 and 0 | −4 and 4 | corner |
+| $3x^2+2$ and $6x-1$ at 1 | 5 and 5 | 6 and 6 | differentiable |
+| tax at 20 000 | 2 000 and 2 000 | 0.1 and 0.2 | corner |
 
 ## Step 9. In a neural network
 

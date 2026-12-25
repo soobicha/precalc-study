@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **find $F$, put in the top, put in the bot
 
 @fig steps | The area under a curve from 1 to 3, next to it the three steps: find F, put in the bounds, subtract.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Look at the left picture in {steps}. You want the blue area. The right side shows all the work there is: one antiderivative, two numbers, one subtraction. Every example in this lesson runs through these three lines. What changes is only the table row you need for line 1, and the numbers you have to put in at line 2.
+
+**Warm-up: six questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $\int\sin x\,dx$?
 
@@ -17,11 +19,17 @@ The one idea behind the whole lesson: **find $F$, put in the top, put in the bot
 
 (d) What is $9^{3/2}$?
 
-=> All four answers, with the place to look if one was hard:
+(e) What is $\cos\pi$, and what is $\cos0$?
+
+(f) What is $(-2)^{-2}$?
+
+=> All six answers, with the place to look if one was hard:
 => (a) $-\cos x+C$. Lesson 6.11.
 => (b) $-\frac8x+C$. Lesson 6.10.
 => (c) 4. $e^x$ and $\ln$ undo each other.
 => (d) $\left(\sqrt9\right)^3=27$. First the root, then the power.
+=> (e) $-1$ and 1. Half a turn ends on the left of the circle, no turn stays on the right.
+=> (f) $\frac{1}{(-2)^2}=\frac14$. A negative **exponent** means “one over”. It doesn't make the number negative.
 
 ## Step 1. The three steps
 
@@ -35,14 +43,57 @@ Written in one line:
 
 $$ \int_1^3\left(6x^2-4x\right)dx=\left[2x^3-2x^2\right]_1^3=36-0=36
 
-**A constant:** $\int_{-2}^43\,dx=\left[3x\right]_{-2}^4=12-(-6)=18$. It is a rectangle, 6 wide and 3 high.
+@anim uc6l12_rise | **Watch it move: the area is how much F rises.** | Above, the edge moves from 1 to 3 under 6x² − 4x. Below, a point climbs on F = 2x³ − 2x² from 0 to 36. Area and rise are the same number at every moment
 
-!! minus a negative number. | $12-(-6)$ is 18, not 6. Always write the parentheses.
+Two notes on writing:
+
+- The square brackets with the bounds behind them mean: “put in the top, put in the bottom, subtract”. The $\int$ and the $dx$ are gone as soon as you have integrated.
+- There is no $+C$. If you wrote it, it would appear twice and cancel: $(36+C)-(0+C)=36$.
 
 ?? $\int_{-1}^2(4x+1)\,dx$?
 => $\left[2x^2+x\right]_{-1}^2=10-(2-1)=9$.
 
-## Step 2. Fractions
+## Step 2. Constants and lines: check with a shape
+
+**A constant:** $\int_{-2}^43\,dx=\left[3x\right]_{-2}^4=12-(-6)=18$. It is a rectangle, 6 wide and 3 high.
+
+In terms of the power rule, 3 is $3x^0$. One more in the exponent, divide by 1: $3x$.
+
+**A line:** $\int_1^5(2x+1)\,dx=\left[x^2+x\right]_1^5=30-2=28$.
+
+The region is a trapezoid: 4 wide, 3 high on the left and 11 high on the right. Its area is width times the average height: $4\cdot\frac{3+11}{2}=28$. The same.
+
+@fig shapes | Left: a rectangle of height 3 from −2 to 4, area 18. Right: the region under 2x + 1 from 1 to 5, a trapezoid with the heights 3 and 11, area 28.
+
+For the two shapes in {shapes} you would not need an integral. That makes them good for checking whether you use the theorem correctly.
+
+!! minus a negative number. | $12-(-6)$ is 18, not 6. Always write the parentheses.
+
+?? $\int_{-4}^{-1}5\,dx$? First guess the shape.
+=> A rectangle, 3 wide and 5 high: 15. With the formula: $-5-(-20)=15$.
+
+## Step 3. Several powers, negative numbers, and bounds in the “wrong” order
+
+$$ \int_{-2}^{1}\left(3x^2-4x+1\right)dx=\left[x^3-2x^2+x\right]_{-2}^{1}
+
+- Top: $1-2+1=0$.
+- Bottom: $(-2)^3-2\cdot(-2)^2+(-2)=-8-8-2=-18$.
+- Result: $0-(-18)=18$.
+
+Put every negative number in parentheses. $(-2)^3=-8$, but $(-2)^2=+4$. The factor $-2$ in front of $x^2$ stays outside.
+
+**Bounds in the wrong order.** In $\int_{-1}^{-2}6x^2\,dx$ the top number is the smaller one. Nothing changes in the method: top first, then minus bottom.
+
+$$ \int_{-1}^{-2}6x^2\,dx=\left[2x^3\right]_{-1}^{-2}=-16-(-2)=-14
+
+The function is positive, the result is negative, because you walk **from right to left** (lesson 6.7). $\int_{-2}^{-1}6x^2\,dx$ is $+14$.
+
+!! “Top” is the number that is written at the top. | It is not “the bigger one”. Don't swap them secretly.
+
+?? $\int_0^{-3}2x\,dx$?
+=> $\left[x^2\right]_0^{-3}=9-0=9$. The line is below the axis there, and you walk to the left. Minus times minus.
+
+## Step 4. Fractions
 
 $$ \int_1^4\frac{8}{x^2}\,dx=\left[-\frac8x\right]_1^4=-2-(-8)=6
 
@@ -54,14 +105,38 @@ $$ =\left(\ln6-\frac12\right)-\left(\ln2-\frac32\right)=\ln3+1\approx2.10
 
 Here $\ln6-\ln2=\ln\frac62=\ln3$.
 
-!! no gap inside the interval. | $\int_{-1}^1\frac{1}{x^2}\,dx$ can **not** be found like this. $\frac{1}{x^2}$ is not defined at 0 and shoots up there. The theorem needs a function without a gap. If you calculate anyway, you get $-2$, a negative “area” of a positive function.
+**With negative bounds:**
 
-@fig gap | The graph of 1/x² from −1 to 1. It shoots up at 0. The rule F(b) − F(a) is not allowed here.
+$$ \int_{-3}^{-1}\frac{9+x^2}{x^2}\,dx=\int_{-3}^{-1}\left(9x^{-2}+1\right)dx=\left[-\frac9x+x\right]_{-3}^{-1}
+
+Top: $-\frac{9}{-1}+(-1)=9-1=8$. Bottom: $-\frac{9}{-3}+(-3)=3-3=0$. Result: 8.
+
+Here the interval goes from $-3$ to $-1$ and doesn't touch 0. So the theorem may be used.
 
 ?? $\int_1^3\frac{12}{x^3}\,dx$?
 => $\left[-\frac{6}{x^2}\right]_1^3=-\frac69+6=\frac{16}{3}$.
 
-## Step 3. Roots
+## Step 5. First look: is there a gap?
+
+!! no gap inside the interval. | $\int_{-1}^1\frac{1}{x^2}\,dx$ can **not** be found like this. $\frac{1}{x^2}$ is not defined at 0 and shoots up there. The theorem needs a function without a gap. If you calculate anyway, you get $-2$, a negative “area” of a positive function.
+
+@fig gap | The graph of 1/x² from −1 to 1. It shoots up at 0. The rule F(b) − F(a) is not allowed here.
+
+How do you find a gap? Look at the function **before** you integrate:
+
+| In the function | Forbidden | Look if this lies between the bounds |
+| --- | --- | --- |
+| $\frac1x$, $\frac{1}{x^2}$, $\frac{1}{x^3}$ | $x=0$ | 0 |
+| $\frac{1}{x-4}$ | $x=4$ | 4 |
+| $\sec^2x$ | $\cos x=0$ | $\frac\pi2\approx1.57$, $-\frac\pi2$, … |
+| $\ln x$, $\sqrt x$ | $x\le0$, $x<0$ | everything left of 0 |
+
+(What to do with such integrals is the topic of lesson 6.16.)
+
+?? May you use the theorem for $\int_0^{\pi}\sec^2x\,dx$?
+=> No. At $\frac\pi2$, in the middle, the cosine is 0. The formula would give $\tan\pi-\tan0=0$ for a function that is always positive. That can't be right.
+
+## Step 6. Roots
 
 $$ \int_1^96\sqrt x\,dx=\int_1^96x^{1/2}\,dx=\left[4x^{3/2}\right]_1^9=4\cdot27-4\cdot1=104
 
@@ -70,7 +145,22 @@ $6\cdot\frac23=4$. And $9^{3/2}=\left(\sqrt9\right)^3=27$.
 ?? $\int_0^8\sqrt[3]x\,dx$?
 => $\left[\frac34x^{4/3}\right]_0^8=\frac34\cdot16=12$.
 
-## Step 4. Sine and cosine
+**Below zero.** A cube root exists for negative numbers too: $\sqrt[3]{-8}=-2$. So this works:
+
+$$ \int_{-8}^{27}8\sqrt[3]x\,dx=\left[6x^{4/3}\right]_{-8}^{27}=6\cdot81-6\cdot16=390
+
+$8:\frac43=8\cdot\frac34=6$. And $(-8)^{4/3}=\left(\sqrt[3]{-8}\right)^4=(-2)^4=16$. **First the root, then the power,** then the numbers stay small.
+
+**A root below the line.** Divide each term by $x^{1/2}$:
+
+$$ \int_1^{16}\frac{x+2}{\sqrt x}\,dx=\int_1^{16}\left(x^{1/2}+2x^{-1/2}\right)dx=\left[\frac23x^{3/2}+4x^{1/2}\right]_1^{16}
+
+Top: $\frac23\cdot64+16=\frac{128}{3}+16$. Bottom: $\frac23+4$. Result: $\frac{126}{3}+12=42+12=54$. Subtract fractions with the same denominator first.
+
+?? What is $16^{3/4}$?
+=> $\left(\sqrt[4]{16}\right)^3=2^3=8$.
+
+## Step 7. Sine and cosine
 
 $$ \int_0^{\pi}3\sin x\,dx=\left[-3\cos x\right]_0^{\pi}=-3\cdot(-1)-\left(-3\cdot1\right)=3+3=6
 
@@ -85,7 +175,36 @@ The bounds are angles in **radians**: $\pi\approx3.14$ is a half turn. $\cos\pi=
 ?? $\int_0^{\pi/2}5\cos x\,dx$?
 => $\left[5\sin x\right]_0^{\pi/2}=5-0=5$.
 
-## Step 5. $e^x$ and the logarithm
+## Step 8. Bounds beyond one full turn
+
+Bounds such as $\frac{9\pi}{2}$ look scary. But a full turn, $2\pi$, brings you back to the same point of the unit circle. So take full turns away until you know the angle.
+
+$$ \int_{4\pi}^{9\pi/2}6\cos x\,dx=\left[6\sin x\right]_{4\pi}^{9\pi/2}=6\sin\frac{9\pi}{2}-6\sin4\pi
+
+- $\frac{9\pi}{2}=4.5\pi=4\pi+\frac\pi2$. Two full turns and a quarter. $\sin\frac{9\pi}{2}=\sin\frac\pi2=1$.
+- $4\pi$ is two full turns. $\sin4\pi=\sin0=0$.
+- Result: $6\cdot1-6\cdot0=6$.
+
+@fig turns | A unit circle with a spiral that makes two full turns and then a quarter turn, ending at the top (0, 1).
+
+@anim uc6l12_turn | **Watch it move: two full turns and a quarter.** | A ray turns from the positive x axis through 2π, 4π and 9π/2. Sine and cosine are read off at each stop
+
+In {turns} the ray starts, as always, on the positive $x$ axis and turns counterclockwise. It ends at the top, at $(0,1)$. The sine is the height, so 1.
+
+**A table for quarter turns.** It is enough for most of the bounds in the exercises:
+
+| Rest after full turns | 0 | $\frac\pi2$ | $\pi$ | $\frac{3\pi}{2}$ |
+| --- | --- | --- | --- | --- |
+| point of the circle | right | top | left | bottom |
+| $\cos$ (the $x$) | 1 | 0 | $-1$ | 0 |
+| $\sin$ (the $y$) | 0 | 1 | 0 | $-1$ |
+
+**Second example:** $\int_{5\pi/2}^{5\pi}4\sin x\,dx=\left[-4\cos x\right]_{5\pi/2}^{5\pi}$. $5\pi=4\pi+\pi$: left, $\cos=-1$. $\frac{5\pi}{2}=2\pi+\frac\pi2$: top, $\cos=0$. So $-4\cdot(-1)-(-4\cdot0)=4$.
+
+?? What is $\cos\frac{11\pi}{2}$?
+=> $5.5\pi=4\pi+1.5\pi$. The rest is $\frac{3\pi}{2}$: bottom. The $x$ is 0.
+
+## Step 9. $e^x$ and the logarithm
 
 $$ \int_0^{\ln4}3e^x\,dx=\left[3e^x\right]_0^{\ln4}=3\cdot4-3\cdot1=9
 
@@ -96,7 +215,31 @@ $$ \int_1^{e^2}\frac5x\,dx=\left[5\ln\lvert x\rvert\right]_1^{e^2}=5\cdot2-5\cdo
 ?? $\int_2^72e^x\,dx$?
 => $2e^7-2e^2$. You may leave it like this.
 
-## Step 6. Functions in pieces
+**Leave the exact form.** $2e^7-2e^2$ is about 2178, but an exercise wants the exact form. You can't combine it: $e^7-e^2$ is not $e^5$. Only when *dividing*, exponents are subtracted.
+
+With logarithms it is the other way around. **There** a difference can be combined: $\ln b-\ln a=\ln\frac ba$.
+
+| Allowed | Not allowed |
+| --- | --- |
+| $\ln15-\ln3=\ln5$ | $\ln15-\ln3=\ln12$ |
+| $2\ln4=\ln16$ | $\frac{\ln15}{\ln3}=\ln5$ |
+| $\frac{e^7}{e^2}=e^5$ | $e^7-e^2=e^5$ |
+
+## Step 10. A fraction with a logarithm in it
+
+$$ \int_1^3\frac{x^2+4}{x^3}\,dx=\int_1^3\left(\frac1x+4x^{-3}\right)dx=\left[\ln\lvert x\rvert-\frac{2}{x^2}\right]_1^3
+
+- $\frac{x^2}{x^3}=\frac1x$. This is the term that the power rule can't do.
+- $4x^{-3}$: the exponent goes up to $-2$, and $4:(-2)=-2$.
+- Top: $\ln3-\frac29$. Bottom: $\ln1-2=-2$.
+- Result: $\ln3-\frac29+2=\ln3+\frac{16}{9}\approx2.88$.
+
+Collect the numbers and the logarithms separately. And distribute the minus over the **whole** lower bracket.
+
+?? The bracket is $\left[\ln\lvert x\rvert-\frac4x\right]_2^8$. What comes out?
+=> $\left(\ln8-\frac12\right)-(\ln2-2)=\ln4+\frac32$.
+
+## Step 11. Functions in pieces
 
 $$ f(x)=\begin{cases}x^2&x<3\\12-x&x\ge3\end{cases}\qquad\int_0^6f(x)\,dx=\,?
 
@@ -114,7 +257,31 @@ $$ \int_0^3x^2\,dx+\int_3^6(12-x)\,dx=9+\left[12x-\frac{x^2}{2}\right]_3^6=9+(54
 ?? $f(x)=2$ for $x<1$ and $f(x)=2x$ for $x\ge1$. Find $\int_{-1}^3f(x)\,dx$.
 => $2\cdot2+\left[x^2\right]_1^3=4+8=12$.
 
-## Step 7. Absolute value
+## Step 12. Jumps, three pieces, and pieces with waves or logarithms
+
+**The graph may jump.** The integral doesn't mind, as long as each piece is nice on its own.
+
+$$ g(x)=\begin{cases}2&x<1\\-1&1\le x<3\\x-3&x\ge3\end{cases}\qquad\int_{-1}^5g(x)\,dx=4+(-2)+2=4
+
+@fig jump | A graph in three pieces from −1 to 5: height 2 up to 1, height −1 from 1 to 3, then a rising line from 0 to 2. The areas 4, −2 and 2.
+
+In {jump}: a rectangle ($2\cdot2$), a rectangle below the axis ($2\cdot(-1)$) and a triangle ($\frac12\cdot2\cdot2$). Three pieces, two cuts.
+
+**A wave with a factor inside.** $f(x)=4-x^2$ for $x<2$ and $f(x)=\sin(\pi x)$ for $x\ge2$. Find $\int_0^3f(x)\,dx$.
+
+- First piece: $\int_0^2(4-x^2)\,dx=\left[4x-\frac{x^3}{3}\right]_0^2=8-\frac83=\frac{16}{3}$.
+- Second piece: guess, differentiate, repair. $\frac{d}{dx}\cos(\pi x)=-\pi\sin(\pi x)$. So $F(x)=-\frac1\pi\cos(\pi x)$. (Lesson 6.13 makes this a method.)
+- $\left[-\frac1\pi\cos(\pi x)\right]_2^3=-\frac1\pi\cos(3\pi)+\frac1\pi\cos(2\pi)=\frac1\pi+\frac1\pi=\frac2\pi$.
+- Together: $\frac{16}{3}+\frac2\pi\approx5.97$.
+
+**A piece with $\frac1x$.** $h(x)=x$ for $x\le2$, $h(x)=\frac4x$ for $x>2$. $\int_0^6h(x)\,dx=\left[\frac{x^2}{2}\right]_0^2+\left[4\ln x\right]_2^6=2+4\ln3$. The $\frac1x$ has a gap at 0. But this formula is only used from 2 on, so there is no problem.
+
+!! Put the bounds into the right formula. | From 2 to 6 the function is $\frac4x$. So **both** numbers, 6 and 2, go into $4\ln x$. The first piece is never mixed in.
+
+?? With $g$ from above: $\int_2^5g(x)\,dx$?
+=> The cut is at 3: $1\cdot(-1)+2=1$. The first piece isn't needed.
+
+## Step 13. Absolute value
 
 $$ \int_0^5\lvert2x-6\rvert\,dx
 
@@ -136,13 +303,111 @@ $$ \int_0^3(6-2x)\,dx+\int_3^5(2x-6)\,dx=9+4=13
 ?? $\int_0^4\lvert x-1\rvert\,dx$?
 => Triangles: $\frac12+\frac92=5$.
 
-## Step 8. The practice sets
+## Step 14. Which side gets the minus?
+
+It is not always the left side. Take $\int_{-2}^4\lvert4-2x\rvert\,dx$. The inside is 0 at $x=2$.
+
+Test a number on each side: at $x=0$ the inside is $4$, positive. At $x=3$ it is $-2$, negative. So this time the **right** side is folded:
+
+$$ \int_{-2}^2(4-2x)\,dx+\int_2^4(2x-4)\,dx=\left[4x-x^2\right]_{-2}^2+\left[x^2-4x\right]_2^4=16+4=20
+
+The minus goes to **every** term: $-(4-2x)=-4+2x$.
+
+**A curve inside.** $\int_0^4\lvert x^2-2x\rvert\,dx$. $x^2-2x=x(x-2)$ is 0 at 0 and at 2. Between them it is negative (at 1: $1-2=-1$).
+
+$$ \int_0^2(2x-x^2)\,dx+\int_2^4(x^2-2x)\,dx=\frac43+\frac{20}{3}=8
+
+@fig fold | The graph of |x² − 2x| from 0 to 4: a small hill from 0 to 2 with the area 4/3, then a rising curve with the area 20/3. The original part below the axis is dashed.
+
+The dashed curve in {fold} is the part before folding.
+
+**The recipe:** 1. Where is the inside 0? 2. Test the sign in each part. 3. Where it is negative, turn all signs around. 4. Integrate each part and add.
+
+?? $\int_0^{2\pi}\lvert\sin x\rvert\,dx$?
+=> Two arches, both upward now: $2+2=4$. Without the bars it would be 0.
+
+## Step 15. Check with an estimate and with small numbers
+
+**Between the lowest and the highest.** $\int_1^96\sqrt x\,dx$: the width is 8, the heights go from 6 to 18. So the result lies between $48$ and $144$. We found 104. Fine.
+
+**Two rectangles.** For $\int_1^3(6x^2-4x)\,dx$ take the heights in the middle of 1 to 2 and of 2 to 3: $f(1.5)=7.5$ and $f(2.5)=27.5$. Together 35, each 1 wide. The exact 36 fits well.
+
+**The sign.** Is the graph above the axis and are the bounds in the usual order? Then the result must be positive. A negative one means: a sign got lost, or there is a gap.
+
+?? Someone finds $\int_0^{\ln4}3e^x\,dx=12$. The curve runs from 3 to 12, and the width is about 1.39. Possible?
+=> It lies between 4.2 and 16.6, so the estimate alone doesn't catch it. With the middle: $f(0.69)\approx6$, and $6\cdot1.39\approx8.3$. The exact 9 is close, 12 is too much. The lower bound was forgotten.
+
+## Step 16. A dose, a probability, and a neuron
+
+**Area under the curve.** A drip raises the concentration evenly from 0 to 8 mg/l in 2 hours, holds it until hour 5, and then it falls evenly to 0 at hour 9.
+
+$$ C(t)=\begin{cases}4t&0\le t<2\\8&2\le t<5\\18-2t&5\le t\le9\end{cases}
+
+@fig dose | The concentration: a line up to 8 at hour 2, flat until hour 5, a line down to 0 at hour 9. The three areas 8, 24 and 16.
+
+@anim uc6l12_dose | **Watch it move: the total exposure.** | The edge runs over the hours 0 to 9. The sum climbs to 8, then to 32, then to 48
+
+$\left[2t^2\right]_0^2+\left[8t\right]_2^5+\left[18t-t^2\right]_5^9=8+24+(81-65)=48$ milligrams per liter times hours. This number, the AUC in {dose}, is what drug studies compare. With measured values, people connect the points by straight lines, exactly this kind of function in pieces.
+
+**A probability.** A random number $X$ has the density $f(x)=x$ from 0 to 1 and $f(x)=2-x$ from 1 to 2. (That is the sum of two random numbers between 0 and 1.) The probability of landing between 0.5 and 1.5 is the area there:
+
+$$ \int_{0.5}^1x\,dx+\int_1^{1.5}(2-x)\,dx=0.375+0.375=0.75
+
+**A neuron.** The activation function $\text{ReLU}(x)$ is 0 for $x<0$ and $x$ for $x\ge0$. If the input is spread evenly over $[-3,3]$, the average output is $\frac16\int_{-3}^3\text{ReLU}(x)\,dx=\frac16\cdot\left(0+\frac92\right)=0.75$. One cut, one triangle.
+
+?? In the dose example: which share of the exposure comes after hour 5?
+=> $\frac{16}{48}=\frac13$.
+
+## Step 17. Five problems from start to finish
+
+**17a.** $\int_1^4\frac{x^2+2\sqrt x}{x}\,dx$.
+
+Divide: $x+2x^{-1/2}$. Integrate: $\left[\frac{x^2}{2}+4\sqrt x\right]_1^4$. Top $8+8=16$, bottom $4.5$. Result 11.5.
+
+**17b.** $\int_{\pi/2}^{3\pi/2}(2-\cos x)\,dx$.
+
+$\left[2x-\sin x\right]_{\pi/2}^{3\pi/2}$. Top: $3\pi-(-1)=3\pi+1$. Bottom: $\pi-1$. Result: $2\pi+2\approx8.28$. Here $\pi$ appears in two roles: as an angle in the sine and as a plain number in $2x$.
+
+**17c.** $\int_0^3\lvert x^2-4\rvert\,dx$.
+
+Zero at 2 ($-2$ lies outside). At 0 the inside is $-4$, so fold the left part: $\left[4x-\frac{x^3}{3}\right]_0^2=\frac{16}{3}$. Right part: $\left[\frac{x^3}{3}-4x\right]_2^3=(9-12)-\left(\frac83-8\right)=\frac73$. Sum: $\frac{23}{3}\approx7.67$.
+
+**17d.** For which $k>1$ is $\int_1^k\frac6x\,dx=12$?
+
+$6\ln k-6\ln1=12$, so $\ln k=2$ and $k=e^2\approx7.39$.
+
+**17e.** $f(x)=2e^x$ for $x\le0$ and $f(x)=2\cos x$ for $x>0$. Find $\int_{-\ln2}^{\pi/2}f(x)\,dx$.
+
+Cut at 0. $\left[2e^x\right]_{-\ln2}^0=2-2\cdot\frac12=1$. $\left[2\sin x\right]_0^{\pi/2}=2$. Together 3. ($e^{-\ln2}=\frac{1}{e^{\ln2}}=\frac12$.)
+
+?? In 17c, what would come out without the bars?
+=> $-\frac{16}{3}+\frac73=-3$.
+
+## Step 18. The practice sets
 
 1. **Definite integrals: reverse power rule:** Steps 1 and 2.
 2. **Definite integrals: common functions:** fractions, roots, sine, $e^x$, logarithm. “None of the above” is sometimes right. Calculate first, look at the answers later.
 3. **Definite integrals of piecewise functions:** Steps 6 and 7.
 
-**Check with an estimate:** width times a typical height. In Step 1: 2 wide, heights from 2 to 42, in the middle 16. $2\cdot16=32$. The answer 36 is possible. 360 would not be.
+**Nine problems like the ones you will meet.** Cover the answers.
+
+**18a.** $\int_{-2}^69\,dx$. ***Answer:*** $9\cdot8=72$.
+
+**18b.** $\int_2^6(4x-3)\,dx$. ***Answer:*** $\left[2x^2-3x\right]_2^6=54-2=52$.
+
+**18c.** $\int_{-1}^2\left(8x^3-6x^2+6x\right)dx$. ***Answer:*** $\left[2x^4-2x^3+3x^2\right]_{-1}^2=28-7=21$.
+
+**18d.** $\int_2^520x^{-2}\,dx$. ***Answer:*** $\left[-\frac{20}{x}\right]_2^5=-4+10=6$.
+
+**18e.** $\int_{2\pi}^{3\pi}5\sin x\,dx$. ***Answer:*** $-5\cos(3\pi)+5\cos(2\pi)=5+5=10$.
+
+**18f.** $\int_3^84e^x\,dx$: A $4e^8-4e^3$, B $\frac{e^8}{2}-e^3$, C $32e^8-12e^3$, D none of these. ***Answer:*** A.
+
+**18g.** $\int_2^6\frac{x-3}{x^2}\,dx$: A $\ln3+1$, B $\ln4-1$, C $\ln3-1$, D none of these. ***Answer:*** C. $\left[\ln\lvert x\rvert+\frac3x\right]_2^6=\ln6+\frac12-\ln2-\frac32$.
+
+**18h.** $f(x)=-2x$ for $x\le0$ and $3\sqrt x$ for $x>0$. $\int_{-3}^4f(x)\,dx$. ***Answer:*** $\left[-x^2\right]_{-3}^0+\left[2x^{3/2}\right]_0^4=9+16=25$.
+
+**18i.** $\int_{-1}^4\lvert x-2\rvert\,dx$. ***Answer:*** Triangles: $\frac92+2=6.5$.
 
 ## Summary
 
@@ -155,6 +420,13 @@ $$ \int_0^3(6-2x)\,dx+\int_3^5(2x-6)\,dx=9+4=13
 | $\frac1x$ | $\ln b-\ln a=\ln\frac ba$ |
 | pieces | cut where the formula changes |
 | $\lvert\ldots\rvert$ | cut where the inside is 0 |
+
+- Before you start: is there a gap between the bounds? Is there a cut?
+- Top minus bottom, in the order in which they are written. Parentheses around every negative number.
+- Angles beyond $2\pi$: take away full turns, then right, top, left, bottom.
+- $\ln b-\ln a$ can be combined, $e^b-e^a$ can't.
+- For an absolute value: find the zeros, test the sign of each part, fold where it is negative.
+- At the end, compare with width times a typical height.
 
 ## Check yourself
 
@@ -188,25 +460,39 @@ $$ \int_0^3(6-2x)\,dx+\int_3^5(2x-6)\,dx=9+4=13
 10. $\int_1^4\frac{x-2}{x}\,dx$
 => $\left[x-2\ln\lvert x\rvert\right]_1^4=4-2\ln4-1=3-2\ln4$
 
-11. $f(x)=-x$ for $x\le0$, $f(x)=6x^2$ for $x>0$. Find $\int_{-4}^1f(x)\,dx$.
+11. $\int_{6\pi}^{13\pi/2}8\cos x\,dx$
+=> $8\sin\frac{13\pi}{2}-8\sin6\pi=8\cdot1-0=8$. $\frac{13\pi}{2}=6\pi+\frac\pi2$.
+
+12. $\int_4^{-2}3x^2\,dx$
+=> $\left[x^3\right]_4^{-2}=-8-64=-72$. You walk from right to left.
+
+13. $f(x)=-x$ for $x\le0$, $f(x)=6x^2$ for $x>0$. Find $\int_{-4}^1f(x)\,dx$.
 => $8+2=10$
 
-12. $\int_{-1}^3\lvert x\rvert\,dx$
+14. $\int_{-1}^3\lvert x\rvert\,dx$
 => $\frac12+\frac92=5$
 
-13. A concentration is 6 mg/l for the first 2 hours and then $\frac{24}{t^2}$ mg/l until hour 6. Find the area under the curve from 0 to 6.
+15. $\int_0^3\lvert6-4x\rvert\,dx$
+=> Zero at 1.5. Triangles: $\frac12\cdot1.5\cdot6=4.5$ twice, so 9.
+
+16. A concentration is 6 mg/l for the first 2 hours and then $\frac{24}{t^2}$ mg/l until hour 6. Find the area under the curve from 0 to 6.
 => $12+\left[-\frac{24}{t}\right]_2^6=12+(-4+12)=20$ (mg/l times hours).
 
-14. In machine learning the function “ReLU” is 0 for $x<0$ and $x$ for $x\ge0$. Find $\int_{-5}^4\text{ReLU}(x)\,dx$.
+17. In machine learning the function “ReLU” is 0 for $x<0$ and $x$ for $x\ge0$. Find $\int_{-5}^4\text{ReLU}(x)\,dx$.
 => $0+\frac12\cdot4\cdot4=8$.
 
-15. Where do you have to cut? Choose all. $\int_0^6\lvert x^2-6x+8\rvert\,dx$: (a) at 0 (b) at 2 (c) at 3 (d) at 4 (e) nowhere
+18. Where do you have to cut? Choose all. $\int_0^6\lvert x^2-6x+8\rvert\,dx$: (a) at 0 (b) at 2 (c) at 3 (d) at 4 (e) nowhere
 => (b) and (d). $x^2-6x+8=(x-2)(x-4)$ is 0 there.
 
-16. Find the mistake. “$\int_0^{\pi}\sin x\,dx=\left[-\cos x\right]_0^{\pi}=1-1=0$.”
+19. Find the mistake. “$\int_0^{\pi}\sin x\,dx=\left[-\cos x\right]_0^{\pi}=1-1=0$.”
 => $-\cos0=-1$. So $1-(-1)=2$.
 
-17. **Mixed review (unit 6, lesson 11).** $\int\left(\csc^2x+\frac2x\right)dx$
+20. Find the mistake. “$\int_{-2}^2\frac{1}{x^2}\,dx=\left[-\frac1x\right]_{-2}^2=-\frac12-\frac12=-1$.”
+=> The calculation is right, but the theorem isn't allowed: at 0, between the bounds, the function has a gap. A positive function can't have a negative area.
+
+21. **Mixed review (unit 6, lesson 11).** $\int\left(\csc^2x+\frac2x\right)dx$
 => $-\cot x+2\ln\lvert x\rvert+C$
 
 **Ready for the practice sets?** The exercises are **Definite integrals: reverse power rule**, **Definite integrals: common functions** and **Definite integrals of piecewise functions**. If questions 1, 6, 9 and 11 went well, go ahead.
+
+**Next: lesson 6.13.** What to do if there is something more inside: $\int\cos(\pi x)\,dx$ or $\int2x\,e^{x^2}\,dx$. The chain rule backwards.

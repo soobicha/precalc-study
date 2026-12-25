@@ -1,13 +1,17 @@
 Calculus 1, unit 6, lesson 2 from scratch: approximating areas with rectangles and trapezoids
 For lines you can find areas with triangles. But what about a curve? There is no simple formula. So you cover the region with rectangles and add them up. That is not exact, but you can make it as good as you like.
 
+For regions with straight edges you can use triangles. But what about a curve? There is no simple formula. So you cover the region with rectangles and add them up. That is not exact, but you can make it as good as you like. This is the longest lesson of the unit: seven videos, three articles and three practice sets. You learn four ways to do it (left, right, middle, trapezoids), from a formula, a table and a graph, and how to say whether your result is too large or too small.
+
 The one idea behind the whole lesson: **cut the interval into pieces, put a simple shape on each piece, and add the areas.**
 
 **Where you will use this.** Measured data are always like this: a value every hour, every week. With a table of numbers you can only add up rectangles or trapezoids. Computers do it as well.
 
 @fig idea | A rising curve over the interval 0 to 4, covered by four rectangles. Little gaps remain between the rectangles and the curve.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+The gray part you still see in {idea} above the rectangles is the area you “give up”. The orange rectangles are easy to calculate: width times height, four times. The art is to choose them so that you give up little, and to know how much it is.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) The interval from 1 to 10 is cut into 3 equal pieces. How wide is each?
 
@@ -17,11 +21,14 @@ The one idea behind the whole lesson: **cut the interval into pieces, put a simp
 
 (d) A graph rises. Is its value at the left end of an interval larger or smaller than at the right end?
 
-=> All four answers, with the place to look if one was hard:
+(e) What is $2^{-1}$? And $2^0$?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $\frac{10-1}{3}=3$.
 => (b) $4.5+1=5.5$.
 => (c) $2\cdot\frac{3+5}{2}=8$. See lesson 6.1.
 => (d) Smaller.
+=> (e) $\frac12$ and 1. A negative exponent means “one divided by”.
 
 ## Step 1. Four rectangles
 
@@ -37,6 +44,12 @@ Find the area under $f(x)=\frac{x^2}{2}+1$ from 0 to 4, approximately, with 4 re
 | 1 to 2 | 1 | $f(1)=1.5$ | 1.5 |
 | 2 to 3 | 2 | $f(2)=3$ | 3 |
 | 3 to 4 | 3 | $f(3)=5.5$ | 5.5 |
+
+All four rectangles have the same width. So you can factor it out and add only the heights:
+
+$$ L_4=\Delta x\cdot\left(f(0)+f(1)+f(2)+f(3)\right)=1\cdot(1+1.5+3+5.5)=11
+
+The $L$ stands for “left”, the 4 for the number of rectangles.
 
 Sum: $L_4=11$. The exact area (you will be able to find it in lesson 6.12) is about 14.67. So 11 is too small.
 
@@ -57,14 +70,67 @@ So the true area lies between 11 and 19.
 
 !! which corner touches? | Left sum: the **left** upper corner of each rectangle lies on the curve. Right sum: the right one. You see it in the picture at once.
 
-@anim uc6l2_kinds | **Watch it move: four ways to choose the height.** | The four pieces with rectangles from the left ends (11), the right ends (19), the middle (14.5) and then with trapezoids (15)
+**The order of the work is always the same.** It pays to write it down in full.
+
+1. **Width.** $\Delta x=\frac{\text{end}-\text{start}}{\text{number of pieces}}$.
+2. **List of ends.** Start, then add $\Delta x$ again and again, until you reach the end. With 4 pieces the list has 5 numbers.
+3. **Cross one out.** For a left sum cross out the last number, for a right sum the first one.
+4. **Heights.** Put the remaining numbers into $f$.
+5. **Add** the heights and multiply by $\Delta x$.
+
+@anim uc6l2_kinds | **Watch it move: four ways to choose the height.** The left and right ends come first. The other two follow in Steps 9 and 10. | The four pieces with rectangles from the left ends (11), the right ends (19), the middle (14.5) and then with trapezoids (15)
 
 ?? The interval is 2 to 14 with 4 equal pieces. At which $x$ do you measure for a left sum?
 => $\Delta x=3$: at 2, 5, 8 and 11.
 
-## Step 3. From a table, also with unequal widths
+## Step 3. Formulas that need care
 
-You don't need a formula. Here $f$ is known at four places:
+**Negative $x$-values.** Take $f(x)=3\cdot2^x$ from $-2$ to 2 with 4 equal pieces. $\Delta x=\frac{2-(-2)}{4}=1$. Watch the double minus: the width is 4 in total, not 0.
+
+| $x$ | $-2$ | $-1$ | 0 | 1 | 2 |
+| --- | --- | --- | --- | --- | --- |
+| $2^x$ | $\frac14$ | $\frac12$ | 1 | 2 | 4 |
+| $f(x)=3\cdot2^x$ | 0.75 | 1.5 | 3 | 6 | 12 |
+
+- Left (without the last): $1\cdot(0.75+1.5+3+6)=11.25$.
+- Right (without the first): $1\cdot(1.5+3+6+12)=22.5$.
+
+**A width that isn't 1.** Take $f(x)=x^2+x$ from 0 to 6 with 3 equal pieces. $\Delta x=2$, ends 0, 2, 4, 6. Right sum: $2\cdot(6+20+42)=2\cdot68=136$. If you forget the 2, you get only half.
+
+**An end where the function doesn't exist.** Take $f(x)=\frac6x$ from 0 to 2 with 4 equal pieces. $\Delta x=0.5$, ends 0, 0.5, 1, 1.5, 2. A left sum would need $f(0)=\frac60$. Impossible. But the right sum works:
+
+$$ R_4=0.5\cdot(12+6+4+3)=12.5
+
+(The curve shoots up at 0. The true area there isn't even finite. The exercises only ask for the sum.)
+
+!! Don't use the number of ends as the number of pieces. | From $-2$ to 2 there are 5 whole numbers but 4 pieces. A fence with 5 posts has 4 sections.
+
+?? $f(x)=\frac{12}{x}$ from 2 to 8 with 3 equal pieces. Write the list of ends and the heights for a right sum.
+=> $\Delta x=2$. Ends 2, 4, 6, 8. Right: 4, 6, 8 with the heights 3, 2 and 1.5. The sum is $2\cdot6.5=13$.
+
+## Step 4. From a table
+
+You don't need a formula. Often there are only measured values:
+
+| $x$ | 2 | 6 | 10 | 14 |
+| --- | --- | --- | --- | --- |
+| $f(x)$ | 5 | 9 | 4 | 7 |
+
+Three equal pieces from 2 to 14. $\Delta x=\frac{12}{3}=4$, and the table fits: the $x$-values go up by 4.
+
+- Right sum: $4\cdot(9+4+7)=4\cdot20=80$.
+- Left sum: $4\cdot(5+9+4)=4\cdot18=72$.
+
+**What you know, and what you don't.** You know the graph only at four points. Between them it could run smoothly, or it could swing wildly. So you can calculate the sum exactly, but you can't say how close it is to the true area. For that you need more information, for example “$f$ is increasing” (Step 7).
+
+A small sketch helps, even when nobody asks for it. Mark the four points, draw the borders of the pieces, and let each rectangle go up to its right (or left) point. Then you see at once if you have used a wrong height.
+
+?? The same table. Why does the right sum not use 5, and the left sum not use 7?
+=> 5 is the height at $x=2$, which is no right end. 7 is the height at $x=14$, which is no left end.
+
+## Step 5. Unequal widths
+
+The pieces don't have to be equally wide. In real data they often aren't.
 
 | $x$ | 0 | 2 | 5 | 6 |
 | --- | --- | --- | --- | --- |
@@ -77,12 +143,35 @@ Three pieces with the widths 2, 3 and 1. **Each piece has its own width.**
 - **Left sum:** $2\cdot4+3\cdot7+1\cdot3=8+21+3=32$.
 - **Right sum:** $2\cdot7+3\cdot3+1\cdot8=14+9+8=31$.
 
+@anim uc6l2_table | **Watch it move: each piece has its own width.** | The four points of the table appear. Then the rectangles of the right sum are drawn one by one with the widths 2, 3 and 1, and the total grows from 14 to 23 to 31
+
 !! look at the top row first. | Subtract neighbors: $2-0$, $5-2$, $6-5$. Write the widths **between** the columns. If they are all equal, you may factor the width out. If not, you may not.
 
 ?? Table: $x$: 1, 4, 6, 10 and $g(x)$: 2, 5, 3, 1. Find the left sum with 3 pieces.
 => $3\cdot2+2\cdot5+4\cdot3=6+10+12=28$.
 
-## Step 4. Too large or too small?
+## Step 6. From a graph
+
+If only a graph is given, you read the heights off the grid.
+
+@fig graph | A curve on a grid through the points (1, 2), (3, 5), (5, 6) and (7, 3), with the three rectangles of a right sum of width 2 and heights 5, 6 and 3.
+
+**Example.** Find the right sum for {graph} from 1 to 7 with 3 equal pieces.
+
+1. $\Delta x=\frac{7-1}{3}=2$. Ends: 1, 3, 5, 7.
+2. Right ends: 3, 5, 7. Go up from each to the curve and read: 5, 6, 3.
+3. $R_3=2\cdot(5+6+3)=28$.
+
+The left sum: heights at 1, 3 and 5 are 2, 5 and 6. $L_3=2\cdot13=26$.
+
+**When you only have a picture with rectangles,** look at the corners. If the left upper corners are on the curve, it is a left sum. Count the rectangles to get the number of pieces. If they all have the same width, the subdivision is called **uniform**, otherwise **nonuniform**.
+
+!! Read the height at the corner, not in the middle of the rectangle. | The curve passes through the rectangle. Only one point of it counts: the one above the chosen end.
+
+?? In {graph}, what is the height of the middle rectangle in a *left* sum?
+=> The piece from 3 to 5 has the left end 3. The height is 5.
+
+## Step 7. Too large or too small?
 
 @fig over | Four small pictures. Rising curve: left sum below, right sum above. Falling curve: left sum above, right sum below.
 
@@ -91,16 +180,39 @@ Three pieces with the widths 2, 3 and 1. **Each piece has its own width.**
 
 $$ \text{rising: }\;\text{left}<\text{exact}<\text{right}\qquad\text{falling: }\;\text{right}<\text{exact}<\text{left}
 
+**Why? One sentence is enough.** If $f$ falls, the value at the left end is the *largest* value in the whole piece. So the rectangle covers the region completely and has something extra. That is true for every piece, so it is true for the sum.
+
 In the practice set you put the three into order. You need no numbers. You only need to know whether $f$ rises or falls.
 
-If $f$ rises and falls inside the interval, you can't tell in general.
+| $f$ is | left sum | right sum |
+| --- | --- | --- |
+| increasing | too small (underestimate) | too large (overestimate) |
+| decreasing | too large (overestimate) | too small (underestimate) |
+
+**It doesn't depend on** the number of pieces, on equal widths, or on where the interval lies. “$f$ is continuous and decreasing between $-8$ and $-3$” is enough: right sum, exact area, left sum. For a function that is level in places but never rises, it is the same. On a level part the rectangle fits exactly.
 
 !! draw one single rectangle. | Don't learn the two lines by heart. Draw a rising curve and one rectangle at the left end. You see that it is too small.
 
 ?? A decreasing function is given in a table. Order the left sum, the right sum and the exact area from least to greatest.
 => Right sum, exact area, left sum.
 
-## Step 5. Measure in the middle
+## Step 8. When the function rises and falls
+
+$f(x)=x(6-x)$ rises from 0 to 3 and falls from 3 to 6. The exact area is 36. Two pieces with the width 3:
+
+- Left: $3\cdot(f(0)+f(3))=3\cdot(0+9)=27$.
+- Right: $3\cdot(f(3)+f(6))=3\cdot(9+0)=27$.
+
+**Both are too small.** Now a valley: $g(x)=9-x(6-x)$, which goes from 9 down to 0 and back up to 9. The exact area is $54-36=18$. Left: $3\cdot(9+0)=27$. Right: 27. **Both are too large.**
+
+@fig hill | Left: a hill from 0 to 6 with two rectangles, both sums are 27 and too small. Right: a valley with two rectangles, both sums are 27 and too large.
+
+So for such a function the rule from Step 7 says nothing about the whole interval. In {hill} you see what is left of it: on the rising half the left sum is too small, on the falling half the right one. If you want a statement, cut the interval at the highest point and look at each half alone.
+
+?? A function rises on the whole interval except for a small dip in the middle. Can you be sure that the left sum is too small?
+=> No. In the dip it may be too large. Most likely the sum is too small, but “most likely” isn't “sure”.
+
+## Step 9. Measure in the middle
 
 Left is too small, right too large. So measure in the **middle** of each piece:
 
@@ -112,29 +224,107 @@ The exact area is 14.67. Much better, with the same work!
 
 Why is it so good? On one side the rectangle sticks out over the curve, on the other side there is a gap. The two almost cancel.
 
+{midtrap} shows the four midpoints as red dots. The left part of each rectangle sticks out above the curve, the right part has a gap below it.
+
+**The list of midpoints.** Take the first left end and add **half** of $\Delta x$. Then go on with whole $\Delta x$. For 1 to 7 with 3 pieces: $\Delta x=2$, first midpoint $1+1=2$, then 4 and 6.
+
+!! Middle of the piece, not middle of the heights. | $f$(middle) and $\frac{f(\text{left})+f(\text{right})}{2}$ are two different numbers. For $x^2$ on the piece from 0 to 2 the first is $1^2=1$, the second is $\frac{0+4}{2}=2$. The second one belongs to the trapezoid.
+
 ?? $f(x)=x^2$ on the interval from 0 to 6 with 3 equal pieces. Where do you measure for a midpoint sum, and what is it?
 => $\Delta x=2$, at 1, 3 and 5. $2\cdot(1+9+25)=70$. (Exact: 72.)
 
-## Step 6. Trapezoids
+## Step 10. Trapezoids
 
 Take a slanted roof instead of a flat one: join the two points on the curve. Each piece is a trapezoid with the area “width times average height”.
 
 $$ T_4=1\cdot\frac{1+1.5}{2}+1\cdot\frac{1.5+3}{2}+1\cdot\frac{3+5.5}{2}+1\cdot\frac{5.5+9}{2}=15
 
-Each inner height appears twice, and the first and last only once. So for **equal** widths there is a shortcut:
+A trapezoid usually lies on its long side in geometry books. Here it stands on the axis: its two parallel sides are the *heights*, and its “height” is the width $\Delta x$. Turn your head by a quarter turn and it looks familiar.
+
+**Where does the shortcut come from?** Write each average with the 2 below and factor out $\frac{\Delta x}{2}$:
+
+$$ T_4=\frac{\Delta x}{2}\left(\,(f_0+f_1)+(f_1+f_2)+(f_2+f_3)+(f_3+f_4)\,\right)
+
+Each inner height appears twice, because it is the right side of one trapezoid and the left side of the next one. The first and the last appear only once.
 
 $$ T=\frac{\Delta x}{2}\left(f(x_0)+2f(x_1)+2f(x_2)+\dots+2f(x_{n-1})+f(x_n)\right)
+
+Here $x_0$ is the start, $x_n$ is the end. For our example: $\frac12(1+2\cdot1.5+2\cdot3+2\cdot5.5+9)=\frac12\cdot30=15$. The same.
 
 You don't have to learn it. Adding the trapezoids one by one is just as fast. Also: $T$ is the average of the left and the right sum, $\frac{11+19}{2}=15$.
 
 For the table of Step 3: $2\cdot\frac{4+7}{2}+3\cdot\frac{7+3}{2}+1\cdot\frac{3+8}{2}=11+15+5.5=31.5$.
 
-**Too large or too small?** Here the bend decides, not rising or falling. If the curve is concave up, the roofs lie above it: too large. Concave down: too small.
+!! The shortcut works only for equal widths. | For the table with the widths 2, 3 and 1 you have to add the trapezoids one by one.
 
 ?? Use trapezoids: $x$: 0, 4, 8 and $f(x)$: 3, 7, 5.
 => $4\cdot\frac{3+7}{2}+4\cdot\frac{7+5}{2}=20+24=44$.
 
-## Step 7. More pieces, better result
+## Step 11. Trapezoids for roots and logarithms
+
+**Example 1.** $f(x)=\sqrt x$ from 0 to 4 with 4 equal pieces. $\Delta x=1$, heights $0,\ 1,\ \sqrt2,\ \sqrt3,\ 2$.
+
+The first “trapezoid” has a side of length 0. It is a triangle. The formula doesn't mind: $\frac{0+1}{2}=\frac12$.
+
+$$ T_4=\frac12\left(0+2\cdot1+2\sqrt2+2\sqrt3+2\right)\approx\frac12\cdot10.293\approx5.146
+
+@fig roots | The curve y = √x from 0 to 4 with four trapezoids. The first one is a triangle. The roofs lie slightly below the curve.
+
+The exact area is $\frac{16}{3}\approx5.333$. The gaps in {roots} are so thin that you can hardly see them.
+
+**Example 2, without a calculator.** Some questions want an expression, not a number. $f(x)=4\ln x$ from 1 to 7 with 3 equal pieces. $\Delta x=2$, so $\frac{\Delta x}{2}=1$. Ends 1, 3, 5, 7.
+
+$$ T_3=1\cdot\left(4\ln1+2\cdot4\ln3+2\cdot4\ln5+4\ln7\right)=4\left(\ln1+2\ln3+2\ln5+\ln7\right)
+
+Then compare with the choices. They differ in two places: the number in front, and which terms have a 2. (Here $\ln1=0$, so the first term disappears. The value is about 29.45.)
+
+?? $f(x)=2\ln x$ from 3 to 9 with 4 equal pieces. What stands in front of the bracket $(\ln3+2\ln4.5+2\ln6+2\ln7.5+\ln9)$?
+=> $\Delta x=1.5$, half of it is $0.75$, times the 2 of the function: $1.5$, that is $\frac32$.
+
+## Step 12. Too large or too small, second part
+
+For trapezoids rising and falling don't matter. The **bend** decides.
+
+**Too large or too small?** Here the bend decides, not rising or falling. If the curve is concave up, the roofs lie above it: too large. Concave down: too small.
+
+In Step 11 the root and the logarithm are concave down, and the sums are too small: $5.146<5.333$. For $\frac{x^2}{2}+1$, concave up, the sum 15 is larger than $14.67$.
+
+For midpoints it is the other way around. Concave up: too small ($14.5<14.67$). Concave down: too large. Here is the whole picture for our curve, which rises and is concave up:
+
+$$ L_4=11\;<\;M_4=14.5\;<\;\text{exact }14.67\;<\;T_4=15\;<\;R_4=19
+
+| Sum | What decides | Too large when |
+| --- | --- | --- |
+| left | rising or falling | $f$ falls |
+| right | rising or falling | $f$ rises |
+| midpoint | bend | $f$ is concave down |
+| trapezoid | bend | $f$ is concave up |
+
+!! Two questions, two properties. | “Left or right?” Look at the *direction*. “Trapezoid?” Look at the *bend*. A question gives you both properties and you have to pick the right one.
+
+?? $f$ is decreasing and concave up. Is the trapezoidal sum too large or too small? And the left sum?
+=> Trapezoids: too large (concave up). Left sum: too large (decreasing).
+
+## Step 13. How large can the error be?
+
+Subtract the left sum from the right sum. Almost everything cancels:
+
+$$ R_4-L_4=\Delta x\cdot\left(f(4)-f(0)\right)=1\cdot(9-1)=8
+
+The values $f(1),f(2),f(3)$ are in both sums. Only the last and the first remain.
+
+@fig gap | Between the left and the right rectangles there are four small boxes. Pushed to the side, they form one column with the width 1 and the height 8.
+
+{gap} shows it as a picture. The boxes between the two sums can be pushed into one column. Its width is $\Delta x$, its height is the whole rise of the function.
+
+**What it is good for.** The exact area lies between $L$ and $R$, so your error is at most $\Delta x\cdot(f(b)-f(a))$. With 100 pieces $\Delta x=0.04$, and the error is at most $0.04\cdot8=0.32$. You know that *before* you calculate anything.
+
+@anim uc6l2_stack | **Watch it move: the error in one column.** | The four boxes between the left and the right sum slide to the left into one column of width 1 and height 8. With 8 pieces the column is only half as wide
+
+?? $f$ rises from 2 to 12 on an interval of length 5. How many equal pieces do you need so that $R-L$ is at most 1?
+=> $\Delta x\cdot10\le1$, so $\Delta x\le0.1$. That is 50 pieces.
+
+## Step 14. More pieces, better result
 
 | Pieces | Left | Right | Midpoint | Trapezoid |
 | --- | --- | --- | --- | --- |
@@ -147,6 +337,13 @@ All four columns run toward the same number, 14.6667. That is the plan for lesso
 
 @anim uc6l2_more | **Watch it move: more and more rectangles.** | The left sum with 4, 8, 16 and 40 rectangles. The gaps become smaller and the sum climbs from 11 to 14.27
 
+**Compare the columns.** When the number of pieces doubles, the error of left and right becomes about half as large: from $3.67$ to $1.92$ to $0.98$. The error of the midpoints becomes a *quarter*: from $0.167$ to $0.042$ to $0.010$. So midpoints and trapezoids are not only better, they also get better faster.
+
+?? With 16 pieces the left sum is off by about 1. How much is the midpoint sum off?
+=> $14.667-14.656\approx0.01$. A hundred times less, with the same work.
+
+## Step 15. Distance from a table of speeds
+
 **Distance from speeds.** A train's speed is measured every 10 seconds, in meters per second:
 
 | $t$ | 0 | 10 | 20 | 30 | 40 |
@@ -155,10 +352,77 @@ All four columns run toward the same number, 14.6667. That is the plan for lesso
 
 The area under the speed is the distance. Right sum: $10\cdot(8+14+18+20)=600$ meters. The train gets faster all the time, so this is too large. Left sum: $10\cdot(0+8+14+18)=400$ meters, too small. The truth is between.
 
+**Why is the area a distance?** Look at one rectangle: $8$ meters per second times $10$ seconds is 80 meters. The rectangle pretends that the train goes 8 meters per second during the whole 10 seconds. In reality it was slower at the beginning. So 80 is too much for this piece. The right sum always takes the *fastest* speed of each piece, the left sum the slowest.
+
+**The names.** $R(4)$ or $R_4$ is the right sum with 4 pieces, $L(4)$ the left one, $T(4)$ the trapezoids. If the question says “let $R(4)$ be the sum of the areas of four right-hand rectangles with equal subdivisions”, it is exactly this.
+
 ?? What do the trapezoids give for the train?
 => The average: $\frac{600+400}{2}=500$ meters.
 
-## Step 8. The practice sets
+## Step 16. Check with small numbers
+
+**One single rectangle.** With 1 piece the left sum is $4\cdot f(0)=4$, the right one $4\cdot f(4)=36$. The exact $14.67$ is between. With 2 pieces: $L_2=2\cdot(1+3)=8$, $R_2=2\cdot(3+9)=24$. The two come closer: $4,\ 8,\ 11$ from below and $36,\ 24,\ 19$ from above. If one of your values breaks this order, look for a slip.
+
+**A known area.** Test your method on a straight line, where you know the answer. $f(x)=2x$ from 0 to 4: a triangle with the area 16. With 4 pieces: $L_4=0+2+4+6=12$, $R_4=20$, $M_4=1+3+5+7=16$, $T_4=16$. Midpoints and trapezoids are exact for a line, because the line has no bend.
+
+**The average rule.** $T$ must be the average of $L$ and $R$. With three sums done, this is a free check: $\frac{32+31}{2}=31.5$ for the table in Step 5.
+
+?? You find $L_6=48$, $R_6=40$ and $T_6=46$. What do you say?
+=> At least one is wrong. The average of 48 and 40 is 44.
+
+## Step 17. Where trapezoids are really used
+
+After a dose of a drug, blood is taken at fixed times. The concentration $c$ is in mg per liter, the time in hours:
+
+| $t$ | 0 | 1 | 2 | 4 | 8 |
+| --- | --- | --- | --- | --- | --- |
+| $c(t)$ | 0 | 6 | 8 | 5 | 1 |
+
+At the beginning the values change fast, so the samples are close together. Later a sample every 4 hours is enough. So the widths are 1, 1, 2 and 4.
+
+$$ T=1\cdot\frac{0+6}{2}+1\cdot\frac{6+8}{2}+2\cdot\frac{8+5}{2}+4\cdot\frac{5+1}{2}=3+7+13+12=35
+
+The total exposure is about 35 mg per liter times hours. In drug studies this is the usual way to calculate it, and it is called the **trapezoidal rule**.
+
+@fig drug | Five measured concentrations joined by straight lines. Below them four trapezoids with the areas 3, 7, 13 and 12.
+
+**Is 35 too much or too little?** Near the peak the true curve is probably concave down, so there the roofs are too low. In the long tail it is concave up, so there they are too high ({drug}). The two errors partly cancel. That is as much as you can say from five numbers.
+
+In machine learning the quality of a yes/no classifier is measured by the area under its ROC curve, and programs calculate it with the same trapezoids (question 14 below).
+
+?? The last sample at hour 8 is lost. What does the trapezoidal sum from 0 to 4 give?
+=> $3+7+13=23$.
+
+## Step 18. Five problems from start to finish
+
+**Problem 1.** $f(x)=x^2-2x+3$ from 1 to 4. Find the midpoint sum with 3 equal pieces.
+
+*Solution.* $\Delta x=1$. Midpoints 1.5, 2.5, 3.5. Heights $2.25-3+3=2.25$, $6.25-5+3=4.25$, $12.25-7+3=8.25$. The sum is $14.75$. (Exact: 15.)
+
+**Problem 2.** The function $f$ is decreasing. Find the left and the right sum with the 4 pieces of the table, and order them with the exact area.
+
+| $x$ | $-3$ | 1 | 2 | 6 | 8 |
+| --- | --- | --- | --- | --- | --- |
+| $f(x)$ | 10 | 6 | 5 | 3 | 2 |
+
+*Solution.* Widths: $1-(-3)=4$, then 1, 4, 2. Left: $4\cdot10+1\cdot6+4\cdot5+2\cdot3=72$. Right: $4\cdot6+1\cdot5+4\cdot3+2\cdot2=45$. Decreasing: right $<$ exact $<$ left. So the area is between 45 and 72.
+
+**Problem 3.** Find the trapezoidal sum for the same table.
+
+*Solution.* $4\cdot8+1\cdot5.5+4\cdot4+2\cdot2.5=32+5.5+16+5=58.5$. Check: $\frac{72+45}{2}=58.5$.
+
+**Problem 4.** $f(x)=\frac{6}{8-x}$ from 2 to 6 with 2 equal pieces: left sum and right sum. Which is too large?
+
+*Solution.* $\Delta x=2$, ends 2, 4, 6. Heights $\frac66=1$, $\frac64=1.5$, $\frac62=3$. Left: $2\cdot2.5=5$. Right: $2\cdot4.5=9$. The heights rise, so the right sum is too large. (Exact: about 6.59.)
+
+**Problem 5.** A car brakes. Its speed in meters per second is $24, 18, 10, 0$ at the seconds $0, 2, 4, 6$. How far does it go, at least and at most?
+
+*Solution.* The speed falls all the time. Left sum (too large): $2\cdot(24+18+10)=104$ meters. Right sum (too small): $2\cdot(18+10+0)=56$ meters. The distance is between 56 and 104 meters. The best estimate is the middle, 80 meters.
+
+?? In Problem 2, why isn't the first width $3-1=2$?
+=> From $-3$ to 1 you cross 0. The distance is $1-(-3)=4$.
+
+## Step 19. The practice sets and the articles
 
 1. **Left and right Riemann sums:** from a table, a formula, a graph. Underline “left” or “right”, and “equal” or “unequal”.
 2. **Over- and under-estimation of Riemann sums:** put the areas in order. Rising or falling?
@@ -166,6 +430,23 @@ The area under the speed is the distance. Right sum: $10\cdot(8+14+18+20)=600$ m
 
 - With a formula: first $\Delta x$, then the list of $x$-values, then the heights. Write them one below the other.
 - With 3 pieces there are 4 $x$-values. Left uses the first 3, right the last 3, trapezoids all 4.
+
+The article *Understanding the trapezoidal rule* asks for expressions such as in Step 11. The other two articles repeat the four sums.
+
+**Five problems like the ones you will meet.** Cover the answers.
+
+**19a.** $x$: 3, 5, 9, 10 and $g(x)$: 4, 1, 6, 2. Left sum with 3 unequal pieces. ***Answer:*** $2\cdot4+4\cdot1+1\cdot6=18$.
+
+**19b.** $f$ is continuous and increasing between $-5$ and 4. Order the left sum, the right sum and the exact area from least to greatest. ***Answer:*** Left sum, exact area, right sum.
+
+**19c.** $f(x)=x^3$ from 0 to 4, midpoint sum with 2 equal pieces. ***Answer:*** $\Delta x=2$, midpoints 1 and 3. $2\cdot(1+27)=56$. (Exact: 64. Concave up, so too small.)
+
+**19d.** A graph passes through $(-2,1)$, $(0,5)$, $(2,6)$ and $(4,2)$. Trapezoidal sum $T(3)$ from $-2$ to 4. ***Answer:*** $2\cdot(3+5.5+4)=25$.
+
+**19e.** $h(x)=\frac{1}{x+1}$ from 0 to 3, right sum with 3 equal pieces. ***Answer:*** $\frac12+\frac13+\frac14=\frac{13}{12}\approx1.083$.
+
+?? You have to order three areas, and only a table is given: 41, 33, 30, 18. What do you do?
+=> The values fall (the question also says so). Right sum, exact area, left sum. No calculation.
 
 ## Summary
 
@@ -175,6 +456,13 @@ The area under the speed is the distance. Right sum: $10\cdot(8+14+18+20)=600$ m
 | right | at the right end | too large | too small |
 | midpoint | in the middle | close | close |
 | trapezoid | average of both ends | concave up: too large | concave down: too small |
+
+- $\Delta x=\frac{b-a}{n}$ for $n$ equal pieces. $n$ pieces have $n+1$ ends.
+- Unequal widths: each piece gets its own width. Subtract neighbors.
+- $R-L=\Delta x\cdot(f(b)-f(a))$. That is the largest possible error for a function that only rises or only falls.
+- $T$ is the average of $L$ and $R$.
+- Direction decides for left and right, the bend for midpoint and trapezoid.
+- More pieces: all sums run toward the same number, the exact area.
 
 ## Check yourself
 
@@ -214,19 +502,30 @@ The area under the speed is the distance. Right sum: $10\cdot(8+14+18+20)=600$ m
 12. A curve is concave down. Are trapezoids too large or too small?
 => Too small. The roofs lie below the curve.
 
-13. New infections per day are counted on day 0, 5, 10 and 15: 0, 40, 60, 20. Estimate the number of cases in these 15 days with trapezoids.
+13. $f$ rises from 3 to 11 on an interval of length 2, with 20 equal pieces. How far are $L$ and $R$ apart?
+=> $\Delta x=0.1$. $0.1\cdot8=0.8$.
+
+14. $f$ is increasing and concave down. Order $L$, $R$, $T$ and the exact area.
+=> $L$ is smallest, $R$ largest. $T$ is too small (concave down). So $L<T<\text{exact}<R$.
+
+15. New infections per day are counted on day 0, 5, 10 and 15: 0, 40, 60, 20. Estimate the number of cases in these 15 days with trapezoids.
 => $5\cdot(20+50+40)=550$.
 
-14. The quality of a classifier is measured by the area under a curve (its “ROC curve”). It passes through $(0,0)$, $(0.2,0.6)$, $(0.5,0.9)$ and $(1,1)$. Find the area with trapezoids.
+16. The quality of a classifier is measured by the area under a curve (its “ROC curve”). It passes through $(0,0)$, $(0.2,0.6)$, $(0.5,0.9)$ and $(1,1)$. Find the area with trapezoids.
 => $0.2\cdot0.3+0.3\cdot0.75+0.5\cdot0.95=0.06+0.225+0.475=0.76$.
 
-15. $f$ is decreasing. Choose everything that is true. (a) The left sum is too large. (b) The right sum is too large. (c) With more pieces both sums get closer to the exact area. (d) The average of left and right sum is the trapezoidal sum. (e) The left sum uses the value at the last $x$.
+17. $f$ is decreasing. Choose everything that is true. (a) The left sum is too large. (b) The right sum is too large. (c) With more pieces both sums get closer to the exact area. (d) The average of left and right sum is the trapezoidal sum. (e) The left sum uses the value at the last $x$.
 => (a), (c) and (d).
 
-16. Find the mistake. “$x$: 0, 2, 5, 6 and $f$: 4, 7, 3, 8. Right sum: $2\cdot(7+3+8)=36$.”
+18. Find the mistake. “$x$: 0, 2, 5, 6 and $f$: 4, 7, 3, 8. Right sum: $2\cdot(7+3+8)=36$.”
 => The widths are 2, 3 and 1, not all 2. $14+9+8=31$.
 
-17. **Mixed review (unit 6, lesson 1).** A rate falls evenly from 10 to 4 liters per minute within 5 minutes. Total?
+19. Find the mistake. “$f(x)=x^2$ from 0 to 6, midpoint sum with 3 pieces: $2\cdot\left(\frac{0+4}{2}+\frac{4+16}{2}+\frac{16+36}{2}\right)=76$.”
+=> Those are averages of the end heights, so 76 is the trapezoidal sum. The midpoint sum is $2\cdot(1+9+25)=70$.
+
+20. **Mixed review (unit 6, lesson 1).** A rate falls evenly from 10 to 4 liters per minute within 5 minutes. Total?
 => $5\cdot7=35$ liters.
 
 **Ready for the practice sets?** The exercises are **Left and right Riemann sums**, **Over- and under-estimation of Riemann sums** and **Midpoint & trapezoidal sums**. If questions 5, 7 and 11 went well, go ahead.
+
+**Next: lesson 6.3, sums with the sigma sign.** There the long additions get a short notation, which you need for the limit in lesson 6.5.

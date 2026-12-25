@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **a differential equation is a rule for th
 
 @fig map | The sentence “The number of cells P grows at a rate proportional to P” is translated piece by piece into dP/dt = k · P.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+Go through {map} word by word. “The number of cells $P$ grows at a rate” is one piece and becomes one symbol, $\frac{dP}{dt}$. It is **not** $P$. This is the single most important point of the lesson: the sentence speaks about how fast, so on the left stands a derivative. The rest is a translation with a small dictionary, and you will know that dictionary by heart at the end.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) $f(x)=e^{2x}$. What are $f'(x)$ and $f''(x)$?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **a differential equation is a rule for th
 
 (d) “$y$ is inversely proportional to $x$.” Write this as an equation.
 
-=> All four answers, with the place to look if one was hard:
+(e) What is $3.5\%$ as a decimal number?
+
+=> All five answers, with the place to look if one was hard:
 => (a) $2e^{2x}$ and $4e^{2x}$. Chain rule, lessons 3.1 and 3.9.
 => (b) At this moment the number grows by 12 people per day. Lesson 4.1.
-=> (c) $y=kx$ with a constant $k$. Twice the $x$ gives twice the $y$. Step 4 repeats it.
-=> (d) $y=\frac kx$. Twice the $x$ gives half the $y$. Step 4 repeats it.
+=> (c) $y=kx$ with a constant $k$. Twice the $x$ gives twice the $y$. Step 7 repeats it.
+=> (d) $y=\frac kx$. Twice the $x$ gives half the $y$. Step 7 repeats it.
+=> (e) $0.035$. Move the point two places to the left.
 
 ## Step 1. What a differential equation is
 
@@ -44,7 +49,29 @@ Read it as a sentence: “At every point the slope is half the height.” It doe
 ?? Write $\frac{dy}{dx}=3y-x$ with $f$ instead of $y$.
 => $f'(x)=3f(x)-x$.
 
-## Step 2. The solution is a function, not a number
+## Step 2. Who is who in the equation?
+
+Every differential equation has two kinds of letters. Find them before you do anything else:
+
+- The **unknown function**. It is on top in $\frac{dy}{dx}$. Here $y$.
+- The **variable** it depends on. It is below. Here $x$.
+- All other letters are **constants**, fixed numbers.
+
+| Equation | Function | Variable | Constants | Highest derivative |
+| --- | --- | --- | --- | --- |
+| $\frac{dP}{dt}=kP$ | $P$ | $t$ | $k$ | first |
+| $\frac{dp}{dh}=-ap$ | $p$ | $h$ | $a$ | first |
+| $y''+y=0$ | $y$ | $x$ (not written) | none | second |
+| $m\,\frac{d^2s}{dt^2}=-gm$ | $s$ | $t$ | $m$, $g$ | second |
+
+The last column is called the **order**. In this course nearly all equations have order 1: only $y'$ appears, no $y''$.
+
+Often the variable is left out. $P'=0.1P$ means $P'(t)=0.1\,P(t)$: the rate **at time** $t$ is a tenth of the amount **at the same time** $t$.
+
+?? In $\frac{dV}{dr}=4\pi r^2$: which is the function, which is the variable, and what is constant?
+=> $V$ is the function, $r$ the variable, and $4\pi$ the constant.
+
+## Step 3. The solution is a function, not a number
 
 | | Ordinary equation | Differential equation |
 | --- | --- | --- |
@@ -59,7 +86,22 @@ There are usually infinitely many solutions, a whole family. (Remember the $+C$ 
 ?? Somebody says: “The solution of $\frac{dy}{dx}=\frac y2$ is 4.” What is wrong?
 => 4 is a number. The solution must be a function of $x$.
 
-## Step 3. Test one: is it a solution?
+## Step 4. You have already solved some
+
+If on the right there is only the variable and no $y$, it is just the question from unit 6: “Which function has this derivative?”
+
+$$ \frac{dy}{dx}=2x\qquad\Rightarrow\qquad y=\int2x\,dx=x^2+C
+
+Here the family arises by **moving up and down**. In $\frac{dy}{dx}=\frac y2$ it arises by **multiplying**: $y=C\,e^{x/2}$.
+
+@fig plusc | Left: the curves x² + C, all the same shape, moved up and down. Right: the curves C times e to the x/2, stretched instead of moved.
+
+Why this difference in {plusc}? On the left the slope depends only on $x$. If you move the curve up, all slopes stay, and the rule is still true. On the right the slope depends on the height. If you move the curve up, the heights change, but the slopes don't, and the rule is broken.
+
+?? Solve $\frac{dy}{dx}=\cos x$.
+=> $y=\sin x+C$.
+
+## Step 5. Test one: is it a solution?
 
 Take an equation with a second derivative:
 
@@ -79,7 +121,21 @@ The whole next lesson is about this test.
 ?? Is $y=e^{x}$ a solution of $y''-y'=2y$?
 => No. Left: $e^x-e^x=0$. Right: $2e^x$. This is never 0.
 
-## Step 4. From a sentence to an equation
+## Step 6. One value picks one curve
+
+A family has infinitely many curves. If you know **one point**, only one is left. For $\frac{dy}{dx}=\frac y2$ and $y(0)=3$: the curve must go through $(0,3)$. In the family $y=C\,e^{x/2}$, at $x=0$ this is $C\cdot1=3$. So $y=3e^{x/2}$.
+
+The extra piece of information is called the **initial condition**. It makes sense: the rule says how fast something grows, but not where it started. A bank account at 4% can have 100 or 100,000 dollars.
+
+| You know | You get |
+| --- | --- |
+| only the rule | a family (the general solution) |
+| the rule and one point | one curve (a particular solution) |
+
+?? $\frac{dy}{dx}=2x$ and $y(3)=10$. Which curve?
+=> $y=x^2+C$, $9+C=10$, so $y=x^2+1$.
+
+## Step 7. From a sentence to an equation
 
 In the practice set you read a sentence and choose the equation. Translate piece by piece:
 
@@ -102,7 +158,22 @@ $k$ is a constant, a fixed number that you don't know yet.
 ?? “The radius $r$ of a drop grows at a rate that is inversely proportional to $r$.”
 => $\frac{dr}{dt}=\frac kr$.
 
-## Step 5. The most common trap: on the left stands a rate
+## Step 8. How large is $k$?
+
+$k$ is unknown until you get one measured rate. “$P$ grows at a rate proportional to $P$. When there are 800 cells, the number grows by 40 per hour.” Put both numbers into $\frac{dP}{dt}=kP$:
+
+$$ 40=k\cdot800\qquad\Rightarrow\qquad k=0.05
+
+So the rule is $\frac{dP}{dt}=0.05P$, 5% per hour. Now you can predict the rate for any amount: with 2000 cells it is 100 per hour.
+
+**Inversely proportional works the same way.** “The radius $r$ of an oil stain grows at a rate inversely proportional to $r$. At 2 m it grows by 0.3 m per minute.” $0.3=\frac k2$, so $k=0.6$. At 6 m it grows by only $\frac{0.6}{6}=0.1$ m per minute.
+
+!! Which number goes where? | “Grows by 40 per hour” is a **rate**. It stands on the left, for $\frac{dP}{dt}$. “There are 800” is an **amount**. It stands on the right, for $P$. This is the same distinction as in Step 9.
+
+?? $\frac{dV}{dt}=kV^2$. At $V=10$ the rate is $-5$. Find $k$.
+=> $-5=k\cdot100$, $k=-0.05$.
+
+## Step 9. The most common trap: on the left stands a rate
 
 “A tree grows at a rate that is inversely proportional to its height $h$.” Four offers:
 
@@ -120,7 +191,7 @@ Two questions are enough: 1. Is there a rate on the left? 2. What does the rate 
 ?? “The speed of a car is proportional to the time $t$ since the start. $S$ is the distance.” Which equation?
 => $\frac{dS}{dt}=k\,t$. Here the time really stands on the right.
 
-## Step 6. Growing and shrinking at the same time
+## Step 10. Growing and shrinking at the same time
 
 Often something is added and something is removed. Then the rate is a sum:
 
@@ -146,16 +217,138 @@ At which $N$ does nothing change? When the rate is 0: $0.03N=500$, so $N\approx1
 ?? A lake has $W$ liters. Each day $2\%$ evaporate and $900$ liters flow in. Which equation?
 => $\frac{dW}{dt}=900-0.02W$.
 
-## Step 7. The sign
+## Step 11. Four kinds of rules at a glance
+
+Nearly all sentences in the exercises are one of these four:
+
+| The sentence says | Rate | Example |
+| --- | --- | --- |
+| a fixed amount per time | $\pm\,c$ | 500 cells are taken out per hour |
+| a percentage per time | $\pm\,r\cdot A$ | 3% are added per hour |
+| proportional to a difference | $k\,(A-M)$ | cooling down to room temperature |
+| proportional to a product | $k\cdot A\,(N-A)$ | a rumor in a town of $N$ people |
+
+@fig rates | Four small graphs of the rate against the amount: a flat line, a line through the origin, a falling line that crosses zero at M, a hill between 0 and N.
+
+In {rates} the amount $A$ stands on the horizontal axis, not the time. Read each picture as an answer to: “If there is so much now, how fast does it change now?” Where a graph crosses the axis, the rate is 0 and nothing changes.
+
+?? “Each day 60 new members join a club, and 4% of the members leave.” Which kinds are combined?
+=> A fixed amount and a percentage: $\frac{dM}{dt}=60-0.04M$.
+
+## Step 12. Proportional to a difference
+
+“A cup of tea cools at a rate proportional to the difference between its temperature $T$ and the temperature of the room, 21 degrees.”
+
+$$ \frac{dT}{dt}=-k\,(T-21)
+
+- **Is it hot,** say 81? The difference is 60, the rate is $-60k$. It cools quickly.
+- **Nearly cold,** say 24? The difference is 3, the rate is $-3k$. It cools slowly.
+- **At 21** the difference is 0. Nothing changes any more.
+- **Taken from the fridge,** 5 degrees? The difference is $-16$, the rate is $+16k$. It gets warmer. The same equation, without a change!
+
+@anim uc7l1_cool | **Watch it move: the difference drives the cooling.** | The temperature falls from 81 toward 21. The arrow for the difference gets shorter, and the curve gets flatter
+
+Here the parentheses are right. In Step 10 they were wrong. The words decide: “proportional to **the difference**” means that the whole difference is multiplied. “Grows by 3% **and** loses 500” are two separate things.
+
+?? “A child learns new words at a rate proportional to the number of words that are still missing. There are 5000 words.” $W$ is the number of known words.
+=> $\frac{dW}{dt}=k\,(5000-W)$.
+
+## Step 13. The sign
 
 “Decreases at a rate proportional to $M$” becomes $\frac{dM}{dt}=-kM$ with a positive $k$. Some books write $\frac{dM}{dt}=kM$ and say that $k$ is negative. Both are the same. If the choices only contain $kM$, don't let the missing minus disturb you.
 
 ?? A drug leaves the blood at a rate of $12\%$ of the present amount $M$ per hour. Which equation?
 => $\frac{dM}{dt}=-0.12M$.
 
-## Step 8. The practice set
+## Step 14. Rules for the second derivative
+
+The second derivative of a distance is the **acceleration**. Physics gives rules for this one, because forces accelerate.
+
+- “A ball falls. Its acceleration is constant, 9.8 m per second squared, downward.” With the height $h$: $\frac{d^2h}{dt^2}=-9.8$.
+- “A spring pulls back. The acceleration is proportional to the distance $x$ from the middle, in the opposite direction.” So $x''=-k\,x$.
+
+Test $x=\cos(2t)$ in the second one: $x'=-2\sin(2t)$ and $x''=-4\cos(2t)=-4x$. It fits with $k=4$. So the spring swings back and forth like a cosine. Growth rules give exponentials, spring rules give waves.
+
+?? Solve $\frac{d^2h}{dt^2}=-9.8$ by integrating twice.
+=> $h'=-9.8t+C_1$ and $h=-4.9t^2+C_1t+C_2$. Two constants: start speed and start height.
+
+## Step 15. Check your equation with units and numbers
+
+**Units.** Both sides must have the unit of a rate. In $\frac{dN}{dt}=0.03N-500$ the left is cells per hour. $0.03$ is “per hour”, times cells: fine. 500 is cells per hour: fine. If you see $0.03N-500N$ or $0.03-500$, something is wrong.
+
+**One number.** Take a simple amount and work out what should happen in the first hour, without the equation. $N=10{,}000$: 3% are 300 new ones, 500 go. So $-200$. The equation: $0.03\cdot10{,}000-500=-200$. Right. The wrong one, $0.03(N-500)$, gives 285.
+
+**Extreme cases.** An empty room: what is the rate for amount 0? A full room: what is it at the maximum? For $k\,I\,(8000-I)$: 0 people know the news, nobody can tell it, the rate is 0. All 8000 know it, the rate is 0. It fits.
+
+?? Someone writes for the lake in Step 10 $\frac{dW}{dt}=0.02(900-W)$. Test $W=0$.
+=> An empty lake gets 900 liters per day. The equation says 18. Wrong.
+
+## Step 16. An epidemic, and training a model
+
+**An epidemic.** $S$ people can still get the disease, $I$ are infected, $R$ are recovered. The simplest model has three rules at once:
+
+$$ \frac{dS}{dt}=-\beta SI\qquad\frac{dI}{dt}=\beta SI-\gamma I\qquad\frac{dR}{dt}=\gamma I
+
+Read the middle one: new infections come in (proportional to the number of meetings, so to the product), recoveries go out (a fixed percentage of the infected). It is the box with two arrows from Step 10. What leaves $S$ arrives in $I$, what leaves $I$ arrives in $R$. The sum of the three rates is 0: nobody disappears.
+
+**Training.** A weight $w$ should make the loss $L(w)=(w-3)^2$ small. The rule: move against the slope. $\frac{dw}{dt}=-L'(w)=-2(w-3)$. A computer can't move without steps, so it takes small ones: new $w=w-0.1\cdot2(w-3)$.
+
+| Step | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| $w$ | 7 | 6.2 | 5.56 | 5.05 |
+| rate $-2(w-3)$ | $-8$ | $-6.4$ | $-5.12$ | $-4.10$ |
+
+@fig descent | The loss as a parabola with the lowest point at w = 3. Points at 7, 6.2, 5.56 and 5.05 step down to the bottom.
+
+@anim uc7l1_descent | **Watch it move: against the slope.** | A point slides down the parabola from w = 7 toward 3. The arrow shows the rate, minus the slope. It gets shorter
+
+This is **gradient descent**, and 0.1 is the learning rate. In {descent} the steps get shorter by themselves, because the rate is proportional to the distance from 3. It is the cooling cup again.
+
+?? In the epidemic: when does $I$ stop growing?
+=> When $\beta SI=\gamma I$, so $S=\frac\gamma\beta$. Fewer than this many are left to infect, and the wave falls.
+
+## Step 17. Five problems from start to finish
+
+**17a.** “40 new messages arrive per hour. A worker answers 15% of the waiting messages per hour.” $U$ is the number of waiting messages. When does it stay the same?
+
+In: 40, fixed. Out: $0.15U$. $\frac{dU}{dt}=40-0.15U$. It is 0 at $U=\frac{40}{0.15}\approx267$.
+
+**17b.** “The slope of a curve is proportional to the product of $x$ and $y$. At $(2,3)$ it is 12.”
+
+$\frac{dy}{dx}=k\,xy$. $12=k\cdot6$, so $k=2$: $\frac{dy}{dx}=2xy$.
+
+**17c.** Is $y=3e^{-2x}$ a solution of $y''+5y'+6y=0$?
+
+$y'=-6e^{-2x}$, $y''=12e^{-2x}$. $12-30+18=0$, times $e^{-2x}$. Yes.
+
+**17d.** $\frac{dy}{dx}=6x^2$, $y(1)=5$.
+
+Only $x$ on the right: integrate. $y=2x^3+C$, $2+C=5$, so $y=2x^3+3$.
+
+**17e.** “Fish in a lake grow at a rate proportional to their number $F$ and to the share of free space, $1-\frac{F}{500}$. At 100 fish the rate is 8 per month.”
+
+$\frac{dF}{dt}=k\,F\left(1-\frac{F}{500}\right)$. $8=k\cdot100\cdot0.8$, so $k=0.1$. (This rule is called **logistic**.)
+
+?? In 17e: what is the rate at 500 fish, and at 600?
+=> 0, and $0.1\cdot600\cdot(-0.2)=-12$. Too many fish: the number falls.
+
+## Step 18. The practice set
 
 You always choose one of four equations. Go in this order: 1. Which letter is the quantity, and does its rate stand on the left? Cross out the choices with $S(t)=\ldots$. 2. What does the rate depend on? 3. Percent as a decimal, and check whether a fixed amount is inside or outside of the parentheses.
+
+**Six problems like the ones you will meet.** Cover the answers.
+
+**18a.** “A block of ice melts so that its thickness $x$ changes at a rate inversely proportional to the third power of $x$.” A $x(t)=\frac{k}{t^3}$, B $\frac{dx}{dt}=\frac{k}{t^3}$, C $\frac{dx}{dt}=\frac{k}{x^3}$, D $x(t)=\frac{k}{x^3}$. ***Answer:*** C.
+
+**18b.** “Each year the balance $B$ of a fund increases by $3.5\%$ and decreases by $1800$ dollars.” A $\frac{dB}{dt}=0.035(B-1800)$, B $B(t)=0.035B-1800$, C $\frac{dB}{dt}=0.035B-1800$, D $\frac{dB}{dt}=3.5B-1800$. ***Answer:*** C.
+
+**18c.** “The air pressure $p$ changes with the height $h$ at a rate proportional to the pressure.” ***Answer:*** $\frac{dp}{dh}=k\,p$. Below stands $h$, not $t$.
+
+**18d.** “The speed of a train is proportional to the square root of the time $t$ since the start. $S$ is the distance.” ***Answer:*** $\frac{dS}{dt}=k\sqrt t$.
+
+**18e.** “The temperature $T$ changes at a rate proportional to the square of the difference between $T$ and 5.” ***Answer:*** $\frac{dT}{dt}=k\,(T-5)^2$.
+
+**18f.** “The number $F$ of fish grows by $8\%$ per month, and $3\%$ of the fish are caught per month.” ***Answer:*** $\frac{dF}{dt}=0.08F-0.03F=0.05F$. Both are percentages of $F$.
 
 ## Summary
 
@@ -166,6 +359,12 @@ You always choose one of four equations. Go in this order: 1. Which letter is th
 | proportional | $k\cdot A$ |
 | inversely proportional | $\frac kA$ |
 | in and out | rate $=$ in $-$ out |
+
+- On the left stands a rate. On the right stands what it depends on: the amount, the time or both.
+- The rule gives a family. One point picks one curve.
+- One measured rate gives $k$.
+- “And” means two separate terms. “Proportional to the difference” means parentheses.
+- Check: units of a rate, one simple number, empty and full.
 
 ## Check yourself
 
@@ -205,19 +404,30 @@ You always choose one of four equations. Go in this order: 1. Which letter is th
 12. “A cup cools at a rate proportional to the difference between its temperature $T$ and the room, $21$ degrees.”
 => $\frac{dT}{dt}=k(T-21)$. Here the parentheses are right, because the **difference** is multiplied. ($k$ is negative.)
 
-13. **Health.** In a town of $8000$ people $I$ people have heard a health warning. The number grows at a rate proportional to the product of those who have heard it and those who have not. Which equation?
+13. The rate of change of $A$ is proportional to $A$. At $A=250$ it is 15 per day. What is it at $A=1000$?
+=> $k=\frac{15}{250}=0.06$. $0.06\cdot1000=60$ per day. Four times the amount, four times the rate.
+
+14. $\frac{dy}{dx}=3x^2-4$, $y(2)=7$. Find $y$.
+=> $y=x^3-4x+C$. $8-8+C=7$, so $y=x^3-4x+7$.
+
+15. **Health.** In a town of $8000$ people $I$ people have heard a health warning. The number grows at a rate proportional to the product of those who have heard it and those who have not. Which equation?
 => $\frac{dI}{dt}=k\,I\,(8000-I)$
 
-14. **Machine learning.** A weight $w$ changes in the direction against the slope of the loss $L$: the rate of change of $w$ is minus the derivative $L'(w)$. $L(w)=(w-3)^2$. Which differential equation?
+16. **Machine learning.** A weight $w$ changes in the direction against the slope of the loss $L$: the rate of change of $w$ is minus the derivative $L'(w)$. $L(w)=(w-3)^2$. Which differential equation?
 => $\frac{dw}{dt}=-2(w-3)$. At $w=3$ the rate is 0. There the training stops.
 
-15. **Choose all that apply.** Which equations say “the rate of change of $P$ depends on $P$”? (A) $\frac{dP}{dt}=5P$ (B) $\frac{dP}{dt}=5t$ (C) $P=5t$ (D) $\frac{dP}{dt}=\frac{2}{P}$ (E) $\frac{dP}{dt}=0.1P-t$
+17. **Choose all that apply.** Which equations say “the rate of change of $P$ depends on $P$”? (A) $\frac{dP}{dt}=5P$ (B) $\frac{dP}{dt}=5t$ (C) $P=5t$ (D) $\frac{dP}{dt}=\frac{2}{P}$ (E) $\frac{dP}{dt}=0.1P-t$
 => A, D and E. In B the rate depends only on the time. C is not a differential equation.
 
-16. **Find the mistake.** “The balance $B$ grows by $0.8\%$ per month and falls by $90$ dollars. So $\frac{dB}{dt}=0.8B-90$.”
+18. **Find the mistake.** “The balance $B$ grows by $0.8\%$ per month and falls by $90$ dollars. So $\frac{dB}{dt}=0.8B-90$.”
 => $0.8\%=0.008$. Correct: $\frac{dB}{dt}=0.008B-90$.
 
-17. **Mixed review (unit 6, lesson 13).** Calculate $\int x\,e^{x^2}dx$.
+19. For which $k$ is $y=\cos(kx)$ a solution of $y''=-25y$?
+=> $y''=-k^2\cos(kx)$, so $k^2=25$: $k=5$ or $-5$.
+
+20. **Mixed review (unit 6, lesson 13).** Calculate $\int x\,e^{x^2}dx$.
 => $u=x^2$, $x\,dx=\frac12\,du$. $\frac12e^{x^2}+C$
 
 **Ready for the practice sets?** You need two questions: is there a rate on the left, and what does it depend on?
+
+**Next: lesson 7.2.** The test from Step 5 in detail: is a given function a solution, yes or no?

@@ -22,3 +22,15 @@ b=P3((-.4,4.0),(-.7,3.2),'the solid').ax3(2.7,5,None).face([(r(y),y,0) for y in 
 for i in range(15,-1,-1): y=.12+i*.25; b.sly(y,0,r(y),d=.12)
 b.cur(lambda y:(r(y),y,0),0,4,G,2.2)
 fig(4,'cuty','Cuts across the y-axis: the strip lies, the thickness is $dy$.',[a,b],w=8.6,h=4.2)
+_z=lambda x:0
+_p=P3((-.6,9.8),(-1.6,7.6)).ax3(7.4,2.6,None).base(lambda x:x,_z,0,6)
+for _i in range(1,13): _p.slx(_i*.5-.1,0,_i*.5-.1,d=.3)
+_p.t3(6.9,.2,2.6,'side 6',c=B,fs=15,ha='left').t3(0,-.6,-.25,'tip',fs=15)
+fig(0,'pyramid','The side of the slice at the place $x$ is $x$. Volume 72.',[_p],w=6.6,h=4.6)
+_f=lambda x:3*(1-(x/4)**2); _g=lambda x:3*(1-x/4)**2
+fig(0,'letters','For $dx$ the bounds are 0 and $q$. The letter $p$ is a height.',[P((0,5),(0,3.9),None,step=9,ystep=9,xt=[(4,'q')],yt=[(3,'p')]).area(_f,0,4,B,g=_g).rect(1.72,_g(1.8),.16,_f(1.8)-_g(1.8),'#fbe3cd',O,2.2).f(_f,B,0,4,lw=3).f(_g,G,0,4,lw=3).pt(0,3,None).pt(4,0,None).txt(3.1,2.0,'$f$',c=B,fs=18).txt(1.25,.75,'$g$',c=G,fs=18)],w=5.8,h=3.7)
+_a=P3((-3.1,4.6),(-.6,7.2),'across the x-axis').ax3(2.7,4.9,None,x0=-2.6).base(lambda x:4,lambda x:x*x,-2,2)
+for _i in range(16): _x=-1.875+_i*.25; _a.slx(_x,_x*_x,4,d=.13)
+_b=P3((-3.1,5.4),(-.6,7.2),'across the y-axis').ax3(2.7,4.9,None,x0=-2.6).base(lambda x:4,lambda x:x*x,-2,2)
+for _i in range(15,-1,-1): _y=.125+_i*.25; _b.sly(_y,-_y**.5,_y**.5,d=.13)
+fig(0,'both','The same base, two solids: volume 34.1 and volume 32.',[_a,_b],w=9.4,h=4.6)

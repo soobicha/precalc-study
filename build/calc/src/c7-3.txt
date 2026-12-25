@@ -7,7 +7,9 @@ The one idea behind the whole lesson: **put a point into the rule, get a number,
 
 @fig idea | Left: at the point (1, 1) the rule dy/dx = x + 2y gives 3, a steep short line. Right: the same at many points gives the slope field.
 
-**Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
+On the left of {idea} there is one point and one short line. On the right the same small job was done 81 times. Your eye does the rest: it connects the short lines to curves. Those curves are the solutions.
+
+**Warm-up: five questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
 (a) Which slope does a horizontal line have? And a line that rises at 45 degrees?
 
@@ -17,11 +19,14 @@ The one idea behind the whole lesson: **put a point into the rule, get a number,
 
 (d) In which quadrants is $x\cdot y$ positive?
 
-=> All four answers, with the place to look if one was hard:
+(e) What is $3-2\cdot(-4)$?
+
+=> All five answers, with the place to look if one was hard:
 => (a) 0 and 1. Slope is “up divided by to the right”. Lesson 2.1.
 => (b) $-1+2=1$.
 => (c) $\frac05=0$. $\frac50$ does not exist. For a slope this means: vertical.
 => (d) In quadrant 1 (both positive) and quadrant 3 (both negative).
+=> (e) $3+8=11$. Minus a negative number is plus. Step 4 needs this at every second point.
 
 ## Step 1. What the numbers look like
 
@@ -40,7 +45,21 @@ The one idea behind the whole lesson: **put a point into the rule, get a number,
 ?? The rule gives $-4$ at the point $(3,2)$. Describe the short line.
 => It lies at the point $(3,2)$ and falls steeply.
 
-## Step 2. From the equation to the field, point by point
+## Step 2. What a short line promises
+
+The rule $\frac{dy}{dx}=x+2y$ gives 3 at the point $(1,1)$. What do you know now? Not that a certain curve passes through this point. You know: **if** a solution passes through $(1,1)$, it has the slope 3 there. The short line is a promise for that case.
+
+- You may do this at **any** point. No point is special. We take whole or half numbers because they are easy to calculate.
+- The short line is short on purpose. The slope is right only **at** the point. A step further the rule gives another number.
+- The length means nothing. All lines are drawn with the same length. Only the direction counts.
+- You draw it **through** the point, half to the left and half to the right.
+
+This is useful, because most differential equations can't be solved with a formula. A slope field can always be drawn. You need nothing but arithmetic.
+
+?? In a field, two short lines are at $(0,2)$ and $(1,2)$. Does a solution through $(0,2)$ also pass through $(1,2)$?
+=> Usually not. It leaves $(0,2)$ with the slope drawn there and may be much higher or lower at $x=1$.
+
+## Step 3. From the equation to the field, point by point
 
 $$ \frac{dy}{dx}=x+2y
 
@@ -61,7 +80,32 @@ Then draw nine short lines.
 ?? Which slope does this field have at $(2,-1)$?
 => $2+2\cdot(-1)=0$. A horizontal line.
 
-## Step 3. Three signatures
+## Step 4. Negative coordinates: put them in with parentheses
+
+One exercise type gives you an equation and three points and asks for the three slopes. The only danger is the signs. Take
+
+$$ \frac{dy}{dx}=y-3x
+
+| Point $(x,y)$ | Put in | Slope | Short line |
+| --- | --- | --- | --- |
+| $(-1,2)$ | $(2)-3(-1)=2+3$ | $5$ | rises steeply |
+| $(0,3)$ | $(3)-3(0)$ | $3$ | rises steeply |
+| $(2,4)$ | $(4)-3(2)=4-6$ | $-2$ | falls |
+| $(1,3)$ | $(3)-3(1)$ | $0$ | horizontal |
+
+!! Which number goes where? | In $(2,4)$ the first number is $x$, the second is $y$. The equation begins with $y$, so the **second** number of the point comes first in the calculation. Write both letters above the point if you are not sure: $x=2$, $y=4$.
+
+Another one: $\frac{dy}{dx}=\frac{2x}{y-1}$.
+
+- $(3,4)$: $\frac{6}{3}=2$
+- $(-2,3)$: $\frac{-4}{2}=-2$
+- $(0,5)$: $\frac04=0$, horizontal
+- $(2,1)$: $\frac40$, vertical
+
+?? $\frac{dy}{dx}=y-3x$. Slope at $(-2,-1)$?
+=> $(-1)-3(-2)=-1+6=5$.
+
+## Step 5. Three signatures
 
 Before you calculate, look at which letters are on the right side.
 
@@ -80,7 +124,7 @@ Before you calculate, look at which letters are on the right side.
 ?? In a field all lines in each row are parallel. Can $\frac{dy}{dx}=x-3$ be the equation?
 => No. Only $x$ means parallel columns. Here only $y$ may be on the right side.
 
-## Step 4. Where is it horizontal? Where is it vertical?
+## Step 6. Where is it horizontal? Where is it vertical?
 
 These are the two best clues.
 
@@ -99,7 +143,28 @@ These are the two best clues.
 ?? A field has vertical lines on the whole $x$-axis. What does the equation look like?
 => There is a $y$ in the denominator, because on the $x$-axis $y=0$.
 
-## Step 5. Signs in the four quadrants
+## Step 7. Lines of equal slope
+
+You found where the slope is 0. The same works with every other number. For $\frac{dy}{dx}=x+2y$:
+
+- slope 0: $x+2y=0$, so $y=-\frac x2$
+- slope 1: $x+2y=1$, so $y=-\frac x2+\frac12$
+- slope 2: $x+2y=2$, so $y=-\frac x2+1$
+
+These are parallel lines. On each one all short lines look the same.
+
+@fig iso | The field of x + 2y with three slanted lines. On the lower one all short lines are horizontal, on the middle one they have slope 1, on the upper one slope 2.
+
+{iso} is the quickest way to draw a field by hand: draw one of these lines, then copy the same short line along it. They have a name, isoclines, from Greek for “same slope”.
+
+!! Not a solution. | The slanted line in {iso} is not a solution curve. It only connects points where the solutions are equally steep. Look: the short lines cross it.
+
+@anim uc7l3_iso | **Watch it move: the line of slope c.** | The number c goes from −2 to 2. A slanted line moves up through the field of x + 2y. On it all short lines have the slope c
+
+?? For $\frac{dy}{dx}=y-x^2$: where is the slope 0? Where is it 3?
+=> On the parabola $y=x^2$, and on the parabola $y=x^2+3$.
+
+## Step 8. Signs in the four quadrants
 
 @fig quad | Four fields: x·y, minus x·y, x/y and minus x/y. Green lines rise, red lines fall.
 
@@ -113,7 +178,7 @@ $xy$ and $\frac xy$ have the same signs. How do you tell them apart? By the $x$-
 ?? In quadrant 1 the lines fall. On the $x$-axis they are vertical. Which of the four is it?
 => $-\frac xy$.
 
-## Step 6. From the field to the equation: exclude
+## Step 9. From the field to the equation: exclude
 
 Which equation belongs to this field? (A) $y-2$ (B) $x-2$ (C) $2-y$ (D) $xy$
 
@@ -130,7 +195,46 @@ Which equation belongs to this field? (A) $y-2$ (B) $x-2$ (C) $2-y$ (D) $xy$
 ?? Which point is better to tell $x+y$ from $x-y$: $(2,0)$ or $(0,2)$?
 => $(0,2)$: it gives 2 and $-2$. At $(2,0)$ both give 2.
 
-## Step 7. From the equation to the field
+**One point is a hint, not a proof.** You check $(1,1)$ and the picture shows the slope 2. Then $x+y$ fits, but so do $2xy$ and $\frac{2x}{y}$ and $3x-y$. After the first match, test a second point, far away from the first, with other signs. At $(-1,-1)$ these four give $-2$, 2, 2 and $-2$. Now two are left, and $(0,1)$ decides: 1 or $-1$.
+
+?? Which of these fit to a field with slope 0 at $(2,2)$: $x-y$, $\frac xy$, $4-xy$, $x+y$?
+=> $x-y$ gives 0 and $4-xy$ gives 0. The others give 1 and 4.
+
+## Step 10. How does the slope change when I walk?
+
+Walk along a row to the right. $y$ stays, only $x$ grows. What happens to the number?
+
+| Rule | to the right ($x$ grows) | up ($y$ grows) |
+| --- | --- | --- |
+| $x+2y$ | $+1$ per step: steeper | $+2$ per step: steeper, twice as fast |
+| $x-2y$ | $+1$ per step | $-2$ per step |
+| $2x-y$ | $+2$ per step | $-1$ per step |
+| $xy$ | $+y$ per step: depends on the row | $+x$ per step: depends on the column |
+
+So for $x+2y$ the steepest rises are at the **top right** and the steepest falls at the **bottom left**. For $x-2y$ they are at the bottom right and the top left. One look at the corners tells you the signs in front of $x$ and $y$.
+
+This helps when your eyes are not sure whether a line has the slope 1 or 2. You don't have to read a number. You only have to see if it gets steeper.
+
+?? In a field the lines get steeper upward when you go to the right, and flatter when you go up. Which signs do $x$ and $y$ have?
+=> $x$ plus, $y$ minus. For example $x-y$.
+
+## Step 11. Four corners in one look
+
+Take $\frac{dy}{dx}=ax+by$ and only the four points $(2,2)$, $(-2,2)$, $(-2,-2)$, $(2,-2)$:
+
+| Rule | $(2,2)$ | $(-2,2)$ | $(-2,-2)$ | $(2,-2)$ |
+| --- | --- | --- | --- | --- |
+| $x+2y$ | $6$ | $2$ | $-6$ | $-2$ |
+| $x-2y$ | $-2$ | $-6$ | $2$ | $6$ |
+| $2y-x$ | $2$ | $6$ | $-2$ | $-6$ |
+| $2x-y$ | $2$ | $-6$ | $-2$ | $6$ |
+
+Opposite corners always have opposite signs here, because both coordinates change their sign. So two corners are enough: the right upper one and the left upper one.
+
+?? $\frac{dy}{dx}=3y-2x$. What is the slope at $(2,2)$ and at $(-2,2)$?
+=> $6-4=2$ and $6+4=10$.
+
+## Step 12. From the equation to the field
 
 Now you have one equation and several pictures. The same clues, the other way around. For $\frac{dy}{dx}=x-2y$:
 
@@ -140,14 +244,121 @@ Now you have one equation and several pictures. The same clues, the other way ar
 
 One picture is left.
 
+@fig choice | Four slope fields A to D. A: horizontal along a line through (2,1), rising at the bottom right. B: the same line, but falling at the bottom right. C: horizontal along the steep line y = 2x. D: horizontal on both axes.
+
+Try it on {choice} before you read on. Which one is $x-2y$? The slow line through $(2,1)$ is horizontal in A and in B. The point $(2,-2)$ gives $+6$: at the bottom right it must rise. That is **A**. B is $2y-x$, C is $2x-y$, D is $xy$.
+
 ?? $\frac{dy}{dx}=3x-y$. Where are the lines horizontal?
 => On the line $y=3x$.
 
-## Step 8. The practice set
+## Step 13. See the solutions in the field
+
+Start at any point and go where the short lines send you. To the right and to the left. The curve must **touch** the short lines, it must not cross them.
+
+@anim uc7l3_walk | **Watch it move: follow the short lines.** | The rule is x/2 − y. A point starts at (−2, 1) and moves in steps of one half. At each stop it reads the slope and goes in that direction
+
+In the animation the rule is $\frac{dy}{dx}=\frac x2-y$. The numbers of the first steps, with the step width 0.5:
+
+| $x$ | $y$ | slope $\frac x2-y$ | change $0.5\cdot$ slope |
+| --- | --- | --- | --- |
+| $-2$ | $1$ | $-2$ | $-1$ |
+| $-1.5$ | $0$ | $-0.75$ | $-0.375$ |
+| $-1$ | $-0.375$ | $-0.125$ | $-0.0625$ |
+| $-0.5$ | $-0.4375$ | $0.1875$ | $+0.09375$ |
+
+First it falls steeply, then it turns and rises. With smaller steps the path gets closer to the true solution. (This way of calculating is called Euler's method.)
+
+**A straight solution.** In this field all paths come closer to one line. Which one? Put $y=ax+b$ into the rule, as in lesson 7.2: $a=\frac x2-ax-b$. So $a=\frac12$ and $b=-\frac12$. The line $y=\frac x2-\frac12$ is itself a solution: on it the short lines point exactly along the line. The other solutions snuggle up to it.
+
+?? For $\frac{dy}{dx}=x+2y$: is $y=-\frac x2-\frac14$ a solution? Which slope do the short lines have on it?
+=> $x+2\left(-\frac x2-\frac14\right)=-\frac12$, and the line has the slope $-\frac12$. Yes.
+
+## Step 14. Closed curves and vertical lines
+
+$$ \frac{dy}{dx}=-\frac{x}{4y}
+
+- Horizontal on the $y$-axis, vertical on the $x$-axis.
+- $(2,1)$: $-\frac24=-\frac12$. $(-2,1)$: $+\frac12$. $(2,-1)$: $+\frac12$.
+
+@fig oval | The field of −x/(4y) with two ovals drawn into it. The upper half of one is thick. On the x-axis the short lines are vertical.
+
+The eye sees ovals in {oval}. But an oval is not the graph of a function: above $x=0$ it has two heights. A solution is a **function**, so it is only the upper half or only the lower half. It ends at the $x$-axis, where the slope would be vertical. There $\frac{dy}{dx}$ does not exist.
+
+Test: the oval $x^2+4y^2=8$ gives $2x+8y\,y'=0$, so $y'=-\frac{x}{4y}$ ✓ (implicit derivative, lesson 3.2).
+
+?? What would the curves for $\frac{dy}{dx}=-\frac{9x}{y}$ look like, wide or tall ovals?
+=> Tall. The slopes are large, so they fall steeply. The ovals are $9x^2+y^2=c$.
+
+## Step 15. Rules that look harder
+
+The method does not change with squares or products.
+
+@fig more | Three fields. x squared minus 1: horizontal in the columns −1 and 1. y times (3 − y): horizontal in the rows 0 and 3. x² + y²: no line falls.
+
+- **$x^2-1$:** only $x$, so columns. Horizontal at $x=1$ and $x=-1$. Between them it falls.
+- **$y\,(3-y)$:** only $y$, so rows. Horizontal at $y=0$ and $y=3$. Between them it rises.
+- **$x^2+y^2$:** never negative. No short line falls. Horizontal only at the origin.
+
+?? $\frac{dy}{dx}=(x-2)^2$. Rows or columns? Can a short line fall?
+=> Columns. No, a square is never negative. Horizontal at $x=2$.
+
+## Step 16. Where you meet it: a medicine and a model
+
+**A drip.** Every hour 6 mg go in, 20% of the amount $M$ go out: $\frac{dM}{dt}=6-0.2M$. Only $M$ is on the right: all rows are parallel. Horizontal at $M=30$. Below 30 the lines rise, above they fall.
+
+@fig drip | The field for the drip with time to the right and amount upward. Two curves, from 0 and from 50, both run toward the height 30.
+
+You can answer the doctor's question without a formula: whatever the amount is at the start, after about a day it is close to 30 mg.
+
+**Training a model.** With two weights there is no longer one slope at each point but an arrow: which way does the training move from here? The picture is called a vector field. It is read in the same way. You start somewhere and follow the arrows downhill.
+
+?? In the drip field: a line at $t=8$, $M=20$. Which slope? And at $t=15$, $M=20$?
+=> Both $6-4=2$. The time doesn't matter.
+
+## Step 17. Five problems from start to finish
+
+**17a.** $\frac{dy}{dx}=2x-xy$. Slopes at $(1,4)$, $(-3,1)$ and $(5,2)$.
+
+$2-4=-2$. $-6+3=-3$. $10-10=0$. It is $x(2-y)$, so it is horizontal for $x=0$ and for $y=2$.
+
+**17b.** A field: columns parallel, horizontal at $x=3$, falling to the left of it. Give an equation.
+
+Only $x$. Zero at 3. Negative for $x<3$. For example $\frac{dy}{dx}=x-3$. $2(x-3)$ would also fit. To decide, you need one number.
+
+**17c.** Horizontal on the $x$-axis, vertical on the $y$-axis, falling in quadrant 1. $\frac yx$, $-\frac yx$, $\frac xy$ or $-\frac xy$?
+
+Vertical at $x=0$: $x$ is in the denominator. Falling for positive numbers: minus. $-\frac yx$.
+
+**17d.** Tell $x+y$ from $x+2y$.
+
+Both rise at the top right. Horizontal line: $y=-x$ or $y=-\frac x2$. At $(2,-1)$ the first gives 1, the second 0. So look at $(2,-1)$.
+
+**17e.** Which straight line solves $\frac{dy}{dx}=y-2x+3$?
+
+$y=ax+b$: $a=ax+b-2x+3$. $a=2$, then $2=b+3$, $b=-1$. $y=2x-1$.
+
+?? In 17a: which signs does the field have for $x>0$ above the height 2?
+=> $x$ positive, $2-y$ negative: it falls.
+
+## Step 18. The practice set
 
 1. **Field given:** letters, horizontal places, one point. Exclude.
 2. **Equation given:** the same clues for each picture. Compare one corner.
 3. **Fill in the slopes:** put the point into the rule. Pay attention to negative coordinates: $y-3x$ at $(-2,1)$ is $1-3\cdot(-2)=1+6=7$.
+
+**Six problems like the ones you will meet.** Cover the answers.
+
+**18a.** Slopes of $y-4x$ at $(-1,3)$, $(0,-2)$ and $(1,5)$? ***Answer:*** $7$, $-2$, $1$.
+
+**18b.** A field is horizontal along $y=-x$. $x+y$, $xy$, $x-y$, $\frac xy$ or $-\frac xy$? ***Answer:*** $x+y$.
+
+**18c.** A field is horizontal on both axes. In quadrant 1 it falls. ***Answer:*** $-xy$.
+
+**18d.** How do you recognize the picture of $3x-y$? ***Answer:*** Horizontal on the steep line $y=3x$ through $(1,3)$. To the right of it, it rises.
+
+**18e.** In the picture the row on the $x$-axis is vertical and the column on the $y$-axis is horizontal. Above the $x$-axis it falls on the left and rises on the right. ***Answer:*** $\frac xy$.
+
+**18f.** Slopes of $xy$ at $(2,3)$, $(-2,4)$ and $(-5,-1)$? ***Answer:*** $6$, $-8$, $5$.
 
 ## Summary
 
@@ -158,6 +369,11 @@ One picture is left.
 | vertical | where is the denominator 0? |
 | signs | does it rise or fall in this corner? |
 | one number | what does the rule give at an easy point? |
+
+- A short line is a promise: if a solution passes here, it has this slope.
+- Only $x$: columns. Only $y$: rows.
+- One matching point is a hint. Test a second one with other signs.
+- Solutions touch the short lines. They never cross them.
 
 ## Check yourself
 
@@ -197,19 +413,30 @@ One picture is left.
 12. $\frac{dy}{dx}=\cos x$. Which lines are parallel, and where is it horizontal first to the right of 0?
 => Columns. At $x=\frac\pi2$ (an angle in radians, about 1.57).
 
-13. **Health.** A drug amount $M$ follows $M'=6-0.2M$ over the time $t$. Which lines in the field are parallel, and where are they horizontal?
+13. $\frac{dy}{dx}=3x-y$. On which line do all short lines have the slope 2?
+=> $3x-y=2$, so $y=3x-2$.
+
+14. $\frac{dy}{dx}=2x-y$. Which corner has the steepest fall: $(3,3)$, $(-3,3)$, $(-3,-3)$ or $(3,-3)$?
+=> $3$, $-9$, $-3$, $9$. The left upper corner.
+
+15. **Health.** A drug amount $M$ follows $M'=6-0.2M$ over the time $t$. Which lines in the field are parallel, and where are they horizontal?
 => The rule contains only $M$, so all rows. Horizontal at $M=30$.
 
-14. **Machine learning.** A weight follows $\frac{dw}{dt}=-2(w-3)$. Does it rise or fall at $w=5$, and at $w=0$?
+16. **Machine learning.** A weight follows $\frac{dw}{dt}=-2(w-3)$. Does it rise or fall at $w=5$, and at $w=0$?
 => At $w=5$: $-4$, it falls. At $w=0$: $6$, it rises. From both sides it moves to 3.
 
-15. **Choose all that apply.** Which equations have a horizontal line at the origin? (A) $x+y$ (B) $xy+1$ (C) $x^2-y$ (D) $y-1$ (E) $3x$
+17. **Choose all that apply.** Which equations have a horizontal line at the origin? (A) $x+y$ (B) $xy+1$ (C) $x^2-y$ (D) $y-1$ (E) $3x$
 => A, C and E. B gives 1, D gives $-1$.
 
-16. **Find the mistake.** “For $y-4x$ I draw a line with the slope $-7$ at the point $(-2,1)$: $1-8=-7$.”
+18. **Find the mistake.** “For $y-4x$ I draw a line with the slope $-7$ at the point $(-2,1)$: $1-8=-7$.”
 => $4\cdot(-2)=-8$ and minus a minus gives plus: $1-(-8)=9$.
 
-17. **Mixed review (unit 5, lesson 3).** $f'(x)=x^2-4x$. On which interval is $f$ decreasing?
+19. Which straight line is a solution of $\frac{dy}{dx}=4x-2y$?
+=> $a=(4-2a)x-2b$: $a=2$, $b=-1$. $y=2x-1$.
+
+20. **Mixed review (unit 5, lesson 3).** $f'(x)=x^2-4x$. On which interval is $f$ decreasing?
 => $x(x-4)<0$ for $0<x<4$.
 
 **Ready for the practice set?** You need three clues: letters, horizontal places, one good point.
+
+**Next: lesson 7.4.** Now one curve gets a start point. You follow it through the field and read off heights and long-term behavior.

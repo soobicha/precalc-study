@@ -12,3 +12,26 @@ fig(3,'cone',r'$24\pi$, the same as $\frac{1}{3}\pi\cdot6^2\cdot2$.',[a,b],w=8.2
 a=P((-3.6,3.9),(0,10.6),'the region',step=1,ystep=3).poly([(sqrt(9*i/60),9*i/60) for i in range(61)]+[(0,9)],'#cfe2f5',None,0,al=.8).f(lambda x:x*x,B,0,3.1,lw=3).rect(0,4.8,sqrt(5),.4,'#fbe3cd',O,2.2).txt(1.1,5.9,'$r=x$',c=O,fs=17).txt(3.0,3.2,r'$y=x^2$',c=B,fs=16)
 b=P((-3.6,3.9),(0,10.6),'turned around the y-axis',step=1,ystep=3).sol(sqrt,0,9,k=.32,horiz=False,n=6).disc(5,sqrt(5),d=.4,k=.32,horiz=False)
 fig(4,'yaxis','Around the y-axis the disc lies flat. The thickness is $dy$.',[a,b],w=8.6,h=4.2)
+_p=[]
+for _n in (4,8,16):
+    _d=4/_n; _q=P((-.3,4.7),(-2.7,2.9),f'{_n} coins',step=1,ystep=1)
+    for _i in range(_n): _q.disc((_i+.5)*_d,sqrt((_i+1)*_d),d=_d,k=.14,lw=1.5 if _n>8 else 1.8)
+    _p.append(_q.op(lambda ax:ax.plot([4*i/80 for i in range(81)],[sqrt(4*i/80) for i in range(81)],color=B,lw=2.8,zorder=9)))
+fig(0,'stack','More coins, less error. The blue curve is the radius.',_p,w=10.4,h=3.3)
+_t=lambda x:x*x/2
+_a=P((0,3.5),(-5.4,5.6),'the region',step=1,ystep=2).area(_t,0,3,B).f(_t,B,0,3.15,lw=3).rect(1.94,0,.12,2,'#fbe3cd',O,2.2).txt(1.0,2.9,r'$y=\frac{x^2}{2}$',c=B,fs=18).txt(2.28,.8,'$r$',c=O,fs=19)
+_b=P((0,3.9),(-5.4,5.6),'the trumpet',step=1,ystep=2).sol(_t,0,3,k=.1,n=8).disc(2,2,d=.12,k=.1)
+fig(0,'trumpet','At $x=3$ the radius is 4.5. Most of the volume sits at the wide end.',[_a,_b],w=8.6,h=3.8)
+_c=lambda x:sqrt(max(0,25-x*x))
+_a=P((-5.9,6.3),(-5.8,6.2),'half circle',step=5,ystep=5,eq=True).area(_c,-5,5,B).f(_c,B,-5,5,lw=3).rect(2.85,0,.3,4,'#fbe3cd',O,2.2).txt(3.0,-.75,'3',c=O,fs=16).txt(-2.25,1.6,r'$r^2=25-x^2$',c=B,fs=12.5)
+_b=P((-5.9,6.3),(-5.8,6.2),'the ball',step=5,ystep=5,eq=True).sol(_c,-5,5,k=.2,n=5).sol(_c,3,5,k=.2,fc='#fbe3cd',ec=O,lw=2.6)
+fig(0,'ball','The orange cap: from $x=3$ to $x=5$.',[_a,_b],w=8,h=4)
+_u=lambda x:2*x*x
+_a=P((-1.2,1.5),(-2.2,2.5),'two regions',step=1,ystep=1).area(_u,0,1,G).poly([(sqrt(i/40),2*i/40) for i in range(41)]+[(0,2)],'#cfe2f5',None,0,al=.8).f(_u,K,0,1.06,lw=3).txt(.86,.38,'under',c=G,fs=13).txt(.32,1.45,'left',c=B,fs=13)
+_b=P((-1.2,1.5),(-2.2,2.5),'around the x-axis',step=1,ystep=1).sol(_u,0,1,k=.09,n=5,fc='#dcefdc',ec=G)
+_e=P((-1.2,1.5),(-2.2,2.5),'around the y-axis',step=1,ystep=1).sol(lambda y:sqrt(y/2),0,2,k=.28,horiz=False,n=5)
+fig(0,'two','The same curve, two regions, two solids: $\\frac{4\\pi}{5}$ and $\\pi$.',[_a,_b,_e],w=10.4,h=3.7)
+_q=P((-.6,9.4),(-3.3,3.4),'',axes=False,eq=True).seg((-.5,0),(9.2,0),D,1.2)
+for _i,_d in enumerate((4.6,4.8,4.0,2.4)): _q.disc(1+2*_i,_d/2,d=2,k=.12,fc='#f9dcd8',ec=R).txt(1+2*_i-.1,.55,str(_d),c=K,fs=16)
+_q.op(lambda ax:[t.set_zorder(12) for t in ax.texts]).txt(4,-3.0,'each disc 2 cm thick',c=D,fs=14)
+fig(0,'heart','The numbers are diameters in cm. Together about 104 cm$^3$.',[_q],w=6.4,h=3.6)
