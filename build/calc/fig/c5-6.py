@@ -28,3 +28,14 @@ for i in range(4):
     A,Z=L_[i],L_[i+1]; m=(A+Z)/2; cup=sin(pi*m/2.2+.42)<0; s.f(u,G if cup else R,A,Z,lw=3.2).txt(m,3.3 if not cup else -2.95,'cup' if cup else 'cap',c=G if cup else R,fs=14)
 for v in r: s.pt(v,u(v),None,c=O)
 fig(5,'count','Cap, cup, cap, cup: three changes, three inflection points.',[s],w=7.4,h=3.8)
+
+cu=lambda x:.6+.5*(x-3)**2; ca=lambda x:5.2-.5*(x-3)**2
+a=P((0,6),(-.6,6.2),'cup: above its tangent lines',xt=[],yt=[]).f(cu,G,.1,5.9,lw=3.2); b=P((0,6),(-.6,6.2),'cap: below its tangent lines',xt=[],yt=[]).f(ca,R,.1,5.9,lw=3.2)
+for x0 in(1.4,3,4.6): a.tan(cu,x0,K,half=1.25,lw=1.8).pt(x0,cu(x0),None,c=K); b.tan(ca,x0,K,half=1.25,lw=1.8).pt(x0,ca(x0),None,c=K)
+fig(0,'tangents','The curve leaves the tangent line upward in a cup and downward in a cap.',[a,b],w=9.6,h=3.6,cols=2)
+def kd(t,f,c1,c2,x=1.9,n=801): return P((-2.2,2.2),(-2.4,2.4),t,xt=[],yt=[]).f(f,c1,-x,0,lw=3.2,n=n).f(f,c2,0,x,lw=3.2,n=n).pt(0,0,None,c=O)
+fig(0,'kinds','The first three have an inflection point at 0. The last one has none.',[kd('$\\frac{x^3}{3}+\\frac{x}{2}$: yes',lambda x:x**3/3+x/2,R,G,1.6),kd('$\\frac{x^3}{2}$: yes',lambda x:x**3/2,R,G,1.66),kd('$\\sqrt[3]{x}$: yes',lambda x:float(np.cbrt(x)),G,R,2.1),kd('$\\frac{x^4}{4}$: no',lambda x:x**4/4,G,G,1.74)],w=12.4,h=3.1,cols=4)
+w_=lambda x:1.5*sin(x)+.25*x+1.6
+c=P((-.9,9.6),(0,5.9),None,xt=[],yt=[]).f(w_,B,0,9.1,lw=3.2,n=500)
+for n,x0,dx,dy in(('A',1.738,0,12),('B',pi,10,8),('C',4.545,0,-24),('D',5.35,14,-10),('E',2*pi,-14,6)): c.pt(x0,w_(x0),n,c=K,dx=dx,dy=dy,ha='center',fs=18)
+fig(0,'labels','Test every letter: is the bend different before and after it?',[c],w=7.2,h=3.8)

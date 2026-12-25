@@ -26,3 +26,13 @@ e_=P((0,5),(0,330),None,step=1,ystep=50,yl='C').f(K_,B,.5,5,lw=3).pt(2,120,'(2, 
 fig(4,'tank','Bottom 10 dollars, sides 2 dollars per square meter, volume 20 cubic meters.',[d,e_],w=9.2,h=3.7)
 s=P((0,5.4),(-.4,2.9),None,step=1,ystep=1,eq=True).f(sqrt,B,0,5.2,lw=3,n=900).pt(3,0,'(3, 0)',c=K,dx=8,dy=11).seg((3,0),(2.5,sqrt(2.5)),R,2.6).pt(2.5,sqrt(2.5),'$x=2.5$',c=R,dx=-4,dy=14,ha='right').tan(sqrt,2.5,D,half=1.1,lw=1.4,ls='--').seg((3,0),(1,1),'#bbbbbb',1.4).seg((3,0),(4,2),'#bbbbbb',1.4)
 fig(5,'distance','The shortest way is perpendicular to the tangent line.',[s],w=6.8,h=4)
+
+a=P((-8,68),(-8,44),axes=False,eq=True).rect(-6,32,72,8,'#cfe3f5','#cfe3f5',1).txt(30,36,'river',c=B,fs=14).seg((0,2),(0,32),R,3).seg((60,2),(60,32),R,3).seg((0,2),(60,2),R,3).txt(-3.5,17,'$x$',c=R,fs=16).txt(63.5,17,'$x$',c=R,fs=16).txt(30,-3,'$y=120-2x$',c=R,fs=15).txt(30,17,'field',c=G,fs=15)
+b=P((0,66),(0,2150),None,step=10,ystep=500,yl='A').f(lambda x:x*(120-2*x),B,0,60,lw=3).pt(30,1800,'(30, 1800)',c=G,dx=0,dy=10,ha='center').dash((30,0),(30,1800))
+fig(0,'fence','Only three sides need fence. The best field is twice as long as wide.',[a,b],w=10.2,h=3.4,wr=[1.15,1])
+s=P((-4.6,3.9),(-.7,7.4),None,step=1,ystep=1,eq=True).f(lambda x:x*x/2,B,-3.75,3.75,lw=3)
+for p0 in(3.2,2.3,.95,.62): s.seg((p0,p0*p0/2),(-p0-2/p0,(p0+2/p0)**2/2),D,1.5)
+r2=sqrt(2); s.seg((r2,1),(-2*r2,4),R,3.2).pt(r2,1,'$(\\sqrt{2},\\ 1)$',c=R,dx=9,dy=-12).pt(-2*r2,4,'$(-2\\sqrt{2},\\ 4)$',c=R,dx=-9,dy=-10,ha='right')
+fig(0,'normal','Normal lines of $y=\\frac{1}{2}x^2$. The thick one comes back closest to the middle.',[s],w=6.6,h=6)
+s=P((0,31),(0,.56),None,step=5,ystep=.1,xl='n',yl='tests').f(lambda n:1/n,B,2,30,lw=2).f(lambda n:.01*n,O,0,30,lw=2).f(lambda n:1/n+.01*n,R,2.1,30,lw=3.2).pt(10,.2,'(10, 0.2)',c=G,dx=0,dy=11,ha='center').txt(26.5,.08,'1/n',c=B,fs=14).txt(26,.215,'0.01n',c=O,fs=14).txt(23,.33,'tests per person',c=R,fs=14)
+fig(0,'pool','One part falls, one part rises. The best pool has 10 people.',[s],w=6.8,h=3.7)

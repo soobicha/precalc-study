@@ -773,46 +773,69 @@
 ],
 "c5-3": [
 "uc5l3_walk",
-"uc5l3_chart"
+"uc5l3_chart",
+"uc5l3_flip",
+"uc5l3_epi"
 ],
 "c5-4": [
+"uc5l4_window",
 "uc5l4_test",
-"uc5l4_powers"
+"uc5l4_powers",
+"uc5l4_thresh"
 ],
 "c5-5": [
+"uc5l5_level",
 "uc5l5_table",
-"uc5l5_walk"
+"uc5l5_walk",
+"uc5l5_range"
 ],
 "c5-6": [
 "uc5l6_slopes",
-"uc5l6_sort"
+"uc5l6_chord",
+"uc5l6_sort",
+"uc5l6_epi"
 ],
 "c5-7": [
 "uc5l7_chart",
-"uc5l7_touch"
+"uc5l7_touch",
+"uc5l7_convex",
+"uc5l7_dose"
 ],
 "c5-8": [
 "uc5l8_why",
-"uc5l8_zero"
+"uc5l8_zero",
+"uc5l8_bend",
+"uc5l8_newton"
 ],
 "c5-9": [
 "uc5l9_build",
-"uc5l9_from"
+"uc5l9_from",
+"uc5l9_conc",
+"uc5l9_zoom"
 ],
 "c5-10": [
 "uc5l10_scan",
-"uc5l10_match"
+"uc5l10_pos",
+"uc5l10_shift",
+"uc5l10_match",
+"uc5l10_draw"
 ],
 "c5-11": [
 "uc5l11_box",
-"uc5l11_wire"
+"uc5l11_wire",
+"uc5l11_near",
+"uc5l11_normal"
 ],
 "c5-12": [
 "uc5l12_walk",
-"uc5l12_lines"
+"uc5l12_pick",
+"uc5l12_lines",
+"uc5l12_loop"
 ],
 "c5-13": [
+"uc5l13_bisect",
 "uc5l13_scan",
+"uc5l13_rise",
 "uc5l13_count"
 ],
 "c6-1": [
