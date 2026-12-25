@@ -417,7 +417,8 @@ Here the bound is almost exact, because the third derivative hardly changes betw
 | $\ln x$ around 1, $x>1$ | $n!$ |
 
 Then try $n=1,2,3,\dots$ until the bound is small enough.
-| term missing in $P_n$ | you may use $n+1$ as the degree |
+
+If the next term is missing in $P_n$, you may use $n+1$ as the degree.
 
 ## Check yourself
 1. $\cos(0.6)$ around 0, error smaller than $0.001$?

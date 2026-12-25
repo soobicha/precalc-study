@@ -449,7 +449,6 @@ Divided by the width: the variance is 3. Look at which rules you needed: the bra
 | pieces | $\int_a^b+\int_b^c=\int_a^c$ |
 | odd, from $-a$ to $a$ | 0 |
 | $x$ on the lower bound | $-f(x)$ |
-
 | $x$ on both bounds | upper edge minus lower edge, each with its inner derivative |
 
 ## Check yourself
