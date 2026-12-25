@@ -5,6 +5,8 @@ The one idea behind the whole lesson: **freeze every input except one, and take 
 
 **Where you will use this.** Training a neural network needs one partial derivative of the loss for every weight: “If I move only this weight a little, does the loss go up or down?” In a regression model, $\frac{\partial}{\partial\text{age}}$ is the effect of age with everything else held constant. You know that sentence from epidemiology.
 
+**A good place to stop.** Steps 1 to 6 are about calculating, and two of the three practice sets belong to them. Steps 7 to 9 are about the meaning. Steps 10 to 12 do everything a second time, for the third practice set.
+
 @fig slices | The hill z = 5 − x² − y²/2 with the point (1, 1). Left: the wall y = 1 cuts a curve, and the tangent line in x-direction has slope −2. Right: the wall x = 1 cuts another curve, with slope −1.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
@@ -23,104 +25,273 @@ The one idea behind the whole lesson: **freeze every input except one, and take 
 => (c) $-2x\sin(x^2)$. See Calculus 1 lesson 3.1.
 => (d) $4x^2$, an ordinary function of $x$. See lesson 1.3.
 
-## Step 1. What a partial derivative is
+## Step 1. Background: a derivative compares two small pushes
 
-Take $f(x,y)=x^2y+3y^2$ at the input $(1,2)$. The output is $2+12=14$.
+Take $f(x)=x^2$ at $x=3$. Give the input a small push, for example from 3 to 3.1. The push is called $dx$, and here it is 0.1. The output moves from 9 to 9.61. This change is called $df$, and here it is 0.61. How many times as large as the push is the change?
 
-**Move only $x$.** $y$ stays at 2, so put 2 in for $y$:
+| Push $dx$ | New output | Change $df$ | $\frac{df}{dx}$ |
+| --- | --- | --- | --- |
+| 0.1 | 9.61 | 0.61 | 6.1 |
+| 0.01 | 9.0601 | 0.0601 | 6.01 |
+| 0.001 | 9.006001 | 0.006001 | 6.001 |
 
-$$ f(x,2)=2x^2+12\qquad\Rightarrow\qquad\text{derivative }4x,\text{ at }x=1:\;4
+The smaller the push, the closer the ratio comes to 6. That is the derivative at 3. **Near 3, the output moves 6 times as far as the input.**
 
-**Move only $y$.** Now $x$ stays at 1:
+There are two pictures for this. In a **graph** the ratio is rise over run, a slope. On **two number lines** there is no slope at all. There is a push on the first line and a longer push on the second line.
 
-$$ f(1,y)=y+3y^2\qquad\Rightarrow\qquad\text{derivative }1+6y,\text{ at }y=2:\;13
+@fig push | Two number lines for x². On the input line a push of 0.4 from 3 to 3.4. On the output line the answer, from 9 to 11.56, about 6 times as long.
 
-These two numbers are the **partial derivatives** at $(1,2)$. You write
+Remember the picture with the two lines. A graph needs a direction for every number, and with more inputs you run out of directions. The pushes always work.
+
+**The rules you need today.** They all come from Calculus 1:
+
+| Rule | Example |
+| --- | --- |
+| power | $x^5\to5x^4$ |
+| constant alone | $7\to0$ |
+| constant factor | $7x^2\to14x$ |
+| sine and cosine | $\sin x\to\cos x$ and $\cos x\to-\sin x$ |
+| exponential and logarithm | $e^x\to e^x$, $\;\ln x\to\frac1x$, $\;3^x\to\ln(3)\,3^x$ |
+| chain rule | $\sin(5x)\to5\cos(5x)$ and $e^{x^2}\to2x\,e^{x^2}$ |
+| product rule | $x\,e^x\to e^x+x\,e^x$ |
+
+Two lines are the most important ones today. **A constant alone disappears. A constant factor stays.**
+
+?? A function has the output 20 at $x=5$, and its derivative there is $-3$. The input grows by 0.2. Where is the output now, about?
+=> It changes by about $-3\cdot0.2=-0.6$. So it is about 19.4.
+
+## Step 2. Two inputs, two kinds of pushes
+
+Now take $f(x,y)=x^2y+3y^2$ at the input $(1,2)$. The output is $1\cdot2+3\cdot4=14$.
+
+The input is a point of a plane. The output is still one number, a point of a number line. But now you can push the input in two directions: to the right, then only $x$ changes, or up, then only $y$ changes.
+
+| Push | New input | Output | Change | Change divided by push |
+| --- | --- | --- | --- | --- |
+| none | $(1,2)$ | 14 | | |
+| 0.01 to the right | $(1.01,\,2)$ | 14.0402 | 0.0402 | 4.02 |
+| 0.01 up | $(1,\,2.01)$ | 14.1303 | 0.1303 | 13.03 |
+
+@fig plane | Left: the input plane with the point (1, 2), a red push of 0.2 to the right and a green push of 0.2 up. Right: the output line. The red push moves the output from 14 to 14.88, the green one from 14 to 16.72.
+
+With smaller and smaller pushes the two ratios come to 4 and 13. These are the two **partial derivatives** of $f$ at $(1,2)$. You write
 
 $$ \frac{\partial f}{\partial x}(1,2)=4\qquad\qquad\frac{\partial f}{\partial y}(1,2)=13
 
-The curly $\partial$ is read “partial” or “del”. It tells the reader: there are more inputs, and they are held still.
+The curly $\partial$ is a kind of d. You read “partial f, partial x”. It is there for the reader. It says: this function has more inputs, and all of them except one are held still.
 
-**Say it with small nudges.** If $x$ moves by 0.01, the output moves by about $4\cdot0.01=0.04$. If $y$ moves by 0.01, it moves by about 0.13. So at this place $f$ reacts more strongly to $y$.
+Why the word “partial”? Because each of the two numbers tells only a part of the story. The 4 knows nothing about what happens when $y$ moves. The 13 knows nothing about $x$.
 
-| Exact check | Output | Change |
-| --- | --- | --- |
-| $f(1,2)$ | 14 | |
-| $f(1.01,2)$ | 14.0402 | 0.0402 |
-| $f(1,2.01)$ | 14.1303 | 0.1303 |
+At this place $f$ is more **sensitive** to $y$: the same push has an effect about three times as large. And a partial derivative can be negative. Then the output falls when this input grows.
 
-?? $\frac{\partial f}{\partial x}(3,5)=-2$. $x$ grows from 3 to 3.1 and $y$ stays. What does the output do, about?
+@anim um2l1_push | **Watch it move: one push to the right, one push up.** The left picture is the input, the line on the right is the output. | The input point (1, 2) is pushed by 0.2 to the right, and the output moves from 14 to 14.88. Then it is pushed by 0.2 up, and the output moves to 16.72. With smaller pushes the ratios come to 4 and 13
+
+?? $\frac{\partial f}{\partial x}(3,5)=-2$. $x$ grows from 3 to 3.1, and $y$ stays. What does the output do, about?
 => It falls by about $2\cdot0.1=0.2$.
 
-## Step 2. A formula for every point
+## Step 3. Calculate it at one point: freeze first
 
-You don't want to put in the number first every time. So **pretend** that the other letter is a number. Then take the derivative.
+Where do the 4 and the 13 come from? You don't need the table with small pushes. Move only $x$. Then $y$ stays 2 the whole time, so put in the 2 **before** you do anything else:
+
+$$ f(x,2)=x^2\cdot2+3\cdot2^2=2x^2+12
+
+This is an ordinary function of $x$. Its derivative is $4x$, and at $x=1$ that is 4.
+
+Now move only $y$. Then $x$ stays 1:
+
+$$ f(1,y)=1^2\cdot y+3y^2=y+3y^2
+
+The derivative is $1+6y$, and at $y=2$ that is 13. Both numbers match the table in Step 2.
+
+**One more, with a logarithm.** $g(x,y)=xy^3+\ln x$ at the point $(2,1)$.
+
+- By $x$: freeze $y=1$. Then $g(x,1)=x+\ln x$, the derivative is $1+\frac1x$, and at $x=2$ it is 1.5.
+- By $y$: freeze $x=2$. Then $g(2,y)=2y^3+\ln2$. The $\ln2$ looks difficult, but it is only a number, about 0.69. Its derivative is 0. So the derivative is $6y^2$, and at $y=1$ it is 6.
+
+!! Freeze the other letter, not your own. | For $\frac{\partial f}{\partial x}$ the number goes in for $y$. If you put in the number for $x$ first, nothing is left that could move, and you get 0 every time.
+
+?? $f(x,y)=xy+y^2$. Find both partial derivatives at $(3,-1)$. Freeze first.
+=> By $x$: $f(x,-1)=-x+1$, derivative $-1$. By $y$: $f(3,y)=3y+y^2$, derivative $3+2y$, at $y=-1$ it is 1.
+
+## Step 4. One formula for all points: pretend
+
+You don't want to start again for every point. So **pretend** that the other letter is a number, but don't write a number. Leave the letter there. Then take the derivative.
 
 $$ \frac{\partial}{\partial x}\left(x^2y+3y^2\right)=2x\,y+0\qquad\qquad\frac{\partial}{\partial y}\left(x^2y+3y^2\right)=x^2+6y
 
-In the first one, $y$ is like a 7: the derivative of $7x^2$ is $14x$, and $3\cdot7^2$ is a constant. In the second one, $x^2$ is a constant factor in front of $y$, like $9y$, whose derivative is 9.
+In the first one, $y$ behaves like a 7. The derivative of $7x^2$ is $14x$, and $3\cdot7^2$ is a constant. In the second one, $x^2$ is a constant factor in front of $y$. It is like $9y$, and that has the derivative 9.
 
-Test it at $(1,2)$: $2\cdot1\cdot2=4$ and $1+12=13$. The same as before.
+@fig letter | The same formula x²y + 3y² twice. When x moves, only x is red, and the rest is gray like a number: the result is 2xy. When y moves, the letters y are green, and x² is gray: the result is x² + 6y.
 
-**Short notation.** $f_x$ means $\frac{\partial f}{\partial x}$, and $f_y$ means $\frac{\partial f}{\partial y}$.
+Test the formulas at $(1,2)$: $2\cdot1\cdot2=4$ and $1+12=13$. The same as before.
 
-!! The result still contains both letters. | “Freeze $y$” does not mean that $y$ disappears. In $\frac{\partial f}{\partial x}=2xy$ the $y$ is still there, because how fast $f$ changes in $x$-direction depends on where you stand.
+**A routine that always works.** Go through the function term by term, and ask the same question each time: **is my letter in this term?** If not, the term becomes 0. If yes, everything else in the term is a number. Here it is with $f(x,y)=x^3y^2-4y+7x$:
 
-?? $f(x,y)=x^3y^2-4y$. Find $f_x$ and $f_y$.
-=> $f_x=3x^2y^2$. $f_y=2x^3y-4$.
+| Term | $x$ moves | $y$ moves |
+| --- | --- | --- |
+| $x^3y^2$ | $3x^2y^2$ | $2x^3y$ |
+| $-4y$ | 0 | $-4$ |
+| $7x$ | 7 | 0 |
+| together | $3x^2y^2+7$ | $2x^3y-4$ |
 
-## Step 3. What the practice set asks
+@anim um2l1_terms | **Watch it move: term by term.** Say for each term what happens before you press Next. | The three terms of x³y² − 4y + 7x. First x moves: the terms give 3x²y², 0 and 7. Then y moves: they give 2x³y, −4 and 0
 
-**Terms without your letter.** They are constants, and their derivative is 0. For $f(x,y)=\cos(y)-y^3$ there is no $x$ at all, so $\frac{\partial f}{\partial x}=0$. If $x$ moves, nothing happens.
+**Four ways to write it.** They all mean the same:
 
-**A sum of one part with $x$ and one with $y$.** $f(x,y)=e^x+\sin(y^3)$. For $\frac{\partial f}{\partial y}$ the first part drops out: $3y^2\cos(y^3)$.
+| Notation | Where you see it |
+| --- | --- |
+| $\frac{\partial f}{\partial x}$ | everywhere |
+| $\frac{\partial}{\partial x}\left(x^2y\right)$ | with the formula itself instead of $f$ |
+| $f_x$ | short, in long calculations |
+| $\partial_xf$ | in research papers |
 
-**Other letters.** $h(a,b)=a+\sin(ab)$. For $\frac{\partial h}{\partial b}$ the letter $a$ is frozen. The inside $ab$ has the derivative $a$: $\frac{\partial h}{\partial b}=a\cos(ab)$. For $\frac{\partial h}{\partial a}$: $1+b\cos(ab)$.
+If you want the value at a point, write the point behind it: $\frac{\partial f}{\partial x}(1,2)$ or $f_x(1,2)$.
 
-**Looks like a product rule.** $f(x,y)=x^3\cos(y)$. Is it a product? Yes. But for $\frac{\partial f}{\partial y}$ the factor $x^3$ is only a number:
+!! The result still contains both letters. | “Freeze $y$” does not mean that $y$ disappears. In $f_x=2xy$ the $y$ is still there, because how fast $f$ changes in $x$-direction depends on where you stand.
+
+?? $f(x,y)=x^4y-5x+y^3$. Find $f_x$ and $f_y$.
+=> $f_x=4x^3y-5$ and $f_y=x^4+3y^2$.
+
+## Step 5. The first practice set: three kinds
+
+The practice set **Basic partial derivatives** has three kinds of questions, with four answers to choose from.
+
+**Kind 1: powers.** $f(x,y)=\frac{x^5}5+y^4$. Then $f_x=x^4$ and $f_y=4y^3$. The wrong answers are usually the derivative by the other letter, or both added up: $x^4+4y^3$.
+
+**Kind 2: sine and cosine.** $f(x,y)=y^2\sin(x)+x$. By $x$: $y^2$ is a factor in front and stays, so $f_x=y^2\cos(x)+1$. By $y$: $\sin(x)$ is now the factor, and the last term has no $y$. So $f_y=2y\sin(x)$.
+
+If your letter is **inside** the sine, you need the chain rule. For $f(x,y)=\cos(y^3)$ the derivative by $y$ is $-3y^2\sin(y^3)$.
+
+**Kind 3: your letter is not there at all.** $f(x,y)=e^y-5y$ has no $x$. Move $x$ as much as you like, the output doesn't care. So
+
+$$ \frac{\partial}{\partial x}\left(e^y-5y\right)=0
+
+In a picture this is a tin roof. Along the grooves it is level, everywhere.
+
+@fig roof | The surface z = 1 + cos y, like a tin roof. The red path runs in x-direction along a groove and stays level. The green path runs in y-direction and goes up and down.
+
+?? $f(x,y)=\cos(y)+y^2$. Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$.
+=> 0, because there is no $x$. And $-\sin(y)+2y$.
+
+## Step 6. The second practice set: four traps
+
+**Trap 1: two separate parts.** $f(x,y)=e^x+\sin(y^3)$. For $\frac{\partial f}{\partial y}$ the first part drops out: $3y^2\cos(y^3)$. Nothing with $x$ is left.
+
+**Trap 2: other letters.** $h(a,b)=a+\sin(ab)$. For $\frac{\partial h}{\partial b}$ the letter $a$ is frozen, and the inside $ab$ has the derivative $a$: $\frac{\partial h}{\partial b}=a\cos(ab)$. For $\frac{\partial h}{\partial a}$ the inside has the derivative $b$: $\frac{\partial h}{\partial a}=1+b\cos(ab)$. The names of the letters mean nothing. Only the letter below the line counts.
+
+**Trap 3: it looks like a product rule.** $f(x,y)=x^3\cos(y)$. Is it a product? Yes. But for $\frac{\partial f}{\partial y}$ the factor $x^3$ is only a number:
 
 $$ \frac{\partial}{\partial y}\left(x^3\cos y\right)=-x^3\sin y
 
-You need the product rule only when **your** letter appears in both factors, as in $x\,e^{xy}$ for $\frac{\partial}{\partial x}$.
+@fig factor | Three curves y·sin x with y frozen at 1, 2 and 3. The higher the factor, the taller the wave. The slopes at 0 are 1, 2 and 3: every slope is multiplied by the same factor.
 
-**Looks like a quotient rule.** $f(x,y)=\frac{x^2+1}{y}$. For $\frac{\partial f}{\partial x}$ divide by a number: $\frac{2x}{y}$. For $\frac{\partial f}{\partial y}$ write it as $(x^2+1)\,y^{-1}$: $-\frac{x^2+1}{y^2}$.
+The picture shows it for $y\sin x$. If you freeze $y=3$, the wave is three times as tall, and so every slope is three times as steep. A factor that doesn't move goes through the derivative and comes out unchanged.
 
-!! First ask: which letter moves? | Underline your letter in the formula. Everything without a line is a number. Many wrong choices in the practice set are the derivative by the other letter, or a product rule that nobody needs.
+You need the product rule only when **your** letter is in both factors. In $x\,e^{xy}$ the letter $x$ is in front and in the exponent. So by $x$ it is a real product:
+
+$$ \frac{\partial}{\partial x}\left(x\,e^{xy}\right)=1\cdot e^{xy}+x\cdot y\,e^{xy}\qquad\qquad\frac{\partial}{\partial y}\left(x\,e^{xy}\right)=x\cdot x\,e^{xy}
+
+By $y$ the $x$ in front is a number, and the chain rule is enough.
+
+**Trap 4: it looks like a quotient rule.** $f(x,y)=\frac{x^3-x}{\cos y}$. For $\frac{\partial f}{\partial x}$ you only divide by a number:
+
+$$ \frac{\partial f}{\partial x}=\frac{3x^2-1}{\cos y}
+
+And if your letter is only in the denominator? Then write it as a negative power. For $\frac{x^2+1}y=(x^2+1)\,y^{-1}$ the derivative by $y$ is $-(x^2+1)\,y^{-2}=-\frac{x^2+1}{y^2}$.
+
+**Power or exponential?** $x^{3y}$ can be both. By $x$, the exponent $3y$ is a number like 6, so it is a power: $3y\,x^{3y-1}$. By $y$, the base $x$ is a number like 2, so it is an exponential function: $3\ln(x)\,x^{3y}$.
+
+Everything in one table, always for “$x$ moves”:
+
+| My letter is … | What to do | Example |
+| --- | --- | --- |
+| nowhere in the term | 0 | $y^3\to0$ |
+| in one factor | the other factor stays | $y^2\sin x\to y^2\cos x$ |
+| inside a function | chain rule | $e^{xy}\to y\,e^{xy}$ |
+| in two factors | product rule | $x\,e^{xy}\to e^{xy}+xy\,e^{xy}$ |
+| only in the numerator | divide by the number | $\frac{x^2}{y}\to\frac{2x}{y}$ |
+| only in the denominator | negative power | $\frac{y}{x^2}\to-\frac{2y}{x^3}$ |
+| in the exponent | exponential function | $2^{xy}\to y\ln(2)\,2^{xy}$ |
+
+!! First ask: which letter moves? | Underline your letter in the formula. Everything without a line is a number. Many wrong answers in the practice set are the derivative by the other letter, or a product rule that nobody needs.
 
 ?? $f(x,y)=y^3\ln(x)$. Find $\frac{\partial f}{\partial y}$ and $\frac{\partial f}{\partial x}$.
-=> $3y^2\ln(x)$ and $\frac{y^3}{x}$.
+=> $3y^2\ln(x)$ and $\frac{y^3}{x}$. Neither of them needs a product rule.
 
-## Step 4. The picture: slopes of two slices
+## Step 7. The picture: slopes of two slices
 
-Now $f(x,y)=5-x^2-\frac12y^2$, the hill in {slices}. At $(1,1)$ the height is 3.5.
+Now to the meaning. Take $f(x,y)=5-x^2-\frac12y^2$, the hill in {slices}. At $(1,1)$ the height is 3.5.
 
-Moving only $x$ means that you walk along the wall $y=1$. The wall cuts the curve $z=4.5-x^2$ out of the hill. **$\frac{\partial f}{\partial x}$ is the slope of this curve:** $-2x=-2$. In $x$-direction the path goes down steeply.
+Freezing $y=1$ means: cut the hill with an upright wall at $y=1$. The cut is a curve, $z=4.5-x^2$. When only $x$ moves, you walk on this curve. **So $\frac{\partial f}{\partial x}$ is the slope of the curve:** $-2x$, and at $x=1$ that is $-2$. The path goes down steeply.
 
-Along the wall $x=1$ the curve is $z=4-\frac12y^2$. Its slope is $\frac{\partial f}{\partial y}=-y=-1$.
+Freezing $x=1$ gives another wall, and its curve is $z=4-\frac12y^2$. Its slope is $\frac{\partial f}{\partial y}=-y$, here $-1$.
+
+@fig cuts | The two cut curves as ordinary graphs. Left: z = 4.5 − x² with the tangent line at x = 1; one step to the right goes 2 down. Right: z = 4 − y²/2 with the tangent line at y = 1; one step to the right goes 1 down.
+
+Look at the left picture. A small push to the right leads to a small change of the height. Rise over run gives a slope between two points. When the push gets smaller, this becomes the slope of the tangent line. You can read it off: one step to the right, 2 steps down.
 
 @anim um2l1_slopes | **Watch it move: two slopes at one point.** | A point on the hill z = 5 − x² − y²/2. First the slice in x-direction with its tangent line, slope −2. Then the slice in y-direction, slope −1
 
 The point is the same, but there are two slopes. “The slope of a surface at a point” makes sense only if you say in which direction. All other directions come in lesson 2.2.
 
+**Where is $f_x=0$ on this hill?** $-2x=0$ gives $x=0$. There the paths in $x$-direction are level, exactly on the ridge. And $f_y=0$ gives $y=0$. Both are 0 only at the origin, at the top. In unit 3 you will find highest and lowest points like this.
+
 ?? At a point of a surface, $f_x=0$ and $f_y=3$. What do you feel when you walk in $x$-direction, and what in $y$-direction?
 => In $x$-direction it is level at this moment. In $y$-direction it goes up with slope 3.
 
-## Step 5. The definition as a limit
+## Step 8. When there is no picture
 
-In Calculus 1 the derivative was the limit of a difference quotient. Here it is the same, with the nudge $h$ in only one place:
+Slopes of slices need a graph, and a graph needs two inputs and one output. Don't get too used to it. The pushes of Step 2 work for everything.
+
+**Three inputs.** $w(x,y,z)=x^2yz^3$. Freeze two letters each time:
+
+$$ \frac{\partial w}{\partial x}=2xyz^3\qquad\frac{\partial w}{\partial y}=x^2z^3\qquad\frac{\partial w}{\partial z}=3x^2yz^2
+
+At $(1,2,1)$ they are 4, 1 and 6. The output reacts most to $z$.
+
+**A very small neural network.** A model has two weights and predicts $2w_1+5w_2$. The right answer would be 12. The loss is the squared error, $L(w_1,w_2)=(2w_1+5w_2-12)^2$. At the moment both weights are 1. The inside is $2+5-12=-5$. The chain rule gives
+
+$$ \frac{\partial L}{\partial w_1}=2\,(2w_1+5w_2-12)\cdot2=-20\qquad\qquad\frac{\partial L}{\partial w_2}=2\,(2w_1+5w_2-12)\cdot5=-50
+
+Both are negative, so the loss falls when you make the weights larger. The second weight has more effect. That is exactly what a training step uses. A large model has billions of weights, and the calculation for each of them is the same.
+
+**Several outputs.** For $\left(x+y,\;xy\right)$ take the derivative of each component: by $x$ that is $(1,\,y)$. More about it in lesson 2.7.
+
+In all three cases there is no slope to see. But the sentence stays the same: **change of the output, divided by the push of one input.**
+
+?? $f(x,y,z)=xy+z^2\ln y$. Find $\frac{\partial f}{\partial y}$.
+=> $x+\frac{z^2}{y}$. Both $x$ and $z$ are numbers here.
+
+## Step 9. The definition as a limit
+
+In Calculus 1 you wrote the idea of the small push as a limit. The push is called $h$:
+
+$$ f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+
+On top is the change of the output: the new value minus the old one. Below is the push. And the limit says: don't use one particular push. Let it get smaller and smaller, and see where the ratio goes.
+
+With two inputs it is the same. There is an $h$ in only one place, because only one input moves:
 
 $$ \frac{\partial f}{\partial x}(a,b)=\lim_{h\to0}\frac{f(a+h,\,b)-f(a,b)}{h}\qquad\frac{\partial f}{\partial y}(a,b)=\lim_{h\to0}\frac{f(a,\,b+h)-f(a,b)}{h}
 
 @fig nudge | A point (a, b) in the plane. A red step of length h to the right leads to (a + h, b). A green step of length h up leads to (a, b + h).
 
-You will almost never calculate with it. But if you see such a limit, you should recognize it: look where the $h$ stands.
+**Do it once with the definition.** $f(x,y)=x^2y$ at $(3,2)$, by $x$. The old value is 18. The new value is
 
-?? Which partial derivative is $\lim_{h\to0}\frac{f(3,\,1+h)-f(3,1)}{h}$?
-=> $h$ is added to the second input, so it is $\frac{\partial f}{\partial y}(3,1)$.
+$$ f(3+h,\,2)=(3+h)^2\cdot2=(9+6h+h^2)\cdot2=18+12h+2h^2
 
-## Step 6. Do it twice: second partial derivatives
+Subtract 18, divide by $h$: $\frac{12h+2h^2}{h}=12+2h$. For $h\to0$ this goes to 12. The rule from Step 4 says $2xy=2\cdot3\cdot2=12$. The same, and much faster.
 
-$f_x$ and $f_y$ are functions again. So you can take partial derivatives of them too. Take $f(x,y)=x^3y^2$:
+@anim um2l1_limit | **Watch it move: the push gets smaller.** The curve is the slice y = 2 of $x^2y$. | The slice 2x². A line through the points at 3 and 3 + h has the slope 12 + 2h. While h shrinks from 2 to 0, the line turns into the tangent line with slope 12
+
+You will almost never calculate with the definition. But it says exactly what a partial derivative is, and in lesson 2.2 a small change in it gives slopes in every direction. If you see such a limit in a book, look where the $h$ stands.
+
+?? Which partial derivative is $\lim_{h\to0}\frac{f(4,\,1+h)-f(4,1)}{h}$?
+=> $h$ is added to the second input, so it is $\frac{\partial f}{\partial y}(4,1)$.
+
+## Step 10. Do it twice: second partial derivatives
+
+$f_x$ and $f_y$ are functions of $x$ and $y$ again. So you can take partial derivatives of them too. Each of the two has two, which makes four. Take $f(x,y)=x^3y^2$:
 
 @fig tree | A tree. At the top x³y². Below it on the left the derivative by x, 3x²y², and on the right the derivative by y, 2x³y. Below them four second derivatives: 6xy², 6x²y, 6x²y, 2x³. The two in the middle are equal.
 
@@ -131,27 +302,77 @@ $f_x$ and $f_y$ are functions again. So you can take partial derivatives of them
 | $\frac{\partial^2f}{\partial y\,\partial x}=f_{xy}$ | first $x$, then $y$ | $6x^2y$ |
 | $\frac{\partial^2f}{\partial x\,\partial y}=f_{yx}$ | first $y$, then $x$ | $6x^2y$ |
 
-The last two are called **mixed**, and they are equal. That is no accident: **if the second derivatives are continuous, the order doesn't matter** (Schwarz's theorem). This holds for every function that you will meet in the practice sets.
+**How to read the long notation.** $\frac{\partial^2f}{\partial y\,\partial x}$ is short for $\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)$. What stands next to $f$ is done first, so you read from right to left. In the short notation $f_{xy}$ you read from left to right: first $x$, then $y$. That is a bit annoying, but in Step 11 you will see that it almost never matters.
 
-So choose the easier order. For $f=xy^2+e^{\cos y}$ and a mixed derivative, begin with $x$: $f_x=y^2$, and then $f_{xy}=2y$. The ugly part is gone in one step.
+**What the pure ones mean.** $f_x$ is the slope of a slice. $f_{xx}$ says how this slope changes while you walk. That is the bending of the slice, as in Calculus 1. If $f_{xx}>0$, the slice bends up like a bowl. If $f_{xx}<0$, it bends down like a hill. For the hill of Step 7, $f_{xx}=-2$ and $f_{yy}=-1$.
 
-**Third order** works the same way. $\frac{\partial^3}{\partial x^3}(x^4y)$: $4x^3y\to12x^2y\to24xy$.
+@fig bend | Three slices. Left: a curve that bends up, second derivative positive. Middle: a straight line, second derivative 0. Right: a curve that bends down, second derivative negative.
 
-**With an exponential.** $f=e^{2xy}$. By $x$: $2y\,e^{2xy}$. Once more: $4y^2e^{2xy}$. The factor $2y$ is a number here, and each derivative brings it out again.
-
-!! $\frac{\partial^2f}{\partial x^2}$ is not $\left(\frac{\partial f}{\partial x}\right)^2$. | The small 2 says “derivative twice”. It does not mean “squared”.
+!! $\frac{\partial^2f}{\partial x^2}$ is not $\left(\frac{\partial f}{\partial x}\right)^2$. | The small 2 says “derivative twice”. It does not mean “squared”. For $x^3y^2$ the first is $6xy^2$, and the second would be $9x^4y^4$.
 
 ?? $f(x,y)=x^2+3xy+y^4$. Find $f_{xx}$, $f_{yy}$ and $f_{xy}$.
 => $f_x=2x+3y$ and $f_y=3x+4y^3$. So $f_{xx}=2$, $f_{yy}=12y^2$, $f_{xy}=3$.
+
+## Step 11. The order of a mixed derivative doesn't matter
+
+$f_{xy}$ and $f_{yx}$ are called **mixed** derivatives. In the tree both were $6x^2y$. Look again at how different the two ways were: one went over $3x^2y^2$, the other one over $2x^3y$. Was that luck, because $x^3y^2$ is so simple? Try something harder, $f(x,y)=x^2y^3+e^{xy}$:
+
+| | First step | Second step |
+| --- | --- | --- |
+| first $x$, then $y$ | $2xy^3+y\,e^{xy}$ | $6xy^2+e^{xy}+xy\,e^{xy}$ |
+| first $y$, then $x$ | $3x^2y^2+x\,e^{xy}$ | $6xy^2+e^{xy}+xy\,e^{xy}$ |
+
+The same again. This is a theorem, and it carries the name of **Schwarz**: if the second derivatives are continuous near the point, then $f_{xy}=f_{yx}$. All functions in the practice set are of this kind. Exceptions exist, but people have to build them on purpose.
+
+**Why it is true.** Take a small rectangle in the input plane, and write down the output at the four corners. Here is one for $f(x,y)=x^2y$, a bit larger so that you can see the numbers:
+
+@fig corners | A rectangle with the corners (1, 1), (2, 1), (1, 3) and (2, 3). The outputs of x²y are 1, 4, 3 and 12. The changes to the right are 3 below and 9 above. The changes upward are 2 on the left and 8 on the right. Both differences are 6.
+
+To the right, the output changes by 3 on the lower side and by 9 on the upper side. While you go up, this change grows by $9-3=6$. Now the other way around. Upward, the output changes by 2 on the left and by 8 on the right. While you go right, this change grows by $8-2=6$.
+
+It has to be the same number, because both are the same calculation with four corners: $12-4-3+1$. Divide by the two sides and let the rectangle shrink. Then the first one becomes $f_{xy}$ and the second one $f_{yx}$.
+
+@anim um2l1_corner | **Watch it move: four corners, two ways.** | The outputs 1, 4, 3 and 12 of x²y at the corners of a rectangle. The changes to the right are 3 and 9, their difference is 6. The changes upward are 2 and 8, their difference is also 6
+
+**What a mixed derivative means.** It says how much the effect of one input depends on the other one. You know that from your work: it is an **interaction**. In the risk score $R=0.02a+0.5d+0.01ad$, with age $a$ and dose $d$, one more unit of dose adds $R_d=0.5+0.01a$. And $R_{da}=0.01$: with each year of age the dose effect grows by 0.01. Without the term $ad$ the mixed derivative is 0, and there is no interaction.
+
+**Choose the easier order.** For $f=xy^2+e^{\cos y}$ and a mixed derivative, begin with $x$: $f_x=y^2$, and then $f_{xy}=2y$. The ugly part is gone in one step.
+
+?? $f(x,y)=x^3+\ln(1+x^4)+5xy^2$. Find $\frac{\partial^2f}{\partial y\,\partial x}$ the easy way.
+=> The notation says first $x$. But the order doesn't matter, so begin with $y$: $f_y=10xy$. Then by $x$: $10y$.
+
+## Step 12. The third practice set: higher orders
+
+The practice set **Higher order partial derivatives** has four kinds. You type the answer yourself.
+
+**Twice by $x$.** $f(x,y)=y^2\ln(x)+x^3$. First $\frac{y^2}{x}+3x^2$, then $-\frac{y^2}{x^2}+6x$. If $x$ stands only to the first power, as in $x\sin y$, the first derivative is $\sin y$ and the second one is 0.
+
+**Twice by $y$, with $y$ in an exponent.** $f(x,y)=e^{2xy}$. By $y$ the inside has the derivative $2x$, a number here. Each derivative brings it out once more:
+
+$$ e^{2xy}\;\to\;2x\,e^{2xy}\;\to\;4x^2e^{2xy}
+
+**Twice by the base.** $f(x,y)=x^{3y}$, twice by $x$. It is a power with the exponent $3y$. So the exponent comes down, and it gets smaller by 1 each time:
+
+$$ x^{3y}\;\to\;3y\,x^{3y-1}\;\to\;3y(3y-1)\,x^{3y-2}
+
+**Three times.** $\frac{\partial^3}{\partial x^3}(x^4y)$: $\;4x^3y\to12x^2y\to24xy$. And for $\cos(2x)+y^3$: $\;-2\sin(2x)\to-4\cos(2x)\to8\sin(2x)$. The part with $y$ is gone after the first step.
+
+**Mixed.** $f(x,y)=x^3-2xy+y^2$. By $x$: $3x^2-2y$. Then by $y$: $-2$. Only a term with both letters survives a mixed derivative.
+
+?? $f(x,y)=x^2e^{y}+7xy$. Find $f_{yy}$ and $f_{xy}$.
+=> $f_y=x^2e^y+7x$, so $f_{yy}=x^2e^y$. And $f_{xy}=2x\,e^y+7$.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| How do I compute $\frac{\partial f}{\partial x}$? | treat every other letter as a number, then the usual rules |
+| What does $\frac{\partial f}{\partial x}$ say? | how many times as far as $x$ the output moves, when only $x$ moves |
+| How do I compute it? | treat every other letter as a number, then the usual rules |
 | A term without $x$? | its derivative by $x$ is 0 |
 | Product rule? | only if my letter is in both factors |
 | In the graph? | slope of the slice in that direction |
+| As a limit? | the $h$ stands only in my input |
+| $f_{xx}$? | twice by $x$, the bending of the slice |
 | $f_{xy}$ and $f_{yx}$? | equal, choose the easier order |
 
 ## Check yourself
@@ -159,13 +380,13 @@ So choose the easier order. For $f=xy^2+e^{\cos y}$ and a mixed derivative, begi
 1. $f(x,y)=\frac{x^4}{4}+y^3$. Find $\frac{\partial f}{\partial x}$.
 => $x^3$. The term $y^3$ is a constant.
 
-2. $f(x,y)=x\sin(y)+y$. Find both partial derivatives.
-=> $f_x=\sin(y)$ and $f_y=x\cos(y)+1$.
+2. $f(x,y)=3x\sin(y)-2y$. Find both partial derivatives.
+=> $f_x=3\sin(y)$ and $f_y=3x\cos(y)-2$.
 
-3. $f(x,y)=5y^2-\cos(y)$. Find $\frac{\partial f}{\partial x}$.
+3. $f(x,y)=5y^2-e^y$. Find $\frac{\partial f}{\partial x}$.
 => 0. There is no $x$.
 
-4. $f(x,y)=\cos(x)+\sin(y^2)$. Find $\frac{\partial f}{\partial y}$.
+4. $f(x,y)=\ln(x)+\sin(y^2)$. Find $\frac{\partial f}{\partial y}$.
 => $2y\cos(y^2)$.
 
 5. $h(a,b)=b-\sin(ab)$. Find $\frac{\partial h}{\partial a}$.
@@ -175,36 +396,48 @@ So choose the easier order. For $f=xy^2+e^{\cos y}$ and a mixed derivative, begi
 => $3^a$, and $\ln(3)\,3^a(2+b)$.
 
 7. $f(x,y)=x^4\cos(y)$. Which one is $\frac{\partial f}{\partial y}$? (a) $4x^3\cos y-x^4\sin y$. (b) $-x^4\sin y$. (c) $-4x^3\sin y$.
-=> (b). $x^4$ is only a number here. (a) is a product rule that is not needed.
+=> (b). $x^4$ is only a number here. (a) is a product rule that nobody needs.
 
 8. $f(x,y)=\frac{y^3}{x}$. Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$.
 => $-\frac{y^3}{x^2}$ and $\frac{3y^2}{x}$.
 
-9. $f(x,y)=x\,e^{xy}$. Find $f_x$.
-=> $x$ is in both factors, so product rule: $e^{xy}+xy\,e^{xy}$.
+9. $f(x,y)=\frac{x-\ln(x)}{y^2}$. Find $\frac{\partial f}{\partial x}$.
+=> Divide by the number $y^2$: $\frac{1-\frac1x}{y^2}$.
 
-10. $f(x,y)=x^2-xy$. Find $f_x(2,3)$ and say in words what it means.
+10. $f(x,y)=y\,e^{xy}$. Find $f_y$ and $f_x$.
+=> By $y$ it is a real product: $e^{xy}+xy\,e^{xy}$. By $x$ the $y$ in front is a number: $y^2e^{xy}$.
+
+11. $f(x,y)=x^2-xy$. Find $f_x(2,3)$, and say in words what it means.
 => $f_x=2x-y=1$. If $x$ grows a little from 2 and $y$ stays 3, the output grows about as much as $x$.
 
-11. Find $f_{xx}$ for $f(x,y)=y\sin(x)+\ln(x)$.
+12. $f(2,7)=30$, $f_x(2,7)=4$ and $f_y(2,7)=-10$. Estimate $f(2.05,\,7)$ and $f(2,\,7.05)$.
+=> $30+4\cdot0.05=30.2$ and $30-10\cdot0.05=29.5$.
+
+13. At the point $(1,-2)$ of the surface $z=x^2-y^2$: what is the slope in $x$-direction, and what in $y$-direction?
+=> $2x=2$ and $-2y=4$. Both go up.
+
+14. Find $f_{xx}$ for $f(x,y)=y\sin(x)+\ln(x)$.
 => $f_x=y\cos x+\frac1x$, $f_{xx}=-y\sin x-\frac1{x^2}$.
 
-12. Find $f_{yy}$ for $f(x,y)=e^{3xy}$.
+15. Find $f_{yy}$ for $f(x,y)=e^{3xy}$.
 => $f_y=3x\,e^{3xy}$, $f_{yy}=9x^2e^{3xy}$.
 
-13. Find $\frac{\partial^2f}{\partial x\,\partial y}$ for $f(x,y)=5xy-x+e^{y^2}$.
+16. Find $\frac{\partial^2f}{\partial x\,\partial y}$ for $f(x,y)=5xy-x+e^{y^2}$.
 => Begin with $x$: $5y-1$. Then by $y$: 5.
 
-14. Find $\frac{\partial^3f}{\partial x^3}$ for $f(x,y)=\sin(x)+y^5$.
+17. Find $\frac{\partial^3f}{\partial x^3}$ for $f(x,y)=\sin(x)+y^5$.
 => $\cos x\to-\sin x\to-\cos x$.
 
-15. Find the mistake. “$\frac{\partial}{\partial x}(x^2+y^2)=2x+2y$.”
+18. Which sentences are true? Choose all. (a) $f_x=0$ everywhere means that $f$ doesn't depend on $x$. (b) $f_x$ never contains $y$. (c) $f_{xy}$ says how the slope in $x$-direction changes when you move in $y$-direction. (d) $f_{xx}=(f_x)^2$.
+=> (a) and (c).
+
+19. Find the mistake. “$\frac{\partial}{\partial x}(x^2+y^2)=2x+2y$.”
 => $y^2$ is a constant, so its derivative by $x$ is 0. The result is $2x$.
 
-16. A risk model is $R(a,d)=0.02a+0.5d+0.01ad$, with age $a$ and dose $d$. Find $\frac{\partial R}{\partial d}$. What does it say?
-=> $0.5+0.01a$. One more unit of dose raises the risk score more for older people. This is an interaction.
+20. A model for a blood value is $B(w,t)=80+0.4w-3t+0.05wt$, with weight $w$ and hours of sleep $t$. Find $\frac{\partial B}{\partial t}$ for a person with $w=70$. What does it say? And what is $B_{wt}$?
+=> $-3+0.05\cdot70=0.5$. For this person one more hour goes with about 0.5 more. $B_{wt}=0.05$, the interaction: the effect of sleep grows with the weight.
 
-17. **Mixed review (unit 1, lesson 3).** $f(x,y)=x^2-3y$. Which curve is the slice at $y=2$, and what is its slope at $x=1$?
+21. **Mixed review (unit 1, lesson 3).** $f(x,y)=x^2-3y$. Which curve is the slice at $y=2$, and what is its slope at $x=1$?
 => $z=x^2-6$, a parabola. The slope is $2x=2$, and that is $f_x(1,2)$.
 
-**Ready for the practice sets?** There are three: **Basic partial derivatives**, **Finding partial derivatives** and **Higher order partial derivatives**. If questions 5, 7, 8 and 13 went well, start. After this lesson comes the first quiz of the unit.
+**Ready for the practice sets?** There are three: **Basic partial derivatives**, **Finding partial derivatives** and **Higher order partial derivatives**. If questions 5, 7, 8 and 16 went well, start. After this lesson comes the first quiz of the unit.

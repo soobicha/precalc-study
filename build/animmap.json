@@ -1200,26 +1200,47 @@
 "um1l6_moves"
 ],
 "m2-1": [
-"um2l1_slopes"
+"um2l1_push",
+"um2l1_terms",
+"um2l1_slopes",
+"um2l1_limit",
+"um2l1_corner"
 ],
 "m2-2": [
+"um2l2_step",
+"um2l2_wall",
 "um2l2_turn",
 "um2l2_descent"
 ],
 "m2-3": [
-"um2l3_peaks"
+"um2l3_twist",
+"um2l3_peaks",
+"um2l3_two",
+"um2l3_budget"
 ],
 "m2-4": [
-"um2l4_race"
+"um2l4_sweep",
+"um2l4_secant",
+"um2l4_race",
+"um2l4_helix",
+"um2l4_train"
 ],
 "m2-5": [
-"um2l5_hike"
+"um2l5_nudge",
+"um2l5_tree",
+"um2l5_hike",
+"um2l5_gap"
 ],
 "m2-6": [
-"um2l6_circle"
+"um2l6_circle",
+"um2l6_fan",
+"um2l6_tip",
+"um2l6_ellipse"
 ],
 "m2-7": [
-"um2l7_grid"
+"um2l7_morph",
+"um2l7_grid",
+"um2l7_walk"
 ],
 "m2-8": [
 "um2l8_two"
