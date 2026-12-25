@@ -24,8 +24,10 @@ $$ \text{for every }\varepsilon>0\text{ there is an }M\text{ with }\lvert a_n-L\
 => (b) $n+2>\frac6\varepsilon$, so $n>\frac6\varepsilon-2$. Turning both sides over flips the sign.
 => (c) $\left[\frac{x^{-2}}{-2}\right]_1^b=\frac12-\frac{1}{2b^2}$
 => (d) For $\lvert r\rvert<1$.
-
 ## Step 1. The definition as a game
+“The terms get closer and closer to $L$” is a good picture, but not a definition. How close? From where on? $1+\frac1n$ also gets closer and closer to $0.9$, and still $0.9$ isn't its limit. A definition must settle that.
+
+A sequence is a function of its index: put in $n=1,2,3,\dots$ and get $a_1,a_2,a_3,\dots$ Draw the dots. They may jump around at the start. You want to say: **in the end** they stay as near to $L$ as anybody wishes.
 
 Your opponent chooses a small number $\varepsilon$ (epsilon). It is the half width of a band around $L$. You answer with an $M$. You win if **all** terms after $M$ lie in the band. If you can win against **every** $\varepsilon$, then $\lim a_n=L$.
 
@@ -38,14 +40,26 @@ For $a_n=\frac{3n}{n+2}$ and $L=3$:
 | 0.1 | 58 | $a_{59}=2.902$ |
 
 @anim ud6l18_band | **Watch it move: the band gets narrower.** | For ε = 1, 0.5 and 0.25 the place M moves to 4, 10 and 22; after it all dots stay inside
+**Read the sentence piece by piece:**
+
+| Symbols | Words | In the drawing |
+| --- | --- | --- |
+| for every $\varepsilon>0$ | however small a distance you name | any band around $L$, from $L-\varepsilon$ to $L+\varepsilon$ |
+| there is an $M$ | I find a place | a vertical line |
+| for all $n>M$ | for everything after this place | all dots to the right |
+| $\lvert a_n-L\rvert<\varepsilon$ | the distance to $L$ is smaller | the dots lie in the band |
+
+If that is true, you say: $a_n$ **converges** to $L$, and write $\lim_{n\to\infty}a_n=L$.
+
+**Why $0.9$ is not the limit of $1+\frac1n$:** take $\varepsilon=0.05$. The band goes from $0.85$ to $0.95$. No dot is ever inside, since all are above 1. One $\varepsilon$ without an $M$ is enough to lose.
 
 !! first $\varepsilon$, then $M$. | $M$ may depend on $\varepsilon$. A smaller band needs a larger $M$. Nobody asks for one $M$ that fits all.
 
 ?? For the alternating $1,-1,1,-1,\dots$ and $L=0$: which $\varepsilon$ beats you?
 => For example $\varepsilon=0.5$. No term ever lies in the band.
+**And if some dots before $M$ already lie in the band?** Doesn't matter. What counts is that none **after** $M$ leaves it.
 
 ## Step 2. A proof with it
-
 **Claim:** $\lim\frac{3n}{n+2}=3$.
 
 **On scratch paper,** find $M$:
@@ -61,42 +75,112 @@ $$ \lvert a_n-3\rvert=\frac{6}{n+2}<\frac6n<\frac6M=\varepsilon
 Done. The $M$ may be larger than necessary. Nobody asks for the smallest one.
 
 **With alternating signs** it is just as easy: $\left|\frac{(-1)^n}{n}-0\right|=\frac1n<\varepsilon$ for $n>\frac1\varepsilon$.
+**The alternating one in full,** because absolute values do all the work. Claim: $\frac{(-1)^n\,4}{n}\to0$.
+
+1. What must be true? $\left|\frac{(-1)^n4}{n}-0\right|<\varepsilon$.
+2. The bars remove the sign: $\frac4n<\varepsilon$. ($n$ is positive.)
+3. Turn both sides over. The sign $<$ flips: $\frac n4>\frac1\varepsilon$, so $n>\frac4\varepsilon$.
+4. So $M=\frac4\varepsilon$ works.
+
+Try it: $\varepsilon=0.5$ gives $M=8$. $\lvert a_9\rvert=0.444$, in the band. $\varepsilon=0.01$ gives $M=400$.
+
+@fig alt | The dots of (−1)ⁿ·4/n jump above and below 0; with ε = 0.5 all dots after M = 8 lie in the band.
+
+**$M$ is a function of $\varepsilon$.** That is the heart. You don't give one number, you give a **recipe** that works for each $\varepsilon$ anybody will ever name.
+
+!! work backward, write forward. | You find $M$ by starting from the goal. In the finished proof you start with “Choose $M=\dots$” and arrive at $<\varepsilon$. Papers show only the second part. That's why the $M$ seems to fall from the sky.
 
 ?? $a_n=\frac{1}{\sqrt n}$, $L=0$. An $M$ for $\varepsilon$?
 => $\frac{1}{\sqrt n}<\varepsilon$ for $n>\frac{1}{\varepsilon^2}$. For $\varepsilon=0.01$: 10 000.
+## Step 3. The finite geometric sum
+A geometric series with the first term $a$ and the factor $r$. Let $n$ be the number of terms:
 
-## Step 3. The geometric formula
+$$ S_n=a+ar+ar^2+\dots+ar^{n-1}
 
-$S_n$ is the sum of the first $n$ terms, $a$ to $ar^{n-1}$. Multiply by $r$, subtract, and only the ends stay (lesson 2):
+**Why $n-1$ and not $n$?** The first term is $ar^0$, the second $ar^1$, the third $ar^2$. The exponent is always one less than the number of the term.
 
-$$ S_n-rS_n=a-ar^n\quad\Rightarrow\quad S_n=\frac{a(1-r^n)}{1-r}
+**The trick:** write the same sum times $-r$ below it, moved by one place:
+
+| | | | | | |
+| --- | --- | --- | --- | --- | --- |
+| $S_n$ | $a$ | $+ar$ | $+ar^2$ | $\dots+ar^{n-1}$ | |
+| $-rS_n$ | | $-ar$ | $-ar^2$ | $\dots-ar^{n-1}$ | $-ar^n$ |
+
+Add the two lines. Every column cancels except the first and the last:
+
+$$ S_n(1-r)=a-ar^n\quad\Rightarrow\quad S_n=\frac{a(1-r^n)}{1-r}
 
 It telescopes, as in lesson 17.
 
+@fig shift | Two rows of boxes: S with 3, 6, 12, 24 and 2S with 6, 12, 24, 48, moved by one place; equal boxes stand below each other; 3 and 48 stay.
+
+**With numbers:** $a=3$, $r=2$, four terms: $3+6+12+24=45$. Formula: $\frac{3(1-16)}{1-2}=45$. Correct.
+
 !! count the terms. | $\sum_{k=0}^{9}ar^k$ has **ten** terms, so $n=10$ and the power is $r^{10}$. The last exponent is one less than the number of terms.
-
-**Now the limit.** For $\lvert r\rvert<1$: $r^n\to0$, so $S=\frac{a}{1-r}$. For $\lvert r\rvert>1$: $\lvert r^n\rvert\to\infty$. For $r=1$: the formula has 0 below, but $S_n=na$ grows. For $r=-1$: jumps.
-
-@fig cases | Four small pictures of rⁿ: 0.7ⁿ sinks to 0; (−0.7)ⁿ jumps to 0; 1.2ⁿ grows; (−1)ⁿ jumps forever.
-
-**The short way in the videos** subtracts the endless sum itself: $S-rS=a$. That is quick, but it uses that $S$ exists. For $1+2+4+\dots$ it would give $S=-1$. That is why the proof with the limit is needed.
+| sum | number of terms | first term | value |
+| --- | --- | --- | --- |
+| $\sum_{k=0}^{4}3\cdot2^k$ | 5 | 3 | $\frac{3(1-2^5)}{-1}=93$ |
+| $\sum_{k=1}^{4}3\cdot2^k$ | 4 | 6 | $\frac{6(1-2^4)}{-1}=90$ |
 
 ?? $\sum_{k=0}^{6}2^k$?
 => Seven terms: $\frac{1-2^7}{1-2}=127$
+## Step 4. The endless geometric sum
+**The quick way: the same trick once more.** Call the endless sum $S$:
 
-## Step 4. The p-series, put together
+$$ S=a+ar+ar^2+\dots\qquad rS=ar+ar^2+ar^3+\dots
 
-**For which $p>0$ does $\sum\frac{1}{n^p}$ converge?** The bars and the curve of lesson 4:
+In $S-rS$ every term except the first finds its partner, and there is no last one that is left over. So $S(1-r)=a$ and $S=\frac{a}{1-r}$.
+
+**Example:** $4+3+\frac94+\frac{27}{16}+\dots$ with $r=\frac34$: $S=\frac{4}{1/4}=16$.
+
+**It is quick, but not yet a proof.** You calculated with $S$ as if it were a number. But is it one? For $1+2+4+\dots$ the same steps give $S=\frac{1}{1-2}=-1$. Nonsense: a sum of positive numbers is negative. The trick works only if the sum exists.
+
+**The clean way: the limit of $S_n$.** You have a formula for the finite sum. Let $n$ grow:
+
+$$ S=\lim_{n\to\infty}\frac{a(1-r^n)}{1-r}
+
+Only $r^n$ depends on $n$. So everything hangs on it:
+
+| $r$ | $r^n$ for large $n$ | the sum |
+| --- | --- | --- |
+| $\lvert r\rvert<1$ | $\to0$: $0.5^{100}\approx10^{-30}$ | $\frac{a}{1-r}$ |
+| $\lvert r\rvert>1$ | size grows without bound | none |
+| $r=1$ | the formula divides by 0 | $a+a+a+\dots$, none |
+| $r=-1$ | jumps between $1$ and $-1$ | $a,0,a,0,\dots$, none |
+| $r=0$ | 0 | only the first term: $a$ |
+
+@fig cases | Four small pictures of rⁿ: 0.7ⁿ sinks to 0; (−0.7)ⁿ jumps to 0; 1.2ⁿ grows; (−1)ⁿ jumps forever.
+@anim ud6l18_geo | **Watch it move: only r to the n decides.** | The partial sums with r = 0.75, −0.75, 1.05 and −1; only the first two settle
+
+**Why does $r^n$ go to 0 for $\lvert r\rvert<1$?** Each multiplication takes away the same **share**. With $r=0.9$ it is 10 percent each time. Prove it with Step 1: $0.9^n<\varepsilon$ is true for $n>\frac{\ln\varepsilon}{\ln0.9}$. For $\varepsilon=0.01$: $n>43.7$. (Both logarithms are negative, so the sign $<$ flips.)
+
+?? $a=6$, $r=-\frac12$: the sum, and $S_3$?
+=> $\frac{6}{1.5}=4$. $S_3=6-3+1.5=4.5$, and the formula: $\frac{6(1+\frac18)}{1.5}=4.5$.
+
+## Step 5. The p-series, put together
+**For which $p>0$ does $\sum\frac{1}{n^p}$ converge?** The proof has two halves. First: the series and an integral share the same fate. Second: calculate the integral.
+
+**First half, with two drawings.** The curve $y=\frac{1}{x^p}$ falls. Put bars of width 1 on it. The bar number $n$ has the area $\frac{1}{n^p}$, so all bars together are the series.
+
+- **Bars to the right of $n$** (from 1 to 2, from 2 to 3, …): each one is as high as the curve on its left side. They stick out above. So the sum is **larger** than the area from 1 to infinity.
+- **Bars to the left of $n$** (from 0 to 1, from 1 to 2, …): each one is as high as the curve on its right side. From the second bar on they lie below the curve. The first bar is 1. So the sum is **smaller** than 1 plus the area.
+
+@fig bars2 | Two drawings for p = 1.5: on the left the bars stick out above the curve, on the right all bars after the first lie below it.
 
 $$ \int_1^\infty\frac{dx}{x^p}\ <\ \sum_{n=1}^\infty\frac{1}{n^p}\ <\ 1+\int_1^\infty\frac{dx}{x^p}
 
-So both are finite or both infinite. And the integral, for $p\ne1$:
+If the integral is infinite, the left sign makes the series infinite. If the integral is finite, the right sign keeps the series finite. So one converges if and only if the other does. That is the integral test of lesson 4, seen and not only quoted.
 
-$$ \lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}
+**Second half.** $\int_1^\infty x^{-p}dx=\lim_{b\to\infty}\int_1^bx^{-p}dx$. Two cases, because the power rule fails for $p=1$:
+
+- **$p=1$:** $\ln b-\ln1=\ln b\to\infty$. **Infinite.**
+- **$p\ne1$:** $\left[\frac{x^{1-p}}{1-p}\right]_1^b=\frac{b^{1-p}-1}{1-p}$. (1 to any power is 1.)
+
+Only $b^{1-p}$ depends on $b$. Is the exponent positive or negative?
 
 - $p>1$: the exponent $1-p$ is negative, $b^{1-p}\to0$. The value is $\frac{1}{p-1}$. **Finite.**
 - $p<1$: the exponent is positive, $b^{1-p}\to\infty$. **Infinite.**
-- $p=1$: $\ln b\to\infty$. **Infinite.**
+**Result:** converges for $p>1$, diverges for $0<p\le1$. The border case $p=1$ is the harmonic series, and it falls on the side of divergence.
 
 @anim ud6l18_squeeze | **Watch it move: between two areas.** | For p = 1.5 the bars up to N lie above the curve; without the first bar they lie below it; the sum stays between the two areas
 
@@ -104,12 +188,68 @@ $$ \lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}
 
 ?? Bounds for $\sum\frac{1}{n^3}$?
 => The integral is $\frac12$. So between $\frac12$ and $\frac32$. (It is about $1.202$.)
+| $p$ | integral | the series lies between | true value |
+| --- | --- | --- | --- |
+| $1.5$ | 2 | 2 and 3 | $2.612$ |
+| $2$ | 1 | 1 and 2 | $1.645$ |
+| $4$ | $\frac13$ | $0.333$ and $1.333$ | $1.082$ |
+| $0.5$ | $\infty$ | | none |
 
-## Step 5. How to read a proof
+?? Why can't you use the formula $\frac{b^{1-p}-1}{1-p}$ for $p=1$?
+=> You would divide by 0. The antiderivative of $\frac1x$ is a logarithm.
 
+## Step 6. How to read a proof
 1. What is the claim? Say it in your own words with one example.
 2. Where does each condition enter? ($\lvert r\rvert<1$ enters at $r^n\to0$.)
 3. What breaks if a condition is missing?
+**Try it on the p-series.** (1) “$\sum\frac{1}{n^2}$ is finite, $\sum\frac1{\sqrt n}$ isn't.” (2) $p>1$ enters where $b^{1-p}$ goes to 0. The condition $p>0$ enters where the curve must fall. (3) For $p<0$ the terms grow, no need for a drawing.
+
+**A sentence from a paper, translated.** “For every $\varepsilon>0$, gradient descent reaches $f(x_k)-f^*<\varepsilon$ after $k=O(1/\varepsilon)$ steps.” $f^*$ is the smallest possible loss, the limit $L$. $k$ is the $M$. $O(1/\varepsilon)$ means: at most a constant times $\frac1\varepsilon$. So ten times more accuracy costs about ten times more steps. You can read that now.
+
+| the paper says | the $M$ | 100 times more accuracy costs |
+| --- | --- | --- |
+| $O(1/\varepsilon^2)$ | like $\frac{1}{\sqrt n}$ | $10{,}000$ times more steps |
+| $O(1/\varepsilon)$ | like $\frac1n$ | 100 times more |
+| $O(\log(1/\varepsilon))$ | like $r^n$ | only a fixed number more |
+
+?? The error halves at each step and is 1 at the start. After how many steps is it below $0.001$?
+=> $0.5^n<0.001$: $2^{10}=1024$, so $n=10$
+
+## Step 7. Six to try with the solution covered
+**1.** Prove $\lim\frac{5n+2}{n}=5$.
+
+=> $\left|\frac{5n+2}{n}-5\right|=\frac2n<\varepsilon$ for $n>\frac2\varepsilon$. Choose $M=\frac2\varepsilon$.
+
+**2.** Prove $\lim\frac{n}{n^2+1}=0$.
+
+=> $\frac{n}{n^2+1}<\frac{n}{n^2}=\frac1n$. Choose $M=\frac1\varepsilon$. Make it a bit larger to make it simpler.
+
+**3.** $\sum_{k=2}^{8}5\cdot2^k$.
+
+=> 7 terms, the first is 20: $\frac{20(1-128)}{-1}=2540$
+
+**4.** You save \$100 at the start of each month, and each month brings $0.4$ percent. After 24 payments, right after the last one?
+
+=> $\frac{100(1.004^{24}-1)}{0.004}\approx2513.70$
+
+**5.** Bounds for the rest $\sum_{n=11}^\infty\frac{1}{n^2}$.
+
+=> The same two drawings, moved: between $\int_{11}^\infty=\frac1{11}$ and $\int_{10}^\infty=\frac1{10}$. (True: $0.0952$.)
+
+**6.** Can a sequence have two limits, 2 and 3?
+
+=> No. Take $\varepsilon=0.4$. From some place on all terms would lie between $1.6$ and $2.4$ and also between $2.6$ and $3.4$. Impossible.
+
+## Step 8. Questions that come up
+**Why so complicated? I can see that $\frac1n$ goes to 0.** For $\frac1n$ yes. But people have been wrong about series that “obviously” converge. The harmonic series is one. The definition decides in cases where the eye can't.
+
+**Must $M$ be a whole number?** No. $n>8.3$ simply means $n=9,10,\dots$
+
+**Do I need the best $M$?** No. If 8 works, then 800 works too. Take the one that's easiest to write.
+
+**Is this in the unit test?** No proofs. But the geometric formula, counting the terms and the rule for $p$ are used in it.
+
+**What is the $\varepsilon$ with functions?** The same game. For $x\to\infty$ the $M$ is a place on the $x$ axis. For $x\to c$ it is replaced by a small distance $\delta$ around $c$. Calculus 1 has it at the end of the first unit.
 
 ## Summary
 
@@ -119,6 +259,7 @@ $$ \lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}
 | finite geometric sum | $S_n-rS_n$ |
 | endless geometric sum | $r^n\to0$ |
 | p-series | bars between two areas |
+| what decides | $M(\varepsilon)$, $r^n$, the sign of $1-p$ |
 
 ## Check yourself
 
@@ -151,11 +292,18 @@ $$ \lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}
 
 10. Which statements follow from $\lim a_n=L$? Choose all. (a) for $\varepsilon=0.001$ there is an $M$ (b) some term equals $L$ (c) from some $n$ on $\lvert a_n-L\rvert<1$ (d) the terms come closer at every step
 => (a) and (c). $\frac1n$ never equals 0, and a sequence may move away for a moment.
+11. $\lvert a_n-2\rvert=\frac{3}{n^2}$. An $M$ for $\varepsilon=0.03$?
+=> $n^2>100$: $M=10$
 
-11. Find the mistake. “$1+3+9+\dots=\frac{1}{1-3}=-\frac12$.”
+12. Why does the quick trick $S-rS=a$ not prove anything for $r=2$?
+=> It assumes that $S$ is a number. The partial sums grow without end.
+
+13. Find the mistake. “$1+3+9+\dots=\frac{1}{1-3}=-\frac12$.”
 => $r=3$: $r^n$ does not go to 0, there is no sum.
+14. Find the mistake. “$\sum_{k=0}^{10}2^k=\frac{1-2^{10}}{1-2}=1023$.”
+=> From 0 to 10 there are 11 terms: $2^{11}-1=2047$.
 
-12. **Mixed review (unit 6, lesson 17).** $\sum_{n=1}^\infty\frac{5}{n(n+1)}$?
+15. **Mixed review (unit 6, lesson 17).** $\sum_{n=1}^\infty\frac{5}{n(n+1)}$?
 => 5
 
 **No practice set here.** Next is the unit test: it covers all 18 lessons, with most of its questions on lessons 1 to 16.

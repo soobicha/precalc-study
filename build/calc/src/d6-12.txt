@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 12 from scratch: a guarantee for Taylor polynomials
-A Taylor polynomial is only useful if you know how wrong it can be. The Lagrange error bound gives a guarantee: “the error is certainly smaller than this”. It looks like the next term of the polynomial, with a worst-case number in it.
+A Taylor polynomial is only useful if you know how wrong it can be. The Lagrange error bound gives a guarantee: “the error is certainly smaller than this”. It looks like the next term of the polynomial, with a worst-case number in it. You will see where it comes from, learn to find the worst case for sine, $e^x$ and the logarithm, and answer the standard question: which degree is enough?
 
 The one idea behind the whole lesson: **the error is at most the next Taylor term, if you put in the largest size $M$ of the next derivative.**
 
@@ -24,9 +24,21 @@ $$ \lvert R_n(x)\rvert\le\frac{M\,\lvert x-c\rvert^{n+1}}{(n+1)!}
 => (b) 1. Never more. Precalculus, unit 2.
 => (c) $e\approx2.72$, at the right end, because $e^x$ grows.
 => (d) 6, at the **left** end, because the function falls.
+## Step 1. What the error is
+You replace a function $f$ by its Taylor polynomial $P_n$ around $c$. At a place $x$ the two have a distance:
 
-## Step 1. Read the formula
+$$ R_n(x)=f(x)-P_n(x)
 
+Books call it the **remainder** ($R$) or the **error** ($E$). Both mean the same: true value minus copy. It depends on $x$: at the center it is 0, and it normally grows when you walk away. In a picture it's the length of the vertical piece between the two curves.
+
+Since the copy can be above or below, we care about the size $\lvert R_n(x)\rvert$.
+
+**The problem:** to know the error exactly, you'd need the true value $f(x)$. But if you had it, you would not need a polynomial. So we want a **bound**: a number we can calculate without $f(x)$ and that is certainly not smaller than the error.
+
+?? $f(x)=e^x$, $P_1(x)=1+x$. The error at $x=0.2$, if $e^{0.2}\approx1.2214$?
+=> $1.2214-1.2=0.0214$. Positive: the copy is too low.
+
+## Step 2. Read the formula
 | Letter | Meaning | Example: $\cos(0.3)$ with $P_2$ at 0 |
 | --- | --- | --- |
 | $c$ | center | 0 |
@@ -45,25 +57,53 @@ $P_2(0.3)=1-\frac{0.09}{2}=0.955$. The calculator says $0.955336$. The true erro
 
 ?? $\sin(0.5)$ with degree 3 at 0. The bound?
 => $\frac{0.5^4}{4!}=\frac{0.0625}{24}\approx0.0026$
+**Compare it with the Taylor term.** The next term of the polynomial would be $\frac{f^{(n+1)}(c)}{(n+1)!}(x-c)^{n+1}$. The bound has the same form. Only the derivative is not taken at the center, but at the worst place between $c$ and $x$. That's all you have to remember.
 
-## Step 2. Where it comes from
+**What makes it small?** Three things: a small $M$ (a calm function), a small distance $\lvert x-c\rvert$, and above all a large factorial. $5!=120$, $8!=40320$. That is why a few terms are often enough.
 
-The error $E(x)=f(x)-P_n(x)$ has the value 0 at the center, and so do its first $n$ derivatives: that is how $P_n$ was built. And $P_n^{(n+1)}=0$, because a polynomial of degree $n$ is gone after $n+1$ derivatives. So
+?? $\lvert f^{(5)}(x)\rvert\le20$ between 3 and $3.5$. The bound for $P_4$ around 3 at $x=3.5$?
+=> $\frac{20\cdot0.5^5}{120}\approx0.0052$
 
-$$ \lvert E^{(n+1)}(x)\rvert=\lvert f^{(n+1)}(x)\rvert\le M
+## Step 3. Where it comes from
+**First fact: at the center everything about the error is 0.** $P_n$ was built so that it agrees with $f$ at $c$ in value, slope, second derivative, up to the $n$th derivative. So for $E=f-P_n$:
 
-Now integrate from $c$, step by step, always starting at 0:
+$$ E(c)=0,\quad E'(c)=0,\quad\dots,\quad E^{(n)}(c)=0
 
-$$ M\ \to\ M(x-c)\ \to\ M\frac{(x-c)^2}{2}\ \to\ M\frac{(x-c)^3}{6}\ \to\dots
+**Second fact: one derivative further the polynomial is gone.** $x$ differentiated twice is 0. $x^2$ differentiated three times is 0. A polynomial of degree $n$ disappears after $n+1$ derivatives. So $E^{(n+1)}(x)=f^{(n+1)}(x)$, not only at the center, but everywhere.
 
-After $n+1$ integrations you are at the bound.
+**Assumption.** Between $c$ and $x$ this derivative never gets larger in size than $M$:
+
+$$ \lvert E^{(n+1)}(x)\rvert\le M
+
+On a closed interval a continuous function always has a largest value, so such an $M$ exists.
+
+**Now go back, step by step, by integrating.** Think of a car (for $x>c$). $E^{(n+1)}$ is a rate that is at most $M$. If something starts at 0 and changes at a rate of at most $M$, then after the distance $x-c$ it is at most $M(x-c)$:
+
+$$ \lvert E^{(n)}(x)\rvert\le M(x-c)
+
+That's again a rate, for the next one down, which also starts at 0. Integrate:
+
+$$ \lvert E^{(n-1)}(x)\rvert\le M\frac{(x-c)^2}{2}
+
+And again: $M\frac{(x-c)^3}{2\cdot3}$, then $M\frac{(x-c)^4}{2\cdot3\cdot4}$. Each integration raises the power by 1 and divides by the new exponent. That's where the factorial comes from. After $n+1$ steps you are at $E$ itself, and there stands $M\frac{(x-c)^{n+1}}{(n+1)!}$.
+
+@fig ladder | A ladder of integrations: at the top the derivative n+1 is at most M; each step down raises the power of (x−c) and divides; at the bottom the bound for the error.
+
+**One detail.** When you integrate you get a constant $+C$. Because every $E^{(k)}$ is 0 at $c$, the smallest constant that works is the one that makes the bound 0 at $c$ too. That's why it stands $(x-c)$ and not $x$.
+
+**A second detail.** We used that $\left|\int g\right|\le\int\lvert g\rvert$. If $g$ is partly positive and partly negative, areas cancel on the left side, but not on the right. So the right side is larger or equal, never smaller. The guarantee stays safe.
 
 @anim ud6l12_bound | **Watch it move: true error and guarantee.** | For cos x with degree 2 the point x moves from 0 to 1.6; the red gap always stays inside the orange band x³/6
 
 ?? Why does the fourth derivative of $P_3$ disappear?
 => The highest power is $x^3$. Its third derivative is constant, the fourth is 0.
+@anim ud6l12_steps | **Watch it move: from M to the bound.** | The flat line M = 1 is integrated three times from the center: x, x²/2, x³/6
 
-## Step 3. Sine and cosine: $M=1$
+?? After which step do you have $M\frac{(x-c)^3}{6}$, and for which derivative of $E$ is this the bound when $n=4$?
+=> After three integrations, from $E^{(5)}$ down to $E^{(2)}=E''$.
+
+## Step 4. Sine and cosine: M = 1
+**Why 1?** The derivatives of $\sin x$ are $\cos x,\ -\sin x,\ -\cos x,\ \sin x$ and so on. All of them stay between $-1$ and 1, for every $x$. So $M=1$ for each degree and on each interval. It is the most comfortable case.
 
 **Task:** $\cos(0.3)$ with an error smaller than $0.0001$. Which degree is enough? Try $n$ one after the other:
 
@@ -80,9 +120,14 @@ Degree 4.
 
 ?? $\sin(0.2)$ with an error smaller than $0.001$: the least degree?
 => $n=2$: $\frac{0.008}{6}\approx0.0013$, no. $n=3$: $\frac{0.0016}{24}\approx0.00007$, yes. Degree 3.
+**Set it up like this:** “I need the smallest $n$ with $\frac{0.3^{n+1}}{(n+1)!}<0.0001$.” You can't solve that for $n$ by algebra, because of the factorial. So you try, beginning with $n=1$. It never takes long.
 
-## Step 4. The exponential function: $M$ at the right end
+**Without a calculator** you can still decide. For $\sin(0.6)$ and $0.01$: $n=2$: $\frac{0.216}{6}=0.036$. $n=3$: $\frac{0.1296}{24}$, that's a bit more than $\frac{0.12}{24}=0.005$ and less than $0.006$. Enough. Degree 3.
 
+?? $\cos(0.5)$ with an error smaller than $0.001$?
+=> $n=3$: $\frac{0.0625}{24}\approx0.0026$, no. $n=4$: $\frac{0.03125}{120}\approx0.00026$, yes. Degree 4.
+
+## Step 5. The exponential function: M at the right end
 **Task:** $e^{2.2}$ with a polynomial around $c=2$, error smaller than $0.001$.
 
 All derivatives are $e^x$. Between 2 and 2.2 it is largest at $2.2$: $M=e^{2.2}\approx9.03$. The distance is $\lvert x-c\rvert=0.2$.
@@ -103,9 +148,24 @@ If $x$ is to the **left** of the center, as in $e^{1.8}$ around 2, the largest v
 
 ?? $e^{0.5}$ around 0, error smaller than $0.001$? Use $M=e^{0.5}\approx1.65$.
 => $n=3$: $1.65\cdot\frac{0.0625}{24}\approx0.0043$, no. $n=4$: $1.65\cdot\frac{0.03125}{120}\approx0.00043$, yes. Degree 4.
+**When the center is to the right.** Estimate $e^{2.6}$ with a polynomial around 3, error smaller than $0.001$. All derivatives are $e^x$. Between $2.6$ and 3 the largest value is at 3: $M=e^3\approx20.09$. The distance: $\lvert2.6-3\rvert=0.4$. So $\frac{20.09\cdot0.4^{n+1}}{(n+1)!}<0.001$. You may bring the constant to the other side once and for all:
 
-## Step 5. The logarithm: $M$ at the left end
+$$ \frac{0.4^{n+1}}{(n+1)!}<\frac{0.001}{e^3}\approx0.0000498
 
+| $n$ | $\frac{0.4^{n+1}}{(n+1)!}$ | below $0.0000498$? |
+| --- | --- | --- |
+| 3 | $0.00107$ | no |
+| 4 | $0.0000853$ | no |
+| 5 | $0.0000057$ | yes |
+
+Degree 5. The negative sign of $x-c=-0.4$ plays no role, because the bars remove it.
+
+**Is it allowed to take a larger M?** Yes! A bound may be generous. If you don't know $e^{2.2}$, take $e^{2.2}<3^{2.2}<3^3=27$. The guarantee is then weaker, and perhaps you get one degree too many. For the **least** degree the choices are made for the exact $M$.
+
+?? $e^{-0.4}$ around 0, error smaller than $0.01$: which $M$, which degree?
+=> The largest value on $[-0.4,\,0]$ is at 0: $M=1$. $n=2$: $\frac{0.064}{6}\approx0.0107$, no. $n=3$: $\frac{0.0256}{24}\approx0.0011$, yes. Degree 3.
+
+## Step 6. The logarithm: M at the left end
 **Task:** $\ln(1.4)$ around $c=1$, error smaller than $0.001$. The practice set gives you the derivatives. Number $n+1$ has the size
 
 $$ \left|f^{(n+1)}(x)\right|=\frac{n!}{x^{n+1}}
@@ -127,6 +187,102 @@ Degree 5.
 
 ?? $\ln(1.2)$ around 1, error smaller than $0.001$?
 => $n=2$: $\frac{0.008}{3}\approx0.0027$, no. $n=3$: $\frac{0.0016}{4}=0.0004$, yes. Degree 3.
+**Where do the derivatives come from?** $\ln x$: first $\frac1x$, second $-\frac{1}{x^2}$, third $\frac{2}{x^3}$, fourth $-\frac{2\cdot3}{x^4}$, fifth $\frac{2\cdot3\cdot4}{x^5}$. In general the size is $\frac{(n-1)!}{x^n}$ for number $n$. For number $n+1$ replace **every** $n$ by $n+1$: $\frac{n!}{x^{n+1}}$. This one replacement is where most mistakes happen.
+
+**If $x$ is left of the center,** say $\ln(0.8)$ around 1, the largest value is at the left end $0.8$, not at the center: $M=\frac{n!}{0.8^{n+1}}$. The bound becomes $\frac{1}{n+1}\left(\frac{0.2}{0.8}\right)^{n+1}=\frac{0.25^{n+1}}{n+1}$. For an error below $0.001$: $n=3$: $\frac{0.0039}{4}\approx0.00098$, yes, just enough.
+
+| function | falls or grows | $M$ is at |
+| --- | --- | --- |
+| $e^x$ | grows | the right end |
+| $\frac{n!}{x^{n+1}}$ | falls | the left end |
+| $\pm\sin x$, $\pm\cos x$ | both | take 1 |
+
+?? $\ln(1.3)$ around 1, error smaller than $0.001$?
+=> $\frac{0.3^{n+1}}{n+1}$: $n=3$: $\frac{0.0081}{4}\approx0.0020$, no. $n=4$: $\frac{0.00243}{5}\approx0.0005$, yes. Degree 4.
+
+## Step 7. The practice set
+**Lagrange error bound** always asks: “what is the least degree of the polynomial that assures an error smaller than $0.001$?” Three types, one for each function.
+
+**One routine for all:**
+
+1. Write down $c$, $x$ and the distance $\lvert x-c\rvert$.
+2. Find $M$: which end of the piece between $c$ and $x$?
+3. Write the bound with $n+1$ in all three places.
+4. Try $n=1,2,3,\dots$ The first $n$ that works is the answer.
+
+**Three times in full:**
+
+| | $\sin(0.7)$ | $e^{1.4}$ around 1 | $\ln(1.5)$ around 1 |
+| --- | --- | --- | --- |
+| distance | $0.7$ | $0.4$ | $0.5$ |
+| $M$ | $1$ | $e^{1.4}\approx4.06$ | $n!$ |
+| bound | $\frac{0.7^{n+1}}{(n+1)!}$ | $\frac{4.06\cdot0.4^{n+1}}{(n+1)!}$ | $\frac{0.5^{n+1}}{n+1}$ |
+| last no | $n=4$: $0.0014$ | $n=3$: $0.0043$ | $n=6$: $0.0011$ |
+| first yes | $n=5$: $0.00016$ | $n=4$: $0.00035$ | $n=7$: $0.00049$ |
+| answer | 5 | 4 | 7 |
+
+Look at the last column. The logarithm needs a much higher degree. The factorial has cancelled, only the powers of $0.5$ and the slow $\frac{1}{n+1}$ are left.
+
+@fig compare | The bounds for the three examples on a logarithmic scale: the one for the logarithm falls along a slow line, the other two dive below 0.001.
+
+!! always check the degree before, too. | “Least degree” means: $n$ works and $n-1$ doesn't. Write down both lines.
+
+?? $\sin(0.9)$ around 0, error smaller than $0.001$?
+=> $n=5$: $\frac{0.9^6}{720}\approx0.00074$, yes. $n=4$: $\frac{0.9^5}{120}\approx0.0049$, no. Degree 5.
+
+## Step 8. Better than the formula
+**Missing terms.** $\sin x\approx x-\frac{x^3}{6}$ is the polynomial of degree 3, but the $x^4$-term is 0. So it's also $P_4$! You may use $n=4$: for $x=0.5$ the bound is $\frac{0.5^5}{120}\approx0.00026$ instead of $\frac{0.5^4}{24}\approx0.0026$. Ten times better, for free.
+
+**Alternating series.** For $\sin(0.5)=0.5-\frac{0.5^3}{6}+\frac{0.5^5}{120}-\dots$ lesson 10 gives the same bound: the first missing term. For sine and cosine the two methods agree. For $e^x$ with positive $x$ nothing alternates, there you need Lagrange.
+
+| | alternating bound | Lagrange bound |
+| --- | --- | --- |
+| needs | alternating, falling to 0 | a bound $M$ for one derivative |
+| bound | first missing term | the next term with $M$ |
+| direction of the error | known | not known |
+
+**From the bound to an interval.** $P_3(0.5)=0.479167$ for $\sin(0.5)$, bound $0.00026$. So $\sin(0.5)$ lies certainly between $0.47890$ and $0.47943$. (It is $0.479426$.) You have proved something about the sine of half a radian with four easy calculations.
+
+?? $\cos(0.4)\approx1-\frac{0.16}{2}=0.92$. Which $n$ may you use, and what does the bound give?
+=> $n=3$, since the $x^3$-term is 0: $\frac{0.4^4}{24}\approx0.0011$
+
+## Step 9. Six to try with the solution covered
+**1.** $\cos(0.8)$ around 0, error smaller than $0.01$.
+
+=> $n=3$: $\frac{0.4096}{24}\approx0.017$, no. $n=4$: $\frac{0.32768}{120}\approx0.0027$, yes. Degree 4.
+
+**2.** $e^{0.3}$ around 0, error smaller than $0.0001$. $M=e^{0.3}\approx1.35$.
+
+=> $n=3$: $1.35\cdot\frac{0.0081}{24}\approx0.00046$, no. $n=4$: $1.35\cdot\frac{0.00243}{120}\approx0.000027$, yes. Degree 4.
+
+**3.** $\sqrt{4.4}$ with $P_1$ around 4. $f''(x)=-\frac{1}{4x^{3/2}}$.
+
+=> The size falls, so $M=\frac{1}{4\cdot8}=\frac{1}{32}$ at 4. Bound $\frac{0.16}{2\cdot32}=0.0025$. $P_1=2.1$, true $2.0976$.
+
+**4.** $\lvert f^{(3)}(x)\rvert\le4$ for all $x$ and $P_2(1.5)=6.2$, center 1. Between which numbers does $f(1.5)$ lie?
+
+=> Bound $\frac{4\cdot0.125}{6}\approx0.083$: between $6.117$ and $6.283$.
+
+**5.** How far may you go from 0 if $\sin x\approx x$ shall have an error of at most $0.001$? (Use $n=2$.)
+
+=> $\frac{\lvert x\rvert^3}{6}\le0.001$: $\lvert x\rvert\le\sqrt[3]{0.006}\approx0.18$. That is about 10 degrees.
+
+**6.** For $e^x$ around 0 at $x=2$: which degree for an error below $0.001$? $M=e^2\approx7.39$.
+
+=> $\frac{7.39\cdot2^{n+1}}{(n+1)!}$: $n=9$: $\frac{7.39\cdot1024}{3628800}\approx0.0021$, no. $n=10$: $0.00038$, yes. Degree 10. Far from the center it gets expensive. A better idea: $e^2=(e^{0.5})^4$, and $0.5$ is close to 0. That is what a computer does.
+
+**Why a computer first moves the number.** To find $\sin(100)$ a program first takes off full turns until the angle is small, and then uses a polynomial of a fixed degree. The factor $\lvert x-c\rvert^{n+1}$ tells you why. Near the center the error is tiny, and the same polynomial serves for all numbers.
+
+## Step 10. Questions that come up
+**Why “at most” and not the exact error?** The formula with “equal” exists as well: the error is exactly $\frac{f^{(n+1)}(z)}{(n+1)!}(x-c)^{n+1}$ for some $z$ between $c$ and $x$. But nobody tells you which $z$. So you take the worst.
+
+**What if I can't find M?** Then the method is of no use. In exams $M$ is either easy or given.
+
+**Does the interval have to be exactly from $c$ to $x$?** It must contain both. A larger one is allowed and gives a larger $M$.
+
+**Is the bound the same as the next term?** Only if the derivative is largest at the center, as with $\ln x$ for $x>1$. In general $M$ is larger than the value at the center.
+
+**Which $n$ stands in “the $n$th derivative is …”?** Any number. Before you put it into the bound, replace it by $n+1$.
 
 ## Summary
 
@@ -137,15 +293,14 @@ Degree 5.
 | $\ln x$ around 1, $x>1$ | $n!$ |
 
 Then try $n=1,2,3,\dots$ until the bound is small enough.
+| term missing in $P_n$ | you may use $n+1$ as the degree |
 
 ## Check yourself
-
 1. $\cos(0.6)$ around 0, error smaller than $0.001$?
 => $n=3$: $\frac{0.1296}{24}=0.0054$, no. $n=4$: $\frac{0.07776}{120}\approx0.00065$, yes. Degree 4.
 
 2. $\sin(0.1)$ around 0, error smaller than $0.00001$?
 => $n=3$: $\frac{0.0001}{24}\approx0.000004$, yes; $n=2$: $0.00017$, no. Degree 3.
-
 3. $e^{1.2}$ around 1, error smaller than $0.001$? $M=e^{1.2}\approx3.32$.
 => $n=2$: $0.0044$, no. $n=3$: $3.32\cdot\frac{0.0016}{24}\approx0.0002$, yes. Degree 3.
 
@@ -169,11 +324,15 @@ Then try $n=1,2,3,\dots$ until the bound is small enough.
 
 10. What makes the bound smaller? Choose all. (a) higher degree near the center (b) $x$ closer to $c$ (c) a larger $M$ (d) a center closer to $x$
 => (a), (b) and (d).
+11. Why is $E^{(4)}(x)=f^{(4)}(x)$ for $E=f-P_3$?
+=> The fourth derivative of a polynomial of degree 3 is 0.
 
-11. Find the mistake. “$\cos(0.3)$ with $n=2$: bound $\frac{0.3^2}{2!}$.”
+12. Find the mistake. “$\cos(0.3)$ with $n=2$: bound $\frac{0.3^2}{2!}$.”
 => $n+1=3$: $\frac{0.3^3}{3!}$
+13. Find the mistake. “$e^{1.4}$ around 1: $\frac{e^{1.4}\cdot1.4^{n+1}}{(n+1)!}$.”
+=> The distance is $0.4$, not $1.4$.
 
-12. **Mixed review (unit 6, lesson 11).** The Maclaurin polynomial of degree 3 for $e^{-x}$?
+14. **Mixed review (unit 6, lesson 11).** The Maclaurin polynomial of degree 3 for $e^{-x}$?
 => $1-x+\frac{x^2}{2}-\frac{x^3}{6}$
 
 **Ready for the practice set?** The exercise is **Lagrange error bound**. If questions 1 to 5 went well, go ahead.

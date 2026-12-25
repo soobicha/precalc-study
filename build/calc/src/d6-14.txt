@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 14 from scratch: read a fraction as a geometric series
-Until now you had a series and looked for its sum. Now you go the other way: you have a fraction such as $\frac{3}{1+5x}$ and want its power series. No derivatives are needed. You only have to see the first term and the factor.
+Until now you had a series and looked for its sum. Now you go the other way: you have a fraction such as $\frac{3}{1+5x}$ and want its power series. No derivatives are needed. You only have to see the first term and the factor. Then you integrate such series and get arctangent and logarithm for free.
 
 The one idea behind the whole lesson: **bring the fraction to the form “first term over 1 minus factor”. Then write down the geometric series.**
 
@@ -24,9 +24,25 @@ $$ \frac{a}{1-r}=a+ar+ar^2+ar^3+\dots\qquad\lvert r\rvert<1
 => (b) $1-(-5x)$
 => (c) $-x^6$. An odd power keeps the minus.
 => (d) $\arctan(3x)+C$. Calculus 2, unit 1.
+## Step 1. Why not the Taylor formula?
+Take $f(x)=\frac{3}{1+x^4}$ and try the way of lesson 11. $f(0)=3$, fine. $f'(x)=-3(1+x^4)^{-2}\cdot4x^3$, still fine. For $f''$ you need the product rule, for $f'''$ a long line, for $f^{(4)}$ half a page. And the first four derivatives only give you the first **two** terms, because there is no $x,\ x^2,\ x^3$ in the answer.
 
-## Step 1. From the fraction to the series
+Look at the fraction again. Next to it write the sum of a geometric series:
 
+$$ \frac{3}{1+x^4}\qquad\qquad\frac{a}{1-r}
+
+They are the same if $a=3$ and $r=-x^4$. So
+
+$$ \frac{3}{1+x^4}=3-3x^4+3x^8-3x^{12}+\dots
+
+One line. And it **is** the Maclaurin series: a function has only one power series around 0, whichever way you find it.
+
+**Why the derivatives get so ugly.** Every new derivative needs the product rule or the quotient rule, and each piece breaks into two more. For $f^{(8)}$, the first one that brings a new number here, you would fill a page, and almost everything becomes 0 when you put in $x=0$. All that work for a term you can write down at once: first term 3, factor $-x^4$.
+
+?? What are $a$ and $r$ in $\frac{9}{1-x^5}$?
+=> $a=9$, $r=x^5$
+
+## Step 2. From the fraction to the series
 $f(x)=\frac{3}{1+5x}$. The bottom needs a **minus**:
 
 $$ \frac{3}{1+5x}=\frac{3}{1-(-5x)}\quad\Rightarrow\quad a=3,\ r=-5x
@@ -41,9 +57,34 @@ It holds for $\lvert-5x\rvert<1$, so $\lvert x\rvert<\frac15$.
 
 ?? $\frac{4}{1+x^2}$?
 => $r=-x^2$: $4-4x^2+4x^4-\dots+4(-x^2)^n+\dots$
+**Go term by term.** First term $a$. Then multiply by $r$, again and again, and watch the sign each time. For $\frac{4}{1+3x^2}$: $a=4$, $r=-3x^2$.
 
-## Step 2. When the bottom does not start with 1
+- $4$
+- $4\cdot(-3x^2)=-12x^2$
+- $-12x^2\cdot(-3x^2)=+36x^4$
+- $36x^4\cdot(-3x^2)=-108x^6$
 
+General term $4(-3x^2)^n$. Test with $n=2$: $4\cdot9x^4=36x^4$. Correct.
+
+**A second way to the same goal: substitution.** You know $\frac{1}{1+u}=1-u+u^2-u^3+\dots$ Put in $u=3x^2$ and multiply by 4. It helps when you already know a series by heart.
+
+!! where does the minus come from? | $1+3x^2=1-(-3x^2)$. The formula has a minus, your bottom a plus. So the plus becomes part of the factor as a minus. If the bottom is $1-3x^2$, the factor is $+3x^2$ and all signs are plus.
+
+**Another way to say it, with a picture in words.** The function $\frac{1}{1-u}$ is a machine. You feed it $u$ and it answers $1+u+u^2+u^3+\dots$ Feed it $-3x^2$ and it answers $1-3x^2+9x^4-\dots$ The substitution and the rule “first term, factor” are the same thing said twice. Take the one you make fewer mistakes with.
+
+| function | what you feed in | the machine answers |
+| --- | --- | --- |
+| $\frac{1}{1-x^2}$ | $x^2$ | $1+x^2+x^4+x^6+\dots$ |
+| $\frac{1}{1+x^2}$ | $-x^2$ | $1-x^2+x^4-x^6+\dots$ |
+| $\frac{1}{1-5x}$ | $5x$ | $1+5x+25x^2+125x^3+\dots$ |
+| $\frac{1}{1+5x}$ | $-5x$ | $1-5x+25x^2-125x^3+\dots$ |
+
+Look at the pairs. The sizes are equal, only the signs of every second term differ.
+
+?? $\frac{5}{1+2x^3}$: the first three terms and the general term?
+=> $5-10x^3+20x^6-\dots$, general term $5(-2x^3)^n$
+
+## Step 3. When the bottom does not start with 1
 $f(x)=\frac{8}{4+x^2}$. Divide top and bottom by 4:
 
 $$ \frac{8}{4+x^2}=\frac{2}{1+\frac{x^2}{4}}\quad\Rightarrow\quad a=2,\ r=-\frac{x^2}{4}
@@ -58,9 +99,35 @@ It holds for $\frac{x^2}{4}<1$, so $\lvert x\rvert<2$.
 
 ?? $\frac{1}{2-x}$?
 => $\frac{1/2}{1-\frac x2}=\frac12+\frac x4+\frac{x^2}{8}+\dots$ for $\lvert x\rvert<2$
+**All in one line each:**
 
-## Step 3. From the series to the function
+| $f(x)$ | divided | $a$ | $r$ |
+| --- | --- | --- | --- |
+| $\frac{1}{5+x^2}$ | $\frac{1/5}{1+\frac{x^2}{5}}$ | $\frac15$ | $-\frac{x^2}{5}$ |
+| $\frac{12}{3-2x}$ | $\frac{4}{1-\frac{2x}{3}}$ | $4$ | $\frac{2x}{3}$ |
+| $\frac{x}{9+x^2}$ | $\frac{x/9}{1+\frac{x^2}9}$ | $\frac x9$ | $-\frac{x^2}{9}$ |
 
+**The interval for $\frac{1}{5+x^2}$,** slowly. The condition is $\left|-\frac{x^2}{5}\right|<1$. The bars remove the minus, and $x^2$ is never negative: $\frac{x^2}5<1$. Times 5: $x^2<5$. So $\lvert x\rvert<\sqrt5\approx2.24$. The series:
+
+$$ \frac15-\frac{x^2}{25}+\frac{x^4}{125}-\dots\qquad-\sqrt5<x<\sqrt5
+
+At the ends every term has the size $\frac15$, so they're out. For a geometric series the ends are always out.
+
+**Why divide first and not simply start with 1?** Try it the wrong way: $\frac{1}{5+x^2}$ with first term 1 and factor $-(4+x^2)$. That is correct algebra, because $5+x^2=1-(-(4+x^2))$. But the factor has the size of at least 4, so the series never converges. The division makes the constant to 1 and leaves only $x$ in the factor. Then small $x$ give a small factor.
+
+| $x$ | function $\frac{1}{5+x^2}$ | three terms of the series |
+| --- | --- | --- |
+| 0 | $0.2$ | $0.2$ |
+| 0.5 | $0.190476$ | $0.190500$ |
+| 1 | $0.166667$ | $0.168000$ |
+| 2 | $0.111111$ | $0.168000$ |
+
+At $x=2$ you are still inside the interval, but close to the wall $2.24$. There you need many terms.
+
+?? $\frac{1}{4+x^2}$ and its interval?
+=> $\frac14-\frac{x^2}{16}+\frac{x^4}{64}-\dots$ for $-2<x<2$
+
+## Step 4. From the series to the function
 $$ 5-10x^2+20x^4-40x^6+\dots
 
 1. **Geometric?** $\frac{-10x^2}{5}=-2x^2$, and $\frac{20x^4}{-10x^2}=-2x^2$. Yes.
@@ -74,9 +141,25 @@ $$ \frac{5}{1-(-2x^2)}=\frac{5}{1+2x^2}
 
 ?? $1-6x+36x^2-\dots$?
 => $\frac{1}{1+6x}$ for $\lvert x\rvert<\frac16$
+**Check the factor twice.** One quotient is not enough: $3-6x+18x^2-\dots$ has the quotients $-2x$ and $-3x$. Not geometric, no simple fraction.
 
-## Step 4. Integrate: arctan and ln
+**A longer one.** $f(x)=3-12x^2+48x^4-192x^6+\dots$ From 3 to $-12x^2$: times $-4x^2$. From $-12x^2$ to $48x^4$: times $-4x^2$. Good. In sigma notation $\sum_{n=0}^\infty3(-4x^2)^n$. Converges for $4x^2<1$, so $x^2<\frac14$, so $-\frac12<x<\frac12$. Radius $\frac12$. There $f(x)=\frac{3}{1+4x^2}$.
 
+**When a common piece hides the pattern.** $5x^4-5x^6+5x^8-\dots=5x^4\left(1-x^2+x^4-\dots\right)=\frac{5x^4}{1+x^2}$. First term $5x^4$, factor $-x^2$. Pull out what all terms have in common, and the 1 appears.
+
+**The four questions, always in this order:**
+
+1. What is the quotient of the second and first term? Is the third over the second the same?
+2. For which $x$ is its size below 1?
+3. What is the first term?
+4. $\frac{\text{first term}}{1-\text{factor}}$, and write the interval next to it.
+
+The fourth step without the second one is only half an answer. $\frac{3}{1+4x^2}$ exists for every $x$. The series only speaks for it between $-\frac12$ and $\frac12$.
+
+?? $2x-6x^3+18x^5-\dots$: which function, where?
+=> $a=2x$, $r=-3x^2$: $\frac{2x}{1+3x^2}$ for $\lvert x\rvert<\frac{1}{\sqrt3}$
+
+## Step 5. Integrate: the arctangent
 $\arctan(3x)$ is not a fraction. But its derivative is:
 
 $$ \frac{3}{1+9x^2}=3-27x^2+243x^4-\dots
@@ -86,23 +169,147 @@ Integrate term by term:
 $$ \arctan(3x)=C+3x-9x^3+\frac{243}{5}x^5-\dots
 
 **The constant:** put in $x=0$. $\arctan0=0$, so $C=0$.
+**Look at the whole plan,** because here lies the trick of the lesson:
 
-**The same with a logarithm.** The derivative of $\ln(1+x^2)$ is $\frac{2x}{1+x^2}$, so $a=2x$ and $r=-x^2$:
-
-$$ 2x-2x^3+2x^5-\dots\ \to\ \ln(1+x^2)=x^2-\frac{x^4}{2}+\frac{x^6}{3}-\dots
+1. You want the series of a function that isn't a fraction.
+2. Its **derivative** is a fraction. Write its series, that's easy.
+3. Integrate every term with the power rule.
+4. Find $C$ with $x=0$.
 
 @fig chain | A chain of boxes: arctan 3x, differentiate, 3/(1+9x²), series, integrate, 3x − 9x³ + …
+**Slowly for $\arctan(4x)$, four nonzero terms.** Derivative: $\frac{4}{1+(4x)^2}=\frac{4}{1+16x^2}$. The 4 on top is the inner derivative. $a=4$, $r=-16x^2$:
 
-!! $a$ may contain $x$. | $\frac{2x}{1+x^2}$ has the first term $2x$. Every term is multiplied by $-x^2$.
+$$ 4-64x^2+1024x^4-16384x^6+\dots
+
+Integrate: $4x-\frac{64}{3}x^3+\frac{1024}{5}x^5-\frac{16384}{7}x^7+C$. At $x=0$: $\arctan0=0$, so $C=0$. Valid for $16x^2<1$, so $\lvert x\rvert<\frac14$.
+
+**Check with the known series:** $\arctan u=u-\frac{u^3}3+\frac{u^5}{5}-\dots$ with $u=4x$: $\frac{(4x)^3}{3}=\frac{64x^3}{3}$. Fits.
+
+!! the constant has a job. | For $\arctan$ and $\ln(1+\dots)$ it is 0. But for $\ln(3+x)$ you get $C=\ln3$. Always put in the center, never assume.
 
 @anim ud6l14_pi | **Watch it move: π from odd fractions.** | arctan 1 = 1 − 1/3 + 1/5 − …; four times the partial sums jump around 3.14159 and come closer slowly
 
+**Why is it allowed to integrate term by term?** For a sum with three terms you know the rule: integrate each piece. For endlessly many terms it needs a proof, and lesson 13 told you the result: inside the radius it is allowed, and the radius stays.
+
+**What if you know nothing about arctangent?** You can also get the fraction itself from a simpler one. $\frac{1}{1+u}=1-u+u^2-u^3+\dots$ Put in $16x^2$ for $u$, then multiply everything by 4. Three small steps: a series you know, a substitution, a number in front. Then integrate.
+
+?? $\arctan(5x)$: the first three terms?
+=> $\frac{5}{1+25x^2}=5-125x^2+3125x^4-\dots$, integrated $5x-\frac{125}{3}x^3+625x^5$
+
+## Step 6. Integrate: the logarithm
+**Forward.** The derivative of $\ln(1+x^2)$ is $\frac{2x}{1+x^2}$: first term $2x$, factor $-x^2$.
+
+$$ 2x-2x^3+2x^5-\dots\ \to\ \ln(1+x^2)=x^2-\frac{x^4}{2}+\frac{x^6}{3}-\dots
+
+!! $a$ may contain $x$. | $\frac{2x}{1+x^2}$ has the first term $2x$. Every term is multiplied by $-x^2$.
+
+**Backward, as a small detective story.** Somebody shows you $4x^3-4x^7+4x^{11}-4x^{15}+\dots$ What is behind it?
+
+1. Common piece: $4x^3\left(1-x^4+x^8-x^{12}+\dots\right)$. Geometric with $r=-x^4$, converges for $-1<x<1$.
+2. Sum: $\frac{4x^3}{1+x^4}$.
+3. The top is the derivative of the bottom! So its antiderivative is $\ln(1+x^4)$, with $u=1+x^4$. No bars are needed, $1+x^4$ is positive.
+4. Integrate the series as well: $x^4-\frac{x^8}{2}+\frac{x^{12}}{3}-\frac{x^{16}}{4}+\dots$
+5. Both sides may differ by a constant. At $x=0$: $\ln1=0$, and the series is 0. So the constant is 0.
+
+$$ \ln(1+x^4)=\sum_{n=1}^\infty(-1)^{n+1}\frac{(x^4)^n}{n}\qquad-1<x<1
+
+**The sign in sigma form.** The first term ($n=1$) is plus, so $(-1)^{n+1}$ and not $(-1)^n$. Test $n=1$ and $n=2$.
+
+@fig tree | Two paths that meet: the fraction 4x³/(1+x⁴) is integrated to ln(1+x⁴), its series to x⁴ − x⁸/2 + …; with C = 0 both are equal.
+
 ?? The derivative of $\ln(1-x)$, and its series?
 => $\frac{-1}{1-x}=-1-x-x^2-\dots$, so $\ln(1-x)=-x-\frac{x^2}{2}-\frac{x^3}{3}-\dots$
+**Two constants or one?** If you integrate both sides, each side gets a constant: $\ln(1+x^4)+C_1=x^4-\frac{x^8}2+\dots+C_2$. Bring them together: $C=C_2-C_1$. One constant is enough, and one value of $x$ finds it.
 
-## Step 5. The practice set
+?? $\ln(5+x)$: the series and its constant?
+=> $\frac{1}{5+x}=\frac15-\frac{x}{25}+\frac{x^2}{125}-\dots$, so $\ln5+\frac x5-\frac{x^2}{50}+\frac{x^3}{375}-\dots$
 
+## Step 7. The practice set
 **Function as a geometric series** shows a fraction and four series. Compare in this order: the first term, the sign of the second, the number in front of the second, the powers of $x$. After two or three looks only one choice is left.
+**A sample question.** $f(x)=\frac{7}{1+x^2}$ and the choices
+
+| choice | what is behind it |
+| --- | --- |
+| $7-7x^2+7x^4+\dots+7(-x^2)^n+\dots$ | **right** |
+| $7+7x^2+7x^4+\dots+7(x^2)^n+\dots$ | factor $+x^2$: sign forgotten |
+| $7-49x^2+343x^4+\dots+(-7x^2)^n+\dots$ | the 7 went into the power |
+| $7-7x^2-7x^4+\dots-7(x^2)^n+\dots$ | only one minus instead of alternating |
+
+For $\frac{3}{1+3x}$ the numbers are chosen to confuse: $a=3$ and $r=-3x$. So $3-9x+27x^2-\dots+3(-3)^nx^n$. $(-3x)^n=(-3)^nx^n$: the choices write it the second way.
+
+**A test that always works:** put $x=0$ into function and choice. Then put in a small number such as $0.1$ and compare: $\frac{7}{1.01}\approx6.93$, so the second term must pull down.
+
+**The four slips behind the wrong choices,** in the order in which they happen most:
+
+1. The sign: a plus in the bottom and a plus in the series.
+2. The number on top slides inside the power: $(7x^2)^n$ instead of $7(x^2)^n$.
+3. The first term is missing or doubled: the series starts with $7x^2$ instead of 7.
+4. The exponent: $x^{n}$ instead of $x^{2n}$, so a power appears that can't be there.
+
+Put $n=0$ into the general term of a choice. You must get the first term. Then $n=1$ for the second. Two small tests throw out three of four choices.
+
+?? $\frac{4}{1+4x}$: the general term, written with $(-4)^n$?
+=> $4(-4)^nx^n$
+
+## Step 8. What it is good for
+**An integral without an antiderivative.** $\int_0^{0.5}\frac{1}{1+x^5}\,dx$. No nice antiderivative. But the series: $1-x^5+x^{10}-\dots$ Integrate: $x-\frac{x^6}{6}+\frac{x^{11}}{11}-\dots$ from 0 to $0.5$: $0.5-0.002604+0.000044\approx0.497440$. The next term is below $0.000002$, and the series alternates. Six reliable decimals in a minute.
+
+**A logarithm by hand.** $\ln(1-x)=-x-\frac{x^2}2-\frac{x^3}{3}-\dots$ For $\ln0.9$: $-0.1-0.005-0.000333-0.000025=-0.105358$. True: $-0.105361$.
+
+@fig pi | Two ways to π: with arctan 1 the partial sums still jump widely after 20 terms; with arctan(1/2) + arctan(1/3) they are right after 5.
+
+**A better π.** $\arctan1=\frac\pi4$ converges slowly, because $x=1$ lies on the border. But $\arctan\frac12+\arctan\frac13=\frac\pi4$ as well, and there the factors are $\frac14$ and $\frac19$. Five terms each give $3.1417$. Close to the center everything is faster.
+
+@anim ud6l14_int | **Watch it move: an area term by term.** | The area under 1/(1+x⁵) from 0 to 0.5 with one, two and three terms of the series
+
+**How many terms do I need?** The terms alternate and shrink, so the error is smaller than the first term you leave out (lesson 9). For $\int_0^{0.5}\frac{1}{1+x^5}dx$ with two terms the error is below $0.00005$. With three below $0.000002$. You know the quality without knowing the answer.
+
+**What about $\int_0^{2}$?** Not possible with this series: 2 lies outside $-1<x<1$. The integral exists and has a value, but you would have to find it in another way.
+
+?? $\int_0^{0.2}\frac{1}{1+x^2}\,dx$ with two terms?
+=> $0.2-\frac{0.008}{3}\approx0.19733$. The calculator says $\arctan0.2\approx0.19740$.
+
+## Step 9. Six to try with the solution covered
+**1.** $\frac{10}{2+x^3}$.
+
+=> $\frac{5}{1+\frac{x^3}{2}}=5-\frac{5x^3}{2}+\frac{5x^6}{4}-\dots$ for $\lvert x\rvert<\sqrt[3]2$
+
+**2.** $\frac{x^2}{1-4x}$.
+
+=> $x^2+4x^3+16x^4+\dots$ for $\lvert x\rvert<\frac14$
+
+**3.** $\frac{1}{x}$ around $c=1$.
+
+=> $\frac1x=\frac{1}{1-(1-x)}=\frac{1}{1-(-(x-1))}$: $1-(x-1)+(x-1)^2-\dots$ for $0<x<2$. Geometric series work around any center.
+
+**4.** Which function is $1+2x+3x^2+4x^3+\dots$?
+
+=> Not geometric. But it is the derivative of $1+x+x^2+x^3+\dots$, so $\left(\frac{1}{1-x}\right)'=\frac{1}{(1-x)^2}$. You can differentiate as well as integrate.
+
+**5.** $\ln(1-x^2)$, three terms?
+
+=> $u=x^2$ in $\ln(1-u)$: $-x^2-\frac{x^4}{2}-\frac{x^6}{3}$
+
+**6.** For which $x$ do $\frac{6}{1+9x^2}$ and $6-54x^2+486x^4-\dots$ agree?
+
+=> $9x^2<1$: $-\frac13<x<\frac13$. At $x=1$ the function is $0.6$, the series has no sum.
+
+**Attention in a network.** The softmax and other functions in a language model are not computed with these series, but the matrix version is used all the time: $(I-A)^{-1}=I+A+A^2+\dots$ if $A$ is “small”. It's the same formula $\frac{1}{1-r}$ with a matrix in place of $r$. It tells how a signal that goes around in a loop adds up.
+
+## Step 10. Questions that come up
+**Is the series equal to the function or only close to it?** Equal, inside the interval. Only a partial sum is an approximation.
+
+**Why is the wall at $\lvert x\rvert=2$ for $\frac{8}{4+x^2}$, although the function is smooth there?** Because the bottom is 0 for $x=\pm2i$, a complex number with the size 2. The series feels it although you don't see it on the real line.
+
+**Does the interval change when I integrate?** The radius stays. The ends may change: $\frac{1}{1+x}$ is open at both, $\ln(1+x)$ has $x=1$ included.
+
+**What if the top has two pieces,** as in $\frac{1+x}{1-x}$? Split: $\frac{1}{1-x}+\frac{x}{1-x}=1+2x+2x^2+\dots$
+
+**What do I do with $\frac{1}{(1+x)^2}$?** It isn't of the form $\frac{a}{1-r}$. But it is minus the derivative of $\frac{1}{1+x}$. So differentiate $1-x+x^2-x^3+\dots$ and change the sign: $1-2x+3x^2-\dots$
+
+**And $\frac{1}{(1-x)(1-2x)}$?** Partial fractions from unit 2: $\frac{2}{1-2x}-\frac{1}{1-x}$. Two geometric series, take the difference: $1+3x+7x^2+15x^3+\dots$ It holds where **both** converge, so for $\lvert x\rvert<\frac12$.
+
+**Do I have to simplify the coefficients?** For a quiz, compare with the choices. For yourself, leave powers standing: $5\cdot2^n$ shows the pattern, 160 hides it.
 
 ## Summary
 
@@ -113,9 +320,9 @@ $$ 2x-2x^3+2x^5-\dots\ \to\ \ln(1+x^2)=x^2-\frac{x^4}{2}+\frac{x^6}{3}-\dots
 | $\frac{a}{c+x^2}$ | $\frac ac$ | $-\frac{x^2}{c}$ | $\lvert x\rvert<\sqrt c$ |
 
 (Here $b$ and $c$ are positive.)
+| not a fraction | derivative, series, integrate, $C$ from $x=0$ |
 
 ## Check yourself
-
 1. $\frac{7}{1+x^4}$?
 => $7-7x^4+7x^8-\dots+7(-x^4)^n+\dots$
 
@@ -127,7 +334,6 @@ $$ 2x-2x^3+2x^5-\dots\ \to\ \ln(1+x^2)=x^2-\frac{x^4}{2}+\frac{x^6}{3}-\dots
 
 4. $\frac{6}{3-x}$?
 => $\frac{2}{1-\frac x3}=2+\frac{2x}{3}+\frac{2x^2}{9}+\dots$ for $\lvert x\rvert<3$
-
 5. Which function: $4+4x^3+4x^6+\dots$?
 => $\frac{4}{1-x^3}$ for $\lvert x\rvert<1$
 
@@ -145,11 +351,15 @@ $$ 2x-2x^3+2x^5-\dots\ \to\ \ln(1+x^2)=x^2-\frac{x^4}{2}+\frac{x^6}{3}-\dots
 
 10. Which series belong to $\frac{3}{1+2x}$? Choose all. (a) $3-6x+12x^2-\dots$ (b) $\sum3(-2x)^n$ (c) $\sum(-6x)^n$ (d) $3+6x+12x^2+\dots$
 => (a) and (b). They are the same.
+11. $\arctan(2x^2)$, the first two terms?
+=> $u=2x^2$: $2x^2-\frac{8x^6}{3}$
 
-11. Find the mistake. “$\frac{1}{5+x}=1-\frac x5+\dots$”
+12. Find the mistake. “$\frac{1}{5+x}=1-\frac x5+\dots$”
 => $\frac{1/5}{1+\frac x5}$: the first term is $\frac15$, so $\frac15-\frac{x}{25}+\dots$
+13. Find the mistake. “$\frac{3}{1+5x}$: the series is $3-15x+75x^2-\dots$, so at $x=1$ the value is $3-15+75-\dots$”
+=> It only holds for $\lvert x\rvert<\frac15$. At $x=1$ the function is $\frac12$, the series diverges.
 
-12. **Mixed review (unit 6, lesson 13).** The interval of convergence of $\sum\frac{x^n}{n\,9^n}$?
+14. **Mixed review (unit 6, lesson 13).** The interval of convergence of $\sum\frac{x^n}{n\,9^n}$?
 => $-9\le x<9$
 
 **Ready for the practice set?** The exercise is **Function as a geometric series**. If questions 1 to 6 went well, go ahead.

@@ -17,4 +17,15 @@ for i in range(5):
     u=np.linspace(0,1,60); b.op(lambda ax,x=x,h=h,w_=w_,u=u:ax.plot(x+w_*u,4*h*u*(1-u),color=B,lw=2.4)); b.dash((x+w_/2,0),(x+w_/2,h)); 
     if i<4: b.txt(x+w_/2,h+.45,['6','4.5','3.375','2.53'][i],c=B,fs=15)
     x+=w_; h*=.75; w_*=.86
-fig(3,'ball','Down once: 8. Then each height twice: $2(6+4.5+3.375+\\dots)$.',[b],w=9,h=3.8)
+fig(4,'ball','Down once: 8. Then each height twice: $2(6+4.5+3.375+\\dots)$.',[b],w=9,h=3.8)
+p=P((-.06,1.06),(-.06,1.06),axes=False,eq=True); a=0;b=0;s=1
+for i in range(6):
+    h=s/2; p.rect(a,b+h,h,h,'#ffffff',K,1.5).rect(a+h,b,h,h,'#ffffff',K,1.5).rect(a,b,h,h,'#cfe2f5',B,2)
+    if i<3: p.txt(a+h/2,b+h/2,['$\\frac{1}{4}$','$\\frac{1}{16}$','$\\frac{1}{64}$'][i],c=B,fs=[30,20,12][i],bg=False)
+    a+=h; b+=h; s=h
+fig(3,'thirds','In every step one of three equal squares is blue: $\\frac{1}{4}+\\frac{1}{16}+\\frac{1}{64}+\\dots=\\frac{1}{3}$.',[p],w=4.8,h=4.8)
+z=P((0,41),(0,1.08),yl='missing part',xl='n',step=10,ystep=.5)
+for r,c,xx,yy in((.5,G,4.4,.12),(.8,B,8.6,.24),(.95,O,20.5,.45)):
+    z.f(lambda n,r=r:r**n,c,0,40,2.6).txt(xx,yy,f'$r={r}$',c=c,fs=16,ha='left')
+z.dash((0,.01),(41,.01),R,1.2)
+fig(5,'decays','The closer the factor is to 1, the longer the wait.',[z],w=7.6,h=3.6)

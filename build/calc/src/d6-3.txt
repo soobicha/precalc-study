@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 3 from scratch: the quickest test, and what it can't do
-If a sum is to settle down, the last additions must become tiny. So look at the terms first. If they don't go to 0, the series diverges, and you are done in ten seconds. If they do go to 0, you know nothing yet.
+If a sum is to settle down, the last additions must become tiny. So look at the terms first. If they don't go to 0, the series diverges, and you are done in ten seconds. If they do go to 0, you know nothing yet. The test itself is one line. The hard part is to say honestly what it does and does not prove, and that is what the exercises ask.
 
 The one idea behind the whole lesson: **terms that don't go to 0 prove divergence. Terms that go to 0 prove nothing.**
 
@@ -24,9 +24,7 @@ $$ \lim_{n\to\infty}a_n\ne0\quad\Rightarrow\quad\sum a_n\text{ diverges}
 => (b) $(n+2)(n+1)$. Write out $(n+2)!=(n+2)(n+1)\,n!$ and cancel.
 => (c) $3^0=1$
 => (d) Not certain. Somebody may have washed a car. This is the whole logic of the lesson.
-
 ## Step 1. Why the terms must go to 0
-
 Suppose the sums settle at $S$. Then $S_n$ and $S_{n-1}$ are both close to $S$ for large $n$, and their difference is
 
 $$ a_n=S_n-S_{n-1}\to S-S=0
@@ -34,14 +32,41 @@ $$ a_n=S_n-S_{n-1}\to S-S=0
 So every convergent series has terms that go to 0. Turn it around: **no 0, no convergence.**
 
 Example: $\sum\frac{2n+1}{5n}$. The terms approach $0.4$. After 1000 steps you have added about 400, and it goes on. Diverges.
+**Say it with money.** You get a payment every day, and your balance never passes 1000 euros in all eternity. Then the payments must get tiny. If you got even one cent every day, it would be 1000 euros after 100000 days, and it goes on. It doesn't matter how small the number is that the terms approach. Only 0 will do.
+
+**The three ways to fail.** The terms don't go to 0 if
+
+- they approach another number (0.4, or $-3$, or $\frac{1}{1000}$). The sums run to $\infty$ or $-\infty$.
+- they grow. The sums run away faster and faster.
+- they jump, like $5,-5,5,-5$. The sums jump too: $5,0,5,0$. They stay bounded, but settle nowhere.
+
+In all three cases the word is the same: **diverges**.
 
 @anim ud6l3_towers | **Watch it move: two towers.** | Left the terms approach 0.4 and the tower grows evenly; right the terms 1/n go to 0, yet the tower also passes every mark, only more slowly
 
 ?? $\sum\frac{n}{n+7}$?
 => The terms go to 1, not to 0. Diverges.
+**The start doesn't matter.** The sum may start at $n=0$, 1 or 50. The test looks at $n\to\infty$, far away from the start.
 
-## Step 2. What the test can't say
+## Step 2. A full example, two ways
+Does $\sum_{n=1}^\infty\frac{5n^3-2n}{4-6n^3}$ converge?
 
+**The quick way.** For large $n$ only the highest powers matter: $\frac{5n^3}{-6n^3}=-\frac56$.
+
+**The careful way.** Divide top and bottom by $n^3$:
+
+$$ \lim_{n\to\infty}\frac{5-\frac{2}{n^2}}{\frac{4}{n^3}-6}=\frac{5-0}{0-6}=-\frac56
+
+Not 0. **By the $n$th-term test the series diverges.** After thousand terms you have added roughly $-833$, and it goes on down.
+
+This last sentence is what a full answer needs: the limit, that it is not 0, the name of the test, the conclusion. Four parts.
+
+!! −5/6 is not the sum. | The limit of the terms is $-\frac56$. That number has nothing to do with the sum of the series. There is no sum.
+
+?? $\sum_{n=0}^\infty\frac{(3n+1)(n+2)}{(2n+5)^2}$? Write a full answer.
+=> The limit of the terms is $\frac34$. This is not 0, so by the $n$th-term test the series diverges.
+
+## Step 3. What the test can't say
 Two series whose terms both go to 0:
 
 | Series | Terms | The sum |
@@ -57,9 +82,26 @@ The same result of the test, two different truths. So the only honest answer is:
 
 ?? $\sum\frac{n+1}{n^3}$, $n$th-term test?
 => The terms go to 0. Inconclusive.
+**Two very similar series.** $\sum\frac1n$ and $\sum\frac{1}{n^2}$. Both have positive terms that go to 0. The first one passes every number, only slowly: after a million terms it is at about 14.4. The second one never passes 2. Our test can't tell them apart. It only sees “goes to 0” and shrugs. You need finer tools, and the next eight lessons bring them.
 
-## Step 3. The limits you need
+@fig pair | The partial sums of 1/n and 1/n² up to n = 60: the upper one keeps climbing, the lower one levels off at 1.64.
 
+@anim ud6l3_mark | **Watch it move: it passes every mark.** | The partial sums of 1/n reach 2, 3, 4 and 5 after 4, 11, 31 and 83 terms
+
+**Turned the wrong way round.** The true sentence is: “If the terms don't go to 0, the series diverges.” Three sentences sound similar. Only one of them is also true:
+
+| Sentence | True? |
+| --- | --- |
+| If the series converges, the terms go to 0. | yes, it's the same fact said backward |
+| If the terms go to 0, the series converges. | **no** ($\frac1n$) |
+| If the series diverges, the terms don't go to 0. | **no** ($\frac1n$ again) |
+
+You know this from screening. A test with 100% specificity: a positive result is certain. A negative result does not mean that you are healthy.
+
+?? A series diverges. What do you know about its terms?
+=> Nothing. They may go to 0 or not.
+
+## Step 4. The limits you need
 | Terms | Limit | The test says |
 | --- | --- | --- |
 | $\frac{3n^2}{n^2+1}$ | 3 | diverges |
@@ -79,9 +121,22 @@ The same result of the test, two different truths. So the only honest answer is:
 
 ?? $\sum\left(\frac12+\frac{1}{2^n}\right)$?
 => The terms go to $\frac12$. Diverges, although $\frac{1}{2^n}$ alone would converge.
+**Factorials are where most time is lost.** Three patterns:
 
-## Step 4. True or false?
+- $\frac{(n+3)!}{(n+1)!}$. Write out the top until the bottom appears: $(n+3)(n+2)(n+1)!$. Cancel. $(n+3)(n+2)\to\infty$. Diverges.
+- $\frac{(n+1)!}{(n+3)!}$. The same fraction turned over: $\frac{1}{(n+3)(n+2)}\to0$. Inconclusive.
+- $\frac{(2n)!}{5^{2n}}$. No cancelling here. Compare the factors: from $n-1$ to $n$ the top gets the two new factors $(2n-1)(2n)$, the bottom gets $25$. From $n=3$ on the top grows more. For $n=2$ the fraction is about $0.04$, for $n=10$ already 25500, for $n=20$ about $9\cdot10^{19}$. The limit is $\infty$.
 
+!! (2n)! is not 2·n! | For $n=3$: $(2n)!=6!=720$, but $2\cdot3!=12$. Everything in the parentheses is the input of the factorial.
+
+@fig facs | (2n)!/25ⁿ on a logarithmic scale: it first falls to about 0.04 and then climbs without limit.
+
+**The first terms can lie.** The values of $\frac{(2n)!}{25^n}$ go $0.08,\ 0.038,\ 0.046,\dots$ They look small. But the test is about $n\to\infty$. Don't put 1, 2, 3 into the calculator and guess. Ask who is faster.
+
+?? $\sum\frac{(n+1)!}{(n-1)!}$, $\ \sum\frac{100^n}{n!}$?
+=> $(n+1)n\to\infty$: diverges. $\frac{100^n}{n!}\to0$, the factorial wins: inconclusive.
+
+## Step 5. True or false?
 The practice set shows a conclusion and asks if it is right.
 
 “The $n$th-term test is applied to $\sum\frac{n^2+1}{n^3}$, and the conclusion is that the series diverges.” Go step by step:
@@ -96,10 +151,102 @@ The series really does diverge, as lesson 6 will show. But the question is about
 
 ?? “Applied to $\sum\frac{4n}{\sqrt{n^2+1}}$: the series diverges.” True or false?
 => The terms go to 4. True.
+**The other direction.** “The $n$th-term test is applied to $\sum\frac{6^n+1}{6^n}$, and the conclusion is that the series diverges.” Terms: $1+\frac{1}{6^n}\to1$. Not 0. The conclusion follows: **true**.
 
-## Step 5. Use it first, always
+**And this one:** “The test is applied to $\sum\frac{1}{7^n}$, and the conclusion is that the series converges.” It does converge, it is geometric. But the test can't conclude that. **False.** You will feel a resistance here, because the series really converges. The question is about the reasoning, like a teacher who grades the way and not the result.
 
+?? “Applied to $\sum\frac{n!}{(n-2)!\,n^2}$: the series diverges.” True or false?
+=> $\frac{n(n-1)}{n^2}\to1$. True.
+
+## Step 6. The practice set
+**nth term test** has three types of questions. In all of them the first line of your work is the limit.
+
+1. **True or false.** A conclusion is given. Compute the limit. The conclusion “diverges” is true only if the limit is not 0. The conclusion “converges” is always false.
+2. **What conclusion?** Three choices: diverges, converges, inconclusive. “Converges” is only there to catch you. So it's really one question: 0 or not?
+3. **Step by step.** First choose the limit ($0$, $1$ or $\infty$), then what the test says about it.
+
+| Terms | multiply out or cancel | limit | choose |
+| --- | --- | --- | --- |
+| $\frac{(3n+2)(n+7)}{(n+3)(n+2)^2}$ | degree 2 over 3 | 0 | inconclusive |
+| $\frac{(3n+2)(n+7)^2}{(n+3)(n+2)^2}$ | degree 3 over 3 | 3 | diverges |
+| $\frac{(n+4)!}{(n+3)!}$ | $n+4$ | $\infty$ | diverges |
+| $\frac{(3n)!}{3^{3n}}$ | the factorial wins | $\infty$ | diverges |
+| $\frac{n+2}{(n+2)!}$ | $\frac{1}{(n+1)!}$ | 0 | inconclusive |
+
+In the first two rows only one small exponent is different. Count the degrees on paper, don't trust the first look.
+
+?? $\sum\frac{(n+1)^2(4n-1)}{(2n+3)(n^2+5)}$: which conclusion?
+=> Degree 3 over 3, limit $\frac42=2$. The series diverges.
+
+## Step 7. Use it first, always
 Before any other test in this unit, take one look at the limit of the terms. It costs seconds and saves whole pages. The other tests are for series whose terms go to 0.
+
+**Three where it saves the day.** $\sum\left(1-\frac{1}{n^2}\right)$ looks like a comparison, but the terms go to 1. $\sum n\sin\frac1n$ looks terrible. With $x=\frac1n$ it is $\frac{\sin x}{x}\to1$. Diverges. $\sum\frac{(-1)^nn^2}{n^2+1}$ alternates, and lesson 7 has a test for alternating series. But the terms don't go to 0, so it's over before you start.
+
+?? $\sum\left(\sqrt{n^2+3n}-n\right)$? (Multiply with the sum.)
+=> $\frac{3n}{\sqrt{n^2+3n}+n}\to\frac{3}{2}$. Diverges.
+
+## Step 8. Four to try with the solution covered
+**1.** $\sum\frac{8n^4-n}{5n^4+n^3}$.
+
+=> $\frac85$. Diverges.
+
+**2.** $\sum\ln\left(\frac{3n+1}{n+2}\right)$.
+
+=> The fraction goes to 3, the logarithm to $\ln3\approx1.10$. Diverges.
+
+**3.** $\sum\ln\left(\frac{n+1}{n+2}\right)$.
+
+=> The fraction goes to 1, the logarithm to 0. Inconclusive. (In lesson 17 you'll see with a trick that it diverges.)
+
+**4.** For which $r$ can the $n$th-term test decide about the geometric series $\sum r^n$?
+
+=> For $\lvert r\rvert\ge1$ the terms don't go to 0: diverges. For $\lvert r\rvert<1$ they do, and the test is silent, but lesson 2 says: converges. For geometric series the terms alone decide everything. That is special, and it is why people wrongly expect it from all series.
+
+@fig sorts | Four pictures of terms: approaching 0.6, growing, jumping between 1 and −1, and falling to 0; the first three are marked diverges, the last one inconclusive.
+
+**A walk through eight series.** Say the limit aloud, then the verdict, then read on.
+
+| Series | Limit of the terms | Verdict of this test |
+| --- | --- | --- |
+| $\sum\frac{7}{n}$ | 0 | inconclusive |
+| $\sum\frac{n^2}{7}$ | $\infty$ | diverges |
+| $\sum\frac{(-1)^n}{n^2}$ | 0 | inconclusive |
+| $\sum\left(-\frac{6}{5}\right)^n$ | none | diverges |
+| $\sum\arctan n$ | $\frac\pi2$ | diverges |
+| $\sum\frac{\arctan n}{n^2}$ | 0 | inconclusive |
+| $\sum\frac{2^n+3^n}{3^n}$ | 1 | diverges |
+| $\sum\frac{2^n+3^n}{4^n}$ | 0 | inconclusive |
+
+In the last two rows divide by the power in the bottom: $\left(\frac23\right)^n+1$ and $\left(\frac12\right)^n+\left(\frac34\right)^n$. The last series is a sum of two geometric ones and converges. But this test doesn't know that.
+
+**One more way to use the test: backward.** Suppose you are told that $\sum\frac{5^n}{n!}$ converges (lesson 9 proves it). Then its terms go to 0 for certain. So $\lim_{n\to\infty}\frac{5^n}{n!}=0$, without any work on the limit. A known convergent series gives you a limit for free.
+
+?? You know that $\sum a_n$ converges. What does the $n$th-term test say about $\sum(a_n+1)$?
+=> $a_n\to0$, so $a_n+1\to1$. Diverges.
+
+**Learning rates, again.** In training, step number $n$ moves the model by about (learning rate) times (slope). If the learning rate stays at $0.01$, the steps don't shrink by themselves, and near the best point the model keeps jumping around it. People therefore lower the rate, for example like $\frac{0.01}{n}$ or $\frac{0.01}{\sqrt n}$. A classical theorem asks for two things at once: the sum of all rates must be **infinite** (so the model can travel any distance) and the sum of their squares **finite** (so the jumping dies out). $\frac1n$ fits both: $\sum\frac1n$ diverges, $\sum\frac1{n^2}$ converges. The two standard examples of this lesson, in one real rule.
+
+**A last round, written like the practice set.** Cover the right side.
+
+| Question | Answer |
+| --- | --- |
+| “Test applied to $\sum\frac{(n+2)!}{(n+1)!}$: diverges.” True? | $n+2\to\infty$. True. |
+| “Test applied to $\sum\frac{4n+1}{n^2-n}$: diverges.” True? | Limit 0. False. |
+| “Test applied to $\sum\frac{2n^2}{(n+1)^2}$: inconclusive.” True? | Limit 2. False, it shows divergence. |
+| $\lim\frac{(2n)!}{6^{2n}}$: $0$, $1$ or $\infty$? | $\infty$, so diverges. |
+| $\lim\frac{(5n+1)(n+3)}{(n+1)(2n+7)}$? | $\frac52$, so diverges. |
+
+## Step 9. Questions that come up
+**What does “inconclusive” mean, exactly?** The test gives no answer. Not “maybe”, not “it depends”. The series has a definite fate, only this tool can't see it.
+
+**Is it a failure if a test is inconclusive?** No. You have learned that the easy way out is closed. Write it down and take the next tool.
+
+**Why is it called the divergence test sometimes?** Because diverges is the only thing it can prove. “$n$th-term test” and “divergence test” are two names for the same thing.
+
+**What if the limit doesn't exist?** Then it is not 0 either. Diverges.
+
+**Can I use it on the partial sums?** No. For the partial sums the limit is the answer itself. Mixing up $a_n$ and $S_n$ is the most expensive slip in this unit: $S_n\to3$ means converges, $a_n\to3$ means diverges.
 
 ## Summary
 
@@ -108,9 +255,9 @@ Before any other test in this unit, take one look at the limit of the terms. It 
 | not 0 | the series diverges |
 | does not exist | the series diverges |
 | 0 | inconclusive |
+| $S_n\to3$ (not $a_n$!) | converges, sum 3 |
 
 ## Check yourself
-
 1. $\sum\frac{6n^2-n}{2n^2+9}$?
 => Limit 3. Diverges.
 
@@ -137,14 +284,21 @@ Before any other test in this unit, take one look at the limit of the terms. It 
 
 9. A series converges. What is the limit of its terms?
 => 0, for certain.
+10. “The $n$th-term test is applied to $\sum\frac{2n}{n^2+5}$, and the conclusion is that the series converges.” True or false?
+=> False. The limit is 0, so the test is inconclusive. (In truth the series diverges.)
 
-10. For which series does the test show divergence? Choose all. (a) $\sum\frac1n$ (b) $\sum\frac{n}{100}$ (c) $\sum e^{1/n}$ (d) $\sum\frac{1}{n^2}$
+11. For which series does the test show divergence? Choose all. (a) $\sum\frac1n$ (b) $\sum\frac{n}{100}$ (c) $\sum e^{1/n}$ (d) $\sum\frac{1}{n^2}$
 => (b) and (c). In (a) and (d) the terms go to 0: inconclusive, although (a) diverges in truth.
 
-11. Find the mistake. “$\lim\frac{1}{\sqrt n}=0$, so $\sum\frac{1}{\sqrt n}$ converges.”
+12. Find the mistake. “$\lim\frac{1}{\sqrt n}=0$, so $\sum\frac{1}{\sqrt n}$ converges.”
 => The limit 0 proves nothing. In truth this series diverges.
+13. Find the mistake. “$\lim\frac{4n+1}{2n}=2$, so $\sum\frac{4n+1}{2n}=2$.”
+=> 2 is the limit of the terms, not of the sums. It is not 0, so the series diverges.
 
-12. **Mixed review (unit 6, lesson 2).** $\sum_{k=1}^\infty\frac{3}{4^k}$?
+14. Partial sums $S_n=\frac{n}{n+1}$. Does the series converge?
+=> Yes, to 1. This is $S_n$ and not $a_n$. The $n$th-term test is not for partial sums.
+
+15. **Mixed review (unit 6, lesson 2).** $\sum_{k=1}^\infty\frac{3}{4^k}$?
 => First term $\frac34$, $r=\frac14$: $\frac{3/4}{3/4}=1$
 
 **Ready for the practice set?** The exercise is **nth term test**. If questions 1 to 6 went well, go ahead.

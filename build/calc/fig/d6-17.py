@@ -9,4 +9,16 @@ F_=lambda n:'1' if n==1 else '$\\frac{1}{%d}$'%n
 for i in range(1,8): q.txt(i,2.5,F_(i),c=R if i<3 else B,fs=22); q.txt(i,.5,F_(i+2),c=O,fs=22)
 for i in range(1,6): q.arr((i+.12,.92),(i+1.86,2.08),D,1.5,ms=11)
 q.rect(.6,2.02,1.8,.98,None,R,2.2)
-fig(2,'gap','Equal numbers cancel. $1$ and $\\frac{1}{2}$ have no partner.',[q],w=8.8,h=3.3)
+fig(3,'gap','Equal numbers cancel. $1$ and $\\frac{1}{2}$ have no partner.',[q],w=8.8,h=3.3)
+p=P((0,11),(-.3,5.4),axes=False).txt(1,4.9,'$n$',fs=15).txt(4.2,4.9,'first part',fs=15).txt(8.3,4.9,'second part',fs=15)
+for i,(n,a,b) in enumerate((('2','$-\\frac{5}{4}$','$+\\frac{5}{5}$'),('3','$-\\frac{5}{5}$','$+\\frac{5}{6}$'),('4','$-\\frac{5}{6}$','$+\\frac{5}{7}$'),('$N$','$-\\frac{5}{N+2}$','$+\\frac{5}{N+3}$'))):
+    y=4-i*1.2; p.txt(1,y,n,fs=17).txt(4.2,y,a,c=R if i==0 else D,fs=21,bg=False).txt(8.3,y,b,c=R if i==3 else D,fs=21,bg=False)
+    if i<3: p.seg((7.3,y-.15),(5.2,y-1.0),B,1.8,'-' if i<2 else ':')
+p.rect(3.3,3.45,1.8,1.1,None,R,2.2).rect(7.2,-.15,2.2,1.1,None,R,2.2)
+fig(2,'diag','Diagonal neighbors cancel. The two framed ones stay.',[p],w=7.4,h=4)
+ps=[]
+for t,g,yr,ys,cl in(('$1-\\frac{1}{N+1}$',lambda n:1-1/(n+1.),(0,1.2),.5,G),('$\\ln(N+1)$',lambda n:np.log(n+1.),(0,3.2),1,R),('$1-1+1-\\dots$',lambda n:n%2,(-.2,1.3),.5,O)):
+    q=P((0,17),yr,title=t,xl='N',yl='sum',step=5,ystep=ys)
+    for n in range(1,17): q.pt(n,g(n),None,cl,ms=6)
+    ps.append(q)
+fig(4,'three','Settle, grow, jump. Only the first one converges.',ps,w=11.5,h=3.1,cols=3)

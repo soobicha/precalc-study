@@ -1,5 +1,5 @@
 Calculus 2, unit 6, lesson 6 from scratch: compare with a series you know
-You now know two families by heart: geometric series and p-series. Most other series look almost like one of them, only with some extra terms. The comparison tests turn “looks almost like” into a proof.
+You now know two families by heart: geometric series and p-series. Most other series look almost like one of them, only with some extra terms. The comparison tests turn “looks almost like” into a proof. This lesson has two tests, the direct one and the one with a limit, and the most beautiful proof of the unit.
 
 The one idea behind the whole lesson: **smaller than something finite is finite. Larger than something infinite is infinite. The other two cases say nothing.**
 
@@ -24,9 +24,7 @@ $$ 0\le a_n\le b_n:\qquad\sum b_n\text{ finite}\ \Rightarrow\ \sum a_n\text{ fin
 => (b) Converges, $p=\frac32$. Lesson 5.
 => (c) 3
 => (d) Converges, $r=\frac45$. Lesson 2.
-
 ## Step 1. Direct comparison: four cases
-
 You compare your series $\sum a_n$ with a known one $\sum b_n$, term by term, all terms positive.
 
 | | known one converges | known one diverges |
@@ -40,9 +38,16 @@ Picture a room. Under a finite roof you can't be infinite. On an infinite floor 
 
 ?? $0<a_n<\frac{1}{\sqrt n}$ for all $n$. What about $\sum a_n$?
 => Smaller than something infinite. Inconclusive.
+**Why is that true?** All terms are positive, so each partial sum is a sum of lengths. If each of my lengths is at most yours, my total is at most yours, at every moment. If your totals never pass 5, mine don't either. And positive sums with a lid settle (lesson 4). The other way: if my totals pass every number and yours are always larger, yours pass every number too.
+
+**Nothing may be negative.** With negative terms “smaller” means nothing useful: $-n$ is smaller than $\frac{1}{n^2}$, but $\sum(-n)$ is a disaster. So before every comparison say: all terms are $\ge0$.
+
+@fig four | The four cases as a picture: under a finite roof, above an infinite floor, and the two empty cases, each with an example.
+
+?? You suspect that a series converges. Do you look for a larger or a smaller known series?
+=> A **larger** one that converges: a roof.
 
 ## Step 2. A full example each way
-
 **Converges.** $\sum\frac{1}{2^n+5}$. The bottom is larger than $2^n$, so the fraction is smaller:
 
 $$ 0<\frac{1}{2^n+5}<\frac{1}{2^n}
@@ -65,9 +70,39 @@ Top larger, fraction larger. Bottom smaller, fraction larger. At the end a p-ser
 
 ?? $\sum\frac{5}{\sqrt{7n}}$, and somebody tells you $\frac{5}{\sqrt{7n}}<\frac{2}{\sqrt n}$. What follows from this?
 => Smaller than something infinite: nothing. (It does diverge, it is a multiple of $\frac{1}{\sqrt n}$, but this comparison doesn't show it.)
+**First write out some terms.** For $\sum\frac{1}{3^n+n}$ the first terms are $\frac14,\ \frac1{11},\ \frac1{30},\ \frac1{85},\dots$ The terms of $\sum\frac{1}{3^n}$ are $\frac13,\ \frac19,\ \frac1{27},\ \frac1{81},\dots$ Put them below each other:
 
-## Step 3. Limit comparison: for the wrong direction
+| $n$ | mine | known | |
+| --- | --- | --- | --- |
+| 1 | 0.2500 | 0.3333 | smaller |
+| 2 | 0.0909 | 0.1111 | smaller |
+| 3 | 0.0333 | 0.0370 | smaller |
+| 4 | 0.0118 | 0.0123 | smaller |
 
+Now you see what happens, and why: for large $n$ the $3^n$ in the bottom is much larger than the extra $n$. My series behaves like a geometric one with the factor $\frac13$. A table doesn't prove it for all $n$, though. The proof is one line: $3^n+n>3^n$, so $\frac{1}{3^n+n}<\frac{1}{3^n}$. The known series converges, so by the direct comparison test mine converges.
+
+**The full answer has three parts:** the inequality (with $0<$ in front), the fate of the known series with the reason, and the name of the test.
+
+!! “for n ≥ 26” is fine. | The inequality only has to hold from some place on. The first 25 terms are a finite number, and they can't make a sum infinite.
+
+?? $\sum_{n=1}^\infty\frac{1}{4^n+\sqrt n}$, a full answer?
+=> $0<\frac{1}{4^n+\sqrt n}<\frac{1}{4^n}$. $\sum\frac{1}{4^n}$ is geometric with $r=\frac14$ and converges. By the direct comparison test the series converges.
+
+## Step 3. Read a given comparison
+In the practice set **Direct comparison test** the inequality is already there. You only judge it. Two questions: Am I above or below? Is the known one finite or infinite?
+
+- “$0<\frac{n^2-3}{n^7+4}<\frac{n^2-3}{n^7}<\frac{n^2}{n^7}=\frac{1}{n^5}$ for $n\ge2$.” Below, $p=5$ finite. **Converges.**
+- “$\frac{1}{\sqrt[3]n-2}>\frac{1}{\sqrt[3]n}>0$ for $n\ge9$.” Above, $p=\frac13$ infinite. **Diverges.**
+- “$0<\frac{4}{\sqrt{17n}}<\frac{4}{\sqrt{16n}}=\frac{1}{\sqrt n}$.” Below, but the known one is infinite. **Inconclusive.**
+
+The third one annoys everybody. The series *does* diverge: it's $\frac{4}{\sqrt{17}}$ times $\sum\frac{1}{\sqrt n}$. But “Considering this fact” means: judge only this comparison. And this comparison says nothing.
+
+In a chain only the first and the last part count. The steps between show how somebody got there.
+
+?? “$\frac{1}{n^2-n}>\frac{1}{n^2}>0$ for $n\ge2$.” What does the test say?
+=> Above something finite: inconclusive.
+
+## Step 4. Limit comparison: for the wrong direction
 $\sum\frac{1}{2^n-1}$ is **larger** than $\sum\frac{1}{2^n}$. Direct comparison says nothing, although the $-1$ hardly matters. For such cases divide the two:
 
 $$ \lim_{n\to\infty}\frac{a_n}{b_n}=L,\qquad 0<L<\infty
@@ -84,9 +119,20 @@ So $\sum\frac{1}{2^n-1}$ converges, like $\sum\frac{1}{2^n}$.
 
 ?? $\lim\frac{a_n}{b_n}=7$ and $\sum b_n$ diverges. $\sum a_n$?
 => Diverges. 7 is positive and finite.
+**What must be checked first:** $a_n\ge0$ and $b_n>0$. $b_n$ stands in the bottom, so it may not be 0.
 
-## Step 4. Find the partner
+**Why does it work?** If $\frac{a_n}{b_n}\to L$, then for large $n$ my term is roughly $L$ times the known one. Say $L=3$: from some place on $a_n$ lies between $2b_n$ and $4b_n$. Under the roof $4b_n$: if $\sum b_n$ is finite, mine is. Above the floor $2b_n$: if $\sum b_n$ is infinite, mine is. So it's a direct comparison in both directions at once.
 
+**A second full example.** $\sum\frac{3^n}{7^n-2}$. The $-2$ is just a constant and gets unimportant. Partner $b_n=\frac{3^n}{7^n}$.
+
+$$ \frac{a_n}{b_n}=\frac{3^n}{7^n-2}\cdot\frac{7^n}{3^n}=\frac{7^n}{7^n-2}=\frac{1}{1-\frac{2}{7^n}}\to1
+
+Positive and finite. $\sum\left(\frac37\right)^n$ is geometric with $r=\frac37$ and converges, so mine converges too.
+
+?? $\sum\frac{1}{5^n-3}$: ratio with $\frac{1}{5^n}$, and the conclusion?
+=> $\frac{5^n}{5^n-3}\to1$. Same fate as a geometric series with $r=\frac15$: converges.
+
+## Step 5. Find the partner
 Keep only the **fastest** piece above and below, forget the rest, simplify.
 
 | Series | fastest pieces | partner | result |
@@ -102,9 +148,26 @@ Numbers in front, such as the 2 in $\frac{2n}{n^2}$, may stay or go. They only c
 
 ?? Partner for $\sum\frac{4n^2+1}{(n+1)(n+2)(n+3)}$?
 => $\frac{n^2}{n^3}=\frac1n$: diverges.
+**The practice set Limit comparison test** only asks for the partner. The four choices often come from half-finished thinking. For $\sum\frac{4^n}{9^n-5}$:
 
-## Step 5. The oldest comparison: the harmonic series
+| choice | what is wrong or right |
+| --- | --- |
+| $\sum9^n$ | the bottom alone, and not even turned over |
+| $\sum\frac{1}{9^n-5}$ | top forgotten: the ratio is $4^n\to\infty$ |
+| $\sum\left(\frac49\right)^n$ | **right**: the ratio goes to 1 |
 
+Not sure? Test it: divide and see if the limit is positive and finite. For $\sum\frac{1}{\sqrt{n^2+3}}$ and the choices $\frac{1}{\sqrt n},\ \frac1n,\ \frac{1}{n^2}$: $\frac{1/\sqrt{n^2+3}}{1/n}=\frac{n}{\sqrt{n^2+3}}\to1$. So $\frac1n$. With $\frac{1}{n^2}$ the ratio would be $n^2/\sqrt{n^2+3}\to\infty$: wrong partner.
+
+@fig partner | Three candidate partners for 1/√(n²+3): the ratio with 1/n goes to 1, with 1/√n it goes to 0, with 1/n² it runs away.
+
+@anim ud6l6_partner | **Watch it move: test the three partners.** | The three ratios for growing n: one sinks to 0, one settles at 1, one runs away
+
+!! the first terms may be broken. | $\frac{3n+4}{(n-5)(n-1)}$ is not defined for $n=1$ and $n=5$ and is negative in between. Then the series starts later, or you ignore the start. Only large $n$ counts.
+
+?? Partner for $\sum\frac{2^n+n}{6^n+n^2}$?
+=> $\left(\frac13\right)^n$: converges.
+
+## Step 6. The oldest comparison: the harmonic series
 Around 1350 Nicole Oresme proved that $\sum\frac1n$ diverges. He replaced every term by the next smaller power of $\frac12$:
 
 $$ 1+\frac12+\left(\frac13+\frac14\right)+\left(\frac15+\dots+\frac18\right)+\dots
@@ -119,10 +182,81 @@ Every group below is exactly $\frac12$: 2 times $\frac14$, 4 times $\frac18$, 8 
 
 ?? How many terms does the next group have, after the one that ends at $\frac{1}{16}$?
 => 16 terms, from $\frac{1}{17}$ to $\frac{1}{32}$. Again more than $\frac12$ together.
+**How to find the replacement.** For each term ask: what is the largest power of $\frac12$ that is not larger than this term? For $\frac15$: $\frac14$ is too large, $\frac18$ fits. The same for $\frac16$ and $\frac17$, and $\frac18$ stays. For $\frac19$ to $\frac1{15}$ it is $\frac1{16}$.
 
-## Step 6. Which test when?
+**And now read it as a direct comparison.** Known series: $1+\frac12+\frac14+\frac14+\frac18+\dots=1+\frac12+\frac12+\frac12+\dots$ It diverges. The harmonic series is above, term by term. Above an infinite floor: diverges. You have now two proofs of the same fact, this one from the 14th century and the one with the integral.
 
-Direct comparison if the inequality goes in the useful direction. Limit comparison if it doesn't, or if you don't want to think about directions. Both need positive terms.
+**How slow it is, once more.** After $2^k$ terms the sum is at least $1+\frac k2$. To be sure of passing 11 this way, you need $k=20$, about a million terms. (In truth, it's enough to have 33617.)
+
+?? By this proof: how large is the sum of the first 64 terms at least?
+=> $64=2^6$: at least $1+\frac62=4$. (In truth $4.74$.)
+
+## Step 7. Which test when?
+**A plan.** Look at a series with positive terms:
+
+1. Do the terms go to 0? If not: diverges.
+2. Is it exactly geometric or a p-series? Finished.
+3. Is it *almost* one of them? Find the partner with the fastest pieces.
+4. Now the direction. If you suspect “converges” and mine is smaller: direct comparison. If the direction is wrong: limit comparison.
+
+| Series | partner | direction | use |
+| --- | --- | --- | --- |
+| $\sum\frac{1}{n^3+1}$ | $\frac{1}{n^3}$, finite | smaller | direct |
+| $\sum\frac{1}{n^3-1}$ | $\frac{1}{n^3}$, finite | larger | limit |
+| $\sum\frac{1}{\sqrt n-1}$ | $\frac{1}{\sqrt n}$, infinite | larger | direct |
+| $\sum\frac{1}{\sqrt n+1}$ | $\frac{1}{\sqrt n}$, infinite | smaller | limit |
+| $\sum\frac{2+\cos n}{n^2}$ | $\frac{3}{n^2}$, finite | smaller | direct |
+
+The last row can't be done with a limit, because $2+\cos n$ has none. Whenever a sine or cosine moves between two fixed numbers, use the direct test with the largest value as the roof.
+
+?? $\sum\frac{5+\sin n}{\sqrt n}$?
+=> The top is at least 4: larger than $\frac{4}{\sqrt n}$, which is infinite. Diverges.
+
+## Step 8. When L is 0 or infinite
+The official rule asks for $0<L<\infty$. But the idea behind it tells you more. If $L=0$, my terms are much **smaller** than the known ones. If then the known series converges, mine does too. If $L=\infty$ and the known one diverges, so does mine. The other two cases are empty, as always.
+
+Example: $\sum\frac{\ln n}{n^2}$. Against $\frac{1}{n^2}$ the ratio is $\ln n\to\infty$: larger than something finite, empty. Against $\frac{1}{n^{1.5}}$: $\frac{\ln n}{\sqrt n}\to0$, and $p=1.5$ converges. So $\sum\frac{\ln n}{n^2}$ converges. The trick: give the logarithm a little of the exponent, because every small power beats it.
+
+?? $\sum\frac{\ln n}{\sqrt n}$?
+=> For $n\ge3$ larger than $\frac{1}{\sqrt n}$, which is infinite: diverges.
+
+## Step 9. Six to try with the solution covered
+**1.** $\sum\frac{7n+2}{n^2\sqrt n+4}$.
+
+=> Fastest pieces $\frac{n}{n^{2.5}}=\frac{1}{n^{1.5}}$. $L=7$. Converges.
+
+**2.** $\sum\frac{1}{n!}$, with a direct comparison.
+
+=> $n!=1\cdot2\cdot3\cdots n\ge2^{n-1}$. So $\frac{1}{n!}\le\frac{1}{2^{n-1}}$, a finite roof. Converges, and the sum is at most 2 when you start at 1.
+
+**3.** $\sum\frac{n+5^n}{n+4^n}$.
+
+=> Before any comparison: the terms go like $\left(\frac54\right)^n\to\infty$. Diverges.
+
+**4.** $\sum\sin\frac1n$.
+
+=> For small angles $\sin x\approx x$. Partner $\frac1n$: $\frac{\sin(1/n)}{1/n}\to1$. Diverges.
+
+**5.** $\sum\left(1-\cos\frac1n\right)$.
+
+=> Partner $\frac{1}{n^2}$: with $x=\frac1n$ the ratio is $\frac{1-\cos x}{x^2}\to\frac12$. Converges.
+
+**6.** $\sum\frac{e^{1/n}}{n}$.
+
+=> $e^{1/n}>1$, so larger than $\frac1n$: diverges by direct comparison. The limit comparison works as well, $L=1$.
+
+Numbers 4 and 5 are worth a second look. Sine of a tiny number is about the number, one minus cosine is about half its square. From lesson 13 on you'll see where these approximations come from.
+
+## Step 10. Questions that come up
+**Can I compare with any series?** Yes, if you know its fate. In practice that's geometric, p-series, and later the ones you have proved yourself.
+
+**Is the limit comparison always better?** It saves you the inequality. But for sine, cosine and factorials the direct test is often shorter.
+
+**Do the two series have to start at the same $n$?** No. Starts don't change the fate.
+
+**Does the comparison give me the sum?** Only a bound: if every term is below, the sum is below. $\sum_{n=1}^\infty\frac{1}{3^n+n}<\frac12$.
+
+**In the limit, which one goes on top?** It doesn't matter. Turned over, $L$ becomes $\frac1L$, still positive and finite.
 
 ## Summary
 
@@ -131,9 +265,10 @@ Direct comparison if the inequality goes in the useful direction. Limit comparis
 | direct | $a_n\le b_n$, $\sum b_n$ converges | converges |
 | direct | $a_n\ge b_n$, $\sum b_n$ diverges | diverges |
 | limit | $\frac{a_n}{b_n}\to L$, $0<L<\infty$ | same fate |
+| limit, $L=0$ | $\sum b_n$ converges | converges |
+| limit, $L=\infty$ | $\sum b_n$ diverges | diverges |
 
 ## Check yourself
-
 1. $0<\frac{n-3}{n^7+2}<\frac{1}{n^6}$ for $n\ge4$. The series?
 => Converges, $p=6$ and mine is smaller.
 
@@ -143,7 +278,7 @@ Direct comparison if the inequality goes in the useful direction. Limit comparis
 3. $0<\frac{1}{n+4}<\frac1n$. What does the direct comparison say?
 => Nothing, inconclusive.
 
-4. What does the limit comparison say about question 3?
+4. What does the limit comparison say about the last series?
 => $\frac{n}{n+4}\to1$. Same fate as the harmonic series: diverges.
 
 5. Partner for $\sum\frac{5^n}{8^n-3}$, and the result?
@@ -163,11 +298,15 @@ Direct comparison if the inequality goes in the useful direction. Limit comparis
 
 10. Which comparisons prove something? Choose all. (a) $a_n<\frac{1}{n^3}$ (b) $a_n<\frac1n$ (c) $a_n>\frac1n$ (d) $a_n>\frac{1}{n^3}$
 => (a) converges and (c) diverges. (b) and (d) say nothing.
+11. In Oresme's proof, what replaces $\frac{1}{20}$?
+=> The largest power of $\frac12$ that is not above it: $\frac{1}{32}$.
 
-11. Find the mistake. “$\frac{1}{n^2-3}<\frac{1}{n^2}$, so it converges.” ($n\ge2$)
+12. Find the mistake. “$\frac{1}{n^2-3}<\frac{1}{n^2}$, so it converges.” ($n\ge2$)
 => The bottom is smaller, so the fraction is **larger**. The direct comparison fails. The limit comparison gives $L=1$: it does converge.
+13. Find the mistake. “$\frac{a_n}{b_n}\to0$ and $\sum b_n$ diverges, so $\sum a_n$ diverges.”
+=> Much smaller than something infinite says nothing. Example: $\frac{1}{n^2}$ against $\frac1n$.
 
-12. **Mixed review (unit 6, lesson 5).** $\sum\frac{1}{n\sqrt[4]n}$?
+14. **Mixed review (unit 6, lesson 5).** $\sum\frac{1}{n\sqrt[4]n}$?
 => $p=\frac54$, converges.
 
 **Ready for the practice sets?** The exercises are **Direct comparison test** and **Limit comparison test**. If questions 1 to 6 went well, go ahead.

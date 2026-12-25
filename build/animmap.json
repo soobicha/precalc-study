@@ -1152,76 +1152,94 @@
 "ud5l10_sum"
 ],
 "d6-1": [
+"ud6l1_band",
 "ud6l1_race",
 "ud6l1_stack"
 ],
 "d6-2": [
 "ud6l2_square",
+"ud6l2_slide",
 "ud6l2_dose"
 ],
 "d6-3": [
 "ud6l3_towers",
+"ud6l3_mark",
 "ud6l3_cos"
 ],
 "d6-4": [
 "ud6l4_shift",
+"ud6l4_lid",
 "ud6l4_area"
 ],
 "d6-5": [
 "ud6l5_ten",
-"ud6l5_p"
+"ud6l5_p",
+"ud6l5_two"
 ],
 "d6-6": [
 "ud6l6_ratio",
+"ud6l6_partner",
 "ud6l6_oresme"
 ],
 "d6-7": [
 "ud6l7_walk",
+"ud6l7_two",
 "ud6l7_base"
 ],
 "d6-8": [
 "ud6l8_settle",
+"ud6l8_grow",
 "ud6l8_three"
 ],
 "d6-9": [
 "ud6l9_two",
-"ud6l9_order"
+"ud6l9_order",
+"ud6l9_two2"
 ],
 "d6-10": [
 "ud6l10_trap",
-"ud6l10_need"
+"ud6l10_need",
+"ud6l10_mean"
 ],
 "d6-11": [
 "ud6l11_match",
+"ud6l11_sqrt",
 "ud6l11_ln"
 ],
 "d6-12": [
 "ud6l12_bound",
+"ud6l12_steps",
 "ud6l12_ladder"
 ],
 "d6-13": [
+"ud6l13_grow",
 "ud6l13_walk",
 "ud6l13_ends"
 ],
 "d6-14": [
 "ud6l14_poly",
-"ud6l14_pi"
+"ud6l14_pi",
+"ud6l14_int"
 ],
 "d6-15": [
+"ud6l15_exp",
 "ud6l15_wave",
 "ud6l15_sum",
 "ud6l15_euler"
 ],
 "d6-16": [
 "ud6l16_diff",
+"ud6l16_ln",
 "ud6l16_bell"
 ],
 "d6-17": [
 "ud6l17_fold",
+"ud6l17_split",
 "ud6l17_jump"
 ],
 "d6-18": [
 "ud6l18_band",
+"ud6l18_geo",
 "ud6l18_squeeze"
 ],
 "m1-1": [

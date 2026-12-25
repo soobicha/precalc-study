@@ -10,4 +10,15 @@ p=P((0,17),(0,1.12),xl='n',yl='a',xt=[1,2,4,8,16],ystep=.5); C=['#d9d9d9','#cfe2
 for n in range(1,17):
     g=int(np.ceil(np.log2(n))); p.rect(n-.5,0,1,1/n,'white',K,1.2).rect(n-.5,0,1,2.**-g,C[g],K,1)
 for x,y,c in((2,.6,B),(3.5,.42,O),(6.5,.27,G),(12.5,.18,V)): p.txt(x,y,'$\\frac{1}{2}$',c=c,fs=17)
-fig(2,'oresme','Every colored group has the area $\\frac{1}{2}$. The bars of $\\frac{1}{n}$ stick out above.',[p],w=9.4,h=4)
+fig(4,'oresme','Every colored group has the area $\\frac{1}{2}$. The bars of $\\frac{1}{n}$ stick out above.',[p],w=9.4,h=4)
+p=P((0,10),(0,6.4),axes=False)
+for x,y,c,fc,a,b in((.2,3.3,G,'#e6f2e6','smaller than finite','converges'),(5.1,3.3,D,'#f2f2f2','smaller than infinite','says nothing'),(.2,.1,D,'#f2f2f2','larger than finite','says nothing'),(5.1,.1,R,'#fbe9e7','larger than infinite','diverges')):
+    p.rect(x,y,4.7,2.9,fc,c,2).txt(x+2.35,y+2.45,a,fs=14,bg=False).txt(x+2.35,y+.45,b,c=c,fs=17,bg=False)
+p.txt(2.55,4.75,'$\\frac{1}{3^n+n}<\\frac{1}{3^n}$',fs=19,bg=False).txt(7.45,4.75,'$\\frac{1}{n+4}<\\frac{1}{n}$',fs=19,bg=False).txt(2.55,1.55,'$\\frac{1}{n^2-n}>\\frac{1}{n^2}$',fs=19,bg=False).txt(7.45,1.55,'$\\frac{1}{\\sqrt{n}-0.5}>\\frac{1}{\\sqrt{n}}$',fs=19,bg=False)
+fig(2,'four','Only the two colored fields prove something.',[p],w=8,h=5)
+p=P((0,42),(0,3.2),xl='n',yl='ratio',step=10,ystep=1)
+for n in range(1,41):
+    d=(n*n+3)**.5; p.pt(n,n/d,None,G,ms=4.5).pt(n,n**.5/d,None,O,ms=4.5)
+    if n*n/d<3.1: p.pt(n,n*n/d,None,R,ms=5)
+p.dash((0,1),(42,1),G,1.2).txt(27,1.27,'with $\\frac{1}{n}$: to 1',c=G,fs=16).txt(27,.47,'with $\\frac{1}{\\sqrt{n}}$: to 0',c=O,fs=16).txt(5,2.6,'with $\\frac{1}{n^2}$: to $\\infty$',c=R,fs=16,ha='left')
+fig(3,'partner','Only the partner $\\frac{1}{n}$ gives a positive, finite limit.',[p],w=7.4,h=3.7)
