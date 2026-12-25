@@ -99,7 +99,7 @@ $$ -\int(1-u^2)\,du=-u+\frac{u^3}{3}+C=-\cos x+\frac{\cos^3x}{3}+C
 
 @anim uc6l15_split | **Watch it move: one factor goes to $du$.** | Three blocks sin x. One moves to the right and becomes −du. The other two become 1 − u²
 
-!! always split off from the **odd** power. | For $\cos^3x$ split off a $\cos x$ and choose $u=\sin x$. $u$ is always the **other** function.
+!! always split off from the odd power. | For $\cos^3x$ split off a $\cos x$ and choose $u=\sin x$. $u$ is always the **other** function.
 
 ?? $\int\cos^3x\,\sin x\,dx$. Do you have to split here?
 => No. $u=\cos x$, and $\sin x\,dx$ is already there. Result: $-\frac{\cos^4x}{4}+C$.
@@ -151,7 +151,7 @@ $$ \int\sin^3x\cos^3x\,dx
 
 Two different answers? Put in $x=0$: the first gives 0, the second $-\frac14+\frac16=-\frac1{12}$. At $x=\frac\pi2$: the first gives $\frac14-\frac16=\frac1{12}$, the second 0. The first is always larger by $\frac{1}{12}$. A constant, and it goes into $C$. Both are right.
 
-!! Take the **smaller** odd power apart. | In $\int\sin^3x\cos^{11}x\,dx$ split off a sine. Then only $\sin^2x$ has to be changed. With the cosine you would get $(1-u^2)^5$.
+!! Take the smaller odd power apart. | In $\int\sin^3x\cos^{11}x\,dx$ split off a sine. Then only $\sin^2x$ has to be changed. With the cosine you would get $(1-u^2)^5$.
 
 ?? Which factor do you split off in $\int\sin^9x\cos^5x\,dx$?
 => A cosine. $\cos^4x=(1-u^2)^2$ with $u=\sin x$. That is shorter than $(1-u^2)^4$.
@@ -207,7 +207,7 @@ $\sin^2x$ and $\cos^2x$ share the height 1. Over which intervals do both get the
 
 The rule: if both bounds are multiples of $\frac\pi2$, the term with $\sin(2x)$ is 0 at both ends, and the area is **half the width**. For other bounds you have to calculate.
 
-!! The answer has a $\pi$ in it because of the **width.** | $\frac x2$ is put in as a plain number: $\frac{2\pi}{2}=\pi\approx3.14$. In $\sin(2x)$ the same bound is an angle.
+!! The answer has a $\pi$ in it because of the width. | $\frac x2$ is put in as a plain number: $\frac{2\pi}{2}=\pi\approx3.14$. In $\sin(2x)$ the same bound is an angle.
 
 ?? $\int_{\pi}^{4\pi}\sin^2x\,dx$?
 => The width is $3\pi$, both bounds are multiples of $\frac\pi2$: $\frac{3\pi}{2}$.

@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); APP='https:/
 # ---------- TeX -> tree ----------
 SYM={'pi':'π','theta':'θ','infty':'∞','Delta':'Δ','varepsilon':'ε','epsilon':'ε','delta':'δ','sigma':'σ','lambda':'λ','mu':'μ','ell':'ℓ','ldots':'…','dots':'…','cdots':'⋯','alpha':'α','beta':'β','Phi':'Φ','varphi':'φ','Sigma':'Σ','rho':'ρ','gamma':'γ','omega':'ω','tau':'τ','nabla':'∇','partial':'∂','phi':'φ','kappa':'κ','imath':'ı','jmath':'ȷ','Vert':'‖','prime':'′','nu':'ν','lVert':'‖','rVert':'‖','eta':'η','chi':'χ','_':'_'}
 BIN={'cdot':'·','pm':'±','mp':'∓','times':'×','div':'÷','cup':'∪','cap':'∩','circ':'∘'}
-REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','longrightarrow':'→','ll':'≪','gg':'≫','mapsto':'↦','in':'∈'}
+REL={'to':'→','le':'≤','ge':'≥','ne':'≠','neq':'≠','approx':'≈','Rightarrow':'⇒','Leftrightarrow':'⇔','Longleftrightarrow':'⇔','gt':'>','lt':'<','longrightarrow':'→','ll':'≪','gg':'≫','mapsto':'↦','in':'∈'}
 FN='cosh sinh tanh sin cos tan sec csc cot arcsin arccos arctan ln log max min det'.split()
 def tok(s): return re.findall(r'\\(?:[a-zA-Z]+|.)|\{,\}|\d+(?:(?:\.|\{,\})\d+)*|\.\d+|\s+|.',s)
 class P:
@@ -38,6 +38,7 @@ class P:
                 if not o: o.append(b)
                 if x=='^' and [y['t'] for y in g if y['k'] not in('sp','ws')]in(['′'],['′','′']): b['pr']=b.get('pr',0)+sum(y['t']=='′' for y in g); continue
                 b['sup' if x=='^' else 'sub']=g; continue
+            if x=="'" and not o: s.i+=1; o.append(N('ord','′')); continue  # the prime sign alone
             if x=="'": s.i+=1; o[-1]['pr']=o[-1].get('pr',0)+1; continue
             n=s.one()
             if n: o.append(n)
@@ -47,6 +48,7 @@ class P:
         if x[0]=='\\':
             c=x[1:]
             if c in('frac','tfrac','dfrac'): return N('frac',a=s.group(),b=s.group())
+            if c=='binom': a=s.group(); return N('close','('+plain(runs(a))+' choose '+plain(runs(s.group()))+')')
             if c=='sqrt':
                 r=None
                 if s.peek()=='[': s.i+=1; r=s.nodes(']')
@@ -242,12 +244,13 @@ def T(s,m): return {'type':'text','text':s,**({'marks':m} if m else {})}
 M={'b':{'type':'bold'},'i':{'type':'italic'}}
 def inline(s,bold=False,ital=False):
     o=[]; s=re.sub(r'\$\\texttt\{([^{}$]*)\}\$',r'`\1`',s)
-    for x in re.split(r'(`[^`]+`|(?<!\\)\$[^$\n]+\$|\*\*.+?\*\*|(?<![\w*])\*[^*\s](?:[^*]*[^*\s])?\*(?![\w*])|\[[^\]]+\]\([^)\s]+\))',s):
+    for x in re.split(r'(`[^`]+`|(?<!\\)\$[^$\n]+\$|\*\*\*.+?\*\*\*|\*\*.+?\*\*|(?<![\w*])\*[^*\s](?:[^*]*[^*\s])?\*(?![\w*])|\[[^\]]+\]\([^)\s]+\))',s):
         if not x: continue
         if x[0]=='`' and len(x)>2: o.append(T(x[1:-1],[{'type':'code'}]))
         elif x[0]=='$' and len(x)>2 and x[-1]=='$':
             for t,it,sh in trim(runs(math(x[1:-1]))):
                 if t: o.append(T(t,([M['b']] if bold or it==2 else [])+([M['i']] if ital else [])+([{'type':'baseline','shift':sh}] if sh else [])))
+        elif x.startswith('***') and x.endswith('***') and len(x)>6: o+=inline(x[3:-3],True,True)
         elif x.startswith('**') and x.endswith('**') and len(x)>4: o+=inline(x[2:-2],True,ital)
         elif x[0]=='*' and x[-1]=='*' and len(x)>2: o+=inline(x[1:-1],bold,True)
         elif re.fullmatch(r'\[[^\]]+\]\([^)\s]+\)',x):

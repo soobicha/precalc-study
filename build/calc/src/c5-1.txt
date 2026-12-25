@@ -53,7 +53,7 @@ The bottom row runs from $-2$ to 6. The average 2 lies in between, and the slope
 
 @anim uc5l1_slide | **Watch it move: until the lines are parallel.** | A tangent line slides along the parabola from x = 1. Its slope grows from −2 and at x = 3 it is 2, the same as the secant line
 
-!! average **slope**, not average of the end slopes. | The average slope comes from two heights and two inputs: change of $y$ over change of $x$. You don't need the derivative for it. Here the average of the slopes $-2$ and 6 happens to be 2 as well. That only works for parabolas.
+!! average slope, not average of the end slopes. | The average slope comes from two heights and two inputs: change of $y$ over change of $x$. You don't need the derivative for it. Here the average of the slopes $-2$ and 6 happens to be 2 as well. That only works for parabolas.
 
 ?? $f(x)=x^2$ from $x=0$ to $x=6$. Find the average slope, and the place where the derivative has that value.
 => $\frac{36}{6}=6$. $2x=6$ gives $x=3$.
