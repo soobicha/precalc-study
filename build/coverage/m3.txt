@@ -41,3 +41,20 @@ P2 Second partial derivative test = S3 square add subtract determinant Hessian; 
 P3 Reasoning behind second partial derivative test = S4 one variable square never negative approximation; S4 middle part gone quadratic form vector; S4 every step goes up down both signs flat; S5 parabola crosses quadratic formula root; S5 one line enough touches at 0; S5 complete the square determinant; S6 positive definite semidefinite; S6 eigenvalues more than two variables; S6 gap proof real analysis
 P4 Examples: Second partial derivative test = S7 long example slopes both 0; S7 cases classify kind volume; S7 symmetry swap saves calculation; S8 solve one equation put into the other check each pair; S8 computer real work; S8 subtract the equations look alike; S8 only the sign counts divide
 P5 Gradient descent = S9 fog downhill steepest; S9 symbols millions of variables number not a formula; S9 value at any point formula; S9 when do you stop; S9 maximum uphill; S10 step by hand; S11 small slow large explodes diverges converges; S12 start decides valley stuck global; S12 corners differentiable; S13 momentum velocity; S14 polynomial sine coefficients least squares integral; S11 steps never
+
+@m3-5
+read: every word, 2026-12-25
+V1 Constrained optimization introduction = S1 constrained optimization allowed; S1 lift ellipse graph path high points; S2 flat plane above contour lines; S2 cuts touches misses value reached; S2 largest value tangent constraint curve
+V2 Lagrange multipliers, using tangency to solve constrained optimization = S3 gradient perpendicular contour line; S3 value doesn't change along the line; S3 constraint curve contour line too; S3 parallel, not equal lengths; S4 two equations three unknowns constraint; S4 Lagrange multiplier Laplace
+V3 Finishing the intro lagrange multiplier example = S5 divide equations candidates compare; S5 four points; S6 cancel branch allowed; S5 maximum at two points; S7 recipe
+V4 Lagrange multiplier example, part 1 = S8 hours work budget prices; S8 use every dollar; S8 touches the line contour lines; S8 powers exponent gradients; S8 same stretched components
+V5 Lagrange multiplier example, part 2 = S9 fraction name; S9 multiply both sides roots gone; S9 divide two equations; S9 into constraint; S9 spend other ways worse
+V6 The Lagrangian = S10 packed into one function curly; S10 partial derivatives variable fixed number; S10 the constraint third; S10 computer program without constraint; S10 by hand nothing new
+V7 Meaning of the Lagrange multiplier = S11 best value depends derivative; S11 budget one more dollar tests; S11 compare with 1 more budget; Q14 profit advertising; Q2 maximum grows
+V8 Proof for the meaning of Lagrange multipliers = S12 chain rule best point moves; S12 Lagrangian and the best value same; S12 fourth variable directly; S12 three ways bring nothing; S12 one input four free inputs partial derivative; S12 numbers
+
+@m3-6
+read: every word, 2026-12-25
+P1 Lagrange multipliers, introduction = S1 slanted plane circle ring highest; S1 lines parallel slide touches; S1 no common point reached; S1 write with first then find; S2 one number as output goals; S2 same inputs fixed number; S2 more than one constraint multiplier; S3 gradient three components variable; S3 plus or minus books sign; S3 leave out critical points; S5 line goes through the top; S5 ellipse shrunk to a single point; Q12 correct Lagrangians
+P2 Lagrange multipliers, examples = S6 budget dollars letters staff; S6 derivatives system computer programs; S6 plan full thousands; S7 vector length 1 largest dot product; S7 same factor multiple; S7 divide by its length; S8 why write at all by hand blackboard theories
+P3 Interpretation of Lagrange multipliers = S9 solution changes when constraint changes star; S9 best value depends derivative; S9 shadow price economics; S9 one unit less costs; S10 professor student shorter; S10 equal at the solution; S10 four inputs chain rule; S10 first three terms; S10 only at the solution shortcut

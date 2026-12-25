@@ -9,7 +9,7 @@ def spot(m,s): W=where(m,Z_*s,-9); i=unravel_index(argmax(W),W.shape); return X_
 a1=spot(X_<0,1); a2=spot(X_>.6,1); a3=spot(Y_<0,-1)
 t=linspace(a1[0],a2[0],400); yy=linspace(-.5,1.5,400); M_=array([[g(u,v) for v in yy] for u in t]); r_=M_.max(axis=1); k=argmin(r_); ps=(t[k],yy[argmax(M_[k])])
 l=S3((-3,3),(-3,3),(-1.4,2.8),None,ticks=False,box=False,view=(28,30),scale=(1,1,.75)).surf(g,n=44,al=.92)
-for q,c,n,dx,dy in((a1,R,'global maximum',-70,14),(a2,O,'local maximum',10,14),(a3,B,'minimum',12,-14),(ps,K,'pass',3,22)): l.pt(q[0],q[1],g(*q),n,c=c,dx=dx,dy=dy,lift=20,fs=15)
+for q,c,n,dx,dy in((a1,R,'global maximum',-70,14),(a2,O,'local maximum',10,14),(a3,B,'minimum',12,-14),(ps,K,'pass',2,-24)): l.pt(q[0],q[1],g(*q),n,c=c,dx=dx,dy=dy,lift=20,fs=15)
 fig(0,'land','At all four points the ground is level.',[l],w=8.4,h=5)
 def cm(t,f,lv,c): return cmap(P((-2,2),(-2,2),t,eq=True,axes=False),f,lv,c,lw=1.8,fs=11).pt(0,0,None,c=K)
 fig(0,'maps','Rings around a peak and a valley. Crossing lines at a saddle.',[cm('peak',lambda x,y:4-x*x-y*y,[0,1,2,3],R),cm('valley',lambda x,y:x*x+y*y,[1,2,3,4],B),cm('saddle',lambda x,y:2*x*x-y*y,[-3,-2,-1,0,1,2,4],G)],w=12,h=4.2,ws=.06)

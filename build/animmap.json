@@ -1372,9 +1372,17 @@
 "um3l4_train"
 ],
 "m3-5": [
-"um3l5_walk"
+"um3l5_raise",
+"um3l5_walk",
+"um3l5_budget",
+"um3l5_loosen",
+"um3l5_ridge"
 ],
 "m3-6": [
+"um3l6_ring",
+"um3l6_relax",
+"um3l6_dot",
+"um3l6_spread",
 "um3l6_entropy"
 ],
 "m4-1": [

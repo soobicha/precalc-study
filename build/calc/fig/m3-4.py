@@ -14,13 +14,13 @@ gg=lambda x,y:2*exp(-((x+.9)**2+(y+.2)**2))+2.9*exp(-((x-1.7)**2+(y-.7)**2)*1.1)
 c=cmap(P((-2.6,3),(-2,2.4),None,eq=True,axes=False),gg,[.3,.7,1.1,1.5,1.8,2.2,2.6],'#8fa3b8',lab=False,lw=1.7).par(lambda t:-.9+.95*cos(t),lambda t:-.2+.95*sin(t),0,2*pi,R,2.6).pt(-.9,-.2,None,c=R).seg((-.9,-.2),(-.9+.95*cos(.9),-.2-.95*sin(.9)),R,2).txt(-.36,-.62,'$r$',c=R,fs=16).pt(1.7,.7,None,c=K).txt(1.7,-.75,'a higher peak',c=K,fs=15,bg=True)
 fig(0,'ball','Inside the band, and inside the circle, nothing is higher than the center.',[u,c],w=12,h=4.8,ws=.1)
 a=P((-1.2,4),(-.8,3.9),'a jump',step=1,ystep=1).f(lambda x:x/2,B,-1.1,3.8,lw=3).hole(1,.5,None,c=B).pt(1,3,None,c=R)
-b=P((-1.2,5.4),(-.8,4.9),'a corner',step=1,ystep=1).f(lambda x:4-abs(x-2),B,-1.1,5.2,lw=3).pt(2,4,None,c=R).txt(-.62,3.3,'slope 1',c=D,fs=14,ha='center').txt(3.85,3.3,'slope $-1$',c=D,fs=14,ha='center')
+b=P((-1.2,5.4),(-.8,4.9),'a corner',step=1,ystep=1).f(lambda x:4-abs(x-2),B,-1.1,5.2,lw=3).pt(2,4,None,c=R).txt(.8,1.9,'slope 1',c=D,fs=14,ha='left').txt(3.85,3.3,'slope $-1$',c=D,fs=14,ha='center')
 d=P((-.8,6.4),(-.8,5.9),'the border',step=1,ystep=1).f(lambda x:x,B,0,5,lw=3).dash((5,0),(5,5),D).pt(0,0,None,c=B).pt(5,5,None,c=R)
 fig(0,'rough','Red: the highest point nearby. In none of these places is the slope 0.',[a,b,d],w=12.4,h=4,ws=.16)
 def Q_(t,A,B_,C): return S3((-1.3,1.3),(-1.3,1.3),(-3.6,7.4),t,ticks=False,box=False,view=(-16,30)).surf(lambda x,y:A*x*x+2*B_*x*y+C*y*y,n=30,al=.88).cur(lambda t:(t,-t,(A-2*B_+C)*t*t),-1.3,1.3,R,3.6,lift=8)
 fig(0,'forms','$AC-B^2$ positive, negative, zero. Red: the cut along $y=-x$.',[Q_('$x^2+xy+y^2$',1,.5,1),Q_('$x^2+4xy+y^2$',1,2,1),Q_('$x^2+2xy+y^2$',1,1,1)],w=12,h=4,ws=.02)
 q1=P((-5.2,1.9),(-1.9,6.6),'$x^2+4x+3$',step=1,ystep=2).area(lambda x:x*x+4*x+3,-3,-1,R).f(lambda x:x*x+4*x+3,B,-4.75,.75,lw=3).pt(-3,0,None,c=R).pt(-1,0,None,c=R).txt(-2,-1.45,'negative',c=R,fs=15,ha='center')
-q2=P((-4.2,2.4),(-1.9,6.6),'$x^2+2x+3$',step=1,ystep=2).f(lambda x:x*x+2*x+3,B,-3,1.05,lw=3).txt(-.2,-1.2,'never negative',c=G,fs=15,ha='center')
+q2=P((-4.2,2.4),(-1.9,6.6),'$x^2+2x+3$',step=1,ystep=2).f(lambda x:x*x+2*x+3,B,-3,1.05,lw=3).txt(-2.3,-1.2,'never negative',c=G,fs=15,ha='center')
 fig(0,'roots','Left: two crossings, both signs. Right: no crossing, one sign.',[q1,q2],w=11,h=4.4,ws=.14)
 V=lambda x,y:x*y*(3-x-y)
 m=cmap(P((-.6,3.7),(-.6,3.6),None,eq=True,step=1,ystep=1).poly([(0,0),(3,0),(0,3)],'#e3edf7'),V,[-3,-1.6,-.7,-.25,.2,.45,.7,.9],'#7f97b3',lab=False,lw=1.6).seg((0,3),(3,0),K,2.2).seg((0,0),(3,0),K,2.2).seg((0,0),(0,3),K,2.2)
@@ -32,7 +32,7 @@ for x0,c0 in((.5,R),(-.5,O)):
     x=x0
     for n in range(9):
         y=x-.2*dG(x); s.seg((x,G_(x)),(y,G_(y)),c0,2).pt(x,G_(x),None,c=c0,ms=6); x=y
-s.txt(1.2,.75,'start $0.5$',c=R,fs=15).txt(-1.75,.75,'start $-0.5$',c=O,fs=15,bg=True).txt(2.0,-3.0,'deep valley',c=D,fs=14,ha='center').txt(-1.1,-.95,'shallow valley',c=D,fs=14,ha='center')
+s.txt(1.2,.75,'start $0.5$',c=R,fs=15).txt(-.75,.62,'start $-0.5$',c=O,fs=15).txt(2.0,-3.0,'deep valley',c=D,fs=14,ha='center').txt(-1.1,-.95,'shallow valley',c=D,fs=14,ha='center')
 fig(0,'starts','The same method and the same step size. Only the start is different.',[s],w=7.6,h=4.8)
 A=lambda t,x=(-2,2),y=(-1.6,1.6):P(x,y,t,eq=True,axes=False)
 h=lambda x,y:x**4-2*x*x+y*y; dh=lambda x,y:(4*x**3-4*x,2*y)
@@ -45,5 +45,5 @@ for n in range(51):
     L_[n]=p_; a_,b_=p_; p_=(a_-(a_+b_/2-(e-1)),b_-(a_/2+b_/3-1))
 for n,cc,yy in((1,D,.0),(2,G,.0),(10,O,.0),(50,R,.0)):
     a_,b_=L_[n]; w.f(lambda x,a_=a_,b_=b_:a_+b_*x,cc,0,1,lw=2.2 if n<50 else 2.8,ls='-')
-w.txt(.17,2.08,'step 1',c=D,fs=14,bg=True).txt(.05,.68,'step 50',c=R,fs=14,ha='left').txt(.86,1.72,'step 2',c=G,fs=14,ha='left').txt(.33,1.75,'step 10',c=O,fs=14,ha='left',bg=True).txt(.9,2.72,'$e^x$',c=B,fs=17,ha='right')
+w.txt(.17,2.08,'step 1',c=D,fs=14,bg=True).txt(.05,.68,'step 50',c=R,fs=14,ha='left').txt(.86,1.72,'step 2',c=G,fs=14,ha='left').txt(.52,1.36,'step 10',c=O,fs=14,ha='left').txt(.9,2.72,'$e^x$',c=B,fs=17,ha='right')
 fig(0,'expfit','The lines after 1, 2, 10 and 50 steps. The last one hugs the curve.',[w],w=7.6,h=5)
