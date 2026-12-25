@@ -1,5 +1,5 @@
 Calculus 2, unit 1, lesson 5 from scratch: from the sum to the integral, and back
-Let the number of strips grow without end. The sum becomes the integral. This lesson trains the translation in both directions, and it shows why one limit can belong to more than one integral. That last point is a first taste of substitution, the main tool of unit 2.
+So far every sum was only a guess. Now let the number of strips grow without end. The sum becomes the integral, and that is not a trick but the **definition** of the integral. This lesson explains why, trains the translation in both directions, and shows why one limit can belong to more than one integral. That last point is a first taste of substitution, the main tool of unit 2.
 
 The one idea behind the whole lesson: **$\int_a^bf(x)\,dx$ is the limit of $\sum f(x_i)\,\Delta x$. Sigma becomes the long S, $x_i$ becomes $x$, and $\Delta x$ becomes $dx$.**
 
@@ -23,7 +23,53 @@ The one idea behind the whole lesson: **$\int_a^bf(x)\,dx$ is the limit of $\sum
 => (c) 8. Compare the highest powers. Calculus 1, lesson 1.15.
 => (d) From 2 (at $i=0$) to 7 (at $i=n$).
 
-## Step 1. From the integral to the sum
+
+## Step 1. What happens when $n$ grows
+
+Take the area under $f(x)=\frac14x^2$ from 1 to 4. Let $R(n)$ be the right sum with $n$ strips. The curve rises, so every $R(n)$ is too large. A calculator gives:
+
+| $n$ | 3 | 6 | 12 | 100 | 1000 |
+| --- | --- | --- | --- | --- | --- |
+| $R(n)$ | 7.25 | 6.219 | 5.727 | 5.306 | 5.2556 |
+
+@fig grow | The curve y = x²/4 from 1 to 4 with 3, with 12 and with 60 right rectangles. The corners above the curve shrink until they can't be seen any more.
+
+The numbers fall more and more slowly toward one value, 5.25. How do we get *exactly* 5.25? With infinitely many strips? We can't put $n=\infty$ into a formula, infinity is not a number. But we have a tool for “closer and closer”: the limit.
+
+$$ \lim_{n\to\infty}R(n)=5.25
+
+Two facts make this useful:
+
+- **The limit is the exact area.** For a continuous function the corners disappear completely.
+- **It does not matter which sum you take.** Left, right, midpoint, trapezoids: for finite $n$ they differ, in the limit they all give the same number. Even unequal strips work, as long as the widest one shrinks to 0.
+
+@anim ud1l5_ends | **Watch it move: left and right meet.** | Left and right rectangles under x²/4 for n = 4, 10, 30 and 100; two points on a number line, the left and the right sum, move toward 5.25 from both sides
+
+(A full proof is long. You find it in a course called real analysis. Here the picture is enough: with a rising or falling curve, $L$ and $R$ differ only by $\left|f(b)-f(a)\right|\Delta x$, and that goes to 0. The area is squeezed between them.)
+
+Bernhard Riemann made this the exact definition of the integral around 1850. That is why the sums carry his name.
+
+?? For $f(x)=\frac14x^2$ on $[1,4]$: how far apart are the left and the right sum with $n$ strips? What happens for $n\to\infty$?
+=> $(f(4)-f(1))\cdot\frac3n=3.75\cdot\frac3n=\frac{11.25}{n}$. It goes to 0, so both have the same limit.
+
+## Step 2. The definition, part by part
+
+$$ \int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i)\,\Delta x\qquad\text{with}\quad\Delta x=\frac{b-a}{n},\quad x_i=a+i\,\Delta x
+
+Read it from right to left: width of a strip, height of a strip, add all strips, let the number of strips grow.
+
+| In the sum | becomes in the integral | |
+| --- | --- | --- |
+| $\sum$ | $\int$ | both are an S for “sum” |
+| $f(x_i)$ | $f(x)$ | the height |
+| $\Delta x$ | $dx$ | the width, once it is very small. Think of $dx$ as a tiny width that is not 0 |
+| $i=1$ to $n$ | $a$ to $b$ | first strip to last strip |
+
+{dict} shows it with an example. Keep the two notations apart: $dx$ stands only in the integral, $\Delta x$ only in the sum. And the $n$ and the $i$ are gone in the integral.
+
+This definition does not tell you how to **calculate** an integral quickly. For that you need antiderivatives, from lesson 6 on. But every formula in unit 4 (volumes, lengths, averages) is found with this definition.
+
+## Step 3. From the integral to the sum
 
 $$ \int_1^4\sqrt x\,dx
 
@@ -33,6 +79,24 @@ $$ \int_1^4\sqrt x\,dx
 
 $$ \lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{1+\frac{3i}{n}}\cdot\frac3n
 
+Always look at the first rectangles to see that the line is right. For $i=1$ the right end is $1+\frac3n$, one width after the start. For $i=2$ it is $1+\frac3n\cdot2$. For $i=n$ it is $1+3=4$, the right border. Good.
+
+**With $\pi$.** $\int_{\pi}^{3\pi}\sin x\,dx$. The length is $3\pi-\pi=2\pi$, so $\Delta x=\frac{2\pi}{n}$ and $x_i=\pi+\frac{2\pi i}{n}$:
+
+$$ \int_{\pi}^{3\pi}\sin x\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}\sin\left(\pi+\frac{2\pi i}{n}\right)\cdot\frac{2\pi}{n}
+
+Here half of the rectangles hang below the axis. The integral is 0, although the area is not. The translation doesn't care.
+
+**With a strange border.** $\int_1^{e}\frac{1}{x}\,dx$: the length is $e-1$. So $\Delta x=\frac{e-1}{n}$, and the position is $1+\frac{(e-1)i}{n}$. Nothing gets simpler, and that is fine.
+
+The two classic mistakes, with this last example:
+
+| Wrong | What was forgotten |
+| --- | --- |
+| width $\frac en$ or $\frac1n$ | the length is $b-a$, not $b$ |
+| position $\frac{(e-1)i}{n}$ | the start $a=1$ |
+| $\dots\cdot dx$ at the end of the sum | $dx$ belongs only to the integral |
+
 In the limit it doesn't matter if you take left ends, right ends or middles. All give the same number, if $f$ is continuous.
 
 !! the width has no $i$ in it. | An answer with $\cdot\frac in$ at the end is always wrong. The width is the same for every strip.
@@ -40,7 +104,15 @@ In the limit it doesn't matter if you take left ends, right ends or middles. All
 ?? Write $\int_0^{\pi}\cos x\,dx$ as a limit.
 => $\lim_{n\to\infty}\sum_{i=1}^{n}\cos\left(\frac{\pi i}{n}\right)\cdot\frac\pi n$
 
-## Step 2. From the sum to the integral
+?? Write $\int_2^5e^x\,dx$ as a limit of right sums.
+=> $\Delta x=\frac3n$ and $x_i=2+\frac{3i}{n}$: $\lim_{n\to\infty}\sum_{i=1}^{n}e^{2+3i/n}\cdot\frac3n$
+
+## Step 4. From the sum to the integral
+
+The line looks frightening at first. Remember: every Riemann sum is a product of **two** things, a width and a height.
+
+- The **width** is the factor without $i$. It has the form $\frac{\text{number}}{n}$ and is the same for all strips.
+- The **height** is the factor with $i$. It changes from strip to strip.
 
 $$ \lim_{n\to\infty}\sum_{i=1}^{n}\ln\left(2+\frac{5i}{n}\right)\cdot\frac5n
 
@@ -52,10 +124,25 @@ $$ \int_2^7\ln x\,dx
 
 @anim ud1l5_read | **Watch it move: width, start, function.** | The sum with ln(2 + 5i/n) is read in three steps: the width 5/n gives the length 5, i = 0 gives the start 2, the position turns into x
 
+Why is the upper border 7? Because $\Delta x=\frac{b-a}{n}$. Here $\frac{b-a}{n}=\frac5n$, so $b-a=5$, and with $a=2$ you get $b=7$. Check with the last strip: for $i=n$ the position is $2+5=7$.
+
+@fig lnrect | The curve ln x from 1 to 8 with the first two of n right rectangles between 2 and 7: their right ends are 2 + 5/n and 2 + 10/n, their width is 5/n.
+
+{lnrect} shows what the line says: the first rectangle has the width $\frac5n$ and the height $\ln\left(2+\frac5n\right)$, the second the height $\ln\left(2+\frac5n\cdot2\right)$, and so on.
+
+!! a width $\frac4n$ does not mean “from 0 to 4”. | It only means that the interval is 4 **long**. The start must come from the position: $3+\frac{4i}{n}$ goes from 3 to 7.
+
 ?? $\lim_{n\to\infty}\sum_{i=1}^{n}\left(3+\frac{4i}{n}\right)^2\cdot\frac4n$?
 => $\int_3^7x^2\,dx$
 
-## Step 3. One limit, several integrals
+**With $i-1$.** In $\sum_{i=1}^{n}\sqrt{\frac{9(i-1)}{n}}\cdot\frac9n$ the first position ($i=1$) is 0, the last ($i=n$) is just below 9. These are left ends. The limit is the same: $\int_0^9\sqrt x\,dx$.
+
+**When things have been multiplied out.** Sometimes the width is hidden. In $\sum_{i=1}^{n}\left(2+\frac{3i}{n}\right)^2\cdot\frac{6}{n}$ the position says that the length is 3, so the width must be $\frac3n$. The rest of the factor belongs to the function: $\frac6n=2\cdot\frac3n$. So it is $\int_2^52x^2\,dx$.
+
+?? $\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{4i}{n}\right)^3\cdot\frac{2}{n}$?
+=> The position goes from 1 to 5, so the width is $\frac4n$, and $\frac2n=\frac12\cdot\frac4n$: $\int_1^5\frac12x^3\,dx$.
+
+## Step 5. One limit, several integrals
 
 Now one level deeper. Take the same limit again, but decide that $x$ is only $\frac{5i}{n}$, without the 2:
 
@@ -76,11 +163,15 @@ All three are the same number. In unit 2 the step from the first to the third is
 ?? Give two integrals for $\lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{\frac{9i}{n}}\cdot\frac9n$.
 => $\int_0^9\sqrt x\,dx$ and $\int_0^1\sqrt{9x}\cdot9\,dx$
 
-## Step 4. Once completely by hand
+## Step 6. Once completely by hand
+
+Can you really calculate an integral from the definition alone? Yes, for simple functions. Watch it once.
 
 $\int_0^23x^2\,dx$ without any theorem. Width $\frac2n$, position $\frac{2i}{n}$.
 
 $$ \sum_{i=1}^{n}3\left(\frac{2i}{n}\right)^2\cdot\frac2n=\frac{24}{n^3}\sum_{i=1}^{n}i^2
+
+What happened there? $3\cdot\left(\frac{2i}{n}\right)^2\cdot\frac2n=3\cdot\frac{4i^2}{n^2}\cdot\frac2n=\frac{24i^2}{n^3}$. The $n$ is the same in every term, so $\frac{24}{n^3}$ may stand in front of the sum. Only $i^2$ stays inside.
 
 The formula for the squares gives
 
@@ -99,9 +190,16 @@ For $n\to\infty$ this goes to 8. And the short way: $\left[x^3\right]_0^2=8$. Th
 ?? By how much is the right sum with $n=10$ too large?
 => By 1.24.
 
-## Step 5. The practice set
+You now see why people are so happy about the antiderivative: one line instead of ten.
 
-**Definite integral as the limit of a Riemann sum** has two types: integral to limit and limit to integral. For the first, check width and start. For the second, use the order width, start, function. If a sum has $i-1$ instead of $i$, it is a left sum. That changes nothing in the limit.
+## Step 7. The practice set
+
+**Definite integral as the limit of a Riemann sum** has two types.
+
+1. **Integral to limit.** Four limits to choose from. Cross out all with an $i$ in the width. Cross out all with a wrong length. Then check the start.
+2. **Limit to integral.** Use the order width, start, function. If a sum has $i-1$ instead of $i$, it is a left sum. That changes nothing in the limit.
+
+If you are lost, begin like this: point at the factor that has no $i$. That is $\Delta x$. Everything else is the height.
 
 ## Summary
 
@@ -111,6 +209,7 @@ For $n\to\infty$ this goes to 8. And the short way: $\left[x^3\right]_0^2=8$. Th
 | $a+\frac{(b-a)i}{n}$ | $x$ |
 | value at $i=0$ | lower bound |
 | value at $i=n$ | upper bound |
+| the factor without $i$ | gives the length $b-a$ |
 
 ## Check yourself
 
@@ -147,7 +246,22 @@ For $n\to\infty$ this goes to 8. And the short way: $\left[x^3\right]_0^2=8$. Th
 11. $\frac1n\sum_{i=1}^{n}f\left(\frac in\right)$ is a mean of $n$ values. What does it become for $n\to\infty$?
 => $\int_0^1f(x)\,dx$. The integral over an interval of length 1 is the mean of $f$.
 
-12. **Mixed review (unit 1, lesson 3).** $\sum_{i=1}^{n}\left(\frac{2i}{n}\right)$ in closed form?
+12. $\int_1^{e}\ln x\,dx$ as a limit? (a) $\sum\ln\left(1+\frac{(e-1)i}{n}\right)\cdot\frac{e-1}{n}$ (b) $\sum\ln\left(\frac{(e-1)i}{n}\right)\cdot\frac{e-1}{n}$ (c) $\sum\ln\left(1+\frac{ei}{n}\right)\cdot\frac en$ (each with $\lim_{n\to\infty}$ and $i$ from 1 to $n$)
+=> (a). In (b) the start is missing, in (c) the length is wrong.
+
+13. $\lim_{n\to\infty}\sum_{i=1}^{n}\cos\left(\frac\pi2+\frac{\pi i}{n}\right)\cdot\frac\pi n$?
+=> $\int_{\pi/2}^{3\pi/2}\cos x\,dx$. Its value is $-1-1=-2$.
+
+14. In $\lim_{n\to\infty}\sum_{i=1}^{n}\frac{3}{n}\sqrt{6+\frac{3i}{n}}$: which part is $\Delta x$, which is $f(x_i)$, what are $a$ and $b$?
+=> $\Delta x=\frac3n$ (it may stand in front), $f(x_i)=\sqrt{6+\frac{3i}{n}}$, $a=6$, $b=9$. The integral is $\int_6^9\sqrt x\,dx$.
+
+15. True or false? “The limit of the left sums is a little smaller than the limit of the right sums, if the function rises.”
+=> False. For every finite $n$ the left sum is smaller, but both limits are the same number.
+
+16. Find $\int_0^34x\,dx$ from the definition, with $\sum i=\frac{n(n+1)}{2}$.
+=> $\sum_{i=1}^{n}4\cdot\frac{3i}{n}\cdot\frac3n=\frac{36}{n^2}\cdot\frac{n(n+1)}{2}=18\cdot\frac{n+1}{n}\to18$. The triangle says the same: $\frac12\cdot3\cdot12=18$.
+
+17. **Mixed review (unit 1, lesson 3).** $\sum_{i=1}^{n}\left(\frac{2i}{n}\right)$ in closed form?
 => $\frac2n\cdot\frac{n(n+1)}{2}=n+1$
 
-**Ready for the practice set?** The exercise is **Definite integral as the limit of a Riemann sum**. If questions 2, 5 and 9 went well, go ahead.
+**Ready for the practice set?** The exercise is **Definite integral as the limit of a Riemann sum**. If questions 2, 5, 9 and 12 went well, go ahead.

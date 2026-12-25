@@ -875,32 +875,39 @@
 "uc8l13_dist"
 ],
 "d1-1": [
+"ud1l1_thin",
 "ud1l1_fill",
 "ud1l1_ward"
 ],
 "d1-2": [
 "ud1l2_slide",
+"ud1l2_trap",
 "ud1l2_err"
 ],
 "d1-3": [
+"ud1l3_run",
 "ud1l3_shift",
 "ud1l3_stairs"
 ],
 "d1-4": [
 "ud1l4_walk",
+"ud1l4_kinds",
 "ud1l4_n"
 ],
 "d1-5": [
+"ud1l5_ends",
 "ud1l5_read",
 "ud1l5_limit"
 ],
 "d1-6": [
 "ud1l6_sweep",
+"ud1l6_strip",
 "ud1l6_chain"
 ],
 "d1-7": [
 "ud1l7_trace",
-"ud1l7_reason"
+"ud1l7_reason",
+"ud1l7_level"
 ],
 "d1-8": [
 "ud1l8_flip",

@@ -1,5 +1,5 @@
 Calculus 2, unit 1, lesson 4 from scratch: Riemann sums written with sigma
-Lesson 2 gave you the sums, lesson 3 the sign. Now both together: one line that says “cut from $a$ to $b$ into $n$ strips and add”. The practice set shows a picture and four lines that look almost the same. You learn to see the difference in a few seconds.
+Lesson 2 gave you the sums, lesson 3 the sign. Now both together: one line that says “cut from $a$ to $b$ into $n$ strips and add”. We build that line slowly, for left, right, midpoint and trapezoids. The practice set shows a picture and four lines that look almost the same, and you learn to tell them apart in a few seconds.
 
 The one idea behind the whole lesson: **a Riemann sum in sigma has three parts: where you start, how far you walk, and how wide a strip is.**
 
@@ -23,13 +23,50 @@ The one idea behind the whole lesson: **a Riemann sum in sigma has three parts: 
 => (c) $\sum_{i=1}^{4}f(1+0.5i)$. Unit 1, lesson 3.
 => (d) Without the last. Unit 1, lesson 2.
 
-## Step 1. Start plus steps
 
-The point after $i$ steps is
+## Step 1. Names for the points
 
-$$ x_i=a+i\cdot\Delta x,\qquad\Delta x=\frac{b-a}{n}
+Take any function $f$, any interval from $a$ to $b$, and any number $n$ of strips of equal width. The general picture needs names:
 
-For {walk}: $x_i=1+0.5i$. The function there is $f(x_i)=\sqrt{1+0.5i}+1$. The width is 0.5. So the right sum is
+$$ \Delta x=\frac{b-a}{n}
+
+is the width of each strip: the whole way, divided by the number of strips. The cutting points are called $x_0,x_1,x_2,\dots,x_n$ (“x zero, x one, ...”):
+
+- $x_0=a$ is the left border of everything.
+- $x_1=x_0+\Delta x$, $x_2=x_1+\Delta x$, and so on: always one more step.
+- $x_n=b$ is the right border of everything.
+
+@fig names | The interval from a to b cut into strips. Below the axis stand x0 = a, x1, x2, x3 and so on to xn = b; strip number i lies between x with index i − 1 and x with index i.
+
+Look at {names}: strip number 1 lies between $x_0$ and $x_1$, strip number 2 between $x_1$ and $x_2$. In general:
+
+**Strip number $i$ goes from $x_{i-1}$ to $x_i$.** Its left end has the number one lower, its right end has its own number.
+
+That sentence is the key to all the sums below. The little number at the bottom is only a name, it is not a factor.
+
+?? An interval is cut into 7 strips. Between which points lies strip number 5? What is the right border of the interval called?
+=> Between $x_4$ and $x_5$. The right border is $x_7$.
+
+## Step 2. Start plus steps
+
+Where exactly is $x_i$? You stand at $a$ and take $i$ steps of the length $\Delta x$:
+
+$$ x_i=a+i\cdot\Delta x
+
+| Point | How to get there | For $a=1$, $\Delta x=0.5$ |
+| --- | --- | --- |
+| $x_0$ | no step | 1 |
+| $x_1$ | one step | 1.5 |
+| $x_2$ | two steps | 2 |
+| $x_3$ | three steps | 2.5 |
+| $x_4$ | four steps | 3 |
+
+Now the right sum of $f(x)=\sqrt x+1$ from 1 to 3 with 4 strips, piece by piece, as in {walk}. Call the area of rectangle number $i$ simply $A(i)$. We want $A(1)+A(2)+A(3)+A(4)=\sum_{i=1}^{4}A(i)$.
+
+- **Width:** 0.5.
+- **Position:** the right end of rectangle $i$ is $x_i=1+0.5i$.
+- **Height:** the value of $f$ there, $f(x_i)=\sqrt{1+0.5i}+1$. Put the whole position where $x$ was.
+- **Area:** height times width.
 
 $$ \sum_{i=1}^{4}\underbrace{\left(\sqrt{1+0.5i}+1\right)}_{\text{height}}\cdot\underbrace{0.5}_{\text{width}}
 
@@ -40,9 +77,30 @@ The width appears **twice**: once inside, as the length of a step, and once outs
 ?? From 2 to 8 with 12 strips. What are $\Delta x$ and $x_i$?
 => $\Delta x=0.5$ and $x_i=2+0.5i$
 
-## Step 2. Left and middle: only a small change
+!! the position is not the counter. | $f(i)$ would be right only if you start at 0 with steps of 1. In all other cases write $f(a+i\,\Delta x)$.
 
-The rule for $x_i$ stays. What changes is which points you use.
+## Step 3. Right, left, middle, trapezoid
+
+The rule for the points stays. What changes is which height each strip gets. Strip $i$ goes from $x_{i-1}$ to $x_i$, so:
+
+| Sum | Height in strip $i$ | In sigma |
+| --- | --- | --- |
+| left | at the left end | $\sum_{i=1}^{n}f(x_{i-1})\,\Delta x$ |
+| right | at the right end | $\sum_{i=1}^{n}f(x_i)\,\Delta x$ |
+| midpoint | at the average of the ends | $\sum_{i=1}^{n}f\left(\frac{x_{i-1}+x_i}{2}\right)\Delta x$ |
+| trapezoid | average of the two heights | $\sum_{i=1}^{n}\frac{f(x_{i-1})+f(x_i)}{2}\,\Delta x$ |
+
+Look closely at the last two. The midpoint sum averages the **positions** first and then takes one height. The trapezoid takes two **heights** and averages them.
+
+@fig three | The first strip from 1 to 1.5 three times. Left: the height at x = 1. Middle: at 1.25. Right: at 1.5.
+
+@anim ud1l4_kinds | **Watch it move: four sums, one strip.** | The strip from x2 to x3 gets its height first at the right end, then at the left end, then in the middle, and last as a trapezoid with both heights
+
+**The left sum has two forms.** You can also let the counter start at 0 and stop one earlier:
+
+$$ \sum_{i=1}^{n}f(x_{i-1})\,\Delta x=\sum_{i=0}^{n-1}f(x_i)\,\Delta x
+
+Both add the heights at $x_0,x_1,\dots,x_{n-1}$. It is the moved counter of lesson 3. With the numbers of {walk}:
 
 | Sum | Points | In sigma |
 | --- | --- | --- |
@@ -51,16 +109,57 @@ The rule for $x_i$ stays. What changes is which points you use.
 | left, other form | $x_0$ to $x_3$ | $\sum_{i=1}^{4}f(1+0.5(i-1))\cdot0.5$ |
 | middle | half a step back | $\sum_{i=1}^{4}f(1+0.5(i-0.5))\cdot0.5$ |
 
-The second and the third line are the same sum. The counter is moved by one, as in lesson 3.
-
-@fig three | The first strip from 1 to 1.5 three times. Left: the height at x = 1. Middle: at 1.25. Right: at 1.5.
+Where does $0.5(i-0.5)$ come from? The middle of strip $i$ is half a step before its right end: $i$ steps minus half a step.
 
 !! test with $i=1$. | Put the first counter into the answer. Do you get the left end, the middle or the right end of the **first** strip? That decides it.
 
 ?? $\sum_{i=0}^{9}f(3+0.2i)\cdot0.2$: left or right? From where to where?
 => The first point is 3. There are 10 strips of 0.2, so the interval goes from 3 to 5. The first point is the left end: a left sum.
 
-## Step 3. Choose among four
+?? Strip $i$ of a midpoint sum from 0 to 8 with 4 strips: what is the position?
+=> The width is 2. The middles are 1, 3, 5, 7. The rule is $2i-1$ for $i=1,2,3,4$ (or $2i+1$ if the counter starts at 0).
+
+## Step 4. From the picture to the line: a midpoint example
+
+@fig midex | The curve y = 1 + x²/5 from 0 to 6 with three midpoint rectangles of width 2; the heights are taken at 1, 3 and 5.
+
+{midex} shows $f(x)=1+\frac{x^2}{5}$ from 0 to 6 with three rectangles. Each is 2 wide. Their heights are taken at 1, 3 and 5. How do you get a rule from $1,3,5$? The step is 2, so it begins with $2i$. For $i=1$ it must give 1. So $2i-1$.
+
+$$ \sum_{i=1}^{3}f(2i-1)\cdot2
+
+Now calculate it. The heights are $f(1)=1.2$, $f(3)=2.8$ and $f(5)=6$:
+
+$$ 2\,(1.2+2.8+6)=20
+
+The exact area is 20.4. A tempting mistake is $f(i)$ in place of $f(2i-1)$. It works for the first rectangle and fails for the second: test at least **two** rectangles.
+
+?? The same function, the same three strips, but a right sum. Write it with sigma.
+=> The right ends are 2, 4, 6. $\sum_{i=1}^{3}f(2i)\cdot2$
+
+## Step 5. All the way for a left sum
+
+**Task.** Left sum of $f(x)=0.2x^2+3$ on $[1,5]$ with 8 equal strips.
+
+1. $\Delta x=\frac{5-1}{8}=0.5$
+2. $x_i=1+0.5i$
+3. Height: $f(x_i)=0.2\,(1+0.5i)^2+3$. The parentheses are needed: the **whole** position is squared.
+4. Area of one strip: $0.5\left(0.2\,(1+0.5i)^2+3\right)$
+5. A left sum starts at $x_0$ and ends at $x_7$: $i$ from 0 to 7.
+
+$$ \sum_{i=0}^{7}0.5\left(0.2\,(1+0.5i)^2+3\right)
+
+Check the number of terms: from 0 to 7 there are 8. With $i$ from 0 to 8 there would be nine rectangles, with $i$ from 1 to 7 only seven.
+
+**With fractions.** Right sum of $g(x)=\frac4x+1$ on $[1,6]$ with 15 strips. $\Delta x=\frac{5}{15}=\frac13$, so $x_i=1+\frac i3=\frac{3+i}{3}$. Then $\frac{4}{x_i}=4\cdot\frac{3}{3+i}=\frac{12}{3+i}$, because dividing by a fraction means multiplying by its reciprocal.
+
+$$ \sum_{i=1}^{15}\left(\frac{12}{3+i}+1\right)\cdot\frac13
+
+In such questions the choices are already simplified. If you can't see that yours is the same, put in $i=1$ and compare numbers: $x_1=\frac43$, height $\frac{4}{4/3}+1=4$, and $\frac{12}{4}+1=4$. The same.
+
+?? Right sum of $\frac6x$ on $[2,4]$ with 4 strips: the height of strip $i$, simplified?
+=> $x_i=2+\frac i2=\frac{4+i}{2}$, so the height is $\frac{12}{4+i}$.
+
+## Step 6. Choose among four
 
 The picture shows $f(x)=x^2-4$ from 0 to 3 with 6 right rectangles. Which line is right?
 
@@ -77,14 +176,31 @@ Ask three questions in this order.
 
 (a) remains.
 
-@fig below | y = x² − 4 from 0 to 3 with six right rectangles. The first three hang below the axis, the fourth has height zero, the last two stand above it.
-
-**Below the axis** nothing changes in the notation. The heights are negative there, so these strips count with a minus. Here the sum is $-0.625$, while the exact value is $-3$.
+**A form that hides the position.** Sometimes the start disappears by simplifying. The right sum of $\sqrt{x+3}$ on $[-2,0]$ with 4 strips has $x_i=-2+0.5i$, so $x_i+3=1+0.5i$ and the line is $\sum_{i=1}^{4}\sqrt{1+0.5i}\cdot0.5$. This does not start at 1! Always ask what stood in the place of $x$.
 
 ?? How would (a) look for the left sum with a counter from 1 to 6?
 => $\sum_{i=1}^{6}\left((0.5(i-1))^2-4\right)\cdot0.5$
 
-## Step 4. With $n$ strips
+## Step 7. Heights below the axis
+
+@fig below | y = x² − 4 from 0 to 3 with six right rectangles. The first three hang below the axis, the fourth has height zero, the last two stand above it.
+
+In {below} three strips hang below the axis. In the notation nothing changes. But the heights there are negative, so these strips count with a minus. The sum is $-0.625$, while the exact value is $-3$.
+
+So a Riemann sum is **not** always “the area of the rectangles”. A careful example: 10 strips of width 0.5, right ends. The first 4 rectangles stand above the axis with the total area 6, the other 6 hang below it with the total area 5.
+
+| Statement | True? |
+| --- | --- |
+| The first 4 terms add up to the area of the first 4 rectangles | yes, 6 |
+| The last 6 terms add up to the area of the last 6 rectangles | no, they give −5 |
+| All 10 terms add up to the area of all rectangles | no, they give $6-5=1$. The area is 11 |
+
+!! an area is never negative, a sum can be. | “Net area” means above minus below. If a question says “the sum of the areas”, look for rectangles below the axis.
+
+?? All terms of a Riemann sum are negative. What do you know about the rectangles?
+=> They all hang below the axis. Their area is minus the sum.
+
+## Step 8. With $n$ strips
 
 If the number of strips is not given, it stays as the letter $n$. The interval from 1 to 3:
 
@@ -97,9 +213,15 @@ Two letters, two jobs: $i$ counts the strips, $n$ says how many there are.
 ?? Write the right sum of $\sin x$ from 0 to $\pi$ with $n$ strips.
 => $\sum_{i=1}^{n}\sin\left(\frac{\pi i}{n}\right)\cdot\frac\pi n$
 
-## Step 5. The practice set
+## Step 9. The practice set
 
-**Riemann sums in summation notation** shows a graph with rectangles and four sums. The types are right, left and midpoint. Count the rectangles, find the width, look at the first corner that touches the curve. Then ask the three questions of Step 3.
+**Riemann sums in summation notation** shows a graph with rectangles and four sums. The types are right, left and midpoint.
+
+1. Count the rectangles. That is the number of terms.
+2. Find the width: whole way divided by the number.
+3. Look which corner touches the curve: top left, top right, or the middle of the top.
+4. Write the position of the **first** rectangle, then the rule.
+5. Cross out the choices with the three questions of Step 6. If two are left, put in $i=1$ and $i=2$.
 
 ## Summary
 
@@ -109,6 +231,9 @@ Two letters, two jobs: $i$ counts the strips, $n$ says how many there are.
 | position | $x_i=a+i\,\Delta x$ |
 | right sum | $\sum_{i=1}^{n}f(x_i)\,\Delta x$ |
 | left sum | $\sum_{i=0}^{n-1}f(x_i)\,\Delta x$ |
+| midpoint sum | $\sum_{i=1}^{n}f\left(a+(i-\frac12)\Delta x\right)\Delta x$ |
+| trapezoids | $\sum_{i=1}^{n}\frac{f(x_{i-1})+f(x_i)}{2}\,\Delta x$ |
+| strip number $i$ | from $x_{i-1}$ to $x_i$ |
 
 ## Check yourself
 
@@ -145,7 +270,22 @@ Two letters, two jobs: $i$ counts the strips, $n$ says how many there are.
 11. Find the mistake. “Right sum of $\sqrt x$ from 4 to 9 with 10 strips: $\sum_{i=1}^{10}\sqrt{0.5i}\cdot0.5$.”
 => The start is missing: $\sqrt{4+0.5i}$.
 
-12. **Mixed review (unit 1, lesson 2).** Is the right sum of $\sqrt x$ from 4 to 9 too large or too small?
+12. Midpoint sum of $(x-2)^2$ on $[-2,4]$ with 3 strips. Which is right? (a) $\sum_{i=0}^{2}(2i-3)^2\cdot2$ (b) $\sum_{i=0}^{2}(2i-4)^2\cdot2$ (c) $\sum_{i=0}^{2}(2i-3)^2$ (d) $\sum_{i=1}^{3}(2i-3)^2\cdot2$
+=> The middles are −1, 1, 3, so $x-2$ is −3, −1, 1. That is $2i-3$ for $i=0,1,2$: (a). (b) uses the left ends, (c) forgot the width, (d) starts one too late.
+
+13. Write the trapezoidal sum of $f$ on $[0,2]$ with 4 strips in sigma, without $x_i$.
+=> $\sum_{i=1}^{4}\frac{f(0.5(i-1))+f(0.5i)}{2}\cdot0.5$
+
+14. Right sum of $\frac3x+2$ on $[1,3]$ with 8 strips. Simplify the height.
+=> $x_i=1+\frac i4=\frac{4+i}{4}$: $\sum_{i=1}^{8}\left(\frac{12}{4+i}+2\right)\cdot\frac14$
+
+15. 12 right rectangles, each $\frac12$ wide. The first 5 stand above the axis (area 7), the rest hang below (area 4). What is $\sum_{i=1}^{12}f(x_i)\cdot\frac12$? What is the area of all rectangles?
+=> $7-4=3$. The area is 11.
+
+16. $\sum_{i=1}^{6}f\left(-3+\frac i2\right)\cdot\frac12$: from where to where, and what kind of sum?
+=> From −3 to 0. At $i=1$ it uses −2.5, the right end of the first strip: a right sum.
+
+17. **Mixed review (unit 1, lesson 2).** Is the right sum of $\sqrt x$ from 4 to 9 too large or too small?
 => $\sqrt x$ rises, so the right sum is too large.
 
 **Ready for the practice set?** The exercise is **Riemann sums in summation notation**. If questions 4, 7 and 10 went well, go ahead.

@@ -1,5 +1,5 @@
 Calculus 2, unit 1, lesson 7 from scratch: the graph of f tells the story of g
-You see the graph of $f$. The question is about $g(x)=\int_0^xf(t)\,dt$: where does it rise, where is its highest point, how does it bend? You never need a formula. In this second pass we also find the **absolute** maximum and write a full reason, as an exam asks for it.
+You see the graph of $f$. The question is about $g(x)=\int_0^xf(t)\,dt$: where does it rise, where is its highest point, how does it bend, is it positive? You never need a formula. The exercises ask for something special: not only the right answer, but the right **reason**. This guide builds both, and then finds the absolute maximum as well.
 
 The one idea behind the whole lesson: **$f$ is the derivative of $g$. A statement about $g$ gets its reason from $f$, one level down.**
 
@@ -23,7 +23,29 @@ The one idea behind the whole lesson: **$f$ is the derivative of $g$. A statemen
 => (c) Upward (concave up). Calculus 1, lesson 5.6.
 => (d) $2$, $-3$, $1$
 
-## Step 1. The dictionary
+
+## Step 1. Which graph is it?
+
+$g$ is the area function. By the theorem of lesson 6, $g'(x)=f(x)$. So the picture you see is not $g$. **It is the graph of $g'$.** Write that on the picture before you do anything else.
+
+Now everything you know from Calculus 1 about a function and its derivative applies, with new names:
+
+- The derivative says whether a function rises or falls. The derivative of $g$ is $f$.
+- The second derivative says how it bends. The second derivative of $g$ is $f'$, the slope of the picture.
+
+| | $f$ positive: $g$ rises | $f$ negative: $g$ falls |
+| --- | --- | --- |
+| **$f$ rises: $g$ bends upward** | up, steeper and steeper | down, flatter and flatter |
+| **$f$ falls: $g$ bends downward** | up, flatter and flatter | down, steeper and steeper |
+
+@fig four | Four small arcs of g: rising and bending upward, falling and bending upward, rising and bending downward, falling and bending downward, each with the matching words for f.
+
+{four} shows the four shapes. Every piece of a smooth curve is one of them.
+
+?? $f$ is above the axis and falls. Which of the four shapes does $g$ have there?
+=> It rises, flatter and flatter.
+
+## Step 2. The dictionary
 
 | $f$ | $g$ |
 | --- | --- |
@@ -44,7 +66,19 @@ Read {pair} with it. From 0 to 1 $f$ is positive: $g$ rises. From 1 to 4 $f$ is 
 ?? Between 2.5 and 4: does $g$ rise or fall? How does it bend?
 => $f$ is negative, so $g$ falls. $f$ rises, so $g$ bends upward.
 
-## Step 2. One property, one reason
+The same with a parabola that opens downward: $f$ has zeros at 0 and 8 and its highest point at 4.
+
+- On $(0,8)$ $f$ is positive, so $g$ **rises** there.
+- At 8 $f$ goes from + to −, so $g$ has a **relative maximum** at 8.
+- Up to 4 $f$ rises: $g$ bends **upward**. After 4 $f$ falls: $g$ bends **downward**.
+- At 4 the bend changes: **inflection point**.
+
+Notice: where $f$ is highest, $g$ is not highest. There $g$ is **steepest**.
+
+?? The same parabola. What does $g$ do after 8? And how does it bend there?
+=> $f$ is negative, so $g$ falls. $f$ still falls, so $g$ bends downward: it falls steeper and steeper.
+
+## Step 3. One property, one reason
 
 In the practice set all given statements about $f$ are true. But only one is the **reason**. Take $f(t)=4-t$ on the interval from 0 to 4: it is positive, and it falls.
 
@@ -58,7 +92,25 @@ In the practice set all given statements about $f$ are true. But only one is the
 ?? Claim: $g$ has a maximum at $x=4$. What is the reason?
 => $f(4)=0$, and $f$ changes from positive to negative there.
 
-## Step 3. Zero is not enough
+**“Calculus-based justification”.** That is the phrase in the exercises. It means: the reason must speak about $f$, the derivative of $g$. A reason that only looks at $g$ does not count, even if it is true. Four kinds of choices appear again and again. Claim: “$g$ bends upward on $(5,10)$.”
+
+| Choice | Judgment |
+| --- | --- |
+| $f$ is increasing on $(5,10)$ | **right**: $g'$ increases, so $g$ bends upward |
+| $f$ is positive on $(5,10)$ | true perhaps, but it proves that $g$ rises |
+| $f$ bends upward on $(5,10)$ | the bend of $f$ says nothing about the bend of $g$ |
+| the graph of $g$ has a cup shape | only repeats the claim, no $f$ in it |
+
+@fig bend | Left: f bends upward like a bowl from 0 to 6 with its lowest point at 3. Right: g bends downward until 3 and upward after 3, although f bends upward everywhere.
+
+{bend} is the proof that the third choice is wrong. $f$ is a bowl everywhere. But until 3 it falls, so $g$ bends downward there.
+
+!! two levels, two signs. | $f$ positive or negative tells you about **rising or falling**. $f$ increasing or decreasing tells you about the **bend**. The bend of $f$ tells you nothing about $g$ that you need.
+
+?? Claim: $g$ falls on $(2,5)$. Choose the reason: (a) $f$ falls (b) $f$ is negative (c) $f$ bends downward (d) the values of $g$ get smaller.
+=> (b). (d) is true but only repeats the claim.
+
+## Step 4. Zero is not enough
 
 If $f$ only **touches** the axis and stays positive, $g$ has no maximum and no minimum there. It rises, is flat for a moment, and rises again. The complete reason always has two parts: $f$ is zero, **and** $f$ changes its sign.
 
@@ -67,7 +119,35 @@ The same for the inflection point: $f$ must change from falling to rising (or th
 ?? $f(t)=(t-3)^2$. What happens to $g$ at $x=3$?
 => $f$ is zero but does not change sign: no extremum. $f$ changes from falling to rising: an inflection point.
 
-## Step 4. The absolute maximum: compare totals
+@fig touch | Left: f touches the axis at 3 and stays positive; g rises with a flat moment at 3. Right: f crosses the axis at 3 from minus to plus; g has a minimum at 3.
+
+So for “$g$ has a relative minimum at $x=8$” the choices are judged like this:
+
+- “$f(8)=0$”: only half of the reason. In the left panel of {touch} it is zero too, without a minimum.
+- “$f$ is negative before 8 and positive after 8”: complete. First $g$ falls, then it rises.
+- “There is an interval around 8 in which $g(8)$ is the smallest value”: that is only the definition of a relative minimum. No $f$ in it.
+
+?? $f$ goes through zero at 6 from plus to minus. What does $g$ have at 6? Give the complete reason.
+=> A relative maximum, because $f$ is positive before 6 and negative after 6.
+
+## Step 5. Is $g$ itself positive?
+
+Until now we asked how $g$ changes. Sometimes the question is about its **value**: why is $g$ positive on some interval? For this you need the whole area from the start.
+
+@fig flat | A graph of line segments: f is 5 from 0 to 4, falls to 0 at 7, stays 0 until 12, then goes below the axis. The area until 7 is 27.5.
+
+In {flat} $f$ is 0 from 7 to 12. What does $g$ do there? It adds nothing and takes nothing away. So $g$ is constant, $g(7)=g(12)$. How large? The area up to 7: $4\cdot5+\frac12\cdot3\cdot5=27.5$. That is positive.
+
+The right reason for “$g$ is positive on $[7,12]$” is: **$f$ is positive on $[0,7]$ and not negative on $[7,12]$.** The reason “$f$ is 0 on $[7,12]$” is not enough: if the area before had been negative, $g$ would be negative and constant.
+
+@anim ud1l7_level | **Watch it move: nothing added, nothing lost.** | The edge moves along the graph of line segments; g rises to 27.5 at 7, stays level until 12, and then falls
+
+!! $f$ positive does not mean $g$ positive. | It means that $g$ rises. $g$ can rise from $-10$ to $-4$. For the sign of $g$ you must collect the area from the lower bound on.
+
+?? $g(x)=\int_0^xf(t)\,dt$. The areas are $-6$ on $[0,2]$ and $+4$ on $[2,5]$. Is $g(5)$ positive? Does $g$ rise on $[2,5]$?
+=> $g(5)=-2$, negative. But $g$ rises there, from $-6$ to $-2$.
+
+## Step 6. The absolute maximum: compare totals
 
 Where is $g$ highest on the whole interval from 0 to 6? Candidates are both ends and the zeros of $f$. Add the areas:
 
@@ -87,18 +167,26 @@ The absolute maximum is 3, at the right end $x=6$. The absolute minimum is $-1.3
 ?? If the last area were $+2$ instead of $+4.33$, where would the absolute maximum be?
 => $g(6)=-1.33+2=0.67$. That is less than 0.92, so at $x=1$.
 
-## Step 5. The practice set
+## Step 7. The practice set
 
-**Interpreting the behavior of accumulation functions** has four types: increasing or decreasing, bend, extremum, inflection point. Each time you choose the right reason. Say aloud: “This is a statement about $g$. One level down for $f$ it means …”
+**Interpreting the behavior of accumulation functions** has four types: increasing or decreasing, bend, extremum, inflection point. Each time you choose the right reason. Work like this:
+
+1. Write “$f=g'$” on the picture.
+2. Underline what is claimed about $g$: rises, bends, has an extremum, has an inflection point.
+3. Go one level down with the dictionary: positive, increasing, changes its sign, has a high or low point.
+4. Cross out every choice that speaks only about $g$.
+5. Among the rest, take the one that says exactly what step 3 says. The others are often true, but they are reasons for something else.
 
 ## Summary
 
 | Claim about $g$ | Reason in $f$ |
 | --- | --- |
 | rises | $f$ positive |
-| bends upward | $f$ increasing |
+| minimum | $f$ goes from − to + |
 | maximum | $f$ goes from + to − |
 | inflection point | $f$ has a high or low point |
+| $g$ is constant | $f$ is zero on the whole interval |
+| value of $g$ positive | total area from the start is positive |
 
 ## Check yourself
 
@@ -137,7 +225,22 @@ Questions 1 to 6: $f$ is positive on $(0,3)$ and on $(7,9)$, negative on $(3,7)$
 11. Find the mistake. “$g$ has a maximum at $x=2$, because $f$ has a maximum at $x=2$.”
 => A high point of $f$ gives an inflection point of $g$. A maximum of $g$ needs a zero of $f$ with change of sign.
 
-12. **Mixed review (unit 1, lesson 6).** $\frac{d}{dx}\int_0^{2x}\sqrt{t^3+1}\,dt$ at $x=1$?
+12. Claim: $g$ has an inflection point at $c$. The graph of $f$ touches the axis at $c$ from above. Which reason? (a) $f(c)=0$ (b) $f$ has a relative minimum at $c$ (c) $f$ is positive near $c$ (d) $f$ bends upward near $c$
+=> (b). At a low point $f$ changes from falling to rising, so the bend of $g$ changes.
+
+13. $f$ is positive, increasing and bends upward on $(0,4)$. All three are true. Which one is the reason for (i) $g$ rises, (ii) $g$ bends upward?
+=> (i) positive, (ii) increasing. The third is not needed.
+
+14. $f$ is 3 on $[0,2]$, 0 on $[2,6]$, and $-1$ on $[6,8]$. Find $g(2)$, $g(5)$, $g(8)$. Where is $g$ largest?
+=> 6, 6 and 4. $g$ is largest on the whole interval $[2,6]$.
+
+15. True or false: “If $f$ rises on an interval, then $g$ is positive there.”
+=> False. If $f$ rises, $g$ bends upward. Its values can be negative.
+
+16. The gradient of a training loss with respect to time is negative and rises toward 0. What does the loss do?
+=> It falls, but more and more slowly: down, flatter and flatter.
+
+17. **Mixed review (unit 1, lesson 6).** $\frac{d}{dx}\int_0^{2x}\sqrt{t^3+1}\,dt$ at $x=1$?
 => $2\sqrt{8+1}=6$
 
 **Ready for the practice set?** The exercise is **Interpreting the behavior of accumulation functions**. If questions 4, 7 and 11 went well, go ahead.

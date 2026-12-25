@@ -1,5 +1,5 @@
 Calculus 2, unit 1, lesson 6 from scratch: areas that depend on x
-Put the letter $x$ on top of an integral, and the area becomes a function. Its derivative is the curve itself. This is the fundamental theorem. You know it from Calculus 1. This time you go one step further: bounds like $x^2$ or $\cos x$, and the function that every statistics table is made of.
+Put the letter $x$ on top of an integral, and the area becomes a function. Its derivative is the curve itself. That is the **fundamental theorem of calculus**: it ties areas and derivatives together, two things that have nothing to do with each other at first sight. This guide builds the new kind of function slowly, then the theorem, then the version with bounds like $x^2$ or $\cos x$.
 
 The one idea behind the whole lesson: **move the right edge a little. The area grows by a thin strip, and the height of the strip is $f(x)$. So $g'(x)=f(x)$.**
 
@@ -23,18 +23,29 @@ The one idea behind the whole lesson: **move the right edge a little. The area g
 => (c) $2x\cos(x^2)$. The chain rule, Calculus 1, lesson 3.1.
 => (d) $\sqrt{5x+4}$. Every $t$ is replaced.
 
-## Step 1. Read values from areas
+
+## Step 1. A function made by an area
+
+A function is a machine: one input, one output. You know machines with a formula, $f(x)=x^2$, and machines with cases (“if $x$ is odd, square it, otherwise take the cube”). Now a third kind: the output is an **area**.
 
 {pair} shows $f$. We define
 
 $$ g(x)=\int_{-2}^{x}f(t)\,dt
 
-The $t$ runs from $-2$ to $x$. It is used up by the integral. What stays is $x$.
+In words: “Give me an $x$. I take the area under $f$ from $-2$ to your $x$. That is my answer.” Let us feed it.
+
+- **Input 0.** $g(0)=\int_{-2}^{0}f(t)\,dt$. That is a triangle with base 2 and height 4: $g(0)=4$.
+- **Input 2.** $g(2)=\int_{-2}^{2}f(t)\,dt$. The same triangle and now a rectangle 2 wide and 4 high: $g(2)=4+8=12$.
+- **Input 5.** After $x=4$ the graph is below the axis. That triangle counts with a minus: $g(5)=16-1=15$.
+
+You don't start again each time. Add the new piece to what you have:
 
 | $x$ | $-2$ | 0 | 2 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
 | new area | 0 | triangle 4 | rectangle 8 | triangle 4 | triangle $-1$ |
 | $g(x)$ | 0 | 4 | 12 | 16 | 15 |
+
+**Why are there two letters?** The $t$ runs from $-2$ to $x$. It is used up by the integral, like the counter $i$ in a sum. It could be any other letter: $\int_{-2}^xf(u)\,du$ is the same function. What stays free is $x$, the right edge. Writing $x$ for both would be confusing.
 
 !! $g(3)$ and $f(3)$ are different things. | $f(3)=2$ is a height that you read directly. $g(3)=15$ is an area that you add up. Input 3, two outputs.
 
@@ -43,28 +54,75 @@ The $t$ runs from $-2$ to $x$. It is used up by the integral. What stays is $x$.
 ?? What is $g(1)$?
 => $4+4=8$
 
+**A shape that needs two pieces.** Often a segment is slanted and not on the axis. Suppose $f$ goes from $(1,5)$ straight to $(3,2)$. The area from 1 to 3 is a trapezoid: $\frac{5+2}{2}\cdot2=7$. If the question stops in the middle, at $x=2$, first find the height there: halfway between 5 and 2 is 3.5. Then $\frac{5+3.5}{2}\cdot1=4.25$.
+
+?? $h(x)=\int_{-2}^xf(t)\,dt$ with the $f$ of {pair}. What are $h(-2)$ and $h(3)$?
+=> $h(-2)=0$, because from $-2$ to $-2$ there is no width. $h(3)=12+\frac{4+2}{2}\cdot1=15$.
+
 ## Step 2. The derivative is the height
 
-Why? Move the edge from $x$ to $x+h$. The area grows by a strip with width $h$ and height about $f(x)$. So $g(x+h)-g(x)\approx f(x)\cdot h$. Divide by $h$, let $h\to0$:
-
-$$ \frac{d}{dx}\int_a^xf(t)\,dt=f(x)
+How fast does the area grow when the edge moves? Move the edge from $x$ to $x+h$. The area grows by a strip with width $h$ and height about $f(x)$.
 
 @fig strip | The area under a curve up to x in blue and a thin orange strip from x to x + h. The strip is almost a rectangle with height f(x) and width h.
 
-So $g'(3)=f(3)=2$ in our example. No areas are needed. And with a formula:
+$$ g(x+h)-g(x)\approx f(x)\cdot h\qquad\Rightarrow\qquad\frac{g(x+h)-g(x)}{h}\approx f(x)
 
-$$ g(x)=\int_{1}^{x}\frac{20}{t^2+4}\,dt\quad\Rightarrow\quad g'(4)=\frac{20}{16+4}=1
+On the left stands the difference quotient, the one from the definition of the derivative. Let $h\to0$. The strip gets thinner, its top hardly changes any more, and $\approx$ becomes $=$:
 
-The lower bound 1 plays no role: a constant start only adds a constant.
+$$ \frac{d}{dx}\int_a^xf(t)\,dt=f(x)
 
-?? $g(x)=\int_{3}^{x}\sqrt{6t+1}\,dt$. What is $g'(4)$?
-=> $\sqrt{25}=5$
+This is the **fundamental theorem of calculus** (its first part; some books and videos call it the second). The only condition: $f$ must be **continuous** on the interval from $a$ to $x$. Otherwise the height could jump and there is no single $f(x)$.
 
-## Step 3. A function in the upper bound
+What makes it so important?
+
+- It connects the two halves of calculus. Until now an integral was an area and a derivative was a slope. Now one undoes the other.
+- It says that **every** continuous function has an antiderivative: its own area function. Even if nobody can write a formula for it.
+
+@anim ud1l6_strip | **Watch it move: the strip gets thinner.** | The strip from x to x + h under a curve with h = 1, 0.5, 0.2 and 0.05; the new area divided by h closes in on the height f(x) = 2
+
+?? An area function grows by 0.031 when the edge moves from 4 to 4.01. How high is the curve at 4, about?
+=> $\frac{0.031}{0.01}=3.1$
+
+## Step 3. Using it: put $x$ in for $t$
+
+The theorem makes ugly questions easy. Take
+
+$$ \frac{d}{dx}\int_{\pi}^{x}\frac{\cos^2t}{\ln t-\sqrt t}\,dt=\frac{\cos^2x}{\ln x-\sqrt x}
+
+Nobody could find that antiderivative. You don't need it. Write the function again, with $x$ in place of **every** $t$. That is all.
+
+**With a number.** $g(x)=\int_{1}^{x}\frac{20}{t^2+4}\,dt$. What is $g'(4)$?
+
+1. First the derivative: $g'(x)=\frac{20}{x^2+4}$.
+2. Then the number: $g'(4)=\frac{20}{16+4}=1$.
+
+| $g(x)$ | $g'(x)$ | at |
+| --- | --- | --- |
+| $\int_{12}^{x}\sqrt[3]{t}\,dt$ | $\sqrt[3]{x}$ | $g'(8)=2$ |
+| $\int_{3}^{x}\sqrt{6t+1}\,dt$ | $\sqrt{6x+1}$ | $g'(4)=5$ |
+| $\int_{0}^{x}(5t^2-t)\,dt$ | $5x^2-x$ | $g'(3)=42$ |
+| $\int_{0}^{x}\sqrt{8+\cos t}\,dt$ | $\sqrt{8+\cos x}$ | $g'(0)=3$ |
+
+**The lower bound plays no role.** Start at 1 or at $-7$: that adds or removes a fixed piece of area, a constant. The derivative of a constant is 0.
+
+**From a graph** it is even shorter. In {pair}, $g'(3)=f(3)=2$. No areas are needed.
+
+!! don't differentiate the inside. | For $g(x)=\int_0^x(5t^2-t)\,dt$ the derivative is $5x^2-x$, **not** $10x-1$. The integral and the derivative cancel each other. Nothing else happens.
+
+?? $g(x)=\int_{-1}^{x}(8t+3)\,dt$. What is $g'(2)$? What is $g(-1)$?
+=> $g'(2)=19$. $g(-1)=0$: no width.
+
+## Step 4. A function in the upper bound
 
 $$ F(x)=\int_{1}^{x^2}\frac{1}{1+t^3}\,dt
 
 The edge is at $x^2$, not at $x$. When $x$ moves a little, the edge moves $2x$ times as far. So the strip is $2x$ times as wide:
+
+Why the factor? See $F$ as two machines, one after the other. The outer one is the area function $H(u)=\int_1^u\frac{1}{1+t^3}\,dt$, the inner one is $u=x^2$. So $F(x)=H(x^2)$, a composite function. The **chain rule** says: derivative of the outside at the inside, times derivative of the inside.
+
+- Outside: $H'(u)=\frac{1}{1+u^3}$, by the theorem.
+- Put the inside in: $H'(x^2)=\frac{1}{1+(x^2)^3}=\frac{1}{1+x^6}$.
+- Times the derivative of the inside: $2x$.
 
 $$ F'(x)=\frac{1}{1+(x^2)^3}\cdot2x=\frac{2x}{1+x^6}
 
@@ -72,18 +130,29 @@ $$ F'(x)=\frac{1}{1+(x^2)^3}\cdot2x=\frac{2x}{1+x^6}
 
 @anim ud1l6_chain | **Watch it move: an edge at $x^2$ gets faster and faster.** | Below, x moves with even speed from 0.5 to 2; under the curve the edge at x squared moves faster, and equal steps of x give wider and wider strips
 
-| $F(x)$ | $F'(x)$ |
-| --- | --- |
-| $\int_2^{5x}\sqrt{t+4}\,dt$ | $5\sqrt{5x+4}$ |
-| $\int_0^{\cos x}t^2\,dt$ | $\cos^2x\cdot(-\sin x)$ |
-| $\int_1^{\sqrt x}3t^2\,dt$ | $3x\cdot\frac{1}{2\sqrt x}=\frac32\sqrt x$ |
+The five kinds of the practice set, each once:
+
+| Upper bound | $F(x)$ | $F'(x)$ |
+| --- | --- | --- |
+| linear | $\int_2^{5x}\sqrt{t+4}\,dt$ | $\sqrt{5x+4}\cdot5$ |
+| square | $\int_0^{x^2}\sqrt{2+t^3}\,dt$ | $\sqrt{2+x^6}\cdot2x$ |
+| higher power | $\int_1^{x^4}\cos t\,dt$ | $\cos(x^4)\cdot4x^3$ |
+| trig | $\int_0^{\cos x}t^2\,dt$ | $\cos^2x\cdot(-\sin x)$ |
+| root | $\int_1^{\sqrt x}3t^2\,dt$ | $3x\cdot\frac{1}{2\sqrt x}=\frac32\sqrt x$ |
+
+**Test it once the long way.** For $F(x)=\int_1^{\sin x}(2t+3)\,dt$ you can find the antiderivative: $\left[t^2+3t\right]_1^{\sin x}=\sin^2x+3\sin x-4$. Its derivative is $2\sin x\cos x+3\cos x$. The recipe gives $(2\sin x+3)\cdot\cos x$. The same.
+
+**And a function in the lower bound?** Turn the integral around first; that changes the sign: $\int_{x}^{4}f(t)\,dt=-\int_4^{x}f(t)\,dt$. So its derivative is $-f(x)$. More about this rule in lesson 8.
 
 !! two mistakes, both common. | Forgetting the inner derivative. And writing the inner derivative with $t$. After you put in the bound there is no $t$ any more.
 
 ?? $F(x)=\int_0^{x^3}e^{t}\,dt$. What is $F'(x)$?
 => $e^{x^3}\cdot3x^2$
 
-## Step 4. The statistics table
+?? $F(x)=\int_{-2}^{7x}\sqrt{10-t}\,dt$. What is $F'(x)$?
+=> $\sqrt{10-7x}\cdot7$
+
+## Step 5. The statistics table
 
 The bell curve is $\varphi(t)=\frac{1}{\sqrt{2\pi}}e^{-t^2/2}$. Its area up to $x$ is $\Phi(x)=\int_{-\infty}^x\varphi(t)\,dt$. No formula with known functions exists for $\Phi$, so it is in tables and in software.
 
@@ -94,9 +163,13 @@ But its derivative is easy: $\Phi'(x)=\varphi(x)$. At $x=1$ the slope of $\Phi$ 
 ?? Where is $\Phi$ steepest?
 => Where $\varphi$ is highest: at $x=0$.
 
-## Step 5. The practice sets
+## Step 6. The practice sets
 
-**Functions defined by definite integrals** gives a graph of line segments and asks for one value: add areas with signs. **Finding derivative with fundamental theorem of calculus** asks for a number $g'(9)$: put 9 into the function. **… chain rule** has five kinds of upper bounds: linear, square, cube, sine or cosine, root. Always the recipe of Step 3.
+1. **Functions defined by definite integrals** gives a graph of line segments and asks for one value, such as $g(2)$. Shade from the lower bound to 2. Cut into triangles, rectangles and trapezoids. Below the axis: minus.
+2. **Finding derivative with fundamental theorem of calculus** asks for a number such as $g'(9)$. Put $x$ in for $t$, then the number. The functions are roots, fractions, trig, linear and quadratic.
+3. **… chain rule** has the five kinds of upper bounds of Step 4. Always the recipe: put in, then multiply.
+
+Before you start, look whether the question says $g$ or $g'$. $g$: areas. $g'$: a height.
 
 ## Summary
 
@@ -105,6 +178,8 @@ But its derivative is easy: $\Phi'(x)=\varphi(x)$. At $x=1$ the slope of $\Phi$ 
 | $g(3)$ | add the areas up to 3 |
 | $g'(3)$ | read the height $f(3)$ |
 | $\frac{d}{dx}\int_a^{u(x)}f(t)\,dt$ | $f(u(x))\cdot u'(x)$ |
+| $\frac{d}{dx}\int_x^bf(t)\,dt$ | $-f(x)$ |
+| $g(a)$, both bounds equal | 0 |
 
 ## Check yourself
 
@@ -141,7 +216,25 @@ But its derivative is easy: $\Phi'(x)=\varphi(x)$. At $x=1$ the slope of $\Phi$ 
 11. Find the mistake. “$\frac{d}{dx}\int_0^{3x}\sin(t^2)\,dt=\sin(9x^2)$.”
 => The factor 3 is missing: $3\sin(9x^2)$.
 
-12. **Mixed review (unit 1, lesson 5).** $\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{2i}{n}\right)\cdot\frac2n$? Integral and value.
+12. $f$ goes from $(-4,1)$ straight to $(-1,4)$, then level to $(2,4)$, then straight down to $(4,0)$. $g(x)=\int_{-1}^xf(t)\,dt$. Find $g(2)$, $g(3)$ and $g(4)$.
+=> $g(2)=3\cdot4=12$. From 2 to 3 the height falls from 4 to 2: area 3, so $g(3)=15$. The last triangle has the area 1: $g(4)=16$.
+
+13. For the same $f$: $g(-4)$? Careful, the edge is left of the start.
+=> The area from $-4$ to $-1$ is $\frac{1+4}{2}\cdot3=7.5$. Walked backward it counts with a minus: $g(-4)=-7.5$.
+
+14. $\frac{d}{dx}\int_{0}^{x^5}\frac{1}{t+2}\,dt$?
+=> $\frac{5x^4}{x^5+2}$
+
+15. $g(x)=\int_{6}^{x}\frac{26}{1+t^2}\,dt$. Find $g'(5)$ and $g'(1)$.
+=> $g'(5)=\frac{26}{26}=1$ and $g'(1)=13$
+
+16. $\frac{d}{dx}\int_x^{3}\ln(t^2+1)\,dt$?
+=> $-\ln(x^2+1)$
+
+17. Is $\int_0^xf(t)\,dt$ the same function as $\int_0^xf(s)\,ds$?
+=> Yes. The inner letter is used up.
+
+18. **Mixed review (unit 1, lesson 5).** $\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{2i}{n}\right)\cdot\frac2n$? Integral and value.
 => $\int_1^3x\,dx=4$
 
 **Ready for the practice sets?** They are **Functions defined by definite integrals**, **Finding derivative with fundamental theorem of calculus** and the one with **chain rule**. If questions 2, 6 and 8 went well, go ahead.
