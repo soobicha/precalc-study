@@ -68,4 +68,11 @@ read: every word, 2026-12-25
 V1 Type I regions in three dimensions = S3 signs set such that member definition; S3 shadow lower surface upper surface; S3 values between solid body skin; S4 ball lower half upper half sphere; S4 ball never touches floor shadow part; S4 lower upper surface don't have flat; S5 hourglass vertical stick pieces lower cone air upper cone; S5 cut two bodies type
 V2 Type II regions in three dimensions = S6 shadow lies wall axes; S6 front side back side stand positive; S6 upright cylinder looks rectangle; S6 upright hourglass flat hourglass shadow type although isn't; S8 lay hourglass down long axis types changed
 V3 Type III regions in three dimensions = S7 shadow wall left side right side; S7 ball cylinder three types same time; S7 upright hourglass shadow; S8 hourglass fails sticks along long axis; S11 hourglass level cut both cones
+@m5-11
+read: every word, 2026-12-25
+V1 Divergence theorem proof (part 1) = S1 simple solid region type same time; S1 other bodies cut simple ones; S2 dot product sum unit arrows first component normal; S2 divergence sum integral sum integrals; S2 parts each pair equal theorem proved; S2 videos prove only one pair
+V2 Divergence theorem proof (part 2) = S4 body lies between shadow; S4 lid flat slanted bumpy; S4 bottom curved; S4 side vertical walls join; S4 ball half touch equator no wall missing; S5 wall normal level perpendicular
+V3 Divergence theorem proof (part 3) = S6 lid graph place floor parameter; S6 outward means cross product points up order right; S6 first components dot product picks third
+V4 Divergence theorem proof (part 4) = S7 bottom graph outside below right hand order; S7 index finger middle finger thumb points down; S7 minus sign bottom outward; S7 lid bottom side together
+V5 Divergence theorem proof (part 5) = S8 integrate along first stick; S8 function derivative itself fundamental theorem inner integral; S9 sticks body must type
 
