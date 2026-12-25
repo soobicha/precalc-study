@@ -1,9 +1,11 @@
 Calculus 3, unit 5, lesson 10 from scratch: types of regions in space
-Before you add up over a body you must describe it. This lesson sorts bodies by one question: can a stick pass through it in one go?
+Before you add something up over a body, you have to describe the body with formulas. This lesson sorts bodies by one simple question: can a straight stick go through it in one piece?
 
-The one idea behind the whole lesson: **choose a direction. If every stick in this direction meets the body in one single piece, the body lies between two surfaces, and one of your integrals is simple.**
+The one idea behind the whole lesson: **choose a direction. If every stick in this direction meets the body in one single piece, the body lies between two surfaces. Then one of the three integrals is easy to set up.**
 
-**Where you will use this.** It tells you which letter can be the inner one in a triple integral. And the proof in the next lesson needs these three types.
+**Where you will use this.** The answer tells you which letter comes first in a triple integral. The proof in the next lesson needs it, too. And the same question comes up with data: is a group “everybody from here to there”, or does it have a gap? (Step 13)
+
+**A good place to stop.** After Step 7. Then you know all three types.
 
 @fig types | One ball and three sticks through it: along z, along x, along y. Each one enters once and leaves once.
 
@@ -11,134 +13,353 @@ The one idea behind the whole lesson: **choose a direction. If every stick in th
 
 (a) What is a type I region in the plane?
 
-(b) The ball $x^2+y^2+z^2\le4$: solve for $z$.
+(b) Solve $x^2+y^2+z^2=25$ for $z$.
 
-(c) What is the shadow of a body?
+(c) What is the shadow of a body on the floor?
 
-(d) $\int_0^1\int_0^{x}\int_0^{y}dz\,dy\,dx$
+(d) $\int_0^3\int_0^{2}\int_0^{y}dz\,dy\,dx$
 
 => All four answers, with the place to look if one was hard:
-=> (a) $y$ runs between two functions of $x$. See lesson 4.5.
-=> (b) $z=\pm\sqrt{4-x^2-y^2}$.
-=> (c) What you see on the floor (or a wall) if you look along the stick. See lesson 4.7.
-=> (d) $\int_0^1\frac{x^2}2dx=\frac16$.
+=> (a) $y$ runs between two functions of $x$: an arrow along $y$ enters at the lower curve and leaves at the upper one. See lesson 4.5.
+=> (b) $z=\pm\sqrt{25-x^2-y^2}$. Two answers, the upper and the lower half of the sphere.
+=> (c) All points $(x,y)$ that have a part of the body above or below them. See lesson 4.7.
+=> (d) $3\cdot\int_0^2y\,dy=3\cdot2=6$. See lesson 4.7.
 
-## Step 1. Type I: sticks along z
+## Step 1. The question in the plane
 
-$$ f_1(x,y)\le z\le f_2(x,y),\qquad(x,y)\text{ in }D
+You know this question from double integrals (lesson 4.5). A region in the plane is **type I** if every vertical stick meets it in one piece. It is **type II** if every level stick meets it in one piece.
 
-$D$ is the shadow on the floor. $f_1$ is the lower surface, $f_2$ the upper surface.
+Take a flat ring, between the circles with the radius 1 and 2. Hold a vertical stick at $x=0$. It goes through the ring from $-2$ to $-1$, then through the hole, then through the ring again from 1 to 2. That makes two pieces, so the ring isn't type I. The level stick at $y=0$ has the same problem, so the ring isn't type II.
 
-**The ball** with radius 2: $D$ is the disk $x^2+y^2\le4$, $f_1=-\sqrt{4-x^2-y^2}$, $f_2=+\sqrt{4-x^2-y^2}$. Type I.
+@fig plane | Three pictures: a region that a stick meets in one piece, a ring that two sticks meet in two pieces, and the ring cut into an upper and a lower half.
 
-**An upright cylinder:** $D$ is the disk, $f_1$ and $f_2$ are two constants. Type I.
+What do you do with such a region? **You cut it.** Cut the ring along the $x$-axis. Now each vertical stick meets the upper half in one piece. So the upper half is type I, and the lower half is type I, too. You add up over both halves, and you add the results. Here each half has the area $1.5\pi$, together $3\pi$.
 
-**An hourglass**, upright: near the edge a vertical stick passes through the lower part, then through air, then through the upper part. Two pieces. **Not** type I.
+In space the question is the same. There is only one more direction for the stick.
 
-@anim um5l10_stick | **Watch it move: the stick test.** | A vertical stick moves across a ball and then across an hourglass. In the ball it always has one piece, in the hourglass two pieces near the edge
+?? A region has the shape of the letter U. Is it type I, type II, or neither?
+=> Type I: each vertical stick meets one piece. It isn't type II, because a level stick can meet the left arm, then air, then the right arm.
 
-?? Is a bowl (a thick half sphere shell, open on top) type I?
-=> Yes, if it is a simple bowl: each vertical stick passes through one piece, from the outer to the inner surface.
+## Step 2. The stick test in space
 
-## Step 2. Type II: sticks along x
+A **stick** is here a very long, very thin, straight rod. It is parallel to one of the three axes. Push it through the body and look. Three things can happen.
 
-$$ g_1(y,z)\le x\le g_2(y,z),\qquad(y,z)\text{ in }D
+- The stick misses the body. This doesn't matter.
+- The stick meets the body in **one piece**. It goes in once and comes out once.
+- The stick meets the body in **two or more pieces**, with air between them.
 
-The shadow is on the wall with the axes $y$ and $z$.
+Test **all** the sticks in one direction. If no stick has two or more pieces, the body passes the test for this direction. This gives three types, one for each axis:
 
-- Ball: yes.
-- Upright cylinder with radius 1: $D$ is a rectangle, $x$ from $-\sqrt{1-y^2}$ to $\sqrt{1-y^2}$. Yes.
-- Upright hourglass: at each height the cross section is a disk, and a level stick has one piece. **Yes**, although it isn't type I.
-
-?? The hourglass has the radius $|z|$ at the height $z$. Write its bounds for $x$.
-=> $-\sqrt{z^2-y^2}\le x\le\sqrt{z^2-y^2}$, for $|y|\le|z|$.
-
-## Step 3. Type III: sticks along y
-
-$$ h_1(x,z)\le y\le h_2(x,z),\qquad(x,z)\text{ in }D
-
-Everything as before, with the shadow on the $xz$-wall. An upright hourglass is type III, too. If you lay it down along the $y$-axis, it is type I and II, but not III.
-
-!! The type depends on the position. | Turn the body and the type can change. Only the stick direction matters.
-
-?? A doughnut lies flat on the floor. Which types?
-=> Type I: a vertical stick meets it once (or not at all, through the hole). Not II and not III: a level stick can pass through the ring twice.
-
-## Step 4. Simple solid regions
-
-A body that is type I **and** II **and** III is called a **simple solid region**. Ball, box, cylinder, ellipsoid, pyramid. Every body without dents and holes is one: any straight stick has one piece in it. (But some bodies with dents are too, because only three directions are tested.)
-
-These are the bodies for which the divergence theorem is proved in the next lesson.
-
-?? Is a pyramid a simple solid region?
-=> Yes. It has no dents.
-
-## Step 5. From the type to the integral
-
-The type tells you the inner integral.
-
-| Type | Inner integral | Outer double integral over |
+| Type | The stick is parallel to | Letter with the bounds |
 | --- | --- | --- |
-| I | $\int_{f_1}^{f_2}dz$ | the floor |
-| II | $\int_{g_1}^{g_2}dx$ | the $yz$-wall |
-| III | $\int_{h_1}^{h_2}dy$ | the $xz$-wall |
+| I | the $z$-axis | $z$ |
+| II | the $x$-axis | $x$ |
+| III | the $y$-axis | $y$ |
 
-**Example.** The body between the wall $y=0$ and the plane $y=5-z$, inside the parabolic tunnel $0\le z\le4-x^2$ (lesson 5.7). A stick along $y$ enters at $y=0$, leaves at $y=5-z$: type III is easy. The shadow on the $xz$-wall is the region under the parabola. Volume: $\int_{-2}^2\int_0^{4-x^2}(5-z)\,dz\,dx=\int_{-2}^2\left(5(4-x^2)-\frac12(4-x^2)^2\right)dx=\frac{160}3-\frac{256}{15}=\frac{544}{15}\approx36.3$.
+!! One bad stick is enough. | A body is type I only if every vertical stick passes the test. So look for the worst place, not for the middle. The middle often looks fine.
 
-With sticks along $z$ you would have to distinguish two cases for the upper surface.
+?? A wall has a window in it. A level stick, perpendicular to the wall, goes through the window. Is that a problem for the test?
+=> No. This stick misses the wall completely, and that doesn't matter.
 
-?? A body lies between $x=y^2+z^2$ and $x=4$. Which type do you use, and which shadow?
-=> Type II. The disk $y^2+z^2\le4$ on the $yz$-wall. Volume $2\pi\int_0^2(4-r^2)\,r\,dr=8\pi$.
+## Step 3. Type I, and how to read the definition
+
+The video writes the definition with the signs of set theory. They look harder than they are:
+
+$$ R_1=\bigl\{(x,y,z)\;\big|\;(x,y)\in D,\;\;f_1(x,y)\le z\le f_2(x,y)\bigr\}
+
+| Sign | Read it as |
+| --- | --- |
+| $\{\;\ldots\;\}$ | the set of all |
+| $\mid$ | such that |
+| $\in$ | is a member of |
+
+So you read: “$R_1$ is the set of all points $(x,y,z)$, such that $(x,y)$ is a member of $D$, and $z$ lies between $f_1(x,y)$ and $f_2(x,y)$.” Papers about machine learning are full of such lines. Read them aloud, sign by sign.
+
+- $D$ is the **shadow** of the body on the floor. It says which sticks meet the body at all.
+- $f_1$ is the **lower surface**. There the stick goes in.
+- $f_2$ is the **upper surface**. There it comes out.
+- All the values in between belong to the body. So it is a solid body and not only a skin.
+
+@anim um5l10_fill | **Watch it move: a body is filled with sticks.** | First the shadow on the floor, then the lower surface, then the upper surface, then vertical sticks fill the body between them.
+
+?? In words: what does $\{(x,y)\mid x\ge0\}$ mean?
+=> The set of all points $(x,y)$ such that $x$ is at least 0. This is the right half of the plane, with the $y$-axis.
+
+## Step 4. Three bodies of type I
+
+**The ball** with the radius 5 around the origin. Its shadow is the disk $x^2+y^2\le25$. The lower half of the sphere is $f_1=-\sqrt{25-x^2-y^2}$, the upper half is $f_2=+\sqrt{25-x^2-y^2}$. Above the point $(3,\,0)$ the stick goes in at $-4$ and comes out at 4.
+
+**The ball somewhere else.** The type doesn't depend on the place. The ball with the radius 3 around $(2,\,-1,\,5)$ has the shadow $(x-2)^2+(y+1)^2\le9$ and the bounds
+
+$$ 5-\sqrt{9-(x-2)^2-(y+1)^2}\;\le z\le\;5+\sqrt{9-(x-2)^2-(y+1)^2}
+
+This ball never touches the floor. That is all right. **The shadow doesn't have to be a part of the body.**
+
+**A can with a curved lid.** Bottom at $z=1$, wall with the radius 2, and on top the surface $z=5-\frac14x^2$. Here $f_1=1$ and $f_2=5-\frac14x^2$, above the disk $x^2+y^2\le4$. The lower and the upper surface don't have to be flat, and they don't have to be round.
+
+@fig can | A can with a curved lid floats above the floor. Below it lies its round shadow D. The bottom is f1, the lid is f2.
+
+?? The ball with the radius 5 again. Where does the stick above $(0,\,4)$ go in and come out?
+=> $\sqrt{25-16}=3$. In at $-3$, out at 3.
+
+## Step 5. A body that is not type I
+
+An hourglass stands upright. At the height $z$ its radius is $|z|$, and it reaches from $z=-2$ to $z=2$. So it is two cones that touch each other with their tips.
+
+Hold a vertical stick above the point $(1,\,0)$. From $z=-2$ to $z=-1$ it goes through the lower cone. From $-1$ to 1 there is air. From 1 to 2 it goes through the upper cone. Two pieces.
+
+@fig hourglass | An upright hourglass with a vertical stick beside its middle. On the right the same from the side: glass from minus 2 to minus 1, air, glass from 1 to 2.
+
+You could try to save it: take the bottom as $f_1=-2$ and the top as $f_2=2$. But then all values in between would belong to the body, also $z=0$. That would be a full cylinder, not an hourglass. **With one lower and one upper surface you can't say “but not here”.**
+
+So cut it at $z=0$. Then you have two bodies of type I, both above the disk $x^2+y^2\le4$:
+
+$$ \sqrt{x^2+y^2}\le z\le2\qquad\text{and}\qquad-2\le z\le-\sqrt{x^2+y^2}
+
+Each one is a cone with the volume $\frac13\pi\cdot2^2\cdot2=\frac83\pi$. The hourglass has $\frac{16}3\pi\approx16.8$.
+
+@anim um5l10_stick | **Watch it move: the stick test.** | A vertical stick moves across a ball and then across an hourglass. In the ball it always has one piece, in the hourglass two pieces beside the middle.
+
+?? The stick above the point $(0,\,1.5)$ goes through the same hourglass. Which pieces does it have?
+=> From $-2$ to $-1.5$ and from 1.5 to 2.
+
+## Step 6. Type II: sticks along $x$
+
+Now turn the stick. It is parallel to the $x$-axis. The rest is only new letters:
+
+$$ R_2=\bigl\{(x,y,z)\;\big|\;(y,z)\in D,\;\;g_1(y,z)\le x\le g_2(y,z)\bigr\}
+
+The shadow now lies on the wall with the axes $y$ and $z$. Imagine that you stand far out on the positive $x$-axis and look at the body. Then $g_2$ is the front side, which you see, and $g_1$ is the back side.
+
+**The ball** with the radius 5: shadow $y^2+z^2\le25$, and $x$ runs from $-\sqrt{25-y^2-z^2}$ to $+\sqrt{25-y^2-z^2}$. Type II.
+
+**An upright cylinder** with the radius 2, from $z=1$ to $z=4$. From the side it looks like a rectangle, so its shadow is $-2\le y\le2$, $1\le z\le4$. The back and the front are the two halves of the wall:
+
+$$ -\sqrt{4-y^2}\le x\le\sqrt{4-y^2}
+
+Type II.
+
+**The upright hourglass.** From the side you see a flat hourglass, $|y|\le|z|\le2$. That is the shadow. A level stick at the height $z$ goes through a round slice with the radius $|z|$, and that is one piece:
+
+$$ -\sqrt{z^2-y^2}\le x\le\sqrt{z^2-y^2}
+
+So the hourglass **is** type II, although it isn't type I.
+
+@fig shadows | A cylinder and an hourglass, each with three shadows: a disk on the floor, and rectangles or flat hourglasses on the two walls.
+
+?? For which $x$ does the level stick at $y=0.6$, $z=1$ lie inside the hourglass?
+=> $\sqrt{1-0.36}=0.8$. From $-0.8$ to 0.8.
+
+## Step 7. Type III: sticks along $y$
+
+$$ R_3=\bigl\{(x,y,z)\;\big|\;(x,z)\in D,\;\;h_1(x,z)\le y\le h_2(x,z)\bigr\}
+
+The shadow lies on the wall with the axes $x$ and $z$. If you stand on the positive $x$-axis and look at the body, $h_1$ is the left side and $h_2$ is the right side.
+
+- **Ball:** yes, as before.
+- **Upright cylinder** with the radius 2: the shadow is the rectangle $-2\le x\le2$, $1\le z\le4$, and $y$ runs from $-\sqrt{4-x^2}$ to $\sqrt{4-x^2}$. Yes.
+- **Upright hourglass:** the shadow is $|x|\le|z|\le2$, and $y$ runs from $-\sqrt{z^2-x^2}$ to $\sqrt{z^2-x^2}$. Yes.
+
+So the ball and the cylinder are all three types at the same time. A body doesn't have only one type. The three types are three separate questions, and each one has its own yes or no.
+
+!! The numbers I, II, III follow the videos. | Other books number the types in another way. Never learn only the number. Learn the direction of the stick.
+
+?? Which sentence is wrong? (a) The ball is type I and type III. (b) A body that is type II can't be type I.
+=> (b) is wrong. The types don't exclude each other.
+
+## Step 8. The type depends on the position
+
+Lay the hourglass down, so that its long axis lies along the $x$-axis. Now a stick along $x$ meets it twice, and a vertical stick meets it once. The body is still the same, but its types have changed.
+
+@fig turned | The same hourglass three times: upright, along the x axis, along the y axis. In each picture the stick along the long axis has two pieces.
+
+| Long axis of the hourglass | Type I (stick along $z$) | Type II (along $x$) | Type III (along $y$) |
+| --- | --- | --- | --- |
+| along $z$ | **no** | yes | yes |
+| along $x$ | yes | **no** | yes |
+| along $y$ | yes | yes | **no** |
+
+The rule: an hourglass fails for the sticks along its own long axis. A dumbbell, two balls with a thin bar between them, does the same. The stick beside the bar goes through one ball, then through air, then through the other ball.
+
+This is good news for your work. If a body fails for one direction, you can often turn the axes or take another type.
+
+@anim um5l10_turn | **Watch it move: the hourglass turns.** | Three colored sticks stand still while an hourglass turns from upright to the x direction and then to the y direction. Each time another stick has two pieces.
+
+?? A dumbbell lies along the $x$-axis. Which types is it?
+=> I and III. Along $x$ a stick can meet both balls.
+
+## Step 9. More bodies
+
+**A swimming ring that lies flat on the floor.** A vertical stick meets it once, or it goes through the hole and misses it. So it is type I. The shadow $D$ is a flat ring. Now take a level stick through the center. With the middle radius 3 and the tube radius 1 it goes through the ring from $-4$ to $-2$, then through the hole, then from 2 to 4. Two pieces. So the ring is neither type II nor type III.
+
+@fig ring | A swimming ring from above. A level stick through the center has two pieces, a level stick near the rim has one.
+
+**A bowl**, open at the top. A vertical stick meets the thick shell once, from the outer to the inner side. Type I. But a level stick near the rim goes through the left side, then through air, then through the right side. So the bowl is neither type II nor type III.
+
+| Body and position | I | II | III |
+| --- | --- | --- | --- |
+| ball, egg, box, upright cylinder, cone | yes | yes | yes |
+| upright hourglass or dumbbell | no | yes | yes |
+| swimming ring, flat on the floor | yes | no | no |
+| bowl, open at the top | yes | no | no |
+| hollow ball, like a tennis ball | no | no | no |
+
+The hollow ball fails everywhere. Every stick through its middle meets the shell, then air, then the shell again.
+
+?? A swimming ring stands upright like a wheel, and its axle lies along $x$. Which types is it?
+=> Only type II. A stick along the axle meets it once or goes through the hole. Vertical sticks and sticks along $y$ can meet it twice.
+
+## Step 10. Simple solid regions
+
+A body that is type I **and** type II **and** type III is called a **simple solid region**. You met the word in lesson 5.7.
+
+There is a quick way to see it for many bodies. A body without dents and holes is called **convex**: for any two points in it, the straight line between them stays inside. Then every straight stick, in any direction, has one piece. So all convex bodies are simple: ball, egg, box, cone, pyramid, and a cylinder in any position.
+
+But be careful with the other direction. **Not every simple region is convex.** Take a block with the shape of an L, like a simple sofa: a low seat and a high back. It has a dent. Still, every vertical stick has one piece, and so do the level sticks along both axes. Only a slanted stick can meet the seat and the back with air between them. The test doesn't ask about slanted sticks.
+
+@fig sofa | A sofa shaped like an L with three sticks along the axes, each one with one piece. A slanted stick touches the seat and the back with air between them.
+
+?? Is a pyramid a simple solid region? How do you know?
+=> Yes. It is convex: it has no dents and no holes.
+
+## Step 11. Cut what isn't simple
+
+The proof in the next lesson works stick by stick, once along each axis. So it needs a simple region. What about the other bodies? You cut them.
+
+- **Hourglass:** one level cut at $z=0$. Both cones are convex, so both are simple.
+- **Swimming ring, flat on the floor:** two vertical cuts, along the $x$-axis and along the $y$-axis. They make four bent pieces. In each quarter a level stick meets the tube only once, so each quarter is simple.
+- **Bowl or hollow ball:** cuts along the coordinate planes through its center. In each part a stick meets the shell only once.
+
+@fig cuts | An hourglass cut into two cones and a swimming ring cut into four quarters, moved apart.
+
+And the new walls? Every cut makes two of them, one for each neighbor. The outward normals of the two walls are opposite, so the fluxes cancel (lesson 5.7). That is why the divergence theorem holds for the whole body if it holds for the pieces.
+
+**Check one quarter.** The swimming ring has the middle radius 3 and the tube radius 1. Look at the quarter with $x\ge0$ and $y\ge0$, at the height $z=0$. The level stick at $y=1$ goes in at $\sqrt{4-1}\approx1.73$ and comes out at $\sqrt{16-1}\approx3.87$. One piece. In the whole ring the same stick has a second piece, from $-3.87$ to $-1.73$.
+
+@anim um5l10_cut | **Watch it move: a ring becomes four simple pieces.** | A swimming ring from above with a level stick that has two pieces. Two cuts make four quarters that move apart. Now the stick has one piece in each quarter.
+
+?? The two cuts through the swimming ring make four quarters. How many new walls are there, and in how many pairs do they cancel?
+=> The tube is cut at four places. Each place makes two walls, so there are 8 walls in 4 pairs.
+
+## Step 12. From the type to the integral
+
+The type tells you which integral you can do first.
+
+| Type | Inner integral | Then over the shadow |
+| --- | --- | --- |
+| I | $\int_{f_1}^{f_2}\ldots\,dz$ | on the floor, $dA=dx\,dy$ |
+| II | $\int_{g_1}^{g_2}\ldots\,dx$ | on the wall, $dA=dy\,dz$ |
+| III | $\int_{h_1}^{h_2}\ldots\,dy$ | on the wall, $dA=dx\,dz$ |
+
+If a body has several types, take the one with the simplest bounds. **An example: a dike.** It is 10 m long (along $x$) and 2 m high. At the bottom it is 6 m wide, at the top 2 m. Both sides have the slope 1. So at the height $z$ the dike runs from $y=z$ to $y=6-z$.
+
+@fig dike | A long dike with slanted sides. Sticks along x, y and z go through it.
+
+- **Type III, sticks along $y$.** In at $y=z$, out at $y=6-z$, everywhere. One formula:
+
+$$ \int_0^{10}\!\int_0^2\!\int_z^{6-z}dy\,dz\,dx=10\int_0^2(6-2z)\,dz=10\cdot8=80
+
+- **Type I, sticks along $z$.** The upper surface has three parts: the left slope $z=y$, the flat top $z=2$, the right slope $z=6-y$. So you need three integrals: $10\cdot(2+4+2)=80$.
+- **Type II, sticks along $x$.** Every stick is 10 m long. You only need the area of the cross section, and that is 8: $10\cdot8=80$ cubic meters.
+
+All three give the same volume. But with the shadow on the floor you need three integrals, and with the shadow on a wall you need only one.
+
+!! A type is a permission, not advice. | “The body is type I” only means: it is possible to start with $z$. Before you start, compare the bounds in all three directions.
+
+?? A body lies between the surface $x=y^2+z^2$ and the plane $x=9$. Which type do you use, and what is the shadow?
+=> Type II. $x$ runs from $y^2+z^2$ to 9, above the disk $y^2+z^2\le9$ on the wall. With polar coordinates the volume is $2\pi\int_0^3(9-r^2)\,r\,dr=\frac{81}2\pi$.
+
+## Step 13. One piece or two: a question about treatment and data
+
+**A beam.** In radiotherapy a beam goes straight through the body, like our stick. Some tumors bend around the spine like the letter C. A beam from the front goes through the tumor, then through the spinal cord, then through the tumor again. The tumor has two pieces on this stick, and the healthy part between them gets radiation, too. A beam from another direction may meet only one piece. So the planning asks for each direction the question of this lesson.
+
+@fig beam | A tumor shaped like a C around a round spinal cord. One beam has two pieces of the tumor with the cord between them. Another beam meets only one piece.
+
+**A risk group.** For the flu, small children and older people have a high risk. Take the ages as a line, and mark everybody under 5 and everybody from 65 on. The stick along the age axis has two pieces. So one lower and one upper bound can't describe this group. A rule like “age between $a$ and $b$” is too simple. You need two rules, or you cut the line. In a study this means: one straight line for the effect of age will not fit. The risk is high, then low, then high.
+
+**Convex sets** are the friendly ones in machine learning. If two points are allowed, all the points between them are allowed, too. So a method can walk straight from one to the other and never leaves the allowed set. That is why you read “let $C$ be a convex set” in so many papers.
+
+?? A hospital gives extra care to newborns under 2,500 g or over 4,500 g. How many pieces does this group have on the scale, and how many does the rest have?
+=> The extra-care group has two pieces. The rest has one, from 2,500 g to 4,500 g.
 
 ## Summary
 
-| Type | Stick along | Shadow in the plane |
-| --- | --- | --- |
-| I | $z$ | $xy$ |
-| II | $x$ | $yz$ |
-| III | $y$ | $xz$ |
+| Type | Stick along | In and out | Shadow | Upright hourglass |
+| --- | --- | --- | --- | --- |
+| I | $z$ | $f_1(x,y)$, $f_2(x,y)$: bottom and top | floor, $xy$ | no |
+| II | $x$ | $g_1(y,z)$, $g_2(y,z)$: back and front | wall, $yz$ | yes |
+| III | $y$ | $h_1(x,z)$, $h_2(x,z)$: left and right | wall, $xz$ | yes |
 
-One piece for every stick: yes. Two pieces for some stick: no. All three types: simple solid region.
+- One piece for every stick: yes. Two pieces for a single stick: no.
+- All three types: simple solid region. All convex bodies are simple.
+- Not simple: cut the body. The new walls cancel in pairs.
 
 ## Check yourself
 
-1. Describe the box $0\le x\le1$, $0\le y\le2$, $0\le z\le3$ as type II.
-=> $0\le x\le1$ over the rectangle $0\le y\le2$, $0\le z\le3$.
+1. Read aloud: $\{(x,y,z)\mid x^2+y^2\le1,\;0\le z\le4\}$. Which body is it?
+=> The set of all points such that $x^2+y^2\le1$ and $z$ is between 0 and 4. A cylinder with the radius 1 and the height 4.
 
-2. The cone $\sqrt{x^2+y^2}\le z\le2$ as type I. $D$?
-=> The disk $x^2+y^2\le4$. $f_1=\sqrt{x^2+y^2}$, $f_2=2$.
+2. Describe the box $0\le x\le3$, $0\le y\le5$, $0\le z\le2$ as type II.
+=> $0\le x\le3$ above the rectangle $0\le y\le5$, $0\le z\le2$ on the $yz$-wall.
 
-3. The same cone as type II. Bounds for $x$?
-=> $-\sqrt{z^2-y^2}\le x\le\sqrt{z^2-y^2}$, for $|y|\le z\le2$.
+3. The cone $\sqrt{x^2+y^2}\le z\le3$ as type I. What are $D$, $f_1$ and $f_2$?
+=> $D$ is the disk $x^2+y^2\le9$. $f_1=\sqrt{x^2+y^2}$, $f_2=3$.
 
-4. A cylinder lies along the $x$-axis: $y^2+z^2\le1$, $0\le x\le5$. As type I: $f_1$, $f_2$ and $D$?
-=> $\mp\sqrt{1-y^2}$ over the rectangle $0\le x\le5$, $-1\le y\le1$.
+4. The same cone as type III. What are the bounds of $y$, and what is the shadow?
+=> $-\sqrt{z^2-x^2}\le y\le\sqrt{z^2-x^2}$, above the triangle $|x|\le z\le3$ on the $xz$-wall.
 
-5. A dumbbell (two balls and a thin bar) lies along the $x$-axis. Which types?
-=> I and III. Along $x$: a stick near the edge of the balls has two pieces, so not II.
+5. A round log lies along the $y$-axis: $x^2+z^2\le4$, $0\le y\le7$. Describe it as type I.
+=> $-\sqrt{4-x^2}\le z\le\sqrt{4-x^2}$ above the rectangle $-2\le x\le2$, $0\le y\le7$.
 
-6. A dumbbell stands upright. Which types?
-=> II and III.
+6. The ball with the radius 2 around $(0,\,0,\,6)$ as type I.
+=> $6-\sqrt{4-x^2-y^2}\le z\le6+\sqrt{4-x^2-y^2}$ above the disk $x^2+y^2\le4$.
 
-7. A cup with a handle: is it a simple solid region?
-=> No.
+7. Choose all types of an upright dumbbell. (a) I, (b) II, (c) III.
+=> (b) and (c).
 
-8. Volume between $z=x^2+y^2$ and $z=8-x^2-y^2$. Type and shadow?
-=> Type I, disk with radius 2. $2\pi\int_0^2(8-2r^2)\,r\,dr=16\pi$.
+8. Choose all simple solid regions. (a) cube, (b) swimming ring, (c) egg, (d) hollow ball, (e) L-shaped block along the axes.
+=> (a), (c) and (e).
 
-9. The ball with radius 1 around $(0,0,3)$ as type I.
-=> $3\mp\sqrt{1-x^2-y^2}$ over the unit disk.
-
-10. Choose all simple solid regions. (a) Cube. (b) Torus. (c) Ellipsoid. (d) Upright hourglass.
+9. Which bodies of question 8 are convex?
 => (a) and (c).
 
-11. Find the mistake. “The sphere $z=\pm\sqrt{4-x^2-y^2}$ has two heights, so the ball isn't type I.”
-=> The two heights are the lower and the upper bound. In between is one piece.
+10. A stool has a round seat and one thick leg in the middle. It stands on the floor. Is it type I?
+=> Yes. Every vertical stick goes through the seat, some also through the leg below it, and the leg touches the seat. One piece.
 
-12. Find the mistake. “For type II the shadow is on the floor.”
-=> On the $yz$-wall. The stick goes along $x$.
+11. The same stool: is it type II?
+=> Yes. At each height the slice is one disk, and a level stick meets a disk once.
 
-13. **Mixed review (lesson 4.7).** Which letter is integrated first for type III?
+12. A table has four legs. Is it type II?
+=> No. A level stick can go through two legs with air between them.
+
+13. An hourglass has the radius $|z|$, from $z=-3$ to $z=3$. Which pieces does the vertical stick above $(2,\,0)$ have?
+=> From $-3$ to $-2$ and from 2 to 3.
+
+14. Cut this hourglass into two bodies of type I. Write down the upper one.
+=> $\sqrt{x^2+y^2}\le z\le3$ above the disk $x^2+y^2\le9$.
+
+15. Find the volume between $z=x^2+y^2$ and $z=18-x^2-y^2$. Which type, which shadow?
+=> Type I. The surfaces meet where $x^2+y^2=9$. $2\pi\int_0^3(18-2r^2)\,r\,dr=81\pi$.
+
+16. Find the mistake. “The sphere has two heights above the same point, so the ball isn't type I.”
+=> The two heights are the lower and the upper bound. The stick has one piece between them.
+
+17. Find the mistake. “For type II the shadow lies on the floor.”
+=> The stick goes along $x$, so the shadow lies on the $yz$-wall.
+
+18. Find the mistake. “A vertical stick through the middle of the ring goes through the hole, so the flat swimming ring isn't type I.”
+=> This stick misses the body, and that doesn't matter. No vertical stick has two pieces.
+
+19. Find the mistake. “The hourglass is type I with $f_1=-2$ and $f_2=2$.”
+=> Then all the points between would belong to it, also the air beside the neck. That is a cylinder.
+
+20. A screening program invites everybody from 50 to 74. A second one invites under 25 and from 65 on. Which group can you describe with one lower and one upper bound?
+=> The first one. The second one has two pieces.
+
+21. **Mixed review (unit 4, lesson 7).** Which letter do you integrate first if you use type III?
 => $y$.
 
-**Ready for the videos?** Three videos, one per type. They draw the ball, the cylinder and the hourglass again and again, so you can compare.
+22. **Mixed review (unit 5, lesson 7).** A body is cut into three simple pieces with the fluxes 5, $-2$ and 4. What is the flux out of the whole body?
+=> 7. The cuts cancel.
+
+**Ready for the videos?** Three videos, about 23 minutes, one for each type: **Type I regions in three dimensions**, **Type II …** and **Type III …**. They draw the ball, the cylinder and the hourglass again and again, so you can compare. The drawings are hard to read on a small screen. Keep the figure with the shadows from Step 6 next to them.

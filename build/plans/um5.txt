@@ -56,11 +56,11 @@ go: O S1 S2 S3 V1* S4 S5 V2* S6 V3* / S7 S8 V4* S9 V5* S10 V6* / S11 S12 V7* S13
 slip: P changes with y in two ways, directly and through the height z.
 done: you explain why the ten terms become six, and which assumption you need for it.
 @m5-10
-can: say which directions a body allows | write a body with two bounding surfaces | choose the inner integral
-need: m4-7: bounds of a body
-go: O S1 V1 S2 V2* S3 V3* S4 S5 C
+can: decide with the stick test which types a body has | read a definition with the signs of set theory | write a body with an entry surface, an exit surface and a shadow | cut a body into simple pieces | choose the best inner integral
+need: m4-5: type I and II in the plane | m4-7: triple integrals and the shadow of a body | m5-7: cut walls cancel
+go: O S1 S2 S3 S4 S5 V1 / S6 V2* S7 V3* S8 S9 / S10 S11 S12 S13~ C
 slip: Two heights over one point are no problem. Two pieces are.
-done: you say the types of a doughnut that lies on the floor.
+done: you say the types of a swimming ring that lies on the floor, and you cut it into simple pieces.
 @m5-11
 can: tell the proof in four steps | say where the minus sign comes from | look back over the whole course
 need: m5-7: divergence theorem | m5-10: type I regions | Calculus 1, 6.9: fundamental theorem

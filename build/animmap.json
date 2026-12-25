@@ -1727,7 +1727,10 @@
 "um5l9_cancel"
 ],
 "m5-10": [
-"um5l10_stick"
+"um5l10_fill",
+"um5l10_stick",
+"um5l10_turn",
+"um5l10_cut"
 ],
 "m5-11": [
 "um5l11_sticks"

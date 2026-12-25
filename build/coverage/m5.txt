@@ -63,4 +63,9 @@ V4 Stokes' theorem proof part 4 = S7 edge shadow closed curve plane; S7 write li
 V5 Stokes' theorem proof part 5 = S9 velocity first components easy third; S9 ways height change time; S9 multiply field step component; S9 hiker east north
 V6 Stokes' theorem proof part 6 = S10 multiply collect everything; S10 template hidden flat line integral; S10 walk edge floor heart proof; S11 Green's closed curve plane
 V7 Stokes' theorem proof part 7 = S11 derivatives depends three letters third height; S11 directly through height changes; S11 third way east; S12 factors change product rule; S12 fourth line cancels order product; S12 fifth line cancels second assumption; S12 terms left sort; S12 same letter line integral surface integral equal
+@m5-10
+read: every word, 2026-12-25
+V1 Type I regions in three dimensions = S3 signs set such that member definition; S3 shadow lower surface upper surface; S3 values between solid body skin; S4 ball lower half upper half sphere; S4 ball never touches floor shadow part; S4 lower upper surface don't have flat; S5 hourglass vertical stick pieces lower cone air upper cone; S5 cut two bodies type
+V2 Type II regions in three dimensions = S6 shadow lies wall axes; S6 front side back side stand positive; S6 upright cylinder looks rectangle; S6 upright hourglass flat hourglass shadow type although isn't; S8 lay hourglass down long axis types changed
+V3 Type III regions in three dimensions = S7 shadow wall left side right side; S7 ball cylinder three types same time; S7 upright hourglass shadow; S8 hourglass fails sticks along long axis; S11 hourglass level cut both cones
 
