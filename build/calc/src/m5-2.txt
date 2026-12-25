@@ -1,21 +1,23 @@
 Calculus 3, unit 5, lesson 2 from scratch: Green's theorem
-You walk once around a lake with a wind that helps or hinders you. Green's theorem says: you can find the total from the turning of the wind over the water, without walking.
+You row once around a lake. The water helps you here and hinders you there, and at the end you add everything up. Green's theorem says: you could have found this number without rowing. It is enough to know how the water turns at each point of the lake.
 
-The one idea behind the whole lesson: **add up the curl over all tiny squares inside. Along every inner edge two neighbors walk in opposite directions and cancel. Only the outer edge is left.**
+The one idea behind the whole lesson: **the circulation around a region is all the curl inside it, added up. Along every inner line two neighbors walk in opposite directions and cancel. Only the outer border is left.**
 
-**Where you will use this.** Difficult line integrals become easy double integrals, and sometimes the other way around. It is also the model for the two theorems in space.
+**Where you will use this.** Difficult line integrals become easy double integrals, and sometimes the other way around. The theorem also finishes a question from lesson 4.3: when is a field conservative? And it is the model for the theorems in space, which come later in this unit.
 
-@fig proof | A region with its edge walked counterclockwise. The lower curve goes from left to right, the upper curve from right to left.
+**A good place to stop.** After Step 7, when the proof is finished.
+
+@fig lake | A lake with its shore walked counterclockwise. Inside there are many small turning circles.
 
 **Warm-up: four questions from earlier work.** Answer them before Step 1. If one is hard, its answer names the place that covers it.
 
-(a) $P=x^2y$, $Q=5x$. Find $Q_x-P_y$.
+(a) $P=x^2y$ and $Q=5x$. Find $Q_x-P_y$.
 
-(b) Write $\int_CF\cdot d\vec r$ with $F=(P,Q)$ in the short form.
+(b) Write $\int_C\vec F\cdot d\vec r$ with $\vec F=(P,Q)$ in the short form with $dx$ and $dy$.
 
-(c) $\int_0^1\int_{x^2}^{x}2y\,dy\,dx$
+(c) Compute $\int_0^1\int_{x^2}^x2y\,dy\,dx$.
 
-(d) What happens to $\int_CF\cdot d\vec r$ if you walk backwards?
+(d) What happens to $\int_C\vec F\cdot d\vec r$ if you walk the curve backwards?
 
 => All four answers, with the place to look if one was hard:
 => (a) $5-x^2$. See lesson 2.10.
@@ -23,164 +25,420 @@ The one idea behind the whole lesson: **add up the curl over all tiny squares in
 => (c) $\int_0^1(x^2-x^4)\,dx=\frac13-\frac15=\frac2{15}$. See lesson 4.5.
 => (d) It changes its sign. See lesson 4.3.
 
-## Step 1. The words
+## Step 1. The picture first
 
-The theorem only holds for certain curves, and the first practice set asks for the words.
+In lesson 5.1 you saw what the curl means: circulation around a tiny loop, per area. Read it backwards, and you get for one tiny square
 
-| Word | Meaning | Not so |
-| --- | --- | --- |
-| **closed** | ends where it began | an arc with two ends |
-| **simple** | doesn't cross itself | a figure eight |
-| **piecewise smooth** | smooth, apart from a few corners | a curve with corners everywhere |
+$$ \text{circulation around it}\approx\operatorname{curl}\vec F\cdot\text{its area}
 
-@fig words | Four curves: a smooth closed curve, a square, a figure eight, and an open arc.
+Now lay tiles over a whole lake. Around **each** tile somebody walks, counterclockwise. Add up all their circulations. What do you get?
 
-A square is all three. A figure eight is closed but not simple. An open arc can be simple, but isn't closed.
-
-**Regions.** A region is **connected** if it has one piece. It is **simply connected** if it also has **no holes**: every loop in it can be pulled together to a point without leaving the region.
-
-@fig holes | Three regions: one without a hole, one with a hole, and one in two pieces.
-
-- The whole plane: simply connected.
-- The plane without one point: not simply connected. A loop around the missing point gets stuck.
-- The plane without a half line, for example without the points $x\le0$ on the $x$-axis: simply connected. No loop can go around it.
-
-?? Is the ring $1<x^2+y^2<4$ connected? Simply connected?
-=> Connected yes, simply connected no: there is a hole in the middle.
-
-## Step 2. The theorem
-
-$C$ is simple, closed and piecewise smooth, walked **counterclockwise** (positive orientation: the region is on your left). $R$ is the inside.
-
-$$ \oint_CP\,dx+Q\,dy=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA
-
-Left: circulation around the edge. Right: the curl, added up over the inside.
+Look at a line between two tiles. The neighbor on the left walks **up** along it. The neighbor on the right walks **down** along the same line. The same water, opposite directions: together 0. This happens at every inner line. What nobody cancels is the shore of the lake itself.
 
 @anim um5l2_cells | **Watch it move: the inner edges cancel.** | A square region is cut into cells. Each cell turns counterclockwise. Where two cells touch, their arrows are opposite and disappear. Only the outer edge stays
 
-!! Clockwise: change the sign. | If the exercise says “negatively oriented” or “clockwise”, put a minus in front of the double integral.
+So the sum over all tiles is the circulation around the shore. On the other side, the sum of “curl times area” over all tiles is a double integral. Both are the same number. That is Green's theorem, and lesson 5.3 goes through this picture slowly. This lesson follows the videos: exact words, a proof with functions, and many examples.
 
-?? $\oint_C-y\,dx+x\,dy$ counterclockwise around a region with the area 7?
-=> Curl $1+1=2$. $14$.
+?? The curl of a flow is 2 everywhere on a lake with the area 7. How large is the circulation around the shore?
+=> $2\cdot7=14$.
 
-## Step 3. Why it is true: the video's proof
+## Step 2. Words for curves
 
-Take only the part with $P$. The region lies between a lower curve $y_1(x)$ and an upper curve $y_2(x)$, $a\le x\le b$, as in the first figure.
+The theorem doesn't hold for every curve. Three words say which curves are allowed, and the first practice set asks for exactly these words.
 
-- Along the lower curve, left to right: $\int_a^bP(x,y_1(x))\,dx$.
-- Along the upper curve, right to left: $-\int_a^bP(x,y_2(x))\,dx$.
-- Together: $-\int_a^b\bigl(P(x,y_2)-P(x,y_1)\bigr)dx$.
-- The bracket is $\int_{y_1}^{y_2}\frac{\partial P}{\partial y}\,dy$, by the fundamental theorem of calculus.
+| Word | Meaning | Not so |
+| --- | --- | --- |
+| **closed** | it ends where it began | an arc with two loose ends |
+| **simple** | it never crosses or touches itself on the way | a figure eight |
+| **piecewise smooth** | it consists of smooth pieces, with only a few corners | a curve with a corner at every point |
 
-So $\oint P\,dx=-\iint\frac{\partial P}{\partial y}\,dA$. In the same way, cutting horizontally, $\oint Q\,dy=+\iint\frac{\partial Q}{\partial x}\,dA$. Add both.
+@fig words | Four curves: a smooth closed curve, a square, a figure eight, and an open arc.
+
+Check the words one by one. They don't depend on each other:
+
+- A **square** is simple, closed and piecewise smooth. Its four corners do no harm.
+- A **figure eight** is closed and smooth, but not simple.
+- An **open arc** may be simple and smooth, but it isn't closed.
+- The letter **P**, drawn in one line, crosses or touches itself. It is not simple, and it isn't closed either.
+
+?? Which of the three words fit the border of a half disk?
+=> All three. It is one arc and one straight line, with two corners.
+
+## Step 3. Words for regions
+
+A region is **connected** if it has only one piece. You can walk from each of its points to every other point without leaving it.
+
+It is **simply connected** if it also has **no holes**. There is a nice test for it. Lay a loop of string anywhere into the region and pull it together. If it can always shrink to a point without leaving the region, the region is simply connected. If there is a hole, some loops get stuck.
+
+@fig holes | Three regions: one without a hole, one with a hole, and one in two pieces.
+
+@anim um5l2_loop | **Watch it move: pull the string.** | Two regions with a loop of string. In the disk the loop shrinks to a point. In the ring it gets stuck at the hole
+
+In the practice set some regions are given as sets of points. Read them slowly:
+
+| Region | In words | Simply connected? |
+| --- | --- | --- |
+| all $(x,y)$ with $x,y$ real | the whole plane | yes |
+| all $(x,y)\neq(0,0)$ | the plane without **one** point | no, a loop around this point gets stuck |
+| all $(x,y)$ with $y>0$ | the upper half | yes |
+| $1<x^2+y^2<4$ | a ring | no |
+| $\lvert x\rvert>1$ | two halves with a gap between them | no, it isn't even connected |
+| the plane without the points $x\le0$, $y=0$ | cut open from the left | yes, no loop can go around the cut |
+
+One missing point is enough! The hole may be as small as you like.
+
+?? Is the plane without the disk $x^2+y^2\le1$ connected? And simply connected?
+=> Connected yes. Simply connected no: a loop around the missing disk gets stuck.
+
+## Step 4. The theorem with all its conditions
+
+Let $C$ be a simple, closed, piecewise smooth curve, and let $R$ be the region inside. Walk along $C$ **counterclockwise**. The components $P$ and $Q$ of the field have continuous derivatives everywhere in $R$. Then
+
+$$ \oint_CP\,dx+Q\,dy=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA
+
+**The left side** is the circulation: the work of the field on one round trip. **The right side** is the curl, added up over the inside. This form is also called the **circulation form**, because lesson 5.4 has a second form, for the flux.
+
+**Which way around?** “Counterclockwise” means: the region is always on your **left** when you walk. Books also say **positively oriented**. If you walk the other way, the region is on your right, the curve is **negatively oriented**, and the line integral has the opposite sign. Then you need a minus in front of the double integral.
+
+@fig left | Two walkers on the border of a region. For the first one the region lies on the left, and the sign is plus. For the second one it lies on the right, and the sign is minus.
+
+**How to keep the order of the letters.** Test the formula with the field $(-y,\,x)$. It turns counterclockwise, so the result must be positive. $Q_x-P_y=1-(-1)=2$ ✓. The other order would give $-2$.
+
+!! P is differentiated by y, and Q by x. | It is crosswise. The derivatives $P_x$ and $Q_y$ belong to the divergence.
+
+?? $\oint_C3y\,dx+8x\,dy$, counterclockwise around a square with the side 2. Find the value.
+=> $Q_x-P_y=8-3=5$. Area 4. So 20.
+
+## Step 5. Test it: both sides by hand
+
+Take the field $\vec F=(-xy,\;x^2)$ and the rectangle $0\le x\le3$, $0\le y\le2$. First walk around it. On each side, one of the two steps $dx$ and $dy$ is 0.
+
+| Side | What is fixed | Integral | Value |
+| --- | --- | --- | --- |
+| bottom, to the right | $y=0$, $dy=0$ | $\int_0^3-x\cdot0\,dx$ | 0 |
+| right side, up | $x=3$, $dx=0$ | $\int_0^29\,dy$ | 18 |
+| top, to the left | $y=2$, $dy=0$ | $\int_3^0-2x\,dx$ | 9 |
+| left side, down | $x=0$, $dx=0$ | $\int_2^00\,dy$ | 0 |
+
+Together: **27**.
+
+Now the inside. $Q_x-P_y=2x-(-x)=3x$. So
+
+$$ \int_0^2\int_0^33x\,dx\,dy=2\cdot\tfrac{27}2=27
+
+The same number ✓. Four line integrals on one side, one double integral on the other.
+
+@fig rect | The rectangle with the four values of its sides: 0 at the bottom, 18 on the right, 9 at the top, 0 on the left.
+
+@anim um5l2_rect | **Watch it move: around it, then across it.** | A walker goes around the rectangle, and the counter rises to 27. Then the inside is added up strip by strip, and it rises to 27, too
+
+?? The same field, but the rectangle $0\le x\le1$, $0\le y\le2$. Use the right side of the theorem.
+=> $\int_0^2\int_0^13x\,dx\,dy=2\cdot\frac32=3$.
+
+## Step 6. The proof, first half: only P
+
+The first video takes a field that points only to the left or to the right: $\vec F=(P,\,0)$. Then $\oint\vec F\cdot d\vec r=\oint P\,dx$. The part with $dy$ is gone.
+
+Let $a$ be the smallest and $b$ the largest $x$ on the curve. These two points cut the curve into two graphs: a lower one, $y_1(x)$, and an upper one, $y_2(x)$. So you don't need a parameter $t$. The letter $x$ is enough.
+
+@fig proof | A region with its edge walked counterclockwise. The lower curve goes from left to right, the upper curve from right to left.
+
+1. **Along the lower curve** you walk from $a$ to $b$: $\int_a^bP(x,\,y_1(x))\,dx$.
+2. **Along the upper curve** you walk **back**, from $b$ to $a$: $\int_b^aP(x,\,y_2(x))\,dx$. Swap the bounds, and it gets a minus: $-\int_a^bP(x,\,y_2(x))\,dx$.
+3. **Together:** both have the same bounds now, so put them into one integral. Take the minus out in front:
+
+$$ \oint_CP\,dx=-\int_a^b\Bigl(P(x,\,y_2(x))-P(x,\,y_1(x))\Bigr)dx
+
+4. **Now look at the bracket.** It is “$P$ at the top minus $P$ at the bottom”. That is exactly what you get at the **end** of an integral over $y$. So go one step back and write this integral down:
+
+$$ P(x,\,y_2(x))-P(x,\,y_1(x))=\int_{y_1(x)}^{y_2(x)}\frac{\partial P}{\partial y}\,dy
+
+Usually you go from the right to the left here. This time you go the other way. For this step the derivative $P_y$ must exist, and that is why the theorem asks for it.
+
+5. **Put it in.** The two integrals together are a double integral over $R$:
+
+$$ \oint_CP\,dx=-\iint_R\frac{\partial P}{\partial y}\,dA
+
+**What did you get here?** On the left there is a walk around the border. On the right there is a volume: $R$ is the floor of a room, the border is its wall, and the function $P_y$ is its ceiling. It is not at all obvious that these two should have anything to do with each other.
+
+**With numbers.** Take $P=xy$ and the region between $y=x^2$ (below) and $y=2x$ (above), $0\le x\le2$.
+
+- Lower curve: $\int_0^2x\cdot x^2\,dx=4$. Upper curve, back: $-\int_0^2x\cdot2x\,dx=-\frac{16}3$. Together $-\frac43$.
+- Double integral: $-\int_0^2\int_{x^2}^{2x}x\,dy\,dx=-\int_0^2(2x^2-x^3)\,dx=-\left(\frac{16}3-4\right)=-\frac43$ ✓.
+
+@anim um5l2_proof | **Watch it move: a stick from the lower to the upper curve.** | A vertical stick moves through the region between x squared and 2x. At its two ends P is read off, and the difference is added up. The sum reaches -1.33
 
 ?? Where does the minus sign in front of $P_y$ come from?
-=> From the upper curve, which is walked from right to left.
+=> From the upper curve. You walk it from right to left, against the $x$-axis.
 
-## Step 4. From the line to the region
+## Step 7. The proof, second half: only Q
 
-**Example 1.** $\oint_C(x^2-y^2)\,dx+3xy\,dy$, counterclockwise around the region between $y=x^2$ and $y=x$, $0\le x\le1$.
+The second video does the same with a field that points only up or down: $\vec F=(0,\,Q)$. Now $\oint\vec F\cdot d\vec r=\oint Q\,dy$. So take the lowest and the highest point of the curve. They cut it into a **left** curve and a **right** curve. This time $x$ is a function of $y$.
 
-- $Q_x-P_y=3y+2y=5y$.
-- $\int_0^1\int_{x^2}^x5y\,dy\,dx=\frac52\left(\frac13-\frac15\right)=\frac13$.
+- Along the **right** curve you walk **up**. It counts with plus.
+- Along the **left** curve you walk **down**. It counts with minus.
 
-Directly you would need two line integrals.
+@fig proofq | The same region with its left and its right border curve. The right one is walked up, the left one down.
 
-**Example 2.** $\oint_C4y\,dx-x\,dy$ around the circle with radius 3, **clockwise**.
+“$Q$ on the right minus $Q$ on the left” is an integral over $x$. So
 
-- $Q_x-P_y=-1-4=-5$. Area $9\pi$: $-45\pi$ counterclockwise.
-- Clockwise: $+45\pi$.
+$$ \oint_CQ\,dy=+\iint_R\frac{\partial Q}{\partial x}\,dA
 
-If the curl is constant, you only need the area.
+Here no minus sign is left. The walk goes up on the side with the larger $x$.
 
-**Only the setup.** $\oint_C3x\ln y\,dx+7\,dy$: $\iint_R\left(0-\frac{3x}y\right)dA$. The 7 has no $x$ in it and drops out.
+**With numbers.** $Q=xy$ and the same region. Now read it from left to right: from $x=\frac y2$ to $x=\sqrt y$, for $0\le y\le4$.
 
-?? $\oint_C(e^{xy})\,dx+(\sin x+y^3)\,dy$ as a double integral?
-=> $\iint_R(\cos x-x\,e^{xy})\,dA$.
+- Right curve up: $\int_0^4\sqrt y\cdot y\,dy=\frac{64}5$. Left curve down: $-\int_0^4\frac y2\cdot y\,dy=-\frac{32}3$. Together $\frac{32}{15}$.
+- Double integral: $\int_0^2\int_{x^2}^{2x}y\,dy\,dx=\int_0^2\left(2x^2-\frac12x^4\right)dx=\frac{16}3-\frac{16}5=\frac{32}{15}$ ✓.
 
-## Step 5. From the region to the line
+**Both halves together.** Every field is a sum: $(P,Q)=(P,0)+(0,Q)$. So its circulation is the sum of the two results, and that is Green's theorem. For the field $(xy,\,xy)$ in our region: $-\frac43+\frac{32}{15}=\frac45$.
 
-Now $\iint_Rg\,dA$ is given, and you look for $P$ and $Q$ with $Q_x-P_y=g$. There are many solutions. With answers to choose from, **derive each answer and compare**.
+**What if a region has a stranger form?** Then a vertical line may meet its border more than twice. Cut such a region into a few good pieces. The cuts are walked twice, in opposite directions, and cancel.
 
-**Example.** $\iint_R(6x^2y+\cos y)\,dA$. Split it: $6x^2y$ from $Q=2x^3y$, because $Q_x=6x^2y$. $\cos y$ from $-P_y$, so $P=-\sin y$.
+?? In which part of the proof do you need $y_1(x)$ and $y_2(x)$, and in which part $x$ as a function of $y$?
+=> For $P\,dx$ you integrate over $x$, so $y$ must be a function of $x$. For $Q\,dy$ it is the other way around.
 
-$$ \oint_C-\sin y\,dx+2x^3y\,dy
+## Step 8. A region with a border in three parts
 
-You could also put everything into $Q$: $Q=2x^3y+x\cos y$, $P=0$. Also correct.
+Now use the theorem. $\oint_C(x^2+y^2)\,dx+4xy\,dy$, counterclockwise around the triangle with the corners $(0,0)$, $(2,0)$ and $(2,4)$.
 
-**Negatively oriented:** change both signs: $\oint_C\sin y\,dx-2x^3y\,dy$.
+Without the theorem you would need three line integrals. With it:
 
-?? $\iint_R(2xy^2-3)\,dA$, positively oriented. Find $Q$ with $P=3y$.
-=> $-P_y=-3$ is done. $Q_x=2xy^2$: $Q=x^2y^2$.
+1. **Is the region on the left?** Yes, counterclockwise. No extra minus.
+2. **Name $P$ and $Q$.** $P=x^2+y^2$ and $Q=4xy$.
+3. **The curl.** $Q_x-P_y=4y-2y=2y$. The $x^2$ is gone.
+4. **The region.** Draw it! The slanted side is $y=2x$. So $0\le y\le2x$ and $0\le x\le2$.
+5. **Integrate.**
 
-## Step 6. “Not necessarily applicable”
+$$ \int_0^2\int_0^{2x}2y\,dy\,dx=\int_0^24x^2\,dx=\frac{32}3
 
-One answer in the practice set is “Green's theorem is not necessarily applicable”. Choose it if a **condition is missing in the text**. Compare word by word:
+@fig triangle | The triangle with its border walked counterclockwise. The color shows the curl 2y: zero at the bottom, large at the top corner.
 
-- piecewise smooth
-- simple
-- closed
+You can check it with the long way. The three sides give $\frac83$, $64$ and $-56$. Together $\frac{32}3$ ✓.
 
-If all three are there, the theorem works, and a negative orientation is only a sign. If one is missing, for example “$C$ is a positively oriented, simple, closed curve” (no “piecewise smooth”), the answer is “not necessarily applicable”, no matter how nice the formulas look.
+?? What would you change if the triangle were walked clockwise?
+=> Only the sign of the result: $-\frac{32}3$.
 
-Also $P$ and $Q$ must have continuous derivatives everywhere **inside**. A field that divides by $x^2+y^2$ isn't allowed if the origin is inside.
+## Step 9. Two more regions
 
-?? “$C$ is a negatively oriented, piecewise smooth, closed curve.” Applicable?
-=> Not necessarily: “simple” is missing. It could be a figure eight.
+**Between two curves.** Often the text describes the region with inequalities, as in the third video: $C$ is the border of the region with $0\le x\le1$ and $x^3\le y\le x$, counterclockwise. Compute $\oint_C(x-y^2)\,dx+4xy\,dy$.
+
+- **Which curve is on top?** For large numbers $x^3$ is larger than $x$. But between 0 and 1 it is smaller. Test $x=\frac12$: $\frac18$ and $\frac12$. So the line is on top.
+- **The curl:** $4y-(-2y)=6y$. Take care with minus minus.
+- **The integral:** the inner one is $\left[3y^2\right]_{x^3}^x=3x^2-3x^6$. So
+
+$$ \int_0^1(3x^2-3x^6)\,dx=1-\tfrac37=\tfrac47
+
+The long way needs two line integrals: $\frac12+\frac{11}7$ along the curve below, and $-\frac32$ back along the line. Together $\frac47$ ✓.
+
+**A disk.** $\oint_C-y^3\,dx+x^3\,dy$, counterclockwise around the circle with the radius 2 around the origin. The curl is $3x^2+3y^2=3r^2$. That calls for polar coordinates, and $dA=r\,dr\,d\theta$:
+
+$$ \int_0^{2\pi}\int_0^23r^2\cdot r\,dr\,d\theta=2\pi\cdot\tfrac34\cdot16=24\pi
+
+So the theorem brings you back to lessons 4.5 and 4.6. Everything that you learned there about bounds and factors is useful now.
+
+?? The same field around the circle with the radius 1. What do you expect: half of $24\pi$?
+=> Much less: $2\pi\cdot\frac34=\frac{3\pi}2$. The curl grows outward, so the outer ring has most of it.
+
+## Step 10. A constant curl needs only the area
+
+Sometimes the curl is only a number. Then the double integral is this number times the area, and you don't have to integrate at all.
+
+**Example.** Walk **clockwise** around the triangle with the corners $(0,0)$, $(4,0)$ and $(0,3)$. Compute
+
+$$ \oint_C\left(5y+e^{x^2}\right)dx+\left(2x-\sin(y^2)\right)dy
+
+On the way around, this is a hopeless task. Nobody has a formula for an antiderivative of $e^{x^2}$ or $\sin(y^2)$. But the theorem asks only for $Q_x$ and $P_y$:
+
+- $Q_x=2$. The term $\sin(y^2)$ contains no $x$.
+- $P_y=5$. The term $e^{x^2}$ contains no $y$.
+- The curl is $2-5=-3$. The area is $\frac12\cdot4\cdot3=6$. Counterclockwise you would get $-18$.
+- The walk is clockwise. So change the sign: **18**.
+
+Why may you simply forget $e^{x^2}\,dx$? On a closed walk you come back to the same $x$. What this part gives you on the way to the right, it takes back on the way to the left.
+
+**How long is the long way?** Take an easier one: $\oint-2y\,dx+6x\,dy$, counterclockwise around the circle with the center $(1,-2)$ and the radius 3. You need the path $x=1+3\cos t$, $y=-2+3\sin t$, both derivatives, two products and four integrals. At the end you get $18\pi+54\pi=72\pi$. With the theorem it is one line: curl $6+2=8$, area $9\pi$, together $72\pi$ ✓. The center doesn't matter at all.
+
+!! Look at the direction first. | The exercise says it only once, with one word: clockwise, or negatively oriented. If you forget it, everything else can be right, and the sign is still wrong.
+
+?? $\oint_C7y\,dx+4x\,dy$, clockwise around a half disk with the radius 2.
+=> The curl is $4-7=-3$. The area is $2\pi$. Counterclockwise $-6\pi$, so clockwise $6\pi$.
+
+## Step 11. From the line to the region: only the setup
+
+In the second practice set you don't calculate a number. You only rewrite one side as the other. First type: a line integral is given. Take the two derivatives, **crosswise**, and subtract.
+
+| Line integral, positively oriented | $Q_x$ | $P_y$ | Double integral |
+| --- | --- | --- | --- |
+| $\oint x^2\cos y\,dx+(\ln x+y^4)\,dy$ | $\frac1x$ | $-x^2\sin y$ | $\iint_R\left(\frac1x+x^2\sin y\right)dA$ |
+| $\oint3y\,e^x\,dx-8\,dy$ | 0 | $3e^x$ | $\iint_R-3e^x\,dA$ |
+| $\oint\sin(xy)\,dx+(x^3+e^y)\,dy$ | $3x^2$ | $x\cos(xy)$ | $\iint_R\left(3x^2-x\cos(xy)\right)dA$ |
+
+Three things go wrong most often:
+
+- **Integrating instead of differentiating.** Some answers in the list look like $y\ln y-y$. That is an antiderivative. You need derivatives here.
+- **The wrong letter.** $\ln x+y^4$ by $x$ is $\frac1x$. The $y^4$ is a constant for this step.
+- **The chain rule.** $\sin(xy)$ by $y$ gives an extra factor $x$, not $y$.
+
+?? $\oint_C\frac{x}{y}\,dx+7\,dy$, positively oriented, in the region $y>0$. Write the double integral.
+=> $Q_x=0$ and $P_y=-\frac x{y^2}$. So $\iint_R\frac x{y^2}\,dA$.
+
+## Step 12. From the region to the line
+
+Second type: a double integral $\iint_Rg\,dA$ is given. You look for $P$ and $Q$ with $Q_x-P_y=g$. There are endlessly many solutions, so the exercise shows you a list. **Take each answer, calculate its curl, and compare.**
+
+**Example.** Which line integral belongs to $\iint_R(12x^2y-e^{3x})\,dA$, positively oriented?
+
+| Answer | Its curl $Q_x-P_y$ | Right? |
+| --- | --- | --- |
+| $\oint e^{3x}\,dx+4x^3y\,dy$ | $12x^2y-0$ | no |
+| $\oint y\,e^{3x}\,dx+4x^3y\,dy$ | $12x^2y-e^{3x}$ | **yes** |
+| $\oint-y\,e^{3x}\,dx+4x^3y\,dy$ | $12x^2y+e^{3x}$ | no |
+| $\oint24xy\,dx+12x^2y\,dy$ | $24xy-24x$ | no |
+
+**If you want to build it yourself:** give each term of $g$ to one of the two letters. The term $12x^2y$ goes to $Q$: integrate it by $x$ and get $4x^3y$. The term $-e^{3x}$ goes to $-P_y$. So $P_y=e^{3x}$, and integrating by $y$ gives $y\,e^{3x}$.
+
+**Negatively oriented?** Then **both** signs change: $\oint-y\,e^{3x}\,dx-4x^3y\,dy$. Compare it with the third answer in the table. There only one sign was changed. That is the typical trap.
+
+?? $\iint_R(2xy^2-3)\,dA$, positively oriented, and $P=3y$. Find $Q$.
+=> $-P_y=-3$ is done already. So $Q_x=2xy^2$, and $Q=x^2y^2$ works.
+
+## Step 13. “Not necessarily applicable”
+
+One answer in every list says: “Green's theorem is not necessarily applicable.” It is right if one of the conditions is **missing in the text**. So read the first sentence word by word before you calculate anything.
+
+| The text says: $C$ is a ... | What is missing? | Applicable? |
+| --- | --- | --- |
+| positively oriented, piecewise smooth, simple, closed curve | nothing | yes |
+| negatively oriented, piecewise smooth, simple, closed curve | nothing, only the sign changes | yes |
+| positively oriented, simple, closed curve | piecewise smooth | not necessarily |
+| negatively oriented, piecewise smooth, closed curve | simple | not necessarily |
+| positively oriented, piecewise smooth, simple curve | closed | not necessarily |
+
+“Not necessarily” means: the text doesn't promise it. Perhaps the curve is fine. But you can't know.
+
+**The field counts, too.** $P$ and $Q$ need continuous derivatives **everywhere inside**, not only on the curve. A field that divides by $x^2+y^2$ is forbidden as soon as the origin lies inside.
+
+?? “$C$ is a negatively oriented, piecewise smooth, simple, closed curve.” A friend says: not applicable, because it is negatively oriented. Is that right?
+=> No. All conditions are there. The orientation changes only the sign.
+
+## Step 14. When is a field conservative?
+
+In lesson 4.3 you learned a quick test: a field can only be conservative if $P_y=Q_x$. One direction was easy. A gradient field has the curl 0, because the order of the two derivatives doesn't matter: $f_{yx}=f_{xy}$. Now Green's theorem gives you the other direction.
+
+Suppose $Q_x-P_y=0$ everywhere in a **simply connected** region. Take any simple closed walk in it. The inside of the walk belongs to the region, too, because there are no holes. So
+
+$$ \oint_CP\,dx+Q\,dy=\iint_R0\,dA=0
+
+Every round trip gives 0. And in lesson 4.3 you saw what follows: the way between two points doesn't matter, and there is a potential $f$. So for a region without holes:
+
+**The curl is 0 everywhere $\iff$ the field is conservative.**
+
+**With a hole it can fail.** The field $\vec F=\frac{(-y,\;x)}{x^2+y^2}$ has the curl 0 at every point where it exists. But it doesn't exist at the origin. Once around the origin the circulation is $2\pi$ (lesson 4.4). The theorem isn't wrong. It just can't be used, because the inside contains a point where the field is missing.
+
+If you study differential equations one day, you will meet this test again. Equations of the form $P\,dx+Q\,dy=0$ with $P_y=Q_x$ are called **exact** there.
+
+?? $\vec F=(2x+y,\;x-6y)$ in the whole plane. Is it conservative?
+=> $P_y=1$ and $Q_x=1$. The plane has no hole. So yes. (A potential is $x^2+xy-3y^2$.)
+
+## Step 15. The border knows the inside
+
+Look at the theorem once more, from far away. A double integral needs every point of the region. The line integral needs only the border. **The border knows the sum of the inside.** You know this from one dimension: $\int_a^bf^{\prime}(x)\,dx=f(b)-f(a)$. The inside is an interval there, and its border is only two points.
+
+**A computer uses the same idea.** A gray picture is a table of numbers. A program that looks for faces needs the sum of thousands of rectangles in it. Adding all pixels each time would be too slow. So it prepares one table $S$ first: $S$ at a point is the sum of all pixels to the left of it and below it. After that, each rectangle needs only its **four corners**:
+
+$$ S_{\text{top right}}-S_{\text{top left}}-S_{\text{bottom right}}+S_{\text{bottom left}}
+
+With the corner values 90, 40, 35 and 15 the rectangle has the sum $90-40-35+15=30$. The program never looks inside. The first fast face finders in cameras worked in this way. A picture with a million pixels needs the big sum only once. After that, a rectangle of any size costs three plus and minus signs.
+
+@fig image | A picture made of small squares with one rectangle marked. Four corner values around it: 90 top right, 40 top left, 35 bottom right, 15 bottom left.
+
+?? In the formula with the four corners, why is $S_{\text{bottom left}}$ added at the end?
+=> The part below and to the left was subtracted twice. So it has to be added once.
 
 ## Summary
 
 | Question | Answer |
 | --- | --- |
-| theorem | $\oint_CP\,dx+Q\,dy=\iint_R(Q_x-P_y)\,dA$ |
-| conditions | simple, closed, piecewise smooth, smooth field inside |
-| positive | counterclockwise, the region on your left |
-| negative | minus sign |
-| constant curl | curl times area |
-| simply connected | one piece, no holes |
+| Green's theorem | $\oint_CP\,dx+Q\,dy=\iint_R(Q_x-P_y)\,dA$ |
+| In words | circulation around the border = all the curl inside |
+| Conditions | simple, closed, piecewise smooth curve; smooth field inside |
+| Positively oriented | counterclockwise, the region on your left |
+| Clockwise | minus sign |
+| Constant curl | curl times area |
+| Region to line | find $P$, $Q$ with $Q_x-P_y=g$, or test each answer |
+| Simply connected | one piece, no holes |
+| Curl 0, no holes | the field is conservative |
 
 ## Check yourself
 
-1. $\oint_C3y\,dx+8x\,dy$ counterclockwise around a square with side 2.
-=> $(8-3)\cdot4=20$.
-
-2. $\oint_Cy^2\,dx+4xy\,dy$ counterclockwise around the rectangle $0\le x\le3$, $0\le y\le2$.
+1. $\oint_Cy^2\,dx+4xy\,dy$, counterclockwise around the rectangle $0\le x\le3$, $0\le y\le2$.
 => $4y-2y=2y$. $\int_0^3\int_0^22y\,dy\,dx=12$.
 
-3. $\oint_C(x^4+y)\,dx+(2x+\sin y)\,dy$ clockwise around the unit circle.
-=> Curl $2-1=1$, area $\pi$, clockwise: $-\pi$.
+2. $\oint_C(x^4+y)\,dx+(2x+\sin y)\,dy$, clockwise around the unit circle.
+=> The curl is $2-1=1$, the area is $\pi$. Clockwise: $-\pi$.
 
-4. $\oint_Cx^2\,dx+y^2\,dy$ around any allowed curve.
-=> Curl 0: 0. It is a gradient field.
+3. $\oint_Cx^2\,dx+y^2\,dy$ around any allowed curve.
+=> The curl is 0. So 0. It is a gradient field.
 
-5. $\oint_C-y^3\,dx+x^3\,dy$ counterclockwise around the circle with radius 2.
-=> $\iint3(x^2+y^2)\,dA=2\pi\cdot3\cdot\frac{16}4=24\pi$.
+4. $\oint_C-x^2y\,dx+xy^2\,dy$, counterclockwise around the unit circle.
+=> The curl is $y^2+x^2=r^2$. $\int_0^{2\pi}\int_0^1r^3\,dr\,d\theta=\frac\pi2$.
 
-6. $\oint_C6x\sqrt y\,dx+5\,dy$ as a double integral.
+5. $\oint_Cxy\,dx+x^2\,dy$, counterclockwise around the region between $y=x^2$ and $y=1$, $-1\le x\le1$.
+=> $2x-x=x$. $\int_{-1}^1x\,(1-x^2)\,dx=0$. The two halves cancel.
+
+6. $\oint_C2xy\,dx+(x^2+3x)\,dy$, counterclockwise around a region with the area 10.
+=> $2x+3-2x=3$. So 30.
+
+7. Check question 1 with the four sides.
+=> Bottom 0. Right: $\int_0^212y\,dy=24$. Top: $\int_3^04\,dx=-12$. Left 0. Together 12 ✓.
+
+8. In the proof, $\oint P\,dx$ is an integral over the lower and the upper curve. Which one counts with minus, and why?
+=> The upper one. It is walked from the larger $x$ to the smaller one.
+
+9. Write $\oint_C6x\sqrt y\,dx+5\,dy$ as a double integral (positively oriented, $y>0$).
 => $\iint_R-\frac{3x}{\sqrt y}\,dA$.
 
-7. $\iint_R(4xy+e^y)\,dA$ with $Q=2x^2y$. Find $P$, positively oriented.
-=> $-P_y=e^y$: $P=-e^y$.
+10. Write $\oint_C(x-e^{2y})\,dx+x\,e^{2y}\,dy$ as a double integral (positively oriented).
+=> $Q_x=e^{2y}$ and $P_y=-2e^{2y}$. So $\iint_R3e^{2y}\,dA$.
 
-8. The same with a negatively oriented curve. The line integral?
+11. The same line integral with a negatively oriented curve.
+=> $\iint_R-3e^{2y}\,dA$.
+
+12. $\iint_R(4xy+e^y)\,dA$, positively oriented, with $Q=2x^2y$. Find $P$.
+=> $-P_y=e^y$, so $P=-e^y$.
+
+13. The same region with a negatively oriented curve. Write down the line integral.
 => $\oint_Ce^y\,dx-2x^2y\,dy$.
 
-9. Is $\{(x,y):\,y>0\}$ simply connected? And the plane without the disk $x^2+y^2\le1$?
-=> Yes. No.
+14. Which line integral belongs to $\iint_R\cos x\,dA$ (positively oriented)? (a) $\oint\sin x\,dy$. (b) $\oint\sin x\,dx$. (c) $\oint-y\cos x\,dx$. (d) $\oint\cos x\,dy$.
+=> (a) and (c). In (b) the curl is 0, in (d) it is $-\sin x$.
 
-10. Choose all words that fit a triangle walked once around. (a) simple. (b) closed. (c) piecewise smooth.
-=> All three.
+15. **Choose all** simply connected regions. (a) $x>0$. (b) $x^2+y^2>1$. (c) a disk without its center. (d) the inside of a triangle.
+=> (a) and (d).
 
-11. Choose all words that fit a circle walked twice around.
-=> Closed and piecewise smooth. Not simple: it meets itself.
+16. **Choose all** words that fit a circle walked **twice** around: (a) simple, (b) closed, (c) piecewise smooth.
+=> (b) and (c). It meets itself, so it isn't simple.
 
-12. Find the mistake. “$\oint_CP\,dx+Q\,dy=\iint(P_y-Q_x)\,dA$.”
-=> The order: $Q_x-P_y$. Test with $(-y,x)$: a counterclockwise flow must give a positive number.
+17. “$C$ is a positively oriented, piecewise smooth, simple curve.” Is Green's theorem applicable?
+=> Not necessarily. “Closed” is missing.
 
-13. Find the mistake. “$F=\frac{(-y,x)}{x^2+y^2}$ has curl 0, so its circulation around the unit circle is 0.”
+18. A field has the curl 0 in the ring $1<x^2+y^2<4$. Must it be conservative there?
+=> No. The ring has a hole. Around the hole the circulation may be different from 0.
+
+19. Find the mistake. “$\oint_CP\,dx+Q\,dy=\iint(P_y-Q_x)\,dA$.”
+=> The order is wrong: $Q_x-P_y$. Test it with $(-y,x)$, which must give something positive.
+
+20. Find the mistake. “$\vec F=\frac{(-y,x)}{x^2+y^2}$ has the curl 0. So its circulation around the unit circle is 0.”
 => The origin lies inside, and the field isn't defined there. The circulation is $2\pi$.
 
-14. **Mixed review (lesson 4.4).** A field is a gradient field. What is its circulation around every closed curve?
-=> 0.
+21. Find the mistake. “The curve is a figure eight. The curl is 1 and the area is 6, so the circulation is 6.”
+=> A figure eight isn't simple. One loop is walked counterclockwise, the other one clockwise. Their parts have opposite signs.
 
-**Ready for the practice sets?** Two sets: **Simple, closed, connected, piecewise-smooth practice** and **Circulation form of Green's theorem**. Four videos: the proof in two parts, and two examples.
+22. In a gray picture the four corner values of a rectangle are 120 (top right), 70 (top left), 45 (bottom right) and 30 (bottom left). What is the sum of its pixels?
+=> $120-70-45+30=35$.
+
+23. **Mixed review (lesson 4.3).** $f(x,y)=xy^2$. Find $\int_C\nabla f\cdot d\vec r$ from $(1,1)$ to $(3,2)$.
+=> $12-1=11$.
+
+**Ready for the videos and practice sets?** First set: **Simple, closed, connected, piecewise-smooth practice** (Steps 2 and 3). Four videos: the proof in two parts (Steps 6 and 7) and two examples (Steps 8 to 10). Second set: **Circulation form of Green's theorem**, with three types of questions: Steps 11, 12 and 13.

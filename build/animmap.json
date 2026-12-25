@@ -1679,7 +1679,10 @@
 "um5l1_paddle"
 ],
 "m5-2": [
-"um5l2_cells"
+"um5l2_cells",
+"um5l2_loop",
+"um5l2_rect",
+"um5l2_proof"
 ],
 "m5-3": [
 "um5l3_sweep"

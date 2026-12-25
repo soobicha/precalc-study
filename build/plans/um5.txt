@@ -8,11 +8,11 @@ go: O S1 P1 S2 S3 S4 S5 S6 P2 S7 P3* S8~ / S9 S10 S11 S12 P4 S13 S14 P5* S15 C
 slip: Divide by the area first, then let the circle shrink. The flux alone goes to 0 for every field.
 done: you explain why nothing flows out of a point, and what the number 3 in “3 + ¾r²” says about the point.
 @m5-2
-can: check the words closed, simple and connected | change a line integral into a double integral and back | say when the theorem isn't applicable
-need: m2-10: curl in the plane | m4-3: line integrals | m4-5: double integrals
-go: O S1 P1 S2 S3* V1* V2* / S4 V3 V4 S5 P2 S6 C
-slip: Q by x minus P by y, and the walk is counterclockwise.
-done: you find a missing P or Q when the double integral is given.
+can: check the words simple, closed, piecewise smooth and simply connected | explain with one stick why the theorem is true | turn a line integral into a double integral and back | say when the theorem isn't applicable
+need: m5-1: curl as circulation per area | m4-3: line integrals in a field | m4-5: double integrals and their bounds
+go: O S1~ S2 S3 P1 S4 S5 S6 V1 S7 V2 / S8 V3 S9 S10 V4 S11 S12 S13 P2 S14 S15* C
+slip: Read the first sentence first: clockwise or not, and is one of the three words missing?
+done: you explain where the minus sign in Q by x minus P by y comes from.
 @m5-3
 can: choose the easier side | find an area by walking around it | treat a region with a hole
 need: m5-2: Green's theorem
